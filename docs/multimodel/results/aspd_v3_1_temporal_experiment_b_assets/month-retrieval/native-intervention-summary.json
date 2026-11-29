@@ -1,0 +1,4110 @@
+[
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.884765625,
+        -0.60546875
+      ],
+      "mean": -0.728515625,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 6,
+    "layer": 18,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.60205078125,
+        0.670654296875
+      ],
+      "mean": 0.637451171875,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.080078125,
+        0.037158203124999734
+      ],
+      "mean": -0.021484375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.8125,
+          -0.5390625
+        ],
+        "mean": -0.65625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.078125,
+          0.015673828124999734
+        ],
+        "mean": -0.029296875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.07421875,
+          0.01953125
+        ],
+        "mean": -0.025390625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.12109375,
+          0.11337890624999947
+        ],
+        "mean": -0.00390625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.0546875,
+          0.140625
+        ],
+        "mean": 0.04296875,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.08203125,
+          0.005859375
+        ],
+        "mean": -0.037109375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.78515625,
+          -0.51953125
+        ],
+        "mean": -0.64453125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.11328125,
+        -0.029248046875000266
+      ],
+      "mean": -0.072265625,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.01572265625,
+        -0.703125
+      ],
+      "mean": -0.859375,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 6,
+    "layer": 18,
+    "max_noop_margin_discrepancy": 0.0,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.02734375,
+        0.0390625
+      ],
+      "mean": 0.00390625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.890625,
+          -0.60546875
+        ],
+        "mean": -0.7421875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.0546875,
+          0.0390625
+        ],
+        "mean": -0.01171875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.03125,
+          0.0390625
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.12900390625,
+          0.01171875
+        ],
+        "mean": -0.05078125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.06640625,
+          0.05859375
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.03125,
+          0.0390625
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.91015625,
+          -0.5975585937500005
+        ],
+        "mean": -0.7578125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.15625,
+        -0.078125
+      ],
+      "mean": -0.1171875,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.55078125,
+        -1.0232910156250008
+      ],
+      "mean": -1.291015625,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.13360443115234374,
+        0.169921875
+      ],
+      "mean": 0.15093994140625,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.628955078125,
+        -0.423828125
+      ],
+      "mean": -0.529296875,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.55859375,
+          -0.9843261718750003
+        ],
+        "mean": -1.283203125,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.64453125,
+          -0.435546875
+        ],
+        "mean": -0.541015625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.605517578125,
+          -0.37890625
+        ],
+        "mean": -0.494140625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.660205078125,
+          -0.419921875
+        ],
+        "mean": -0.541015625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.595751953125,
+          -0.38276367187500027
+        ],
+        "mean": -0.486328125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.623046875,
+          -0.41401367187500027
+        ],
+        "mean": -0.521484375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.582080078125,
+          -0.9901855468750003
+        ],
+        "mean": -1.298828125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.05859375,
+        0.0390625
+      ],
+      "mean": -0.0078125,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.8046875,
+        -1.1014648437500005
+      ],
+      "mean": -1.44140625,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.0,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.7734375,
+        -0.43359375
+      ],
+      "mean": -0.59765625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.76953125,
+          -1.09375
+        ],
+        "mean": -1.42578125,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.78125,
+          -0.42578125
+        ],
+        "mean": -0.59375,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.703125,
+          -0.4140625
+        ],
+        "mean": -0.5546875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.76953125,
+          -0.43349609375000053
+        ],
+        "mean": -0.59765625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.80859375,
+          -0.41787109375000053
+        ],
+        "mean": -0.60546875,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.7890625,
+          -0.4375
+        ],
+        "mean": -0.609375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.78515625,
+          -1.046875
+        ],
+        "mean": -1.41015625,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.06640625,
+        0.0234375
+      ],
+      "mean": -0.015625,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.078173828125,
+        -0.6132324218750003
+      ],
+      "mean": -0.8515625,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 20,
+    "max_noop_margin_discrepancy": 0.15625,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.5111572742462158,
+        0.6256012916564941
+      ],
+      "mean": 0.5748271942138672,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.107421875,
+        -0.029296875
+      ],
+      "mean": -0.068359375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.1015625,
+          -0.630859375
+        ],
+        "mean": -0.869140625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.125,
+          -0.03515625
+        ],
+        "mean": -0.08203125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.123046875,
+          -0.00390625
+        ],
+        "mean": -0.068359375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.0078125,
+          0.19140625
+        ],
+        "mean": 0.095703125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.013720703124999997,
+          0.064453125
+        ],
+        "mean": 0.025390625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.11328125,
+          -0.01171875
+        ],
+        "mean": -0.06640625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.123095703125,
+          -0.625
+        ],
+        "mean": -0.873046875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.00390625,
+        0.0390625
+      ],
+      "mean": 0.017578125,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.4298828125,
+        -0.90625
+      ],
+      "mean": -1.16796875,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 20,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.171875,
+        -0.0625
+      ],
+      "mean": -0.12109375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.44931640625,
+          -0.9491210937500005
+        ],
+        "mean": -1.19921875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.17578125,
+          -0.06640625
+        ],
+        "mean": -0.125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.1875,
+          -0.08203125
+        ],
+        "mean": -0.13671875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.05078125,
+          0.3046875
+        ],
+        "mean": 0.17578125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.16806640625,
+          -0.03125
+        ],
+        "mean": -0.10546875,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.1640625,
+          -0.0625
+        ],
+        "mean": -0.12109375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.49609375,
+          -0.953125
+        ],
+        "mean": -1.22265625,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.015625,
+        0.046875
+      ],
+      "mean": 0.03125,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.78125,
+        -1.109179687500001
+      ],
+      "mean": -1.4609375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.16583497524261476,
+        0.20263702869415284
+      ],
+      "mean": 0.1830606460571289,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.701171875,
+        -0.361328125
+      ],
+      "mean": -0.544921875,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.830078125,
+          -1.16796875
+        ],
+        "mean": -1.5078125,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.6953125,
+          -0.33393554687500027
+        ],
+        "mean": -0.52734375,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.693408203125,
+          -0.341796875
+        ],
+        "mean": -0.53125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.677783203125,
+          -0.353515625
+        ],
+        "mean": -0.529296875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.6953125,
+          -0.322265625
+        ],
+        "mean": -0.517578125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.716796875,
+          -0.3671875
+        ],
+        "mean": -0.556640625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.812548828125,
+          -1.1873535156250008
+        ],
+        "mean": -1.51953125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.005859375,
+        0.1015625
+      ],
+      "mean": 0.046875,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.33994140625,
+        -0.77734375
+      ],
+      "mean": -1.03125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.546875,
+        -0.2734375
+      ],
+      "mean": -0.40625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.3671875,
+          -0.83203125
+        ],
+        "mean": -1.0703125,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.55078125,
+          -0.265625
+        ],
+        "mean": -0.40625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.52734375,
+          -0.26552734375000053
+        ],
+        "mean": -0.39453125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.546875,
+          -0.265625
+        ],
+        "mean": -0.40625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.578125,
+          -0.29296875
+        ],
+        "mean": -0.4296875,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.546875,
+          -0.26953125
+        ],
+        "mean": -0.40234375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.37109375,
+          -0.8828125
+        ],
+        "mean": -1.109375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.01171875,
+        0.0703125
+      ],
+      "mean": 0.0390625,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -3.953173828125,
+        -3.52734375
+      ],
+      "mean": -3.740234375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 2,
+    "examples": 16,
+    "format": "day_first",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.15625,
+    "model": "smol",
+    "month_mass": {
+      "ci95": [
+        0.739501953125,
+        0.80908203125
+      ],
+      "mean": 0.771728515625,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -2.0,
+        -1.7694824218750003
+      ],
+      "mean": -1.8828125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.697265625,
+          -3.1875
+        ],
+        "mean": -3.431640625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.99609375,
+          -1.767578125
+        ],
+        "mean": -1.8828125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.984375,
+          -1.7734375
+        ],
+        "mean": -1.87890625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.982470703125,
+          -1.7655761718750003
+        ],
+        "mean": -1.876953125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -2.35751953125,
+          -1.890625
+        ],
+        "mean": -2.083984375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.96484375,
+          -1.7479980468750003
+        ],
+        "mean": -1.857421875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.939453125,
+          -3.521484375
+        ],
+        "mean": -3.732421875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.449267578125,
+        -0.158203125
+      ],
+      "mean": -0.30859375,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -4.0234375,
+        -3.4491699218750003
+      ],
+      "mean": -3.728515625,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 7,
+    "examples": 16,
+    "format": "day_first",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "smol",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -2.080078125,
+        -1.796875
+      ],
+      "mean": -1.94140625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.712939453125,
+          -3.1444824218750003
+        ],
+        "mean": -3.396484375,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -2.072265625,
+          -1.7948730468750003
+        ],
+        "mean": -1.935546875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -2.064501953125,
+          -1.7734375
+        ],
+        "mean": -1.921875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -2.08203125,
+          -1.79296875
+        ],
+        "mean": -1.94140625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -2.43759765625,
+          -1.734375
+        ],
+        "mean": -2.0703125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -2.07421875,
+          -1.7968261718750003
+        ],
+        "mean": -1.935546875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.97470703125,
+          -3.4315917968750003
+        ],
+        "mean": -3.6953125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.4765625,
+        -0.16796875
+      ],
+      "mean": -0.33203125,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -3.230517578125,
+        -2.5995605468750003
+      ],
+      "mean": -2.9453125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 5,
+    "examples": 16,
+    "format": "iso",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.25,
+    "model": "smol",
+    "month_mass": {
+      "ci95": [
+        0.523222827911377,
+        0.6451749801635742
+      ],
+      "mean": 0.5903997421264648,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.423828125,
+        -1.1112792968750003
+      ],
+      "mean": -1.271484375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.517626953125,
+          -2.8221679687500005
+        ],
+        "mean": -3.19921875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.408203125,
+          -1.107421875
+        ],
+        "mean": -1.263671875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.408203125,
+          -1.099609375
+        ],
+        "mean": -1.263671875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.416015625,
+          -1.109375
+        ],
+        "mean": -1.267578125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.5234375,
+          -1.1249511718750003
+        ],
+        "mean": -1.322265625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.412109375,
+          -1.1054199218750003
+        ],
+        "mean": -1.265625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.261865234375,
+          -2.62890625
+        ],
+        "mean": -2.982421875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.140625,
+        0.36533203124999947
+      ],
+      "mean": 0.25390625,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -3.127001953125,
+        -2.4647949218750003
+      ],
+      "mean": -2.802734375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 8,
+    "examples": 16,
+    "format": "iso",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "smol",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.423876953125,
+        -1.08984375
+      ],
+      "mean": -1.255859375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.377001953125,
+          -2.6854980468750003
+        ],
+        "mean": -3.029296875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.419970703125,
+          -1.0839355468750003
+        ],
+        "mean": -1.25,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.4296875,
+          -1.095703125
+        ],
+        "mean": -1.2578125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.43359375,
+          -1.09375
+        ],
+        "mean": -1.263671875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.35546875,
+          -0.9511230468750003
+        ],
+        "mean": -1.142578125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.435546875,
+          -1.0878417968750003
+        ],
+        "mean": -1.2578125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.15234375,
+          -2.466650390625001
+        ],
+        "mean": -2.818359375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.126953125,
+        0.3203125
+      ],
+      "mean": 0.2265625,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 1,
+    "max_noop_margin_discrepancy": 0.25,
+    "model": "smol",
+    "month_mass": {
+      "ci95": [
+        4.5081833377480507e-07,
+        9.811759809963404e-07
+      ],
+      "mean": 7.121780072338879e-07,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.041015625,
+          0.03125
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.0078125,
+          0.046875
+        ],
+        "mean": 0.01953125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.03125,
+        0.03125
+      ],
+      "mean": 0.001953125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 1,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "smol",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        0.0,
+        0.029296875
+      ],
+      "mean": 0.009765625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.01171875
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.015625,
+          0.03515625
+        ],
+        "mean": 0.0078125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.01171875,
+          0.0234375
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.0,
+          0.029296875
+        ],
+        "mean": 0.009765625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          0.0,
+          0.029296875
+        ],
+        "mean": 0.009765625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.015625,
+          0.04296875
+        ],
+        "mean": 0.01171875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.0078125,
+          0.041015625
+        ],
+        "mean": 0.013671875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.03125,
+        0.021484375
+      ],
+      "mean": -0.001953125,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -10.344140625,
+        -6.472460937500001
+      ],
+      "mean": -8.68359375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 3,
+    "examples": 16,
+    "format": "day_first",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "granite",
+    "month_mass": {
+      "ci95": [
+        0.5167236328125,
+        0.620361328125
+      ],
+      "mean": 0.5689697265625,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -3.74619140625,
+        -2.2734375
+      ],
+      "mean": -3.109375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -10.24248046875,
+          -6.4491210937500005
+        ],
+        "mean": -8.6015625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -3.796875,
+          -2.29296875
+        ],
+        "mean": -3.14453125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -3.75,
+          -2.2694335937500005
+        ],
+        "mean": -3.10546875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -3.38291015625,
+          -1.0077148437500005
+        ],
+        "mean": -2.41015625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -3.955078125,
+          -2.28125
+        ],
+        "mean": -3.181640625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -3.73828125,
+          -2.26171875
+        ],
+        "mean": -3.09375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -10.1015625,
+          -6.3125
+        ],
+        "mean": -8.4609375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.2265625,
+        0.08994140624999947
+      ],
+      "mean": -0.08203125,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -8.76572265625,
+        -5.5546875
+      ],
+      "mean": -7.3515625,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 2,
+    "examples": 16,
+    "format": "day_first",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "granite",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -3.1640625,
+        -2.0
+      ],
+      "mean": -2.625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -8.71513671875,
+          -5.53125
+        ],
+        "mean": -7.3046875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -3.17578125,
+          -1.953125
+        ],
+        "mean": -2.625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -3.125,
+          -1.984375
+        ],
+        "mean": -2.6015625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -2.76962890625,
+          -1.1014648437500005
+        ],
+        "mean": -2.05078125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -3.296875,
+          -1.91796875
+        ],
+        "mean": -2.69140625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -3.14462890625,
+          -1.9801757812500016
+        ],
+        "mean": -2.61328125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -8.4767578125,
+          -5.4217773437500005
+        ],
+        "mean": -7.125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.17578125,
+        0.12119140624999947
+      ],
+      "mean": -0.046875,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -7.59208984375,
+        -4.7421875
+      ],
+      "mean": -6.296875,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.15625,
+    "model": "granite",
+    "month_mass": {
+      "ci95": [
+        0.5314809799194335,
+        0.6548471450805664
+      ],
+      "mean": 0.6008415222167969,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -2.259814453125,
+        -1.2887695312500016
+      ],
+      "mean": -1.8203125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -7.76767578125,
+          -4.816015625000002
+        ],
+        "mean": -6.41015625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -2.265673828125,
+          -1.2909667968750003
+        ],
+        "mean": -1.82421875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -2.261865234375,
+          -1.27734375
+        ],
+        "mean": -1.818359375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -2.3322265625,
+          -0.982421875
+        ],
+        "mean": -1.76171875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.896533203125,
+          -0.9159667968750003
+        ],
+        "mean": -1.466796875,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -2.2306640625,
+          -1.2732910156250008
+        ],
+        "mean": -1.802734375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -7.880859375,
+          -4.927734375
+        ],
+        "mean": -6.53125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.025439453124999997,
+        0.21875
+      ],
+      "mean": 0.11328125,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -7.0625,
+        -4.33203125
+      ],
+      "mean": -5.76953125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.25,
+    "model": "granite",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -2.21884765625,
+        -1.245898437500001
+      ],
+      "mean": -1.765625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -7.19921875,
+          -4.390625
+        ],
+        "mean": -5.88671875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -2.22265625,
+          -1.24609375
+        ],
+        "mean": -1.765625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -2.1953125,
+          -1.249804687500001
+        ],
+        "mean": -1.7578125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -2.21484375,
+          -1.0625
+        ],
+        "mean": -1.6953125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -2.140625,
+          -1.3203125
+        ],
+        "mean": -1.7578125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -2.203125,
+          -1.245898437500001
+        ],
+        "mean": -1.76171875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -7.39453125,
+          -4.566210937500001
+        ],
+        "mean": -6.0625,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.015625,
+        0.2265625
+      ],
+      "mean": 0.1171875,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.0234375,
+        -0.00390625
+      ],
+      "mean": -0.013671875,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 5,
+    "layer": 27,
+    "max_noop_margin_discrepancy": 0.15625,
+    "model": "granite",
+    "month_mass": {
+      "ci95": [
+        0.0016083404421806335,
+        0.002303188294172287
+      ],
+      "mean": 0.0019593238830566406,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.04296875,
+        0.0
+      ],
+      "mean": -0.021484375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.021484375,
+          0.0234375
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.033203125,
+          0.0
+        ],
+        "mean": -0.015625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.0078125,
+          0.01953125
+        ],
+        "mean": 0.005859375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.03515625,
+          0.0
+        ],
+        "mean": -0.015625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.033203125,
+          0.01953125
+        ],
+        "mean": -0.005859375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.01171875,
+          0.029296875
+        ],
+        "mean": 0.009765625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.015625,
+          0.03125
+        ],
+        "mean": 0.0078125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.03515625,
+        0.009765625
+      ],
+      "mean": -0.013671875,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.02734375,
+        0.02734375
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 5,
+    "layer": 27,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "granite",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.015625,
+        0.0234375
+      ],
+      "mean": 0.00390625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.02734375,
+          0.02734375
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.015625,
+          0.0078125
+        ],
+        "mean": -0.00390625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.046875,
+          0.01953125
+        ],
+        "mean": -0.01171875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.03515625,
+          0.04296875
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.02734375,
+          0.015625
+        ],
+        "mean": -0.00390625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.0390625,
+          0.02734375
+        ],
+        "mean": -0.00390625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.03515625,
+          0.01953125
+        ],
+        "mean": -0.0078125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.0234375,
+        0.03125
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "discovery",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.23046875,
+        -0.05078125
+      ],
+      "mean": -0.134765625,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 6,
+    "layer": 18,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.15143508911132814,
+        0.436065673828125
+      ],
+      "mean": 0.28045654296875,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.03125,
+        0.05078125
+      ],
+      "mean": 0.0078125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.2421875,
+          -0.0390625
+        ],
+        "mean": -0.130859375,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.046875,
+          0.01171875
+        ],
+        "mean": -0.01953125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.02734375,
+          0.03125
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.0390625,
+          -0.00390625
+        ],
+        "mean": -0.01953125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.01953125,
+          0.046875
+        ],
+        "mean": 0.0078125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.04296875,
+          0.04296875
+        ],
+        "mean": -0.00390625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.22275390625,
+          -0.015625
+        ],
+        "mean": -0.11328125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.03125,
+        0.02734375
+      ],
+      "mean": -0.00390625,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.19921875,
+        -0.00390625
+      ],
+      "mean": -0.09765625,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 6,
+    "layer": 18,
+    "max_noop_margin_discrepancy": 0.0625,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.0390625,
+        0.05078125
+      ],
+      "mean": 0.0078125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.171875,
+          -0.01171875
+        ],
+        "mean": -0.0859375,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.03125,
+          0.046875
+        ],
+        "mean": 0.0078125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.035253906249999994,
+          0.05859375
+        ],
+        "mean": 0.0078125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.046875,
+          0.015625
+        ],
+        "mean": -0.015625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.02734375,
+          0.01171875
+        ],
+        "mean": -0.0078125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.02734375,
+          0.046875
+        ],
+        "mean": 0.0078125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.17578125,
+          0.01171875
+        ],
+        "mean": -0.07421875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.05078125,
+        0.0234375
+      ],
+      "mean": -0.01171875,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -1.85556640625,
+        -1.19140625
+      ],
+      "mean": -1.54296875,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.13744888305664063,
+        0.18390045166015623
+      ],
+      "mean": 0.1610107421875,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.734375,
+        -0.5078125
+      ],
+      "mean": -0.63671875,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.8515625,
+          -1.15234375
+        ],
+        "mean": -1.5234375,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.7734375,
+          -0.54296875
+        ],
+        "mean": -0.66796875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.75009765625,
+          -0.5234375
+        ],
+        "mean": -0.65234375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.76171875,
+          -0.5234375
+        ],
+        "mean": -0.66015625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.806640625,
+          -0.5
+        ],
+        "mean": -0.662109375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.74609375,
+          -0.51953125
+        ],
+        "mean": -0.6484375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -1.75791015625,
+          -1.1366210937500005
+        ],
+        "mean": -1.46484375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.046875,
+        0.00390625
+      ],
+      "mean": -0.01953125,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -2.43369140625,
+        -1.4764648437500005
+      ],
+      "mean": -1.9765625,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "day_first",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.0625,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.93359375,
+        -0.6170898437500005
+      ],
+      "mean": -0.796875,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -2.44541015625,
+          -1.47265625
+        ],
+        "mean": -1.98046875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.953125,
+          -0.640625
+        ],
+        "mean": -0.80859375,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.953125,
+          -0.640625
+        ],
+        "mean": -0.80859375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.953125,
+          -0.62109375
+        ],
+        "mean": -0.8046875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.890625,
+          -0.63671875
+        ],
+        "mean": -0.77734375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.93359375,
+          -0.63671875
+        ],
+        "mean": -0.79296875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -2.296875,
+          -1.44140625
+        ],
+        "mean": -1.89453125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.031347656249999994,
+        0.046875
+      ],
+      "mean": 0.00390625,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.283203125,
+        -0.1484375
+      ],
+      "mean": -0.212890625,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 20,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.40720176696777344,
+        0.5015670895576477
+      ],
+      "mean": 0.4548635482788086,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.03515625,
+        0.0234375
+      ],
+      "mean": -0.0078125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.294921875,
+          -0.169921875
+        ],
+        "mean": -0.228515625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.05078125,
+          0.01171875
+        ],
+        "mean": -0.017578125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.068359375,
+          0.009765625
+        ],
+        "mean": -0.029296875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.015673828124999997,
+          0.08984375
+        ],
+        "mean": 0.0390625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.0703125,
+          0.001953125
+        ],
+        "mean": -0.03515625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.04296875,
+          0.0078125
+        ],
+        "mean": -0.017578125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.3359375,
+          -0.1484375
+        ],
+        "mean": -0.234375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.005859375,
+        0.0390625
+      ],
+      "mean": 0.015625,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.259765625,
+        -0.13471679687500027
+      ],
+      "mean": -0.19140625,
+      "n": 8
+    },
+    "destination": "question_end",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 20,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        0.0,
+        0.03515625
+      ],
+      "mean": 0.017578125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.287158203125,
+          -0.14453125
+        ],
+        "mean": -0.21484375,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.01953125,
+          0.01953125
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.041015625,
+          0.021484375
+        ],
+        "mean": -0.009765625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.078125,
+          0.158203125
+        ],
+        "mean": 0.1171875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.01953125,
+          0.07817382812499973
+        ],
+        "mean": 0.02734375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.01171875,
+          0.046875
+        ],
+        "mean": 0.01953125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.33984375,
+          -0.16796875
+        ],
+        "mean": -0.24609375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.0078125,
+        0.0546875
+      ],
+      "mean": 0.0234375,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -2.326171875,
+        -1.603515625
+      ],
+      "mean": -1.974609375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "gemma",
+    "month_mass": {
+      "ci95": [
+        0.20235757827758788,
+        0.27229003906249993
+      ],
+      "mean": 0.2359771728515625,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.910205078125,
+        -0.6464355468750003
+      ],
+      "mean": -0.775390625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -2.32822265625,
+          -1.693359375
+        ],
+        "mean": -2.025390625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.892626953125,
+          -0.6405761718750003
+        ],
+        "mean": -0.763671875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.921875,
+          -0.6308105468750003
+        ],
+        "mean": -0.77734375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.906298828125,
+          -0.626953125
+        ],
+        "mean": -0.771484375,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.908251953125,
+          -0.5585449218750003
+        ],
+        "mean": -0.734375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.923876953125,
+          -0.673828125
+        ],
+        "mean": -0.798828125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -2.46875,
+          -1.812304687500001
+        ],
+        "mean": -2.154296875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.00390625,
+        0.107421875
+      ],
+      "mean": 0.05078125,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -2.05859375,
+        -1.3983886718750003
+      ],
+      "mean": -1.755859375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 1,
+    "layer": 22,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "gemma",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.841796875,
+        -0.552734375
+      ],
+      "mean": -0.703125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -2.060546875,
+          -1.4315917968750003
+        ],
+        "mean": -1.76953125,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.8203125,
+          -0.544921875
+        ],
+        "mean": -0.68359375,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.86328125,
+          -0.5409667968750003
+        ],
+        "mean": -0.701171875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.84375,
+          -0.5526855468750003
+        ],
+        "mean": -0.697265625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.814501953125,
+          -0.474609375
+        ],
+        "mean": -0.662109375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.859375,
+          -0.560546875
+        ],
+        "mean": -0.7109375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -2.216796875,
+          -1.525390625
+        ],
+        "mean": -1.90234375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.03125,
+        0.060546875
+      ],
+      "mean": 0.013671875,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -3.384765625,
+        -2.7694335937500005
+      ],
+      "mean": -3.091796875,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 2,
+    "examples": 16,
+    "format": "day_first",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.0625,
+    "model": "smol",
+    "month_mass": {
+      "ci95": [
+        0.675042724609375,
+        0.7453674316406249
+      ],
+      "mean": 0.7109375,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.546875,
+        -1.35546875
+      ],
+      "mean": -1.45703125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.2734375,
+          -2.4569335937500005
+        ],
+        "mean": -2.87890625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.5546875,
+          -1.384765625
+        ],
+        "mean": -1.474609375,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.5390625,
+          -1.36328125
+        ],
+        "mean": -1.45703125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.55078125,
+          -1.39453125
+        ],
+        "mean": -1.4765625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.710986328125,
+          -1.251953125
+        ],
+        "mean": -1.455078125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.533251953125,
+          -1.3573730468750003
+        ],
+        "mean": -1.451171875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.33984375,
+          -2.71875
+        ],
+        "mean": -3.046875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.34765625,
+        -0.07421875
+      ],
+      "mean": -0.212890625,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -3.753955078125,
+        -3.021484375
+      ],
+      "mean": -3.376953125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 5,
+    "examples": 16,
+    "format": "day_first",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "smol",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.76953125,
+        -1.48046875
+      ],
+      "mean": -1.625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.54111328125,
+          -2.6327148437500005
+        ],
+        "mean": -3.095703125,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.74619140625,
+          -1.4375
+        ],
+        "mean": -1.59375,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.76953125,
+          -1.427734375
+        ],
+        "mean": -1.599609375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.78125,
+          -1.4550292968750003
+        ],
+        "mean": -1.619140625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.822314453125,
+          -1.28125
+        ],
+        "mean": -1.564453125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.76171875,
+          -1.453125
+        ],
+        "mean": -1.607421875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.656396484375,
+          -2.8925292968750003
+        ],
+        "mean": -3.271484375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.423828125,
+        -0.15625
+      ],
+      "mean": -0.28125,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -3.5859375,
+        -2.8671875
+      ],
+      "mean": -3.251953125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 3,
+    "examples": 16,
+    "format": "iso",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "smol",
+    "month_mass": {
+      "ci95": [
+        0.6578702926635742,
+        0.7588106393814087
+      ],
+      "mean": 0.7104911804199219,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.4765625,
+        -1.158203125
+      ],
+      "mean": -1.330078125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.861376953125,
+          -3.13671875
+        ],
+        "mean": -3.5,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.4609375,
+          -1.140625
+        ],
+        "mean": -1.31640625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.468798828125,
+          -1.1484375
+        ],
+        "mean": -1.3203125,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.46484375,
+          -1.150390625
+        ],
+        "mean": -1.322265625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.705078125,
+          -1.091796875
+        ],
+        "mean": -1.365234375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.462939453125,
+          -1.1424804687500005
+        ],
+        "mean": -1.310546875,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -3.631005859375,
+          -2.896337890625001
+        ],
+        "mean": -3.2890625,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.09375,
+        0.3828125
+      ],
+      "mean": 0.248046875,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -4.193408203125,
+        -3.41796875
+      ],
+      "mean": -3.80859375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 4,
+    "examples": 16,
+    "format": "iso",
+    "head": 2,
+    "layer": 21,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "smol",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.712890625,
+        -1.2967773437500005
+      ],
+      "mean": -1.501953125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -4.521533203125,
+          -3.7928710937500005
+        ],
+        "mean": -4.150390625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -1.71484375,
+          -1.296875
+        ],
+        "mean": -1.50390625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.716845703125,
+          -1.30078125
+        ],
+        "mean": -1.51171875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.71484375,
+          -1.296875
+        ],
+        "mean": -1.505859375,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.693359375,
+          -1.04296875
+        ],
+        "mean": -1.359375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.710986328125,
+          -1.296875
+        ],
+        "mean": -1.50390625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -4.306640625,
+          -3.515625
+        ],
+        "mean": -3.923828125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.205078125,
+        0.46875
+      ],
+      "mean": 0.341796875,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 1,
+    "max_noop_margin_discrepancy": 0.15625,
+    "model": "smol",
+    "month_mass": {
+      "ci95": [
+        4.24110476160422e-07,
+        8.064089342951772e-07
+      ],
+      "mean": 6.03176886215806e-07,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.01953125,
+          0.046875
+        ],
+        "mean": 0.013671875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 7,
+    "layer": 1,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "smol",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.04296875,
+          0.0
+        ],
+        "mean": -0.01953125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.046875,
+          0.03125
+        ],
+        "mean": -0.01171875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -11.94140625,
+        -7.772558593750005
+      ],
+      "mean": -9.8046875,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 13,
+    "examples": 16,
+    "format": "day_first",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.125,
+    "model": "granite",
+    "month_mass": {
+      "ci95": [
+        0.651239013671875,
+        0.7932373046874999
+      ],
+      "mean": 0.7227783203125,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -5.239453125,
+        -3.2342773437500005
+      ],
+      "mean": -4.23046875,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -11.83203125,
+          -7.6795898437500005
+        ],
+        "mean": -9.73046875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -5.2625,
+          -3.21875
+        ],
+        "mean": -4.23828125,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -5.25498046875,
+          -3.23046875
+        ],
+        "mean": -4.2421875,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -4.4181640625,
+          -1.9921875
+        ],
+        "mean": -3.19140625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -5.480859375,
+          -3.288867187500001
+        ],
+        "mean": -4.33984375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -5.23525390625,
+          -3.2264648437500005
+        ],
+        "mean": -4.22265625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -11.8091796875,
+          -7.745800781250002
+        ],
+        "mean": -9.73046875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.2265625,
+        0.08984375
+      ],
+      "mean": -0.07421875,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -8.6017578125,
+        -5.4765625
+      ],
+      "mean": -6.95703125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 1,
+    "examples": 16,
+    "format": "day_first",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.25,
+    "model": "granite",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -3.36328125,
+        -1.95703125
+      ],
+      "mean": -2.62890625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -8.50009765625,
+          -5.409765625000002
+        ],
+        "mean": -6.875,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -3.33603515625,
+          -1.9491210937500005
+        ],
+        "mean": -2.6171875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -3.3205078125,
+          -1.9334960937500005
+        ],
+        "mean": -2.59375,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -2.65625,
+          -0.640625
+        ],
+        "mean": -1.6015625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -3.01181640625,
+          -1.3241210937500005
+        ],
+        "mean": -2.15234375,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -3.3087890625,
+          -1.9140625
+        ],
+        "mean": -2.5859375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -8.53974609375,
+          -5.507617187500001
+        ],
+        "mean": -6.93359375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.18759765625,
+        0.03125
+      ],
+      "mean": -0.08203125,
+      "n": 8
+    },
+    "selectors": [
+      "forward",
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -8.45703125,
+        -5.60546875
+      ],
+      "mean": -7.0,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 3,
+    "examples": 16,
+    "format": "iso",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "granite",
+    "month_mass": {
+      "ci95": [
+        0.576915168762207,
+        0.6731319427490234
+      ],
+      "mean": 0.6248931884765625,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -3.01953125,
+        -1.906054687500001
+      ],
+      "mean": -2.453125,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -8.50400390625,
+          -5.73046875
+        ],
+        "mean": -7.09765625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -3.03125,
+          -1.952929687500001
+        ],
+        "mean": -2.4921875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -3.03916015625,
+          -1.925585937500001
+        ],
+        "mean": -2.4765625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -2.73056640625,
+          -1.2967773437500005
+        ],
+        "mean": -2.03515625,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -3.1681640625,
+          -1.921875
+        ],
+        "mean": -2.5390625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -3.03125,
+          -1.8944335937500005
+        ],
+        "mean": -2.45703125,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -8.5783203125,
+          -5.6834960937500005
+        ],
+        "mean": -7.10546875,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.031347656249999994,
+        0.21875
+      ],
+      "mean": 0.09765625,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -5.59765625,
+        -3.8436523437500005
+      ],
+      "mean": -4.68359375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 27,
+    "layer": 33,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "granite",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        -1.984375,
+        -1.203125
+      ],
+      "mean": -1.58984375,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -5.63671875,
+          -3.953125
+        ],
+        "mean": -4.75390625,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -2.0,
+          -1.203125
+        ],
+        "mean": -1.6015625,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -1.9921875,
+          -1.1991210937500005
+        ],
+        "mean": -1.59765625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -1.7578125,
+          -0.77734375
+        ],
+        "mean": -1.279296875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -1.925830078125,
+          -1.1483886718750003
+        ],
+        "mean": -1.564453125,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -1.97275390625,
+          -1.2066406250000021
+        ],
+        "mean": -1.58984375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -5.6486328125,
+          -3.913671875000002
+        ],
+        "mean": -4.734375,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.02734375,
+        0.16015625
+      ],
+      "mean": 0.0703125,
+      "n": 8
+    },
+    "selectors": [
+      "forward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.0546875,
+        0.0
+      ],
+      "mean": -0.02734375,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 5,
+    "layer": 27,
+    "max_noop_margin_discrepancy": 0.25,
+    "model": "granite",
+    "month_mass": {
+      "ci95": [
+        0.0009268410503864288,
+        0.002319695055484771
+      ],
+      "mean": 0.0015520453453063965,
+      "n": 8
+    },
+    "month_removal_margin_change": {
+      "ci95": [
+        -0.0390625,
+        0.015722656249999467
+      ],
+      "mean": -0.01171875,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.0546875,
+          0.01171875
+        ],
+        "mean": -0.0234375,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          -0.0234375,
+          0.0
+        ],
+        "mean": -0.01171875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          -0.015625,
+          0.015625
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          -0.04296875,
+          0.01953125
+        ],
+        "mean": -0.01171875,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          -0.03515625,
+          0.01171875
+        ],
+        "mean": -0.01171875,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          -0.01953125,
+          0.02734375
+        ],
+        "mean": 0.00390625,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.02734375,
+          0.0625
+        ],
+        "mean": 0.01953125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.0390625,
+        0.03515625
+      ],
+      "mean": -0.00390625,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": -1
+  },
+  {
+    "clean_correct": 16,
+    "cross_format_margin_change": {
+      "ci95": [
+        -0.0078125,
+        0.05078125
+      ],
+      "mean": 0.01953125,
+      "n": 8
+    },
+    "destination": "query",
+    "donor_flips": 0,
+    "examples": 16,
+    "format": "iso",
+    "head": 5,
+    "layer": 27,
+    "max_noop_margin_discrepancy": 0.1875,
+    "model": "granite",
+    "month_mass": null,
+    "month_removal_margin_change": {
+      "ci95": [
+        0.0078125,
+        0.06640625
+      ],
+      "mean": 0.0390625,
+      "n": 8
+    },
+    "paired_controls": {
+      "cross_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.0234375,
+          0.01953125
+        ],
+        "mean": 0.0,
+        "n": 8
+      },
+      "month_zero vs day_zero": {
+        "ci95": [
+          0.01953125,
+          0.0625
+        ],
+        "mean": 0.04296875,
+        "n": 8
+      },
+      "month_zero vs irrelevant_zero": {
+        "ci95": [
+          0.01171875,
+          0.0625
+        ],
+        "mean": 0.03515625,
+        "n": 8
+      },
+      "month_zero vs matched_head_month_zero": {
+        "ci95": [
+          0.0078125,
+          0.0546875
+        ],
+        "mean": 0.03125,
+        "n": 8
+      },
+      "month_zero vs norm_control": {
+        "ci95": [
+          0.015625,
+          0.05859375
+        ],
+        "mean": 0.03515625,
+        "n": 8
+      },
+      "month_zero vs year_zero": {
+        "ci95": [
+          0.01171875,
+          0.04296875
+        ],
+        "mean": 0.02734375,
+        "n": 8
+      },
+      "same_format_changed_month vs cross_format_same_month": {
+        "ci95": [
+          -0.029296875,
+          0.033203125
+        ],
+        "mean": 0.001953125,
+        "n": 8
+      }
+    },
+    "same_month_margin_change": {
+      "ci95": [
+        -0.0234375,
+        0.05859375
+      ],
+      "mean": 0.01953125,
+      "n": 8
+    },
+    "selectors": [
+      "backward"
+    ],
+    "split": "heldout",
+    "suffix": 0
+  }
+]

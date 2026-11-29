@@ -1,0 +1,1539 @@
+{
+  "executed": 48,
+  "nominations": [
+    [
+      "gemma.L14.v/5311",
+      "gemma.L14.o/4779"
+    ],
+    [
+      "gemma.L15.v/4616",
+      "gemma.L15.o/4779"
+    ]
+  ],
+  "results": [
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_down/1573",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_down/1573",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          -9.956063195204479e-06,
+          1.003000338783977e-06
+        ],
+        "mean": -3.020434487410739e-06,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": [
+          9.684880379884898e-08,
+          8.956659936709531e-06
+        ],
+        "mean": 3.33312417675534e-06,
+        "n": 4
+      },
+      "conditional_signed": {
+        "ci95": [
+          -9.956063195204479e-06,
+          1.003000338783977e-06
+        ],
+        "mean": -3.020434487410739e-06,
+        "n": 4
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_down/442",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": [
+          -7.147817157887512e-07,
+          8.908235534810107e-06
+        ],
+        "mean": 2.7634342076067354e-06,
+        "n": 4
+      },
+      "supported_groups": 4,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          -8.458428624180669e-07,
+          0.0
+        ],
+        "mean": -2.819476208060223e-07,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": [
+          0.0,
+          7.568219783385341e-07
+        ],
+        "mean": 2.5227399277951134e-07,
+        "n": 4
+      },
+      "conditional_signed": {
+        "ci95": [
+          -8.458428624180669e-07,
+          0.0
+        ],
+        "mean": -2.819476208060223e-07,
+        "n": 4
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_down/442",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": [
+          -2.0199781556011196e-06,
+          7.518754643027299e-07
+        ],
+        "mean": -4.227008970994633e-07,
+        "n": 4
+      },
+      "supported_groups": 4,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_down/5223",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_down/5223",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_down/6032",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_down/6032",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_gate/1205",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_gate/1205",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_gate/4242",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_gate/4242",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          -9.260294575597072e-08,
+          3.1102400726013e-06
+        ],
+        "mean": 1.5088185634226647e-06,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": [
+          3.9309693251328745e-09,
+          1.3202882715430733e-07
+        ],
+        "mean": 6.797989823972011e-08,
+        "n": 4
+      },
+      "conditional_signed": {
+        "ci95": [
+          -9.260294575597072e-08,
+          3.1102400726013e-06
+        ],
+        "mean": 1.5088185634226647e-06,
+        "n": 4
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_gate/499",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": [
+          -1.1236182242046268e-06,
+          1.3202882715430733e-07
+        ],
+        "mean": -3.165574521199342e-07,
+        "n": 4
+      },
+      "supported_groups": 4,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          -2.0075918314432784e-06,
+          0.0
+        ],
+        "mean": -6.691972771477595e-07,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": [
+          0.0,
+          8.522171559841573e-08
+        ],
+        "mean": 2.8407238532805244e-08,
+        "n": 4
+      },
+      "conditional_signed": {
+        "ci95": [
+          -2.0075918314432784e-06,
+          0.0
+        ],
+        "mean": -6.691972771477595e-07,
+        "n": 4
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_gate/499",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": [
+          -3.1781441824680925e-07,
+          4.400195465342458e-08
+        ],
+        "mean": -9.12708211977949e-08,
+        "n": 4
+      },
+      "supported_groups": 4,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_gate/7459",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_gate/7459",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_up/242",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_up/242",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_up/3601",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_up/3601",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_up/7163",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_up/7163",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L14.mlp_up/7459",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L14.mlp_up/7459",
+      "o": "gemma.L14.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L14.v/5311"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_down/2279",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_down/2279",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_down/4015",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_down/4015",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_down/5223",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_down/5223",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_down/685",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_down/685",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_gate/1205",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_gate/1205",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_gate/3935",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_gate/3935",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_gate/4242",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_gate/4242",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_gate/6195",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_gate/6195",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_up/1006",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_up/1006",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_up/1339",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_up/1339",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_up/3668",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_up/3668",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "day_first",
+      "mlp": "gemma.L15.mlp_up/580",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 8,
+      "v": "gemma.L15.v/4616"
+    },
+    {
+      "all_signed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 4
+      },
+      "conditional_normalized": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "conditional_signed": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "format": "iso",
+      "mlp": "gemma.L15.mlp_up/580",
+      "o": "gemma.L15.o/4779",
+      "paired_normalized_minus_control": {
+        "ci95": null,
+        "mean": null,
+        "n": 0
+      },
+      "supported_groups": 0,
+      "tested_positions": 16,
+      "v": "gemma.L15.v/4616"
+    }
+  ]
+}

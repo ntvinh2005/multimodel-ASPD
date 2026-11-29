@@ -1,0 +1,51 @@
+{
+  "temporal-experiment-b-deep-month-aspd-path": {
+    "bytes": 2248739,
+    "elapsed_seconds": 229.673048957251,
+    "peak_gpu_bytes": 56390320128,
+    "peak_rss_kib": 5987940,
+    "seal": "37b9018da04b2b32bd438c102a3d5118fe16d778359a06e8f7c59cc3da02f265"
+  },
+  "temporal-experiment-b-deep-month-distractors-gemma": {
+    "bytes": 65580,
+    "elapsed_seconds": 22.359916139394045,
+    "peak_gpu_bytes": 5481955328,
+    "peak_rss_kib": 5771348,
+    "seal": "c8054d505aff636c43c1a8be87f63b5483a3c7c945bc36a0bc3e39bf1af496bd"
+  },
+  "temporal-experiment-b-deep-month-distractors-granite": {
+    "bytes": 65077,
+    "elapsed_seconds": 33.866379707003944,
+    "peak_gpu_bytes": 5131730944,
+    "peak_rss_kib": 5786208,
+    "seal": "6624275f0567f1c7546b3872aa42be3b040fc5cb8282099ec6ab8c90e3cb7057"
+  },
+  "temporal-experiment-b-deep-month-distractors-smol": {
+    "bytes": 64869,
+    "elapsed_seconds": 27.11502718401607,
+    "peak_gpu_bytes": 3680501760,
+    "peak_rss_kib": 4239224,
+    "seal": "3faadbb0b4c2ec059b5f8368689824f657e725dbcc1e7a158a9ac07ba3ce1c1e"
+  },
+  "temporal-experiment-b-deep-month-receiver-confirmation-gemma": {
+    "bytes": 2625365,
+    "elapsed_seconds": 35.49819263163954,
+    "peak_gpu_bytes": 5674893312,
+    "peak_rss_kib": 5767368,
+    "seal": "3755b500d00c4296d67b9e1bb5b9f421823eb14e1ed188592313f13f2162ef44"
+  },
+  "temporal-experiment-b-deep-month-receiver-confirmation-granite": {
+    "bytes": 1986783,
+    "elapsed_seconds": 13.048020526766777,
+    "peak_gpu_bytes": 5238685696,
+    "peak_rss_kib": 5776720,
+    "seal": "c64d7cfa7395397fb5a489c6ce000397763636ce65236c4d3ef1cce1f1997525"
+  },
+  "temporal-experiment-b-deep-month-receiver-confirmation-smol": {
+    "bytes": 1864456,
+    "elapsed_seconds": 14.927271259017289,
+    "peak_gpu_bytes": 3829399552,
+    "peak_rss_kib": 4240048,
+    "seal": "16f224a7bb378092f63d6f52c9f180a1237c155c8e5072ed985ffed0ccd47259"
+  }
+}

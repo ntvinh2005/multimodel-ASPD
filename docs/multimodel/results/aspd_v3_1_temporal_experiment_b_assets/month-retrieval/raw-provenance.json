@@ -1,0 +1,86 @@
+{
+  "temporal-experiment-b-deep-month-confirmation-gemma": {
+    "bytes": 12864547,
+    "elapsed_seconds": 42.40808757394552,
+    "peak_gpu_bytes": 5549064192,
+    "peak_rss_kib": 5769120,
+    "seal": "ae512d18a726963da5feae3782cbf2f990c0048c93c7028571e1d9ad5d5a4409"
+  },
+  "temporal-experiment-b-deep-month-confirmation-granite": {
+    "bytes": 45631453,
+    "elapsed_seconds": 92.5083426963538,
+    "peak_gpu_bytes": 5175771136,
+    "peak_rss_kib": 5780940,
+    "seal": "e1b2642554350a277350a0c376a6603effabb9dd1a65be99cf0988ab6451c6be"
+  },
+  "temporal-experiment-b-deep-month-confirmation-smol": {
+    "bytes": 28622069,
+    "elapsed_seconds": 70.28630905004684,
+    "peak_gpu_bytes": 3701473280,
+    "peak_rss_kib": 4240016,
+    "seal": "9e9c3fef1b1633beb1dfbee75adbc51aaf16c36f47fcec3f197dc6f7c3e9e0c7"
+  },
+  "temporal-experiment-b-deep-month-discovery-gemma": {
+    "bytes": 13098750,
+    "elapsed_seconds": 42.4912171009928,
+    "peak_gpu_bytes": 5658116096,
+    "peak_rss_kib": 5770908,
+    "seal": "b48dc19ea812b4552308687eb6628f52fc7dd1e6512e02cbea5bb4533703d75e"
+  },
+  "temporal-experiment-b-deep-month-discovery-granite": {
+    "bytes": 47575805,
+    "elapsed_seconds": 90.53203464858234,
+    "peak_gpu_bytes": 5314183168,
+    "peak_rss_kib": 5780644,
+    "seal": "2bfbf6c3a5baf8eef44c165dc5aa3914280a8aacd1585ee3d427a2c6d665321a"
+  },
+  "temporal-experiment-b-deep-month-discovery-smol": {
+    "bytes": 29906620,
+    "elapsed_seconds": 69.48086868412793,
+    "peak_gpu_bytes": 3781165056,
+    "peak_rss_kib": 4238556,
+    "seal": "860b3e2eccc57a810f029cfe9afec16625fc5dee950cbfb35e29cbe63956e0a8"
+  },
+  "temporal-experiment-b-deep-month-receiver-confirmation-gemma": {
+    "bytes": 2625365,
+    "elapsed_seconds": 35.49819263163954,
+    "peak_gpu_bytes": 5674893312,
+    "peak_rss_kib": 5767368,
+    "seal": "3755b500d00c4296d67b9e1bb5b9f421823eb14e1ed188592313f13f2162ef44"
+  },
+  "temporal-experiment-b-deep-month-receiver-confirmation-granite": {
+    "bytes": 1986783,
+    "elapsed_seconds": 13.048020526766777,
+    "peak_gpu_bytes": 5238685696,
+    "peak_rss_kib": 5776720,
+    "seal": "c64d7cfa7395397fb5a489c6ce000397763636ce65236c4d3ef1cce1f1997525"
+  },
+  "temporal-experiment-b-deep-month-receiver-confirmation-smol": {
+    "bytes": 1864456,
+    "elapsed_seconds": 14.927271259017289,
+    "peak_gpu_bytes": 3829399552,
+    "peak_rss_kib": 4240048,
+    "seal": "16f224a7bb378092f63d6f52c9f180a1237c155c8e5072ed985ffed0ccd47259"
+  },
+  "temporal-experiment-b-deep-month-receiver-discovery-gemma": {
+    "bytes": 2628776,
+    "elapsed_seconds": 25.36419047997333,
+    "peak_gpu_bytes": 5674893312,
+    "peak_rss_kib": 5769360,
+    "seal": "06401abae82816b008b2fec07e149e6036bd3e9a736de8dad1f25ba51f947c61"
+  },
+  "temporal-experiment-b-deep-month-receiver-discovery-granite": {
+    "bytes": 1997864,
+    "elapsed_seconds": 35.4183612089837,
+    "peak_gpu_bytes": 5236588544,
+    "peak_rss_kib": 5779912,
+    "seal": "d6fbab68e03938b679ce2a05dab92f962bc97a5456faba34dc2b4ac6dded5329"
+  },
+  "temporal-experiment-b-deep-month-receiver-discovery-smol": {
+    "bytes": 1893092,
+    "elapsed_seconds": 27.74116935802158,
+    "peak_gpu_bytes": 3829399552,
+    "peak_rss_kib": 4239804,
+    "seal": "b431bda28b2f910bca5387b92c6fd894f00e7a5f046035a3c0abcc7b4e9fd6ec"
+  }
+}

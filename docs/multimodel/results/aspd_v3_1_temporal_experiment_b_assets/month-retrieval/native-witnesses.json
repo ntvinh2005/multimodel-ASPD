@@ -1,0 +1,574 @@
+[
+  {
+    "delta_norm": 12.50810718536377,
+    "destination": "question_end",
+    "donor": "discovery/format/020/D/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      20,
+      21
+    ],
+    "example": "discovery/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 6,
+    "identity_margin": 7.9375,
+    "layer": 18,
+    "model": "gemma",
+    "patched_margin": 7.4375,
+    "query_anchor": null,
+    "receiver_index": 30,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      17
+    ],
+    "source_native_ids": [
+      5225
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 2.1194307804107666,
+    "destination": "query",
+    "donor": "discovery/format/020/D/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 35,
+    "donor_source_indices": [
+      20,
+      21
+    ],
+    "example": "discovery/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 1,
+    "identity_margin": 7.9375,
+    "layer": 22,
+    "model": "gemma",
+    "patched_margin": 6.625,
+    "query_anchor": "fa28cde09e143e771d56c4b64c351ebb556b2658593467709907bc30a619ffdd",
+    "receiver_index": 33,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      17
+    ],
+    "source_native_ids": [
+      5225
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 14.448188781738281,
+    "destination": "question_end",
+    "donor": "discovery/format/020/C/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 30,
+    "donor_source_indices": [
+      17
+    ],
+    "example": "discovery/format/020/B/-1/0",
+    "format": "iso",
+    "head": 7,
+    "identity_margin": 9.75,
+    "layer": 20,
+    "model": "gemma",
+    "patched_margin": 8.625,
+    "query_anchor": null,
+    "receiver_index": 32,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      20,
+      21
+    ],
+    "source_native_ids": [
+      235276,
+      235315
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 2.7938318252563477,
+    "destination": "query",
+    "donor": "discovery/format/020/C/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 33,
+    "donor_source_indices": [
+      17
+    ],
+    "example": "discovery/format/020/B/-1/0",
+    "format": "iso",
+    "head": 1,
+    "identity_margin": 9.75,
+    "layer": 22,
+    "model": "gemma",
+    "patched_margin": 8.125,
+    "query_anchor": "2ae714935ad8d19a3c59f0307e77df63fe132b95048746ab1df46a1c8f13d88f",
+    "receiver_index": 35,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      20,
+      21
+    ],
+    "source_native_ids": [
+      235276,
+      235315
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 16.657241821289062,
+    "destination": "query",
+    "donor": "discovery/format/020/D/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 34,
+    "donor_source_indices": [
+      19,
+      20
+    ],
+    "example": "discovery/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 2,
+    "identity_margin": 5.53125,
+    "layer": 21,
+    "model": "smol",
+    "patched_margin": 1.125,
+    "query_anchor": "fa28cde09e143e771d56c4b64c351ebb556b2658593467709907bc30a619ffdd",
+    "receiver_index": 32,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      16
+    ],
+    "source_native_ids": [
+      4448
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 13.305951118469238,
+    "destination": "query",
+    "donor": "discovery/format/020/C/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      16
+    ],
+    "example": "discovery/format/020/B/-1/0",
+    "format": "iso",
+    "head": 2,
+    "identity_margin": 4.90625,
+    "layer": 21,
+    "model": "smol",
+    "patched_margin": 1.3125,
+    "query_anchor": "2ae714935ad8d19a3c59f0307e77df63fe132b95048746ab1df46a1c8f13d88f",
+    "receiver_index": 34,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      19,
+      20
+    ],
+    "source_native_ids": [
+      32,
+      41
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 0.0,
+    "destination": "query",
+    "donor": "discovery/format/020/C/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      16
+    ],
+    "example": "discovery/format/020/B/-1/0",
+    "format": "iso",
+    "head": 7,
+    "identity_margin": 4.90625,
+    "layer": 1,
+    "model": "smol",
+    "patched_margin": 4.90625,
+    "query_anchor": "2ae714935ad8d19a3c59f0307e77df63fe132b95048746ab1df46a1c8f13d88f",
+    "receiver_index": 34,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      19,
+      20
+    ],
+    "source_native_ids": [
+      32,
+      41
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 36.729190826416016,
+    "destination": "query",
+    "donor": "discovery/format/020/D/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 34,
+    "donor_source_indices": [
+      19,
+      20
+    ],
+    "example": "discovery/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 27,
+    "identity_margin": 9.625,
+    "layer": 33,
+    "model": "granite",
+    "patched_margin": 0.125,
+    "query_anchor": "fa28cde09e143e771d56c4b64c351ebb556b2658593467709907bc30a619ffdd",
+    "receiver_index": 32,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      16
+    ],
+    "source_native_ids": [
+      33841
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 33.3939323425293,
+    "destination": "query",
+    "donor": "discovery/format/020/C/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      16
+    ],
+    "example": "discovery/format/020/B/-1/0",
+    "format": "iso",
+    "head": 27,
+    "identity_margin": 10.71875,
+    "layer": 33,
+    "model": "granite",
+    "patched_margin": 4.5625,
+    "query_anchor": "2ae714935ad8d19a3c59f0307e77df63fe132b95048746ab1df46a1c8f13d88f",
+    "receiver_index": 34,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      19,
+      20
+    ],
+    "source_native_ids": [
+      34,
+      43
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 0.03385729715228081,
+    "destination": "query",
+    "donor": "discovery/format/020/C/-1/0",
+    "donor_date": "1982-02-21",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      16
+    ],
+    "example": "discovery/format/020/B/-1/0",
+    "format": "iso",
+    "head": 5,
+    "identity_margin": 10.625,
+    "layer": 27,
+    "model": "granite",
+    "patched_margin": 10.5625,
+    "query_anchor": "2ae714935ad8d19a3c59f0307e77df63fe132b95048746ab1df46a1c8f13d88f",
+    "receiver_index": 34,
+    "recipient_date": "1982-09-21",
+    "source_indices": [
+      19,
+      20
+    ],
+    "source_native_ids": [
+      34,
+      43
+    ],
+    "split": "discovery"
+  },
+  {
+    "delta_norm": 2.094377040863037,
+    "destination": "question_end",
+    "donor": "heldout/format/020/D/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      19,
+      20
+    ],
+    "example": "heldout/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 6,
+    "identity_margin": 8.0,
+    "layer": 18,
+    "model": "gemma",
+    "patched_margin": 8.0,
+    "query_anchor": null,
+    "receiver_index": 30,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      16
+    ],
+    "source_native_ids": [
+      4456
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 1.1030532121658325,
+    "destination": "query",
+    "donor": "heldout/format/020/D/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 35,
+    "donor_source_indices": [
+      19,
+      20
+    ],
+    "example": "heldout/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 1,
+    "identity_margin": 8.0,
+    "layer": 22,
+    "model": "gemma",
+    "patched_margin": 6.6875,
+    "query_anchor": "3823cb95c1ffbf110047f384214c7c35e9ea7e38aef15589539ee46a1abdcd76",
+    "receiver_index": 33,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      16
+    ],
+    "source_native_ids": [
+      4456
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 7.645437717437744,
+    "destination": "question_end",
+    "donor": "heldout/format/020/C/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 30,
+    "donor_source_indices": [
+      16
+    ],
+    "example": "heldout/format/020/B/-1/0",
+    "format": "iso",
+    "head": 7,
+    "identity_margin": 8.9375,
+    "layer": 20,
+    "model": "gemma",
+    "patched_margin": 8.8125,
+    "query_anchor": null,
+    "receiver_index": 32,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      19,
+      20
+    ],
+    "source_native_ids": [
+      235276,
+      235318
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 1.6276583671569824,
+    "destination": "query",
+    "donor": "heldout/format/020/C/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 33,
+    "donor_source_indices": [
+      16
+    ],
+    "example": "heldout/format/020/B/-1/0",
+    "format": "iso",
+    "head": 1,
+    "identity_margin": 8.9375,
+    "layer": 22,
+    "model": "gemma",
+    "patched_margin": 7.3125,
+    "query_anchor": "d511081f823f7159f698cfab87beb70507288ea46b13f4b6dcd90feb8aeecd9a",
+    "receiver_index": 35,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      19,
+      20
+    ],
+    "source_native_ids": [
+      235276,
+      235318
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 11.528037071228027,
+    "destination": "query",
+    "donor": "heldout/format/020/D/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 34,
+    "donor_source_indices": [
+      18,
+      19
+    ],
+    "example": "heldout/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 2,
+    "identity_margin": 6.1875,
+    "layer": 21,
+    "model": "smol",
+    "patched_margin": 3.3125,
+    "query_anchor": "3823cb95c1ffbf110047f384214c7c35e9ea7e38aef15589539ee46a1abdcd76",
+    "receiver_index": 32,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      15
+    ],
+    "source_native_ids": [
+      4019
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 15.224875450134277,
+    "destination": "query",
+    "donor": "heldout/format/020/C/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      15
+    ],
+    "example": "heldout/format/020/B/-1/0",
+    "format": "iso",
+    "head": 2,
+    "identity_margin": 6.53125,
+    "layer": 21,
+    "model": "smol",
+    "patched_margin": 2.6875,
+    "query_anchor": "d511081f823f7159f698cfab87beb70507288ea46b13f4b6dcd90feb8aeecd9a",
+    "receiver_index": 34,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      18,
+      19
+    ],
+    "source_native_ids": [
+      32,
+      38
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 0.0,
+    "destination": "query",
+    "donor": "heldout/format/020/C/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      15
+    ],
+    "example": "heldout/format/020/B/-1/0",
+    "format": "iso",
+    "head": 7,
+    "identity_margin": 6.53125,
+    "layer": 1,
+    "model": "smol",
+    "patched_margin": 6.53125,
+    "query_anchor": "d511081f823f7159f698cfab87beb70507288ea46b13f4b6dcd90feb8aeecd9a",
+    "receiver_index": 34,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      18,
+      19
+    ],
+    "source_native_ids": [
+      32,
+      38
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 25.01498031616211,
+    "destination": "query",
+    "donor": "heldout/format/020/D/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 34,
+    "donor_source_indices": [
+      18,
+      19
+    ],
+    "example": "heldout/format/020/A/-1/0",
+    "format": "day_first",
+    "head": 27,
+    "identity_margin": 8.0625,
+    "layer": 33,
+    "model": "granite",
+    "patched_margin": 3.0,
+    "query_anchor": "3823cb95c1ffbf110047f384214c7c35e9ea7e38aef15589539ee46a1abdcd76",
+    "receiver_index": 32,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      15
+    ],
+    "source_native_ids": [
+      30422
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 25.011547088623047,
+    "destination": "query",
+    "donor": "heldout/format/020/C/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      15
+    ],
+    "example": "heldout/format/020/B/-1/0",
+    "format": "iso",
+    "head": 27,
+    "identity_margin": 9.25,
+    "layer": 33,
+    "model": "granite",
+    "patched_margin": 3.375,
+    "query_anchor": "d511081f823f7159f698cfab87beb70507288ea46b13f4b6dcd90feb8aeecd9a",
+    "receiver_index": 34,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      18,
+      19
+    ],
+    "source_native_ids": [
+      34,
+      40
+    ],
+    "split": "heldout"
+  },
+  {
+    "delta_norm": 0.014990437775850296,
+    "destination": "query",
+    "donor": "heldout/format/020/C/-1/0",
+    "donor_date": "2055-04-16",
+    "donor_receiver_index": 32,
+    "donor_source_indices": [
+      15
+    ],
+    "example": "heldout/format/020/B/-1/0",
+    "format": "iso",
+    "head": 5,
+    "identity_margin": 9.3125,
+    "layer": 27,
+    "model": "granite",
+    "patched_margin": 9.3125,
+    "query_anchor": "d511081f823f7159f698cfab87beb70507288ea46b13f4b6dcd90feb8aeecd9a",
+    "receiver_index": 34,
+    "recipient_date": "2055-06-16",
+    "source_indices": [
+      18,
+      19
+    ],
+    "source_native_ids": [
+      34,
+      40
+    ],
+    "split": "heldout"
+  }
+]

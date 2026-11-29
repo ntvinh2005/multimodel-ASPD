@@ -1,0 +1,245 @@
+{
+  "clusters": [
+    {
+      "discovery_diameter": 0.004689494660972328,
+      "heldout_independent_groups": {
+        "gemma.L10.o/4779": 8,
+        "gemma.L10.q/5987": 8,
+        "gemma.L15.o/4779": 8,
+        "granite.L16.o/4779": 8,
+        "granite.L21.o/1309": 8,
+        "smol.L09.k/6728": 8,
+        "smol.L09.v/6728": 8,
+        "smol.L12.mlp_up/442": 8,
+        "smol.L12.o/4779": 8
+      },
+      "members": [
+        "gemma.L10.o/4779",
+        "gemma.L10.q/5987",
+        "gemma.L15.o/4779",
+        "granite.L16.o/4779",
+        "granite.L21.o/1309",
+        "smol.L09.k/6728",
+        "smol.L09.v/6728",
+        "smol.L12.mlp_up/442",
+        "smol.L12.o/4779"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L10.v/4456": 8
+      },
+      "members": [
+        "gemma.L10.v/4456"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L12.k/4312": 8
+      },
+      "members": [
+        "gemma.L12.k/4312"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L12.o/6608": 8
+      },
+      "members": [
+        "gemma.L12.o/6608"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L13.k/1386": 8
+      },
+      "members": [
+        "gemma.L13.k/1386"
+      ]
+    },
+    {
+      "discovery_diameter": 0.008674502119567416,
+      "heldout_independent_groups": {
+        "gemma.L13.mlp_down/1657": 8,
+        "gemma.L15.v/6981": 8,
+        "smol.L08.mlp_down/1657": 8,
+        "smol.L08.mlp_gate/1657": 8,
+        "smol.L08.mlp_up/1657": 8
+      },
+      "members": [
+        "gemma.L13.mlp_down/1657",
+        "gemma.L15.v/6981",
+        "smol.L08.mlp_down/1657",
+        "smol.L08.mlp_gate/1657",
+        "smol.L08.mlp_up/1657"
+      ]
+    },
+    {
+      "discovery_diameter": 0.007186791029364929,
+      "heldout_independent_groups": {
+        "gemma.L14.o/4779": 8,
+        "smol.L13.o/4779": 8
+      },
+      "members": [
+        "gemma.L14.o/4779",
+        "smol.L13.o/4779"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L14.v/5311": 8
+      },
+      "members": [
+        "gemma.L14.v/5311"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L15.v/4616": 7
+      },
+      "members": [
+        "gemma.L15.v/4616"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "gemma.L16.k/4312": 8
+      },
+      "members": [
+        "gemma.L16.k/4312"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "granite.L16.mlp_down/6608": 8
+      },
+      "members": [
+        "granite.L16.mlp_down/6608"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "granite.L16.v/4461": 8
+      },
+      "members": [
+        "granite.L16.v/4461"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "granite.L17.k/4312": 8
+      },
+      "members": [
+        "granite.L17.k/4312"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0005823473442122582,
+      "heldout_independent_groups": {
+        "granite.L18.k/4312": 8,
+        "smol.L12.k/4312": 8,
+        "smol.L15.k/4312": 8
+      },
+      "members": [
+        "granite.L18.k/4312",
+        "smol.L12.k/4312",
+        "smol.L15.k/4312"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "granite.L21.o/7994": 8
+      },
+      "members": [
+        "granite.L21.o/7994"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "granite.L21.v/7181": 8
+      },
+      "members": [
+        "granite.L21.v/7181"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "smol.L12.v/5079": 8
+      },
+      "members": [
+        "smol.L12.v/5079"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "smol.L13.mlp_down/3905": 8
+      },
+      "members": [
+        "smol.L13.mlp_down/3905"
+      ]
+    },
+    {
+      "discovery_diameter": 0.0,
+      "heldout_independent_groups": {
+        "smol.L13.v/5079": 8
+      },
+      "members": [
+        "smol.L13.v/5079"
+      ]
+    }
+  ],
+  "excluded_discovery_coverage": [],
+  "heldout_catalog_qualified": false,
+  "included": [
+    "gemma.L10.o/4779",
+    "gemma.L10.q/5987",
+    "gemma.L10.v/4456",
+    "gemma.L12.k/4312",
+    "gemma.L12.o/6608",
+    "gemma.L13.k/1386",
+    "gemma.L13.mlp_down/1657",
+    "gemma.L14.o/4779",
+    "gemma.L14.v/5311",
+    "gemma.L15.o/4779",
+    "gemma.L15.v/4616",
+    "gemma.L15.v/6981",
+    "gemma.L16.k/4312",
+    "granite.L16.mlp_down/6608",
+    "granite.L16.o/4779",
+    "granite.L16.v/4461",
+    "granite.L17.k/4312",
+    "granite.L18.k/4312",
+    "granite.L21.o/1309",
+    "granite.L21.o/7994",
+    "granite.L21.v/7181",
+    "smol.L08.mlp_down/1657",
+    "smol.L08.mlp_gate/1657",
+    "smol.L08.mlp_up/1657",
+    "smol.L09.k/6728",
+    "smol.L09.v/6728",
+    "smol.L12.k/4312",
+    "smol.L12.mlp_up/442",
+    "smol.L12.o/4779",
+    "smol.L12.v/5079",
+    "smol.L13.mlp_down/3905",
+    "smol.L13.o/4779",
+    "smol.L13.v/5079",
+    "smol.L15.k/4312"
+  ],
+  "support": 8,
+  "threshold": 0.012002102680746701
+}

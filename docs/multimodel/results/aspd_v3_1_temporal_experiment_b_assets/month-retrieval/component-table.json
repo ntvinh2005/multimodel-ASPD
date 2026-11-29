@@ -1,0 +1,6722 @@
+[
+  {
+    "beta": 0.1080793055735439,
+    "gate": "pre/4183",
+    "id": "gemma.L09.k/4183",
+    "layer": 9,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.13229100842977,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08666906142076887,
+    "gate": "pre/6806",
+    "id": "gemma.L09.k/6806",
+    "layer": 9,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.13229100842977,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1114457010125945,
+    "gate": "pre/6902",
+    "id": "gemma.L09.k/6902",
+    "layer": 9,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.13229100842977,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15356423926177531,
+    "gate": "pre/7181",
+    "id": "gemma.L09.k/7181",
+    "layer": 9,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.13229100842977,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14532733728951383,
+    "gate": "mid/2204",
+    "id": "gemma.L09.mlp_down/2204",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 2.0778551678314545,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.25512814158290015,
+    "gate": "mid/2488",
+    "id": "gemma.L09.mlp_down/2488",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 2.0778551678314545,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.45313606319391025,
+    "gate": "mid/6032",
+    "id": "gemma.L09.mlp_down/6032",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 2.0778551678314545,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10929919595825065,
+    "gate": "mid/7419",
+    "id": "gemma.L09.mlp_down/7419",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 2.0778551678314545,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14275752697481586,
+    "gate": "mid/2204",
+    "id": "gemma.L09.mlp_gate/2204",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 33.55606569746432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10950158658236663,
+    "gate": "mid/3396",
+    "id": "gemma.L09.mlp_gate/3396",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 33.55606569746432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.30791411228859733,
+    "gate": "mid/3637",
+    "id": "gemma.L09.mlp_gate/3637",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 33.55606569746432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09332655223141853,
+    "gate": "mid/7428",
+    "id": "gemma.L09.mlp_gate/7428",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 33.55606569746432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20732285160249803,
+    "gate": "mid/442",
+    "id": "gemma.L09.mlp_up/442",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 30.504024985719376,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10765613029281253,
+    "gate": "mid/2342",
+    "id": "gemma.L09.mlp_up/2342",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 30.504024985719376,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14466184769392648,
+    "gate": "mid/2643",
+    "id": "gemma.L09.mlp_up/2643",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 30.504024985719376,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.08333017704215481,
+    "gate": "mid/7428",
+    "id": "gemma.L09.mlp_up/7428",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 30.504024985719376,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10516025490953126,
+    "gate": "mid/2498",
+    "id": "gemma.L09.o/2498",
+    "layer": 9,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.843207792500221,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10357754515715603,
+    "gate": "mid/4389",
+    "id": "gemma.L09.o/4389",
+    "layer": 9,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.843207792500221,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1265061135240243,
+    "gate": "mid/4550",
+    "id": "gemma.L09.o/4550",
+    "layer": 9,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.843207792500221,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07897777736057061,
+    "gate": "mid/7800",
+    "id": "gemma.L09.o/7800",
+    "layer": 9,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.843207792500221,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10348462190136919,
+    "gate": "pre/4183",
+    "id": "gemma.L09.q/4183",
+    "layer": 9,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 40.54549355559441,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1750372768068514,
+    "gate": "pre/6728",
+    "id": "gemma.L09.q/6728",
+    "layer": 9,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 40.54549355559441,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12654674126473273,
+    "gate": "pre/6902",
+    "id": "gemma.L09.q/6902",
+    "layer": 9,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 40.54549355559441,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14543642162600312,
+    "gate": "pre/7181",
+    "id": "gemma.L09.q/7181",
+    "layer": 9,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 40.54549355559441,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.11189253789584014,
+    "gate": "pre/4183",
+    "id": "gemma.L09.v/4183",
+    "layer": 9,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.196178373811936,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07754876715299669,
+    "gate": "pre/5079",
+    "id": "gemma.L09.v/5079",
+    "layer": 9,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.196178373811936,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.08634418922637267,
+    "gate": "pre/6806",
+    "id": "gemma.L09.v/6806",
+    "layer": 9,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.196178373811936,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15405797587182168,
+    "gate": "pre/7181",
+    "id": "gemma.L09.v/7181",
+    "layer": 9,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.196178373811936,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14230323684326815,
+    "gate": "pre/30",
+    "id": "gemma.L10.k/30",
+    "layer": 10,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.02835387954257,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3584020580281731,
+    "gate": "pre/4368",
+    "id": "gemma.L10.k/4368",
+    "layer": 10,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.02835387954257,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12074763722409364,
+    "gate": "pre/6399",
+    "id": "gemma.L10.k/6399",
+    "layer": 10,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.02835387954257,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3372888211320571,
+    "gate": "pre/7047",
+    "id": "gemma.L10.k/7047",
+    "layer": 10,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.02835387954257,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.2022592279942758,
+    "gate": "mid/2488",
+    "id": "gemma.L10.mlp_down/2488",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6426345952028614,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10448970674508627,
+    "gate": "mid/4389",
+    "id": "gemma.L10.mlp_down/4389",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6426345952028614,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10327898816217902,
+    "gate": "mid/4974",
+    "id": "gemma.L10.mlp_down/4974",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6426345952028614,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3896028652467348,
+    "gate": "mid/6032",
+    "id": "gemma.L10.mlp_down/6032",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6426345952028614,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12519744728077595,
+    "gate": "mid/4550",
+    "id": "gemma.L10.mlp_gate/4550",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.566455131575417,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10822968294197602,
+    "gate": "mid/4974",
+    "id": "gemma.L10.mlp_gate/4974",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.566455131575417,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10193532022069393,
+    "gate": "mid/6449",
+    "id": "gemma.L10.mlp_gate/6449",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.566455131575417,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08951397509200681,
+    "gate": "mid/7945",
+    "id": "gemma.L10.mlp_gate/7945",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.566455131575417,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09346572516037727,
+    "gate": "mid/258",
+    "id": "gemma.L10.mlp_up/258",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.112406437041155,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1099019280890811,
+    "gate": "mid/4974",
+    "id": "gemma.L10.mlp_up/4974",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.112406437041155,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08255116290404035,
+    "gate": "mid/7573",
+    "id": "gemma.L10.mlp_up/7573",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.112406437041155,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08003338083015284,
+    "gate": "mid/7594",
+    "id": "gemma.L10.mlp_up/7594",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.112406437041155,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09711880686695895,
+    "gate": "mid/685",
+    "id": "gemma.L10.o/685",
+    "layer": 10,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 9.137874883308895,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18965233359895844,
+    "gate": "mid/4779",
+    "id": "gemma.L10.o/4779",
+    "layer": 10,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 9.137874883308895,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18317058210913176,
+    "gate": "mid/6390",
+    "id": "gemma.L10.o/6390",
+    "layer": 10,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 9.137874883308895,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10257529384473821,
+    "gate": "mid/7573",
+    "id": "gemma.L10.o/7573",
+    "layer": 10,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 9.137874883308895,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3629285107200379,
+    "gate": "pre/4368",
+    "id": "gemma.L10.q/4368",
+    "layer": 10,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.4788726464241,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.7659989228217228,
+    "gate": "pre/5987",
+    "id": "gemma.L10.q/5987",
+    "layer": 10,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.4788726464241,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2998747783703166,
+    "gate": "pre/7047",
+    "id": "gemma.L10.q/7047",
+    "layer": 10,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.4788726464241,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08442835206046177,
+    "gate": "pre/7076",
+    "id": "gemma.L10.q/7076",
+    "layer": 10,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.4788726464241,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12602329463069056,
+    "gate": "pre/321",
+    "id": "gemma.L10.v/321",
+    "layer": 10,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 25.765229627373802,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18401714836527217,
+    "gate": "pre/4456",
+    "id": "gemma.L10.v/4456",
+    "layer": 10,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 25.765229627373802,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.18230963700570127,
+    "gate": "pre/4996",
+    "id": "gemma.L10.v/4996",
+    "layer": 10,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 25.765229627373802,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11323197307174525,
+    "gate": "pre/8025",
+    "id": "gemma.L10.v/8025",
+    "layer": 10,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 25.765229627373802,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.11862545956224788,
+    "gate": "pre/1845",
+    "id": "gemma.L11.k/1845",
+    "layer": 11,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.475532205270284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11578019403071768,
+    "gate": "pre/3106",
+    "id": "gemma.L11.k/3106",
+    "layer": 11,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.475532205270284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11858325330098238,
+    "gate": "pre/3830",
+    "id": "gemma.L11.k/3830",
+    "layer": 11,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.475532205270284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08484711252955529,
+    "gate": "pre/5341",
+    "id": "gemma.L11.k/5341",
+    "layer": 11,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 32.475532205270284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12950834277780648,
+    "gate": "mid/632",
+    "id": "gemma.L11.mlp_down/632",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6130068112399707,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.14506941486720096,
+    "gate": "mid/2204",
+    "id": "gemma.L11.mlp_down/2204",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6130068112399707,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.20736340934262884,
+    "gate": "mid/2488",
+    "id": "gemma.L11.mlp_down/2488",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6130068112399707,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.21872553590695407,
+    "gate": "mid/4015",
+    "id": "gemma.L11.mlp_down/4015",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.6130068112399707,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10720050881216915,
+    "gate": "mid/2342",
+    "id": "gemma.L11.mlp_gate/2342",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.859190860013847,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08567008613205987,
+    "gate": "mid/2837",
+    "id": "gemma.L11.mlp_gate/2837",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.859190860013847,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08146893510165455,
+    "gate": "mid/7594",
+    "id": "gemma.L11.mlp_gate/7594",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.859190860013847,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08634340997334779,
+    "gate": "mid/7945",
+    "id": "gemma.L11.mlp_gate/7945",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 29.859190860013847,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09057378553166391,
+    "gate": "mid/554",
+    "id": "gemma.L11.mlp_up/554",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.147553094796827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11000685360725382,
+    "gate": "mid/3906",
+    "id": "gemma.L11.mlp_up/3906",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.147553094796827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13933254999680034,
+    "gate": "mid/6625",
+    "id": "gemma.L11.mlp_up/6625",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.147553094796827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08091450178314646,
+    "gate": "mid/7594",
+    "id": "gemma.L11.mlp_up/7594",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 27.147553094796827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14895416199781336,
+    "gate": "mid/555",
+    "id": "gemma.L11.o/555",
+    "layer": 11,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 7.231990785792026,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07011201854942624,
+    "gate": "mid/1766",
+    "id": "gemma.L11.o/1766",
+    "layer": 11,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 7.231990785792026,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.38304209818971,
+    "gate": "mid/2912",
+    "id": "gemma.L11.o/2912",
+    "layer": 11,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 7.231990785792026,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08070874881875575,
+    "gate": "mid/5019",
+    "id": "gemma.L11.o/5019",
+    "layer": 11,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 7.231990785792026,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12984741119731327,
+    "gate": "pre/1845",
+    "id": "gemma.L11.q/1845",
+    "layer": 11,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.450414738794905,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14985936705840083,
+    "gate": "pre/2697",
+    "id": "gemma.L11.q/2697",
+    "layer": 11,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.450414738794905,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.10426002501570548,
+    "gate": "pre/6098",
+    "id": "gemma.L11.q/6098",
+    "layer": 11,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.450414738794905,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0906497278171271,
+    "gate": "pre/7076",
+    "id": "gemma.L11.q/7076",
+    "layer": 11,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.450414738794905,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11228238482528372,
+    "gate": "pre/321",
+    "id": "gemma.L11.v/321",
+    "layer": 11,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.315235959099475,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.21076167617727007,
+    "gate": "pre/4828",
+    "id": "gemma.L11.v/4828",
+    "layer": 11,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.315235959099475,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1370468886924949,
+    "gate": "pre/6432",
+    "id": "gemma.L11.v/6432",
+    "layer": 11,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.315235959099475,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.13345548091584802,
+    "gate": "pre/7037",
+    "id": "gemma.L11.v/7037",
+    "layer": 11,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.315235959099475,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.08829958952698876,
+    "gate": "pre/3159",
+    "id": "gemma.L12.k/3159",
+    "layer": 12,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.31266874516628,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.24747763999901232,
+    "gate": "pre/4312",
+    "id": "gemma.L12.k/4312",
+    "layer": 12,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.31266874516628,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0992288873538714,
+    "gate": "pre/5443",
+    "id": "gemma.L12.k/5443",
+    "layer": 12,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.31266874516628,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09954752693190157,
+    "gate": "pre/5589",
+    "id": "gemma.L12.k/5589",
+    "layer": 12,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 33.31266874516628,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2268222009979831,
+    "gate": "mid/442",
+    "id": "gemma.L12.mlp_down/442",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2936839616395404,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12095113762905489,
+    "gate": "mid/632",
+    "id": "gemma.L12.mlp_down/632",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2936839616395404,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2494969251155087,
+    "gate": "mid/1657",
+    "id": "gemma.L12.mlp_down/1657",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2936839616395404,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3628466868783569,
+    "gate": "mid/2912",
+    "id": "gemma.L12.mlp_down/2912",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2936839616395404,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09281843217513341,
+    "gate": "mid/397",
+    "id": "gemma.L12.mlp_gate/397",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.663723335654524,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0842931035089272,
+    "gate": "mid/2837",
+    "id": "gemma.L12.mlp_gate/2837",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.663723335654524,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08163985176819041,
+    "gate": "mid/7173",
+    "id": "gemma.L12.mlp_gate/7173",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.663723335654524,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08240039256696252,
+    "gate": "mid/7945",
+    "id": "gemma.L12.mlp_gate/7945",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.663723335654524,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0889966846629544,
+    "gate": "mid/4852",
+    "id": "gemma.L12.mlp_up/4852",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.838461515918283,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10678560820326694,
+    "gate": "mid/4882",
+    "id": "gemma.L12.mlp_up/4882",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.838461515918283,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.08302937960811939,
+    "gate": "mid/6256",
+    "id": "gemma.L12.mlp_up/6256",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.838461515918283,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1289820329053604,
+    "gate": "mid/6625",
+    "id": "gemma.L12.mlp_up/6625",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.838461515918283,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0949637819188308,
+    "gate": "mid/258",
+    "id": "gemma.L12.o/258",
+    "layer": 12,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.149587280086829,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12412340813173783,
+    "gate": "mid/2498",
+    "id": "gemma.L12.o/2498",
+    "layer": 12,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.149587280086829,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.4170006163920636,
+    "gate": "mid/6608",
+    "id": "gemma.L12.o/6608",
+    "layer": 12,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.149587280086829,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09008142614853416,
+    "gate": "mid/7573",
+    "id": "gemma.L12.o/7573",
+    "layer": 12,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 8.149587280086829,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11146070062938099,
+    "gate": "pre/750",
+    "id": "gemma.L12.q/750",
+    "layer": 12,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.81004841823211,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09604721151688737,
+    "gate": "pre/1278",
+    "id": "gemma.L12.q/1278",
+    "layer": 12,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.81004841823211,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15153833844427536,
+    "gate": "pre/2697",
+    "id": "gemma.L12.q/2697",
+    "layer": 12,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.81004841823211,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10048419424687295,
+    "gate": "pre/7954",
+    "id": "gemma.L12.q/7954",
+    "layer": 12,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 39.81004841823211,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.18950009697428105,
+    "gate": "pre/365",
+    "id": "gemma.L12.v/365",
+    "layer": 12,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.680944246537667,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09727879906119265,
+    "gate": "pre/1278",
+    "id": "gemma.L12.v/1278",
+    "layer": 12,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.680944246537667,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1425904457177757,
+    "gate": "pre/6432",
+    "id": "gemma.L12.v/6432",
+    "layer": 12,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.680944246537667,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10038435129583938,
+    "gate": "pre/7954",
+    "id": "gemma.L12.v/7954",
+    "layer": 12,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.680944246537667,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16790484787886345,
+    "gate": "pre/1386",
+    "id": "gemma.L13.k/1386",
+    "layer": 13,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 29.72021314654601,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07608210137400248,
+    "gate": "pre/3007",
+    "id": "gemma.L13.k/3007",
+    "layer": 13,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 29.72021314654601,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11449945544131473,
+    "gate": "pre/3591",
+    "id": "gemma.L13.k/3591",
+    "layer": 13,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 29.72021314654601,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18373839854793866,
+    "gate": "pre/4456",
+    "id": "gemma.L13.k/4456",
+    "layer": 13,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 29.72021314654601,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3702132466675006,
+    "gate": "mid/1657",
+    "id": "gemma.L13.mlp_down/1657",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2588313510335298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20619666802047082,
+    "gate": "mid/2279",
+    "id": "gemma.L13.mlp_down/2279",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2588313510335298,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.31257652822918014,
+    "gate": "mid/3637",
+    "id": "gemma.L13.mlp_down/3637",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2588313510335298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2249186376347888,
+    "gate": "mid/3905",
+    "id": "gemma.L13.mlp_down/3905",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2588313510335298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09245171345898351,
+    "gate": "mid/397",
+    "id": "gemma.L13.mlp_gate/397",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.552260512885134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07531665800081667,
+    "gate": "mid/499",
+    "id": "gemma.L13.mlp_gate/499",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.552260512885134,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09162180838545746,
+    "gate": "mid/1071",
+    "id": "gemma.L13.mlp_gate/1071",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.552260512885134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10768970946483748,
+    "gate": "mid/1728",
+    "id": "gemma.L13.mlp_gate/1728",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 25.552260512885134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09956393849497241,
+    "gate": "mid/698",
+    "id": "gemma.L13.mlp_up/698",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.437498514417843,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11237938022039298,
+    "gate": "mid/3601",
+    "id": "gemma.L13.mlp_up/3601",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.437498514417843,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1618667937997033,
+    "gate": "mid/6456",
+    "id": "gemma.L13.mlp_up/6456",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.437498514417843,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1429065157797387,
+    "gate": "mid/7600",
+    "id": "gemma.L13.mlp_up/7600",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 23.437498514417843,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09453459739586684,
+    "gate": "mid/685",
+    "id": "gemma.L13.o/685",
+    "layer": 13,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.9954051088971605,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10900627239099686,
+    "gate": "mid/3758",
+    "id": "gemma.L13.o/3758",
+    "layer": 13,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.9954051088971605,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1519789508612071,
+    "gate": "mid/6390",
+    "id": "gemma.L13.o/6390",
+    "layer": 13,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.9954051088971605,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1072989144611635,
+    "gate": "mid/7419",
+    "id": "gemma.L13.o/7419",
+    "layer": 13,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.9954051088971605,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14293671821274506,
+    "gate": "pre/30",
+    "id": "gemma.L13.q/30",
+    "layer": 13,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 37.13114542998967,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15574316357027226,
+    "gate": "pre/2697",
+    "id": "gemma.L13.q/2697",
+    "layer": 13,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 37.13114542998967,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13978272556011692,
+    "gate": "pre/6432",
+    "id": "gemma.L13.q/6432",
+    "layer": 13,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 37.13114542998967,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1007577129776092,
+    "gate": "pre/7954",
+    "id": "gemma.L13.q/7954",
+    "layer": 13,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 37.13114542998967,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11579740164348705,
+    "gate": "pre/2664",
+    "id": "gemma.L13.v/2664",
+    "layer": 13,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 22.09384397261827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.17430929202090578,
+    "gate": "pre/4456",
+    "id": "gemma.L13.v/4456",
+    "layer": 13,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 22.09384397261827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1670306096747983,
+    "gate": "pre/4828",
+    "id": "gemma.L13.v/4828",
+    "layer": 13,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 22.09384397261827,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.16181749406140353,
+    "gate": "pre/7037",
+    "id": "gemma.L13.v/7037",
+    "layer": 13,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 22.09384397261827,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.28916053437080597,
+    "gate": "pre/1529",
+    "id": "gemma.L14.k/1529",
+    "layer": 14,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 34.83247457000669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.24094136096745372,
+    "gate": "pre/4312",
+    "id": "gemma.L14.k/4312",
+    "layer": 14,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 34.83247457000669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1747718193756668,
+    "gate": "pre/4996",
+    "id": "gemma.L14.k/4996",
+    "layer": 14,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 34.83247457000669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09946842674605931,
+    "gate": "pre/7399",
+    "id": "gemma.L14.k/7399",
+    "layer": 14,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 34.83247457000669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22206491251972932,
+    "gate": "mid/442",
+    "id": "gemma.L14.mlp_down/442",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.1176245355067498,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.21326269072397522,
+    "gate": "mid/1573",
+    "id": "gemma.L14.mlp_down/1573",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.1176245355067498,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.28453034666609306,
+    "gate": "mid/5223",
+    "id": "gemma.L14.mlp_down/5223",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.1176245355067498,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.37116476271556853,
+    "gate": "mid/6032",
+    "id": "gemma.L14.mlp_down/6032",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.1176245355067498,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07927577383693601,
+    "gate": "mid/499",
+    "id": "gemma.L14.mlp_gate/499",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 23.55728017614092,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1260725421815808,
+    "gate": "mid/1205",
+    "id": "gemma.L14.mlp_gate/1205",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 23.55728017614092,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.29904353741217043,
+    "gate": "mid/4242",
+    "id": "gemma.L14.mlp_gate/4242",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 23.55728017614092,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.0844204284048512,
+    "gate": "mid/7459",
+    "id": "gemma.L14.mlp_gate/7459",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 23.55728017614092,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09254176668185214,
+    "gate": "mid/242",
+    "id": "gemma.L14.mlp_up/242",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 21.74265619442112,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1104481738346804,
+    "gate": "mid/3601",
+    "id": "gemma.L14.mlp_up/3601",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 21.74265619442112,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0939069029260723,
+    "gate": "mid/7163",
+    "id": "gemma.L14.mlp_up/7163",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 21.74265619442112,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08544452906869808,
+    "gate": "mid/7459",
+    "id": "gemma.L14.mlp_up/7459",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 21.74265619442112,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.274997719500537,
+    "gate": "mid/2279",
+    "id": "gemma.L14.o/2279",
+    "layer": 14,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.321287955484049,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1046611958170018,
+    "gate": "mid/2498",
+    "id": "gemma.L14.o/2498",
+    "layer": 14,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.321287955484049,
+    "write_norm": 0.9999998807907104
+  },
+  {
+    "beta": 0.18668039380393261,
+    "gate": "mid/4779",
+    "id": "gemma.L14.o/4779",
+    "layer": 14,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.321287955484049,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10381997692727497,
+    "gate": "mid/7419",
+    "id": "gemma.L14.o/7419",
+    "layer": 14,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.321287955484049,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09244733690453318,
+    "gate": "pre/1932",
+    "id": "gemma.L14.q/1932",
+    "layer": 14,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 41.93971281115757,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08000322851919428,
+    "gate": "pre/3556",
+    "id": "gemma.L14.q/3556",
+    "layer": 14,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 41.93971281115757,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.10030789003831937,
+    "gate": "pre/6727",
+    "id": "gemma.L14.q/6727",
+    "layer": 14,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 41.93971281115757,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.23714572194681507,
+    "gate": "pre/7119",
+    "id": "gemma.L14.q/7119",
+    "layer": 14,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 41.93971281115757,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13666303552317963,
+    "gate": "pre/1820",
+    "id": "gemma.L14.v/1820",
+    "layer": 14,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.207033152102674,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07609808157278433,
+    "gate": "pre/5079",
+    "id": "gemma.L14.v/5079",
+    "layer": 14,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.207033152102674,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07090393813736202,
+    "gate": "pre/5311",
+    "id": "gemma.L14.v/5311",
+    "layer": 14,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.207033152102674,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.09937083925980666,
+    "gate": "pre/6190",
+    "id": "gemma.L14.v/6190",
+    "layer": 14,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 26.207033152102674,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.30641345432972344,
+    "gate": "pre/1319",
+    "id": "gemma.L15.k/1319",
+    "layer": 15,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 30.657270358929402,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.17219031751819744,
+    "gate": "pre/2308",
+    "id": "gemma.L15.k/2308",
+    "layer": 15,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 30.657270358929402,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10864040997624075,
+    "gate": "pre/3591",
+    "id": "gemma.L15.k/3591",
+    "layer": 15,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 30.657270358929402,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3974199463171088,
+    "gate": "pre/6803",
+    "id": "gemma.L15.k/6803",
+    "layer": 15,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 30.657270358929402,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.11504909633378549,
+    "gate": "mid/685",
+    "id": "gemma.L15.mlp_down/685",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2445777968519567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20888407549614585,
+    "gate": "mid/2279",
+    "id": "gemma.L15.mlp_down/2279",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2445777968519567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2184233915110099,
+    "gate": "mid/4015",
+    "id": "gemma.L15.mlp_down/4015",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2445777968519567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2492169367890191,
+    "gate": "mid/5223",
+    "id": "gemma.L15.mlp_down/5223",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.2445777968519567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12890455883635749,
+    "gate": "mid/1205",
+    "id": "gemma.L15.mlp_gate/1205",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 24.8537135104318,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08927663439929387,
+    "gate": "mid/3935",
+    "id": "gemma.L15.mlp_gate/3935",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 24.8537135104318,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3129046332603101,
+    "gate": "mid/4242",
+    "id": "gemma.L15.mlp_gate/4242",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 24.8537135104318,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.45192129815355075,
+    "gate": "mid/6195",
+    "id": "gemma.L15.mlp_gate/6195",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 24.8537135104318,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09519855158323547,
+    "gate": "mid/580",
+    "id": "gemma.L15.mlp_up/580",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 22.417680120857078,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.0870251894572081,
+    "gate": "mid/1006",
+    "id": "gemma.L15.mlp_up/1006",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 22.417680120857078,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0941981109445051,
+    "gate": "mid/1339",
+    "id": "gemma.L15.mlp_up/1339",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 22.417680120857078,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11268095276941245,
+    "gate": "mid/3668",
+    "id": "gemma.L15.mlp_up/3668",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 22.417680120857078,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15070311139695539,
+    "gate": "mid/4550",
+    "id": "gemma.L15.o/4550",
+    "layer": 15,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.923364463662016,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.17196644585249193,
+    "gate": "mid/4779",
+    "id": "gemma.L15.o/4779",
+    "layer": 15,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.923364463662016,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1565536259359633,
+    "gate": "mid/6390",
+    "id": "gemma.L15.o/6390",
+    "layer": 15,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.923364463662016,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08144385615815895,
+    "gate": "mid/6680",
+    "id": "gemma.L15.o/6680",
+    "layer": 15,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 5.923364463662016,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3370665992724856,
+    "gate": "pre/1319",
+    "id": "gemma.L15.q/1319",
+    "layer": 15,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.0787610406552,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08285100272664485,
+    "gate": "pre/3556",
+    "id": "gemma.L15.q/3556",
+    "layer": 15,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.0787610406552,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.36869674928587004,
+    "gate": "pre/6803",
+    "id": "gemma.L15.q/6803",
+    "layer": 15,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.0787610406552,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.323190360790765,
+    "gate": "pre/7119",
+    "id": "gemma.L15.q/7119",
+    "layer": 15,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.0787610406552,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.443261803967943,
+    "gate": "pre/2260",
+    "id": "gemma.L15.v/2260",
+    "layer": 15,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 20.675465502759444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.29052879924610026,
+    "gate": "pre/4616",
+    "id": "gemma.L15.v/4616",
+    "layer": 15,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 20.675465502759444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.19031612426556344,
+    "gate": "pre/6728",
+    "id": "gemma.L15.v/6728",
+    "layer": 15,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 20.675465502759444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.36197858931393234,
+    "gate": "pre/6981",
+    "id": "gemma.L15.v/6981",
+    "layer": 15,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 20.675465502759444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09099198933045004,
+    "gate": "pre/256",
+    "id": "gemma.L16.k/256",
+    "layer": 16,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 35.91006786484837,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14333891533664878,
+    "gate": "pre/3830",
+    "id": "gemma.L16.k/3830",
+    "layer": 16,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 35.91006786484837,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2604523652723657,
+    "gate": "pre/4312",
+    "id": "gemma.L16.k/4312",
+    "layer": 16,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 35.91006786484837,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08389272179993519,
+    "gate": "pre/7487",
+    "id": "gemma.L16.k/7487",
+    "layer": 16,
+    "matrix": "k",
+    "model": "gemma",
+    "sigma": 35.91006786484837,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3229951976547035,
+    "gate": "mid/1573",
+    "id": "gemma.L16.mlp_down/1573",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.5506853408961663,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.19611137119351285,
+    "gate": "mid/3905",
+    "id": "gemma.L16.mlp_down/3905",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.5506853408961663,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.31299433306948216,
+    "gate": "mid/4242",
+    "id": "gemma.L16.mlp_down/4242",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.5506853408961663,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22635104885931823,
+    "gate": "mid/5223",
+    "id": "gemma.L16.mlp_down/5223",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "gemma",
+    "sigma": 1.5506853408961663,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.2909770625973866,
+    "gate": "mid/2363",
+    "id": "gemma.L16.mlp_gate/2363",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 27.729219585933173,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10313531504870443,
+    "gate": "mid/3396",
+    "id": "gemma.L16.mlp_gate/3396",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 27.729219585933173,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.21712158760647723,
+    "gate": "mid/5170",
+    "id": "gemma.L16.mlp_gate/5170",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 27.729219585933173,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2917764699743148,
+    "gate": "mid/6389",
+    "id": "gemma.L16.mlp_gate/6389",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "gemma",
+    "sigma": 27.729219585933173,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09002068019179221,
+    "gate": "mid/3935",
+    "id": "gemma.L16.mlp_up/3935",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 25.29098710349375,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08326760964158152,
+    "gate": "mid/6256",
+    "id": "gemma.L16.mlp_up/6256",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 25.29098710349375,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.160690536175588,
+    "gate": "mid/6293",
+    "id": "gemma.L16.mlp_up/6293",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 25.29098710349375,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08486399997149432,
+    "gate": "mid/7459",
+    "id": "gemma.L16.mlp_up/7459",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "gemma",
+    "sigma": 25.29098710349375,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1496668388046786,
+    "gate": "mid/2643",
+    "id": "gemma.L16.o/2643",
+    "layer": 16,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.801095028440326,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10483826293175288,
+    "gate": "mid/3396",
+    "id": "gemma.L16.o/3396",
+    "layer": 16,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.801095028440326,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.2255916146958411,
+    "gate": "mid/4015",
+    "id": "gemma.L16.o/4015",
+    "layer": 16,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.801095028440326,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08651977102066026,
+    "gate": "mid/7428",
+    "id": "gemma.L16.o/7428",
+    "layer": 16,
+    "matrix": "o",
+    "model": "gemma",
+    "sigma": 6.801095028440326,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11852140479026667,
+    "gate": "pre/321",
+    "id": "gemma.L16.q/321",
+    "layer": 16,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.63769977006219,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.34823705737869787,
+    "gate": "pre/1319",
+    "id": "gemma.L16.q/1319",
+    "layer": 16,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.63769977006219,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07040895835254826,
+    "gate": "pre/5311",
+    "id": "gemma.L16.q/5311",
+    "layer": 16,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.63769977006219,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.37079455177930776,
+    "gate": "pre/6981",
+    "id": "gemma.L16.q/6981",
+    "layer": 16,
+    "matrix": "q",
+    "model": "gemma",
+    "sigma": 38.63769977006219,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15924886631721516,
+    "gate": "pre/3830",
+    "id": "gemma.L16.v/3830",
+    "layer": 16,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.9709032211799,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10519622106742536,
+    "gate": "pre/6806",
+    "id": "gemma.L16.v/6806",
+    "layer": 16,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.9709032211799,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.37834754150197614,
+    "gate": "pre/6981",
+    "id": "gemma.L16.v/6981",
+    "layer": 16,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.9709032211799,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3055227188358694,
+    "gate": "pre/7047",
+    "id": "gemma.L16.v/7047",
+    "layer": 16,
+    "matrix": "v",
+    "model": "gemma",
+    "sigma": 23.9709032211799,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13115583724825833,
+    "gate": "pre/30",
+    "id": "granite.L16.k/30",
+    "layer": 16,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 78.17184280013687,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07573657910362229,
+    "gate": "pre/4461",
+    "id": "granite.L16.k/4461",
+    "layer": 16,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 78.17184280013687,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07576951129959998,
+    "gate": "pre/6728",
+    "id": "granite.L16.k/6728",
+    "layer": 16,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 78.17184280013687,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12677125073000015,
+    "gate": "pre/7954",
+    "id": "granite.L16.k/7954",
+    "layer": 16,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 78.17184280013687,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10087467177346919,
+    "gate": "mid/3758",
+    "id": "granite.L16.mlp_down/3758",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.707561475647815,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12880768331067047,
+    "gate": "mid/4274",
+    "id": "granite.L16.mlp_down/4274",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.707561475647815,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13963308207825573,
+    "gate": "mid/4779",
+    "id": "granite.L16.mlp_down/4779",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.707561475647815,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2042721522289024,
+    "gate": "mid/6608",
+    "id": "granite.L16.mlp_down/6608",
+    "layer": 16,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.707561475647815,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.11923961391390865,
+    "gate": "mid/2279",
+    "id": "granite.L16.mlp_gate/2279",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.08236660959211,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.098131994982203,
+    "gate": "mid/2498",
+    "id": "granite.L16.mlp_gate/2498",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.08236660959211,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0735890436379095,
+    "gate": "mid/7573",
+    "id": "granite.L16.mlp_gate/7573",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.08236660959211,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08235018806012244,
+    "gate": "mid/7594",
+    "id": "granite.L16.mlp_gate/7594",
+    "layer": 16,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.08236660959211,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11207002243563585,
+    "gate": "mid/258",
+    "id": "granite.L16.mlp_up/258",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 58.105656554171176,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09077847461605813,
+    "gate": "mid/685",
+    "id": "granite.L16.mlp_up/685",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 58.105656554171176,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11052806478976535,
+    "gate": "mid/2837",
+    "id": "granite.L16.mlp_up/2837",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 58.105656554171176,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08192295338592138,
+    "gate": "mid/7594",
+    "id": "granite.L16.mlp_up/7594",
+    "layer": 16,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 58.105656554171176,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09839497706139576,
+    "gate": "mid/2498",
+    "id": "granite.L16.o/2498",
+    "layer": 16,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 9.483872536891369,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.17751369969755018,
+    "gate": "mid/4779",
+    "id": "granite.L16.o/4779",
+    "layer": 16,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 9.483872536891369,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.1275858747478928,
+    "gate": "mid/6390",
+    "id": "granite.L16.o/6390",
+    "layer": 16,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 9.483872536891369,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07147582850763873,
+    "gate": "mid/7573",
+    "id": "granite.L16.o/7573",
+    "layer": 16,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 9.483872536891369,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20716075656982524,
+    "gate": "pre/365",
+    "id": "granite.L16.q/365",
+    "layer": 16,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 115.79504306123387,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.09359239607183348,
+    "gate": "pre/2664",
+    "id": "granite.L16.q/2664",
+    "layer": 16,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 115.79504306123387,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12873951420701424,
+    "gate": "pre/5099",
+    "id": "granite.L16.q/5099",
+    "layer": 16,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 115.79504306123387,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09153754601267286,
+    "gate": "pre/7076",
+    "id": "granite.L16.q/7076",
+    "layer": 16,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 115.79504306123387,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07106052004535623,
+    "gate": "pre/4461",
+    "id": "granite.L16.v/4461",
+    "layer": 16,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 37.14678752386531,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14882564149020286,
+    "gate": "pre/4828",
+    "id": "granite.L16.v/4828",
+    "layer": 16,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 37.14678752386531,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0919085572320412,
+    "gate": "pre/5443",
+    "id": "granite.L16.v/5443",
+    "layer": 16,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 37.14678752386531,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.09329558415786318,
+    "gate": "pre/6098",
+    "id": "granite.L16.v/6098",
+    "layer": 16,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 37.14678752386531,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0811604291985668,
+    "gate": "pre/737",
+    "id": "granite.L17.k/737",
+    "layer": 17,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 89.23339469461435,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2898542616731525,
+    "gate": "pre/4312",
+    "id": "granite.L17.k/4312",
+    "layer": 17,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 89.23339469461435,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10040733445394578,
+    "gate": "pre/5443",
+    "id": "granite.L17.k/5443",
+    "layer": 17,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 89.23339469461435,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08703766966663624,
+    "gate": "pre/7076",
+    "id": "granite.L17.k/7076",
+    "layer": 17,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 89.23339469461435,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.13468285541747793,
+    "gate": "mid/1573",
+    "id": "granite.L17.mlp_down/1573",
+    "layer": 17,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.705002059811957,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11910950578505558,
+    "gate": "mid/2217",
+    "id": "granite.L17.mlp_down/2217",
+    "layer": 17,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.705002059811957,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.27287321285882615,
+    "gate": "mid/3637",
+    "id": "granite.L17.mlp_down/3637",
+    "layer": 17,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.705002059811957,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.49711379765293473,
+    "gate": "mid/6032",
+    "id": "granite.L17.mlp_down/6032",
+    "layer": 17,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.705002059811957,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13333067842931115,
+    "gate": "mid/442",
+    "id": "granite.L17.mlp_gate/442",
+    "layer": 17,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.27005222380319,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2721928073154963,
+    "gate": "mid/4242",
+    "id": "granite.L17.mlp_gate/4242",
+    "layer": 17,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.27005222380319,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18012311507474996,
+    "gate": "mid/5170",
+    "id": "granite.L17.mlp_gate/5170",
+    "layer": 17,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.27005222380319,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08021107603955362,
+    "gate": "mid/7567",
+    "id": "granite.L17.mlp_gate/7567",
+    "layer": 17,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 55.27005222380319,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1350199067586903,
+    "gate": "mid/442",
+    "id": "granite.L17.mlp_up/442",
+    "layer": 17,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 60.03944334998775,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.17773590065690673,
+    "gate": "mid/1423",
+    "id": "granite.L17.mlp_up/1423",
+    "layer": 17,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 60.03944334998775,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09651908119400003,
+    "gate": "mid/4882",
+    "id": "granite.L17.mlp_up/4882",
+    "layer": 17,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 60.03944334998775,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07030521024797808,
+    "gate": "mid/6456",
+    "id": "granite.L17.mlp_up/6456",
+    "layer": 17,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 60.03944334998775,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15894520807523402,
+    "gate": "mid/2085",
+    "id": "granite.L17.o/2085",
+    "layer": 17,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 10.937455789755713,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12994085164103977,
+    "gate": "mid/3906",
+    "id": "granite.L17.o/3906",
+    "layer": 17,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 10.937455789755713,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.17656216136987982,
+    "gate": "mid/6608",
+    "id": "granite.L17.o/6608",
+    "layer": 17,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 10.937455789755713,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0725759947305928,
+    "gate": "mid/7573",
+    "id": "granite.L17.o/7573",
+    "layer": 17,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 10.937455789755713,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22031380564106498,
+    "gate": "pre/365",
+    "id": "granite.L17.q/365",
+    "layer": 17,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 110.79520413185469,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08252404278004216,
+    "gate": "pre/737",
+    "id": "granite.L17.q/737",
+    "layer": 17,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 110.79520413185469,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09332046110128547,
+    "gate": "pre/6098",
+    "id": "granite.L17.q/6098",
+    "layer": 17,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 110.79520413185469,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12063501703624661,
+    "gate": "pre/7156",
+    "id": "granite.L17.q/7156",
+    "layer": 17,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 110.79520413185469,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07545399449406857,
+    "gate": "pre/853",
+    "id": "granite.L17.v/853",
+    "layer": 17,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 32.56428655076325,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.11768268948674773,
+    "gate": "pre/3830",
+    "id": "granite.L17.v/3830",
+    "layer": 17,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 32.56428655076325,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1772707912488254,
+    "gate": "pre/4828",
+    "id": "granite.L17.v/4828",
+    "layer": 17,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 32.56428655076325,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09592706702688329,
+    "gate": "pre/7153",
+    "id": "granite.L17.v/7153",
+    "layer": 17,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 32.56428655076325,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.33463317870848003,
+    "gate": "pre/2260",
+    "id": "granite.L18.k/2260",
+    "layer": 18,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.1683484346681,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15132634048180316,
+    "gate": "pre/2697",
+    "id": "granite.L18.k/2697",
+    "layer": 18,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.1683484346681,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2846569793399501,
+    "gate": "pre/4312",
+    "id": "granite.L18.k/4312",
+    "layer": 18,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.1683484346681,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.4057223353133608,
+    "gate": "pre/6981",
+    "id": "granite.L18.k/6981",
+    "layer": 18,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.1683484346681,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13066628762414836,
+    "gate": "mid/1187",
+    "id": "granite.L18.mlp_down/1187",
+    "layer": 18,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.675477063173208,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07929870032043262,
+    "gate": "mid/1994",
+    "id": "granite.L18.mlp_down/1994",
+    "layer": 18,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.675477063173208,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3464447817775684,
+    "gate": "mid/6389",
+    "id": "granite.L18.mlp_down/6389",
+    "layer": 18,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.675477063173208,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.17792835789848485,
+    "gate": "mid/6608",
+    "id": "granite.L18.mlp_down/6608",
+    "layer": 18,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.675477063173208,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.23662568703164294,
+    "gate": "mid/262",
+    "id": "granite.L18.mlp_gate/262",
+    "layer": 18,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 56.478837526895305,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2896677946136712,
+    "gate": "mid/281",
+    "id": "granite.L18.mlp_gate/281",
+    "layer": 18,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 56.478837526895305,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09866036921519737,
+    "gate": "mid/4389",
+    "id": "granite.L18.mlp_gate/4389",
+    "layer": 18,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 56.478837526895305,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.13045402920849056,
+    "gate": "mid/4550",
+    "id": "granite.L18.mlp_gate/4550",
+    "layer": 18,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 56.478837526895305,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07261043489186043,
+    "gate": "mid/499",
+    "id": "granite.L18.mlp_up/499",
+    "layer": 18,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 59.34349560564248,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10850371127197914,
+    "gate": "mid/1187",
+    "id": "granite.L18.mlp_up/1187",
+    "layer": 18,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 59.34349560564248,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09972549753348794,
+    "gate": "mid/4389",
+    "id": "granite.L18.mlp_up/4389",
+    "layer": 18,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 59.34349560564248,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.3356668212176929,
+    "gate": "mid/6032",
+    "id": "granite.L18.mlp_up/6032",
+    "layer": 18,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 59.34349560564248,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.15967621427615245,
+    "gate": "mid/2279",
+    "id": "granite.L18.o/2279",
+    "layer": 18,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 12.155137150049777,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10541838086719083,
+    "gate": "mid/2498",
+    "id": "granite.L18.o/2498",
+    "layer": 18,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 12.155137150049777,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18891750869838847,
+    "gate": "mid/4550",
+    "id": "granite.L18.o/4550",
+    "layer": 18,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 12.155137150049777,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09026487084181456,
+    "gate": "mid/7419",
+    "id": "granite.L18.o/7419",
+    "layer": 18,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 12.155137150049777,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10649085577007475,
+    "gate": "pre/6098",
+    "id": "granite.L18.q/6098",
+    "layer": 18,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 102.58003618758823,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08636883178657452,
+    "gate": "pre/6728",
+    "id": "granite.L18.q/6728",
+    "layer": 18,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 102.58003618758823,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.19556513914974746,
+    "gate": "pre/7119",
+    "id": "granite.L18.q/7119",
+    "layer": 18,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 102.58003618758823,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11679196318196249,
+    "gate": "pre/7156",
+    "id": "granite.L18.q/7156",
+    "layer": 18,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 102.58003618758823,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10302156329756323,
+    "gate": "pre/3222",
+    "id": "granite.L18.v/3222",
+    "layer": 18,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 31.874697459994543,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18754852613338985,
+    "gate": "pre/4616",
+    "id": "granite.L18.v/4616",
+    "layer": 18,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 31.874697459994543,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0832346244445219,
+    "gate": "pre/6806",
+    "id": "granite.L18.v/6806",
+    "layer": 18,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 31.874697459994543,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1350515454187256,
+    "gate": "pre/8025",
+    "id": "granite.L18.v/8025",
+    "layer": 18,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 31.874697459994543,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09735967093330747,
+    "gate": "pre/256",
+    "id": "granite.L19.k/256",
+    "layer": 19,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 87.47227694184377,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2535501323560473,
+    "gate": "pre/1386",
+    "id": "granite.L19.k/1386",
+    "layer": 19,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 87.47227694184377,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14948316317656296,
+    "gate": "pre/1845",
+    "id": "granite.L19.k/1845",
+    "layer": 19,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 87.47227694184377,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11051490815955929,
+    "gate": "pre/5589",
+    "id": "granite.L19.k/5589",
+    "layer": 19,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 87.47227694184377,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.4238377890970036,
+    "gate": "mid/2363",
+    "id": "granite.L19.mlp_down/2363",
+    "layer": 19,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.009447817183723,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.32969125999906007,
+    "gate": "mid/5925",
+    "id": "granite.L19.mlp_down/5925",
+    "layer": 19,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.009447817183723,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.2558011423194786,
+    "gate": "mid/6706",
+    "id": "granite.L19.mlp_down/6706",
+    "layer": 19,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.009447817183723,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10622832716896626,
+    "gate": "mid/6973",
+    "id": "granite.L19.mlp_down/6973",
+    "layer": 19,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 15.009447817183723,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.24053149111301608,
+    "gate": "mid/394",
+    "id": "granite.L19.mlp_gate/394",
+    "layer": 19,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 60.08135945878899,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1822113115142858,
+    "gate": "mid/1415",
+    "id": "granite.L19.mlp_gate/1415",
+    "layer": 19,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 60.08135945878899,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13648445633164547,
+    "gate": "mid/4550",
+    "id": "granite.L19.mlp_gate/4550",
+    "layer": 19,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 60.08135945878899,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2400074339756606,
+    "gate": "mid/6007",
+    "id": "granite.L19.mlp_gate/6007",
+    "layer": 19,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 60.08135945878899,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10818234214723799,
+    "gate": "mid/1187",
+    "id": "granite.L19.mlp_up/1187",
+    "layer": 19,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 61.87982477924537,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1006662626266067,
+    "gate": "mid/5920",
+    "id": "granite.L19.mlp_up/5920",
+    "layer": 19,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 61.87982477924537,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07477001064772848,
+    "gate": "mid/6256",
+    "id": "granite.L19.mlp_up/6256",
+    "layer": 19,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 61.87982477924537,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.28212106368414136,
+    "gate": "mid/6389",
+    "id": "granite.L19.mlp_up/6389",
+    "layer": 19,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 61.87982477924537,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18150468400077557,
+    "gate": "mid/2643",
+    "id": "granite.L19.o/2643",
+    "layer": 19,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 11.784886466986624,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09967809615777795,
+    "gate": "mid/4233",
+    "id": "granite.L19.o/4233",
+    "layer": 19,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 11.784886466986624,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12596300374907932,
+    "gate": "mid/5500",
+    "id": "granite.L19.o/5500",
+    "layer": 19,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 11.784886466986624,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08251004074426053,
+    "gate": "mid/6078",
+    "id": "granite.L19.o/6078",
+    "layer": 19,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 11.784886466986624,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10434717644379445,
+    "gate": "pre/1278",
+    "id": "granite.L19.q/1278",
+    "layer": 19,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 107.03242558104697,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.15541745110811228,
+    "gate": "pre/6432",
+    "id": "granite.L19.q/6432",
+    "layer": 19,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 107.03242558104697,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10339431950034297,
+    "gate": "pre/6727",
+    "id": "granite.L19.q/6727",
+    "layer": 19,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 107.03242558104697,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1300446811043197,
+    "gate": "pre/7954",
+    "id": "granite.L19.q/7954",
+    "layer": 19,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 107.03242558104697,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08487456287453314,
+    "gate": "pre/853",
+    "id": "granite.L19.v/853",
+    "layer": 19,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.333678052215244,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09556305247239612,
+    "gate": "pre/4183",
+    "id": "granite.L19.v/4183",
+    "layer": 19,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.333678052215244,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08051823360642914,
+    "gate": "pre/5079",
+    "id": "granite.L19.v/5079",
+    "layer": 19,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.333678052215244,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09811269644818364,
+    "gate": "pre/6806",
+    "id": "granite.L19.v/6806",
+    "layer": 19,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.333678052215244,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.40146473387642123,
+    "gate": "pre/1784",
+    "id": "granite.L20.k/1784",
+    "layer": 20,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.34171023787071,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10633992178622553,
+    "gate": "pre/4483",
+    "id": "granite.L20.k/4483",
+    "layer": 20,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.34171023787071,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12918780777263253,
+    "gate": "pre/4989",
+    "id": "granite.L20.k/4989",
+    "layer": 20,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.34171023787071,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0961926851089807,
+    "gate": "pre/7979",
+    "id": "granite.L20.k/7979",
+    "layer": 20,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.34171023787071,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22081422188817576,
+    "gate": "mid/1043",
+    "id": "granite.L20.mlp_down/1043",
+    "layer": 20,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.319002671224354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1634762400812045,
+    "gate": "mid/2488",
+    "id": "granite.L20.mlp_down/2488",
+    "layer": 20,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.319002671224354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3266593003959009,
+    "gate": "mid/4242",
+    "id": "granite.L20.mlp_down/4242",
+    "layer": 20,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.319002671224354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.24694829610592292,
+    "gate": "mid/6747",
+    "id": "granite.L20.mlp_down/6747",
+    "layer": 20,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.319002671224354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22954121485848372,
+    "gate": "mid/394",
+    "id": "granite.L20.mlp_gate/394",
+    "layer": 20,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 61.84450876766764,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20718096770029565,
+    "gate": "mid/1657",
+    "id": "granite.L20.mlp_gate/1657",
+    "layer": 20,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 61.84450876766764,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16363512543662692,
+    "gate": "mid/2204",
+    "id": "granite.L20.mlp_gate/2204",
+    "layer": 20,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 61.84450876766764,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08262432858379079,
+    "gate": "mid/7428",
+    "id": "granite.L20.mlp_gate/7428",
+    "layer": 20,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 61.84450876766764,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18281960934081237,
+    "gate": "mid/3905",
+    "id": "granite.L20.mlp_up/3905",
+    "layer": 20,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 62.2742824203017,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1703162642153607,
+    "gate": "mid/5925",
+    "id": "granite.L20.mlp_up/5925",
+    "layer": 20,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 62.2742824203017,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1563662439468576,
+    "gate": "mid/6706",
+    "id": "granite.L20.mlp_up/6706",
+    "layer": 20,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 62.2742824203017,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18438471665559847,
+    "gate": "mid/7681",
+    "id": "granite.L20.mlp_up/7681",
+    "layer": 20,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 62.2742824203017,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.6304689097060985,
+    "gate": "mid/3905",
+    "id": "granite.L20.o/3905",
+    "layer": 20,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 8.567947676297361,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.42905947523463084,
+    "gate": "mid/4015",
+    "id": "granite.L20.o/4015",
+    "layer": 20,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 8.567947676297361,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20914563629731717,
+    "gate": "mid/5223",
+    "id": "granite.L20.o/5223",
+    "layer": 20,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 8.567947676297361,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09969110614797268,
+    "gate": "mid/7419",
+    "id": "granite.L20.o/7419",
+    "layer": 20,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 8.567947676297361,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.28581338182375765,
+    "gate": "pre/1319",
+    "id": "granite.L20.q/1319",
+    "layer": 20,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.92183003660465,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15740575898773382,
+    "gate": "pre/2697",
+    "id": "granite.L20.q/2697",
+    "layer": 20,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.92183003660465,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15508769723006888,
+    "gate": "pre/6432",
+    "id": "granite.L20.q/6432",
+    "layer": 20,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.92183003660465,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3928561910869249,
+    "gate": "pre/6981",
+    "id": "granite.L20.q/6981",
+    "layer": 20,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.92183003660465,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10567881328540185,
+    "gate": "pre/3830",
+    "id": "granite.L20.v/3830",
+    "layer": 20,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 28.99938542382598,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1450764736512599,
+    "gate": "pre/4828",
+    "id": "granite.L20.v/4828",
+    "layer": 20,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 28.99938542382598,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0789809820345191,
+    "gate": "pre/5079",
+    "id": "granite.L20.v/5079",
+    "layer": 20,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 28.99938542382598,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14338986897197895,
+    "gate": "pre/8025",
+    "id": "granite.L20.v/8025",
+    "layer": 20,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 28.99938542382598,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09364025476185812,
+    "gate": "pre/256",
+    "id": "granite.L21.k/256",
+    "layer": 21,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.1536204196578,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09156409365469573,
+    "gate": "pre/567",
+    "id": "granite.L21.k/567",
+    "layer": 21,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.1536204196578,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14746554718222385,
+    "gate": "pre/1845",
+    "id": "granite.L21.k/1845",
+    "layer": 21,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.1536204196578,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11705353803290776,
+    "gate": "pre/3591",
+    "id": "granite.L21.k/3591",
+    "layer": 21,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 80.1536204196578,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14182204091998868,
+    "gate": "mid/632",
+    "id": "granite.L21.mlp_down/632",
+    "layer": 21,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.095438213541044,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09989518768578524,
+    "gate": "mid/3758",
+    "id": "granite.L21.mlp_down/3758",
+    "layer": 21,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.095438213541044,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.130836447032757,
+    "gate": "mid/4974",
+    "id": "granite.L21.mlp_down/4974",
+    "layer": 21,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.095438213541044,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22523028772345244,
+    "gate": "mid/5723",
+    "id": "granite.L21.mlp_down/5723",
+    "layer": 21,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.095438213541044,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15287528181021587,
+    "gate": "mid/2204",
+    "id": "granite.L21.mlp_gate/2204",
+    "layer": 21,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 63.518371347405655,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.279351669821137,
+    "gate": "mid/2363",
+    "id": "granite.L21.mlp_gate/2363",
+    "layer": 21,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 63.518371347405655,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.27378708179177735,
+    "gate": "mid/4242",
+    "id": "granite.L21.mlp_gate/4242",
+    "layer": 21,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 63.518371347405655,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12392711197737762,
+    "gate": "mid/4274",
+    "id": "granite.L21.mlp_gate/4274",
+    "layer": 21,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 63.518371347405655,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16817272000623434,
+    "gate": "mid/555",
+    "id": "granite.L21.mlp_up/555",
+    "layer": 21,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.110978689123755,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09598777733082868,
+    "gate": "mid/4026",
+    "id": "granite.L21.mlp_up/4026",
+    "layer": 21,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.110978689123755,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10301134473539882,
+    "gate": "mid/5707",
+    "id": "granite.L21.mlp_up/5707",
+    "layer": 21,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.110978689123755,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.2204933386272999,
+    "gate": "mid/6747",
+    "id": "granite.L21.mlp_up/6747",
+    "layer": 21,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.110978689123755,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11880468600195888,
+    "gate": "mid/1309",
+    "id": "granite.L21.o/1309",
+    "layer": 21,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.621456150137048,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12305349052020577,
+    "gate": "mid/6973",
+    "id": "granite.L21.o/6973",
+    "layer": 21,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.621456150137048,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08818660721554047,
+    "gate": "mid/7594",
+    "id": "granite.L21.o/7594",
+    "layer": 21,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.621456150137048,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07982331862436329,
+    "gate": "mid/7994",
+    "id": "granite.L21.o/7994",
+    "layer": 21,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.621456150137048,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10195557279421945,
+    "gate": "pre/1278",
+    "id": "granite.L21.q/1278",
+    "layer": 21,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 101.04250000990523,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.16061428642432526,
+    "gate": "pre/2697",
+    "id": "granite.L21.q/2697",
+    "layer": 21,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 101.04250000990523,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08177661310439194,
+    "gate": "pre/5311",
+    "id": "granite.L21.q/5311",
+    "layer": 21,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 101.04250000990523,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15013659902349755,
+    "gate": "pre/6432",
+    "id": "granite.L21.q/6432",
+    "layer": 21,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 101.04250000990523,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08856220439613952,
+    "gate": "pre/4183",
+    "id": "granite.L21.v/4183",
+    "layer": 21,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.54543410348779,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09220489381470619,
+    "gate": "pre/6806",
+    "id": "granite.L21.v/6806",
+    "layer": 21,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.54543410348779,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1122690946515803,
+    "gate": "pre/6902",
+    "id": "granite.L21.v/6902",
+    "layer": 21,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.54543410348779,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1965016836176164,
+    "gate": "pre/7181",
+    "id": "granite.L21.v/7181",
+    "layer": 21,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 29.54543410348779,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2878778309782128,
+    "gate": "pre/1319",
+    "id": "granite.L22.k/1319",
+    "layer": 22,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 68.84986661585992,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08105357860143385,
+    "gate": "pre/5311",
+    "id": "granite.L22.k/5311",
+    "layer": 22,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 68.84986661585992,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3921758678577283,
+    "gate": "pre/7047",
+    "id": "granite.L22.k/7047",
+    "layer": 22,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 68.84986661585992,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.19488175081495338,
+    "gate": "pre/7181",
+    "id": "granite.L22.k/7181",
+    "layer": 22,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 68.84986661585992,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20821507844717702,
+    "gate": "mid/2488",
+    "id": "granite.L22.mlp_down/2488",
+    "layer": 22,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.356342048196733,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2826110761996408,
+    "gate": "mid/2643",
+    "id": "granite.L22.mlp_down/2643",
+    "layer": 22,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.356342048196733,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13999571069043798,
+    "gate": "mid/3396",
+    "id": "granite.L22.mlp_down/3396",
+    "layer": 22,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.356342048196733,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3135261802851601,
+    "gate": "mid/3637",
+    "id": "granite.L22.mlp_down/3637",
+    "layer": 22,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.356342048196733,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1236425711554618,
+    "gate": "mid/1107",
+    "id": "granite.L22.mlp_gate/1107",
+    "layer": 22,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 64.29048631716284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20464487624088085,
+    "gate": "mid/1657",
+    "id": "granite.L22.mlp_gate/1657",
+    "layer": 22,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 64.29048631716284,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.12650181147806064,
+    "gate": "mid/4274",
+    "id": "granite.L22.mlp_gate/4274",
+    "layer": 22,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 64.29048631716284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08506467817514962,
+    "gate": "mid/7428",
+    "id": "granite.L22.mlp_gate/7428",
+    "layer": 22,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 64.29048631716284,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10557421509390556,
+    "gate": "mid/5356",
+    "id": "granite.L22.mlp_up/5356",
+    "layer": 22,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.489424464882234,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.24288195250262232,
+    "gate": "mid/6827",
+    "id": "granite.L22.mlp_up/6827",
+    "layer": 22,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.489424464882234,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08837342108549895,
+    "gate": "mid/7459",
+    "id": "granite.L22.mlp_up/7459",
+    "layer": 22,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.489424464882234,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12061026381034382,
+    "gate": "mid/7614",
+    "id": "granite.L22.mlp_up/7614",
+    "layer": 22,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 63.489424464882234,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1571951427679954,
+    "gate": "mid/2204",
+    "id": "granite.L22.o/2204",
+    "layer": 22,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 5.341550312062722,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.266247815848579,
+    "gate": "mid/4015",
+    "id": "granite.L22.o/4015",
+    "layer": 22,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 5.341550312062722,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.24931690925755828,
+    "gate": "mid/5223",
+    "id": "granite.L22.o/5223",
+    "layer": 22,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 5.341550312062722,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.14570200403638545,
+    "gate": "mid/7419",
+    "id": "granite.L22.o/7419",
+    "layer": 22,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 5.341550312062722,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09977622446839055,
+    "gate": "pre/321",
+    "id": "granite.L22.q/321",
+    "layer": 22,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.31080016778124,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3231530738979868,
+    "gate": "pre/1319",
+    "id": "granite.L22.q/1319",
+    "layer": 22,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.31080016778124,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.4163702893494151,
+    "gate": "pre/6981",
+    "id": "granite.L22.q/6981",
+    "layer": 22,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.31080016778124,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.44769182051669687,
+    "gate": "pre/7047",
+    "id": "granite.L22.q/7047",
+    "layer": 22,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 99.31080016778124,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1095631839193516,
+    "gate": "pre/321",
+    "id": "granite.L22.v/321",
+    "layer": 22,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 33.313876984469246,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11797399037747852,
+    "gate": "pre/3830",
+    "id": "granite.L22.v/3830",
+    "layer": 22,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 33.313876984469246,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07575197099129918,
+    "gate": "pre/5079",
+    "id": "granite.L22.v/5079",
+    "layer": 22,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 33.313876984469246,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08189656119962715,
+    "gate": "pre/5311",
+    "id": "granite.L22.v/5311",
+    "layer": 22,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 33.313876984469246,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18727978016033248,
+    "gate": "pre/2308",
+    "id": "granite.L23.k/2308",
+    "layer": 23,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.94619551734179,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.14445248439991756,
+    "gate": "pre/3263",
+    "id": "granite.L23.k/3263",
+    "layer": 23,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.94619551734179,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1298657896549728,
+    "gate": "pre/4482",
+    "id": "granite.L23.k/4482",
+    "layer": 23,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.94619551734179,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22579658522182264,
+    "gate": "pre/4566",
+    "id": "granite.L23.k/4566",
+    "layer": 23,
+    "matrix": "k",
+    "model": "granite",
+    "sigma": 83.94619551734179,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.16829391750757022,
+    "gate": "mid/2488",
+    "id": "granite.L23.mlp_down/2488",
+    "layer": 23,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.146385025509154,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2360928383304653,
+    "gate": "mid/2961",
+    "id": "granite.L23.mlp_down/2961",
+    "layer": 23,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.146385025509154,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.13193690820051743,
+    "gate": "mid/4974",
+    "id": "granite.L23.mlp_down/4974",
+    "layer": 23,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.146385025509154,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22112581907575912,
+    "gate": "mid/5223",
+    "id": "granite.L23.mlp_down/5223",
+    "layer": 23,
+    "matrix": "mlp_down",
+    "model": "granite",
+    "sigma": 14.146385025509154,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.117291445432778,
+    "gate": "mid/632",
+    "id": "granite.L23.mlp_gate/632",
+    "layer": 23,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 66.26172457883392,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2044070864999321,
+    "gate": "mid/1657",
+    "id": "granite.L23.mlp_gate/1657",
+    "layer": 23,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 66.26172457883392,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15695799202867233,
+    "gate": "mid/2643",
+    "id": "granite.L23.mlp_gate/2643",
+    "layer": 23,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 66.26172457883392,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11727021872665384,
+    "gate": "mid/3396",
+    "id": "granite.L23.mlp_gate/3396",
+    "layer": 23,
+    "matrix": "mlp_gate",
+    "model": "granite",
+    "sigma": 66.26172457883392,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1148960936445166,
+    "gate": "mid/632",
+    "id": "granite.L23.mlp_up/632",
+    "layer": 23,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 65.06797595677617,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10621931074833807,
+    "gate": "mid/2342",
+    "id": "granite.L23.mlp_up/2342",
+    "layer": 23,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 65.06797595677617,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1124537651500671,
+    "gate": "mid/3396",
+    "id": "granite.L23.mlp_up/3396",
+    "layer": 23,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 65.06797595677617,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20753749933047128,
+    "gate": "mid/7932",
+    "id": "granite.L23.mlp_up/7932",
+    "layer": 23,
+    "matrix": "mlp_up",
+    "model": "granite",
+    "sigma": 65.06797595677617,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11252936823913422,
+    "gate": "mid/685",
+    "id": "granite.L23.o/685",
+    "layer": 23,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.271571319308848,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1405561209028021,
+    "gate": "mid/2279",
+    "id": "granite.L23.o/2279",
+    "layer": 23,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.271571319308848,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.22821658123971478,
+    "gate": "mid/4015",
+    "id": "granite.L23.o/4015",
+    "layer": 23,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.271571319308848,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.48825351279085016,
+    "gate": "mid/6654",
+    "id": "granite.L23.o/6654",
+    "layer": 23,
+    "matrix": "o",
+    "model": "granite",
+    "sigma": 7.271571319308848,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10838499042044827,
+    "gate": "pre/3007",
+    "id": "granite.L23.q/3007",
+    "layer": 23,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 105.70341201627669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.4101752932625404,
+    "gate": "pre/4368",
+    "id": "granite.L23.q/4368",
+    "layer": 23,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 105.70341201627669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11792987533904621,
+    "gate": "pre/6278",
+    "id": "granite.L23.q/6278",
+    "layer": 23,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 105.70341201627669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.39224464007712584,
+    "gate": "pre/7047",
+    "id": "granite.L23.q/7047",
+    "layer": 23,
+    "matrix": "q",
+    "model": "granite",
+    "sigma": 105.70341201627669,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11277766783897328,
+    "gate": "pre/321",
+    "id": "granite.L23.v/321",
+    "layer": 23,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 34.08845613976761,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1012245559443022,
+    "gate": "pre/1932",
+    "id": "granite.L23.v/1932",
+    "layer": 23,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 34.08845613976761,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1936571670290679,
+    "gate": "pre/4616",
+    "id": "granite.L23.v/4616",
+    "layer": 23,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 34.08845613976761,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11860781389657,
+    "gate": "pre/6902",
+    "id": "granite.L23.v/6902",
+    "layer": 23,
+    "matrix": "v",
+    "model": "granite",
+    "sigma": 34.08845613976761,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1691743565353175,
+    "gate": "pre/2308",
+    "id": "smol.L08.k/2308",
+    "layer": 8,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 45.26543077763682,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.37701081861413427,
+    "gate": "pre/4368",
+    "id": "smol.L08.k/4368",
+    "layer": 8,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 45.26543077763682,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.45752022046096,
+    "gate": "pre/6803",
+    "id": "smol.L08.k/6803",
+    "layer": 8,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 45.26543077763682,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3134154712100856,
+    "gate": "pre/7047",
+    "id": "smol.L08.k/7047",
+    "layer": 8,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 45.26543077763682,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.29940893582175415,
+    "gate": "mid/1657",
+    "id": "smol.L08.mlp_down/1657",
+    "layer": 8,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 58.468126029307975,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12274240835900127,
+    "gate": "mid/2643",
+    "id": "smol.L08.mlp_down/2643",
+    "layer": 8,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 58.468126029307975,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.25614305356295597,
+    "gate": "mid/4015",
+    "id": "smol.L08.mlp_down/4015",
+    "layer": 8,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 58.468126029307975,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1681486213278271,
+    "gate": "mid/5223",
+    "id": "smol.L08.mlp_down/5223",
+    "layer": 8,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 58.468126029307975,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3033256691944823,
+    "gate": "mid/1657",
+    "id": "smol.L08.mlp_gate/1657",
+    "layer": 8,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 44.78644953594061,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10837800933097456,
+    "gate": "mid/3396",
+    "id": "smol.L08.mlp_gate/3396",
+    "layer": 8,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 44.78644953594061,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.24117028738934473,
+    "gate": "mid/4015",
+    "id": "smol.L08.mlp_gate/4015",
+    "layer": 8,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 44.78644953594061,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07509687651118797,
+    "gate": "mid/7428",
+    "id": "smol.L08.mlp_gate/7428",
+    "layer": 8,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 44.78644953594061,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12924583330165354,
+    "gate": "mid/632",
+    "id": "smol.L08.mlp_up/632",
+    "layer": 8,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 42.092138213320595,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.299027347901962,
+    "gate": "mid/1657",
+    "id": "smol.L08.mlp_up/1657",
+    "layer": 8,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 42.092138213320595,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.25138762320594904,
+    "gate": "mid/4015",
+    "id": "smol.L08.mlp_up/4015",
+    "layer": 8,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 42.092138213320595,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.23635849133629092,
+    "gate": "mid/6747",
+    "id": "smol.L08.mlp_up/6747",
+    "layer": 8,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 42.092138213320595,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11918600675090671,
+    "gate": "mid/1107",
+    "id": "smol.L08.o/1107",
+    "layer": 8,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 36.898505616711354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14110449030825398,
+    "gate": "mid/4550",
+    "id": "smol.L08.o/4550",
+    "layer": 8,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 36.898505616711354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1385062561519131,
+    "gate": "mid/5925",
+    "id": "smol.L08.o/5925",
+    "layer": 8,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 36.898505616711354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08919043665920595,
+    "gate": "mid/7945",
+    "id": "smol.L08.o/7945",
+    "layer": 8,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 36.898505616711354,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2329445412865383,
+    "gate": "pre/30",
+    "id": "smol.L08.q/30",
+    "layer": 8,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 41.34822551125014,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.40543474904229404,
+    "gate": "pre/4368",
+    "id": "smol.L08.q/4368",
+    "layer": 8,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 41.34822551125014,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12781858301823995,
+    "gate": "pre/6902",
+    "id": "smol.L08.q/6902",
+    "layer": 8,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 41.34822551125014,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.30793233895458183,
+    "gate": "pre/7047",
+    "id": "smol.L08.q/7047",
+    "layer": 8,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 41.34822551125014,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2698667208679904,
+    "gate": "pre/1319",
+    "id": "smol.L08.v/1319",
+    "layer": 8,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 28.67818381685068,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.0865336397861179,
+    "gate": "pre/6806",
+    "id": "smol.L08.v/6806",
+    "layer": 8,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 28.67818381685068,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.43578639409506037,
+    "gate": "pre/6981",
+    "id": "smol.L08.v/6981",
+    "layer": 8,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 28.67818381685068,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08981591084289388,
+    "gate": "pre/7119",
+    "id": "smol.L08.v/7119",
+    "layer": 8,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 28.67818381685068,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09236061521796257,
+    "gate": "pre/4183",
+    "id": "smol.L09.k/4183",
+    "layer": 9,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 41.815386392107605,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1281729667346057,
+    "gate": "pre/6728",
+    "id": "smol.L09.k/6728",
+    "layer": 9,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 41.815386392107605,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.419999551088253,
+    "gate": "pre/6981",
+    "id": "smol.L09.k/6981",
+    "layer": 9,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 41.815386392107605,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18454604507179195,
+    "gate": "pre/7181",
+    "id": "smol.L09.k/7181",
+    "layer": 9,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 41.815386392107605,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1681948509418988,
+    "gate": "mid/2217",
+    "id": "smol.L09.mlp_down/2217",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 61.10358361738478,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.14484472792284386,
+    "gate": "mid/2279",
+    "id": "smol.L09.mlp_down/2279",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 61.10358361738478,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.44786545263263267,
+    "gate": "mid/3637",
+    "id": "smol.L09.mlp_down/3637",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 61.10358361738478,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.26636162750777953,
+    "gate": "mid/6747",
+    "id": "smol.L09.mlp_down/6747",
+    "layer": 9,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 61.10358361738478,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12282157632922071,
+    "gate": "mid/2643",
+    "id": "smol.L09.mlp_gate/2643",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 43.94496200695416,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1111798170709991,
+    "gate": "mid/3396",
+    "id": "smol.L09.mlp_gate/3396",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 43.94496200695416,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08543385786922882,
+    "gate": "mid/7419",
+    "id": "smol.L09.mlp_gate/7419",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 43.94496200695416,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07957971520155081,
+    "gate": "mid/7428",
+    "id": "smol.L09.mlp_gate/7428",
+    "layer": 9,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 43.94496200695416,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14519014606513247,
+    "gate": "mid/442",
+    "id": "smol.L09.mlp_up/442",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 43.20527411555561,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12059495207546478,
+    "gate": "mid/2643",
+    "id": "smol.L09.mlp_up/2643",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 43.20527411555561,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10805568563174474,
+    "gate": "mid/3396",
+    "id": "smol.L09.mlp_up/3396",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 43.20527411555561,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12534084967805806,
+    "gate": "mid/4550",
+    "id": "smol.L09.mlp_up/4550",
+    "layer": 9,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 43.20527411555561,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10705923950718595,
+    "gate": "mid/685",
+    "id": "smol.L09.o/685",
+    "layer": 9,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 42.90723187279298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.17280340125400248,
+    "gate": "mid/2279",
+    "id": "smol.L09.o/2279",
+    "layer": 9,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 42.90723187279298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10027871656646893,
+    "gate": "mid/2498",
+    "id": "smol.L09.o/2498",
+    "layer": 9,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 42.90723187279298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09458492730073492,
+    "gate": "mid/7419",
+    "id": "smol.L09.o/7419",
+    "layer": 9,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 42.90723187279298,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2762992411945746,
+    "gate": "pre/1319",
+    "id": "smol.L09.q/1319",
+    "layer": 9,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 39.413897602869774,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08445826947661943,
+    "gate": "pre/6806",
+    "id": "smol.L09.q/6806",
+    "layer": 9,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 39.413897602869774,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.4394622963017221,
+    "gate": "pre/6981",
+    "id": "smol.L09.q/6981",
+    "layer": 9,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 39.413897602869774,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.29559372268573836,
+    "gate": "pre/7047",
+    "id": "smol.L09.q/7047",
+    "layer": 9,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 39.413897602869774,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0927175455623226,
+    "gate": "pre/4183",
+    "id": "smol.L09.v/4183",
+    "layer": 9,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 27.864221009810567,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1477586558486655,
+    "gate": "pre/6728",
+    "id": "smol.L09.v/6728",
+    "layer": 9,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 27.864221009810567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08124840944898262,
+    "gate": "pre/7119",
+    "id": "smol.L09.v/7119",
+    "layer": 9,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 27.864221009810567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18098664414980853,
+    "gate": "pre/7181",
+    "id": "smol.L09.v/7181",
+    "layer": 9,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 27.864221009810567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.26639867377711823,
+    "gate": "pre/1319",
+    "id": "smol.L10.k/1319",
+    "layer": 10,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 51.49264744758444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08039630232477306,
+    "gate": "pre/5311",
+    "id": "smol.L10.k/5311",
+    "layer": 10,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 51.49264744758444,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08669242957837453,
+    "gate": "pre/6806",
+    "id": "smol.L10.k/6806",
+    "layer": 10,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 51.49264744758444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12445105160375752,
+    "gate": "pre/8025",
+    "id": "smol.L10.k/8025",
+    "layer": 10,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 51.49264744758444,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1830523914429917,
+    "gate": "mid/2104",
+    "id": "smol.L10.mlp_down/2104",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 65.09412009178085,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.29813843828458475,
+    "gate": "mid/3637",
+    "id": "smol.L10.mlp_down/3637",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 65.09412009178085,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2697900196449852,
+    "gate": "mid/6389",
+    "id": "smol.L10.mlp_down/6389",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 65.09412009178085,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11602610195270205,
+    "gate": "mid/6625",
+    "id": "smol.L10.mlp_down/6625",
+    "layer": 10,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 65.09412009178085,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.252382702531053,
+    "gate": "mid/3243",
+    "id": "smol.L10.mlp_gate/3243",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.10056528933682,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10916467023887004,
+    "gate": "mid/4389",
+    "id": "smol.L10.mlp_gate/4389",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.10056528933682,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09534063754152568,
+    "gate": "mid/6449",
+    "id": "smol.L10.mlp_gate/6449",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.10056528933682,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07971895791968195,
+    "gate": "mid/7945",
+    "id": "smol.L10.mlp_gate/7945",
+    "layer": 10,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.10056528933682,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08999216641119595,
+    "gate": "mid/2844",
+    "id": "smol.L10.mlp_up/2844",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.364086430598874,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08818206078055199,
+    "gate": "mid/3133",
+    "id": "smol.L10.mlp_up/3133",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.364086430598874,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10765678779136648,
+    "gate": "mid/4389",
+    "id": "smol.L10.mlp_up/4389",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.364086430598874,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09827342294762172,
+    "gate": "mid/6449",
+    "id": "smol.L10.mlp_up/6449",
+    "layer": 10,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.364086430598874,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13099977633653367,
+    "gate": "mid/4550",
+    "id": "smol.L10.o/4550",
+    "layer": 10,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 46.11891102526722,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1404597392451375,
+    "gate": "mid/6390",
+    "id": "smol.L10.o/6390",
+    "layer": 10,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 46.11891102526722,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16360053268955385,
+    "gate": "mid/6608",
+    "id": "smol.L10.o/6608",
+    "layer": 10,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 46.11891102526722,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08860597405405847,
+    "gate": "mid/6706",
+    "id": "smol.L10.o/6706",
+    "layer": 10,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 46.11891102526722,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.2675407809450261,
+    "gate": "pre/1350",
+    "id": "smol.L10.q/1350",
+    "layer": 10,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 45.35003735264487,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1617180307035475,
+    "gate": "pre/2308",
+    "id": "smol.L10.q/2308",
+    "layer": 10,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 45.35003735264487,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20906557061538292,
+    "gate": "pre/4616",
+    "id": "smol.L10.q/4616",
+    "layer": 10,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 45.35003735264487,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.11825466226472503,
+    "gate": "pre/4853",
+    "id": "smol.L10.q/4853",
+    "layer": 10,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 45.35003735264487,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09792134018242253,
+    "gate": "pre/2476",
+    "id": "smol.L10.v/2476",
+    "layer": 10,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.32840593749455,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08450121361265117,
+    "gate": "pre/3392",
+    "id": "smol.L10.v/3392",
+    "layer": 10,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.32840593749455,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07168987120186099,
+    "gate": "pre/5633",
+    "id": "smol.L10.v/5633",
+    "layer": 10,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.32840593749455,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08393410482525751,
+    "gate": "pre/7140",
+    "id": "smol.L10.v/7140",
+    "layer": 10,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.32840593749455,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09213838957370492,
+    "gate": "pre/2565",
+    "id": "smol.L11.k/2565",
+    "layer": 11,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 47.6286162758134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11186064771373233,
+    "gate": "pre/3106",
+    "id": "smol.L11.k/3106",
+    "layer": 11,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 47.6286162758134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07836498988016251,
+    "gate": "pre/5341",
+    "id": "smol.L11.k/5341",
+    "layer": 11,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 47.6286162758134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11637354233582393,
+    "gate": "pre/8025",
+    "id": "smol.L11.k/8025",
+    "layer": 11,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 47.6286162758134,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14268686932361666,
+    "gate": "mid/1573",
+    "id": "smol.L11.mlp_down/1573",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 64.80973565462888,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15513196857969924,
+    "gate": "mid/6608",
+    "id": "smol.L11.mlp_down/6608",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 64.80973565462888,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08592792500226283,
+    "gate": "mid/7419",
+    "id": "smol.L11.mlp_down/7419",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 64.80973565462888,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.19776805025906855,
+    "gate": "mid/7932",
+    "id": "smol.L11.mlp_down/7932",
+    "layer": 11,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 64.80973565462888,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09461251752653128,
+    "gate": "mid/1423",
+    "id": "smol.L11.mlp_gate/1423",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 45.68167549249303,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12785141071672365,
+    "gate": "mid/3390",
+    "id": "smol.L11.mlp_gate/3390",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 45.68167549249303,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.0858211962580866,
+    "gate": "mid/5878",
+    "id": "smol.L11.mlp_gate/5878",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 45.68167549249303,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07861175131041824,
+    "gate": "mid/7594",
+    "id": "smol.L11.mlp_gate/7594",
+    "layer": 11,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 45.68167549249303,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10074954706127648,
+    "gate": "mid/972",
+    "id": "smol.L11.mlp_up/972",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.58230617272343,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11419324757451496,
+    "gate": "mid/2315",
+    "id": "smol.L11.mlp_up/2315",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.58230617272343,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07748309088614891,
+    "gate": "mid/6177",
+    "id": "smol.L11.mlp_up/6177",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.58230617272343,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0771305118130157,
+    "gate": "mid/7594",
+    "id": "smol.L11.mlp_up/7594",
+    "layer": 11,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 44.58230617272343,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1456250151098964,
+    "gate": "mid/4779",
+    "id": "smol.L11.o/4779",
+    "layer": 11,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.637609794951935,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12100330726817914,
+    "gate": "mid/6390",
+    "id": "smol.L11.o/6390",
+    "layer": 11,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.637609794951935,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15711390918614085,
+    "gate": "mid/6608",
+    "id": "smol.L11.o/6608",
+    "layer": 11,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.637609794951935,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07824904788451743,
+    "gate": "mid/7594",
+    "id": "smol.L11.o/7594",
+    "layer": 11,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.637609794951935,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08045050454222438,
+    "gate": "pre/1278",
+    "id": "smol.L11.q/1278",
+    "layer": 11,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 43.314376630281366,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09186919605640147,
+    "gate": "pre/3591",
+    "id": "smol.L11.q/3591",
+    "layer": 11,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 43.314376630281366,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09360910167957363,
+    "gate": "pre/6098",
+    "id": "smol.L11.q/6098",
+    "layer": 11,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 43.314376630281366,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12248615340559381,
+    "gate": "pre/6902",
+    "id": "smol.L11.q/6902",
+    "layer": 11,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 43.314376630281366,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14257570406661904,
+    "gate": "pre/4828",
+    "id": "smol.L11.v/4828",
+    "layer": 11,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.405006263358313,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16549961445735922,
+    "gate": "pre/5691",
+    "id": "smol.L11.v/5691",
+    "layer": 11,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.405006263358313,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10959368684602883,
+    "gate": "pre/7954",
+    "id": "smol.L11.v/7954",
+    "layer": 11,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.405006263358313,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12669111836041239,
+    "gate": "pre/8025",
+    "id": "smol.L11.v/8025",
+    "layer": 11,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 30.405006263358313,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0732625228544705,
+    "gate": "pre/3159",
+    "id": "smol.L12.k/3159",
+    "layer": 12,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.30690357735872,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.20731046616814866,
+    "gate": "pre/4312",
+    "id": "smol.L12.k/4312",
+    "layer": 12,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.30690357735872,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0819736252587003,
+    "gate": "pre/7153",
+    "id": "smol.L12.k/7153",
+    "layer": 12,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.30690357735872,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0980231145072619,
+    "gate": "pre/7870",
+    "id": "smol.L12.k/7870",
+    "layer": 12,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.30690357735872,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13307446617562288,
+    "gate": "mid/2204",
+    "id": "smol.L12.mlp_down/2204",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 67.3635444644494,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1882679673795276,
+    "gate": "mid/2488",
+    "id": "smol.L12.mlp_down/2488",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 67.3635444644494,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16914144536387946,
+    "gate": "mid/4974",
+    "id": "smol.L12.mlp_down/4974",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 67.3635444644494,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3708996597980528,
+    "gate": "mid/6032",
+    "id": "smol.L12.mlp_down/6032",
+    "layer": 12,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 67.3635444644494,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09782484423383343,
+    "gate": "mid/1423",
+    "id": "smol.L12.mlp_gate/1423",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.25459823753034,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10034868770218601,
+    "gate": "mid/2342",
+    "id": "smol.L12.mlp_gate/2342",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.25459823753034,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07971403945550914,
+    "gate": "mid/7459",
+    "id": "smol.L12.mlp_gate/7459",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.25459823753034,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07411011509691105,
+    "gate": "mid/7567",
+    "id": "smol.L12.mlp_gate/7567",
+    "layer": 12,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 46.25459823753034,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13659301048823602,
+    "gate": "mid/442",
+    "id": "smol.L12.mlp_up/442",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 45.17441038890283,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07706519506620478,
+    "gate": "mid/4662",
+    "id": "smol.L12.mlp_up/4662",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 45.17441038890283,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11367647644068463,
+    "gate": "mid/5615",
+    "id": "smol.L12.mlp_up/5615",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 45.17441038890283,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1055766909921109,
+    "gate": "mid/6625",
+    "id": "smol.L12.mlp_up/6625",
+    "layer": 12,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 45.17441038890283,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14372126525712292,
+    "gate": "mid/1573",
+    "id": "smol.L12.o/1573",
+    "layer": 12,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 51.93663934481432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20195136216333917,
+    "gate": "mid/4242",
+    "id": "smol.L12.o/4242",
+    "layer": 12,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 51.93663934481432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15655823760159307,
+    "gate": "mid/4779",
+    "id": "smol.L12.o/4779",
+    "layer": 12,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 51.93663934481432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.4395212909753467,
+    "gate": "mid/6654",
+    "id": "smol.L12.o/6654",
+    "layer": 12,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 51.93663934481432,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1195959428876875,
+    "gate": "pre/1386",
+    "id": "smol.L12.q/1386",
+    "layer": 12,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 47.49317955623988,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08989614320307945,
+    "gate": "pre/3591",
+    "id": "smol.L12.q/3591",
+    "layer": 12,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 47.49317955623988,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.14321294653521718,
+    "gate": "pre/6432",
+    "id": "smol.L12.q/6432",
+    "layer": 12,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 47.49317955623988,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08181031890001203,
+    "gate": "pre/7153",
+    "id": "smol.L12.q/7153",
+    "layer": 12,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 47.49317955623988,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09617717790271339,
+    "gate": "pre/2476",
+    "id": "smol.L12.v/2476",
+    "layer": 12,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 34.12435622087055,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08678921875875077,
+    "gate": "pre/3830",
+    "id": "smol.L12.v/3830",
+    "layer": 12,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 34.12435622087055,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.15262986370586623,
+    "gate": "pre/4828",
+    "id": "smol.L12.v/4828",
+    "layer": 12,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 34.12435622087055,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07358378790052578,
+    "gate": "pre/5079",
+    "id": "smol.L12.v/5079",
+    "layer": 12,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 34.12435622087055,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.19545240441810785,
+    "gate": "pre/4312",
+    "id": "smol.L13.k/4312",
+    "layer": 13,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 49.14036285576913,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07335717825492821,
+    "gate": "pre/5079",
+    "id": "smol.L13.k/5079",
+    "layer": 13,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 49.14036285576913,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08328208255462254,
+    "gate": "pre/6190",
+    "id": "smol.L13.k/6190",
+    "layer": 13,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 49.14036285576913,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11012427705567895,
+    "gate": "pre/6399",
+    "id": "smol.L13.k/6399",
+    "layer": 13,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 49.14036285576913,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.1513951489148934,
+    "gate": "mid/1573",
+    "id": "smol.L13.mlp_down/1573",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 72.8861881852881,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2742796685954001,
+    "gate": "mid/3905",
+    "id": "smol.L13.mlp_down/3905",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 72.8861881852881,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1820770541294006,
+    "gate": "mid/4974",
+    "id": "smol.L13.mlp_down/4974",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 72.8861881852881,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20318840616488673,
+    "gate": "mid/5223",
+    "id": "smol.L13.mlp_down/5223",
+    "layer": 13,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 72.8861881852881,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.12307997698314911,
+    "gate": "mid/3390",
+    "id": "smol.L13.mlp_gate/3390",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.03519737899437,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.12066037281184598,
+    "gate": "mid/5804",
+    "id": "smol.L13.mlp_gate/5804",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.03519737899437,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07312818590556684,
+    "gate": "mid/6680",
+    "id": "smol.L13.mlp_gate/6680",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.03519737899437,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07815745289666594,
+    "gate": "mid/7567",
+    "id": "smol.L13.mlp_gate/7567",
+    "layer": 13,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.03519737899437,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09732995415451924,
+    "gate": "mid/258",
+    "id": "smol.L13.mlp_up/258",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 46.3843011128155,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09491516059239097,
+    "gate": "mid/2498",
+    "id": "smol.L13.mlp_up/2498",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 46.3843011128155,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.10276412200068298,
+    "gate": "mid/6710",
+    "id": "smol.L13.mlp_up/6710",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 46.3843011128155,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0783052567990076,
+    "gate": "mid/7567",
+    "id": "smol.L13.mlp_up/7567",
+    "layer": 13,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 46.3843011128155,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.09495921235184882,
+    "gate": "mid/685",
+    "id": "smol.L13.o/685",
+    "layer": 13,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.278597188702854,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15761080202258823,
+    "gate": "mid/4779",
+    "id": "smol.L13.o/4779",
+    "layer": 13,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.278597188702854,
+    "write_norm": 1.0000001192092896
+  },
+  {
+    "beta": 0.1551566265397122,
+    "gate": "mid/6390",
+    "id": "smol.L13.o/6390",
+    "layer": 13,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.278597188702854,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.4442183361056634,
+    "gate": "mid/6654",
+    "id": "smol.L13.o/6654",
+    "layer": 13,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 48.278597188702854,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09593309309036203,
+    "gate": "pre/6098",
+    "id": "smol.L13.q/6098",
+    "layer": 13,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.91531850290047,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08339692801031971,
+    "gate": "pre/6190",
+    "id": "smol.L13.q/6190",
+    "layer": 13,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.91531850290047,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08301359398369597,
+    "gate": "pre/7076",
+    "id": "smol.L13.q/7076",
+    "layer": 13,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.91531850290047,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11013793023514602,
+    "gate": "pre/7954",
+    "id": "smol.L13.q/7954",
+    "layer": 13,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.91531850290047,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.13538933653791252,
+    "gate": "pre/4828",
+    "id": "smol.L13.v/4828",
+    "layer": 13,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 32.198510362722054,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07318422476701772,
+    "gate": "pre/5079",
+    "id": "smol.L13.v/5079",
+    "layer": 13,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 32.198510362722054,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1430426896196514,
+    "gate": "pre/5691",
+    "id": "smol.L13.v/5691",
+    "layer": 13,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 32.198510362722054,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08154794893461505,
+    "gate": "pre/6190",
+    "id": "smol.L13.v/6190",
+    "layer": 13,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 32.198510362722054,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.0803747918349358,
+    "gate": "pre/1278",
+    "id": "smol.L14.k/1278",
+    "layer": 14,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 48.71028362722762,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16060823647144898,
+    "gate": "pre/2697",
+    "id": "smol.L14.k/2697",
+    "layer": 14,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 48.71028362722762,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08002556788612686,
+    "gate": "pre/5311",
+    "id": "smol.L14.k/5311",
+    "layer": 14,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 48.71028362722762,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10706296188666306,
+    "gate": "pre/6399",
+    "id": "smol.L14.k/6399",
+    "layer": 14,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 48.71028362722762,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.18707843207965993,
+    "gate": "mid/2488",
+    "id": "smol.L14.mlp_down/2488",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 82.36321522167503,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.2863176345352665,
+    "gate": "mid/2961",
+    "id": "smol.L14.mlp_down/2961",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 82.36321522167503,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.3459138833440843,
+    "gate": "mid/3637",
+    "id": "smol.L14.mlp_down/3637",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 82.36321522167503,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.18575071218751407,
+    "gate": "mid/3905",
+    "id": "smol.L14.mlp_down/3905",
+    "layer": 14,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 82.36321522167503,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08644547896698003,
+    "gate": "mid/685",
+    "id": "smol.L14.mlp_gate/685",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.7664494136915,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10965935229517572,
+    "gate": "mid/1205",
+    "id": "smol.L14.mlp_gate/1205",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.7664494136915,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.35470050941803166,
+    "gate": "mid/6195",
+    "id": "smol.L14.mlp_gate/6195",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.7664494136915,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07517586290005464,
+    "gate": "mid/6680",
+    "id": "smol.L14.mlp_gate/6680",
+    "layer": 14,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 47.7664494136915,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07294974275430328,
+    "gate": "mid/499",
+    "id": "smol.L14.mlp_up/499",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 47.48610534786434,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08993429218582488,
+    "gate": "mid/1006",
+    "id": "smol.L14.mlp_up/1006",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 47.48610534786434,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.08780113859328983,
+    "gate": "mid/1339",
+    "id": "smol.L14.mlp_up/1339",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 47.48610534786434,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08842219765276622,
+    "gate": "mid/7743",
+    "id": "smol.L14.mlp_up/7743",
+    "layer": 14,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 47.48610534786434,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.15149947272296665,
+    "gate": "mid/2204",
+    "id": "smol.L14.o/2204",
+    "layer": 14,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 57.0569653677203,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09555810894994701,
+    "gate": "mid/2498",
+    "id": "smol.L14.o/2498",
+    "layer": 14,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 57.0569653677203,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09683836799315143,
+    "gate": "mid/3758",
+    "id": "smol.L14.o/3758",
+    "layer": 14,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 57.0569653677203,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.100669697099892,
+    "gate": "mid/6706",
+    "id": "smol.L14.o/6706",
+    "layer": 14,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 57.0569653677203,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10324925066728656,
+    "gate": "pre/321",
+    "id": "smol.L14.q/321",
+    "layer": 14,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.596966905000286,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.16708146317922723,
+    "gate": "pre/2697",
+    "id": "smol.L14.q/2697",
+    "layer": 14,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.596966905000286,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08518577478684494,
+    "gate": "pre/3830",
+    "id": "smol.L14.q/3830",
+    "layer": 14,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.596966905000286,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.07927175312298802,
+    "gate": "pre/5311",
+    "id": "smol.L14.q/5311",
+    "layer": 14,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 42.596966905000286,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.18772370948294256,
+    "gate": "pre/1820",
+    "id": "smol.L14.v/1820",
+    "layer": 14,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 31.640964795616195,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.19129240891606558,
+    "gate": "pre/1859",
+    "id": "smol.L14.v/1859",
+    "layer": 14,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 31.640964795616195,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10837566954805843,
+    "gate": "pre/1932",
+    "id": "smol.L14.v/1932",
+    "layer": 14,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 31.640964795616195,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08725024966955176,
+    "gate": "pre/3830",
+    "id": "smol.L14.v/3830",
+    "layer": 14,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 31.640964795616195,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07891954926538776,
+    "gate": "pre/256",
+    "id": "smol.L15.k/256",
+    "layer": 15,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.261578193226406,
+    "write_norm": 0.9999998807907104
+  },
+  {
+    "beta": 0.21900194372974804,
+    "gate": "pre/4312",
+    "id": "smol.L15.k/4312",
+    "layer": 15,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.261578193226406,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10122082785090931,
+    "gate": "pre/5838",
+    "id": "smol.L15.k/5838",
+    "layer": 15,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.261578193226406,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07455109819047669,
+    "gate": "pre/7487",
+    "id": "smol.L15.k/7487",
+    "layer": 15,
+    "matrix": "k",
+    "model": "smol",
+    "sigma": 53.261578193226406,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1968209053971308,
+    "gate": "mid/2488",
+    "id": "smol.L15.mlp_down/2488",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 99.78860785420842,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.20847194306013683,
+    "gate": "mid/4242",
+    "id": "smol.L15.mlp_down/4242",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 99.78860785420842,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.16261124638614943,
+    "gate": "mid/5223",
+    "id": "smol.L15.mlp_down/5223",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 99.78860785420842,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.40944727396033453,
+    "gate": "mid/6032",
+    "id": "smol.L15.mlp_down/6032",
+    "layer": 15,
+    "matrix": "mlp_down",
+    "model": "smol",
+    "sigma": 99.78860785420842,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.433639484048544,
+    "gate": "mid/0",
+    "id": "smol.L15.mlp_gate/0",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 50.90336024572592,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.11372477226421253,
+    "gate": "mid/1205",
+    "id": "smol.L15.mlp_gate/1205",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 50.90336024572592,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.09152336162240839,
+    "gate": "mid/3935",
+    "id": "smol.L15.mlp_gate/3935",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 50.90336024572592,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07933158389047924,
+    "gate": "mid/7459",
+    "id": "smol.L15.mlp_gate/7459",
+    "layer": 15,
+    "matrix": "mlp_gate",
+    "model": "smol",
+    "sigma": 50.90336024572592,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08793592874999825,
+    "gate": "mid/3935",
+    "id": "smol.L15.mlp_up/3935",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 51.2510060080567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.23130432553586452,
+    "gate": "mid/4783",
+    "id": "smol.L15.mlp_up/4783",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 51.2510060080567,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.15429391837700313,
+    "gate": "mid/5801",
+    "id": "smol.L15.mlp_up/5801",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 51.2510060080567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07915558782572128,
+    "gate": "mid/7459",
+    "id": "smol.L15.mlp_up/7459",
+    "layer": 15,
+    "matrix": "mlp_up",
+    "model": "smol",
+    "sigma": 51.2510060080567,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.14042472593331057,
+    "gate": "mid/2204",
+    "id": "smol.L15.o/2204",
+    "layer": 15,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 61.19896397423968,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.1052311207430859,
+    "gate": "mid/2279",
+    "id": "smol.L15.o/2279",
+    "layer": 15,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 61.19896397423968,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10114512632231337,
+    "gate": "mid/2342",
+    "id": "smol.L15.o/2342",
+    "layer": 15,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 61.19896397423968,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08299204792311961,
+    "gate": "mid/7428",
+    "id": "smol.L15.o/7428",
+    "layer": 15,
+    "matrix": "o",
+    "model": "smol",
+    "sigma": 61.19896397423968,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10790095769898028,
+    "gate": "pre/321",
+    "id": "smol.L15.q/321",
+    "layer": 15,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 44.87630487007315,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.16847905072761057,
+    "gate": "pre/2697",
+    "id": "smol.L15.q/2697",
+    "layer": 15,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 44.87630487007315,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.08949499216169739,
+    "gate": "pre/3556",
+    "id": "smol.L15.q/3556",
+    "layer": 15,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 44.87630487007315,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.14366555787284507,
+    "gate": "pre/6432",
+    "id": "smol.L15.q/6432",
+    "layer": 15,
+    "matrix": "q",
+    "model": "smol",
+    "sigma": 44.87630487007315,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.10061026340813665,
+    "gate": "pre/321",
+    "id": "smol.L15.v/321",
+    "layer": 15,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 39.37207426307022,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.10488699200181045,
+    "gate": "pre/1932",
+    "id": "smol.L15.v/1932",
+    "layer": 15,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 39.37207426307022,
+    "write_norm": 1.0
+  },
+  {
+    "beta": 0.07431319671878812,
+    "gate": "pre/3159",
+    "id": "smol.L15.v/3159",
+    "layer": 15,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 39.37207426307022,
+    "write_norm": 0.9999999403953552
+  },
+  {
+    "beta": 0.0816598577698303,
+    "gate": "pre/7119",
+    "id": "smol.L15.v/7119",
+    "layer": 15,
+    "matrix": "v",
+    "model": "smol",
+    "sigma": 39.37207426307022,
+    "write_norm": 1.0
+  }
+]
