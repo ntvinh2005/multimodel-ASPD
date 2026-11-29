@@ -1,0 +1,95 @@
+[
+  {
+    "circuit": "single-format-000",
+    "formats": {
+      "day_first": {
+        "both_active": 0,
+        "measured": 80,
+        "paired_absolute_minus_control": {
+          "ci95": null,
+          "mean": null,
+          "n": 0
+        },
+        "paired_control_active_inputs": 0,
+        "signed_response": {
+          "ci95": null,
+          "mean": null,
+          "n": 0
+        }
+      },
+      "iso": {
+        "both_active": 0,
+        "measured": 80,
+        "paired_absolute_minus_control": {
+          "ci95": null,
+          "mean": null,
+          "n": 0
+        },
+        "paired_control_active_inputs": 0,
+        "signed_response": {
+          "ci95": null,
+          "mean": null,
+          "n": 0
+        }
+      }
+    },
+    "paired_day_first_minus_iso": {
+      "ci95": null,
+      "mean": null,
+      "n": 0
+    },
+    "source": "gemma.L09.mlp_gate/2204",
+    "target": "gemma.L09.mlp_down/2204"
+  },
+  {
+    "circuit": "single-format-001",
+    "formats": {
+      "day_first": {
+        "both_active": 14,
+        "measured": 80,
+        "paired_absolute_minus_control": {
+          "ci95": null,
+          "mean": null,
+          "n": 0
+        },
+        "paired_control_active_inputs": 0,
+        "signed_response": {
+          "ci95": [
+            0.4083983938584077,
+            0.502059989363043
+          ],
+          "mean": 0.45337271854614275,
+          "n": 5
+        }
+      },
+      "iso": {
+        "both_active": 66,
+        "measured": 80,
+        "paired_absolute_minus_control": {
+          "ci95": null,
+          "mean": null,
+          "n": 0
+        },
+        "paired_control_active_inputs": 0,
+        "signed_response": {
+          "ci95": [
+            0.11200739245414935,
+            0.130156970987148
+          ],
+          "mean": 0.12116141390275922,
+          "n": 18
+        }
+      }
+    },
+    "paired_day_first_minus_iso": {
+      "ci95": [
+        0.2662183826887393,
+        0.3765797219735134
+      ],
+      "mean": 0.317455859558739,
+      "n": 5
+    },
+    "source": "gemma.L09.mlp_up/7428",
+    "target": "gemma.L09.mlp_down/2961"
+  }
+]
