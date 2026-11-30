@@ -1,0 +1,330 @@
+[
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-base-iso/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-base-iso/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "f21b9c11e37d47ffa8a117d12426c7c0fc0bdd82faca87cec380da6eb330bf9c",
+      "f95ec3f34c1d188df6f83c5fbe5ea736b994c3674e4f18e7a252e9dd155c006e"
+    ],
+    "variant": "relative-base-iso"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-base-words/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-base-words/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "ec21a8e12e5babf9108756868fad6ad1d1385fb144da8dc9ce4ef9eabc018146",
+      "098afca5cf8ec24f7f2126fd4301ca1cadd64f14ede39560dab16bd2e74e2dfe"
+    ],
+    "variant": "relative-base-words"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-equivalent_target-iso/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-equivalent_target-iso/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "24f35521e993067a738eb307a8d1839f42fde7b3087fe4b55a84e54bc3f498d4",
+      "02dbe4d7d088c1a2d93c5a7afc7954aaf82bea42594161f12f3598c0716d9137"
+    ],
+    "variant": "relative-equivalent_target-iso"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-equivalent_target-words/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-equivalent_target-words/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "c9314ceb5d9a797fe9108fc16f4f6fb8f225a4d45dc12c6b615a99d0db5c0d5e",
+      "c0c82ac60a6648528dde231f039603f762379c7f28b5a9e46463dc122cd1de27"
+    ],
+    "variant": "relative-equivalent_target-words"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-joint-iso/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-joint-iso/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "af11688324c4ba2a871471ddeafcc2e911734a5701c12edfa0b18ff633513583",
+      "f8eed3af09ced3736a0343370d9d5393caa21adbc200ddad73efe5044ddad7e2"
+    ],
+    "variant": "relative-joint-iso"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-joint-words/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-joint-words/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "9f0e3085be59b56c1b2a6fc33a72ac3e1f73eb043d68405b8ea6b1ca5a1ea3da",
+      "5427c1dc31defb71998b508d92f3bd0efe9f5bab8807ce8458ec41383a4e991c"
+    ],
+    "variant": "relative-joint-words"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-offset_only-iso/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-offset_only-iso/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "f3c9f6de7977cff8d72bf852b0ca37d88be02e47b76d23249d71747fa925b27a",
+      "45b28d609e76fc0032ce6b9da0c3b84bdb100336f946caccf969ae778ef7d67e"
+    ],
+    "variant": "relative-offset_only-iso"
+  },
+  {
+    "examples": [
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-offset_only-words/target/literal/0",
+      "t2-reference-frames-v1/discovery/t2-discovery-00/relative-offset_only-words/reference/literal/0"
+    ],
+    "family": "t2-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "ccece570d64292b4d5bac10dee91417b972d00a0ee14c6a505fd06da51d7cd5b",
+      "15c30ca0d347a552e1b385de0dc0d564c463db0bdad1f2cf7e189a4b232611dc"
+    ],
+    "variant": "relative-offset_only-words"
+  }
+]

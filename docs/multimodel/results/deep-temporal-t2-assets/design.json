@@ -1,0 +1,34 @@
+{
+  "confirmation_requires": "lead-approved frozen plan and complete discovery",
+  "contrasts": {
+    "interchange": [
+      "relative",
+      "absolute"
+    ],
+    "recombination": [
+      "base",
+      "reference_only",
+      "offset_only",
+      "joint"
+    ],
+    "same_offset": [
+      "base",
+      "reference_only"
+    ],
+    "same_reference": [
+      "base",
+      "offset_only"
+    ],
+    "same_target": [
+      "base",
+      "equivalent_target"
+    ]
+  },
+  "experiment": "t2-reference-frames-v2",
+  "proposed_decisions": {
+    "forced_accuracy_min": 0.8,
+    "literal_accuracy_min": 0.8,
+    "min_confirmation_families": 20,
+    "primary_ci_lower_vs_chance": 0.5
+  }
+}

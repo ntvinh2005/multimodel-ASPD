@@ -7,7 +7,7 @@ from datetime import date, timedelta
 
 from aspd.multimodel.v3.deep_temporal import Context, cases
 
-EXPERIMENT = "t2-reference-frames-v1"
+EXPERIMENT = "t2-reference-frames-v2"
 TEMPLATES = {
     "discovery": (
         ("The reference date is ", ". Move ", " days "),
@@ -74,7 +74,7 @@ def families(split):
         raise ValueError(f"unknown split {split}")
     for i in range(count):
         # Use disjoint dates with some within-month support in both directions.
-        base = date(year + i, 1 + i % 12, 9 + i % 4)
+        base = date(year + i, 1 + i % 12, 10 + i % 4)
         other = base + timedelta(days=5)
         direction = -1 if i % 2 else 1
         offsets = (direction * (1 + i % 3), direction * (7 + i % 3))
@@ -97,7 +97,6 @@ def generate(split):
     for family, i, refs, offsets in families(split):
         template = TEMPLATES[split][i % len(TEMPLATES[split])]
         factorial = cells(refs, offsets)
-        foil_step = timedelta(days=1 if i % 2 == 0 else -1)
         _, r0, o0, t0 = factorial[0]
         equivalent_off = -o0
         equivalent_ref = t0 - timedelta(days=equivalent_off)
@@ -121,44 +120,62 @@ def generate(split):
                     "fit_eligible": label != "joint",
                     "template": i % len(TEMPLATES[split]),
                 }
-                alternatives = (
-                    ("target", fmt(t, style), fmt(t + foil_step, style)),
-                    ("reference", fmt(r, style), fmt(r + foil_step, style)),
-                    ("offset", str(abs(o)), str(abs(o) + foil_step.days)),
-                    (
-                        "direction",
-                        "forward" if o > 0 else "backward",
-                        "backward" if o > 0 else "forward",
-                    ),
-                )
-                for op, a, b in alternatives:
-                    yield from cases(
-                        EXPERIMENT,
-                        split,
-                        family,
-                        f"relative-{label}-{style}",
-                        c,
-                        op,
-                        QUESTIONS[op],
-                        a,
-                        b,
-                        meta,
-                        reverse=(i + j) % 2 == 0,
-                    )
-                explicit = context(((None, "The target date is "), ("target", fmt(t, style))))
+                direction = "forward" if o > 0 else "backward"
+                opposite = "backward" if o > 0 else "forward"
                 yield from cases(
                     EXPERIMENT,
                     split,
                     family,
-                    f"absolute-{label}-{style}",
-                    explicit,
-                    "target",
-                    "What is the stated target date?",
-                    fmt(t, style),
-                    fmt(t + foil_step, style),
-                    {**meta, "form": "absolute"},
+                    f"relative-{label}-{style}",
+                    c,
+                    "direction",
+                    QUESTIONS["direction"],
+                    direction,
+                    opposite,
+                    meta,
                     reverse=(i + j) % 2 == 0,
                 )
+                lead = (
+                    "The target date is "
+                    if split == "discovery"
+                    else "The archival record places the resulting event on "
+                )
+                explicit = context(((None, lead), ("target", fmt(t, style))))
+                for sign in (-1, 1):
+                    step = timedelta(days=sign)
+                    alternatives = (
+                        ("target", fmt(t, style), fmt(t + step, style)),
+                        ("reference", fmt(r, style), fmt(r + step, style)),
+                        ("offset", str(abs(o)), str(abs(o) + sign)),
+                    )
+                    controlled = {**meta, "foil_delta": sign}
+                    for op, a, b in alternatives:
+                        yield from cases(
+                            EXPERIMENT,
+                            split,
+                            family,
+                            f"relative-{label}-{style}-foil{sign:+d}",
+                            c,
+                            op,
+                            QUESTIONS[op],
+                            a,
+                            b,
+                            controlled,
+                            reverse=(i + j) % 2 == 0,
+                        )
+                    yield from cases(
+                        EXPERIMENT,
+                        split,
+                        family,
+                        f"absolute-{label}-{style}-foil{sign:+d}",
+                        explicit,
+                        "target",
+                        "What is the stated target date?",
+                        fmt(t, style),
+                        fmt(t + step, style),
+                        {**controlled, "form": "absolute"},
+                        reverse=(i + j) % 2 == 0,
+                    )
         for j, (label, ref, off, target) in enumerate(factorial):
             sign = "+" if off > 0 else "-"
             c = context(
@@ -180,7 +197,7 @@ def generate(split):
                 "integer_arithmetic",
                 "What is the resulting integer?",
                 str(target.day),
-                str(target.day + foil_step.days),
+                str(target.day + (1 if (i // 2 + j) % 2 == 0 else -1)),
                 {
                     "domain": "integer",
                     "cell": label,

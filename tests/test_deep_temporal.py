@@ -154,3 +154,18 @@ def test_t2_joint_is_reserved():
                 for key in ("reference", "target")
             }
             assert block["base"]["target"] == block["equivalent_target"]["target"]
+
+
+def test_temporal_direction_cannot_determine_the_correct_target_order():
+    for split in ("discovery", "heldout"):
+        balance = {}
+        for row in design.generate(split):
+            m = row["metadata"]
+            if (
+                row["operation"] == "target"
+                and row["mode"] == "literal"
+                and m.get("form") == "relative"
+            ):
+                key = (row["family"], m["cell"], m["format"])
+                balance.setdefault(key, []).append(m["foil_delta"])
+        assert balance and all(sorted(x) == [-1, 1] for x in balance.values())

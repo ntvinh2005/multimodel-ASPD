@@ -1,0 +1,237 @@
+{
+  "answer_order": [
+    {
+      "count": 980,
+      "index": 0,
+      "mode": "forced",
+      "split": "discovery"
+    },
+    {
+      "count": 980,
+      "index": 1,
+      "mode": "forced",
+      "split": "discovery"
+    },
+    {
+      "count": 490,
+      "index": 0,
+      "mode": "literal",
+      "split": "discovery"
+    },
+    {
+      "count": 490,
+      "index": 1,
+      "mode": "literal",
+      "split": "discovery"
+    },
+    {
+      "count": 2352,
+      "index": 0,
+      "mode": "forced",
+      "split": "heldout"
+    },
+    {
+      "count": 2352,
+      "index": 1,
+      "mode": "forced",
+      "split": "heldout"
+    },
+    {
+      "count": 1176,
+      "index": 0,
+      "mode": "literal",
+      "split": "heldout"
+    },
+    {
+      "count": 1176,
+      "index": 1,
+      "mode": "literal",
+      "split": "heldout"
+    }
+  ],
+  "counts": [
+    {
+      "count": 200,
+      "mode": "forced",
+      "operation": "direction",
+      "split": "discovery"
+    },
+    {
+      "count": 100,
+      "mode": "literal",
+      "operation": "direction",
+      "split": "discovery"
+    },
+    {
+      "count": 80,
+      "mode": "forced",
+      "operation": "identifier",
+      "split": "discovery"
+    },
+    {
+      "count": 40,
+      "mode": "literal",
+      "operation": "identifier",
+      "split": "discovery"
+    },
+    {
+      "count": 80,
+      "mode": "forced",
+      "operation": "integer_arithmetic",
+      "split": "discovery"
+    },
+    {
+      "count": 40,
+      "mode": "literal",
+      "operation": "integer_arithmetic",
+      "split": "discovery"
+    },
+    {
+      "count": 400,
+      "mode": "forced",
+      "operation": "offset",
+      "split": "discovery"
+    },
+    {
+      "count": 200,
+      "mode": "literal",
+      "operation": "offset",
+      "split": "discovery"
+    },
+    {
+      "count": 400,
+      "mode": "forced",
+      "operation": "reference",
+      "split": "discovery"
+    },
+    {
+      "count": 200,
+      "mode": "literal",
+      "operation": "reference",
+      "split": "discovery"
+    },
+    {
+      "count": 800,
+      "mode": "forced",
+      "operation": "target",
+      "split": "discovery"
+    },
+    {
+      "count": 400,
+      "mode": "literal",
+      "operation": "target",
+      "split": "discovery"
+    },
+    {
+      "count": 480,
+      "mode": "forced",
+      "operation": "direction",
+      "split": "heldout"
+    },
+    {
+      "count": 240,
+      "mode": "literal",
+      "operation": "direction",
+      "split": "heldout"
+    },
+    {
+      "count": 192,
+      "mode": "forced",
+      "operation": "identifier",
+      "split": "heldout"
+    },
+    {
+      "count": 96,
+      "mode": "literal",
+      "operation": "identifier",
+      "split": "heldout"
+    },
+    {
+      "count": 192,
+      "mode": "forced",
+      "operation": "integer_arithmetic",
+      "split": "heldout"
+    },
+    {
+      "count": 96,
+      "mode": "literal",
+      "operation": "integer_arithmetic",
+      "split": "heldout"
+    },
+    {
+      "count": 960,
+      "mode": "forced",
+      "operation": "offset",
+      "split": "heldout"
+    },
+    {
+      "count": 480,
+      "mode": "literal",
+      "operation": "offset",
+      "split": "heldout"
+    },
+    {
+      "count": 960,
+      "mode": "forced",
+      "operation": "reference",
+      "split": "heldout"
+    },
+    {
+      "count": 480,
+      "mode": "literal",
+      "operation": "reference",
+      "split": "heldout"
+    },
+    {
+      "count": 1920,
+      "mode": "forced",
+      "operation": "target",
+      "split": "heldout"
+    },
+    {
+      "count": 960,
+      "mode": "literal",
+      "operation": "target",
+      "split": "heldout"
+    }
+  ],
+  "question_independent_prefixes": 1972,
+  "unequal_answer_tokens": [
+    {
+      "count": 43,
+      "mode": "literal",
+      "model": "gemma",
+      "split": "discovery"
+    },
+    {
+      "count": 43,
+      "mode": "literal",
+      "model": "granite",
+      "split": "discovery"
+    },
+    {
+      "count": 43,
+      "mode": "literal",
+      "model": "smol",
+      "split": "discovery"
+    },
+    {
+      "count": 114,
+      "mode": "literal",
+      "model": "gemma",
+      "split": "heldout"
+    },
+    {
+      "count": 114,
+      "mode": "literal",
+      "model": "granite",
+      "split": "heldout"
+    },
+    {
+      "count": 114,
+      "mode": "literal",
+      "model": "smol",
+      "split": "heldout"
+    }
+  ]
+}
