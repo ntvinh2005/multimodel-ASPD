@@ -1,0 +1,65 @@
+{
+  "control_selection": {
+    "epoch": "before any heldout evaluation",
+    "min_confirmation_families": 12,
+    "min_discovery_families": 3,
+    "missing": "an inactive or underpowered learned control leaves specificity unresolved",
+    "noise": "10 times the same-case numerical floor and at least 90 percent resolved for corridor claims",
+    "norm_matching": "normalize learned removal direction to target rank-one write norm in each active case",
+    "paired_intervals": "pointwise matched-family 95 percent bootstrap, compare each available control directly",
+    "selection": "same matrix, beta > .07, retain the measured prior norm-calibrated match if it qualifies; otherwise rank independent joint-support families, cases, beta and stable id"
+  },
+  "controls": {
+    "day_first": {
+      "down": 1117,
+      "gate": 1117,
+      "up": 685
+    },
+    "iso": {
+      "down": 1657,
+      "gate": null,
+      "up": 685
+    }
+  },
+  "frozen_targets": {
+    "independent_confirm_families": 24,
+    "independent_unit": "family mean; pointwise matched-family 95 percent bootstrap, each lower bound above zero; minimum 12 eligible families",
+    "local": [
+      {
+        "format": "day_first",
+        "parent": "gemma.L14.mlp_gate/7417",
+        "receiver": "gemma.L14.mlp_down/27"
+      },
+      {
+        "format": "day_first",
+        "parent": "gemma.L14.mlp_up/27",
+        "receiver": "gemma.L14.mlp_down/27"
+      },
+      {
+        "format": "iso",
+        "parent": "gemma.L14.mlp_up/27",
+        "receiver": "gemma.L14.mlp_down/27"
+      }
+    ],
+    "local_criteria": "positive signed effect; paired magnitude advantage over matched active same-matrix and random norm controls",
+    "local_sign": "positive normalized receiving coefficient, patched minus clean",
+    "written_restoration": {
+      "criteria": "paired positive restoration attenuation with attenuation contrasts for learned and random strength-matched source perturbations; message resolution measured separately",
+      "format": "day_first",
+      "layer": 19,
+      "operator": "native_mlp",
+      "sign": "positive attenuation of donor-directed message and MLP effects"
+    }
+  },
+  "restorations": {
+    "attn": {
+      "discovery_median_ratio": 0.020974014663379583,
+      "layer": 15
+    },
+    "mlp": {
+      "discovery_median_ratio": 0.0145930506603339,
+      "layer": 19
+    }
+  },
+  "scope": "local-written-restoration"
+}

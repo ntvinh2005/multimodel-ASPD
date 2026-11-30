@@ -318,7 +318,44 @@ def native_causal(directory):
             "arms": entries,
             "matched_content_minus_code": contrasts,
         }
+    selected = [
+        r
+        for r in rows
+        if r["format"] == "day_first" and "restore_mlp_cross_content_residual" in r["arms"]
+    ]
+    if selected:
+        formats["written_L32_mediation"] = native_granite_restoration(selected)
     return {"sha": digest, "manifest": manifest, "formats": formats}
+
+
+def native_granite_restoration(rows):
+    target = "cross_content_residual"
+    control_names = ("cross_code_matched_norm", "matched_norm")
+
+    def attenuation(row, arm, key):
+        original = row["arms"][arm][key]
+        restore = row["arms"][f"restore_mlp_{arm}"][key]
+        return original - restore if None not in (original, restore) else None
+
+    result = {}
+    for key in ("message_fraction", "mlp_fraction"):
+        values = [(r["group"], attenuation(r, target, key)) for r in rows]
+        result[key] = {
+            "target_attenuation": by_family(values),
+            "target_minus_random_live": by_family(
+                (r["group"], r["arms"][target][key] - r["arms"]["matched_norm"][key])
+                for r in rows
+                if None not in (r["arms"][target][key], r["arms"]["matched_norm"][key])
+            ),
+        }
+        for control in control_names:
+            paired = []
+            for row, (group, target_value) in zip(rows, values, strict=True):
+                baseline = attenuation(row, control, key)
+                if None not in (target_value, baseline):
+                    paired.append((group, target_value - baseline))
+            result[key][f"target_minus_{control}_attenuation"] = by_family(paired)
+    return result
 
 
 def main():

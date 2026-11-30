@@ -1,0 +1,23 @@
+{
+  "artifacts": {
+    "plan.json": "c268ee06c9b976a58de5d3f894f4d646835a7fbcbfad219aa56db64927b78f97"
+  },
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "driver_sha": "45fb671f103eae67bfcda6020d3b1ca1b486c1a6cdf9ef5f4d9d1ed5d715c67b",
+  "model": "granite",
+  "prepared_sha": "3f766d51c8cfebe215b8c652b9b8aa89a339d126614ba37c8cf6fef684b53f5d",
+  "scope": "granite-written-validation",
+  "source": {
+    "created_utc": "2026-11-30T03:06:48.279325+00:00",
+    "cuda": "12.8",
+    "git_sha": "e0ebb2eee8ea6479b53ed00b252e33b94a15a207",
+    "git_tracked_changes": true,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "source_discovery_sha": "3cef53b12d1f671862e780a125f5004f19318d76a271b490ed609aeec695daac",
+  "split": "discovery"
+}

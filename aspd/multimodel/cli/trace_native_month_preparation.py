@@ -24,6 +24,7 @@ from aspd.multimodel.v3.temporal_receiver_paths import _BoundaryReached, replay_
 # Prior independent source bounds, frozen before evaluating either fresh split.
 SITES = {"smol": (15, 16, "span"), "granite": (31, 32, "last")}
 NATIVE_ACTORS = ("attn", "mlp")
+GRANITE_SCOPE = "granite-written-validation"
 
 
 def source_clamp(out, scope, baseline=0):
@@ -107,7 +108,20 @@ def orthogonal_content(x, controls):
     return x - (mat @ coeff).squeeze(1)
 
 
-def evaluate(unit, cases, measures, site, middle, mode, device):
+def native_restoration_arms(scope, recipient_format):
+    if scope == GRANITE_SCOPE:
+        operations = (("mlp",),) if recipient_format == "day_first" else ()
+        sources = (
+            "cross_changed",
+            "cross_content_residual",
+            "cross_code_matched_norm",
+            "matched_norm",
+        )
+        return operations, sources
+    return (("attn",), ("mlp",), ("attn", "mlp")), ("cross_changed",)
+
+
+def evaluate(unit, cases, measures, site, middle, mode, device, *, scope="full"):
     per_group = defaultdict(dict)
     for r in cases:
         per_group[r["group"]][r["role"], r["format"], r["label"]] = r
@@ -159,16 +173,20 @@ def evaluate(unit, cases, measures, site, middle, mode, device):
         # Equal kernel shapes keep the independent clean preflight from
         # conflating restoration with FP32 variation between batch kernels.
         edits = torch.zeros_like(live_edits)
-        edits[1] = crossed.to(device)
+        operations, sources = native_restoration_arms(scope, r["format"])
+        for i, label in enumerate(sources, start=1):
+            edits[i] = raw_arms[label].to(device)
         restoration = {}
-        for actors in (("attn",), ("mlp",), ("attn", "mlp")):
+        for actors in operations:
             shot = native_source_path(
                 unit, raw, site, middle, native, head, edits, mode=mode, restore=actors
             )
             if float((shot["value"][0] - live["value"][0]).abs().max()) > 1e-5:
                 raise ValueError("restoration changed clean native V")
             key = "restore_" + "_".join(actors)
-            restoration[key] = (shot["value"][1] - shot["value"][0]).unsqueeze(0)
+            for i, label in enumerate(sources, start=1):
+                suffix = "" if label == "cross_changed" else f"_{label}"
+                restoration[key + suffix] = (shot["value"][i] - shot["value"][0]).unsqueeze(0)
         delta = torch.cat([arms, *restoration.values()])
         messages = delta.transpose(1, 2) @ base["mass"]
         output = replay_receiver_layer(
@@ -233,6 +251,7 @@ def main():
     p.add_argument("--split", choices=("discovery", "heldout"), default="discovery")
     p.add_argument("--plan", type=Path)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--scope", choices=("full", GRANITE_SCOPE), default="full")
     args = p.parse_args()
     start = time.monotonic()
     _, ref = read_contract(args.config)
@@ -240,9 +259,16 @@ def main():
     if prep["dataset"] != DATASET or prep["checkpointSha256"] != ref["checkpoint_manifest_sha256"]:
         raise ValueError("native replay requires the new frozen matched-family preparation")
     previous = None
+    if args.scope == GRANITE_SCOPE and (args.split != "heldout" or args.model != "granite"):
+        raise ValueError("the Granite written-recipient scope requires the frozen Granite holdout")
     if args.split == "heldout":
         d, previous = sealed(args.plan)
-        if d["prepared_sha"] != digest or d["model"] != args.model or d["split"] != "discovery":
+        if (
+            d["prepared_sha"] != digest
+            or d["model"] != args.model
+            or d["split"] != "discovery"
+            or d.get("scope", "full") != args.scope
+        ):
             raise ValueError("holdout requires same-model sealed discovery")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.set_float32_matmul_precision("highest")
@@ -259,7 +285,9 @@ def main():
         r["id"]: capture(unit, r["models"][args.model], *HEADS[args.model], args.device)[0]
         for r in cases
     }
-    output = list(evaluate(unit, cases, measures, site, middle, mode, args.device))
+    output = list(
+        evaluate(unit, cases, measures, site, middle, mode, args.device, scope=args.scope)
+    )
     args.output.mkdir()
     _write_jsonl(args.output / "native-preparation.jsonl", output)
     seal(
@@ -268,6 +296,7 @@ def main():
             "dataset": DATASET,
             "model": args.model,
             "split": args.split,
+            "scope": args.scope,
             "prepared_sha": digest,
             "discovery_sha": previous,
             "checkpoint_sha": prep["checkpointSha256"],

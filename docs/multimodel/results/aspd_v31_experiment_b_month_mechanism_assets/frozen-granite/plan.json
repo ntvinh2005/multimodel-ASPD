@@ -1,0 +1,36 @@
+{
+  "control": "product-code and ISO day-number direction projected out, then norm-match remaining date contrast",
+  "criteria": [
+    "at least 12 independent paired families, pointwise 95 percent bootstrap lower bounds above zero",
+    "projected target exceeds equal-norm code and random controls on both live readouts",
+    "source L32 MLP restoration attenuates projected target on both readouts",
+    "test paired target attenuation against code and random attenuation separately"
+  ],
+  "direction": "ISO source contrast -> day-first recipient",
+  "discovery_contrasts": {
+    "message_fraction": {
+      "ci95": [
+        0.4320569590761884,
+        0.594871777887911
+      ],
+      "mean": 0.5061777641868156,
+      "n": 8
+    },
+    "mlp_fraction": {
+      "ci95": [
+        0.2957074628378307,
+        0.5226068226964039
+      ],
+      "mean": 0.40620154742883374,
+      "n": 8
+    }
+  },
+  "effect": "positive signed fraction of naturally occurring within-format changed-month direction",
+  "floor": "1e-5 same-shape parity; >= 90 percent target higher than 10 times measured message floor",
+  "model": "granite",
+  "norm": "equal donor magnitude across projected target, matched code and random controls",
+  "receiver": "L33 H27 month-span V message, clean recipient routing; L33 query MLP",
+  "restoration_site": "L32 native MLP write, same source token",
+  "reverse_direction": "record all live controls as counterevidence; no reverse restoration or confirmation claim",
+  "source_site": "L31 output final native month token"
+}

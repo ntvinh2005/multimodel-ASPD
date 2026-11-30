@@ -35,7 +35,7 @@ for model in "${models[@]}"; do
         plan="${plan:+$plan/$model}"
     fi
     if [[ ${STAGE:-discovery} == heldout ]]; then
-        extra+=(--plan "${plan:?sealed discovery}")
+        extra+=(--plan "${plan:?sealed discovery}" --scope "${SCOPE:-full}")
     fi
     /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -u -m aspd.multimodel.cli.trace_native_month_preparation \
       --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \

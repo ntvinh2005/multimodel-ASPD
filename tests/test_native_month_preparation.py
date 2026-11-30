@@ -51,3 +51,15 @@ def test_native_preparation_preserves_identity_and_replays_source_operations(fam
     result = restore_native_output(unrelated, [1, 2])
     assert torch.equal(result[0, 1:3], result[1, 1:3])
     assert torch.equal(result[:, [0, 3]], unrelated[:, [0, 3]])
+
+
+def test_confirmed_granite_scope_restores_only_written_receiver_arms():
+    from aspd.multimodel.cli.trace_native_month_preparation import (
+        GRANITE_SCOPE,
+        native_restoration_arms,
+    )
+
+    actors, arms = native_restoration_arms(GRANITE_SCOPE, "day_first")
+    assert actors == (("mlp",),)
+    assert {"cross_content_residual", "cross_code_matched_norm", "matched_norm"} <= set(arms)
+    assert native_restoration_arms(GRANITE_SCOPE, "iso")[0] == ()

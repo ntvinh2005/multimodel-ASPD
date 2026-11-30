@@ -174,3 +174,46 @@ python -m aspd.multimodel.cli.trace_month_component run \
   --plan ../experiment-b-month-component-v2-local-frozen \
   --output ../experiment-b-month-component-v2-local-confirmation
 ```
+
+## Native source preparation in SmolLM2 and Granite
+
+Job 53445891 completed the equal-shape replay on eight independent families per model. It used 32.09 runner seconds and 8.13 GiB peak PyTorch reserved GPU memory for SmolLM2, and 38.27 seconds and 12.48 GiB for Granite. Both used the same B200 sequentially. Same-batch identity errors were zero in both models. Single-sequence versus live-batch clean V discrepancies reached 2.87e-5 in SmolLM2 and 6.68e-5 in Granite. The per-case message floors preserve this backend uncertainty. [Native measurements and intervals](aspd_v31_experiment_b_month_mechanism_assets/native-discovery/paired-summary/summary.json)
+
+| Model and source operation restored | Day-first message / query MLP attenuation | ISO message / query MLP attenuation |
+|---|---:|---:|
+| SmolLM2 L16 native MLP | +0.195 / +0.101 | +0.349 / +0.125 |
+| Granite L32 native MLP | +0.245 / +0.149 | +0.267 / +0.141 |
+
+Each cell is the loss of signed donor-aligned response after restoring the selected source MLP write to its clean value while retaining the earlier state edit. All four effects on the L21 or L33 message and their corresponding MLP effects have pointwise paired 95% intervals above zero. The numbers are directional fractions in separate native model coordinates. Earlier source attention output restoration changes little in SmolLM2. In Granite it slightly increases the written response and barely attenuates the ISO response. These controlled native interventions identify an MLP-mediated part of the source computation under this boundary. They leave a residual route and other source operations available.
+
+For Granite, projecting out the observed ISO day-number and product-code directions before an equal-norm source edit retains a specific advantage in the written recipient. The paired advantages over the equal-norm code edit are +0.506 [0.432, 0.595] in the L33 H27 message and +0.406 [0.296, 0.523] in the query MLP. The reverse direction favors the equal-norm code comparison, with projected-content differences −0.287 and −0.216. In SmolLM2, the code comparison also exceeds the projected-content control in both directions. Thus the stronger Granite observation is constrained to one direction, and effects on natural native date retrieval can depend on lexical or numeric source directions even when a native MLP mediates them.
+
+```mermaid
+flowchart LR
+  S["SmolLM2 L15 source span<br/>January at token 7 or 01 at 10–11"] --> M["L16 native MLP write"]
+  M -->|"Clean write restored<br/>message attenuation .195 / .349"| V["L21 native V → H2"]
+  V -->|"Clean recipient Q/K routing"| Q["L21 O and MLP at query 21 or 23"]
+```
+
+```mermaid
+flowchart LR
+  S["Granite L31 final source token<br/>January at 7 or 01 at 11"] --> M["L32 native MLP write"]
+  M -->|"Clean write restored<br/>message attenuation .245 / .267"| V["L33 native V → H27"]
+  V -->|"Clean recipient Q/K routing"| Q["L33 O and MLP at query 21 or 23"]
+```
+
+Diagrams use zero-based positions from the first January/June discovery family. Numerical edge labels are the averages from the study, first day-first and then ISO. These operations lie beyond the relevant ASPD coverage. They are native operation and message evidence with individually measured token positions. No ASPD component or cross-model supernode is inferred at those sites.
+
+The new Granite-only holdout tests the frozen written-recipient direction on 24 previously unevaluated balanced native families. It restores L32 MLP under the projected content contrast, the equal-norm learned code comparison, and a seeded equal-norm random source state, with matched kernel shapes. The ISO recipient retains its live contrast as a negative comparison. The freeze requires positive independent discovery lower bounds at both readouts, signed holdout target advantages, matched restoration attenuation comparisons, and separate numerical resolution. No additional SmolLM2 sweep is included.
+
+```bash
+python -m aspd.multimodel.cli.freeze_granite_month_preparation \
+  --prepared ../experiment-b-month-component-v1-prepared-packed \
+  --discovery ../experiment-b-native-preparation-v1-discovery-retry/granite \
+  --output ../experiment-b-native-preparation-v1-granite-frozen
+python -m aspd.multimodel.cli.trace_native_month_preparation \
+  --config "$CONFIG" --prepared ../experiment-b-month-component-v1-prepared-packed \
+  --model granite --split heldout --scope granite-written-validation \
+  --plan ../experiment-b-native-preparation-v1-granite-frozen \
+  --output ../experiment-b-native-preparation-v1-granite-confirmation
+```
