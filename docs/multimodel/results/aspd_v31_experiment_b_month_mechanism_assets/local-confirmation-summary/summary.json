@@ -1,0 +1,4272 @@
+{
+  "component": {
+    "experiment-b-month-component-v2-local-confirmation": {
+      "corridor": {
+        "day_first": {
+          "active_cases": 48,
+          "cases": 48,
+          "effects": {
+            "active_learned": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  -0.005956020364342825,
+                  0.0009459830296440477
+                ],
+                "mean": -0.0025026447017017293,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.10361228501991111,
+                  0.13684004153013424
+                ],
+                "mean": 0.12070230521264118,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  0.0011047999152480098,
+                  0.0029062844175783654
+                ],
+                "mean": 0.001963441743854387,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.011726609789839889,
+                  0.015840146995815492
+                ],
+                "mean": 0.0138176081606692,
+                "n": 24
+              },
+              "month_same_format_minus_message_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "month_same_format_minus_mlp_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "write_l2": {
+                "ci95": [
+                  0.446330790250795,
+                  0.5477798350679222
+                ],
+                "mean": 0.4988561247009784,
+                "n": 24
+              }
+            },
+            "half_remove": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  0.0015283785681563518,
+                  0.006761210779185045
+                ],
+                "mean": 0.004015245416272868,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.08718933975612041,
+                  0.11464157576198583
+                ],
+                "mean": 0.1012378293465493,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  0.0001361200856402556,
+                  0.0007772824155410473
+                ],
+                "mean": 0.00044983663503422085,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.009980896665755759,
+                  0.013052338089047072
+                ],
+                "mean": 0.011587256503995983,
+                "n": 24
+              },
+              "remove_minus_message_fraction": {
+                "ci95": [
+                  0.013871766361340299,
+                  0.019073238426535792
+                ],
+                "mean": 0.016470241530070543,
+                "n": 24
+              },
+              "remove_minus_mlp_fraction": {
+                "ci95": [
+                  0.0010161829825950913,
+                  0.002721682769235093
+                ],
+                "mean": 0.0018385191830981977,
+                "n": 24
+              },
+              "write_l2": {
+                "ci95": [
+                  0.22316539355476075,
+                  0.27388991792686285
+                ],
+                "mean": 0.2494280639414986,
+                "n": 24
+              }
+            },
+            "identity": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "n": 24
+              },
+              "month_same_format_minus_message_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "month_same_format_minus_mlp_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "write_l2": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "mean": 0.0,
+                "n": 24
+              }
+            },
+            "norm_matched": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  0.0037062869538169257,
+                  0.011311806017984623
+                ],
+                "mean": 0.007341538258338136,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.08041516199835617,
+                  0.10521156642886732
+                ],
+                "mean": 0.09299409484628995,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  -0.0003177273722607934,
+                  0.001446150557234929
+                ],
+                "mean": 0.0005743412330613936,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.006454214211225917,
+                  0.00894809508632098
+                ],
+                "mean": 0.007668637914813796,
+                "n": 24
+              },
+              "month_same_format_minus_message_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "month_same_format_minus_mlp_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "write_l2": {
+                "ci95": [
+                  0.4463307850761339,
+                  0.5477798289696996
+                ],
+                "mean": 0.4988561241577069,
+                "n": 24
+              }
+            },
+            "remove": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  0.01582011602092769,
+                  0.025691216077171217
+                ],
+                "mean": 0.020485486946343414,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.208714763276051,
+                  0.27272132586428294
+                ],
+                "mean": 0.24150220203349212,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  0.0011718091345840522,
+                  0.003473466825569613
+                ],
+                "mean": 0.0022883558181324187,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.025392085584333774,
+                  0.03333401129362604
+                ],
+                "mean": 0.029485419716669032,
+                "n": 24
+              },
+              "month_same_format_minus_message_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "month_same_format_minus_mlp_fraction": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              },
+              "write_l2": {
+                "ci95": [
+                  0.4463307871095215,
+                  0.5477798358537257
+                ],
+                "mean": 0.4988561278829972,
+                "n": 24
+              }
+            },
+            "restore_L19_mlp": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  0.008157424970503441,
+                  0.015853810476765894
+                ],
+                "mean": 0.011944967127008299,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.1589015859703674,
+                  0.2099414567666827
+                ],
+                "mean": 0.184722493266842,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  0.0006383624459100064,
+                  0.0026504725974905385
+                ],
+                "mean": 0.0016198208824324042,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.02004206660292311,
+                  0.026823687256031303
+                ],
+                "mean": 0.0234528484444733,
+                "n": 24
+              },
+              "remove_minus_message_fraction": {
+                "ci95": [
+                  0.006564544563506582,
+                  0.010565897613154978
+                ],
+                "mean": 0.008540519819335114,
+                "n": 24
+              },
+              "remove_minus_mlp_fraction": {
+                "ci95": [
+                  0.0005009408915262428,
+                  0.0008396852400707004
+                ],
+                "mean": 0.0006685349357000141,
+                "n": 24
+              },
+              "write_l2": {
+                "ci95": [
+                  0.4463307871095215,
+                  0.5477798358537257
+                ],
+                "mean": 0.4988561278829972,
+                "n": 24
+              }
+            },
+            "restore_L19_mlp_active_learned": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  -0.0037822919882294992,
+                  0.00167300276844169
+                ],
+                "mean": -0.0011539294529618954,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.10423628162529894,
+                  0.13718804943379534
+                ],
+                "mean": 0.12111806241652327,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  0.0015250696867219198,
+                  0.003753971242200953
+                ],
+                "mean": 0.002587593303866088,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.012809785010153027,
+                  0.017552264045022525
+                ],
+                "mean": 0.015205170935852644,
+                "n": 24
+              },
+              "remove_minus_message_fraction": {
+                "ci95": [
+                  0.015489361003081627,
+                  0.027743341286537687
+                ],
+                "mean": 0.021639416399305306,
+                "n": 24
+              },
+              "remove_minus_mlp_fraction": {
+                "ci95": [
+                  -0.0011073017795757275,
+                  0.0004424303491663443
+                ],
+                "mean": -0.0002992374857336696,
+                "n": 24
+              },
+              "write_l2": {
+                "ci95": [
+                  0.4463307871095215,
+                  0.5477798358537257
+                ],
+                "mean": 0.4988561278829972,
+                "n": 24
+              }
+            },
+            "restore_L19_mlp_norm_matched": {
+              "cases": 48,
+              "fraction_resolved_above_10x_floor": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "mean": 1.0,
+                "n": 24
+              },
+              "message_fraction": {
+                "ci95": [
+                  0.0009361393309821152,
+                  0.0071079788662096
+                ],
+                "mean": 0.003923157678293103,
+                "n": 24
+              },
+              "message_l2": {
+                "ci95": [
+                  0.08003953736350317,
+                  0.10495506451860212
+                ],
+                "mean": 0.09243267487242217,
+                "n": 24
+              },
+              "mlp_fraction": {
+                "ci95": [
+                  -0.0004454178413890405,
+                  0.0011042649250138693
+                ],
+                "mean": 0.0002874527125247077,
+                "n": 24
+              },
+              "mlp_l2": {
+                "ci95": [
+                  0.00595994664429611,
+                  0.008400395480637712
+                ],
+                "mean": 0.007109691635794964,
+                "n": 24
+              },
+              "remove_minus_message_fraction": {
+                "ci95": [
+                  0.010860971820953726,
+                  0.022060319369048613
+                ],
+                "mean": 0.016562329268050312,
+                "n": 24
+              },
+              "remove_minus_mlp_fraction": {
+                "ci95": [
+                  0.0007755003754206951,
+                  0.003278245719923494
+                ],
+                "mean": 0.002000903105607711,
+                "n": 24
+              },
+              "write_l2": {
+                "ci95": [
+                  0.4463307871095215,
+                  0.5477798358537257
+                ],
+                "mean": 0.4988561278829972,
+                "n": 24
+              }
+            }
+          },
+          "l15_down_7417_total_corridor_response": {
+            "ci95": [
+              0.030908605797837177,
+              0.0392946067576607
+            ],
+            "mean": 0.03520996371905009,
+            "n": 24
+          },
+          "worst_value_capture_floor": 5.0067901611328125e-06
+        },
+        "iso": {
+          "active_cases": 0,
+          "cases": 0,
+          "effects": {},
+          "l15_down_7417_total_corridor_response": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "worst_value_capture_floor": 0
+        },
+        "written_L19_paired_mediation": {
+          "message_fraction": {
+            "target_attenuation": {
+              "ci95": [
+                0.006564544563506582,
+                0.010565897613154978
+              ],
+              "mean": 0.008540519819335114,
+              "n": 24
+            },
+            "target_minus_learned_attenuation": {
+              "ci95": [
+                0.007143728252596032,
+                0.012671044815126582
+              ],
+              "mean": 0.009889235068074948,
+              "n": 24
+            },
+            "target_minus_norm_attenuation": {
+              "ci95": [
+                0.0024371751672240686,
+                0.007788339931647123
+              ],
+              "mean": 0.0051221392392900795,
+              "n": 24
+            }
+          },
+          "mlp_fraction": {
+            "target_attenuation": {
+              "ci95": [
+                0.0005009408915262428,
+                0.0008396852400707004
+              ],
+              "mean": 0.0006685349357000141,
+              "n": 24
+            },
+            "target_minus_learned_attenuation": {
+              "ci95": [
+                0.0009082511771063008,
+                0.0016900061869409993
+              ],
+              "mean": 0.0012926864957117149,
+              "n": 24
+            },
+            "target_minus_norm_attenuation": {
+              "ci95": [
+                -0.00015969292936672988,
+                0.0009944531953005277
+              ],
+              "mean": 0.00038164641516332817,
+              "n": 24
+            }
+          }
+        }
+      },
+      "local": [
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "code",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 43,
+              "paired_advantage": {
+                "ci95": [
+                  0.22010293561334102,
+                  0.25919883317328535
+                ],
+                "mean": 0.23946426482328773,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.21992277585031023,
+                  0.25191785171987957
+                ],
+                "mean": 0.23611283163058253,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.2284422778152909,
+              0.26123479968344865
+            ],
+            "mean": 0.24483896675195616,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "code",
+          "signature": {
+            "ci95": [
+              0.2284422778152909,
+              0.26123479968344865
+            ],
+            "mean": 0.24483896675195616,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.2284422778152909,
+              0.26123479968344865
+            ],
+            "mean": 0.24483896675195616,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.005346143409858171,
+                  0.01681426302959355
+                ],
+                "mean": 0.01105422739389354,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.11757686682407281,
+                  0.1429673626574021
+                ],
+                "mean": 0.13070098336061228,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.14623252506362025,
+              0.16842753450338313
+            ],
+            "mean": 0.15774374837453634,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "date",
+          "signature": {
+            "ci95": [
+              0.14623252506362025,
+              0.16842753450338313
+            ],
+            "mean": 0.15774374837453634,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.14623252506362025,
+              0.16842753450338313
+            ],
+            "mean": 0.15774374837453634,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.38811488900476193,
+                  0.4513393913090571
+                ],
+                "mean": 0.42017265255342645,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.3774688741392109,
+                  0.4416748776429637
+                ],
+                "mean": 0.4101270783079591,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.3911115152330119,
+              0.45484724653606295
+            ],
+            "mean": 0.4232504644279997,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "date",
+          "signature": {
+            "ci95": [
+              0.3911115152330119,
+              0.45484724653606295
+            ],
+            "mean": 0.4232504644279997,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.3911115152330119,
+              0.45484724653606295
+            ],
+            "mean": 0.4232504644279997,
+            "n": 24
+          }
+        },
+        {
+          "cases": 24,
+          "controls": {
+            "learned": {
+              "cases": 4,
+              "paired_advantage": {
+                "ci95": [
+                  -0.0010627443915959336,
+                  0.009941395236098126
+                ],
+                "mean": 0.004439325422251096,
+                "n": 4
+              }
+            },
+            "norm": {
+              "cases": 4,
+              "paired_advantage": {
+                "ci95": [
+                  0.03163540418812044,
+                  0.04473811433426536
+                ],
+                "mean": 0.03687095043212889,
+                "n": 4
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 4,
+          "magnitude": {
+            "ci95": [
+              0.037536098145632975,
+              0.05621536310992402
+            ],
+            "mean": 0.049287256077001476,
+            "n": 4
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "early_month",
+          "signature": {
+            "ci95": [
+              -0.01038228129706556,
+              0.05621536310992402
+            ],
+            "mean": 0.033314462929435296,
+            "n": 4
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0013310660956305147,
+              0.016015230986057002
+            ],
+            "mean": 0.008214542679500246,
+            "n": 24
+          }
+        },
+        {
+          "cases": 24,
+          "controls": {
+            "learned": {
+              "cases": 4,
+              "paired_advantage": {
+                "ci95": [
+                  0.038195475427481626,
+                  0.10045599411290825
+                ],
+                "mean": 0.07685080232214084,
+                "n": 4
+              }
+            },
+            "norm": {
+              "cases": 4,
+              "paired_advantage": {
+                "ci95": [
+                  0.03700638193601606,
+                  0.09821253594907516
+                ],
+                "mean": 0.07547779832612964,
+                "n": 4
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 4,
+          "magnitude": {
+            "ci95": [
+              0.03869117381856913,
+              0.10189799913029868
+            ],
+            "mean": 0.0778962189609886,
+            "n": 4
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "early_month",
+          "signature": {
+            "ci95": [
+              0.03869117381856913,
+              0.10189799913029868
+            ],
+            "mean": 0.0778962189609886,
+            "n": 4
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0007877400989687298,
+              0.0262622398815434
+            ],
+            "mean": 0.012982703160164763,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.011027258988471452,
+                  0.026075629019559496
+                ],
+                "mean": 0.01855483246687024,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.11625939065851361,
+                  0.13821174595783342
+                ],
+                "mean": 0.1271686939360247,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.13820939017912748,
+              0.1597180423278417
+            ],
+            "mean": 0.14880765251034744,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "field",
+          "signature": {
+            "ci95": [
+              0.13820939017912748,
+              0.1597180423278417
+            ],
+            "mean": 0.14880765251034744,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.13820939017912748,
+              0.1597180423278417
+            ],
+            "mean": 0.14880765251034744,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.3603632103739661,
+                  0.4210660042298671
+                ],
+                "mean": 0.39029256693860526,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.351521829623137,
+                  0.41081370542178125
+                ],
+                "mean": 0.38063675491150956,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.36292546743530635,
+              0.4240567858143216
+            ],
+            "mean": 0.3931190011247496,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "field",
+          "signature": {
+            "ci95": [
+              0.36292546743530635,
+              0.4240567858143216
+            ],
+            "mean": 0.3931190011247496,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.36292546743530635,
+              0.4240567858143216
+            ],
+            "mean": 0.3931190011247496,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.020174475686813832,
+                  0.02737451227858032
+                ],
+                "mean": 0.023822906787656844,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.08293611097067392,
+                  0.10308686425267988
+                ],
+                "mean": 0.0929420332374322,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.10011065718726889,
+              0.12067759534225739
+            ],
+            "mean": 0.11048492086061253,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "role_code",
+          "signature": {
+            "ci95": [
+              0.10011065718726889,
+              0.12067759534225739
+            ],
+            "mean": 0.11048492086061253,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.10011065718726889,
+              0.12067759534225739
+            ],
+            "mean": 0.11048492086061253,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.24087343787390852,
+                  0.305407968695084
+                ],
+                "mean": 0.27373189560746636,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.23396946155936985,
+                  0.29793814733979734
+                ],
+                "mean": 0.26667777307460766,
+                "n": 24
+              }
+            }
+          },
+          "format": "day_first",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.2431971654402421,
+              0.30835621867118596
+            ],
+            "mean": 0.2763337012089242,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "role_code",
+          "signature": {
+            "ci95": [
+              0.2431971654402421,
+              0.30835621867118596
+            ],
+            "mean": 0.2763337012089242,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.2431971654402421,
+              0.30835621867118596
+            ],
+            "mean": 0.2763337012089242,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "code",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "code",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "date",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 46,
+              "paired_advantage": {
+                "ci95": [
+                  0.20853182651208832,
+                  0.2531469637585011
+                ],
+                "mean": 0.23179485957281085,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.2020611427221481,
+                  0.24504336475060162
+                ],
+                "mean": 0.22480881587000814,
+                "n": 24
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.2084905106325328,
+              0.2530916468480653
+            ],
+            "mean": 0.23208388877746255,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "date",
+          "signature": {
+            "ci95": [
+              0.2084905106325328,
+              0.2530916468480653
+            ],
+            "mean": 0.23208388877746255,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.2084905106325328,
+              0.2530916468480653
+            ],
+            "mean": 0.23208388877746255,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "day_number",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 1,
+              "paired_advantage": {
+                "ci95": [
+                  0.010652383080345544,
+                  0.010652383080345544
+                ],
+                "mean": 0.010652383080345544,
+                "n": 1
+              }
+            },
+            "norm": {
+              "cases": 1,
+              "paired_advantage": {
+                "ci95": [
+                  0.010382172134056518,
+                  0.010382172134056518
+                ],
+                "mean": 0.010382172134056518,
+                "n": 1
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 1,
+          "magnitude": {
+            "ci95": [
+              0.010926840551016831,
+              0.010926840551016831
+            ],
+            "mean": 0.010926840551016831,
+            "n": 1
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "day_number",
+          "signature": {
+            "ci95": [
+              0.010926840551016831,
+              0.010926840551016831
+            ],
+            "mean": 0.010926840551016831,
+            "n": 1
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.000682927534438552
+            ],
+            "mean": 0.0002276425114795173,
+            "n": 24
+          }
+        },
+        {
+          "cases": 24,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "early_month",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 24,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "early_month",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "field",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 47,
+              "paired_advantage": {
+                "ci95": [
+                  0.21468506144544142,
+                  0.2691932938310217
+                ],
+                "mean": 0.2428407533570421,
+                "n": 24
+              }
+            },
+            "norm": {
+              "cases": 48,
+              "paired_advantage": {
+                "ci95": [
+                  0.20695145327670844,
+                  0.2607971884085892
+                ],
+                "mean": 0.2347641095293134,
+                "n": 24
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 48,
+          "magnitude": {
+            "ci95": [
+              0.21412105327370276,
+              0.2688539879914987
+            ],
+            "mean": 0.2423266505826134,
+            "n": 24
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "field",
+          "signature": {
+            "ci95": [
+              0.21412105327370276,
+              0.2688539879914987
+            ],
+            "mean": 0.2423266505826134,
+            "n": 24
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.21412105327370276,
+              0.2688539879914987
+            ],
+            "mean": 0.2423266505826134,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "role_code",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_gate/7417",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        },
+        {
+          "cases": 48,
+          "controls": {
+            "learned": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            },
+            "norm": {
+              "cases": 0,
+              "paired_advantage": {
+                "ci95": null,
+                "mean": null,
+                "n": 0
+              }
+            }
+          },
+          "format": "iso",
+          "joint_cases": 0,
+          "magnitude": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "max_clean_coefficient_error": 0.0,
+          "receiver": "gemma.L14.mlp_down/27",
+          "role": "role_code",
+          "signature": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "source": "gemma.L14.mlp_up/27",
+          "unconditional_magnitude": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          }
+        }
+      ],
+      "manifest": {
+        "artifacts": {
+          "corridor.jsonl": "3462361ab4bd6ca6ac4c37eb794514798470c31ca39fb3698fb7f9edbc7cec9a",
+          "local.jsonl": "559e1ad32283e7537cfb7a18c4d3d5735a61cc0a8a2b5b0513e4f744458f529e",
+          "plan.json": "af26859e83f5dd2f45f89ed4b4b8efbecf44523db844efbc5d558febf0f2aec0",
+          "profiles.jsonl": "33f1a1d52d50d92b3f8f816a6bb7d1d9cd4539545302c2e803584affa7eb62a5"
+        },
+        "background_sha": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+        "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+        "config_sha": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+        "corridor_cases": 48,
+        "corridor_sha": "e11ce2bcd91505c100c6cc743d3c7dd50a2367eaffab222057a39e8def2eaef8",
+        "dataset": "temporal-experiment-b-month-component-v1",
+        "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+        "driver_sha": "06a7d0d1753a6b5e4a88503ef2115c6b33340baedb8f0952d3e2d391c90c34b9",
+        "gpu_reserved_bytes": 68216160256,
+        "local": 480,
+        "prepared_sha": "38e79d4b1ca9ba9ab5094df20125d910a75673990f8b9951561800c2d4853953",
+        "profiles": 672,
+        "restoration_plan_sha": null,
+        "rss_kib": 6148832,
+        "scope": "local-written-restoration",
+        "seconds": 259.80046716495417,
+        "source": {
+          "created_utc": "2026-11-30T03:11:30.142741+00:00",
+          "cuda": "12.8",
+          "git_sha": "e0ebb2eee8ea6479b53ed00b252e33b94a15a207",
+          "git_tracked_changes": false,
+          "hostname": "c0906a-s25.ufhpc",
+          "python": "3.13.15",
+          "slurm_job_id": "53446377",
+          "torch": "2.8.0+cu128"
+        },
+        "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+        "split": "heldout"
+      },
+      "plan": {
+        "control_selection": {
+          "epoch": "before any heldout evaluation",
+          "min_confirmation_families": 12,
+          "min_discovery_families": 3,
+          "missing": "an inactive or underpowered learned control leaves specificity unresolved",
+          "noise": "10 times the same-case numerical floor and at least 90 percent resolved for corridor claims",
+          "norm_matching": "normalize learned removal direction to target rank-one write norm in each active case",
+          "paired_intervals": "pointwise matched-family 95 percent bootstrap, compare each available control directly",
+          "selection": "same matrix, beta > .07, retain the measured prior norm-calibrated match if it qualifies; otherwise rank independent joint-support families, cases, beta and stable id"
+        },
+        "controls": {
+          "day_first": {
+            "down": 1117,
+            "gate": 1117,
+            "up": 685
+          },
+          "iso": {
+            "down": 1657,
+            "gate": null,
+            "up": 685
+          }
+        },
+        "frozen_targets": {
+          "independent_confirm_families": 24,
+          "independent_unit": "family mean; pointwise matched-family 95 percent bootstrap, each lower bound above zero; minimum 12 eligible families",
+          "local": [
+            {
+              "format": "day_first",
+              "parent": "gemma.L14.mlp_gate/7417",
+              "receiver": "gemma.L14.mlp_down/27"
+            },
+            {
+              "format": "day_first",
+              "parent": "gemma.L14.mlp_up/27",
+              "receiver": "gemma.L14.mlp_down/27"
+            },
+            {
+              "format": "iso",
+              "parent": "gemma.L14.mlp_up/27",
+              "receiver": "gemma.L14.mlp_down/27"
+            }
+          ],
+          "local_criteria": "positive signed effect; paired magnitude advantage over matched active same-matrix and random norm controls",
+          "local_sign": "positive normalized receiving coefficient, patched minus clean",
+          "written_restoration": {
+            "criteria": "paired positive restoration attenuation with attenuation contrasts for learned and random strength-matched source perturbations; message resolution measured separately",
+            "format": "day_first",
+            "layer": 19,
+            "operator": "native_mlp",
+            "sign": "positive attenuation of donor-directed message and MLP effects"
+          }
+        },
+        "restorations": {
+          "attn": {
+            "discovery_median_ratio": 0.020974014663379583,
+            "layer": 15
+          },
+          "mlp": {
+            "discovery_median_ratio": 0.0145930506603339,
+            "layer": 19
+          }
+        },
+        "scope": "local-written-restoration"
+      },
+      "profiles": [
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.6189135249859342,
+              -0.5259575431079915
+            ],
+            "mean": -0.5736154057085514,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.1380266186533303,
+              0.1520491253007524
+            ],
+            "mean": 0.14506310482280246,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.1520491253007524,
+              -0.1380266186533303
+            ],
+            "mean": -0.14506310482280246,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.2178808361912767,
+              0.23868836741894484
+            ],
+            "mean": 0.22831422463059425,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "code",
+          "signed_write": {
+            "ci95": [
+              -0.1520491253007524,
+              -0.1380266186533303
+            ],
+            "mean": -0.14506310482280246,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -3.3059518560767174,
+              -3.001065315057834
+            ],
+            "mean": -3.1540572146574655,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.35467546231792846,
+              0.41775328203546375
+            ],
+            "mean": 0.386208020236747,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4177532820354638,
+              -0.35467546231792846
+            ],
+            "mean": -0.386208020236747,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.2178808361912767,
+              0.23868836741894484
+            ],
+            "mean": 0.22831422463059425,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "code",
+          "signed_write": {
+            "ci95": [
+              -0.4177532820354638,
+              -0.35467546231792846
+            ],
+            "mean": -0.386208020236747,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.4668913177913055,
+              -0.39639399882871656
+            ],
+            "mean": -0.4316355592260758,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.46451042551332133,
+              0.4713707359538167
+            ],
+            "mean": 0.46803592854995973,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4713707359538167,
+              -0.46451042551332133
+            ],
+            "mean": -0.46803592854995973,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.40161185967735946,
+              0.4133888413043072
+            ],
+            "mean": 0.4077436576286952,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "date",
+          "signed_write": {
+            "ci95": [
+              -0.4713707359538167,
+              -0.46451042551332133
+            ],
+            "mean": -0.46803592854995973,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -11.104212493697801,
+              -10.94260223855575
+            ],
+            "mean": -11.025653501351675,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.14632506596634398,
+              0.15972219229916157
+            ],
+            "mean": 0.15323309232454582,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.15972219229916157,
+              -0.14632506596634398
+            ],
+            "mean": -0.15323309232454582,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.20334845640075702,
+              0.23121426648770768
+            ],
+            "mean": 0.21749158094947538,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "date",
+          "signed_write": {
+            "ci95": [
+              -0.15972219229916157,
+              -0.14632506596634398
+            ],
+            "mean": -0.15323309232454582,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -3.4727847137798866,
+              -3.1814956019322076
+            ],
+            "mean": -3.3316944440205893,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.39935664124043213,
+              0.4901286766721067
+            ],
+            "mean": 0.44635394859326166,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4900356723716501,
+              -0.3991779586579416
+            ],
+            "mean": -0.44625855956715227,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.20334845640075702,
+              0.23121426648770768
+            ],
+            "mean": 0.21749158094947538,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "date",
+          "signed_write": {
+            "ci95": [
+              -0.4900356723716501,
+              -0.3991779586579416
+            ],
+            "mean": -0.44625855956715227,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.5476758907161032,
+              -0.4461310806296145
+            ],
+            "mean": -0.4987495153521498,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.47213540542422033,
+              0.47750752989892636
+            ],
+            "mean": 0.4749166800806037,
+            "n": 24
+          },
+          "active_cases": 24,
+          "active_signed_write": {
+            "ci95": [
+              -0.47750752989892636,
+              -0.47213540542422033
+            ],
+            "mean": -0.4749166800806037,
+            "n": 24
+          },
+          "cases": 24,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.42125380656992395,
+              0.428480699347953
+            ],
+            "mean": 0.4248452385266622,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "early_month",
+          "signed_write": {
+            "ci95": [
+              -0.47750752989892636,
+              -0.47213540542422033
+            ],
+            "mean": -0.4749166800806037,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -11.248778668045997,
+              -11.122226026654243
+            ],
+            "mean": -11.187745292981466,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0013327238744045755,
+              0.011436085923385566
+            ],
+            "mean": 0.005825177473219333,
+            "n": 24
+          },
+          "active_cases": 4,
+          "active_signed_write": {
+            "ci95": [
+              -0.037532569583312886,
+              -0.032750615190787785
+            ],
+            "mean": -0.034951064839315996,
+            "n": 4
+          },
+          "cases": 24,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.0023537177282075086,
+              0.01941433176786328
+            ],
+            "mean": 0.009790800201396147,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              0.041666666666666664,
+              0.3333333333333333
+            ],
+            "mean": 0.16666666666666666,
+            "n": 24
+          },
+          "role": "early_month",
+          "signed_write": {
+            "ci95": [
+              -0.01143608592338557,
+              -0.0013327238744045755
+            ],
+            "mean": -0.005825177473219333,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.6122638996535291,
+              -0.4118858756031842
+            ],
+            "mean": -0.5154569521546364,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0007857510336700766,
+              0.04797685595560173
+            ],
+            "mean": 0.023887509761952974,
+            "n": 24
+          },
+          "active_cases": 4,
+          "active_signed_write": {
+            "ci95": [
+              -0.19044413229602183,
+              -0.0611868923667748
+            ],
+            "mean": -0.14332505857171784,
+            "n": 4
+          },
+          "cases": 24,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.0023537177282075086,
+              0.01941433176786328
+            ],
+            "mean": 0.009790800201396147,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              0.041666666666666664,
+              0.3333333333333333
+            ],
+            "mean": 0.16666666666666666,
+            "n": 24
+          },
+          "role": "early_month",
+          "signed_write": {
+            "ci95": [
+              -0.04797685595560173,
+              -0.0007857510336700766
+            ],
+            "mean": -0.023887509761952974,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.031135110258279988,
+              0.036675631169540146
+            ],
+            "mean": 0.005265797954052687,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.4457237970693385,
+              0.4586536222820164
+            ],
+            "mean": 0.4526573287323942,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4586536222820164,
+              -0.4457237970693385
+            ],
+            "mean": -0.4526573287323942,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.3950121042939524,
+              0.4076012997111927
+            ],
+            "mean": 0.40186724190910655,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "field",
+          "signed_write": {
+            "ci95": [
+              -0.4586536222820164,
+              -0.4457237970693385
+            ],
+            "mean": -0.4526573287323942,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -10.80463188389937,
+              -10.50004036873579
+            ],
+            "mean": -10.663375516732534,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.14110550225185553,
+              0.15446693142494933
+            ],
+            "mean": 0.1478217895028486,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.15446693142494933,
+              -0.14110550225185553
+            ],
+            "mean": -0.1478217895028486,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.20121980829474828,
+              0.227203237300273
+            ],
+            "mean": 0.21421203762292862,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "field",
+          "signed_write": {
+            "ci95": [
+              -0.15446693142494933,
+              -0.14110550225185553
+            ],
+            "mean": -0.1478217895028486,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -3.3585213833798964,
+              -3.06800842260321
+            ],
+            "mean": -3.2140383472045264,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.3928380456044414,
+              0.4748977020927156
+            ],
+            "mean": 0.4337711740816646,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4746714330213285,
+              -0.38940815161009507
+            ],
+            "mean": -0.4317129363784857,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.20121980829474828,
+              0.227203237300273
+            ],
+            "mean": 0.21421203762292862,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "field",
+          "signed_write": {
+            "ci95": [
+              -0.4746714330213285,
+              -0.38940815161009507
+            ],
+            "mean": -0.4317129363784857,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.5305044398487856,
+              -0.43521210456577447
+            ],
+            "mean": -0.48249296999226016,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.4645104796806994,
+              0.47137074320705846
+            ],
+            "mean": 0.4680359361405615,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.47137074320705846,
+              -0.4645104796806994
+            ],
+            "mean": -0.4680359361405615,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.40161185967735946,
+              0.4133888413043072
+            ],
+            "mean": 0.4077436576286952,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "numeric_answer",
+          "signed_write": {
+            "ci95": [
+              -0.47137074320705846,
+              -0.4645104796806994
+            ],
+            "mean": -0.4680359361405615,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -11.10421266456445,
+              -10.942603514591852
+            ],
+            "mean": -11.02565368016561,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.1463250721801138,
+              0.15972220478381313
+            ],
+            "mean": 0.15323309712194164,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.15972220478381313,
+              -0.1463250721801138
+            ],
+            "mean": -0.15323309712194164,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.20334845640075702,
+              0.23121426648770768
+            ],
+            "mean": 0.21749158094947538,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "numeric_answer",
+          "signed_write": {
+            "ci95": [
+              -0.15972220478381313,
+              -0.1463250721801138
+            ],
+            "mean": -0.15323309712194164,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -3.472784985229373,
+              -3.181495737036069
+            ],
+            "mean": -3.3316945483287177,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.39935665312892266,
+              0.4901285179552025
+            ],
+            "mean": 0.44635389831716843,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.49003550282177544,
+              -0.39917800954512545
+            ],
+            "mean": -0.4462584981803202,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.20334845640075702,
+              0.23121426648770768
+            ],
+            "mean": 0.21749158094947538,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "numeric_answer",
+          "signed_write": {
+            "ci95": [
+              -0.49003550282177544,
+              -0.39917800954512545
+            ],
+            "mean": -0.4462584981803202,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.5476757012230034,
+              -0.4461311375023797
+            ],
+            "mean": -0.49874944674472016,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.39604993715218445,
+              0.4200605000583584
+            ],
+            "mean": 0.40815034508182085,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4200605000583584,
+              -0.39604993715218445
+            ],
+            "mean": -0.40815034508182085,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.37878903009307885,
+              0.38795393696054814
+            ],
+            "mean": 0.3832761241743962,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "role_code",
+          "signed_write": {
+            "ci95": [
+              -0.4200605000583584,
+              -0.39604993715218445
+            ],
+            "mean": -0.40815034508182085,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -9.895482890804608,
+              -9.329859333237012
+            ],
+            "mean": -9.614912033081055,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.11311235499124535,
+              0.12656949318794083
+            ],
+            "mean": 0.12009181205485776,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.12656949318794083,
+              -0.11311235499124535
+            ],
+            "mean": -0.12009181205485776,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.17953672558069228,
+              0.2024835492639492
+            ],
+            "mean": 0.1909179820989569,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "role_code",
+          "signed_write": {
+            "ci95": [
+              -0.12656949318794083,
+              -0.11311235499124535
+            ],
+            "mean": -0.12009181205485776,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -2.7519569750875235,
+              -2.4593630459159614
+            ],
+            "mean": -2.61111498127381,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.28987199699641053,
+              0.36078228759448194
+            ],
+            "mean": 0.3248337059553024,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.36078228759448194,
+              -0.28987199699641053
+            ],
+            "mean": -0.3248337059553024,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.17953672558069228,
+              0.2024835492639492
+            ],
+            "mean": 0.1909179820989569,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "role_code",
+          "signed_write": {
+            "ci95": [
+              -0.36078228759448194,
+              -0.28987199699641053
+            ],
+            "mean": -0.3248337059553024,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.4032191365918455,
+              -0.3239680559995274
+            ],
+            "mean": -0.363042119735231,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.45454469926220686,
+              0.4618092993892504
+            ],
+            "mean": 0.4582465916502277,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4618092993892504,
+              -0.45454469926220686
+            ],
+            "mean": -0.4582465916502277,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.39766078943697114,
+              0.4076282461018612
+            ],
+            "mean": 0.4029615502804518,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "same",
+          "signed_write": {
+            "ci95": [
+              -0.4618092993892504,
+              -0.45454469926220686
+            ],
+            "mean": -0.4582465916502277,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -10.878971053659917,
+              -10.707836833099524
+            ],
+            "mean": -10.795043349266052,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.1395419537726603,
+              0.15261442816422446
+            ],
+            "mean": 0.14626462357616782,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.15261442816422446,
+              -0.1395419537726603
+            ],
+            "mean": -0.14626462357616782,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.20410649065549175,
+              0.23159523982709895
+            ],
+            "mean": 0.21801196814825138,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "same",
+          "signed_write": {
+            "ci95": [
+              -0.15261442816422446,
+              -0.1395419537726603
+            ],
+            "mean": -0.14626462357616782,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -3.3182430418829125,
+              -3.0340127255767584
+            ],
+            "mean": -3.1801814238230386,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.38693341031718187,
+              0.4745636324284432
+            ],
+            "mean": 0.4323239793770492,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.4745636324284432,
+              -0.38693341031718187
+            ],
+            "mean": -0.4323239793770492,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.20410649065549175,
+              0.23159523982709895
+            ],
+            "mean": 0.21801196814825138,
+            "n": 24
+          },
+          "format": "day_first",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "same",
+          "signed_write": {
+            "ci95": [
+              -0.4745636324284432,
+              -0.38693341031718187
+            ],
+            "mean": -0.4323239793770492,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.5303839592612348,
+              -0.43244627297778304
+            ],
+            "mean": -0.4831758866397043,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.43463563622596363,
+              -0.34820428725021585
+            ],
+            "mean": -0.3905937448143959,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.21331111997521174,
+              -0.10432208258813869
+            ],
+            "mean": -0.15800613909959793,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.021346422998855513,
+              -0.012343757974061498
+            ],
+            "mean": -0.016888765385374427,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "date",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              1.5360734787459176,
+              1.6644905438025792
+            ],
+            "mean": 1.6005080516139667,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.05939405922957347,
+              0.07256045294909343
+            ],
+            "mean": 0.06606063654879682,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.07256045294909344,
+              -0.059394059229573484
+            ],
+            "mean": -0.06606063654879682,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.10376467203410963,
+              0.11242801403083527
+            ],
+            "mean": 0.10814928341036041,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "date",
+          "signed_write": {
+            "ci95": [
+              -0.07256045294909344,
+              -0.059394059229573484
+            ],
+            "mean": -0.06606063654879682,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -1.5776569817836086,
+              -1.2913846098197006
+            ],
+            "mean": -1.4363337084650993,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.5767491309500684,
+              0.6447914964084447
+            ],
+            "mean": 0.6126694457342763,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.6447914964084447,
+              -0.5767491309500684
+            ],
+            "mean": -0.6126694457342763,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.10376467203410963,
+              0.11242801403083527
+            ],
+            "mean": 0.10814928341036041,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "date",
+          "signed_write": {
+            "ci95": [
+              -0.6447914964084447,
+              -0.5767491309500684
+            ],
+            "mean": -0.6126694457342763,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.7206347966721902,
+              -0.6445889795819919
+            ],
+            "mean": -0.6847344047079483,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "day_number",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              0.8779788765124977,
+              0.9457022147563596
+            ],
+            "mean": 0.9114623206357161,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0011684815725875786
+            ],
+            "mean": 0.00038949385752919287,
+            "n": 24
+          },
+          "active_cases": 1,
+          "active_signed_write": {
+            "ci95": [
+              -0.018695705161401257,
+              -0.018695705161401257
+            ],
+            "mean": -0.018695705161401257,
+            "n": 1
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.003513264236971736
+            ],
+            "mean": 0.0011710880789905787,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0625
+            ],
+            "mean": 0.020833333333333332,
+            "n": 24
+          },
+          "role": "day_number",
+          "signed_write": {
+            "ci95": [
+              -0.0011684815725875786,
+              0.0
+            ],
+            "mean": -0.00038949385752919287,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.5008755855572721,
+              -0.32210173041094103
+            ],
+            "mean": -0.4105051076039672,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0021158736886893706
+            ],
+            "mean": 0.0007052912295631235,
+            "n": 24
+          },
+          "active_cases": 1,
+          "active_signed_write": {
+            "ci95": [
+              -0.03385397901902993,
+              -0.03385397901902993
+            ],
+            "mean": -0.03385397901902993,
+            "n": 1
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.003513264236971736
+            ],
+            "mean": 0.0011710880789905787,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0625
+            ],
+            "mean": 0.020833333333333332,
+            "n": 24
+          },
+          "role": "day_number",
+          "signed_write": {
+            "ci95": [
+              -0.0021158736886893706,
+              0.0
+            ],
+            "mean": -0.0007052912295631235,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.03851236601137013,
+              -0.02454106500736089
+            ],
+            "mean": -0.031673557343310677,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 24,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "early_month",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              1.434564559161663,
+              1.6118026193231343
+            ],
+            "mean": 1.5209296743075054,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 24,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "early_month",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              0.21679564682223523,
+              0.4066640997033876
+            ],
+            "mean": 0.3095045438967645,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 24,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "early_month",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.05900282482228552,
+              0.034045511418177396
+            ],
+            "mean": -0.010884833832581839,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "field",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              1.6513015986730655,
+              1.7971653031185268
+            ],
+            "mean": 1.7276542658607166,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.06121213314379849,
+              0.07750987211847146
+            ],
+            "mean": 0.06951219808728841,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.07750987211847146,
+              -0.061212133143798496
+            ],
+            "mean": -0.06951219808728841,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.10193912559188903,
+              0.11061626212128127
+            ],
+            "mean": 0.10640178030977647,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "field",
+          "signed_write": {
+            "ci95": [
+              -0.07750987211847146,
+              -0.061212133143798496
+            ],
+            "mean": -0.06951219808728841,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -1.6852705011454723,
+              -1.3309143658727407
+            ],
+            "mean": -1.5113798243304093,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.5746630644154357,
+              0.6609864991384155
+            ],
+            "mean": 0.6204250180976305,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.6609864991384156,
+              -0.5746630644154357
+            ],
+            "mean": -0.6204250180976305,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.10193912559188903,
+              0.11061626212128127
+            ],
+            "mean": 0.10640178030977647,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "field",
+          "signed_write": {
+            "ci95": [
+              -0.6609864991384156,
+              -0.5746630644154357
+            ],
+            "mean": -0.6204250180976305,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.7387347290758043,
+              -0.6422575404401869
+            ],
+            "mean": -0.6934022226681312,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "numeric_answer",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              1.5360720117886861,
+              1.664490417825679
+            ],
+            "mean": 1.600507639348507,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.05939404394501321,
+              0.07256045155699196
+            ],
+            "mean": 0.06606063055205201,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.07256045155699196,
+              -0.05939404394501322
+            ],
+            "mean": -0.06606063055205201,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.10376467203410963,
+              0.11242801403083527
+            ],
+            "mean": 0.10814928341036041,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "numeric_answer",
+          "signed_write": {
+            "ci95": [
+              -0.07256045155699196,
+              -0.05939404394501322
+            ],
+            "mean": -0.06606063055205201,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -1.577656951515625,
+              -1.291384277492762
+            ],
+            "mean": -1.4363335780799389,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.5767488968329129,
+              0.6447913026232711
+            ],
+            "mean": 0.612669467400217,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.6447913026232711,
+              -0.5767488968329129
+            ],
+            "mean": -0.612669467400217,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.10376467203410963,
+              0.11242801403083527
+            ],
+            "mean": 0.10814928341036041,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "numeric_answer",
+          "signed_write": {
+            "ci95": [
+              -0.6447913026232711,
+              -0.5767488968329129
+            ],
+            "mean": -0.612669467400217,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.7206345800931255,
+              -0.6445887179269145
+            ],
+            "mean": -0.6847344289223353,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "role_code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              1.526509956891338,
+              1.7758993692696092
+            ],
+            "mean": 1.656656987965107,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "role_code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.06674618812976404,
+              0.054359816406698215
+            ],
+            "mean": -0.007504420820623636,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "role_code",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.026911963376430016,
+              -0.0068442242589299125
+            ],
+            "mean": -0.0163387563006836,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "active_cases": 0,
+          "active_signed_write": {
+            "ci95": null,
+            "mean": null,
+            "n": 0
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_gate/7417",
+          "continuous": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "role": "same",
+          "signed_write": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              1.2846551152567067,
+              1.5183113234117624
+            ],
+            "mean": 1.406445028881232,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.05620038696726727,
+              0.06658892689941277
+            ],
+            "mean": 0.06135938252127978,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.06658892689941277,
+              -0.05620038696726727
+            ],
+            "mean": -0.06135938252127978,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_up/27",
+          "continuous": {
+            "ci95": [
+              0.10194529842895765,
+              0.11366564801040416
+            ],
+            "mean": 0.10780228674411774,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "same",
+          "signed_write": {
+            "ci95": [
+              -0.06658892689941277,
+              -0.05620038696726727
+            ],
+            "mean": -0.06135938252127978,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -1.4478201439293723,
+              -1.2219456918227176
+            ],
+            "mean": -1.334115958462159,
+            "n": 24
+          }
+        },
+        {
+          "abs_write": {
+            "ci95": [
+              0.570726898439837,
+              0.6473880902817494
+            ],
+            "mean": 0.6083780173010206,
+            "n": 24
+          },
+          "active_cases": 48,
+          "active_signed_write": {
+            "ci95": [
+              -0.6473880902817494,
+              -0.5707268984398371
+            ],
+            "mean": -0.6083780173010206,
+            "n": 24
+          },
+          "cases": 48,
+          "component": "gemma.L14.mlp_down/27",
+          "continuous": {
+            "ci95": [
+              0.10194529842895765,
+              0.11366564801040416
+            ],
+            "mean": 0.10780228674411774,
+            "n": 24
+          },
+          "format": "iso",
+          "gate_rate": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "mean": 1.0,
+            "n": 24
+          },
+          "role": "same",
+          "signed_write": {
+            "ci95": [
+              -0.6473880902817494,
+              -0.5707268984398371
+            ],
+            "mean": -0.6083780173010206,
+            "n": 24
+          },
+          "ungated": {
+            "ci95": [
+              -0.7235368136937419,
+              -0.6378583847700309
+            ],
+            "mean": -0.6799381989985704,
+            "n": 24
+          }
+        }
+      ],
+      "sha": "2f026be05f6c406dbafa9aa22cb91e01e048312e97406cd4a051526ff81d08be"
+    }
+  },
+  "native": {},
+  "native_causal": {}
+}

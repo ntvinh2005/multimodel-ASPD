@@ -49,6 +49,40 @@ def profile_summary(rows):
     return out
 
 
+def role_pair_summary(rows):
+    index = {(r["group"], r["format"], r["label"], r["role"]): r for r in rows}
+    output = {}
+    for fmt in ("day_first", "iso"):
+        pairs = []
+        for r in rows:
+            if r["format"] != fmt or r["role"] != "date":
+                continue
+            control = index.get((r["group"], fmt, r["label"], "role_code"))
+            if control is None:
+                continue
+            if r["source_ids"] != control["source_ids"] or (
+                r["positions"]["month_end"] != control["positions"]["month_end"]
+            ):
+                raise ValueError("the source-identical role comparison changed native tokens")
+            pairs.append((r, control))
+        if not pairs:
+            continue
+        output[fmt] = {}
+        for component in (
+            "gemma.L14.mlp_gate/7417",
+            "gemma.L14.mlp_up/27",
+            "gemma.L14.mlp_down/27",
+        ):
+            values = [
+                (r["group"], r["profile"][component], c["profile"][component]) for r, c in pairs
+            ]
+            output[fmt][component] = {
+                key: by_family((group, a[key] - b[key]) for group, a, b in values)
+                for key in ("active", "gate_score", "projection", "signed_write")
+            }
+    return output
+
+
 def effect_summary(profiles, rows):
     prepared = {r["id"]: r for r in profiles}
     out = []
@@ -188,6 +222,7 @@ def summarize_component(directory):
         "sha": digest,
         "manifest": manifest,
         "profiles": profile_summary(profiles),
+        "matched_roles": role_pair_summary(profiles),
         "local": effect_summary(profiles, local),
         "corridor": corridor_summary(corridor),
         "plan": json.loads((directory / "plan.json").read_text()),
