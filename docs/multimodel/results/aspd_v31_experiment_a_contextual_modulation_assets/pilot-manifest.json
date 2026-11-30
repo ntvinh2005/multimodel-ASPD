@@ -1,0 +1,119 @@
+{
+  "artifacts": {
+    "causal.jsonl": "beaa4f862113672f829549b42f2cee81c697cc6f5b494f9d265dac330baf3726",
+    "components.jsonl": "ab9013eb1d851d0b9bfdb5fb34fe96ca70e5f810f4ee7b3c8626275a0b057e09",
+    "control_candidates.json": "d20c30dfe7f8f6ab78cc2f9f62956019805adeade178576822ec95400039f392",
+    "control_discovery.jsonl": "a4918a6f98dde8506cdd4535ab14014abd27f80425861693ac5784b54f035f00",
+    "frozen_controls.json": "33787393f8f0730aa52b0631e6cb7746e5866d6f0682b23039bb27df727b96aa",
+    "pools.json": "cc9045a4621df9ce88ea8eda6301cd666ded03f7b919a95b4ffafb262f79f75b"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "components": {
+    "gemma": [
+      "gemma.L13.o/7419",
+      "gemma.L15.mlp_gate/1117",
+      "gemma.L15.mlp_down/7417",
+      "gemma.L16.v/1529",
+      "gemma.L14.mlp_gate/7417"
+    ],
+    "granite": [
+      "granite.L20.o/7419",
+      "granite.L20.mlp_gate/1117",
+      "granite.L20.mlp_down/7417",
+      "granite.L22.v/1529"
+    ],
+    "smol": [
+      "smol.L09.o/7419",
+      "smol.L08.mlp_up/1117",
+      "smol.L08.mlp_down/7417",
+      "smol.L10.k/1529"
+    ]
+  },
+  "controlCandidates": {
+    "gemma": 663,
+    "granite": 713,
+    "smol": 889
+  },
+  "dataset": "temporal-experiment-a-contextual-modulation-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "discoveryManifestSha256": null,
+  "driverSha256": "8f3aeef67fe4265a52503570d531b31f96c79b0c7046ada0a049c5f1ea614413",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "pilot": true,
+  "preparedSha256": "75a8df09dc1eaf20a04f02382ad7c094b4ecd98e368801a36ebae79544c92dd4",
+  "replaySha256": "b3c160c9e5c31a6ed0d4111813fb979f89eaaaedabfcfd63f8e66480145730de",
+  "resource": {
+    "causalRows": 156,
+    "families": 3,
+    "peakGpuAllocatedBytes": 61964482560,
+    "peakRssKiB": 6047612,
+    "pools": 1,
+    "profileRows": 2262,
+    "prompts": 66,
+    "seconds": 245.19882289203815,
+    "slurmJobId": "53442829"
+  },
+  "source": {
+    "created_utc": "2026-11-30T02:43:57.832206+00:00",
+    "cuda": "12.8",
+    "git_sha": "44f043f88a4eefff9145e8c7a98efe20a614a8c3",
+    "git_tracked_changes": false,
+    "hostname": "c1101a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53442829",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}

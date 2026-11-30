@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "observations.json": "c43671723e69918d55df89834c1fc44c593c50827602b4b0b40a6b73aae1a9f6",
+    "summary.json": "bf7177404b4403cd0ac2d47008128d924f7822392f53ad06603ae5caa39dcb75"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "temporal-mechanism-discovery-phase2-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "source": {
+    "created_utc": "2026-11-30T02:41:27.632789+00:00",
+    "cuda": "12.8",
+    "git_sha": "44f043f88a4eefff9145e8c7a98efe20a614a8c3",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceManifestSha256": "013590c0d3ad7b24be95743bf204fbec160d6b2026ebdced14cb0d78cb4e180e",
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "heldout"
+}

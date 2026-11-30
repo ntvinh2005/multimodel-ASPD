@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "qualification.json": "b2acc13eeda31f9534e2de6794fcf728c41573fcd8bbabc639489edb11e97ccb"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "confirmationManifestSha256": "0c722cca1ee9080cf01622867fe352f0ea357c4dd61412e644fde0a877b1e4cd",
+  "dataset": "temporal-experiment-a-contextual-modulation-v1",
+  "decisionSha256": "e3a01f611c48b52211fb42cda20090f5994b3c1ad09f430e364b1600a8cd034d",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "source": {
+    "created_utc": "2026-11-30T03:06:57.632454+00:00",
+    "cuda": "12.8",
+    "git_sha": "44f043f88a4eefff9145e8c7a98efe20a614a8c3",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70"
+}

@@ -1,0 +1,1690 @@
+{
+  "o_only_total_removal": [
+    {
+      "ci95": [
+        0.0032648302614688876,
+        0.007551799217859904
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.005506296952565511,
+      "measure": "exact_delta_e",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L15.mlp_down/7417",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        0.002623243215271051,
+        0.006067759875647367
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.0044242288159833595,
+      "measure": "exact_w",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L15.mlp_down/7417",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        0.0022907058397928872,
+        0.006085922072331108
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.004187524318695068,
+      "measure": "exact_delta_e",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L15.mlp_down/7417",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        0.0018405485342796683,
+        0.004889949095769569
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.003364614352985422,
+      "measure": "exact_w",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L15.mlp_down/7417",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        0.023051897684733074,
+        0.060779571533203125
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.042159716288248696,
+      "measure": "exact_delta_e",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L16.v/1529",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        0.0009616616225109606,
+        0.0025355561687596443
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.0017587871386922863,
+      "measure": "exact_w",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L16.v/1529",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        -0.0088134765625,
+        0.01828479766845703
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.0022929509480794272,
+      "measure": "exact_delta_e",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L16.v/1529",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        0.00024238806185539655,
+        0.00103929476238794
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.000549837309948658,
+      "measure": "exact_w",
+      "model": "gemma",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "gemma.L16.v/1529",
+      "source": "gemma.L13.o/7419"
+    },
+    {
+      "ci95": [
+        -0.14408283631006877,
+        -0.12152449289957683
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": -0.13309431076049805,
+      "measure": "exact_delta_e",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_down/7417",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        0.008486938349679474,
+        0.010062351381470123
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.009294942798492946,
+      "measure": "exact_w",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_down/7417",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        -0.06381519635518391,
+        -0.01811679204305013
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": -0.03987757364908854,
+      "measure": "exact_delta_e",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_down/7417",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        0.0012652272269952055,
+        0.004456678849807587
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.002784940722807952,
+      "measure": "exact_w",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_down/7417",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        -0.043715476989746094,
+        -0.015188217163085938
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": -0.02884991963704427,
+      "measure": "exact_delta_e",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_gate/1117",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        0.00024558715827372455,
+        0.0007068610918064335
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.00046649120854731465,
+      "measure": "exact_w",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_gate/1117",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        -0.014974546432495118,
+        -0.001972198486328125
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": -0.008174260457356771,
+      "measure": "exact_delta_e",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_gate/1117",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        5.522601256839751e-05,
+        0.00024540442514390186
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.00014384258523027143,
+      "measure": "exact_w",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L20.mlp_gate/1117",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        -0.005577270189921061,
+        0.014978186289469363
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.0054047902425130205,
+      "measure": "exact_delta_e",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L22.v/1529",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        0.00015230485653427433,
+        0.0005600008917633394
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.0003485043525057808,
+      "measure": "exact_w",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L22.v/1529",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        -0.004720520973205566,
+        0.022621472676595023
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.006467501322428386,
+      "measure": "exact_delta_e",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L22.v/1529",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        8.545141220878557e-05,
+        0.0007256738130266583
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.00034261674543343895,
+      "measure": "exact_w",
+      "model": "granite",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "granite.L22.v/1529",
+      "source": "granite.L20.o/7419"
+    },
+    {
+      "ci95": [
+        -0.2433649698893229,
+        -0.1849895556767783
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": -0.2173639933268229,
+      "measure": "exact_delta_e",
+      "model": "smol",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "smol.L10.k/1529",
+      "source": "smol.L09.o/7419"
+    },
+    {
+      "ci95": [
+        0.0035925431075394467,
+        0.004726208147232084
+      ],
+      "condition": "role_calendar",
+      "distinct_prefixes": 6,
+      "mean": 0.004221262725869412,
+      "measure": "exact_w",
+      "model": "smol",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "smol.L10.k/1529",
+      "source": "smol.L09.o/7419"
+    },
+    {
+      "ci95": [
+        -0.035848450660705564,
+        -0.0050919850667317705
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": -0.01974964141845703,
+      "measure": "exact_delta_e",
+      "model": "smol",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "smol.L10.k/1529",
+      "source": "smol.L09.o/7419"
+    },
+    {
+      "ci95": [
+        0.00015306651967510356,
+        0.0007018131412109965
+      ],
+      "condition": "role_warehouse",
+      "distinct_prefixes": 6,
+      "mean": 0.0004106323931672789,
+      "measure": "exact_w",
+      "model": "smol",
+      "n": 6,
+      "nonzero_families": 6,
+      "receiver": "smol.L10.k/1529",
+      "source": "smol.L09.o/7419"
+    }
+  ],
+  "path_coverage": [
+    {
+      "condition": "role_calendar",
+      "eligible_families": 3,
+      "head": "gemma.L14.mlp_gate/7417",
+      "model": "gemma",
+      "witness_families": 3
+    },
+    {
+      "condition": "role_warehouse",
+      "eligible_families": 3,
+      "head": "gemma.L14.mlp_gate/7417",
+      "model": "gemma",
+      "witness_families": 3
+    },
+    {
+      "condition": "role_calendar",
+      "eligible_families": 3,
+      "head": "gemma.L15.mlp_gate/1117",
+      "model": "gemma",
+      "witness_families": 3
+    },
+    {
+      "condition": "role_warehouse",
+      "eligible_families": 3,
+      "head": "gemma.L15.mlp_gate/1117",
+      "model": "gemma",
+      "witness_families": 3
+    },
+    {
+      "condition": "role_calendar",
+      "eligible_families": 3,
+      "head": "granite.L20.mlp_gate/1117",
+      "model": "granite",
+      "witness_families": 2
+    },
+    {
+      "condition": "role_warehouse",
+      "eligible_families": 3,
+      "head": "granite.L20.mlp_gate/1117",
+      "model": "granite",
+      "witness_families": 3
+    },
+    {
+      "condition": "role_calendar",
+      "eligible_families": 3,
+      "head": "smol.L08.mlp_up/1117",
+      "model": "smol",
+      "witness_families": 3
+    },
+    {
+      "condition": "role_warehouse",
+      "eligible_families": 3,
+      "head": "smol.L08.mlp_up/1117",
+      "model": "smol",
+      "witness_families": 3
+    }
+  ],
+  "paths": [
+    {
+      "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+      "components": [
+        "gemma.L15.mlp_gate/1117",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": 0.23803550004959106,
+          "rank": 3,
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.19125803196206748
+        },
+        {
+          "E": 1.419127106666565,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.059202070675946454
+        }
+      ],
+      "example": "heldout/routing/000/role_calendar",
+      "group": "heldout/routing/000",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "4707",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July"
+    },
+    {
+      "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+      "components": [
+        "gemma.L14.mlp_gate/7417",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -0.06434332579374313,
+          "rank": 8,
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.05169891826488755
+        },
+        {
+          "E": 1.419127106666565,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.059202070675946454
+        }
+      ],
+      "example": "heldout/routing/000/role_calendar",
+      "group": "heldout/routing/000",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "4707",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July"
+    },
+    {
+      "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+      "components": [
+        "smol.L08.mlp_up/1117",
+        "smol.L08.mlp_down/7417",
+        "smol.L10.k/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -6.4015960693359375,
+          "rank": 3,
+          "source": "smol.L08.mlp_up/1117",
+          "target": "smol.L08.mlp_down/7417",
+          "w": 0.10948864798791477
+        },
+        {
+          "E": 1.0097671747207642,
+          "rank": 7,
+          "source": "smol.L08.mlp_down/7417",
+          "target": "smol.L10.k/1529",
+          "w": 0.01960992927676965
+        }
+      ],
+      "example": "heldout/routing/000/role_calendar",
+      "group": "heldout/routing/000",
+      "model": "smol",
+      "native_position": "28",
+      "native_token_id": "4185",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July"
+    },
+    {
+      "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+      "components": [
+        "granite.L20.mlp_gate/1117",
+        "granite.L20.mlp_down/7417",
+        "granite.L22.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -1.0152919292449951,
+          "rank": 6,
+          "source": "granite.L20.mlp_gate/1117",
+          "target": "granite.L20.mlp_down/7417",
+          "w": 0.0709052126434293
+        },
+        {
+          "E": 2.3439385890960693,
+          "rank": 2,
+          "source": "granite.L20.mlp_down/7417",
+          "target": "granite.L22.v/1529",
+          "w": 0.07035922568210243
+        }
+      ],
+      "example": "heldout/routing/000/role_calendar",
+      "group": "heldout/routing/000",
+      "model": "granite",
+      "native_position": "29",
+      "native_token_id": "32868",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July"
+    },
+    {
+      "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+      "components": [
+        "gemma.L15.mlp_gate/1117",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": 0.196769580245018,
+          "rank": 3,
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.15810147083029144
+        },
+        {
+          "E": 1.4617950916290283,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.06098206138254458
+        }
+      ],
+      "example": "heldout/routing/000/role_warehouse",
+      "group": "heldout/routing/000",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "4707",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July"
+    },
+    {
+      "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+      "components": [
+        "gemma.L14.mlp_gate/7417",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -0.07591520994901657,
+          "rank": 6,
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.060996757407240434
+        },
+        {
+          "E": 1.4617950916290283,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.06098206138254458
+        }
+      ],
+      "example": "heldout/routing/000/role_warehouse",
+      "group": "heldout/routing/000",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "4707",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July"
+    },
+    {
+      "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+      "components": [
+        "smol.L08.mlp_up/1117",
+        "smol.L08.mlp_down/7417",
+        "smol.L10.k/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -5.791315078735352,
+          "rank": 3,
+          "source": "smol.L08.mlp_up/1117",
+          "target": "smol.L08.mlp_down/7417",
+          "w": 0.09905080720104444
+        },
+        {
+          "E": 1.1772412061691284,
+          "rank": 6,
+          "source": "smol.L08.mlp_down/7417",
+          "target": "smol.L10.k/1529",
+          "w": 0.02286231655436768
+        }
+      ],
+      "example": "heldout/routing/000/role_warehouse",
+      "group": "heldout/routing/000",
+      "model": "smol",
+      "native_position": "28",
+      "native_token_id": "4185",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July"
+    },
+    {
+      "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+      "components": [
+        "granite.L20.mlp_gate/1117",
+        "granite.L20.mlp_down/7417",
+        "granite.L22.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -1.0882211923599243,
+          "rank": 3,
+          "source": "granite.L20.mlp_gate/1117",
+          "target": "granite.L20.mlp_down/7417",
+          "w": 0.0759983929988942
+        },
+        {
+          "E": 2.172733783721924,
+          "rank": 3,
+          "source": "granite.L20.mlp_down/7417",
+          "target": "granite.L22.v/1529",
+          "w": 0.0652200818516212
+        }
+      ],
+      "example": "heldout/routing/000/role_warehouse",
+      "group": "heldout/routing/000",
+      "model": "granite",
+      "native_position": "29",
+      "native_token_id": "32868",
+      "pool": "heldout-000",
+      "prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July"
+    },
+    {
+      "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+      "components": [
+        "gemma.L15.mlp_gate/1117",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": 0.16909098625183105,
+          "rank": 3,
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.13586212664208772
+        },
+        {
+          "E": 1.3121323585510254,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.05473854474501689
+        }
+      ],
+      "example": "heldout/routing/007/role_calendar",
+      "group": "heldout/routing/007",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December"
+    },
+    {
+      "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+      "components": [
+        "gemma.L14.mlp_gate/7417",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -0.07559381425380707,
+          "rank": 4,
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.06073852068148296
+        },
+        {
+          "E": 1.3121323585510254,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.05473854474501689
+        }
+      ],
+      "example": "heldout/routing/007/role_calendar",
+      "group": "heldout/routing/007",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December"
+    },
+    {
+      "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+      "components": [
+        "smol.L08.mlp_up/1117",
+        "smol.L08.mlp_down/7417",
+        "smol.L10.k/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -4.984557151794434,
+          "rank": 4,
+          "source": "smol.L08.mlp_up/1117",
+          "target": "smol.L08.mlp_down/7417",
+          "w": 0.0852525553717226
+        },
+        {
+          "E": 1.0764544010162354,
+          "rank": 6,
+          "source": "smol.L08.mlp_down/7417",
+          "target": "smol.L10.k/1529",
+          "w": 0.020905011771087965
+        }
+      ],
+      "example": "heldout/routing/007/role_calendar",
+      "group": "heldout/routing/007",
+      "model": "smol",
+      "native_position": "27",
+      "native_token_id": "4645",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December"
+    },
+    {
+      "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+      "components": [
+        "granite.L20.mlp_gate/1117",
+        "granite.L20.mlp_down/7417",
+        "granite.L22.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -0.810195803642273,
+          "rank": 9,
+          "source": "granite.L20.mlp_gate/1117",
+          "target": "granite.L20.mlp_down/7417",
+          "w": 0.05658185994129693
+        },
+        {
+          "E": 2.384517192840576,
+          "rank": 2,
+          "source": "granite.L20.mlp_down/7417",
+          "target": "granite.L22.v/1529",
+          "w": 0.07157729476975092
+        }
+      ],
+      "example": "heldout/routing/007/role_calendar",
+      "group": "heldout/routing/007",
+      "model": "granite",
+      "native_position": "28",
+      "native_token_id": "38735",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December"
+    },
+    {
+      "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+      "components": [
+        "gemma.L15.mlp_gate/1117",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": 0.1493438184261322,
+          "rank": 3,
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.11999556701387687
+        },
+        {
+          "E": 1.3988786935806274,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.058357362702320885
+        }
+      ],
+      "example": "heldout/routing/007/role_warehouse",
+      "group": "heldout/routing/007",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December"
+    },
+    {
+      "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+      "components": [
+        "gemma.L14.mlp_gate/7417",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -0.08777914196252823,
+          "rank": 4,
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.07052925271891992
+        },
+        {
+          "E": 1.3988786935806274,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.058357362702320885
+        }
+      ],
+      "example": "heldout/routing/007/role_warehouse",
+      "group": "heldout/routing/007",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December"
+    },
+    {
+      "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+      "components": [
+        "smol.L08.mlp_up/1117",
+        "smol.L08.mlp_down/7417",
+        "smol.L10.k/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -4.4943928718566895,
+          "rank": 4,
+          "source": "smol.L08.mlp_up/1117",
+          "target": "smol.L08.mlp_down/7417",
+          "w": 0.07686911103673498
+        },
+        {
+          "E": 1.238174557685852,
+          "rank": 4,
+          "source": "smol.L08.mlp_down/7417",
+          "target": "smol.L10.k/1529",
+          "w": 0.024045657371690177
+        }
+      ],
+      "example": "heldout/routing/007/role_warehouse",
+      "group": "heldout/routing/007",
+      "model": "smol",
+      "native_position": "27",
+      "native_token_id": "4645",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December"
+    },
+    {
+      "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+      "components": [
+        "granite.L20.mlp_gate/1117",
+        "granite.L20.mlp_down/7417",
+        "granite.L22.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -0.8571779131889343,
+          "rank": 8,
+          "source": "granite.L20.mlp_gate/1117",
+          "target": "granite.L20.mlp_down/7417",
+          "w": 0.059862962028181595
+        },
+        {
+          "E": 2.057651996612549,
+          "rank": 3,
+          "source": "granite.L20.mlp_down/7417",
+          "target": "granite.L22.v/1529",
+          "w": 0.06176561189716272
+        }
+      ],
+      "example": "heldout/routing/007/role_warehouse",
+      "group": "heldout/routing/007",
+      "model": "granite",
+      "native_position": "28",
+      "native_token_id": "38735",
+      "pool": "heldout-021",
+      "prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December"
+    },
+    {
+      "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+      "components": [
+        "gemma.L15.mlp_gate/1117",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": 0.16630348563194275,
+          "rank": 3,
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.133622410790705
+        },
+        {
+          "E": 1.3747520446777344,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.05735086542183562
+        }
+      ],
+      "example": "heldout/routing/014/role_calendar",
+      "group": "heldout/routing/014",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December"
+    },
+    {
+      "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+      "components": [
+        "gemma.L14.mlp_gate/7417",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -0.07518760114908218,
+          "rank": 6,
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.06041213441157491
+        },
+        {
+          "E": 1.3747520446777344,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.05735086542183562
+        }
+      ],
+      "example": "heldout/routing/014/role_calendar",
+      "group": "heldout/routing/014",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December"
+    },
+    {
+      "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+      "components": [
+        "smol.L08.mlp_up/1117",
+        "smol.L08.mlp_down/7417",
+        "smol.L10.k/1529"
+      ],
+      "condition": "role_calendar",
+      "edges": [
+        {
+          "E": -4.477622985839844,
+          "rank": 4,
+          "source": "smol.L08.mlp_up/1117",
+          "target": "smol.L08.mlp_down/7417",
+          "w": 0.07658229004287519
+        },
+        {
+          "E": 1.0241774320602417,
+          "rank": 7,
+          "source": "smol.L08.mlp_down/7417",
+          "target": "smol.L10.k/1529",
+          "w": 0.019889780052633255
+        }
+      ],
+      "example": "heldout/routing/014/role_calendar",
+      "group": "heldout/routing/014",
+      "model": "smol",
+      "native_position": "27",
+      "native_token_id": "4645",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December"
+    },
+    {
+      "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+      "components": [
+        "gemma.L15.mlp_gate/1117",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": 0.1594611555337906,
+          "rank": 3,
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.1281246989437966
+        },
+        {
+          "E": 1.4261729717254639,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.05949600474233881
+        }
+      ],
+      "example": "heldout/routing/014/role_warehouse",
+      "group": "heldout/routing/014",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December"
+    },
+    {
+      "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+      "components": [
+        "gemma.L14.mlp_gate/7417",
+        "gemma.L15.mlp_down/7417",
+        "gemma.L16.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -0.10660260915756226,
+          "rank": 4,
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "w": 0.08565363244242634
+        },
+        {
+          "E": 1.4261729717254639,
+          "rank": 1,
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "w": 0.05949600474233881
+        }
+      ],
+      "example": "heldout/routing/014/role_warehouse",
+      "group": "heldout/routing/014",
+      "model": "gemma",
+      "native_position": "28",
+      "native_token_id": "5824",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December"
+    },
+    {
+      "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+      "components": [
+        "smol.L08.mlp_up/1117",
+        "smol.L08.mlp_down/7417",
+        "smol.L10.k/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -4.002869606018066,
+          "rank": 4,
+          "source": "smol.L08.mlp_up/1117",
+          "target": "smol.L08.mlp_down/7417",
+          "w": 0.06846242350937623
+        },
+        {
+          "E": 1.2611653804779053,
+          "rank": 4,
+          "source": "smol.L08.mlp_down/7417",
+          "target": "smol.L10.k/1529",
+          "w": 0.024492144859354432
+        }
+      ],
+      "example": "heldout/routing/014/role_warehouse",
+      "group": "heldout/routing/014",
+      "model": "smol",
+      "native_position": "27",
+      "native_token_id": "4645",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December"
+    },
+    {
+      "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+      "components": [
+        "granite.L20.mlp_gate/1117",
+        "granite.L20.mlp_down/7417",
+        "granite.L22.v/1529"
+      ],
+      "condition": "role_warehouse",
+      "edges": [
+        {
+          "E": -0.8990270495414734,
+          "rank": 8,
+          "source": "granite.L20.mlp_gate/1117",
+          "target": "granite.L20.mlp_down/7417",
+          "w": 0.06278559130016571
+        },
+        {
+          "E": 2.237757921218872,
+          "rank": 4,
+          "source": "granite.L20.mlp_down/7417",
+          "target": "granite.L22.v/1529",
+          "w": 0.06717194526059224
+        }
+      ],
+      "example": "heldout/routing/014/role_warehouse",
+      "group": "heldout/routing/014",
+      "model": "granite",
+      "native_position": "28",
+      "native_token_id": "38735",
+      "pool": "heldout-042",
+      "prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December"
+    }
+  ],
+  "profiles": [
+    {
+      "ci95": [
+        -0.9743316957313154,
+        -0.7462667189331519
+      ],
+      "component": "gemma.L13.o/7419",
+      "mean": -0.8582727569672797,
+      "measure": "coefficient_e",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "gemma.L13.o/7419",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.12447310988638524,
+        0.1625130709325063
+      ],
+      "component": "gemma.L13.o/7419",
+      "mean": 0.1431550898359822,
+      "measure": "normalized_contribution",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0114994113230043,
+        0.014057655001266135
+      ],
+      "component": "gemma.L13.o/7419",
+      "mean": 0.012677489055527581,
+      "measure": "shared_continuous_gate",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.11851052451464865,
+        -0.0814511976308293
+      ],
+      "component": "gemma.L15.mlp_down/7417",
+      "mean": -0.09941483868492974,
+      "measure": "coefficient_e",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "gemma.L15.mlp_down/7417",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.09522146772536837,
+        -0.06544484228856765
+      ],
+      "component": "gemma.L15.mlp_down/7417",
+      "mean": -0.07987836432273682,
+      "measure": "normalized_contribution",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.01831147703859541,
+        0.023766632378101348
+      ],
+      "component": "gemma.L15.mlp_down/7417",
+      "mean": 0.02116696039835612,
+      "measure": "shared_continuous_gate",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.35725499126646254,
+        0.6413413339191013
+      ],
+      "component": "gemma.L15.mlp_gate/1117",
+      "mean": 0.4965509838528103,
+      "measure": "coefficient_e",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "gemma.L15.mlp_gate/1117",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0143743103466817,
+        0.025804648212827925
+      ],
+      "component": "gemma.L15.mlp_gate/1117",
+      "mean": 0.019978945345306004,
+      "measure": "normalized_contribution",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.005589970987704065,
+        -0.0031197008573346672
+      ],
+      "component": "gemma.L15.mlp_gate/1117",
+      "mean": -0.004366738100846608,
+      "measure": "shared_continuous_gate",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.3885839753680759,
+        0.014280672868092821
+      ],
+      "component": "gemma.L16.v/1529",
+      "mean": -0.19582271575927734,
+      "measure": "coefficient_e",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "gemma.L16.v/1529",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.016210652213752886,
+        0.0005957503034543618
+      ],
+      "component": "gemma.L16.v/1529",
+      "mean": -0.00816918386230248,
+      "measure": "normalized_contribution",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.016496542675627602,
+        0.021406096551153393
+      ],
+      "component": "gemma.L16.v/1529",
+      "mean": 0.01888846026526557,
+      "measure": "shared_continuous_gate",
+      "model": "gemma",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -2.5552950309382543,
+        -2.201983106798596
+      ],
+      "component": "granite.L20.mlp_down/7417",
+      "mean": -2.371632787916395,
+      "measure": "coefficient_e",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "granite.L20.mlp_down/7417",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.1537804802022789,
+        0.17845481906874747
+      ],
+      "component": "granite.L20.mlp_down/7417",
+      "mean": 0.16562835012821514,
+      "measure": "normalized_contribution",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.01831147703859541,
+        0.023766632378101348
+      ],
+      "component": "granite.L20.mlp_down/7417",
+      "mean": 0.02116696039835612,
+      "measure": "shared_continuous_gate",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -3.7559530946943496,
+        -2.9062805599636503
+      ],
+      "component": "granite.L20.mlp_gate/1117",
+      "mean": -3.335560162862142,
+      "measure": "coefficient_e",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "granite.L20.mlp_gate/1117",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.06073220031230913,
+        -0.04699334860725833
+      ],
+      "component": "granite.L20.mlp_gate/1117",
+      "mean": -0.053934621348402975,
+      "measure": "normalized_contribution",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.005589970987704065,
+        -0.0031197008573346672
+      ],
+      "component": "granite.L20.mlp_gate/1117",
+      "mean": -0.004366738100846608,
+      "measure": "shared_continuous_gate",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -1.3055754012324743,
+        -1.1164660778931446
+      ],
+      "component": "granite.L20.o/7419",
+      "mean": -1.2107390148772135,
+      "measure": "coefficient_e",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "granite.L20.o/7419",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.13030729412386252,
+        0.15237901193587572
+      ],
+      "component": "granite.L20.o/7419",
+      "mean": 0.14131027179666839,
+      "measure": "normalized_contribution",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0114994113230043,
+        0.014057655001266135
+      ],
+      "component": "granite.L20.o/7419",
+      "mean": 0.012677489055527581,
+      "measure": "shared_continuous_gate",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.9335921419991386,
+        1.482922225528293
+      ],
+      "component": "granite.L22.v/1529",
+      "mean": 1.2139305538601346,
+      "measure": "coefficient_e",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "granite.L22.v/1529",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.02802412167261033,
+        0.044513648958349215
+      ],
+      "component": "granite.L22.v/1529",
+      "mean": 0.036439185821153824,
+      "measure": "normalized_contribution",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.016496542675627602,
+        0.021406096551153393
+      ],
+      "component": "granite.L22.v/1529",
+      "mean": 0.01888846026526557,
+      "measure": "shared_continuous_gate",
+      "model": "granite",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -2.851110569636027,
+        -2.1686719973882043
+      ],
+      "component": "smol.L08.mlp_down/7417",
+      "mean": -2.492243872748481,
+      "measure": "coefficient_e",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "smol.L08.mlp_down/7417",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.037091525668209814,
+        0.04876350181305396
+      ],
+      "component": "smol.L08.mlp_down/7417",
+      "mean": 0.04262568414625104,
+      "measure": "normalized_contribution",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.01831147703859541,
+        0.023766632378101348
+      ],
+      "component": "smol.L08.mlp_down/7417",
+      "mean": 0.02116696039835612,
+      "measure": "shared_continuous_gate",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -1.1790718105104234,
+        -0.553499918513828
+      ],
+      "component": "smol.L08.mlp_up/1117",
+      "mean": -0.8438251283433702,
+      "measure": "coefficient_e",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "smol.L08.mlp_up/1117",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.01314972206231771,
+        0.02801168723087797
+      ],
+      "component": "smol.L08.mlp_up/1117",
+      "mean": 0.020047095827418218,
+      "measure": "normalized_contribution",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -0.005589970987704065,
+        -0.0031197008573346672
+      ],
+      "component": "smol.L08.mlp_up/1117",
+      "mean": -0.004366738100846608,
+      "measure": "shared_continuous_gate",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        -5.896988200561868,
+        -5.030279234258665
+      ],
+      "component": "smol.L09.o/7419",
+      "mean": -5.453340591655837,
+      "measure": "coefficient_e",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "smol.L09.o/7419",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.1172361631058356,
+        0.137435764163129
+      ],
+      "component": "smol.L09.o/7419",
+      "mean": 0.12709607107313167,
+      "measure": "normalized_contribution",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0114994113230043,
+        0.014057655001266135
+      ],
+      "component": "smol.L09.o/7419",
+      "mean": 0.012677489055527581,
+      "measure": "shared_continuous_gate",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.9969149086210463,
+        1.5853004376093547
+      ],
+      "component": "smol.L10.k/1529",
+      "mean": 1.28033627404107,
+      "measure": "coefficient_e",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "component": "smol.L10.k/1529",
+      "mean": 0.0,
+      "measure": "gate_active",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.019360335077659947,
+        0.030786928157521293
+      ],
+      "component": "smol.L10.k/1529",
+      "mean": 0.02486444837283524,
+      "measure": "normalized_contribution",
+      "model": "smol",
+      "n": 18
+    },
+    {
+      "ci95": [
+        0.016496542675627602,
+        0.021406096551153393
+      ],
+      "component": "smol.L10.k/1529",
+      "mean": 0.01888846026526557,
+      "measure": "shared_continuous_gate",
+      "model": "smol",
+      "n": 18
+    }
+  ]
+}

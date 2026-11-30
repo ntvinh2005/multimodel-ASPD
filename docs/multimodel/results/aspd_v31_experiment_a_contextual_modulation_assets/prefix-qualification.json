@@ -1,0 +1,251 @@
+{
+  "gemma": {
+    "pass": false,
+    "wordings": {
+      "cue_conflict": {
+        "active_recipient_cases": 24,
+        "eligible": {
+          "matched_norm": {
+            "ci95": [
+              0.00021288977031084253,
+              0.004490798750948468
+            ],
+            "eligible_cases": 24,
+            "mean": 0.002387997248727277,
+            "n": 12,
+            "positive_cases": 18
+          },
+          "same_role_paraphrase": {
+            "ci95": [
+              -0.0149659928023404,
+              -0.01406897217490609
+            ],
+            "eligible_cases": 24,
+            "mean": -0.014499099333905934,
+            "n": 12,
+            "positive_cases": 0
+          },
+          "toward_donor": {
+            "ci95": [
+              0.00970429850699632,
+              0.011253216065350515
+            ],
+            "eligible_cases": 24,
+            "mean": 0.010460062391189536,
+            "n": 12,
+            "positive_cases": 24
+          }
+        },
+        "max_baseline_disagreement_normalized": 0.0023652548779533275,
+        "max_p_v_reconstruction_error": 0.0,
+        "pass": false,
+        "total_cases": 24
+      },
+      "plain": {
+        "active_recipient_cases": 24,
+        "eligible": {
+          "matched_norm": {
+            "ci95": [
+              -0.002371798353772782,
+              0.000773535355640595
+            ],
+            "eligible_cases": 24,
+            "mean": -0.0008095929824134695,
+            "n": 12,
+            "positive_cases": 11
+          },
+          "same_role_paraphrase": {
+            "ci95": [
+              0.0007335456399403151,
+              0.0016570536250125258
+            ],
+            "eligible_cases": 24,
+            "mean": 0.001198601776071944,
+            "n": 12,
+            "positive_cases": 17
+          },
+          "toward_donor": {
+            "ci95": [
+              0.004952172788837341,
+              0.005533339253911347
+            ],
+            "eligible_cases": 24,
+            "mean": 0.005255091742427474,
+            "n": 12,
+            "positive_cases": 24
+          }
+        },
+        "max_baseline_disagreement_normalized": 0.0019278711933774148,
+        "max_p_v_reconstruction_error": 0.0,
+        "pass": false,
+        "total_cases": 24
+      }
+    }
+  },
+  "granite": {
+    "pass": false,
+    "wordings": {
+      "cue_conflict": {
+        "active_recipient_cases": 24,
+        "eligible": {
+          "matched_norm": {
+            "ci95": [
+              -0.005135803634857628,
+              -0.0012728544833673125
+            ],
+            "eligible_cases": 24,
+            "mean": -0.0032791000949968403,
+            "n": 12,
+            "positive_cases": 11
+          },
+          "same_role_paraphrase": {
+            "ci95": [
+              -0.028790920331840924,
+              -0.02428871704662215
+            ],
+            "eligible_cases": 24,
+            "mean": -0.02650311983837785,
+            "n": 12,
+            "positive_cases": 10
+          },
+          "toward_donor": {
+            "ci95": [
+              0.006193564412234158,
+              0.009331295021547538
+            ],
+            "eligible_cases": 24,
+            "mean": 0.007828492947657759,
+            "n": 12,
+            "positive_cases": 24
+          }
+        },
+        "max_baseline_disagreement_normalized": 0.002094245079579877,
+        "max_p_v_reconstruction_error": 0.0,
+        "pass": false,
+        "total_cases": 24
+      },
+      "plain": {
+        "active_recipient_cases": 24,
+        "eligible": {
+          "matched_norm": {
+            "ci95": [
+              -0.011226145712384034,
+              -0.003932371593186858
+            ],
+            "eligible_cases": 24,
+            "mean": -0.007379010443405876,
+            "n": 12,
+            "positive_cases": 3
+          },
+          "same_role_paraphrase": {
+            "ci95": [
+              -0.09017280880606082,
+              -0.08615480147829901
+            ],
+            "eligible_cases": 24,
+            "mean": -0.08818960796732568,
+            "n": 12,
+            "positive_cases": 0
+          },
+          "toward_donor": {
+            "ci95": [
+              -0.0012906299379871061,
+              0.001815230297717269
+            ],
+            "eligible_cases": 24,
+            "mean": 0.00040030630369710887,
+            "n": 12,
+            "positive_cases": 17
+          }
+        },
+        "max_baseline_disagreement_normalized": 0.001792790382418587,
+        "max_p_v_reconstruction_error": 0.0,
+        "pass": false,
+        "total_cases": 24
+      }
+    }
+  },
+  "smol": {
+    "pass": false,
+    "wordings": {
+      "cue_conflict": {
+        "active_recipient_cases": 24,
+        "eligible": {
+          "matched_norm": {
+            "ci95": [
+              0.0005995325697354941,
+              0.00289863720693745
+            ],
+            "eligible_cases": 24,
+            "mean": 0.0016765136158035081,
+            "n": 12,
+            "positive_cases": 17
+          },
+          "same_role_paraphrase": {
+            "ci95": [
+              -0.0046092623823114996,
+              -0.002317501785276521
+            ],
+            "eligible_cases": 24,
+            "mean": -0.003457368020150652,
+            "n": 12,
+            "positive_cases": 5
+          },
+          "toward_donor": {
+            "ci95": [
+              0.003332258885879356,
+              0.004843362193073103
+            ],
+            "eligible_cases": 24,
+            "mean": 0.004037243086376804,
+            "n": 12,
+            "positive_cases": 24
+          }
+        },
+        "max_baseline_disagreement_normalized": 0.0016260018105207434,
+        "max_p_v_reconstruction_error": 0.0,
+        "pass": false,
+        "total_cases": 24
+      },
+      "plain": {
+        "active_recipient_cases": 24,
+        "eligible": {
+          "matched_norm": {
+            "ci95": [
+              0.015623411899047547,
+              0.02062261004602321
+            ],
+            "eligible_cases": 24,
+            "mean": 0.01809314358836824,
+            "n": 12,
+            "positive_cases": 24
+          },
+          "same_role_paraphrase": {
+            "ci95": [
+              0.007225613318729517,
+              0.013441586660115948
+            ],
+            "eligible_cases": 24,
+            "mean": 0.010184487692211237,
+            "n": 12,
+            "positive_cases": 23
+          },
+          "toward_donor": {
+            "ci95": [
+              0.02022313909276498,
+              0.02441385659288811
+            ],
+            "eligible_cases": 24,
+            "mean": 0.02221742283220912,
+            "n": 12,
+            "positive_cases": 24
+          }
+        },
+        "max_baseline_disagreement_normalized": 0.001672449479496883,
+        "max_p_v_reconstruction_error": 0.0,
+        "pass": true,
+        "total_cases": 24
+      }
+    }
+  }
+}

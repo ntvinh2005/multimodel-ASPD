@@ -1,0 +1,92 @@
+{
+  "scope": "Natural gate support from a separate source-document test extraction.",
+  "baseline": "Independent position permutations conditional on each document's gate counts.",
+  "anchors": 100352,
+  "documents": 313,
+  "slurm_job_id": "51194062",
+  "split": "test",
+  "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+  "checkpoint_manifest_sha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "anchor_hash": "cb684d20f1bb8f3d7fa4aaee1d2ffee39904fdd625ccecfa2a8479a2fa034976",
+  "site_hashes": {
+    "mid": "063533828a2f42c03a0bee77919e3c056db39d3d89397e17377534ff1ca5c7d0",
+    "pre": "9cf823fd5f98e612d11867e91cd5fdbb4c322562755f45c9787640ec25451e3a"
+  },
+  "pairs": {
+    "MID:1117/MID:7417": {
+      "source_firings": 183,
+      "target_firings": 61,
+      "joint_firings": 25,
+      "joint_documents": 18,
+      "target_given_source": 0.1366120218579235,
+      "pooled_marginal_expected_joint": 0.11123844068877552,
+      "document_marginal_expected_joint": 0.3081145481754225,
+      "document_marginal_enrichment": 81.13865491922977,
+      "joint_by_source_group": {
+        "ArXiv": 1,
+        "Github": 3,
+        "Pile-CC": 10,
+        "Wikipedia (en)": 11
+      }
+    },
+    "MID:7417/PRE:1529": {
+      "source_firings": 61,
+      "target_firings": 45,
+      "joint_firings": 28,
+      "joint_documents": 19,
+      "target_given_source": 0.45901639344262296,
+      "pooled_marginal_expected_joint": 0.02735371492346939,
+      "document_marginal_expected_joint": 0.2592708715517289,
+      "document_marginal_enrichment": 107.99516286739342,
+      "joint_by_source_group": {
+        "ArXiv": 1,
+        "Github": 3,
+        "Pile-CC": 9,
+        "StackExchange": 4,
+        "Wikipedia (en)": 11
+      }
+    },
+    "MID:7419/MID:7417": {
+      "source_firings": 555,
+      "target_firings": 61,
+      "joint_firings": 13,
+      "joint_documents": 2,
+      "target_given_source": 0.023423423423423424,
+      "pooled_marginal_expected_joint": 0.33736248405612246,
+      "document_marginal_expected_joint": 4.655108137654473,
+      "document_marginal_enrichment": 2.792631151754552,
+      "joint_by_source_group": {
+        "StackExchange": 13
+      }
+    },
+    "MID:7417/MID:27": {
+      "source_firings": 61,
+      "target_firings": 215,
+      "joint_firings": 17,
+      "joint_documents": 12,
+      "target_given_source": 0.2786885245901639,
+      "pooled_marginal_expected_joint": 0.13068997130102042,
+      "document_marginal_expected_joint": 0.34613529728566994,
+      "document_marginal_enrichment": 49.11374290143452,
+      "joint_by_source_group": {
+        "Pile-CC": 9,
+        "Wikipedia (en)": 8
+      }
+    },
+    "MID:4089/MID:4783": {
+      "source_firings": 128,
+      "target_firings": 246,
+      "joint_firings": 30,
+      "joint_documents": 20,
+      "target_given_source": 0.234375,
+      "pooled_marginal_expected_joint": 0.3137755102040816,
+      "document_marginal_expected_joint": 0.9400969174564275,
+      "document_marginal_enrichment": 31.911603413368777,
+      "joint_by_source_group": {
+        "Pile-CC": 4,
+        "PubMed Abstracts": 9,
+        "Wikipedia (en)": 17
+      }
+    }
+  }
+}

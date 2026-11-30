@@ -1,0 +1,50 @@
+{
+  "attention_discovery_manifest_sha256": "2a1000fc583de4f9690c819a8dbdc43b8cb746705fb4b2284c97400c58f500a3",
+  "limitation": "All-head intervention was physically applied. Individual heads are a linear decomposition of the readout, without a separate causal replay or rank-one ASPD V attribution.",
+  "method": "Per-head dot product of the opposite-role message delta and frozen O component read direction, before native rounding. Rank by mean absolute share. Report independent recurrence using these fixed nominations.",
+  "models": {
+    "gemma": {
+      "cue_conflict": {
+        "head_index_zero_based": 3,
+        "largest_abs_projection_n": 16,
+        "mean_fraction_abs_per_head_projection": 0.8252310360046217,
+        "n_cases": 16
+      },
+      "plain": {
+        "head_index_zero_based": 3,
+        "largest_abs_projection_n": 16,
+        "mean_fraction_abs_per_head_projection": 0.6772589143071641,
+        "n_cases": 16
+      }
+    },
+    "granite": {
+      "cue_conflict": {
+        "head_index_zero_based": 4,
+        "largest_abs_projection_n": 15,
+        "mean_fraction_abs_per_head_projection": 0.33665549087548813,
+        "n_cases": 16
+      },
+      "plain": {
+        "head_index_zero_based": 4,
+        "largest_abs_projection_n": 16,
+        "mean_fraction_abs_per_head_projection": 0.5313585340420482,
+        "n_cases": 16
+      }
+    },
+    "smol": {
+      "cue_conflict": {
+        "head_index_zero_based": 2,
+        "largest_abs_projection_n": 15,
+        "mean_fraction_abs_per_head_projection": 0.48416831632300705,
+        "n_cases": 16
+      },
+      "plain": {
+        "head_index_zero_based": 2,
+        "largest_abs_projection_n": 16,
+        "mean_fraction_abs_per_head_projection": 0.6019588863357669,
+        "n_cases": 16
+      }
+    }
+  },
+  "stage": "exploratory head localization frozen before heldout attention measurements"
+}

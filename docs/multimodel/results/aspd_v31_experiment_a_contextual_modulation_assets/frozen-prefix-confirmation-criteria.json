@@ -1,0 +1,47 @@
+{
+  "attention_discovery_manifest_sha256": "2a1000fc583de4f9690c819a8dbdc43b8cb746705fb4b2284c97400c58f500a3",
+  "checkpoint_manifest_sha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "claim_scope": "Evidence for causal transfer of context-dependent native value content from the designated prefix clause to an active O component at a fixed recipient routing. The design does not establish a unique semantic representation, which upstream rank-one V component produced the message, or downstream role-selective circuit computation.",
+  "families_target": 12,
+  "interval": {
+    "kind": "percentile bootstrap over role-paired family means",
+    "level": 0.95,
+    "resamples": 2000,
+    "seed": 82117
+  },
+  "minimum_complete_clean_active_family_pairs_per_wording": 8,
+  "model_receivers": {
+    "gemma": "gemma.L13.o/7419",
+    "granite": "granite.L20.o/7419",
+    "smol": "smol.L09.o/7419"
+  },
+  "numeric": {
+    "case_floor": "max(discovery bound, absolute no-op O change, native eager-vs-saved O magnitude disagreement)",
+    "floor_from_discovery_normalized": 0.00291371745197014,
+    "no_op_max_abs_normalized": 0,
+    "p_v_reconstruction": "native output must match to at most one native rounding step, per reused AttentionSlice.verify contract"
+  },
+  "plan": {
+    "criteria": [
+      "Positive lower confidence bound of signed normalized O response toward the natural donor, minus per-case numeric floor.",
+      "Positive lower confidence bound for absolute opposite-role response minus absolute same-role-paraphrase response, minus per-case numeric floor.",
+      "Positive lower confidence bound for absolute opposite-role response minus exact requested-norm matched-direction response, minus per-case numeric floor.",
+      "Each model must satisfy all criteria independently in plain and shared-cue wording families, with the prespecified complete pair coverage."
+    ],
+    "eligibility": "Both roles in a family/wording have active paired recipient O support and nonzero eager natural donor-recipient O coefficient gaps. Report unconditional and eligible outcomes.",
+    "other_controls": "Report prefix removal, common scaffold removal and identical-cue removal where present as separate role-localization effects. They are not matched in perturbation arm or norm.",
+    "receiver_support": "Read identical gate support from a sealed held-out native role profile, anchored to the same prompt and canonical boundary. No new pooling or gate recomputation.",
+    "routing": "Hold recipient Q, K, and headwise attention mass allocated to the role span fixed. Replace only the selected value-content message into the O input at the recipient.",
+    "source": "Contiguous earlier role-defining clause, excluding identical carried cues and Recorded value phrase. Use all native heads; no head selection."
+  },
+  "position": "original aligned expression-completion position",
+  "preparation_manifest_sha256": "75a8df09dc1eaf20a04f02382ad7c094b4ecd98e368801a36ebae79544c92dd4",
+  "role_discovery_manifest_sha256": "162c89358191d4d43351a5ed02e8532069549c7c9545527f31f3a7bd246c4d53",
+  "schema_version": 1,
+  "source_code_sha256": "d12d273b666421061c9ecd553a9ab75f32fcd1de99c82a9aad9676d3450bf97c",
+  "stage": "frozen_before_prefix_confirmation_measurement",
+  "wordings": [
+    "plain",
+    "cue_conflict"
+  ]
+}

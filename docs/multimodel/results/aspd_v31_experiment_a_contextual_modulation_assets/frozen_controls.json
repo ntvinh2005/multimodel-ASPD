@@ -1,0 +1,53 @@
+{
+  "gemma": [
+    {
+      "component": "gemma.L13.o/685",
+      "joint_groups": 8,
+      "role_groups": {
+        "calendar": 8,
+        "warehouse": 8
+      },
+      "score": 0.9994213326472909
+    },
+    {
+      "component": "gemma.L13.o/1407",
+      "joint_groups": 7,
+      "role_groups": {
+        "calendar": 6,
+        "warehouse": 7
+      },
+      "score": 1.0876370101571469
+    }
+  ],
+  "granite": [
+    {
+      "component": "granite.L20.o/4567",
+      "joint_groups": 8,
+      "role_groups": {
+        "calendar": 8,
+        "warehouse": 8
+      },
+      "score": 2.607018348662683
+    }
+  ],
+  "smol": [
+    {
+      "component": "smol.L09.o/685",
+      "joint_groups": 8,
+      "role_groups": {
+        "calendar": 8,
+        "warehouse": 8
+      },
+      "score": 0.7521216392693337
+    },
+    {
+      "component": "smol.L09.o/1407",
+      "joint_groups": 7,
+      "role_groups": {
+        "calendar": 6,
+        "warehouse": 7
+      },
+      "score": 1.5374151925875896
+    }
+  ]
+}

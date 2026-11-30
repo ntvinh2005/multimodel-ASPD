@@ -1,0 +1,81 @@
+{
+  "checkpoint_manifest_sha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "temporal-experiment-a-contextual-modulation-v1",
+  "discovery_manifest_sha256": "162c89358191d4d43351a5ed02e8532069549c7c9545527f31f3a7bd246c4d53",
+  "donor_sign": "signed normalized (intervened minus clean) receiver change times sign(natural donor minus recipient clean normalized signed receiver coefficient). Zero natural gaps are undefined for direction. Compute within model; invariant to the factor sign convention.",
+  "family_unit": "Independent day-month numerical/lexical family. Average its calendar and warehouse recipient results for each wording; report role strata separately. Exact repeated coordinates do not add independent samples.",
+  "frozen_controls_sha256": "5f4face29872c4460a7c62920a725d9e66a983f2255409fd0781bb45520a84be",
+  "interpretation_stop": "Report lexical/surface sensitivity, measured local computation and conditional generic interactions separately. Mixed direction under wording or failure versus controls leaves semantic/global role and universal functional claims unconfirmed.",
+  "interval": {
+    "kind": "percentile family bootstrap",
+    "level": 0.95,
+    "resamples": 2000,
+    "seed": 82117
+  },
+  "mediation_rule": {
+    "arms": "Opposite-role donor with/without nominated Down write restoration, then removal with/without restoration as a separate replication.",
+    "rule": "With unchanged realized O perturbation and external writes clean, require a positive lower family-bootstrap bound of absolute terminal normalized response minus absolute restored response and numeric floor, independently by wording. Report residual response, direction, active coverage, and compare with matched norm control. This can establish only boundary-specific mediation, not selective transmission."
+  },
+  "minimum_jointly_eligible_families_per_wording": 8,
+  "model_targets": {
+    "gemma": {
+      "primary_receiver": "gemma.L15.mlp_down/7417",
+      "restoration_readout": "gemma.L16.v/1529",
+      "restored_component": "gemma.L15.mlp_down/7417",
+      "source": "gemma.L13.o/7419",
+      "structural_first": "gemma.L15.mlp_gate/1117",
+      "structural_terminal": "gemma.L16.v/1529"
+    },
+    "granite": {
+      "primary_receiver": "granite.L20.mlp_down/7417",
+      "restoration_readout": "granite.L22.v/1529",
+      "restored_component": "granite.L20.mlp_down/7417",
+      "source": "granite.L20.o/7419",
+      "structural_first": "granite.L20.mlp_gate/1117",
+      "structural_terminal": "granite.L22.v/1529"
+    },
+    "smol": {
+      "primary_receiver": "smol.L10.k/1529",
+      "restored_component": null,
+      "source": "smol.L09.o/7419",
+      "structural_first": "smol.L08.mlp_up/1117",
+      "structural_middle": "smol.L08.mlp_down/7417",
+      "structural_terminal": "smol.L10.k/1529"
+    }
+  },
+  "numeric": {
+    "applied_source_norm": "Record both requested and realized native output-space norms; intact source edit under restoration requires equal recorded requested and realized norms in paired arms.",
+    "effect_above_floor": "absolute normalized coefficient change strictly exceeds case floor",
+    "frozen_discovery_floor_normalized": 3.831316607199968e-07,
+    "outside_write_tolerance": 0.0,
+    "per_case_floor": "max(frozen discovery floor, absolute same-forward no-op, independently captured clean versus replay coefficient disagreement)"
+  },
+  "observational_role_association": "Positive family interval for calendar minus warehouse O/7419 magnitude across all three wording contrasts and for absolute plain-role separation minus average within-role paraphrase difference. Gate support and ungated first-field projections reported separately.",
+  "preparation_manifest_sha256": "75a8df09dc1eaf20a04f02382ad7c094b4ecd98e368801a36ebae79544c92dd4",
+  "schema_version": 1,
+  "selective_internal_role_effect": {
+    "active_control_requirement": "Report exact frozen active same-matrix learned removals, requested and realized norms, raw and per-unit realized perturbation receiver response with within-family paired intervals. A superiority claim over those controls requires a positive lower bound for candidate minus each jointly active learned peer per-unit effect. Do not claim learned-control specificity when coverage is insufficient. Learned controls are not role interchanges.",
+    "eligibility": "Interchange donors and recipient source and receiver are clean-active, signed natural gap is nonzero, and both recipient roles are eligible inside a family/wording. Report unconditional as well as eligible support.",
+    "qualifying_tests": [
+      "Positive lower family-bootstrap bound for change toward natural opposite-role donor after subtracting per-case numeric floor.",
+      "Positive lower family-bootstrap bound for opposite-role absolute response minus same-role paraphrase absolute response, after subtracting per-case floor.",
+      "Positive lower family-bootstrap bound for opposite-role absolute response minus requested-norm-matched direction response, after subtracting per-case floor.",
+      "Directional and control requirements must pass independently in plain and cue-conflict wordings."
+    ]
+  },
+  "stage": "frozen_before_confirmation_measurement",
+  "structural_support": "Frozen first->middle and middle->terminal independently replayed at same anchor. Require nonzero above-floor clean-active removal effects across both roles and both wordings and positive lower interval of family mean magnitude minus case floor. Report recurrence and generic architecture controls separately.",
+  "target_confirmation_families": 12,
+  "upstream_attention": "Discovery test uses already measured clean support. Report recipient-fixed value-content results over opposite-role, same-role paraphrase, norm and shared-cue removals, using eager no-op and eager-vs-cached disagreement as a floor. Any tuning on discovery requires a separately pinned confirmation before generalizing.",
+  "wordings": {
+    "causal": [
+      "plain",
+      "cue_conflict"
+    ],
+    "observational": [
+      "plain",
+      "paraphrase",
+      "cue_conflict"
+    ]
+  }
+}
