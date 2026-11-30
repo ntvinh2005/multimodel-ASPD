@@ -1,0 +1,7 @@
+{
+  "replay_and_dataset_command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q tests/test_endpoint_binding.py",
+  "replay_and_dataset_result": "3 passed in 195.60s",
+  "previous_combined_regression_run": "16 passed in 22.05s before adding FP64 displacement accumulation and the final discovery controls",
+  "checkpoint_forward_on_new_data": false,
+  "slurm_job_ids": []
+}

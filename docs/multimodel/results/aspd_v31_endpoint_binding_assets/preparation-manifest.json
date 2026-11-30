@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "discovery.jsonl": "090657a7d623571f64f31b10cf2ecc8a8459ed664fc6b02d3b54e81ca7f21ea6",
+    "heldout.jsonl": "b3fdf3f0171ddb2e8828905ec5a99d60a3098c114df6a7c3b91325bc9d7689bf",
+    "pools.json": "95593dce14e87c5d01e3c2f16273ae2bea3fdc5539c1f515b6b067b409a82343",
+    "tokenization-audit.json": "742b1c0b2d043d9bdfe1336509fccc7699ecb050ad23d7c0e02be2383db4739a"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "7837eda7dfd55c009a338fab0a590b96d20c01e9eea67f2be72eb96ddcc22c88",
+  "dataset": "experiment-c-endpoint-binding-v1",
+  "generatorSha256": "1c310e98329a622739f98949f0ff93f28a7e888f3fa4be3860886e2ba1bfd6d1",
+  "models": {
+    "gemma": {
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "priorPreparationSha256": "4ddc62dbfc439b38e237c1c69de988d9b42a9ea83066ff97cd089552f0a3b814",
+  "runtime": {
+    "created_utc": "2026-11-30T00:14:56.214875+00:00",
+    "cuda": "12.8",
+    "git_sha": "0be2b8130ffb89b364c2f39de3e679a3f54aa52e",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "a59baad12a9fdfad178101d3da8f2d5a026584b8ed6f055617235ef9851b7f61"
+}
