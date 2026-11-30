@@ -137,6 +137,17 @@ def prepare(args, tokens, meta):
         if lock["naturalDesignSha256"] != meta["naturalDesignSha256"] or not lock["qualified"]:
             raise ValueError("confirmation requires registered discovery qualification")
         tasks = tuple(lock["qualified"])
+    if args.split.startswith("gg_"):
+        if args.freeze is None:
+            raise ValueError("pairwise preparation requires immutable registration")
+        lock, lock_id = sealed(args.freeze)
+        if (
+            lock["dataset"] != DATASET
+            or lock["split"] != "gg_admission"
+            or tuple(lock["primary_models"]) != design.GG_MODELS
+        ):
+            raise ValueError("incompatible pairwise registration")
+        tasks = ("n2_three", "n2_four") if args.split == "gg_n2" else ("n1", "n5_color")
     rows = [encode(r, tokens) for r in design.generate(args.split, tasks)]
     if len({r["id"] for r in rows}) != len(rows):
         raise ValueError("duplicate prompt IDs")
@@ -280,9 +291,10 @@ def screen(args, registry, tokens, meta):
     if any(prep.get(k) != v for k, v in meta.items()) or prep["split"] not in (
         "discovery",
         "behavior_confirmation",
+        "gg_n2",
     ):
         raise ValueError("active configuration or split is incompatible")
-    if prep["split"] == "behavior_confirmation" and (
+    if prep["split"] in ("behavior_confirmation", "gg_n2") and (
         args.limit_families or not args.freeze or sealed(args.freeze)[1] != prep["freezeSha256"]
     ):
         raise ValueError("confirmation requires all independent families and its frozen decision")
@@ -403,7 +415,12 @@ def decide(args):
         results[man["model"]] = json.loads((path / "summary.json").read_text())["tasks"]
         screens.append(man)
         hashes.append(sha)
-    if set(results) != set(MODEL_ORDER) or len({m["preparedSha256"] for m in screens}) != 1:
+    expected = set(design.GG_MODELS) if args.split == "gg_n2" else set(MODEL_ORDER)
+    if (
+        len(screens) != len(expected)
+        or set(results) != expected
+        or len({m["preparedSha256"] for m in screens}) != 1
+    ):
         raise ValueError("requires three models on identical sealed inputs")
     tasks = design.PRIORITY
     lock_sha = None
@@ -414,6 +431,13 @@ def decide(args):
         if any(m["freezeSha256"] != lock_sha for m in screens):
             raise ValueError("confirmation outcomes use a different nomination")
         tasks = tuple(lock["qualified"])
+    if args.split == "gg_n2":
+        if not args.freeze:
+            raise ValueError("pairwise N2 requires registration")
+        lock, lock_sha = sealed(args.freeze)
+        if lock["split"] != "gg_admission" or any(m["freezeSha256"] != lock_sha for m in screens):
+            raise ValueError("pairwise N2 results do not share their registration")
+        tasks = ("n2_four", "n2_three")
     failures = {
         t: {
             m: design.failures(t, v.get(t, {}).get("primary"), design.SPLITS[args.split])
@@ -421,7 +445,7 @@ def decide(args):
         }
         for t in tasks
     }
-    qualified = [t for t in tasks if all(not failures[t][m] for m in MODEL_ORDER)]
+    qualified = [t for t in tasks if all(not failures[t][m] for m in expected)]
     top = next(iter(qualified), None)
     args.output.mkdir(parents=True, exist_ok=False)
     write_json(
@@ -458,8 +482,10 @@ def main():
     score.add_argument("--prepared", type=Path, required=True)
     score.add_argument("--limit-families", type=int)
     dec = modes.add_parser("decide")
-    dec.add_argument("--split", choices=("discovery", "behavior_confirmation"), required=True)
-    dec.add_argument("--screens", nargs=3, type=Path, required=True)
+    dec.add_argument(
+        "--split", choices=("discovery", "behavior_confirmation", "gg_n2"), required=True
+    )
+    dec.add_argument("--screens", nargs="+", type=Path, required=True)
     for c in (prep, score, dec):
         c.add_argument("--output", type=Path, required=True)
         c.add_argument("--freeze", type=Path)

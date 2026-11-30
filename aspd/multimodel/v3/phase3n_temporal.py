@@ -17,9 +17,19 @@ DOMAINS = {
 }
 CLASSES = ("n1", "n2_three", "n2_four", "n3", "n5_color", "n5_place")
 PRIORITY = ("n3", "n2_four", "n2_three", "n1")
-SPLITS = {"discovery": 12, "behavior_confirmation": 24, "circuit_confirmation": 24, "transfer": 24}
+SPLITS = {
+    "discovery": 12,
+    "behavior_confirmation": 24,
+    "circuit_confirmation": 24,
+    "transfer": 24,
+    "gg_discovery": 12,
+    "gg_confirmation": 24,
+    "gg_n2": 24,
+    "gg_transfer": 24,
+}
 FORMATS = ("day_first", "month_first", "iso", "mixed")
 PRIMARY_FORMATS = FORMATS[:2]
+GG_MODELS = ("gemma", "granite")
 RULE = {
     "accuracy": 0.85,
     "stratum": 0.70,
@@ -40,6 +50,10 @@ EVENTS = {
     "behavior_confirmation": ("certificate", "invoice"),
     "circuit_confirmation": ("memo", "schedule"),
     "transfer": ("permit", "manifest"),
+    "gg_discovery": ("report", "ledger"),
+    "gg_confirmation": ("certificate", "invoice"),
+    "gg_n2": ("register", "memo"),
+    "gg_transfer": ("notice", "record"),
 }
 
 
@@ -94,6 +108,12 @@ def generate(split, tasks=CLASSES):
             ]
             if task == "n3":
                 variants += [(fmt, "event_swap") for fmt in PRIMARY_FORMATS]
+            if task == "n1" and split.startswith("gg_"):
+                variants += [
+                    (fmt, arm)
+                    for fmt in PRIMARY_FORMATS
+                    for arm in ("selected", "paraphrase", "prefix")
+                ]
             for fmt, variant in variants:
                 positions = order[::-1] if variant == "reorder" else order
                 mapping = dict(original)
@@ -106,10 +126,16 @@ def generate(split, tasks=CLASSES):
                     visible = dict(mapping)
                     if variant == "irrelevant":
                         other = next(role for role in positions[::-1] if role != (e, v))
-                        visible[other] = specs[n]
+                        visible[other] = (
+                            (specs[n][0], *visible[other][1:])
+                            if split.startswith("gg_") and not domain
+                            else specs[n]
+                        )
+                    if variant == "selected":
+                        visible[e, v] = (specs[n][0], *visible[e, v][1:])
                     spans = {}
-                    parts = []
-                    cursor = 0
+                    parts = ["The records remained in the folder."] if variant == "prefix" else []
+                    cursor = sum(len(line) + 1 for line in parts)
                     for slot, (se, sv) in enumerate(positions):
                         name, event = names[se], events[sv]
                         value, day, year = visible[se, sv]
@@ -161,6 +187,12 @@ def generate(split, tasks=CLASSES):
                             len("The month on "),
                             len("The month on ") + len(name) + len("'s "),
                         )
+                    if variant == "paraphrase":
+                        query = query.replace("month on ", "month for ").replace(
+                            "dated in ", "dated during "
+                        )
+                        q_name = query.index(name)
+                        q_event = query.index(event)
                     offset = len(context) + 2
                     _mark(spans, "query.entity", offset + q_name, name)
                     if q_event is not None:

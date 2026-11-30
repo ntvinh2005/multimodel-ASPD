@@ -25,6 +25,32 @@ def admit(behavior, prepared, nomination, model):
     decision, lock = sealed(behavior)
     prep, prep_sha = sealed(prepared)
     task = decision["selected"]
+    if decision["split"] == "gg_admission":
+        if (
+            decision["dataset"] != DATASET
+            or decision["selected"] != "n1"
+            or model not in decision["primary_models"]
+            or prep["dataset"] != DATASET
+            or prep["freezeSha256"] != lock
+            or prep["naturalDesignSha256"] != decision["naturalDesignSha256"]
+        ):
+            raise ValueError("pairwise native admission contract mismatch")
+        if prep["split"] == "gg_discovery" and nomination is None:
+            return task, lock, prep_sha, None
+        if prep["split"] == "gg_confirmation" and nomination is not None:
+            m, _ = sealed(nomination)
+            if (
+                m["behaviorSha256"] != lock
+                or m["model"] != model
+                or m["task"] != task
+                or m["split"] != "discovery"
+                or m["benchmark"]
+            ):
+                raise ValueError(
+                    "pairwise circuit confirmation requires frozen discovery candidates"
+                )
+            return task, lock, prep_sha, json.loads((nomination / "nominations.json").read_text())
+        raise ValueError("pairwise native tracer does not open the transfer split")
     if (
         decision["dataset"] != DATASET
         or decision["split"] != "behavior_confirmation"
