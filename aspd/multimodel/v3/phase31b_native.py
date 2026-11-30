@@ -122,7 +122,7 @@ def nominate(observations, covered, historical):
 
 
 @torch.inference_mode()
-def routing_rows(unit, ids, layer, head, position, q_rows, *, device="cuda"):
+def routing_rows(unit, ids, layer, head, position, q_rows, *, device="cuda", use_deltas=False):
     """Measure one head/query, letting the native attention execute its own RoPE and masks."""
     block = unit.text_backbone.layers[layer]
     attention = block.self_attn
@@ -134,7 +134,10 @@ def routing_rows(unit, ids, layer, head, position, q_rows, *, device="cuda"):
     def replace(_mod, _inputs, output):
         result = output.clone()
         for i, value in enumerate(q_rows, 1):
-            result[i, position, begin : begin + width] = value
+            if value is None:
+                continue
+            slot = result[i, position, begin : begin + width]
+            slot.copy_(slot.float() + value if use_deltas else value)
         outside = result.clone()
         outside[1:, position, begin : begin + width] = output[1:, position, begin : begin + width]
         if not torch.equal(outside, output):
