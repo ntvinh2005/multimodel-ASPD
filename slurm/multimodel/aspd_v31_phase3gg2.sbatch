@@ -18,6 +18,7 @@ export HF_HOME=/blue/thai/share/multimodel-ASPD/cache/huggingface
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 extra=()
+if [[ "${FIXED_GEOMETRY:-0}" == 1 ]]; then extra+=(--fixed-geometry); fi
 if [[ -n "${FREEZE:-}" ]]; then extra+=(--freeze "$FREEZE"); fi
 /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -u -m aspd.multimodel.cli.measure_phase3gg2 \
  --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml --prepared "${PREPARED:?}" \

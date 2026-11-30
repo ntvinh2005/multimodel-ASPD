@@ -45,7 +45,7 @@ def context(a, b, model, profiles):
 
 
 @torch.inference_mode()
-def routing(unit, model, cases, profiles, ckpt, fixed=None):
+def routing(unit, model, cases, profiles, ckpt, fixed=None, geometry=False):
     owner, layer, head, _ = MODELS[model]
     attn = unit.text_backbone.layers[layer].self_attn
     width = attn.head_dim
@@ -58,7 +58,8 @@ def routing(unit, model, cases, profiles, ckpt, fixed=None):
     for i, (family, fmt, _, a, b) in enumerate(cases):
         n, m, prof = context(a, b, model, profiles)
         q = n["receiver"]
-        clean = g.local(unit, [n["ids"], m["ids"], n["ids"], m["ids"]], layer)
+        mixed = [n["ids"], m["ids"], n["ids"], m["ids"]]
+        clean = g.local(unit, mixed + [n["ids"]] * 17 if geometry else mixed, layer)
         if not torch.equal(clean["q"][0], clean["q"][2]):
             raise ValueError("native same-shape clean Q disagrees")
         ids = features(prof, "pre")
@@ -112,6 +113,12 @@ def routing(unit, model, cases, profiles, ckpt, fixed=None):
                 arms[f"learned{k}"] = g.equal_norm(control, delta)
             arms[f"norm{k}"] = random_norm(delta, k * 6089 + layer)
         arms["norm_all"] = random_norm(covered, 61036)
+        if geometry:
+            while len(arms) < 21:
+                arms[f"pad{len(arms)}"] = zero
+            contrast = g.local(unit, [n["ids"]] * 4, layer)
+        else:
+            contrast = clean
         edit = torch.zeros((len(arms), clean["q"].shape[-1]), device=dq.device)
         stack = torch.stack(list(arms.values()))
         edit[:, sl] = stack
@@ -120,7 +127,8 @@ def routing(unit, model, cases, profiles, ckpt, fixed=None):
         native_prob = replay["probability"][:, head, q].float()
         # This independent replay shares the backend and exact batch shape.
         native_floor = float((native_prob[0] - alternative["probability"][0, head, q]).abs().sum())
-        prior_floor = float((native_prob[0] - clean["probability"][0, head, q]).abs().sum())
+        prior_floor = float((native_prob[0] - contrast["probability"][0, head, q]).abs().sum())
+        independent_floor = float((native_prob[0] - clean["probability"][0, head, q]).abs().sum())
         if not torch.equal(replay["q"][0], alternative["q"][0]) or native_floor != 0:
             raise ValueError("Q clean replay disagrees at identical batch geometry")
         ref = g.reference_inputs(attn, replay, q, head, torch.float32)
@@ -142,7 +150,7 @@ def routing(unit, model, cases, profiles, ckpt, fixed=None):
             aligned = float(dx @ dq / dq.square().sum().clamp_min(1e-12))
             effect = float(r[i] - r[0])
             effect_n = float(rn[i] - rn[0])
-            floor = max(prior_floor, float(fp_diff[i] + fp_diff[0]))
+            floor = max(independent_floor, float(fp_diff[i] + fp_diff[0]))
             rows.append(
                 {
                     "family": family,
@@ -166,6 +174,13 @@ def routing(unit, model, cases, profiles, ckpt, fixed=None):
                     "reference_baseline_disagreement": ref_disagreement,
                     "same_shape_floor": native_floor,
                     "different_shape_floor": prior_floor,
+                    "independent_floor": independent_floor,
+                    "q_input_drift_l2": float(
+                        (replay["q_in"][0, q].float() - contrast["q_in"][0, q].float()).norm()
+                    ),
+                    "projected_q_drift_l2": float(
+                        (replay["q"][0, q, sl].float() - contrast["q"][0, q, sl].float()).norm()
+                    ),
                     "fp32_fp64_floor": float(fp_diff[i] + fp_diff[0]),
                     "recovery": effect / denom if abs(denom) > 10 * floor else None,
                     "resolved": min(abs(effect), abs(effect_n)) > 10 * floor
@@ -207,7 +222,7 @@ def matched_factor(write, ids, target, feature):
 
 
 @torch.inference_mode()
-def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
+def content(unit, model, cases, profiles, ckpt, importance, fixed=None, geometry=False):
     owner, _, _, layer = MODELS[model]
     attn = unit.text_backbone.layers[layer].self_attn
     uv, vv = read_factor_matrices(ckpt, owner, model, layer, "v")
@@ -223,7 +238,9 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
         for recipient, other in [(a, b), (b, a)]:
             n, m, prof = context(recipient, other, model, profiles)
             q = n["receiver"]
-            clean = g.local(unit, [n["ids"], m["ids"], n["ids"], m["ids"]], layer)
+            mixed = [n["ids"], m["ids"], n["ids"], m["ids"]]
+            clean = g.local(unit, mixed + [n["ids"]] * 13 if geometry else mixed, layer)
+            historic = g.local(unit, mixed, layer) if geometry else clean
             if not torch.equal(clean["o_in"][0], clean["o_in"][2]):
                 raise ValueError("clean O input differs at identical batch shape")
             oids = features(prof, "mid")
@@ -272,7 +289,22 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
                     v_source_norm=float(vwrite.norm()),
                     learned_source=peer[0] if peer else None,
                 )
-                evals.append((row, (n, q, clean["o_in"][0, q].float(), oids, edit, learned, norm)))
+                evals.append(
+                    (
+                        row,
+                        (
+                            n,
+                            q,
+                            clean["o_in"][0, q].float(),
+                            historic["o_in"][0, q].float(),
+                            clean["down_in"][0, q].float(),
+                            oids,
+                            edit,
+                            learned,
+                            norm,
+                        ),
+                    )
+                )
         if i == 3:
             print("four-pair V-to-O canary", model, time.monotonic() - bench, flush=True)
     possible = (f for f in ranking if len({j for j, _ in ranking[f]}) >= 4)
@@ -282,7 +314,7 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
         if argument is None:
             rows.append(row)
             continue
-        n, q, x, oids, edit, learned, norm = argument
+        n, q, x, old_x, clean_down, oids, edit, learned, norm = argument
         available = [i for i in targets if i in oids]
         if not available:
             rows.append({**row, "receiver_support": 0})
@@ -294,6 +326,8 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
         # determines what an O-only restoration must remove.
         for _ in available:
             inputs.extend((edit, zero, zero, zero))
+        if geometry:
+            inputs += [zero] * (17 - len(inputs))
         inputs = torch.stack(inputs)
         ids = [n["ids"]] * len(inputs)
         base = g.local(unit, ids, layer)
@@ -303,7 +337,7 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
         for f in available:
             realized = (clean + edit).to(base["o_in"].dtype).float() - clean
             component = (vo[f] @ realized) * uo[f]
-            o_peer = matched_factor(uo, oids, component, f)
+            o_peer = matched_factor((vo @ clean)[:, None] * uo, oids, component, f)
             writes.extend(
                 (
                     -component,
@@ -313,6 +347,7 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
                 )
             )
             per.append((f, component, o_peer))
+        writes += [zero_o] * (len(inputs) - len(writes))
         replay = g.local(
             unit, ids, layer, input_edits=inputs, write_edits=torch.stack(writes), query=q
         )
@@ -328,7 +363,7 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
             raise ValueError("content edit changed native source or attention routing")
         oin = replay["o_in"][:, q].float() - clean
         mlp = replay["down_in"][:, q].float() - replay["down_in"][0, q].float()
-        mdiff = base["down_in"][0, q].float() - base["down_in"][1, q].float()
+        mdiff = base["down_in"][0, q].float() - clean_down
         for j, (f, component, o_peer) in enumerate(per):
             base_idx = 5 + 4 * j
             effect = vo[f] @ edit
@@ -352,7 +387,10 @@ def content(unit, model, cases, profiles, ckpt, importance, fixed=None):
                 "norm_control": float(raw[4] * scale),
                 "fp64_floor": precision_ref,
                 "native_rounding": round_floor,
-                "different_shape_floor": shape_floor,
+                "different_shape_floor": float(abs(vo[f] @ (clean - old_x)) * scale),
+                "independent_floor": shape_floor,
+                "o_clean_coefficient": float(vo[f] @ clean),
+                "o_write_factor_norm": float(uo[f].norm()),
                 "floor": floor,
                 "exact_native_geometry": True,
                 "resolved": float(abs(raw[2] * scale)) > 10 * floor and float(raw[2] * effect) > 0,
@@ -413,6 +451,7 @@ def main():
     p.add_argument("--mode", choices=("q", "v"), required=True)
     p.add_argument("--model", choices=MODELS, required=True)
     p.add_argument("--freeze", type=Path)
+    p.add_argument("--fixed-geometry", action="store_true")
     args = p.parse_args()
     t0 = time.monotonic()
     prep, psha = sealed(args.prepared)
@@ -447,10 +486,14 @@ def main():
     }
     cases = list(matched_cases(list(jsonl(args.prepared / "cohort.jsonl")), args.model, "n1", None))
     if args.mode == "q":
-        rows, summary = routing(unit, args.model, cases, profiles, ckpt, targets)
+        rows, summary = routing(
+            unit, args.model, cases, profiles, ckpt, targets, args.fixed_geometry
+        )
     else:
         importance, _ = _load_references(Path(ref["components"]["reference_posthoc_root"]))
-        rows, summary = content(unit, args.model, cases, profiles, ckpt, importance, targets)
+        rows, summary = content(
+            unit, args.model, cases, profiles, ckpt, importance, targets, args.fixed_geometry
+        )
     args.output.mkdir(exist_ok=False)
     _write_jsonl(args.output / "records.jsonl", rows)
     write_json(args.output / "summary.json", summary)
@@ -466,6 +509,7 @@ def main():
             "freezeSha256": freeze_sha,
             "checkpointSha256": meta["checkpointSha256"],
             "tf32": False,
+            "fixed_geometry": args.fixed_geometry,
             "gpu": torch.cuda.get_device_name(),
             "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved(),
             "seconds": time.monotonic() - t0,
