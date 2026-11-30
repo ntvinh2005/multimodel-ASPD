@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "attention.jsonl": "10f0eea1cad0c11b8cc0d239eda556b0329ac3615298a12200acce86d952d8d5",
+    "causal.jsonl": "ea7bb0c85ceee5ae1fa6be1ff1c517b490109e739996236c217e79b107dde757",
+    "nominations.json": "b5f7711e2bc741f2f3aee4c041e14ae197792a7ea3eee9ea6b6d64faa11d4cbe",
+    "profiles.jsonl": "af8ccdef7d18c0394bf76d0af9ef17c122e4eec5f8e9c4c1cdcc29f1a4882ef4",
+    "taylor.jsonl": "90e1de067fe685e24372c3166b0217020032e0e0093998c4ca4ce974666808a2"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "benchmark": true,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "9338fcda42fd3749b0e3cde1e97c85ed2499f4619206d9746916514f2428fe5a",
+  "dataset": "temporal-experiment-a2-number-month-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "freezeSha256": null,
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "poolNumbers": [
+    525
+  ],
+  "preparedSha256": "1c84a0536e10ae82e134240fc4b0480ec154e175b24caae4f2315e1393222dac",
+  "resource": {
+    "families": 9,
+    "peakGpuAllocatedBytes": 64869742592,
+    "peakRssKiB": 6047148,
+    "pools": 1,
+    "profiles": 5184,
+    "replay_rows": 486,
+    "seconds": 251.12702848482877,
+    "slurmJobId": "53452329"
+  },
+  "source": {
+    "created_utc": "2026-11-30T04:10:24.932198+00:00",
+    "cuda": "12.8",
+    "git_sha": "c2d67d339685b4a1dd6b98ded2454f6fe2a760d6",
+    "git_tracked_changes": false,
+    "hostname": "c0901a-s25.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53452329",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}

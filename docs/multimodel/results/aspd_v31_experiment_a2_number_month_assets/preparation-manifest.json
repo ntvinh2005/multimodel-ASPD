@@ -1,0 +1,56 @@
+{
+  "artifacts": {
+    "discovery.jsonl": "b86a95713fdf3fd807d1906c48726fc9eee2f2b704ff0c11fe6d77cb770a263b",
+    "heldout.jsonl": "ad8b968083892fbbfe6d2992af054b5826743c0b2e1874024a40c9701730c0a7",
+    "pools.json": "4ffdbb36ce35ea5c0031dc111c03c24ba33ee7bf84e68c47409f43ee0e9799dd",
+    "rejections.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "9338fcda42fd3749b0e3cde1e97c85ed2499f4619206d9746916514f2428fe5a",
+  "dataset": "temporal-experiment-a2-number-month-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "designSha256A2": "cb4682691a5e9deb233a299af882c376e79d2b30da456c31f0fe8ff9d33d757c",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "preparationSha256": "561b1a9b04982e82597f6df89121bff6a07dafb69f62038f4406b4033881b300",
+  "seconds": 7.0114526700926945,
+  "source": {
+    "created_utc": "2026-11-30T04:03:05.819475+00:00",
+    "cuda": "12.8",
+    "git_sha": "c2d67d339685b4a1dd6b98ded2454f6fe2a760d6",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "splits": {
+    "discovery": {
+      "families": 10,
+      "pools": 2,
+      "prompts": 170
+    },
+    "heldout": {
+      "families": 24,
+      "pools": 3,
+      "prompts": 408
+    }
+  }
+}

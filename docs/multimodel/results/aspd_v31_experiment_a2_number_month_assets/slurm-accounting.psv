@@ -1,0 +1,7 @@
+JobIDRaw|State|Elapsed|AllocCPUS|AllocTRES|MaxRSS|ExitCode
+53452329|COMPLETED|00:04:23|4|billing=4,cpu=4,energy=135586,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1||0:0
+53452329.batch|COMPLETED|00:04:23|4|cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|3205036K|0:0
+53452329.extern|COMPLETED|00:04:23|4|billing=4,cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1||0:0
+53453656|COMPLETED|00:03:24|4|billing=4,cpu=4,energy=103871,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1||0:0
+53453656.batch|COMPLETED|00:03:24|4|cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|1478436K|0:0
+53453656.extern|COMPLETED|00:03:24|4|billing=4,cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1||0:0

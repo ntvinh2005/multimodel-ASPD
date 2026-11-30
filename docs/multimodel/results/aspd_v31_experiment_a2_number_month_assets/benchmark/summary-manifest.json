@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "causal-summary.json": "463353e53899e345074492547415505e5c2f18b3ff92d3069bf0b0f0729fb6a6",
+    "profile-summary.json": "f6a2131aebb306714f412b8e8e3640a599bc3be87c0ece7715148d90ff820caa"
+  },
+  "benchmark": true,
+  "criteria": {
+    "bootstrap": 4000,
+    "confirmation_min_families": 16,
+    "discovery_min_families": 8,
+    "independent_unit": "factorial family",
+    "norm_relative_tol": 0.2,
+    "required": [
+      "both month cells: donor-directed Down effect above matched random and native floor",
+      "primary pair: above matched active learned projection and all same-number wording controls",
+      "exact identity and external-write parity"
+    ],
+    "seed": 172651
+  },
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "eligibleModels": {},
+  "measurementSha256": "6a7057cdf76179de0059aaa2e9459c34d2c199406b3fd14bed32ce2305c6a10d",
+  "preparedSha256": "1c84a0536e10ae82e134240fc4b0480ec154e175b24caae4f2315e1393222dac",
+  "source": {
+    "created_utc": "2026-11-30T04:10:46.446429+00:00",
+    "cuda": "12.8",
+    "git_sha": "c2d67d339685b4a1dd6b98ded2454f6fe2a760d6",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}

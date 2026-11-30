@@ -1,0 +1,1373 @@
+{
+  "details": {
+    "gemma/gemma.L13.o/7419": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.013728497430812921,
+          0.04009280226815428
+        ],
+        "families": 9,
+        "mean": 0.02538807290590195
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.02845956118304322,
+          0.07931882809465213
+        ],
+        "families": 9,
+        "mean": 0.05212992873692624
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.0186336818090843,
+          0.0414706500333375
+        ],
+        "families": 9,
+        "mean": 0.029244861106472453
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.002319686361208208,
+          0.005539260707877696
+        ],
+        "families": 9,
+        "mean": 0.003875230369153721
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.01877810173782439,
+          0.0462640823911827
+        ],
+        "families": 9,
+        "mean": 0.03233447818086677
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "families": 9,
+        "mean": 0.1111111111111111
+      },
+      "support/n0_m0": {
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ],
+        "families": 9,
+        "mean": 0.2222222222222222
+      },
+      "support/n0_m1": {
+        "ci95": [
+          0.1111111111111111,
+          0.6666666666666666
+        ],
+        "families": 9,
+        "mean": 0.3333333333333333
+      },
+      "support/n1_m0": {
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ],
+        "families": 9,
+        "mean": 0.2222222222222222
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "families": 9,
+        "mean": 0.5555555555555556
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "families": 9,
+        "mean": 0.5555555555555556
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "families": 9,
+        "mean": 0.1111111111111111
+      }
+    },
+    "gemma/gemma.L15.mlp_down/7417": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.061471709231088495,
+          0.11569242296830924
+        ],
+        "families": 9,
+        "mean": 0.08787395491412162
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.008681567343002645,
+          0.03470607992987259
+        ],
+        "families": 9,
+        "mean": 0.018628356222601332
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.010058380764929145,
+          0.02930050033875759
+        ],
+        "families": 9,
+        "mean": 0.017718508990033452
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.020278921207067063,
+          0.10854480384628605
+        ],
+        "families": 9,
+        "mean": 0.05550865777496583
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.01686785852574702,
+          0.05511838762642839
+        ],
+        "families": 9,
+        "mean": 0.03491993923374077
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      }
+    },
+    "gemma/gemma.L15.mlp_gate/1117": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.02447777286711841,
+          0.05655049098015026
+        ],
+        "families": 9,
+        "mean": 0.04084128367198285
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.005856531917825404,
+          0.030796619669264006
+        ],
+        "families": 9,
+        "mean": 0.014768739169160001
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.002399564539070415,
+          0.01573883501069732
+        ],
+        "families": 9,
+        "mean": 0.007707866927011642
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.05338056854991295,
+          0.12210120096636813
+        ],
+        "families": 9,
+        "mean": 0.08511450168778663
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.012010170538091858,
+          0.03091052259493704
+        ],
+        "families": 9,
+        "mean": 0.021132831834416246
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/reversed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      }
+    },
+    "gemma/gemma.L16.v/1529": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.016774042500832705,
+          0.0311685089158291
+        ],
+        "families": 9,
+        "mean": 0.024098459154566296
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.007672057694964063,
+          0.026706905247220254
+        ],
+        "families": 9,
+        "mean": 0.015952164735281858
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.00536304379867342,
+          0.013217194019367383
+        ],
+        "families": 9,
+        "mean": 0.009226850298151753
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.021303945274716678,
+          0.07045220705390355
+        ],
+        "families": 9,
+        "mean": 0.041406405649701786
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.019365658354706643,
+          0.04266270298534959
+        ],
+        "families": 9,
+        "mean": 0.031056394518683375
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      }
+    },
+    "granite/granite.L20.mlp_down/7417": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.037905078428245705,
+          0.09323336344118369
+        ],
+        "families": 9,
+        "mean": 0.06388886325921922
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.01923789814952288,
+          0.05513350744341245
+        ],
+        "families": 9,
+        "mean": 0.03508271450020799
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.007460508918737455,
+          0.06411991690690634
+        ],
+        "families": 9,
+        "mean": 0.028097251796752716
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.009412245675856993,
+          0.04174252548781025
+        ],
+        "families": 9,
+        "mean": 0.021590010004247484
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.05910135781011607,
+          0.09776398901933925
+        ],
+        "families": 9,
+        "mean": 0.0785174612847681
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      }
+    },
+    "granite/granite.L20.mlp_gate/1117": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.042476288013161737,
+          0.07488090370875584
+        ],
+        "families": 9,
+        "mean": 0.059299789404112326
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.005289566142627027,
+          0.056948853584801035
+        ],
+        "families": 9,
+        "mean": 0.023366367163114944
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.004911688422638133,
+          0.04951204312040423
+        ],
+        "families": 9,
+        "mean": 0.02103636469601743
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.016334620533671042,
+          0.10821166282202895
+        ],
+        "families": 9,
+        "mean": 0.05133686558613059
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.014244091760769809,
+          0.03735036410011497
+        ],
+        "families": 9,
+        "mean": 0.025551062095840165
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/reversed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      }
+    },
+    "granite/granite.L20.o/7419": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.01768066200821285,
+          0.0341874727805153
+        ],
+        "families": 9,
+        "mean": 0.02615170397731905
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.004340688712184097,
+          0.009963355977793697
+        ],
+        "families": 9,
+        "mean": 0.00702472907398503
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.002426866603601194,
+          0.00648982694283541
+        ],
+        "families": 9,
+        "mean": 0.004287078101291617
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.0053334796370606416,
+          0.014731510642132042
+        ],
+        "families": 9,
+        "mean": 0.009755655429561833
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.021548384361977795,
+          0.03727152747411924
+        ],
+        "families": 9,
+        "mean": 0.02827589214460678
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "families": 9,
+        "mean": 0.1111111111111111
+      },
+      "support/n0_m0": {
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ],
+        "families": 9,
+        "mean": 0.2222222222222222
+      },
+      "support/n0_m1": {
+        "ci95": [
+          0.1111111111111111,
+          0.6666666666666666
+        ],
+        "families": 9,
+        "mean": 0.3333333333333333
+      },
+      "support/n1_m0": {
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ],
+        "families": 9,
+        "mean": 0.2222222222222222
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "families": 9,
+        "mean": 0.5555555555555556
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "families": 9,
+        "mean": 0.5555555555555556
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "families": 9,
+        "mean": 0.1111111111111111
+      }
+    },
+    "granite/granite.L22.v/1529": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.04378950986731738,
+          0.07304716712643586
+        ],
+        "families": 9,
+        "mean": 0.05809808913172851
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.006067120561862316,
+          0.05255047466876686
+        ],
+        "families": 9,
+        "mean": 0.02390211659361762
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.006149635327269573,
+          0.04802909413333524
+        ],
+        "families": 9,
+        "mean": 0.02103376730648512
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.011263377202677678,
+          0.06633448579631124
+        ],
+        "families": 9,
+        "mean": 0.03266129189331729
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.027114660368105756,
+          0.06211160678040881
+        ],
+        "families": 9,
+        "mean": 0.04405215757739231
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      }
+    },
+    "smol/smol.L08.mlp_down/7417": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.026824510972867196,
+          0.06793557237862648
+        ],
+        "families": 9,
+        "mean": 0.04686833065305391
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.00446011108326151,
+          0.016307700511094373
+        ],
+        "families": 9,
+        "mean": 0.009576713584627892
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.010923858114152344,
+          0.02345129560461285
+        ],
+        "families": 9,
+        "mean": 0.01649872294322439
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.02475106733649924,
+          0.0635684211972733
+        ],
+        "families": 9,
+        "mean": 0.04349460438765109
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.016888192942700386,
+          0.08129840889625112
+        ],
+        "families": 9,
+        "mean": 0.04731317545151504
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      }
+    },
+    "smol/smol.L08.mlp_up/1117": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.021643874642716575,
+          0.04006981089446015
+        ],
+        "families": 9,
+        "mean": 0.031544542119406
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.004721676943966847,
+          0.030487299023501207
+        ],
+        "families": 9,
+        "mean": 0.014938743996380935
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.004191653064260812,
+          0.02121298029945963
+        ],
+        "families": 9,
+        "mean": 0.010950220971197473
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.05241005089223503,
+          0.14296517930586045
+        ],
+        "families": 9,
+        "mean": 0.09451833331512864
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.010089227035845317,
+          0.022929382255204585
+        ],
+        "families": 9,
+        "mean": 0.01669439638841849
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/reversed": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      }
+    },
+    "smol/smol.L09.o/7419": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.018127509257026723,
+          0.05170675921105842
+        ],
+        "families": 9,
+        "mean": 0.03449272685862558
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.021859160626228755,
+          0.05432107682619271
+        ],
+        "families": 9,
+        "mean": 0.037790915753363144
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.014416400000104159,
+          0.03222563837428606
+        ],
+        "families": 9,
+        "mean": 0.023061639090324847
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.005344757867870157,
+          0.024764050734395745
+        ],
+        "families": 9,
+        "mean": 0.01377409232194276
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.0101263289958209,
+          0.01978441204191664
+        ],
+        "families": 9,
+        "mean": 0.014653086180366022
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "families": 9,
+        "mean": 0.1111111111111111
+      },
+      "support/n0_m0": {
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ],
+        "families": 9,
+        "mean": 0.2222222222222222
+      },
+      "support/n0_m1": {
+        "ci95": [
+          0.1111111111111111,
+          0.6666666666666666
+        ],
+        "families": 9,
+        "mean": 0.3333333333333333
+      },
+      "support/n1_m0": {
+        "ci95": [
+          0.0,
+          0.5555555555555556
+        ],
+        "families": 9,
+        "mean": 0.2222222222222222
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "families": 9,
+        "mean": 0.5555555555555556
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "families": 9,
+        "mean": 0.5555555555555556
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.3333333333333333
+        ],
+        "families": 9,
+        "mean": 0.1111111111111111
+      }
+    },
+    "smol/smol.L10.k/1529": {
+      "absolute_ungated/code_same_surface": {
+        "ci95": [
+          0.026558283380895435,
+          0.06688087876868158
+        ],
+        "families": 9,
+        "mean": 0.04644076729774085
+      },
+      "absolute_ungated/day_changed_tens": {
+        "ci95": [
+          0.040654823221074644,
+          0.07979931675256534
+        ],
+        "families": 9,
+        "mean": 0.05767839992163289
+      },
+      "absolute_ungated/day_same_tens": {
+        "ci95": [
+          0.01611132220048541,
+          0.05978663636623256
+        ],
+        "families": 9,
+        "mean": 0.03347302739495592
+      },
+      "absolute_ungated/month_alternative": {
+        "ci95": [
+          0.014356251221366996,
+          0.08014082360825005
+        ],
+        "families": 9,
+        "mean": 0.041941510485359774
+      },
+      "absolute_ungated/paraphrase_same_numeral": {
+        "ci95": [
+          0.014106304513655495,
+          0.05248570240745663
+        ],
+        "families": 9,
+        "mean": 0.0328455744307832
+      },
+      "support/code0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/month_only": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/n0_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n0_m1": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/n1_m0": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/nonmonth": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/ordinal_date": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 9,
+        "mean": 1.0
+      },
+      "support/quantity0": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      },
+      "support/reversed": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 9,
+        "mean": 0.0
+      }
+    }
+  },
+  "measurementSha256": "6a7057cdf76179de0059aaa2e9459c34d2c199406b3fd14bed32ce2305c6a10d"
+}

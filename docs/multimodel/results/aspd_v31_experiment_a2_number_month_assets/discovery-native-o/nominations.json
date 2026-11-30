@@ -1,0 +1,458 @@
+{
+  "gemma": [
+    {
+      "component": "gemma.L13.o/7417",
+      "joint_families": 9,
+      "median_normalized_signal": 0.02344383578747511
+    },
+    {
+      "component": "gemma.L13.o/6608",
+      "joint_families": 9,
+      "median_normalized_signal": 0.01884887646883726
+    },
+    {
+      "component": "gemma.L14.o/6608",
+      "joint_families": 9,
+      "median_normalized_signal": 0.009666459634900093
+    },
+    {
+      "component": "gemma.L14.o/4985",
+      "joint_families": 9,
+      "median_normalized_signal": 0.005805420922115445
+    },
+    {
+      "component": "gemma.L14.o/2498",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0052632412407547235
+    },
+    {
+      "component": "gemma.L12.o/6608",
+      "joint_families": 9,
+      "median_normalized_signal": 0.004899401217699051
+    },
+    {
+      "component": "gemma.L15.o/6680",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0032863625092431903
+    },
+    {
+      "component": "gemma.L14.o/6680",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0025138253113254905
+    },
+    {
+      "component": "gemma.L14.o/2279",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0022100316709838808
+    },
+    {
+      "component": "gemma.L14.o/4584",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0021539609879255295
+    },
+    {
+      "component": "gemma.L12.o/2498",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0008138125122059137
+    },
+    {
+      "component": "gemma.L14.o/1991",
+      "joint_families": 7,
+      "median_normalized_signal": 0.0018989415257237852
+    },
+    {
+      "component": "gemma.L12.o/1991",
+      "joint_families": 7,
+      "median_normalized_signal": 0.0007705903262831271
+    },
+    {
+      "component": "gemma.L13.o/8133",
+      "joint_families": 6,
+      "median_normalized_signal": 0.00589348329231143
+    },
+    {
+      "component": "gemma.L12.o/4296",
+      "joint_families": 5,
+      "median_normalized_signal": 0.0022833425318822265
+    },
+    {
+      "component": "gemma.L13.o/2864",
+      "joint_families": 4,
+      "median_normalized_signal": 0.027067421935498714
+    },
+    {
+      "component": "gemma.L14.o/2864",
+      "joint_families": 4,
+      "median_normalized_signal": 0.002447825418357752
+    },
+    {
+      "component": "gemma.L12.o/343",
+      "joint_families": 4,
+      "median_normalized_signal": 0.00035492569259076845
+    },
+    {
+      "component": "gemma.L13.o/685",
+      "joint_families": 3,
+      "median_normalized_signal": 0.024453734047710896
+    },
+    {
+      "component": "gemma.L13.o/2689",
+      "joint_families": 3,
+      "median_normalized_signal": 0.009895463939756155
+    },
+    {
+      "component": "gemma.L13.o/1609",
+      "joint_families": 3,
+      "median_normalized_signal": 0.008983051870018244
+    },
+    {
+      "component": "gemma.L13.o/5049",
+      "joint_families": 3,
+      "median_normalized_signal": 0.006411481183022261
+    },
+    {
+      "component": "gemma.L15.o/206",
+      "joint_families": 3,
+      "median_normalized_signal": 0.006039055297151208
+    },
+    {
+      "component": "gemma.L15.o/5233",
+      "joint_families": 3,
+      "median_normalized_signal": 0.0045371276792138815
+    },
+    {
+      "component": "gemma.L15.o/1958",
+      "joint_families": 3,
+      "median_normalized_signal": 0.0031706170411780477
+    },
+    {
+      "component": "gemma.L15.o/6708",
+      "joint_families": 3,
+      "median_normalized_signal": 0.0021487086778506637
+    },
+    {
+      "component": "gemma.L15.o/2076",
+      "joint_families": 3,
+      "median_normalized_signal": 0.0008804537355899811
+    },
+    {
+      "component": "gemma.L12.o/1609",
+      "joint_families": 3,
+      "median_normalized_signal": 0.0005937888636253774
+    },
+    {
+      "component": "gemma.L12.o/2076",
+      "joint_families": 3,
+      "median_normalized_signal": 0.00029484295373549685
+    },
+    {
+      "component": "gemma.L13.o/7419",
+      "joint_families": 2,
+      "median_normalized_signal": 0.05647217156365514
+    },
+    {
+      "component": "gemma.L13.o/7756",
+      "joint_families": 2,
+      "median_normalized_signal": 0.01722371595678851
+    },
+    {
+      "component": "gemma.L14.o/7419",
+      "joint_families": 2,
+      "median_normalized_signal": 0.0024740639346418902
+    },
+    {
+      "component": "gemma.L14.o/4693",
+      "joint_families": 2,
+      "median_normalized_signal": 0.0010933427984127775
+    },
+    {
+      "component": "gemma.L15.o/2652",
+      "joint_families": 2,
+      "median_normalized_signal": 0.0007663623828193522
+    },
+    {
+      "component": "gemma.L13.o/5534",
+      "joint_families": 1,
+      "median_normalized_signal": 0.04103711061179638
+    },
+    {
+      "component": "gemma.L13.o/1375",
+      "joint_families": 1,
+      "median_normalized_signal": 0.03325600642710924
+    },
+    {
+      "component": "gemma.L13.o/5522",
+      "joint_families": 1,
+      "median_normalized_signal": 0.022607887163758278
+    },
+    {
+      "component": "gemma.L13.o/4567",
+      "joint_families": 1,
+      "median_normalized_signal": 0.013017242308706045
+    },
+    {
+      "component": "gemma.L14.o/1375",
+      "joint_families": 1,
+      "median_normalized_signal": 0.003432042372878641
+    },
+    {
+      "component": "gemma.L13.o/733",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0029620397835969925
+    },
+    {
+      "component": "gemma.L15.o/5534",
+      "joint_families": 1,
+      "median_normalized_signal": 0.002702407189644873
+    },
+    {
+      "component": "gemma.L14.o/4567",
+      "joint_families": 1,
+      "median_normalized_signal": 0.002427007886581123
+    },
+    {
+      "component": "gemma.L14.o/2936",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0023268007207661867
+    },
+    {
+      "component": "gemma.L12.o/1375",
+      "joint_families": 1,
+      "median_normalized_signal": 0.002090700319968164
+    },
+    {
+      "component": "gemma.L15.o/7787",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0017201402806676924
+    },
+    {
+      "component": "gemma.L15.o/733",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0015761216054670513
+    },
+    {
+      "component": "gemma.L12.o/7805",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0012470926740206778
+    },
+    {
+      "component": "gemma.L14.o/7007",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0011081015691161156
+    },
+    {
+      "component": "gemma.L14.o/1523",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0010371016687713563
+    },
+    {
+      "component": "gemma.L12.o/6075",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0006265922856982797
+    },
+    {
+      "component": "gemma.L15.o/7007",
+      "joint_families": 1,
+      "median_normalized_signal": 0.00029727800574619323
+    }
+  ],
+  "granite": [
+    {
+      "component": "granite.L18.o/2279",
+      "joint_families": 9,
+      "median_normalized_signal": 0.007246555294841528
+    },
+    {
+      "component": "granite.L18.o/2498",
+      "joint_families": 9,
+      "median_normalized_signal": 0.004790975130163133
+    },
+    {
+      "component": "granite.L20.o/1847",
+      "joint_families": 9,
+      "median_normalized_signal": 0.003828037064522505
+    },
+    {
+      "component": "granite.L17.o/6608",
+      "joint_families": 9,
+      "median_normalized_signal": 0.0023988732718862593
+    },
+    {
+      "component": "granite.L20.o/8033",
+      "joint_families": 7,
+      "median_normalized_signal": 0.005823346087709069
+    },
+    {
+      "component": "granite.L18.o/8133",
+      "joint_families": 6,
+      "median_normalized_signal": 0.004621974192559719
+    },
+    {
+      "component": "granite.L17.o/8133",
+      "joint_families": 6,
+      "median_normalized_signal": 0.0028295543015701696
+    },
+    {
+      "component": "granite.L17.o/4336",
+      "joint_families": 5,
+      "median_normalized_signal": 0.0002954160954686813
+    },
+    {
+      "component": "granite.L20.o/6708",
+      "joint_families": 3,
+      "median_normalized_signal": 0.001843782956711948
+    },
+    {
+      "component": "granite.L19.o/6708",
+      "joint_families": 3,
+      "median_normalized_signal": 0.001336476329015568
+    },
+    {
+      "component": "granite.L20.o/1249",
+      "joint_families": 2,
+      "median_normalized_signal": 0.005700185312889516
+    },
+    {
+      "component": "granite.L20.o/3723",
+      "joint_families": 2,
+      "median_normalized_signal": 0.0055509491940028965
+    },
+    {
+      "component": "granite.L20.o/7419",
+      "joint_families": 2,
+      "median_normalized_signal": 0.004524484626017511
+    },
+    {
+      "component": "granite.L18.o/7419",
+      "joint_families": 2,
+      "median_normalized_signal": 0.002494228567229584
+    },
+    {
+      "component": "granite.L18.o/1355",
+      "joint_families": 2,
+      "median_normalized_signal": 0.002232999395346269
+    },
+    {
+      "component": "granite.L19.o/3723",
+      "joint_families": 2,
+      "median_normalized_signal": 0.0005784085551567841
+    },
+    {
+      "component": "granite.L20.o/5522",
+      "joint_families": 1,
+      "median_normalized_signal": 0.02014896646142006
+    },
+    {
+      "component": "granite.L20.o/776",
+      "joint_families": 1,
+      "median_normalized_signal": 0.008905498310923576
+    },
+    {
+      "component": "granite.L20.o/1523",
+      "joint_families": 1,
+      "median_normalized_signal": 0.00553492340259254
+    },
+    {
+      "component": "granite.L20.o/4567",
+      "joint_families": 1,
+      "median_normalized_signal": 0.004431519191712141
+    },
+    {
+      "component": "granite.L19.o/5071",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0037542961072176695
+    },
+    {
+      "component": "granite.L17.o/933",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0036507713375613093
+    },
+    {
+      "component": "granite.L17.o/6075",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0021792727638967335
+    },
+    {
+      "component": "granite.L17.o/5547",
+      "joint_families": 1,
+      "median_normalized_signal": 0.002053586555121001
+    },
+    {
+      "component": "granite.L18.o/5391",
+      "joint_families": 1,
+      "median_normalized_signal": 0.001683929469436407
+    },
+    {
+      "component": "granite.L19.o/7107",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0014524637372232974
+    },
+    {
+      "component": "granite.L18.o/2936",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0008323179208673537
+    },
+    {
+      "component": "granite.L20.o/5391",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0007372474356088787
+    },
+    {
+      "component": "granite.L19.o/1886",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0001970385883396375
+    }
+  ],
+  "smol": [
+    {
+      "component": "smol.L08.o/8033",
+      "joint_families": 7,
+      "median_normalized_signal": 0.0013727814075537026
+    },
+    {
+      "component": "smol.L08.o/1958",
+      "joint_families": 3,
+      "median_normalized_signal": 0.0025033585261553526
+    },
+    {
+      "component": "smol.L08.o/2721",
+      "joint_families": 3,
+      "median_normalized_signal": 0.002011139877140522
+    },
+    {
+      "component": "smol.L08.o/3723",
+      "joint_families": 2,
+      "median_normalized_signal": 0.0021423841826617718
+    },
+    {
+      "component": "smol.L08.o/5071",
+      "joint_families": 1,
+      "median_normalized_signal": 0.003671800601296127
+    },
+    {
+      "component": "smol.L08.o/5534",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0026146923191845417
+    },
+    {
+      "component": "smol.L08.o/1523",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0017695125425234437
+    },
+    {
+      "component": "smol.L08.o/1850",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0010823370539583266
+    },
+    {
+      "component": "smol.L08.o/495",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0009252614981960505
+    },
+    {
+      "component": "smol.L08.o/1886",
+      "joint_families": 1,
+      "median_normalized_signal": 0.0006529327074531466
+    }
+  ]
+}
