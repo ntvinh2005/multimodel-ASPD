@@ -35,11 +35,6 @@ T2_CONTRASTS = {
     ),
     "target_relative_to_absolute": ("relative-base", "absolute-base", "absolute-offset_only"),
     "target_absolute_to_relative": ("absolute-base", "relative-base", "relative-offset_only"),
-    "target_under_operand_rewording": (
-        "relative-base",
-        "relative-equivalent_target",
-        "relative-offset_only",
-    ),
 }
 
 

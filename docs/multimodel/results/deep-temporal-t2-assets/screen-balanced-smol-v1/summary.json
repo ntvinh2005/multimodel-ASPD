@@ -1,0 +1,650 @@
+[
+  {
+    "accuracy": {
+      "ci95": [
+        0.775,
+        0.9049999999999999
+      ],
+      "mean": 0.845,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        0.5924999999999999,
+        1.1712656298875808
+      ],
+      "mean": 0.8868750047683717,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "direction",
+    "prompts": 100,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 3
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.7099999999999999,
+        0.9099999999999999
+      ],
+      "mean": 0.8099999999999999,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        0.4949999855756758,
+        1.1793906203508377
+      ],
+      "mean": 0.8381249904632568,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "direction",
+    "prompts": 100,
+    "stratum": "calendar/relative/words/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.9700000000000001
+      ],
+      "mean": 0.8,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        1.2385937727689742,
+        2.9762499907016755
+      ],
+      "mean": 2.108749995231628,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "direction",
+    "prompts": 50,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 2
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.34,
+        0.8
+      ],
+      "mean": 0.5700000000000001,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        0.6824687322378157,
+        3.224453061461448
+      ],
+      "mean": 1.9668749856948853,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "direction",
+    "prompts": 50,
+    "stratum": "calendar/relative/words/-",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        0.17109375588595865,
+        0.6726562559604645
+      ],
+      "mean": 0.41562500298023225,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "identifier",
+    "prompts": 80,
+    "stratum": "identifier/-/-/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        4.687891676425934,
+        5.716661112010478
+      ],
+      "mean": 5.176387006044388,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "identifier",
+    "prompts": 40,
+    "stratum": "identifier/-/-/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.46875,
+        0.6375
+      ],
+      "mean": 0.55625,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        0.0031054864823818217,
+        0.19296873226761818
+      ],
+      "mean": 0.09687499403953552,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "integer_arithmetic",
+    "prompts": 80,
+    "stratum": "integer/-/-/-",
+    "ties": 3
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.825,
+        0.975
+      ],
+      "mean": 0.9,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        3.114326315894723,
+        4.780021521747112
+      ],
+      "mean": 3.90406112074852,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "integer_arithmetic",
+    "prompts": 40,
+    "stratum": "integer/-/-/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        0.059375016391277305,
+        0.24625000488758084
+      ],
+      "mean": 0.15437499284744263,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "offset",
+    "prompts": 200,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.48,
+        0.51
+      ],
+      "mean": 0.495,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        0.020937499940395357,
+        0.15063280290365216
+      ],
+      "mean": 0.08624999046325683,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "offset",
+    "prompts": 200,
+    "stratum": "calendar/relative/words/-",
+    "ties": 2
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        2.670372655391693,
+        3.5607556877881286
+      ],
+      "mean": 3.1240774464607237,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "offset",
+    "prompts": 100,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.915,
+        1.0
+      ],
+      "mean": 0.9650000000000001,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        1.591372675895691,
+        2.7672837664783
+      ],
+      "mean": 2.1924491465091704,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "offset",
+    "prompts": 100,
+    "stratum": "calendar/relative/words/-",
+    "ties": 3
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.47250000000000003,
+        0.585
+      ],
+      "mean": 0.5199999999999999,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        0.36023438435792926,
+        1.0916015524566172
+      ],
+      "mean": 0.7168750011920929,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "reference",
+    "prompts": 200,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 2
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.53,
+        0.6599999999999999
+      ],
+      "mean": 0.5825,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        1.5824843713790178,
+        2.031289052210748
+      ],
+      "mean": 1.8012499898672103,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "reference",
+    "prompts": 200,
+    "stratum": "calendar/relative/words/-",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.78,
+        0.96
+      ],
+      "mean": 0.8699999999999999,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        2.100549169763923,
+        3.473676913559437
+      ],
+      "mean": 2.7433844274282455,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "reference",
+    "prompts": 100,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.71,
+        0.9
+      ],
+      "mean": 0.8099999999999999,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        1.4659059352278712,
+        2.258904919356107
+      ],
+      "mean": 1.8921656084060672,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "reference",
+    "prompts": 100,
+    "stratum": "calendar/relative/words/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        1.2562421819865703,
+        1.3493749690949917
+      ],
+      "mean": 1.306249988079071,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "target",
+    "prompts": 200,
+    "stratum": "calendar/absolute/iso/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        1.723117191374302,
+        1.9037578058540823
+      ],
+      "mean": 1.8100000023841858,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "target",
+    "prompts": 200,
+    "stratum": "calendar/absolute/words/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.505,
+        0.5674999999999999
+      ],
+      "mean": 0.5325000000000001,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        0.09687502974271772,
+        0.49378125357627844
+      ],
+      "mean": 0.2746875166893005,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "target",
+    "prompts": 200,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.515
+      ],
+      "mean": 0.505,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 100,
+      "1": 100
+    },
+    "margin": {
+      "ci95": [
+        0.010312497496604917,
+        0.17376561927795403
+      ],
+      "mean": 0.08562499940395356,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "target",
+    "prompts": 200,
+    "stratum": "calendar/relative/words/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        5.190627355813979,
+        5.4947354288101184
+      ],
+      "mean": 5.338610031604767,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "target",
+    "prompts": 100,
+    "stratum": "calendar/absolute/iso/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        6.448240867495536,
+        6.901282406568528
+      ],
+      "mean": 6.671078896522522,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "target",
+    "prompts": 100,
+    "stratum": "calendar/absolute/words/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.9100000000000001,
+        0.99
+      ],
+      "mean": 0.96,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        3.0250021214485163,
+        4.290690846592188
+      ],
+      "mean": 3.6569880819320675,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "target",
+    "prompts": 100,
+    "stratum": "calendar/relative/iso/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.67,
+        0.95
+      ],
+      "mean": 0.8300000000000001,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        0.9728164502382279,
+        2.2741186811327934
+      ],
+      "mean": 1.6523412299156188,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "target",
+    "prompts": 100,
+    "stratum": "calendar/relative/words/-",
+    "ties": 0
+  }
+]
