@@ -1,0 +1,102 @@
+{
+  "artifacts": {
+    "cohort.jsonl": "bf8a17dd7a1f203345e351381e15ba3ff03c009607f3877ead7fb56e8eca1ff5"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "temporal-experiment-b2-month-specialization-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "driver_sha": "020ab28c23b09080b68d9732767d3c8b883ec428cd38009f05bf24e5729fe202",
+  "families": 24,
+  "frozen_plan": {
+    "candidates": [
+      {
+        "feature": 50,
+        "joint_preferred_months_without_27": [
+          1,
+          2
+        ],
+        "nonpreferred_months": [
+          3,
+          5,
+          9,
+          10
+        ]
+      },
+      {
+        "feature": 1383,
+        "joint_preferred_months_without_27": [
+          4
+        ],
+        "nonpreferred_months": [
+          1,
+          2,
+          5,
+          9,
+          10
+        ]
+      }
+    ],
+    "floor_multiplier": 10,
+    "minimum_matched_families_each_candidate_format": 12,
+    "minimum_positive_control_contrasts": 6,
+    "minimum_resolved_fraction": 0.9,
+    "precision": "removal and paired removal-minus-control vectors at both recipient levels",
+    "predefined_target": "remove rank-one write; signed change toward clean next-month donor",
+    "preferred_peers": {
+      "1383/iso/4": [
+        1657
+      ],
+      "1383/written/4": [
+        7417,
+        1117
+      ],
+      "50/iso/1": [
+        4259
+      ],
+      "50/iso/2": [
+        7983,
+        1657
+      ],
+      "50/written/1": [
+        7417
+      ],
+      "50/written/2": [
+        7417
+      ]
+    },
+    "restoration": "restore clean L22 source-span V in the native fixed-routing receiver"
+  },
+  "models": {
+    "gemma": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "granite": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "smol": "31b70e2e869a7173562077fd711b654946d38674"
+  },
+  "pools": 24,
+  "rows": 960,
+  "source": {
+    "created_utc": "2026-11-30T04:21:00.186491+00:00",
+    "cuda": "12.8",
+    "git_sha": "0f08d6667b982ca567b60e422a0d58f1c4ceb10c",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "heldout",
+  "task_budget": 1536,
+  "token_matched": {
+    "gemma/iso_code": 192,
+    "gemma/written_code": 192,
+    "granite/iso_code": 192,
+    "granite/written_code": 192,
+    "smol/iso_code": 192,
+    "smol/written_code": 192
+  },
+  "tokenizer_revisions": {
+    "gemma": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "granite": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "smol": "31b70e2e869a7173562077fd711b654946d38674"
+  }
+}

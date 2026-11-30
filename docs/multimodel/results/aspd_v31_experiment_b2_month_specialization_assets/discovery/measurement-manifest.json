@@ -1,0 +1,68 @@
+{
+  "artifacts": {
+    "causal.jsonl": "6871ca7c826e76f5a506de111171b60fdc8d66a53f182b85f01adc8970d76e81",
+    "causal_summary.json": "5ac0089aaec34d40bdbd5ddc196381fc66a1c5f4fd369a732f6231b22b17ef77",
+    "down_support.npz": "b97b99c5037b7e6f632a9eef67b637c37a3826097ab3841ee382174a9b0f4b40",
+    "native_projections.npz": "bd106ced0a251e513f79bbed3541c53e74570a80faf07f98c2963e8a6b8e268c",
+    "profiles.jsonl": "718af06fdfeb5b9ecc1821bef0ff6f5188d3b443e28bddfeeb6a1255cb0a13d5",
+    "summary.json": "d2e6c5ab46dfd87d2bee51b64c0004927332b6f393a1620e2ba297df88f81bfe"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "background_sha": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "cases": 1080,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "temporal-experiment-b2-month-specialization-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "driver_sha": "e5c1f229055dcf8a5084abc4b47151d9f592f1e115c243b20784f50253caeae9",
+  "families": 10,
+  "gpu_reserved_bytes": 68052582400,
+  "prepared_sha": "77fecd9152f1689c18268eccceb646dce3a7b4fd7d9f205a10a06bc4e6c548ec",
+  "rss_kib": 6091820,
+  "seconds": 261.70917443407234,
+  "source": {
+    "created_utc": "2026-11-30T04:14:37.246518+00:00",
+    "cuda": "12.8",
+    "git_sha": "05db27931bca325344ba2a960939bd378c18494a",
+    "git_tracked_changes": false,
+    "hostname": "c0906a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53452661",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}
