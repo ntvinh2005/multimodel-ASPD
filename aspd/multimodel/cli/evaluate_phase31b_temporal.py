@@ -85,7 +85,7 @@ def reference(config):
         "configSha256": ref["configSha256"],
         "rules": d.RULE,
         "graniteSystem": SYSTEM,
-        "designSha256": sha256_file(Path(d.__file__)),
+        "phase31bDesignSha256": sha256_file(Path(d.__file__)),
         "driverSha256": sha256_file(Path(__file__)),
         "chatTemplateSha256": {
             m: hashlib.sha256(t.chat_template.encode()).hexdigest() for m, t in tokens.items()
@@ -123,11 +123,11 @@ def prepare(args, tokens, meta):
         if args.freeze is None:
             raise ValueError("fresh confirmation requires frozen discovery selection")
         lock, lock_sha = sealed(args.freeze)
-        if (lock["dataset"], lock["split"], lock["rules"], lock["designSha256"]) != (
+        if (lock["dataset"], lock["split"], lock["rules"], lock["phase31bDesignSha256"]) != (
             DATASET,
             "discovery",
             d.RULE,
-            meta["designSha256"],
+            meta["phase31bDesignSha256"],
         ) or lock["decision"]["primary_task"] is None:
             raise ValueError("discovery does not authorize confirmation")
         selected = lock["decision"]
@@ -330,7 +330,7 @@ def decide(args):
             "dataset": DATASET,
             "split": args.split,
             "rules": d.RULE,
-            "designSha256": manifests[0][0]["designSha256"],
+            "phase31bDesignSha256": manifests[0][0]["phase31bDesignSha256"],
             "decision": decision,
             "source_preparation": manifests[0][0]["preparedSha256"],
             "screens": [h for _, h in manifests],
