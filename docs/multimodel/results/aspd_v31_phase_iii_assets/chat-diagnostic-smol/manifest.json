@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "scores.jsonl": "59e9aba20100abb03c8f4fae548e582605f217ab16a3ba0ff11d40986607d5bc",
+    "summary.json": "7bac1036f2a625ca0ee550bb8e28e3c30d0e735be44a9120f9c844aa286f3e5a"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "criteriaForPrimaryUnchanged": {
+    "confidence": "paired family bootstrap, lower bound > 0",
+    "diagnostic": [
+      "label",
+      "length_normalized",
+      "copy_label",
+      "absolute_date_label"
+    ],
+    "min_accuracy": 0.8,
+    "min_complete_factorial": 0.5,
+    "min_core_stratum": 0.7,
+    "min_counterfactual_pairs": 0.75,
+    "min_matched_assignment": 0.7,
+    "primary": [
+      "literal",
+      "free"
+    ]
+  },
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "diagnosticOnly": true,
+  "diagnosticSourceSha256": "3e844d219eee6c75f0dbc0700c1306d45acc5bcb2e191282a01c03bfd30d0dc7",
+  "eos_token_ids": [
+    2
+  ],
+  "experiment": "phase-iii-chat-format-diagnostic",
+  "hardware": {
+    "benchmark": {
+      "gpu_reserved_bytes": 3995074560,
+      "rows": 192,
+      "seconds": 6.100446453318
+    },
+    "remaining": {
+      "gpu_reserved_bytes": 4043309056,
+      "rows": 960,
+      "seconds": 18.28942820802331
+    }
+  },
+  "max_rss_kib": 4326424,
+  "model": "smol",
+  "modelIdentity": {
+    "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+  },
+  "plainSha256": "f51ee7955c5932237cfc26e3c6a37913062d54d7aed24e308a82c6e7de25e9a2",
+  "preparedSha256": "9f399749ad8eec627643834abd28c1964236f8c81a62e8a4d18d63aa23b36b1e",
+  "seconds": 48.48666664958,
+  "source": {
+    "created_utc": "2026-11-30T05:50:11.144282+00:00",
+    "cuda": "12.8",
+    "git_sha": "ee754c9b20bf9c6efc74654518f3da430e29a71a",
+    "git_tracked_changes": false,
+    "hostname": "c1010a-s25.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53463345",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}

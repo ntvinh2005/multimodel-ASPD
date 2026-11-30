@@ -1,0 +1,72 @@
+{
+  "artifacts": {
+    "same-shape-prefix-audit.json": "7d1bc6b93db3b672d054a82bc68de2d276f793ee24402f6580a566716c7d7074",
+    "scores.jsonl": "2066eb7ae6e85f44bc8cfb46c175247cac447f56fce9b9967a81a55ba28bda43",
+    "summary.json": "0fa60b22643b6d02b9972539bfa70e017f2e7828320d27deffce71161ffeac42"
+  },
+  "batch_size": 8,
+  "behaviorDesignSha256": "9cd340252ea8ccdeb6fb22bbcc086852d3d0f253e3f4d77ae5792cf994eca475",
+  "behaviorSourceSha256": "584285b0b355313e20f26377725b182a5fba57629905c26f3d1dd6f523ea116b",
+  "benchmark": true,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+  "criteria": {
+    "confidence": "paired family bootstrap, lower bound > 0",
+    "diagnostic": [
+      "label",
+      "length_normalized",
+      "copy_label",
+      "absolute_date_label"
+    ],
+    "min_accuracy": 0.8,
+    "min_complete_factorial": 0.5,
+    "min_core_stratum": 0.7,
+    "min_counterfactual_pairs": 0.75,
+    "min_matched_assignment": 0.7,
+    "primary": [
+      "literal",
+      "free"
+    ]
+  },
+  "dataset": "phase-iii-temporal-retrieval-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "families": [
+    "discovery-00",
+    "discovery-01"
+  ],
+  "max_rss_kib": 5789328,
+  "model": "gemma",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "peak_gpu_reserved_bytes": 5731516416,
+  "preparedSha256": "9f399749ad8eec627643834abd28c1964236f8c81a62e8a4d18d63aa23b36b1e",
+  "rows": 360,
+  "seconds": 47.0773174330825,
+  "source": {
+    "created_utc": "2026-11-30T05:31:51.282566+00:00",
+    "cuda": "12.8",
+    "git_sha": "4e4562fa8ffbb1f379469bff00b196fae734e81e",
+    "git_tracked_changes": false,
+    "hostname": "c0906a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53461754",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}

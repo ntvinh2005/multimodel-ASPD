@@ -1,0 +1,330 @@
+[
+  {
+    "anchors": [
+      "438a82d3525d74d253fb3b9f1ba8de6b0b1b87ee7ffe872188c47e6c7bcb0ca1",
+      "f9acabfb17234761b41da55662558431cdf8fe67066a8364191a4e5988da46a7"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 49,
+    "rows": [
+      "discovery-00/L3/day_first/core/00/month",
+      "discovery-00/L3/day_first/core/10/month"
+    ],
+    "sequence_length": 72
+  },
+  {
+    "anchors": [
+      "5d8c2308362e1ffa8b7d1d71a95b836d021de70d4974b05aa7077a0977e20bc4",
+      "add16edc395699af9d52e64ab17b0325923e3c9a33e7d6b33fd760002203726b"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 51,
+    "rows": [
+      "discovery-00/L3/month_first/core/00/month",
+      "discovery-00/L3/month_first/core/10/month"
+    ],
+    "sequence_length": 74
+  },
+  {
+    "anchors": [
+      "a3c05bddc3570605876047a2f1000799c44e1a11d4d5f210fa063577218488f8",
+      "5b791b16a056ab7fe6e359f82b2f483b7a63d17bb92aba231a45fdb34c8b72e0"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 53,
+    "rows": [
+      "discovery-00/L3/iso/core/00/month",
+      "discovery-00/L3/iso/core/10/month"
+    ],
+    "sequence_length": 76
+  },
+  {
+    "anchors": [
+      "9aab1cfdf3b10297e7716a6d1070be2a176eb8a6afba4dc23c9afe0c3fab35b6",
+      "57814001d900e52be374cde638ed0bf977e03a01eb5fb7c5dd8d775f3ea4f692"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 50,
+    "rows": [
+      "discovery-00/L3/mixed/core/00/month",
+      "discovery-00/L3/mixed/core/10/month"
+    ],
+    "sequence_length": 73
+  },
+  {
+    "anchors": [
+      "98c47e173c9fac686007dfa371e7f031b8298953868f5b529b00c6bafa77ddb8",
+      "3e645defa39a67bcb3ce430f9bfd5f4f2e882d0e289789fb3aa21bbbc45f9971"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 49,
+    "rows": [
+      "discovery-00/L4/day_first/core/00/day",
+      "discovery-00/L4/day_first/core/00/month"
+    ],
+    "sequence_length": 72
+  },
+  {
+    "anchors": [
+      "f636d5e6bcfa085346ff0104d6434ea6d92e75ec69b8ae37d17f25a81ec6890a",
+      "289df6ee25c862825e6037360cf60a0c28fd66fc47352fabb0a973d3940aa870"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 51,
+    "rows": [
+      "discovery-00/L4/month_first/core/00/day",
+      "discovery-00/L4/month_first/core/00/month"
+    ],
+    "sequence_length": 74
+  },
+  {
+    "anchors": [
+      "1c5644b339e4aefd2ca8b4cff781174c48233e7191f437f95a6889a85684455c",
+      "df63f38c9e573ea5686d7f799c749b58c247d8ab34bc0b27faa27dade6cb7ec2"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 53,
+    "rows": [
+      "discovery-00/L4/iso/core/00/day",
+      "discovery-00/L4/iso/core/00/month"
+    ],
+    "sequence_length": 76
+  },
+  {
+    "anchors": [
+      "25058d8c55b09da8d0171bf603fbb19949e444a0e1d3f17ef4e766717fd00d9e",
+      "a8cacf795dab2910eeed65d7cab661fc0e16a70ba664825aa6960405960a90cd"
+    ],
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": 50,
+    "rows": [
+      "discovery-00/L4/mixed/core/00/day",
+      "discovery-00/L4/mixed/core/00/month"
+    ],
+    "sequence_length": 73
+  }
+]

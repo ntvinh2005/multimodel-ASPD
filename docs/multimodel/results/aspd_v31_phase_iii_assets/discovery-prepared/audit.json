@@ -1,0 +1,231 @@
+{
+  "ambiguous_answer_source_rows": 60,
+  "counts": [
+    {
+      "format": "day_first",
+      "level": 1,
+      "rows": 12,
+      "variant": "core"
+    },
+    {
+      "format": "iso",
+      "level": 1,
+      "rows": 12,
+      "variant": "core"
+    },
+    {
+      "format": "mixed",
+      "level": 1,
+      "rows": 12,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 1,
+      "rows": 12,
+      "variant": "core"
+    },
+    {
+      "format": "day_first",
+      "level": 2,
+      "rows": 36,
+      "variant": "core"
+    },
+    {
+      "format": "iso",
+      "level": 2,
+      "rows": 36,
+      "variant": "core"
+    },
+    {
+      "format": "mixed",
+      "level": 2,
+      "rows": 36,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 2,
+      "rows": 36,
+      "variant": "core"
+    },
+    {
+      "format": "day_first",
+      "level": 3,
+      "rows": 24,
+      "variant": "core"
+    },
+    {
+      "format": "day_first",
+      "level": 3,
+      "rows": 24,
+      "variant": "entity_swap"
+    },
+    {
+      "format": "iso",
+      "level": 3,
+      "rows": 24,
+      "variant": "core"
+    },
+    {
+      "format": "iso",
+      "level": 3,
+      "rows": 24,
+      "variant": "field_edit"
+    },
+    {
+      "format": "mixed",
+      "level": 3,
+      "rows": 24,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 3,
+      "rows": 24,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 3,
+      "rows": 24,
+      "variant": "distractor"
+    },
+    {
+      "format": "day_first",
+      "level": 4,
+      "rows": 72,
+      "variant": "core"
+    },
+    {
+      "format": "day_first",
+      "level": 4,
+      "rows": 72,
+      "variant": "entity_swap"
+    },
+    {
+      "format": "iso",
+      "level": 4,
+      "rows": 72,
+      "variant": "core"
+    },
+    {
+      "format": "iso",
+      "level": 4,
+      "rows": 72,
+      "variant": "field_edit"
+    },
+    {
+      "format": "mixed",
+      "level": 4,
+      "rows": 72,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 4,
+      "rows": 72,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 4,
+      "rows": 72,
+      "variant": "distractor"
+    },
+    {
+      "format": "day_first",
+      "level": 5,
+      "rows": 144,
+      "variant": "core"
+    },
+    {
+      "format": "day_first",
+      "level": 5,
+      "rows": 144,
+      "variant": "entity_swap"
+    },
+    {
+      "format": "iso",
+      "level": 5,
+      "rows": 144,
+      "variant": "core"
+    },
+    {
+      "format": "iso",
+      "level": 5,
+      "rows": 144,
+      "variant": "field_edit"
+    },
+    {
+      "format": "iso",
+      "level": 5,
+      "rows": 144,
+      "variant": "repeated_month"
+    },
+    {
+      "format": "mixed",
+      "level": 5,
+      "rows": 144,
+      "variant": "core"
+    },
+    {
+      "format": "mixed",
+      "level": 5,
+      "rows": 144,
+      "variant": "event_swap"
+    },
+    {
+      "format": "month_first",
+      "level": 5,
+      "rows": 144,
+      "variant": "core"
+    },
+    {
+      "format": "month_first",
+      "level": 5,
+      "rows": 144,
+      "variant": "distractor"
+    }
+  ],
+  "families": 12,
+  "native_prefix_groups": 1116,
+  "rows": 2160,
+  "shared_anchor_coverage": {
+    "answer_query": 2160,
+    "completed_source": 2160,
+    "query.entity": 1968,
+    "query.event": 1968,
+    "query.field": 2160,
+    "source.0.date": 2160,
+    "source.0.day": 2160,
+    "source.0.entity": 2160,
+    "source.0.event": 2160,
+    "source.0.month": 2160,
+    "source.0.year": 2160,
+    "source.1.date": 1968,
+    "source.1.day": 1968,
+    "source.1.entity": 1968,
+    "source.1.event": 1968,
+    "source.1.month": 1968,
+    "source.1.year": 1968,
+    "source.2.date": 1392,
+    "source.2.day": 1392,
+    "source.2.entity": 1392,
+    "source.2.event": 1392,
+    "source.2.month": 1392,
+    "source.2.year": 1392,
+    "source.3.date": 1296,
+    "source.3.day": 1296,
+    "source.3.entity": 1296,
+    "source.3.event": 1296,
+    "source.3.month": 1296,
+    "source.3.year": 1296,
+    "source.4.date": 144,
+    "source.4.day": 144,
+    "source.4.entity": 144,
+    "source.4.event": 144,
+    "source.4.month": 144,
+    "source.4.year": 144
+  }
+}

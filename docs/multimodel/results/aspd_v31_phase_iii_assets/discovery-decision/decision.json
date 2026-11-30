@@ -1,0 +1,30 @@
+{
+  "level": null,
+  "qualification": {
+    "1": {
+      "gemma": true,
+      "granite": true,
+      "smol": false
+    },
+    "2": {
+      "gemma": true,
+      "granite": false,
+      "smol": false
+    },
+    "3": {
+      "gemma": false,
+      "granite": true,
+      "smol": false
+    },
+    "4": {
+      "gemma": false,
+      "granite": false,
+      "smol": false
+    },
+    "5": {
+      "gemma": false,
+      "granite": false,
+      "smol": false
+    }
+  }
+}
