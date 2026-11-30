@@ -170,7 +170,13 @@ def measure(unit, model, tok, a, source_slot, profile, arrays, u, v, layer, head
         unit, ids, layer, head, qpos, [zeros, delta, peer, rand], own, foil
     )
     signed = _direction(actual, -direction)
-    control_signed = [_direction(receiver[k] - receiver[0], -direction) for k in (3, 4)]
+    if signed is None or float(direction.norm()) <= 10 * floor:
+        row["reason"] = "natural value direction not numerically resolved"
+        return row
+    control_signed = [
+        _direction(receiver[k] - receiver[0], -direction)["signed_fraction"] for k in (3, 4)
+    ]
+    signed = signed["signed_fraction"]
     row.update(
         head_norm=float(actual.norm()),
         mlp_norm=float((mlp[2] - mlp[0]).norm()),
