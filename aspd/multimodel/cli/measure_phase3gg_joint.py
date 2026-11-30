@@ -124,7 +124,7 @@ def main():
     registry, toks = load_tokenizer_contract(ref)
     if (
         reg["split"] != "gg_admission"
-        or prep["split"] != "gg_discovery"
+        or prep["split"] not in ("gg_discovery", "gg2_confirmation")
         or prep["freezeSha256"] != reg_sha
         or bg_sha != BACKGROUND
         or bg["checkpointSha256"] != ref["checkpoint_manifest_sha256"]
@@ -150,7 +150,7 @@ def main():
     files = []
     profile = []
     pools = []
-    for pid, pack in enumerate(packed, 552):
+    for pid, pack in enumerate(packed, 552 if prep["split"] == "gg_discovery" else 554):
         t0 = time.monotonic()
         name = f"natural-pool-{pid:04d}.json.gz"
         if name not in bg["artifacts"]:
@@ -265,7 +265,7 @@ def main():
         args.output,
         {
             "dataset": DATASET,
-            "split": "gg_discovery",
+            "split": prep["split"],
             "preparedSha256": prep_sha,
             "registrationSha256": reg_sha,
             "backgroundSha256": bg_sha,
