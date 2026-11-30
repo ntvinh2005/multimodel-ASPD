@@ -1,0 +1,4 @@
+JobID|JobName|State|AllocCPUS|AllocTRES|Elapsed|ExitCode|MaxRSS|NodeList
+53444738|aspd-exp-c-relational|COMPLETED|4|billing=4,cpu=4,energy=108970,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|00:03:53|0:0||c0906a-s25
+53444738.batch|batch|COMPLETED|4|cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|00:03:53|0:0|1072028K|c0906a-s25
+53444738.extern|extern|COMPLETED|4|billing=4,cpu=4,energy=108970,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|00:03:53|0:0||c0906a-s25

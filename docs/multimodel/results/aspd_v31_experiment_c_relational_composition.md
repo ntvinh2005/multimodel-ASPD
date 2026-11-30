@@ -1,6 +1,6 @@
 # Experiment C · Relational composition
 
-Stage: expanded-domain discovery completed. The motif is responsive to the wording at the second position of several ordered expressions. Gemma also showed controlled sensitivity to a change of the preceding entity at fixed second endpoint. The new independent confirmation is being prepared.
+**Result.** The measured MLP reads similar directions from the local residual into two different branches, then the receiving component reads their native gated product. In fresh families, Gemma confirmed a response to wording for stock-number fields and a response to a change of the first year at the unchanged second-year position. Across all three models, a secondary price test found that replacing “to” with “through” transferred a Down response. The complete wording transfer varied by model and domain. The evidence supports a context-sensitive local read at the second position. How an earlier value reaches that position and whether the model pairs the two values remain unresolved.
 
 ## Existing evidence
 
@@ -99,6 +99,17 @@ flowchart LR
     U["L18 Up · MID:4089 · token 20"] -->|"exact w .169, 8/8"| D
 ```
 
+The archived attention and O witnesses use distinct declared boundaries and families. Their positions refer to the designated endpoint in each original prompt. The diagrams above display local edges from the newer measurements.
+
+| Model | Archived sender and receiver | Evidence at the archived anchors |
+| --- | --- | --- |
+| Gemma | L16 O/MID:4089, second → L16 Up/Gate/Down/MID:4089, second | Direct receiver-local removal entered the native residual and norms. Down mean normalized w .01681/.01495 in 8/8 temporal and 8/8 price families. Selective clean Up restoration reduced the mean magnitude by .00969/.00863. |
+| SmolLM2 | L08 V/PRE:8147, first → L08 O/MID:4089, second | Archived isolated value-message effect w .00171/.00084 in 5/6 temporal and 2/6 price jointly active families. The subsequent numerical donor tests failed the O-to-Down precision and control checks. |
+| SmolLM2 | L08 O/MID:4089, second → L08 Down/MID:4089, second | Historical same-anchor Taylor w .1830/.1562 in 6/6 families per domain. Separate direct O removals changed local Down by mean w .15372/.12615 in 8/8 fresh discovery families per domain. Up restoration reduced this by .06919/.05830. |
+| Granite | L22 V/PRE:321, first → L22 O/MID:4089, second | Archived isolated attention-message w .00045/.00069 in 6/6 temporal and 5/6 price families, below the later measured disagreement on the repeated route. Native layer order excludes this L22 route as a source for the L18 MLP. |
+
+[Archived exact anchor coordinates](https://github.com/ntvinh2005/multimodel-ASPD/blob/84800e8235a2f387ca6319c3c7295f76e7cd0cdf/docs/multimodel/results/aspd_v31_endpoint_binding_assets/historical-heldout-witnesses.json).
+
 ### Donor direction and controls
 
 The largest repeatable intervention changed the wording while preserving both values. A paired donor's Gate and Up writes moved the recipient's Down coefficient toward the donor's clean Down. At the price anchors, all seven families with joint support exceeded independent eager-versus-batched disagreement and moved toward the donor for each model. Stock numbers and weekdays supplied additional supported cohorts.
@@ -129,17 +140,48 @@ The decision rule requires at least six eligible families with natural support a
 
 The frozen run uses fresh background coordinates 528–535 and 224 new prompts. The frame, marker, and role-cue changes keep the complete native recipient token IDs and its position in all 96 model-by-domain combinations. First-value changes preserve all 96 native token sequences and 94 positions. The independent run is Slurm job `53444738`, with one B200, four CPUs and a 10-minute wall limit. The original endpoint-binding confirmation remains separately sealed. [Frozen decisions and learned-control inventory](aspd_v31_relational_composition_assets/confirmation-plan.json) · [Confirmation preparation](aspd_v31_relational_composition_assets/confirmation-preparation-manifest.json) · [Confirmation alignment audit](aspd_v31_relational_composition_assets/confirmation-tokenization-audit.json) · [Confirmation source lock](aspd_v31_relational_composition_assets/confirmation-source-lock.sha256).
 
+### Independent confirmation results
+
+Two of the eleven frozen primary comparisons qualified. Cells below report the number above the numerical floor and toward the donor over the number eligible, keeping the full observed failures and support gaps visible. The two price encodings shared only five active families in all models. Their trials were numerically measured, and their supports fell short of the prespecified six-family requirement.
+
+| Primary comparison | Gemma L16 | SmolLM2 L08 | Granite L18 |
+| --- | --- | --- | --- |
+| Frame change · price | 5/5, insufficient | 3/5, insufficient | 4/5, insufficient |
+| Frame change · stock numbers | **6/8, passed** | 4/8, failed | 5/8, failed |
+| Frame change · weekdays | 2/8, failed | 4/8, failed | 7/8, failed control intervals |
+| First value change · years | **6/8, passed** | — | — |
+| First value change · stock numbers | 5/8, failed direction rate | — | — |
+
+| Qualified comparison | Normalized donor-gap closure, 95% family CI | Excess over frozen learned control | Excess over norm control |
+| --- | ---: | ---: | ---: |
+| Gemma stock number frame | .04320 [.01525, .07247] | .04716 [.01873, .07185], n=7 | .04355 [.01491, .07333], n=8 |
+| Gemma first year, fixed second year | .00934 [.00378, .01455] | .00965 [.00370, .01507], n=8 | .00962 [.00377, .01502], n=8 |
+
+The mean normalized eager-versus-batch floors for these two groups were .00184 and .00181. In the first temporal family, changing “The exhibition lasted from 1973 to 1978.” to a donor with first year 1975 preserved Gemma native token 15 and the complete receiver span. The selected two-write patch changed the signed normalized Down coefficient by +.00555, above the .00171 backend difference. In the first stock family, changing “The serials extend from 6264 to 6269.” to “The serials extend between 6264 and 6269.” held both numbers and Gemma token 15 fixed, giving −.10002 against a .00038 floor. Exact recipient and donor anchors are recorded separately.
+
+**Secondary wording and context cues.** Replacing only “to” with “through” in the price field gave conditional normalized gap closure .07366 [.04962, .10071] in Gemma, .02198 [.01365, .02922] in SmolLM2 and .02862 [.01082, .04899] in Granite. The response was resolved and donor-directed in 6/6, 6/6 and 5/6 active families. Both matched-control intervals were positive per model. The fixed entities, opening and native positions show that a marker substitution is sufficient to alter the isolated local computation. That substitution can also alter the meaning of the boundary. The experiment leaves lexical-cue sensitivity and end-inclusion semantics confounded. This secondary result carries a narrower claim than the failed or under-supported full-frame primary comparisons.
+
+Opening-clause paraphrases under unchanged frame markers also produced some donor-directed effects, including Gemma and SmolLM2 stock-number prompts. This indicates that the local read responds to context outside the markers as well. In the cue-only contrast, both operands and the entire measured field were identical. Gemma years showed conditional closure .01551 [.00273, .02725] and stock numbers .02311 [.00799, .03675]. Granite years and stock numbers showed .01558 [.00122, .03286] and .01250 [.00159, .02228]. SmolLM2 years showed .00979 [.00366, .01703]. Numerical reliability and both control comparisons for these cells are available in the secondary output. Several other cue cells crossed zero, including Gemma weekdays and Granite prices and weekdays. These observations establish sensitivity to selected earlier cue changes under this boundary. The scope is exploratory, and the intervened models' interpretation of those cues remains unverified.
+
+The run evaluated all eight new families with 480 paired cases. All 480 zero-strength replays were exact zeros, and all 1,854 paired restoration checks reproduced the corresponding single-branch result. Slurm exited 0:0 in 3:53 with 4 CPUs, one B200 and peak host RSS 1,072,028 KiB. The process took 224.31 seconds and reached 56.71 GiB peak live GPU allocation. The two runs consumed 8:25 B200 wall time in aggregate. Independent family intervals and all source and recipient positions accompany the raw measurements.
+
+[Confirmation results and secondary family summaries](aspd_v31_relational_composition_assets/confirmation-summary.json.gz) · [Confirmation manifest](aspd_v31_relational_composition_assets/confirmation-manifest.json) · [Exact confirmation records](aspd_v31_relational_composition_assets/confirmation-raw.tar.gz) · [Slurm accounting](aspd_v31_relational_composition_assets/confirmation-slurm-accounting.txt).
+
 ## Competing functional hypotheses
 
-| Hypothesis | Evidence after expanded-domain discovery |
+| Hypothesis | Evidence after independent confirmation |
 | --- | --- |
-| C1 · Second-value detection | Support favors the second numerical or weekday item in these frames. Same-value role and alternative-wording contrasts separate this from a token identity alone. The effect of a changed first value in Gemma shows context sensitivity with the receiver token fixed. |
+| C1 · Second-value detection | Support favors the second numerical or weekday item in these frames. Same-value role and alternative-wording contrasts separate this from a token identity alone. Gemma’s confirmed first-year effect shows context sensitivity with the receiver token fixed. |
 | C2 · First/second argument roles | Reversal retains support in the four strong domains. Sparse support for other entity classes and the role-cue contrast leave generalized role assignment unresolved. |
-| C3 · Binding of both entities | Gemma transmits a shift from an altered earlier numeral under a clamped local MLP boundary. There is no verified first-position route or pair-specific transmission. Previous multi-range and native V controls failed. |
+| C3 · Binding of both entities | The two local Gemma branches can transmit the effect of a changed first temporal value. A first-position route and pair-specific content remain unidentified. Previous multi-range and native V controls failed. |
 | C4 · Order or magnitude comparison | Earlier reversal effects and current natural support are compatible with contextual or lexical slot sensitivity. No controlled causal effect isolates order. |
 | C5 · Interval width | Stock and weekday responses, earlier wording dependence, and variable readout at fixed width contradict a width-only explanation. Width computed elsewhere remains open. |
-| C6 · Relational frames or surface syntax | The strongest candidate. Changing the wording at fixed entity values transfers large receiver changes through the two writes. Support varies sharply by lexical domain and persists under related/unrelated cues with identical directional wording. |
+| C6 · Relational frames or surface syntax | The strongest candidate. Marker-only price effects occurred in all three models in the secondary comparison. Only Gemma stock numbers passed the broader frozen frame test. Support varies by lexical domain and persists under related/unrelated cues with identical directional wording. |
 | C7 · Distinct context and entity channels composed by the MLP | Both branches are causally effective, with nearly aligned local reads and different writes. The measured Gate-versus-Up contrasts lack a consistent context/entity reversal. The selective input split remains unsupported. |
+
+## What computation the evidence supports
+
+At the second item, the two selected rank-one terms read much the same direction from the local MLP input and use it to modify separate parts of the gated activation and the Up drive. Down reads the resulting product. Controlled edits established both local inputs to that computation in all three models. The different learned branch writes, mixed relative effects and common same-MID geometry provide a concrete shared architectural description. The frozen comparative tests support selected context effects, with a model-specific Gemma response to an earlier numeral and a narrower secondary price-marker response across models. Independent semantic correspondence and an equivalent complete circuit remain unestablished. There was no new nominated cross-token intervention path that warranted an upstream GPU search. The older 24 reserved endpoint-binding families remain unopened.
 
 ## Reproducibility
 
@@ -147,7 +189,9 @@ Preparation uses seed `610364090`. The same-surface role contrast preserves the 
 
 The discovery job is `53442831` on one B200 with four CPUs, with a 12-minute wall limit. A first-family timing guard prevents scaling past the measured resource budget. The checkpoint, input preparation, source files, and reused aligned background are hashed.
 
-[Preparation manifest](aspd_v31_relational_composition_assets/preparation-manifest.json) · [Tokenization audit](aspd_v31_relational_composition_assets/preparation-tokenization-audit.json) · [Prepared discovery records](aspd_v31_relational_composition_assets/prepared-discovery.jsonl.gz) · [Pool memberships](aspd_v31_relational_composition_assets/preparation-pools.json) · [Executed source lock](aspd_v31_relational_composition_assets/discovery-source-lock.sha256) · [CPU tests](aspd_v31_relational_composition_assets/cpu-verification.txt).
+[Preparation manifest](aspd_v31_relational_composition_assets/preparation-manifest.json) · [Tokenization audit](aspd_v31_relational_composition_assets/preparation-tokenization-audit.json) · [Prepared discovery records](aspd_v31_relational_composition_assets/prepared-discovery.jsonl.gz) · [Pool memberships](aspd_v31_relational_composition_assets/preparation-pools.json) · [Executed source lock](aspd_v31_relational_composition_assets/discovery-source-lock.sha256) · [CPU tests](aspd_v31_relational_composition_assets/final-cpu-verification.txt).
+
+The confirmation used plan hash `ef680231c02179e257bb4d77c2d9d59c3d4f3ec3493b2723ab03fd5201af9ba2`. Preparation and measurement seals and per-file data checksums are recorded in their manifests. The source locks identify the exact executed code. [Published artifact checksums](aspd_v31_relational_composition_assets/artifact-checksums.sha256).
 
 ```bash
 # Run in an isolated Experiment C checkout on HiPerGator.

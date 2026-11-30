@@ -1,0 +1,100 @@
+{
+  "artifacts": {
+    "family-00-gemma-profiles.json": "856474fef34abb24fda6db98af035a3fd5ce29dbacc4056a550987c1bd13edf3",
+    "family-00-granite-profiles.json": "935bdbc4e46225db25e42935b1179f6d871d726099bf6e90e0b181350ce1cce8",
+    "family-00-interventions.json": "e47c8801fcadcd8da0baf1da93cb7718503df60bdcda25ba94ae163e39f461b1",
+    "family-00-smol-profiles.json": "f7339a68b71674c783006e0db2fc82da8cbdd889a0ae2a43fad5ea39681333cd",
+    "family-01-gemma-profiles.json": "983db7ef865330b2e8c4280ee0827d529b7657adf40b3ae8c185a77123318ee2",
+    "family-01-granite-profiles.json": "da965b39acab304c3edad57b12efbb48b4e845ce9723d42b60435f0403cb5580",
+    "family-01-interventions.json": "2574d901429b24f41035842a2b93004b5fc4a9c570dcc642edf7c784da601075",
+    "family-01-smol-profiles.json": "c49d48b825897c9151d753afb412286baf9eff6f0a2507f9ab66b6fd0fcc732b",
+    "family-02-gemma-profiles.json": "0b837b75c59b455e83eec93ba6889ea4bbe87064de91a5bc3245445a79305771",
+    "family-02-granite-profiles.json": "e40205eac9566d5ddec7f13fa7748074f274104df92f29ec6b73ed3387a8b18c",
+    "family-02-interventions.json": "56492d7458d1e3b9ab073d6528de683f60735270818641879c7186c1f90c5fe5",
+    "family-02-smol-profiles.json": "11987e1e3a9b8fba9a98854c82926cb9d66eac2a3423603b477c03cbfb6a301c",
+    "family-03-gemma-profiles.json": "4b4cdb35a98e792d140ca8a18afcc91639f099ad01910a03eb80055c9062ae84",
+    "family-03-granite-profiles.json": "325e199f468c7809b42e2d320c32978090d84d230c82c13b37c3b6d80863c88e",
+    "family-03-interventions.json": "ea1abb71b7c14d8a471b783ff2420e420b18b90b3fb46a1f78d7406bd00fa991",
+    "family-03-smol-profiles.json": "8abc0dd984f48569e33d4a1da5e4610780657d896e8e25a3c10e29a995377f9d",
+    "family-04-gemma-profiles.json": "8dd77ded390389a82c87d838995490cdf0587c7fb81ef9644e6b3e80055e0189",
+    "family-04-granite-profiles.json": "bd84b92154fa072b7b09728507ca14b0411c68083993d8868324382844e9543c",
+    "family-04-interventions.json": "2445b8b8fb24966704ba0c9f5b650fea92ee94bfdb46faa4946fccb2ebab4c7c",
+    "family-04-smol-profiles.json": "b38b4e650d51f6793f43c08d4c374dc29d9932530bfd2c036bd2da3d42984d36",
+    "family-05-gemma-profiles.json": "c97b42a2b16274431654e2928f9f4e78bb02072ff6fc5947c23614144efacd4f",
+    "family-05-granite-profiles.json": "290be312275089e1053b53f026c2786db011e9de736fe5b6421e9f684cca623f",
+    "family-05-interventions.json": "eb0a91776e26329e095bc23c2321ef5f743fa3e82606ab8bae505a28ef80180e",
+    "family-05-smol-profiles.json": "fdd82bab42d519df069b3614932fc18ee046ce406722df4e459ee158093dd6cd",
+    "family-06-gemma-profiles.json": "ae548139b871d1421ea42aa6549b6fed8388ec7b4a52cdcd4bb3929f84ac0f0b",
+    "family-06-granite-profiles.json": "abd41d1b55f860ccb781bf744866f4c3142287e91b9233e2c1478cd8e1f2a0f5",
+    "family-06-interventions.json": "9ae649aa0a0a20d5d996f848ed280ce56314f2b26934072480a9a106ac0e1f66",
+    "family-06-smol-profiles.json": "13a70489e5770531e7743f7204be45dcdab95125b4ba6b345d430fe637664e74",
+    "family-07-gemma-profiles.json": "6475ed81af645b2b81efa492d2aaf8d5d5a1af3d76f1a7e6260ab0e420943ed5",
+    "family-07-granite-profiles.json": "21078fa115218282f9b9547b9f504e96dca50e8190da995b1e9701be9519821e",
+    "family-07-interventions.json": "97b61c492bde3e4bd84da438f71448898d1ef584a96603f3dbfd444f5cb30d5d",
+    "family-07-smol-profiles.json": "526ff2734ab5fadfcd1d775291721b7b30a09eb027e7a6002eaa61c19b62d57b"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "experiment-c-relational-confirmation-v1",
+  "elapsedSeconds": 224.3088082759641,
+  "families": 8,
+  "familySeconds": [
+    2.3757012630812824,
+    1.1190452459268272,
+    1.1133148400112987,
+    1.0776234320364892,
+    1.1090343950781971,
+    1.0856099100783467,
+    1.1267757948953658,
+    1.103926215087995
+  ],
+  "peakGpuAllocatedBytes": 60890150912,
+  "planSha256": "ef680231c02179e257bb4d77c2d9d59c3d4f3ec3493b2723ab03fd5201af9ba2",
+  "preparationSha256": "45d66850b99e8e1c3fbd6f7aadd14b7046f51bbbff3de647e3de23aa953c5249",
+  "runtime": {
+    "created_utc": "2026-11-30T02:55:21.542934+00:00",
+    "cuda": "12.8",
+    "git_sha": "d0df85d37b596c889f6a2a691e4af419f9140a39",
+    "git_tracked_changes": false,
+    "hostname": "c0906a-s25.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53444738",
+    "torch": "2.8.0+cu128"
+  },
+  "split": "confirmation"
+}

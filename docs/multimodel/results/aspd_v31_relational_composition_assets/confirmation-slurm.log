@@ -1,0 +1,42 @@
+aspd/multimodel/cli/prepare_relational_composition.py: OK
+aspd/multimodel/cli/measure_relational_composition.py: OK
+aspd/multimodel/cli/audit_interval_archive.py: OK
+aspd/multimodel/cli/cache_interval_background.py: OK
+aspd/multimodel/cli/measure_endpoint_binding.py: OK
+aspd/multimodel/cli/prepare_endpoint_binding.py: OK
+aspd/multimodel/cli/prepare_temporal.py: OK
+aspd/multimodel/cli/evaluate_aspd_v3_negation.py: OK
+aspd/multimodel/cli/evaluate_aspd_v3_induction.py: OK
+aspd/multimodel/cli/prepare_aspd_v3_negation.py: OK
+aspd/multimodel/posthoc/relational_composition.py: OK
+aspd/multimodel/posthoc/endpoint_binding.py: OK
+aspd/multimodel/posthoc/interval_isolation.py: OK
+aspd/multimodel/posthoc/backend.py: OK
+aspd/multimodel/posthoc/ids.py: OK
+aspd/multimodel/posthoc/source_hooks.py: OK
+aspd/multimodel/posthoc/v31_backend.py: OK
+aspd/multimodel/v3/relational_composition.py: OK
+aspd/multimodel/v3/induction.py: OK
+aspd/multimodel/v3/temporal.py: OK
+configs/multimodel/aspd_v3/experiment_c_relational_composition_v1.yaml: OK
+configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml: OK
+slurm/multimodel/aspd_v31_experiment_c_relational_composition.sbatch: OK
+aspd/multimodel/cli/confirm_relational_composition.py: OK
+aspd/multimodel/cli/score_relational_confirmation.py: OK
+aspd/multimodel/cli/summarize_relational_composition.py: OK
+aspd/multimodel/v3/relational_confirmation.py: OK
+configs/multimodel/aspd_v3/experiment_c_relational_confirmation_v1.yaml: OK
+slurm/multimodel/aspd_v31_experiment_c_relational_confirmation.sbatch: OK
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.83it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.18it/s]
+/blue/thai/share/multimodel-ASPD/repo/.venv/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict_loader.py:153: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  4.66it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  9.06it/s]
+Completed frozen confirmation family 1/8 in 2.38s
+Completed frozen confirmation family 2/8 in 1.12s
+Completed frozen confirmation family 3/8 in 1.11s
+Completed frozen confirmation family 4/8 in 1.08s
+Completed frozen confirmation family 5/8 in 1.11s
+Completed frozen confirmation family 6/8 in 1.09s
+Completed frozen confirmation family 7/8 in 1.13s
+Completed frozen confirmation family 8/8 in 1.10s
