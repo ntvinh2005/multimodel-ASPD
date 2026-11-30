@@ -1,0 +1,33 @@
+{
+  "confirmation_families": 24,
+  "minimum_independent_coactive_families": 12,
+  "minimum_numerically_resolved_fraction": 0.9,
+  "floor_multiplier": 10,
+  "require_native_reference_sign_agreement": true,
+  "require_positive_paired_family_95ci_against_learned_and_norm_controls": true,
+  "g6": {
+    "routing_group": [4312, 4461],
+    "source_v": 1529,
+    "candidate_o": [5801, 5811, 1261],
+    "known_down_readouts": [5811, 1261],
+    "source_condition": "same alternate source month contribution edited across all Q/V arms; selected source is a separate diagnostic",
+    "decision": "both isolated branches must beat matched controls at the same receiver; joint restoration tests physical convergence, not semantic composition"
+  },
+  "g7": {
+    "staged": {"granite": [7417, 1529, 3821], "gemma": [7417, 1529, 5801]},
+    "granite_o": 3821,
+    "scan": ["mlp_gate", "mlp_up", "mlp_down"],
+    "omit_failed_granite_down_candidate": 2724,
+    "decision": "one frozen receiver per matrix if supported on discovery; combine O-only replay with paired V-while-O-restored attenuation"
+  },
+  "g8": {
+    "receiver": {"gemma": 5801, "granite": 3821},
+    "source_v": 1529,
+    "primary": "surgical selected-source month change, written day-first and month-first, fixed recipient routing",
+    "primary_endpoint": "gauge-invariant signed fraction of the full native donor V change at that same physical O readout",
+    "equivalence_fraction_margin": 0.1,
+    "equivalence_justification": "a difference larger than ten percentage points of the natural local donor contrast would be materially different for this circuit claim",
+    "decision": "both models must recover a positive contrast, beat matched active and equal-norm controls, and place the paired family interval inside the equivalence margin",
+    "other_conditions": "format, assignment, unselected source, and lexical/structure contrasts are diagnostics unless separately qualified"
+  }
+}
