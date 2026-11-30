@@ -1,0 +1,1715 @@
+{
+  "conditional_signed_and_abs_readout_shifts": {
+    "gemma/price/mlp_down/between": {
+      "abs_shift": {
+        "ci95": [
+          0.021202665927155907,
+          0.04544900721199599
+        ],
+        "mean": 0.03365709061663431,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.021202665927155907,
+          0.04544900721199599
+        ],
+        "mean": 0.03365709061663431,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_down/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.025121935986699855,
+          0.08103070874360813
+        ],
+        "mean": 0.05319332568525575,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.04864694244925888,
+          0.0433982249450292
+        ],
+        "mean": -0.005537745668803905,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_down/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.1785358089385934,
+          0.21471163960829445
+        ],
+        "mean": 0.19656720656489907,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.1785358089385934,
+          0.21471163960829445
+        ],
+        "mean": 0.19656720656489907,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_down/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.022437155885916146,
+          0.05738045379217919
+        ],
+        "mean": 0.03896323523936254,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.009945339324543301,
+          0.05499821231738257
+        ],
+        "mean": 0.0321060031137512,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_down/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.009632256539983784,
+          0.06693355442975531
+        ],
+        "mean": 0.031092566559085308,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.0030288771160424067,
+          0.06227519317144116
+        ],
+        "mean": 0.02330513453466386,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_gate/between": {
+      "abs_shift": {
+        "ci95": [
+          0.004577040068751236,
+          0.017294816449408293
+        ],
+        "mean": 0.010903365806073328,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.006487706580033951,
+          0.013073766065711725
+        ],
+        "mean": 0.0034070527382086026,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_gate/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.014513983811720818,
+          0.04420242007596416
+        ],
+        "mean": 0.028103065996845845,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.020918152387384467,
+          0.026791813990469083
+        ],
+        "mean": 0.004364608011401601,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_gate/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.05703803442865364,
+          0.09054042810466219
+        ],
+        "mean": 0.07441836800367846,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.0905404281046622,
+          -0.05703803442865366
+        ],
+        "mean": -0.07441836800367846,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_gate/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.0059918359220143165,
+          0.026899182970522895
+        ],
+        "mean": 0.014707171388248116,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.026899182970522902,
+          -0.005991835922014319
+        ],
+        "mean": -0.014707171388248116,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_gate/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.0027726037192690807,
+          0.047245043933433505
+        ],
+        "mean": 0.019273783144778116,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.04693493456609311,
+          -0.0014701367671215485
+        ],
+        "mean": -0.018465750968065887,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_up/between": {
+      "abs_shift": {
+        "ci95": [
+          0.0045729918005554615,
+          0.017529836340201596
+        ],
+        "mean": 0.011091790780637042,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.00670660437111983,
+          0.0131584740033645
+        ],
+        "mean": 0.0033751691242173316,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_up/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.012022418145626478,
+          0.04302923193269821
+        ],
+        "mean": 0.027025875022343545,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.01852575817256245,
+          0.027858772558488384
+        ],
+        "mean": 0.005725864219759905,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_up/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.05500535859231275,
+          0.08861778910441899
+        ],
+        "mean": 0.07226748590764479,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.088617789104419,
+          -0.05500535859231278
+        ],
+        "mean": -0.07226748590764479,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_up/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.005798023794601197,
+          0.0299413516766108
+        ],
+        "mean": 0.016070905613224426,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.029833023700386825,
+          -0.004949907812088139
+        ],
+        "mean": -0.015640458578868824,
+        "n": 8
+      }
+    },
+    "gemma/price/mlp_up/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.0034435735645773997,
+          0.04581490786870196
+        ],
+        "mean": 0.018941158980371128,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.04474637431818536,
+          -0.0003165317828491339
+        ],
+        "mean": -0.01729224168624099,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_down/between": {
+      "abs_shift": {
+        "ci95": [
+          0.024113285155369552,
+          0.04520402711310456
+        ],
+        "mean": 0.034793167187504165,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.024113285155369552,
+          0.04520402711310456
+        ],
+        "mean": 0.034793167187504165,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_down/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.017197143420485943,
+          0.06910762690921182
+        ],
+        "mean": 0.04171939483251569,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.06828942040776513,
+          -0.012123875251954975
+        ],
+        "mean": -0.03931975373034667,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_down/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.12994590190450991,
+          0.15580633955305584
+        ],
+        "mean": 0.14371058477995843,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.12994590190450991,
+          0.15580633955305584
+        ],
+        "mean": 0.14371058477995843,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_down/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.022710572613050577,
+          0.05891042679229208
+        ],
+        "mean": 0.03858524453555116,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.022710572613050577,
+          0.05891042679229208
+        ],
+        "mean": 0.03858524453555116,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_down/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.006723666217268359,
+          0.025431958416379026
+        ],
+        "mean": 0.014336922992819634,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.018963683606566722,
+          0.010114253064471473
+        ],
+        "mean": -0.0027629246134397573,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_gate/between": {
+      "abs_shift": {
+        "ci95": [
+          0.01609990183178232,
+          0.02632941782883992
+        ],
+        "mean": 0.021129558207843645,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.01609990183178232,
+          0.02632941782883992
+        ],
+        "mean": 0.021129558207843645,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_gate/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.008617445998142645,
+          0.025018842654092998
+        ],
+        "mean": 0.016634278432692787,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.00706073421676104,
+          0.024814251955835497
+        ],
+        "mean": 0.015976489443278327,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_gate/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.022919233877816022,
+          0.03956775334239167
+        ],
+        "mean": 0.03083148150434433,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.039567753342391675,
+          -0.02291923387781603
+        ],
+        "mean": -0.03083148150434433,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_gate/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.007100136296552143,
+          0.02057491180276843
+        ],
+        "mean": 0.013699196860716426,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.020574911802768433,
+          -0.007100136296552144
+        ],
+        "mean": -0.013699196860716426,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_gate/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.0055161552133121275,
+          0.012273554612653302
+        ],
+        "mean": 0.00880628078689557,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.010699732721126183,
+          0.0016320224257390034
+        ],
+        "mean": -0.004840244117463664,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_up/between": {
+      "abs_shift": {
+        "ci95": [
+          0.015926907924829904,
+          0.02583378426708379
+        ],
+        "mean": 0.020862469937752287,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.015926907924829904,
+          0.02583378426708379
+        ],
+        "mean": 0.020862469937752287,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_up/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.0077050075711757,
+          0.028881980479828595
+        ],
+        "mean": 0.01790323966835279,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.0077050075711757,
+          0.028881980479828595
+        ],
+        "mean": 0.01790323966835279,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_up/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.019746120434697714,
+          0.036251370682557064
+        ],
+        "mean": 0.02790273610151093,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.036251370682557064,
+          -0.019746120434697725
+        ],
+        "mean": -0.02790273610151093,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_up/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.006431464440989181,
+          0.02148173128966658
+        ],
+        "mean": 0.014045789055466398,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.021413160933803063,
+          -0.006115959378155561
+        ],
+        "mean": -0.01393528555933804,
+        "n": 8
+      }
+    },
+    "gemma/temporal/mlp_up/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.006138769931779697,
+          0.013164885199954136
+        ],
+        "mean": 0.00979085768752496,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.011217837542796472,
+          0.002871886362208708
+        ],
+        "mean": -0.004653783754005443,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_down/between": {
+      "abs_shift": {
+        "ci95": [
+          0.08818082923937665,
+          0.13476188735543934
+        ],
+        "mean": 0.10803898248922693,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.08818082923937665,
+          0.13476188735543934
+        ],
+        "mean": 0.10803898248922693,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_down/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.02975974089768776,
+          0.12773582757275892
+        ],
+        "mean": 0.07252824403814953,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.004725873753509443,
+          0.12233857861146266
+        ],
+        "mean": 0.05818891735416631,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_down/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.025708639713249812,
+          0.0807694492362811
+        ],
+        "mean": 0.053280336307442104,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          9.18094609100072e-05,
+          0.07548803946742026
+        ],
+        "mean": 0.03828510092217032,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_down/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.01377696353048848,
+          0.05771880977973001
+        ],
+        "mean": 0.03543849259707049,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.04476433468768251,
+          0.020224638500824076
+        ],
+        "mean": -0.012197556515401525,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_down/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.028496250457941855,
+          0.0631201054594539
+        ],
+        "mean": 0.04586007110996737,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.035029063840112916,
+          0.03630372025683693
+        ],
+        "mean": 0.0013670132350384334,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_gate/between": {
+      "abs_shift": {
+        "ci95": [
+          0.0326171357449447,
+          0.06259095514205948
+        ],
+        "mean": 0.04405923246903381,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.06259095514205948,
+          -0.0326171357449447
+        ],
+        "mean": -0.04405923246903381,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_gate/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.015536829521126784,
+          0.10490312287936901
+        ],
+        "mean": 0.05384369226299159,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.10120198881386375,
+          -0.0077903500479753985
+        ],
+        "mean": -0.04880420167330494,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_gate/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.00924575295636013,
+          0.0217822285498255
+        ],
+        "mean": 0.015697560528413042,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.017359089569902637,
+          0.005676837227476715
+        ],
+        "mean": -0.007060948538960089,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_gate/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.006642768718014465,
+          0.025254899055705184
+        ],
+        "mean": 0.015433631475983568,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.02089469967450332,
+          0.005726629236037135
+        ],
+        "mean": -0.006657502913439674,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_gate/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.006446759647148153,
+          0.014447930212649169
+        ],
+        "mean": 0.010338963242518644,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.007449003333565346,
+          0.008475367134818435
+        ],
+        "mean": 0.00010031262712135308,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_up/between": {
+      "abs_shift": {
+        "ci95": [
+          0.02725952804784685,
+          0.05788949009688516
+        ],
+        "mean": 0.03907280537685018,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.05788949009688516,
+          -0.027259528047846853
+        ],
+        "mean": -0.03907280537685018,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_up/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.016747608982859687,
+          0.10765044075530883
+        ],
+        "mean": 0.0558644843477155,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.10121462822129498,
+          -0.0026479285196062833
+        ],
+        "mean": -0.04607920317001345,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_up/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.007470676581720932,
+          0.019792914467739068
+        ],
+        "mean": 0.01359492874682993,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.01521871901266425,
+          0.0048327989992359086
+        ],
+        "mean": -0.006440180973872493,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_up/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.008326349924247422,
+          0.03200163288015333
+        ],
+        "mean": 0.019244843251494732,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.026275142365776286,
+          0.006577175500947913
+        ],
+        "mean": -0.008485751425115894,
+        "n": 8
+      }
+    },
+    "granite/price/mlp_up/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.007662496420117008,
+          0.01627316023570077
+        ],
+        "mean": 0.012348045660058891,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.00829033141293798,
+          0.010450245147219463
+        ],
+        "mean": 0.0009454383383909123,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_down/between": {
+      "abs_shift": {
+        "ci95": [
+          0.07090271327359751,
+          0.09990094294471218
+        ],
+        "mean": 0.08567627841610598,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.07090271327359751,
+          0.09990094294471218
+        ],
+        "mean": 0.08567627841610598,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_down/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.025950424342492676,
+          0.12435781781538165
+        ],
+        "mean": 0.06901318285005753,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.010163535334451052,
+          0.11208452587616424
+        ],
+        "mean": 0.04473837817824283,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_down/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.11375961596572047,
+          0.18907746701558062
+        ],
+        "mean": 0.15531940328655663,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.18907746701558065,
+          -0.11375961596572048
+        ],
+        "mean": -0.15531940328655663,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_down/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.01798583112331238,
+          0.041968111952011805
+        ],
+        "mean": 0.030189032796661533,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.029012161143335866,
+          0.019323084865180272
+        ],
+        "mean": -0.00586390698632433,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_down/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.011564006004721399,
+          0.03768752770606159
+        ],
+        "mean": 0.021688022857030684,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.03562482786794075,
+          -0.003158434644380066
+        ],
+        "mean": -0.017278272815330592,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_gate/between": {
+      "abs_shift": {
+        "ci95": [
+          0.01826446559099529,
+          0.04030560217963607
+        ],
+        "mean": 0.02919002890343675,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.040305602179636094,
+          -0.0182644655909953
+        ],
+        "mean": -0.02919002890343675,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_gate/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.011385742370938725,
+          0.0873863378957568
+        ],
+        "mean": 0.04378342023496288,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.08445985039506505,
+          -0.002680329503677896
+        ],
+        "mean": -0.037927118153788665,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_gate/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.02397265341664543,
+          0.05084808358736684
+        ],
+        "mean": 0.03684512808171325,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.02397265341664543,
+          0.05084808358736684
+        ],
+        "mean": 0.03684512808171325,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_gate/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.006912273684316315,
+          0.01749393360420875
+        ],
+        "mean": 0.011867841150513259,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.01669850614081433,
+          -0.002319880838615309
+        ],
+        "mean": -0.00958056297105711,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_gate/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.004755695728090295,
+          0.010447857405298761
+        ],
+        "mean": 0.007656851050525604,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.0013393379947787276,
+          0.00859734989398877
+        ],
+        "mean": 0.0041838719618473436,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_up/between": {
+      "abs_shift": {
+        "ci95": [
+          0.017408838791545162,
+          0.040439154390985214
+        ],
+        "mean": 0.02869039192706071,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.04043915439098525,
+          -0.017408838791545162
+        ],
+        "mean": -0.02869039192706071,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_up/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.012724061935722878,
+          0.09393788523919207
+        ],
+        "mean": 0.046773929038151536,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.08750040133223388,
+          0.0004268109772932352
+        ],
+        "mean": -0.037410375616143306,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_up/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.02476839842607836,
+          0.05005851480435338
+        ],
+        "mean": 0.03701674898255294,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.02476839842607836,
+          0.05005851480435338
+        ],
+        "mean": 0.03701674898255294,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_up/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.006561780348711713,
+          0.021137756551526592
+        ],
+        "mean": 0.01295085078716244,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.019448630724821416,
+          -0.0010995017509884655
+        ],
+        "mean": -0.009841869111768438,
+        "n": 8
+      }
+    },
+    "granite/temporal/mlp_up/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.004911404601393451,
+          0.01018477100023653
+        ],
+        "mean": 0.007671379339692502,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.0009889584170266136,
+          0.009681551999244017
+        ],
+        "mean": 0.005559116683585635,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_down/between": {
+      "abs_shift": {
+        "ci95": [
+          0.01643013318023559,
+          0.04832198976255298
+        ],
+        "mean": 0.032246455441733476,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.04818703744179827,
+          -0.014856771605802548
+        ],
+        "mean": -0.03123632260376373,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_down/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.03919833122853929,
+          0.08588958675606499
+        ],
+        "mean": 0.06188533458663141,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.03800547682356029,
+          0.08588958675606499
+        ],
+        "mean": 0.0614521140991985,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_down/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.08728831906448013,
+          0.17554331445427887
+        ],
+        "mean": 0.13074427938399588,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.17554331445427887,
+          -0.08728831906448024
+        ],
+        "mean": -0.13074427938399588,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_down/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.02446490217269181,
+          0.06168051730677201
+        ],
+        "mean": 0.040997448121582104,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.045481341332809004,
+          0.017927224155191216
+        ],
+        "mean": -0.017963909151074466,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_down/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.018396100413629487,
+          0.10380440424556041
+        ],
+        "mean": 0.05480067084846296,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.007323675118440942,
+          0.1002607487378257
+        ],
+        "mean": 0.048260003837953286,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_gate/between": {
+      "abs_shift": {
+        "ci95": [
+          0.00322661991145954,
+          0.012555587148895155
+        ],
+        "mean": 0.007579990637898267,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.009024980951915626,
+          0.004591489458368117
+        ],
+        "mean": -0.0017172342448641166,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_gate/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.009703903510506342,
+          0.02104493620295527
+        ],
+        "mean": 0.015112096813284875,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.01367255611841963,
+          0.010849950047064011
+        ],
+        "mean": -0.0006073155238153563,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_gate/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.03202614064936671,
+          0.04850425654275899
+        ],
+        "mean": 0.040644577989622926,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.03202614064936671,
+          0.04850425654275899
+        ],
+        "mean": 0.040644577989622926,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_gate/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.007663521609196606,
+          0.015878960824240174
+        ],
+        "mean": 0.01135773935251077,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.01014693061089887,
+          0.007041086147121245
+        ],
+        "mean": -0.0016891982780138995,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_gate/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.007824880935522652,
+          0.02119866136452083
+        ],
+        "mean": 0.013893728701431459,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.020065610242550824,
+          -0.0016065572550224584
+        ],
+        "mean": -0.010375538261517454,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_up/between": {
+      "abs_shift": {
+        "ci95": [
+          0.004477303775664611,
+          0.014553466419674036
+        ],
+        "mean": 0.009283035280435201,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.0056461950731672775,
+          0.010209413898446625
+        ],
+        "mean": 0.0016760275975201584,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_up/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.010566199905976487,
+          0.02384320139524975
+        ],
+        "mean": 0.01693459195338901,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.011962478042318883,
+          0.0159243190625026
+        ],
+        "mean": 0.0007964498459432263,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_up/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.03773854842426472,
+          0.054758228630016136
+        ],
+        "mean": 0.0467099431636338,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.054758228630016156,
+          -0.037738548424264724
+        ],
+        "mean": -0.0467099431636338,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_up/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.007427940709289672,
+          0.01688800420275235
+        ],
+        "mean": 0.011744396717166074,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.007275675985553384,
+          0.01099720281748822
+        ],
+        "mean": 0.0019891364781125173,
+        "n": 8
+      }
+    },
+    "smol/price/mlp_up/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.010107825491746813,
+          0.023070731324721767
+        ],
+        "mean": 0.016143086960376973,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          0.002349044738284973,
+          0.0216738107256718
+        ],
+        "mean": 0.011916880324307336,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_down/between": {
+      "abs_shift": {
+        "ci95": [
+          0.015580703673733447,
+          0.036259160818243784
+        ],
+        "mean": 0.025853072794792993,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.020537749992774815,
+          0.020804438714316097
+        ],
+        "mean": -0.00044893207005792385,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_down/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.03034383110722115,
+          0.09946576895850863
+        ],
+        "mean": 0.06266924183911739,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.020599069000857857,
+          0.09657632919370004
+        ],
+        "mean": 0.056630562544015675,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_down/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.021327099006748652,
+          0.09267394355295809
+        ],
+        "mean": 0.05410390517933964,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.0772065375980689,
+          0.014463902931767917
+        ],
+        "mean": -0.028907876660898092,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_down/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.015601549759151647,
+          0.05659715636744192
+        ],
+        "mean": 0.03586502090468591,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.056597156367441934,
+          -0.015601549759151656
+        ],
+        "mean": -0.03586502090468591,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_down/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.017258594268727032,
+          0.07634644996639248
+        ],
+        "mean": 0.04445664276083028,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.008893965227308903,
+          0.06651809432962333
+        ],
+        "mean": 0.026529290666136046,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_gate/between": {
+      "abs_shift": {
+        "ci95": [
+          0.013160385145097674,
+          0.025071679597693144
+        ],
+        "mean": 0.018488430531155547,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.024510426917210417,
+          -0.008354822327963855
+        ],
+        "mean": -0.016556847438817,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_gate/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.01183233373250583,
+          0.028523019574906296
+        ],
+        "mean": 0.020473942867237794,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.004269164608174537,
+          0.024982634660000846
+        ],
+        "mean": 0.01153987332228765,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_gate/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.0082588447235708,
+          0.014154118965338927
+        ],
+        "mean": 0.011194788446731743,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.0034207675844908332,
+          0.011655388931927909
+        ],
+        "mean": 0.00434139062748334,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_gate/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.008224245204963652,
+          0.021447745877920806
+        ],
+        "mean": 0.014726378018623736,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.015554151518387412,
+          0.007550778187866834
+        ],
+        "mean": -0.005065071517173374,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_gate/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.008388168040230503,
+          0.021294819234351548
+        ],
+        "mean": 0.014392658715881895,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.017009130826736364,
+          0.006024777624235971
+        ],
+        "mean": -0.0056497064681670615,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_up/between": {
+      "abs_shift": {
+        "ci95": [
+          0.014649239738800923,
+          0.02785732177392493
+        ],
+        "mean": 0.020629781991665753,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          0.009091515334758044,
+          0.027350969895809294
+        ],
+        "mean": 0.018360173795148215,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_up/first_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.012368869902517121,
+          0.03233721706601262
+        ],
+        "mean": 0.022650601213043645,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 8,
+      "signed_shift": {
+        "ci95": [
+          -0.02776942892474289,
+          0.004539244572466147
+        ],
+        "mean": -0.012984654193943249,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_up/product_ids": {
+      "abs_shift": {
+        "ci95": [
+          0.007432458551796648,
+          0.01566264451148226
+        ],
+        "mean": 0.011287688854315206,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.013305606160712585,
+          0.0026943186693902136
+        ],
+        "mean": -0.005270754423867763,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_up/second_changed": {
+      "abs_shift": {
+        "ci95": [
+          0.009586312513289487,
+          0.02217471250356934
+        ],
+        "mean": 0.015756235765567842,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.007965836982408537,
+          0.016271359164231676
+        ],
+        "mean": 0.005408499447931089,
+        "n": 8
+      }
+    },
+    "smol/temporal/mlp_up/translated": {
+      "abs_shift": {
+        "ci95": [
+          0.008750109986403506,
+          0.02315308946458993
+        ],
+        "mean": 0.015800529866280284,
+        "n": 8
+      },
+      "same_position_and_receiver_tokens": 0,
+      "signed_shift": {
+        "ci95": [
+          -0.006584496493431714,
+          0.018189737798928643
+        ],
+        "mean": 0.00626566393141096,
+        "n": 8
+      }
+    }
+  },
+  "sourceManifestSha256": "dc3198535a16dab07ceed08717d7546e80b7f0a6869b543ac7833a15af89477d"
+}
