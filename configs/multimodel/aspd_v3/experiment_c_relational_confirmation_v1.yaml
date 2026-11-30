@@ -1,0 +1,13 @@
+schema_version: 1
+experiment_id: experiment-c-relational-confirmation-v1
+seed: 610364100
+reference_contract: configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml
+reference_contract_sha256: ffb7465dc4225a0af966d5c3f29c95746be117954d55de463857203e96258d77
+checkpoint_step: 61036
+dataset:
+  max_sequence_tokens: 192
+  confirmation_families: 8
+runtime:
+  aggregate_cpu_limit: 24
+  confirmation_gpus: 1
+  phase: confirmation_only

@@ -4,9 +4,12 @@ import pytest
 import torch
 from torch import nn
 
+from aspd.multimodel.cli.score_relational_confirmation import decision
+from aspd.multimodel.cli.summarize_relational_composition import progress
 from aspd.multimodel.posthoc.interval_isolation import MLPBoundary, RankOne
 from aspd.multimodel.posthoc.relational_composition import matched_direction, replay_branches
 from aspd.multimodel.v3 import relational_composition as design
+from aspd.multimodel.v3 import relational_confirmation as confirmation
 
 
 def test_discovery_groups_preserve_pair_cells_and_holdout_background():
@@ -105,3 +108,60 @@ def test_matched_norm_control_is_deterministic_and_orthogonal():
     assert math.isclose(float(control.norm()), float(x.norm()))
     assert abs(float(control @ x)) < 1e-12
     assert torch.equal(matched_direction(torch.zeros_like(x), seed=31415), torch.zeros_like(x))
+
+
+@pytest.mark.parametrize("gap", [-1.25, 1.25])
+def test_donor_progress_respects_direction_and_overshoot(gap):
+    assert progress(gap, gap) == abs(gap)
+    assert progress(0.0, gap) == 0
+    assert progress(-gap, gap) == -abs(gap)
+    assert progress(3 * gap, gap) == -abs(gap)
+
+
+def test_fresh_confirmation_background_and_prompt_design_are_disjoint():
+    old = {row["prompt"] for _, rows in design.examples(610364090) for row in rows}
+    families = list(confirmation.examples(610364100))
+    assert [pool for pool, _ in families] == list(range(528, 536))
+    fresh = {row["prompt"] for _, rows in families for row in rows}
+    assert len(fresh) == 224
+    assert old.isdisjoint(fresh)
+
+
+def test_confirmation_criteria_require_independent_support_and_control_superiority():
+    rows = [
+        {
+            "family": n,
+            "target_clean_active": True,
+            "target_donor_active": True,
+            "same_receiver_tokens": True,
+            "recipient_site": {"position": 7},
+            "donor_site": {"position": 7},
+            "donor_e": -2.0,
+            "recipient_e": -1.0,
+            "scale": 1.0,
+            "target_eager_disagreement": 0.01,
+            "arms": {
+                "patch_joint": {
+                    "delta": -0.7,
+                    "w": 0.7,
+                    "over_eager_disagreement": True,
+                    "up_applied_norm": 0.5,
+                    "gate_applied_norm": 0.5,
+                },
+                "norm_control_joint": {"delta": -0.01},
+                "active_control_joint": {"delta": 0.1},
+            },
+        }
+        for n in range(8)
+    ]
+    rules = {
+        "minimum_eligible_families": 6,
+        "minimum_joint_control_pairs_each": 6,
+        "minimum_fraction_directional_and_resolved": 0.75,
+    }
+    hypothesis = {"arm": "patch_joint"}
+    assert decision(rows, hypothesis, rules)["decision"] == "passes_frozen_criteria"
+    assert decision(rows[:5], hypothesis, rules)["decision"] == "insufficient_support"
+    for r in rows[:4]:
+        r["arms"]["patch_joint"]["over_eager_disagreement"] = False
+    assert decision(rows, hypothesis, rules)["decision"] == "fails_frozen_criteria"

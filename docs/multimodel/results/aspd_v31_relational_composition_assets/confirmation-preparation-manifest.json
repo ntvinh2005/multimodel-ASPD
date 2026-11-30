@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "confirmation.jsonl": "f0717523806ec456772514775fb422a7a7060f0f3377e179ff9d0f7695d8a158",
+    "pools.json": "9ec7a5f74abbf43fa2667455d5b17d5529096e34ea8280461ef4a6b814b9574e",
+    "tokenization-audit.json": "351ded13455a4e3d2a11a477c506ed4bf8cc1673224842a4f31e4a9f852f93ea"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "72c87d7ae7eba1dc621c5b12b76d3ab13629669ef68353f7180e45d32a4203a7",
+  "dataset": "experiment-c-relational-confirmation-v1",
+  "models": {
+    "gemma": {
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "planSha256": "ef680231c02179e257bb4d77c2d9d59c3d4f3ec3493b2723ab03fd5201af9ba2",
+  "runtime": {
+    "created_utc": "2026-11-30T02:50:01.551676+00:00",
+    "cuda": "12.8",
+    "git_sha": "174e9b62301e9d41945ed8ccd4f0d4aa5872b550",
+    "git_tracked_changes": true,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  }
+}

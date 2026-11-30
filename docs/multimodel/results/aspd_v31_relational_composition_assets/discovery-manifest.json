@@ -1,0 +1,111 @@
+{
+  "artifacts": {
+    "family-00-gemma-profiles.json": "b9c54676ed9902101286b7319f8598bc28c81d277e76939b2d7aa02a0be790ca",
+    "family-00-granite-profiles.json": "25dba2d41d010d41494fc6a3d3e33f9312b353faed35e7a034198dc125776eea",
+    "family-00-interventions.json": "39a2cbe47bb86b622551a6e81d2e8fe0dc459190970f289f15cc50e1463a4e74",
+    "family-00-smol-profiles.json": "7e695ef66de17fc7f090aef5d2661dfa6492493752c21af7541e7be36d3e96f5",
+    "family-01-gemma-profiles.json": "e63801588ddf4d077a9a26a2f25cda42cd60abaa6382e537421eb26705887754",
+    "family-01-granite-profiles.json": "93a45041b8a449c5b36df6a2b62f70f76fdf94db26df2bf6e50c1cfa40e3b465",
+    "family-01-interventions.json": "cea29524a7e229866e779b999f4f71c64b5f8e9aabb63d438616d13ca3f59db5",
+    "family-01-smol-profiles.json": "d2313917af91bb2f135e4934678bef07126a93857538c88149c9cd960c82842a",
+    "family-02-gemma-profiles.json": "9dddcc5ada3bf1b462fc8ab3a6c9e1feb406a2ecb9cc63530c7320fd755131fb",
+    "family-02-granite-profiles.json": "7ccb1df4dca17e260afba475fd1276de72e5f22380bddbcb2eb1991bdc677a95",
+    "family-02-interventions.json": "8c2fc894909ac19507e31a00a48ab3002490fb22a0f4f86b821b689affec2ced",
+    "family-02-smol-profiles.json": "dca215d08fc56aad5fca0b336fbbba4697a57c99bc13a14347886d160a04bd41",
+    "family-03-gemma-profiles.json": "dccb78c2fc15d9df264bfbb2fa15318cf5b9c33ec9c941c9560ee3ee232dbca8",
+    "family-03-granite-profiles.json": "3a26bddce592528cdda3ae515e7e44b422811a7509f66a3c382a70c5283afb10",
+    "family-03-interventions.json": "c6a9eba31ec5b4f95fdbfd7c97c46e8b5d1ffe0726dfa4398348fc43f727cf54",
+    "family-03-smol-profiles.json": "9f33a84237d26005f228b19a92f6a35b19051ff1266cf6418e580de41f8e0595",
+    "family-04-gemma-profiles.json": "70589433b3bb34a3531c4efc25baf57812959dfccbd850186e07041ef585341b",
+    "family-04-granite-profiles.json": "5f6c0969c0730d89f43090841a1b373f9367ef15003bfc172d829422425a2d29",
+    "family-04-interventions.json": "0776062e84002c034a824a5950618b099724fd03355a53e4bc4bfe0cd50f1e0f",
+    "family-04-smol-profiles.json": "3a359b497c2969f5ce885f30d7ae58298ced5ce8a34fe7c18a3c0c100a758e00",
+    "family-05-gemma-profiles.json": "ee1be90d6fba3994346470d6c53022598087235a775303664b096fd8c444ee6b",
+    "family-05-granite-profiles.json": "8d860fb0eb2233b4f5c96d043b71638ed3ab9655bde03d987397a5136c228bac",
+    "family-05-interventions.json": "b902b129aeec46d942ba24a12dcb303c9d62c218f578d001bc710af92ae714a9",
+    "family-05-smol-profiles.json": "d2e65f26838132286f60baaff87e72c48e18cd66ca06d7d30941dea58b9a3bf7",
+    "family-06-gemma-profiles.json": "1bdc0ce1d13d8a5d241dd1758003b0382186ba61887f3fe71f3cb421dee89a91",
+    "family-06-granite-profiles.json": "643f038a2df065009f31869c2dd4691146354abb2d2b87bf93da0aba33dfd413",
+    "family-06-interventions.json": "3d645cafb6f62b7ffaaffb8ce69e848d6ada1f57d63c60b30ceb1134f3003e39",
+    "family-06-smol-profiles.json": "917751db3854ae86bef93eb6adf59de6b96ae664c09e6ba24dfcd4dd71d331ae",
+    "family-07-gemma-profiles.json": "0f53546585da7c3d6f5e95ab2f238ccccc221f5de63b1d40bea1fcd2ea1635c3",
+    "family-07-granite-profiles.json": "c197dbe574b9e451af2398d220e2521811529e7f791dc85e003bb22aa38b152c",
+    "family-07-interventions.json": "df7a5c4219a04e7f38d198915d5994c8cef6fab4d99a0a42740ab9074d9f70d1",
+    "family-07-smol-profiles.json": "6e5eea04d5f3940a5d0d1650502463118f21980f4dbb45ced36067e171be5060"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "experiment-c-relational-composition-v1",
+  "elapsedSeconds": 257.7233921380248,
+  "families": 8,
+  "familySeconds": [
+    4.9106954771559685,
+    2.990999123081565,
+    2.8232112110126764,
+    2.8403723840601742,
+    3.1228282069787383,
+    2.8328612870536745,
+    2.985123976133764,
+    2.928187088109553
+  ],
+  "maxSeconds": 610,
+  "peakGpuAllocatedBytes": 62548834304,
+  "pools": [
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527
+  ],
+  "preparationSha256": "3e90f8d973989d6edffa6b9be506cc8433d1e7b65cd7f39103751eeb0d5bb381",
+  "requestedFamilies": 8,
+  "runtime": {
+    "created_utc": "2026-11-30T02:44:08.316312+00:00",
+    "cuda": "12.8",
+    "git_sha": "174e9b62301e9d41945ed8ccd4f0d4aa5872b550",
+    "git_tracked_changes": true,
+    "hostname": "c0906a-s25.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53442831",
+    "torch": "2.8.0+cu128"
+  },
+  "split": "discovery"
+}

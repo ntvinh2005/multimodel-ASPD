@@ -1,0 +1,36 @@
+aspd/multimodel/cli/prepare_relational_composition.py: OK
+aspd/multimodel/cli/measure_relational_composition.py: OK
+aspd/multimodel/cli/audit_interval_archive.py: OK
+aspd/multimodel/cli/cache_interval_background.py: OK
+aspd/multimodel/cli/measure_endpoint_binding.py: OK
+aspd/multimodel/cli/prepare_endpoint_binding.py: OK
+aspd/multimodel/cli/prepare_temporal.py: OK
+aspd/multimodel/cli/evaluate_aspd_v3_negation.py: OK
+aspd/multimodel/cli/evaluate_aspd_v3_induction.py: OK
+aspd/multimodel/cli/prepare_aspd_v3_negation.py: OK
+aspd/multimodel/posthoc/relational_composition.py: OK
+aspd/multimodel/posthoc/endpoint_binding.py: OK
+aspd/multimodel/posthoc/interval_isolation.py: OK
+aspd/multimodel/posthoc/backend.py: OK
+aspd/multimodel/posthoc/ids.py: OK
+aspd/multimodel/posthoc/source_hooks.py: OK
+aspd/multimodel/posthoc/v31_backend.py: OK
+aspd/multimodel/v3/relational_composition.py: OK
+aspd/multimodel/v3/induction.py: OK
+aspd/multimodel/v3/temporal.py: OK
+configs/multimodel/aspd_v3/experiment_c_relational_composition_v1.yaml: OK
+configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml: OK
+slurm/multimodel/aspd_v31_experiment_c_relational_composition.sbatch: OK
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.86it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.97it/s]
+/blue/thai/share/multimodel-ASPD/repo/.venv/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict_loader.py:153: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  4.98it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  9.81it/s]
+Completed family 1/8 in 4.91s
+Completed family 2/8 in 2.99s
+Completed family 3/8 in 2.82s
+Completed family 4/8 in 2.84s
+Completed family 5/8 in 3.12s
+Completed family 6/8 in 2.83s
+Completed family 7/8 in 2.99s
+Completed family 8/8 in 2.93s
