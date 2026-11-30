@@ -1,0 +1,40 @@
+{
+  "coverage": {
+    "gemma": 1236,
+    "granite": 1236,
+    "smol": 1236
+  },
+  "families": 12,
+  "rows": 1236,
+  "rules": {
+    "accuracy": 0.8,
+    "assignment_pair": 0.75,
+    "complete_p2": 0.5,
+    "every_stratum": 0.7,
+    "family_weight": "uniform after averaging within each family",
+    "free_limit": 24,
+    "primary_scoring": [
+      "literal",
+      "free"
+    ],
+    "query_pair": 0.75,
+    "reorder_pair": 0.75,
+    "serial_hypotheses": [
+      "p2",
+      "p3_event",
+      "p1"
+    ],
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%"
+  },
+  "selected": null,
+  "split": "discovery",
+  "tasks": [
+    "p1",
+    "p2",
+    "p3_entity",
+    "p3_event",
+    "p1_three",
+    "p3_single",
+    "p3_repeat"
+  ]
+}

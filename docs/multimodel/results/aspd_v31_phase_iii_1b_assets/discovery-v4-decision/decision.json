@@ -1,0 +1,62 @@
+{
+  "confirm_tasks": [],
+  "failures": {
+    "p1": {
+      "gemma": [],
+      "granite": [],
+      "smol": [
+        "literal:source_reassignment_or_order"
+      ]
+    },
+    "p2": {
+      "gemma": [],
+      "granite": [
+        "literal:query_switch"
+      ],
+      "smol": [
+        "literal:accuracy_or_families",
+        "literal:strata",
+        "literal:query_switch",
+        "literal:source_reassignment_or_order",
+        "literal:p2_complete_factorial",
+        "free:accuracy_or_families",
+        "free:strata",
+        "free:query_switch",
+        "free:source_reassignment_or_order",
+        "free:p2_complete_factorial"
+      ]
+    },
+    "p3_entity": {
+      "gemma": [],
+      "granite": [
+        "free:accuracy_or_families",
+        "free:strata",
+        "free:query_switch",
+        "free:source_reassignment_or_order"
+      ],
+      "smol": []
+    },
+    "p3_event": {
+      "gemma": [],
+      "granite": [
+        "literal:source_reassignment_or_order",
+        "free:accuracy_or_families",
+        "free:strata",
+        "free:query_switch",
+        "free:source_reassignment_or_order"
+      ],
+      "smol": [
+        "literal:accuracy_or_families",
+        "literal:strata",
+        "literal:query_switch",
+        "literal:source_reassignment_or_order",
+        "free:accuracy_or_families",
+        "free:strata",
+        "free:query_switch",
+        "free:source_reassignment_or_order"
+      ]
+    }
+  },
+  "outcome": "E",
+  "primary_task": null
+}

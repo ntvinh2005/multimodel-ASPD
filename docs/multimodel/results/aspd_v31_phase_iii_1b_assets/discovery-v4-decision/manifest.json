@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "decision.json": "7b5eace022d1b99461f1b41c5068e68439580c6b85afed4218c723dbc7ebc4e8"
+  },
+  "dataset": "phase-iii-1b-temporal-recovery-v1",
+  "decision": {
+    "confirm_tasks": [],
+    "outcome": "E",
+    "primary_task": null
+  },
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "phase31bDesignSha256": "00aeecce142d21b5e3b1ea43d12e9a4fca48adc823847ed3ad83f855268a1651",
+  "rules": {
+    "accuracy": 0.8,
+    "assignment_pair": 0.75,
+    "complete_p2": 0.5,
+    "every_stratum": 0.7,
+    "family_weight": "uniform after averaging within each family",
+    "free_limit": 24,
+    "primary_scoring": [
+      "literal",
+      "free"
+    ],
+    "query_pair": 0.75,
+    "reorder_pair": 0.75,
+    "serial_hypotheses": [
+      "p2",
+      "p3_event",
+      "p1"
+    ],
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%"
+  },
+  "screens": [
+    "23618640516fef89e71fc1d04308c23e0098805b238352e37bea77c2f841f158",
+    "53a65e6f04e086092f364f0d228c66aabfd6510c2044269e371896fde08a03c5",
+    "f7b02ba1f0ed49f588a44fdc54cb1ded186a775d5d2e80ba8fa9065553b02f6d"
+  ],
+  "source": {
+    "created_utc": "2026-11-30T06:27:31.181108+00:00",
+    "cuda": "12.8",
+    "git_sha": "0ad81cf0dda42850c9fc12e85b3abd4ee6b74ed1",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "source_preparation": "d496893b0beb8171da731eb06ec53df474d5bd9562aaadd5514cad17e7a64b96",
+  "split": "discovery"
+}

@@ -1,0 +1,76 @@
+{
+  "artifacts": {
+    "scores.jsonl": "50b0e04fd608a100c495aad9d4c0adc1ee147ebd6661fd58a0bf0c1d9c667f0b",
+    "summary.json": "0cc46d5ad86de0b7cee33bccb541494d85f782ee82c25974d98e82ee32301ca2"
+  },
+  "benchmark": false,
+  "chatTemplateSha256": {
+    "gemma": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+    "granite": "0bea7711316005a1c37c9941a7ee2a26311d223c979abee416aab0a402fc5b56",
+    "smol": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+  "dataset": "phase-iii-1b-temporal-recovery-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "driverSha256": "5f18d92f79704f2b31aaec5c0bfc4b9d959685e1f802212e1df61c08a8300343",
+  "families": 12,
+  "freezeSha256": null,
+  "graniteSystem": "Knowledge Cutoff Date: April 2024.\nToday's Date: November 30, 2026.\nYou are Granite, developed by IBM. You are a helpful AI assistant.",
+  "model": "granite",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "peak_gpu_reserved_bytes": 5884608512,
+  "peak_rss_kib": 5749212,
+  "phase31bDesignSha256": "00aeecce142d21b5e3b1ea43d12e9a4fca48adc823847ed3ad83f855268a1651",
+  "preparedSha256": "d496893b0beb8171da731eb06ec53df474d5bd9562aaadd5514cad17e7a64b96",
+  "rows": 1236,
+  "rules": {
+    "accuracy": 0.8,
+    "assignment_pair": 0.75,
+    "complete_p2": 0.5,
+    "every_stratum": 0.7,
+    "family_weight": "uniform after averaging within each family",
+    "free_limit": 24,
+    "primary_scoring": [
+      "literal",
+      "free"
+    ],
+    "query_pair": 0.75,
+    "reorder_pair": 0.75,
+    "serial_hypotheses": [
+      "p2",
+      "p3_event",
+      "p1"
+    ],
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%"
+  },
+  "seconds": 157.34932811930776,
+  "source": {
+    "created_utc": "2026-11-30T06:27:18.703852+00:00",
+    "cuda": "12.8",
+    "git_sha": "0ad81cf0dda42850c9fc12e85b3abd4ee6b74ed1",
+    "git_tracked_changes": false,
+    "hostname": "c0800a-s21.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53466784",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}
