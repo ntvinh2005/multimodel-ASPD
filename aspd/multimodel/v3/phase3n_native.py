@@ -257,6 +257,7 @@ def test_site(unit, model, tok, a, b, release, states, options_at):
         "content": saved_content,
         "arms": effects,
         "no_op_output": scores[1] - scores[0],
+        "clean_correct_minus_alternate": -scores[0],
         "recipient": a["id"],
         "donor": b["id"],
         "query_index": qpos,

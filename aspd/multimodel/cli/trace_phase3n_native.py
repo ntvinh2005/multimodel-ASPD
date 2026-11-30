@@ -21,11 +21,26 @@ from aspd.multimodel.v3.models import load_frozen_v3_model
 from aspd.multimodel.v3.phase31b_native import native_capture, nominate, rank_observation
 
 
-def admit(behavior, prepared, nomination, model):
+def admit(behavior, prepared, nomination, model, comparisons=()):
     decision, lock = sealed(behavior)
     prep, prep_sha = sealed(prepared)
     task = decision["selected"]
     if decision["split"] == "gg_admission":
+        if model == "smol" and len(comparisons) == 2 and nomination is None:
+            locked = [sealed(path)[0] for path in comparisons]
+            if (
+                {row["model"] for row in locked} != set(decision["primary_models"])
+                or any(
+                    row["split"] != "circuit_confirmation" or row["behaviorSha256"] != lock
+                    for row in locked
+                )
+                or prep["split"] != "gg_discovery"
+                or prep["freezeSha256"] != lock
+            ):
+                raise ValueError(
+                    "comparative replay requires the two frozen pairwise confirmations"
+                )
+            return task, lock, prep_sha, None
         if (
             decision["dataset"] != DATASET
             or decision["selected"] != "n1"
@@ -85,11 +100,14 @@ def main():
     for name in ("config", "prepared", "behavior", "output"):
         p.add_argument(f"--{name}", required=True, type=Path)
     p.add_argument("--nomination", type=Path)
+    p.add_argument("--comparisons", nargs=2, type=Path, default=())
     p.add_argument("--limit-families", type=int)
     p.add_argument("--model", choices=MODEL_ORDER, required=True)
     args = p.parse_args()
     started = time.monotonic()
-    task, lock, prep_sha, plan = admit(args.behavior, args.prepared, args.nomination, args.model)
+    task, lock, prep_sha, plan = admit(
+        args.behavior, args.prepared, args.nomination, args.model, args.comparisons
+    )
     if plan is not None and args.limit_families is not None:
         raise ValueError("cannot partially open an independently frozen circuit cohort")
     rows = list(jsonl(args.prepared / "cohort.jsonl"))
