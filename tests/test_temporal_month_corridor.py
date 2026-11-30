@@ -56,3 +56,18 @@ def test_native_gemma_corridor_clean_recovery_and_restoration():
     assert not torch.allclose(live["value"][0], live["value"][2])
     assert not torch.equal(live["value"][2], restored["value"][2])
     assert torch.equal(live["value"][:, 0], live["value"][0, 0].expand(3, -1))
+
+
+def test_active_month_design_uses_only_late_month_pairs():
+    from aspd.multimodel.cli.trace_month_component import active_families
+
+    groups = list(active_families())
+    assert len(groups) == 32
+    late_pairs = [pair for _, _, pair, *_ in groups]
+    assert len({d.year for pair in late_pairs for d in pair}) == 32
+    assert all(a.month in range(9, 13) and b.month in range(9, 13) for a, b in late_pairs)
+    assert all(early.month <= 8 for _, _, _, _, _, early, _ in groups)
+    heldout_pairs = {
+        tuple(sorted(d.month for d in pair)) for _, split, pair, *_ in groups if split == "heldout"
+    }
+    assert len(heldout_pairs) == 6

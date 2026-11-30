@@ -92,3 +92,18 @@ flowchart LR
 ```
 
 This archived June witness has prompt ID `heldout/00/date/day_first/6` and source anchor `f3cb173f00621d4e4cb545248ccdebc2c11716c1777f22458815fb87309367e3`. The numerical Gate and Up weights are same-anchor local Taylor measurements at that anchor. Their targeted exact local tests are the initial new Gemma stage. The L15 Down/MID:7417 exploratory corridor response has independent evidence status. The fact that its numerical gate ID matches the L14 Gate input doesn't establish that they perform the same operation.
+
+## Late-year support shifts the functional test
+
+Archived MID:27 activation is concentrated in late-year months. September through December give 16/16 active date prompts in both formats. August gives 4/4 in day-first and 2/4 in ISO. January through July give 3/28 in day-first and 0/28 in ISO. The four strongest retained natural MID:27 snippets covered October and November in the separate natural validation extraction. The archived controlled runs and the independent natural snippets support a narrower category hypothesis. They also leave room for a flexible learned template covering those dates.
+
+The archived B donor pair has both months naturally active in only one day-first family and no ISO family. Removing a late-year component could therefore move a late-month readout toward an early foil without distinguishing two late identities. The balanced fresh pilot is still useful for local Gate and Up edge checks and the support pattern. Its 24 held-out families remain reserved. The more diagnostic cohort holds MID:27 support fixed where observed and compares all six September–December pairs. A separate early-month condition tests the support boundary. Each family also inserts the identical written or numerical expression into a code-labeled context at the same tested native token indices. The preparation checks identical native month-span token IDs and indices independently in all three models.
+
+The active-cohort seed is 918348. There are eight new discovery families and 24 disjoint confirmation families. Its case IDs and natural background pools differ from the balanced cohort. The original numerical-day, short code, paraphrase and changed-day/year controls remain. The initial experiment asks whether the active Down coefficient influences the particular late-year donor's message, or whether switching the visible context or removing the same component explains its effect. A rank-one component can modulate a fixed write direction. Multiple output interpretations may still depend on the recipient state or on additional components.
+
+```bash
+python -m aspd.multimodel.cli.trace_month_component prepare \
+  --cohort active --config "$CONFIG" --output ../experiment-b-month-component-v2-active-prepared
+```
+
+The targeted native B pilot uses a single Slurm allocation for SmolLM2 and Granite, with separate sequential processes and output seals. It changes the upstream state before the nominated operation and preserves the already-established recipient Q/K routing when carrying the late measured V difference to the query. The existing direct receiver evaluation establishes content transport. This new source restoration asks which preceding native operation contributes to that content under the declared boundary.

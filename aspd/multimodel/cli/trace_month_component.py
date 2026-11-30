@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import calendar
 import gzip
 import hashlib
 import json
@@ -11,6 +12,7 @@ import resource
 import time
 from collections import defaultdict
 from datetime import date
+from itertools import combinations
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -39,12 +41,14 @@ from aspd.multimodel.posthoc.v31_backend import V31CheckpointBackend
 from aspd.multimodel.v3.induction import merge_task_and_background, task_pool_from_verified
 from aspd.multimodel.v3.negation import pack_groups
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
+from aspd.multimodel.v3.temporal_format import format_date
 from aspd.multimodel.v3.temporal_internal_edges import MLPMessage, gated_mlp_readout
 from aspd.multimodel.v3.temporal_month_corridor import trace_month_corridor
 from aspd.multimodel.v3.temporal_receiver_paths import replay_receiver_layer
 
 DATASET = "temporal-experiment-b-month-component-v1"
 SEED = 918347
+ACTIVE_SEED = 918348
 MODEL = "gemma"
 MATRICES = {part: MatrixId(MODEL, 14, f"mlp_{part}") for part in ("gate", "up", "down")}
 TARGETS = {"gate": 7417, "up": 27, "down": 27}
@@ -101,12 +105,108 @@ def families():
             )
 
 
+def active_families():
+    rng = random.Random(ACTIVE_SEED)
+    pairs = list(combinations(range(9, 13), 2))
+    templates = {
+        "discovery": (
+            ("The ledger shows the ", "Report the date's month.", "The entry shows the ", "record"),
+            ("The form lists the ", "Name the month in the date.", "The page lists the ", "entry"),
+        ),
+        "heldout": (
+            (
+                "The permit displays the ",
+                "Which month appears in the date?",
+                "The permit prints the ",
+                "label",
+            ),
+            (
+                "This card marks the ",
+                "Give the stated date's month.",
+                "The card records the ",
+                "slot",
+            ),
+            (
+                "The label shows the ",
+                "Specify the month of the date.",
+                "The note marks the ",
+                "line",
+            ),
+            (
+                "The document gives the ",
+                "Identify the stated month.",
+                "This sheet shows the ",
+                "item",
+            ),
+        ),
+    }
+    for split, count, lo, hi in (
+        ("discovery", N_DISCOVERY, 1962, 1999),
+        ("heldout", N_CONFIRMATION, 2151, 2190),
+    ):
+        for i, year in enumerate(rng.sample(range(lo, hi), count)):
+            a, b = pairs[i % len(pairs)]
+            if (i // len(pairs)) % 2:
+                a, b = b, a
+            day = rng.randrange(13, 29)
+            lead, query, alt, noun = templates[split][i % len(templates[split])]
+            yield (
+                f"month-component-active/{split}/{i:02d}",
+                split,
+                (date(year, a, day), date(year, b, day)),
+                (lead + "date: ", query, alt + "date: "),
+                lead + "code: ",
+                date(year, 1 + i % 8, day),
+                noun,
+            )
+
+
+def active_controls(group, split, pair, styles, code, earlier):
+    for fmt in FORMATS:
+        for d, foil in ((pair[0], pair[1]), (pair[1], pair[0])):
+            target = calendar.month_name[d.month] if fmt == "day_first" else f"{d.month:02d}"
+            yield family_record(
+                group,
+                split,
+                "role_code",
+                fmt,
+                d.month,
+                foil.month,
+                code,
+                format_date(d, fmt),
+                target,
+                styles[1],
+                "text",
+            )
+        target = (
+            calendar.month_name[earlier.month] if fmt == "day_first" else f"{earlier.month:02d}"
+        )
+        yield family_record(
+            group,
+            split,
+            "early_month",
+            fmt,
+            earlier.month,
+            pair[0].month,
+            styles[0],
+            format_date(earlier, fmt),
+            target,
+            styles[1],
+            "text",
+        )
+
+
 def prepare(args, reference):
     registry, tokenizers = load_tokenizer_contract(reference)
     rows = defaultdict(list)
-    for group, split, pair, styles in families():
+    source = active_families() if args.cohort == "active" else families()
+    for group, split, pair, styles, *extras in source:
         for row in render(group, split, pair, *styles):
             rows[split].append(encode(row, tokenizers))
+        if extras:
+            code, early, _ = extras
+            controls = active_controls(group, split, pair, styles, code, early)
+            rows[split].extend(encode(row, tokenizers) for row in controls)
         for d, foil in (pair, pair[::-1]):
             if d.month != 3:
                 continue
@@ -125,6 +225,21 @@ def prepare(args, reference):
             )
             rows[split].append(encode(row, tokenizers))
     budget = reference["batch_topk"]["task_anchor_budget_per_pool"]
+    if args.cohort == "active":
+        for split, records in rows.items():
+            ix = Cases(records)
+            for row in ix:
+                if row["role"] != "role_code":
+                    continue
+                ref = ix.condition[row["group"], row["format"], "date", row["label"]]
+                for model in tokenizers:
+                    a, b = ref["models"][model], row["models"][model]
+                    if a["source"] != b["source"] or [a["ids"][i] for i in a["source"]] != [
+                        b["ids"][i] for i in b["source"]
+                    ]:
+                        raise ValueError(
+                            f"role code shifts the native month cue at {split}/{row['id']}/{model}"
+                        )
     pools = {
         split: len(pack_task_cases(records, tokenizers, budget)) for split, records in rows.items()
     }
@@ -137,7 +252,8 @@ def prepare(args, reference):
         args.output,
         {
             "dataset": DATASET,
-            "seed": SEED,
+            "seed": ACTIVE_SEED if args.cohort == "active" else SEED,
+            "cohort": args.cohort,
             "checkpointSha256": reference["checkpoint_manifest_sha256"],
             "model_revisions": {k: registry[k].revision for k in registry},
             "tokenizer_revisions": {k: registry[k].tokenizer_revision for k in registry},
@@ -181,7 +297,8 @@ def load_support(backend, args, prep, rows, tokenizers, budget):
     if prep["task_budget"] != budget or len(packed) != prep["task_pool_count"][args.split]:
         raise ValueError("runtime batching differs from the sealed task preparation")
     processed = {}
-    next_pool = 512 if args.split == "discovery" else 528
+    active = prep.get("cohort") == "active"
+    next_pool = (516 if active else 512) if args.split == "discovery" else (544 if active else 528)
     if len(packed) > 16:
         raise ValueError("the split exceeds its allocated background ids")
     for offset, group in enumerate(packed):
@@ -355,7 +472,7 @@ def compare_coefficient(cases, baseline, profiles, target):
             "role": role,
         }
 
-    return {
+    matched = {
         "month_same_format": contrast("date", f, ("date", b), ("date", a)),
         "month_cross_format": contrast("date", g, ("date", b), ("date", a)),
         "same_month_paraphrase": contrast("same", f, ("same", a), ("date", a)),
@@ -363,6 +480,10 @@ def compare_coefficient(cases, baseline, profiles, target):
         "product_code": contrast("code", f, ("code", b), ("code", a)),
         "numeric_day": contrast("day_number", "iso", ("day_number", b), ("day_number", a)),
     }
+    if (group, f, "role_code", a) in cases.condition:
+        matched["same_surface_role"] = contrast("role_code", f, ("role_code", a), ("date", a))
+        matched["role_code_changed"] = contrast("role_code", f, ("role_code", b), ("role_code", a))
+    return matched
 
 
 def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites, device, support):
@@ -606,7 +727,15 @@ def run(args, reference):
         if previous is None:
             selected = choose_controls([(r, profiles[r["id"]]) for r in cases], peers)
         for row in cases:
-            if row["role"] not in ("date", "field", "code", "day_number", "verb_title"):
+            if row["role"] not in (
+                "date",
+                "field",
+                "code",
+                "day_number",
+                "verb_title",
+                "role_code",
+                "early_month",
+            ):
                 continue
             ident = row["id"]
             io, messages = local_data[ident]
@@ -686,6 +815,7 @@ def main():
     p.add_argument("--prepared", type=Path)
     p.add_argument("--background", type=Path)
     p.add_argument("--plan", type=Path)
+    p.add_argument("--cohort", choices=("balanced", "active"), default="balanced")
     p.add_argument("--split", choices=("discovery", "heldout"), default="discovery")
     args = p.parse_args()
     _, reference = read_contract(args.config)
