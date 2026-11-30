@@ -1,0 +1,46 @@
+{
+  "anchors": {
+    "discovery": {
+      "date_completion": 178,
+      "month_end": 178,
+      "query": 178
+    },
+    "heldout": {
+      "date_completion": 532,
+      "month_end": 532,
+      "query": 532
+    }
+  },
+  "arms": [
+    "identity",
+    "within_same",
+    "cross_same",
+    "within_changed",
+    "cross_changed",
+    "field",
+    "lexical_or_numeric",
+    "day_number",
+    "matched_norm"
+  ],
+  "groups": {
+    "discovery": 8,
+    "heldout": 24
+  },
+  "head": {
+    "gemma": [
+      22,
+      1
+    ],
+    "granite": [
+      33,
+      27
+    ],
+    "smol": [
+      21,
+      2
+    ]
+  },
+  "min_families": 20,
+  "min_fraction": 0.1,
+  "seed": 737019
+}

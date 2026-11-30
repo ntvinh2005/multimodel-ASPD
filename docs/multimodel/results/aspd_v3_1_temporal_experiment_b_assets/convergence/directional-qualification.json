@@ -1,0 +1,1559 @@
+[
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.3932940417274836,
+        0.42642457554754887
+      ],
+      "mean": 0.40923365857182786,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9922093763021408,
+        1.0786899294996983
+      ],
+      "mean": 1.034601446823193,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.1291952325651929,
+        0.17506338881914488
+      ],
+      "mean": 0.1525112148169968,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.6387944130451257,
+        0.8285795370422061
+      ],
+      "mean": 0.730100554391122,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.15054062698902138,
+        0.18157758269539825
+      ],
+      "mean": 0.1651291189481318,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        1.0003739166459051,
+        1.0817046832971065
+      ],
+      "mean": 1.0395324240551655,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.7669386827863062,
+        0.8570689094088991
+      ],
+      "mean": 0.8132930023794115,
+      "n": 24
+    },
+    "source_layer": 15
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9758137360231921,
+        1.065317724274421
+      ],
+      "mean": 1.0207238541509762,
+      "n": 24
+    },
+    "source_layer": 15
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.31319798379211966,
+        0.3754905938680062
+      ],
+      "mean": 0.34268971874482573,
+      "n": 24
+    },
+    "source_layer": 15
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.49290859709146495,
+        0.6595856230997278
+      ],
+      "mean": 0.5698573146918847,
+      "n": 24
+    },
+    "source_layer": 15
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.37978504640997424,
+        0.4461760399288071
+      ],
+      "mean": 0.41292185503427553,
+      "n": 24
+    },
+    "source_layer": 15
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9404304212840218,
+        1.0236158604891754
+      ],
+      "mean": 0.9823788253214717,
+      "n": 24
+    },
+    "source_layer": 15
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9096916240457438,
+        0.9821096148029279
+      ],
+      "mean": 0.9488542229780638,
+      "n": 24
+    },
+    "source_layer": 19
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.891860552404459,
+        0.9677735758943388
+      ],
+      "mean": 0.9284739170894989,
+      "n": 24
+    },
+    "source_layer": 19
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.2896026510215002,
+        0.36147779964791593
+      ],
+      "mean": 0.32372651179630396,
+      "n": 24
+    },
+    "source_layer": 19
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.4080227516483311,
+        0.5764821430649371
+      ],
+      "mean": 0.4825968239280003,
+      "n": 24
+    },
+    "source_layer": 19
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.46328984851909316,
+        0.5052890007925113
+      ],
+      "mean": 0.48564167563167776,
+      "n": 24
+    },
+    "source_layer": 19
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.851511692701794,
+        0.922505980782285
+      ],
+      "mean": 0.8857582083495218,
+      "n": 24
+    },
+    "source_layer": 19
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.8521052164965832,
+        0.9373689341602168
+      ],
+      "mean": 0.8975858734827051,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9026489701084227,
+        0.9974031830907999
+      ],
+      "mean": 0.9466806820702504,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.34591741392395364,
+        0.4568237596992498
+      ],
+      "mean": 0.40170726447055244,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.42515494048411584,
+        0.613580066970677
+      ],
+      "mean": 0.5093360806028047,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.43818143555136363,
+        0.4880173878954401
+      ],
+      "mean": 0.4644304950969727,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9026489859730503,
+        0.9974032098224457
+      ],
+      "mean": 0.9466806964357435,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "message",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.9369284334727476,
+        1.0132978441572138
+      ],
+      "mean": 0.9775459710919305,
+      "n": 24
+    },
+    "source_layer": 22
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "message",
+    "model": "gemma",
+    "restore_last": {
+      "ci95": [
+        0.8550700677551704,
+        0.9223731076363672
+      ],
+      "mean": 0.8868171602680088,
+      "n": 24
+    },
+    "source_layer": 22
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.41524928050000964,
+        0.49056108156467654
+      ],
+      "mean": 0.450999883970459,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.4124342714583917,
+        0.6533961345268579
+      ],
+      "mean": 0.528053476948022,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: signed effect or support",
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.07506659054282541,
+        0.13424258164538666
+      ],
+      "mean": 0.10273781077629014,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: within-format reference",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.18412977199164865,
+        0.4361818793290867
+      ],
+      "mean": 0.298770502586754,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.11886226191417819,
+        0.16869298652545922
+      ],
+      "mean": 0.14301045369658108,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: day_number",
+      "mlp_fraction: day_number"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.4382323183944103,
+        0.6616993138610914
+      ],
+      "mean": 0.5450961778205892,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7441037381022156,
+        0.8349686869712185
+      ],
+      "mean": 0.7905823931310083,
+      "n": 24
+    },
+    "source_layer": 16
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7363030736298516,
+        0.8436142595899653
+      ],
+      "mean": 0.7879156792933708,
+      "n": 24
+    },
+    "source_layer": 16
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.22504618701807308,
+        0.3197649885637874
+      ],
+      "mean": 0.2710882569682329,
+      "n": 24
+    },
+    "source_layer": 16
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.29801424827676454,
+        0.4759094421404818
+      ],
+      "mean": 0.3821518742474829,
+      "n": 24
+    },
+    "source_layer": 16
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.35690482070974633,
+        0.4209737706979139
+      ],
+      "mean": 0.39021427577022055,
+      "n": 24
+    },
+    "source_layer": 16
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7386573982502898,
+        0.8463007614048045
+      ],
+      "mean": 0.7903152343807521,
+      "n": 24
+    },
+    "source_layer": 16
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7555787997732445,
+        0.8340165209584439
+      ],
+      "mean": 0.7964633322763817,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7298159939873824,
+        0.8345977042323288
+      ],
+      "mean": 0.7808922819322953,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.22780240893648512,
+        0.32361969081436304
+      ],
+      "mean": 0.27316017984871926,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.2801614795902651,
+        0.4534290952820811
+      ],
+      "mean": 0.36139866778018587,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.368962849024806,
+        0.4234403132877074
+      ],
+      "mean": 0.39683644885222713,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.725893300001177,
+        0.8308116414459213
+      ],
+      "mean": 0.7767099543848581,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7234847740739906,
+        0.8019465555536814
+      ],
+      "mean": 0.761703015078139,
+      "n": 24
+    },
+    "source_layer": 20
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7363469763220032,
+        0.8415178119268785
+      ],
+      "mean": 0.7863542886408444,
+      "n": 24
+    },
+    "source_layer": 20
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.2228944261401438,
+        0.3079177378482508
+      ],
+      "mean": 0.2635058994787584,
+      "n": 24
+    },
+    "source_layer": 20
+  },
+  {
+    "failed": [
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.25275273663992714,
+        0.42428306810261346
+      ],
+      "mean": 0.3300590451518827,
+      "n": 24
+    },
+    "source_layer": 20
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.3714654782625939,
+        0.41425865790330807
+      ],
+      "mean": 0.3931022274906506,
+      "n": 24
+    },
+    "source_layer": 20
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.7363469664583906,
+        0.8415178141444645
+      ],
+      "mean": 0.78635428498134,
+      "n": 24
+    },
+    "source_layer": 20
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "message",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.8068431130963172,
+        0.8929245745954363
+      ],
+      "mean": 0.849564260412678,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "message",
+    "model": "smol",
+    "restore_last": {
+      "ci95": [
+        0.6802588209245702,
+        0.776490975566026
+      ],
+      "mean": 0.727042933085949,
+      "n": 24
+    },
+    "source_layer": 21
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.7550913232260034,
+        0.8487929390058683
+      ],
+      "mean": 0.802057917395753,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.8178194681444483,
+        0.9096073874732784
+      ],
+      "mean": 0.8637986158640341,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: signed effect or support",
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: signed effect or support",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.09962457181241319,
+        0.17108979117545028
+      ],
+      "mean": 0.1330127127506904,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: within-format reference",
+      "mlp_fraction: within-format reference"
+    ],
+    "format": "iso",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.3261231792822501,
+        0.5687200156403318
+      ],
+      "mean": 0.43893788223878216,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "message_fraction: day_number",
+      "mlp_fraction: lexical_or_numeric",
+      "mlp_fraction: day_number"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.3475095925633944,
+        0.475438306874167
+      ],
+      "mean": 0.4089746160285513,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.8189654530108235,
+        0.9064662840679778
+      ],
+      "mean": 0.8618294761662976,
+      "n": 24
+    },
+    "source_layer": 0
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9017389521415452,
+        0.922066268788428
+      ],
+      "mean": 0.9121008962378623,
+      "n": 24
+    },
+    "source_layer": 10
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9131557492804712,
+        0.9570792000945109
+      ],
+      "mean": 0.935096694301251,
+      "n": 24
+    },
+    "source_layer": 10
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.2088846580499704,
+        0.3004266695087792
+      ],
+      "mean": 0.25253469828323877,
+      "n": 24
+    },
+    "source_layer": 10
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.35633863517700265,
+        0.5393118552991168
+      ],
+      "mean": 0.440789075666431,
+      "n": 24
+    },
+    "source_layer": 10
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.4431373139628572,
+        0.5119285962961072
+      ],
+      "mean": 0.47803193233986735,
+      "n": 24
+    },
+    "source_layer": 10
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9066151919289449,
+        0.9480756608443667
+      ],
+      "mean": 0.9269162126160563,
+      "n": 24
+    },
+    "source_layer": 10
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9131196160434449,
+        0.9372460804858105
+      ],
+      "mean": 0.9245937225273467,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9325357308657228,
+        0.9703550596763364
+      ],
+      "mean": 0.9508782152425521,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.1919671121454254,
+        0.26293397045257555
+      ],
+      "mean": 0.22718018893203437,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.37659110298603177,
+        0.5584845554909927
+      ],
+      "mean": 0.46056982958378706,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.40124031396255344,
+        0.46810347729063656
+      ],
+      "mean": 0.4343524529065029,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9182624396133764,
+        0.9589204203764805
+      ],
+      "mean": 0.9381258379898495,
+      "n": 24
+    },
+    "source_layer": 17
+  },
+  {
+    "failed": [],
+    "format": "day_first",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.948500329236649,
+        1.0320002759833655
+      ],
+      "mean": 0.9921876200286536,
+      "n": 24
+    },
+    "source_layer": 32
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "last",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.8401558255399506,
+        0.9144537983783886
+      ],
+      "mean": 0.8750928304122393,
+      "n": 24
+    },
+    "source_layer": 32
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.2822198681446429,
+        0.3717289830538181
+      ],
+      "mean": 0.3262705068888245,
+      "n": 24
+    },
+    "source_layer": 32
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "semantic4",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.36250360895620043,
+        0.5299745584698871
+      ],
+      "mean": 0.43650192498411444,
+      "n": 24
+    },
+    "source_layer": 32
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.5053583396509833,
+        0.5530839145035988
+      ],
+      "mean": 0.529142589332645,
+      "n": 24
+    },
+    "source_layer": 32
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "span",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.8401558153924291,
+        0.9144537930489246
+      ],
+      "mean": 0.875092821862539,
+      "n": 24
+    },
+    "source_layer": 32
+  },
+  {
+    "failed": [
+      "message_fraction: lexical_or_numeric",
+      "mlp_fraction: lexical_or_numeric"
+    ],
+    "format": "day_first",
+    "meets_directional_rule": false,
+    "message_above_floor_fraction": 1.0,
+    "mode": "message",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.9296955439088276,
+        1.022160798062382
+      ],
+      "mean": 0.9768166905211211,
+      "n": 24
+    },
+    "source_layer": 33
+  },
+  {
+    "failed": [],
+    "format": "iso",
+    "meets_directional_rule": true,
+    "message_above_floor_fraction": 1.0,
+    "mode": "message",
+    "model": "granite",
+    "restore_last": {
+      "ci95": [
+        0.8838498952516187,
+        0.9706702865675156
+      ],
+      "mean": 0.9244669918929761,
+      "n": 24
+    },
+    "source_layer": 33
+  }
+]

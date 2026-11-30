@@ -1,0 +1,12182 @@
+[
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_L0",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_L0",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_last_pre_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_last_pre_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.6875,
+        0.9375
+      ],
+      "mean": 0.8125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "v_input",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "v_input",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "value",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "value",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.65625
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "message",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.59375
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "message",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.6875,
+        0.9375
+      ],
+      "mean": 0.8125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "query_after_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.59375
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.40625,
+        0.71875
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "query_after_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.65625
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.40625,
+        0.71875
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.78125
+      ],
+      "mean": 0.65625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "mlp_write",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.78125
+      ],
+      "mean": 0.65625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.34375,
+        0.5
+      ],
+      "mean": 0.4375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "mlp_write",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.78125
+      ],
+      "mean": 0.65625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "gemma",
+    "pair_ranking": {
+      "ci95": [
+        0.40625,
+        0.71875
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_L0",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.53125,
+        0.75
+      ],
+      "mean": 0.625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.6875,
+        0.9375
+      ],
+      "mean": 0.8125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_L0",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_last_pre_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_last_pre_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.65625,
+        0.90625
+      ],
+      "mean": 0.78125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "v_input",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.78125,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "v_input",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.6875,
+        0.9375
+      ],
+      "mean": 0.8125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.65625,
+        0.90625
+      ],
+      "mean": 0.78125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "value",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "value",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "message",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.53125,
+        0.75
+      ],
+      "mean": 0.625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "message",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.65625
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "query_after_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.65625
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.46875,
+        0.78125
+      ],
+      "mean": 0.625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "query_after_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.65625
+      ],
+      "mean": 0.5625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.6875
+      ],
+      "mean": 0.59375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "mlp_write",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "mlp_write",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.53125,
+        0.75
+      ],
+      "mean": 0.625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "smol",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.6875
+      ],
+      "mean": 0.59375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_L0",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.625,
+        0.875
+      ],
+      "mean": 0.75,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_L0",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_L0",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_last_pre_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "source_last_pre_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "source_last_pre_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "v_input",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "v_input",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "v_input",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "value",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.96875
+      ],
+      "mean": 0.875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "value",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "value",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.71875,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "message",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.53125,
+        0.71875
+      ],
+      "mean": 0.625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.65625,
+        0.90625
+      ],
+      "mean": 0.78125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "message",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.65625,
+        0.90625
+      ],
+      "mean": 0.78125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "message",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "mean": 0.5,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "query_after_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.65625,
+        0.90625
+      ],
+      "mean": 0.78125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.40625,
+        0.5
+      ],
+      "mean": 0.46875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.78125
+      ],
+      "mean": 0.625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.59375,
+        0.84375
+      ],
+      "mean": 0.71875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "query_after_head",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.59296875,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.59375
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.78125
+      ],
+      "mean": 0.65625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "query_after_head",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.6875
+      ],
+      "mean": 0.59375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.90625,
+        1.0
+      ],
+      "mean": 0.96875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "mlp_write",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.59375
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.59375
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "day_first",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5,
+        0.59375
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.84375,
+        1.0
+      ],
+      "mean": 0.9375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 4,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "mean": 0.5,
+      "n": 2
+    },
+    "scored": 2,
+    "site": "mlp_write",
+    "test_context": "verb",
+    "test_format": "day_first",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "mean": 0.90625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "date",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.8125
+      ],
+      "mean": 0.6875,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "numeric_answer",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.75,
+        0.9375
+      ],
+      "mean": 0.84375,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "field",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.4375,
+        0.65625
+      ],
+      "mean": 0.53125,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "code",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  },
+  {
+    "available": 48,
+    "model": "granite",
+    "pair_ranking": {
+      "ci95": [
+        0.5625,
+        0.78125
+      ],
+      "mean": 0.65625,
+      "n": 16
+    },
+    "scored": 32,
+    "site": "mlp_write",
+    "test_context": "day_number",
+    "test_format": "iso",
+    "train_format": "iso",
+    "trained_months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12
+    ]
+  }
+]

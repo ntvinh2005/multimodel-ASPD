@@ -1,0 +1,87 @@
+{
+  "discovery_matched_role_candidates": [
+    "gemma.L14.mlp_down/27",
+    "gemma.L15.v/8123",
+    "granite.L16.k/1430",
+    "granite.L23.v/4616",
+    "smol.L09.q/8123",
+    "smol.L10.q/8123"
+  ],
+  "distance": [
+    [
+      0.0,
+      0.0535210825378028
+    ],
+    [
+      0.0535210825378028,
+      0.0
+    ]
+  ],
+  "independent_nonzero_groups": {
+    "gemma.L14.mlp_down/27": {
+      "confirmation": 24,
+      "discovery": 8
+    },
+    "gemma.L15.v/8123": {
+      "confirmation": 19,
+      "discovery": 5
+    },
+    "granite.L16.k/1430": {
+      "confirmation": 4,
+      "discovery": 4
+    },
+    "granite.L17.mlp_down/5920": {
+      "confirmation": 17,
+      "discovery": 6
+    },
+    "granite.L20.v/4616": {
+      "confirmation": 24,
+      "discovery": 8
+    },
+    "granite.L23.v/4616": {
+      "confirmation": 24,
+      "discovery": 8
+    },
+    "smol.L08.k/1430": {
+      "confirmation": 4,
+      "discovery": 4
+    },
+    "smol.L09.k/1430": {
+      "confirmation": 4,
+      "discovery": 4
+    },
+    "smol.L09.q/8123": {
+      "confirmation": 19,
+      "discovery": 5
+    },
+    "smol.L10.q/8123": {
+      "confirmation": 19,
+      "discovery": 5
+    }
+  },
+  "interpretation": "Distance and contribution support are exploratory even if a cluster meets coverage.",
+  "mean_heldout_count": 24.0,
+  "meets_catalog_coverage": true,
+  "order": [
+    "gemma.L14.mlp_down/27",
+    "granite.L23.v/4616"
+  ],
+  "pilot_partition": [
+    {
+      "components": [
+        "gemma.L14.mlp_down/27"
+      ],
+      "confirmation_diameter": 0.0,
+      "discovery_diameter": 0.0
+    },
+    {
+      "components": [
+        "granite.L23.v/4616"
+      ],
+      "confirmation_diameter": 0.0,
+      "discovery_diameter": 0.0
+    }
+  ],
+  "support": 8,
+  "threshold": 0.012002102680746701
+}

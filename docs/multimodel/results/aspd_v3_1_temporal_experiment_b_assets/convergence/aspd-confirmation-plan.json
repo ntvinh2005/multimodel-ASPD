@@ -1,0 +1,110 @@
+[
+  {
+    "active_discovery_groups": 4,
+    "control": "gemma.L15.v/4616",
+    "format": "day_first",
+    "id": "gemma.L15.v/8123",
+    "joint_discovery_groups": 4,
+    "model": "gemma",
+    "observational_effect": 0.11606076776745977
+  },
+  {
+    "active_discovery_groups": 7,
+    "control": "gemma.L14.mlp_down/774",
+    "format": "day_first",
+    "id": "gemma.L14.mlp_down/27",
+    "joint_discovery_groups": 7,
+    "model": "gemma",
+    "observational_effect": 0.11418757694450184
+  },
+  {
+    "active_discovery_groups": 5,
+    "control": "gemma.L15.v/6981",
+    "format": "iso",
+    "id": "gemma.L15.v/8123",
+    "joint_discovery_groups": 5,
+    "model": "gemma",
+    "observational_effect": 0.3540370528531952
+  },
+  {
+    "active_discovery_groups": 6,
+    "control": "gemma.L14.mlp_down/5223",
+    "format": "iso",
+    "id": "gemma.L14.mlp_down/27",
+    "joint_discovery_groups": 6,
+    "model": "gemma",
+    "observational_effect": 0.34040993586237245
+  },
+  {
+    "active_discovery_groups": 4,
+    "control": "smol.L10.q/4616",
+    "format": "day_first",
+    "id": "smol.L10.q/8123",
+    "joint_discovery_groups": 4,
+    "model": "smol",
+    "observational_effect": 0.09684853072139904
+  },
+  {
+    "active_discovery_groups": 4,
+    "control": "smol.L09.q/4616",
+    "format": "day_first",
+    "id": "smol.L09.q/8123",
+    "joint_discovery_groups": 4,
+    "model": "smol",
+    "observational_effect": 0.08116740072806214
+  },
+  {
+    "active_discovery_groups": 4,
+    "control": "smol.L09.k/6981",
+    "format": "iso",
+    "id": "smol.L09.k/1430",
+    "joint_discovery_groups": 4,
+    "model": "smol",
+    "observational_effect": 0.1571383567579719
+  },
+  {
+    "active_discovery_groups": 4,
+    "control": null,
+    "format": "iso",
+    "id": "smol.L08.k/1430",
+    "joint_discovery_groups": 0,
+    "model": "smol",
+    "observational_effect": 0.12749910793388314
+  },
+  {
+    "active_discovery_groups": 4,
+    "control": "granite.L16.k/3768",
+    "format": "day_first",
+    "id": "granite.L16.k/1430",
+    "joint_discovery_groups": 4,
+    "model": "granite",
+    "observational_effect": 0.06511216910693864
+  },
+  {
+    "active_discovery_groups": 5,
+    "control": null,
+    "format": "day_first",
+    "id": "granite.L17.mlp_down/5920",
+    "joint_discovery_groups": 0,
+    "model": "granite",
+    "observational_effect": 0.056082324547533154
+  },
+  {
+    "active_discovery_groups": 6,
+    "control": "granite.L20.v/314",
+    "format": "iso",
+    "id": "granite.L20.v/4616",
+    "joint_discovery_groups": 4,
+    "model": "granite",
+    "observational_effect": 0.1281132559787665
+  },
+  {
+    "active_discovery_groups": 6,
+    "control": "granite.L23.v/314",
+    "format": "iso",
+    "id": "granite.L23.v/4616",
+    "joint_discovery_groups": 4,
+    "model": "granite",
+    "observational_effect": 0.11171536028285933
+  }
+]
