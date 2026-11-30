@@ -29,14 +29,16 @@ SITES = {"gemma": (0, 16, 4), "granite": (2, 22, None)}
 FEATURE = 1529
 
 
-def read_factor_matrices(checkpoint, owner, model, layer):
+def read_factor_matrices(checkpoint, owner, model, layer, matrix="v", indices=None):
     root = checkpoint / f"rank-{owner:05d}" / "dcp"
-    prefix = f"model.matrix_bank.components.{model}__dot__L{layer:02d}__dot__v."
+    prefix = f"model.matrix_bank.components.{model}__dot__L{layer:02d}__dot__{matrix}."
     keys = [prefix + label for label in ("U", "V")]
     metadata = dcp.FileSystemReader(root).read_metadata().state_dict_metadata
     state = {k: torch.empty(metadata[k].size, dtype=metadata[k].properties.dtype) for k in keys}
     dcp.load(state, checkpoint_id=root, no_dist=True)
-    return tuple(state[k].cuda() for k in keys)
+    if indices is None:
+        return tuple(state[k].cuda() for k in keys)
+    return tuple({i: state[k][i].cuda() for i in indices} for k in keys)
 
 
 def fixed_route_message(weights, coefficient, write):
