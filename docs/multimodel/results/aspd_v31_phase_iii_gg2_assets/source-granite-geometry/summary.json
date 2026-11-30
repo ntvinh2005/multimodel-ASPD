@@ -1,0 +1,19 @@
+{
+  "A_to_V": {
+    "ci95": [
+      -0.0761195733755206,
+      -0.06973761702732495
+    ],
+    "mean": -0.07281213657309611,
+    "n": 12
+  },
+  "A_to_V_resolved": 24,
+  "V_restored": true,
+  "scope": "live native intermediate layers for Down-to-V; staged fixed-routing V-only message for V-to-O",
+  "targets": [
+    6850,
+    3821,
+    5141
+  ],
+  "tested": 24
+}

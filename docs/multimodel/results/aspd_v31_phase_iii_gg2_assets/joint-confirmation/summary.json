@@ -1,0 +1,27 @@
+{
+  "model_order": [
+    "gemma",
+    "smol",
+    "granite"
+  ],
+  "named_active_month_anchors": {
+    "gemma.L14.mlp_down/1383": 84,
+    "gemma.L14.mlp_down/27": 80,
+    "gemma.L14.mlp_down/50": 48,
+    "gemma.L14.mlp_gate/7417": 96,
+    "gemma.L14.mlp_up/27": 80,
+    "gemma.L15.mlp_down/7417": 96,
+    "gemma.L15.mlp_gate/1117": 192,
+    "gemma.L16.v/1529": 96,
+    "granite.L20.mlp_down/7417": 96,
+    "granite.L20.mlp_gate/1117": 192,
+    "granite.L22.v/1529": 96,
+    "granite.L23.v/4616": 64,
+    "smol.L08.mlp_down/7417": 96,
+    "smol.L08.mlp_up/1117": 192,
+    "smol.L10.k/1529": 96
+  },
+  "pools": 3,
+  "profile_anchors": 768,
+  "unit": "abs(e)*norm(u)/archive sigma, with clean binary support"
+}

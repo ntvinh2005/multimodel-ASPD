@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "summary.json": "13765b31ffdbc98a05a07efa914ebbe036352eb3a5c375f2b4ecf7e0829e4059"
+  },
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "freezeSha256": "f8ab0e25420b367183ccceda2610feb04437e4f1ff8c8cba4f3b5a38bf898f11",
+  "mode": "confirmation-adjudication",
+  "source": {
+    "created_utc": "2026-11-30T09:27:20.319681+00:00",
+    "cuda": "12.8",
+    "git_sha": "9b2236b945d8158055c425882574913b591e4c55",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70"
+}

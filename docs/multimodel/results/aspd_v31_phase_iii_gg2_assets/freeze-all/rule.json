@@ -1,0 +1,15 @@
+{
+  "confirmation": {
+    "min_independent_families": 12,
+    "minimum_resolved_fraction": 0.9,
+    "numerical_multiplier": 10,
+    "positive_paired_family_95ci_against_each_control": true,
+    "qualification": "physically isolated structural dependency; no semantic equivalence"
+  },
+  "discovery": {
+    "min_controlled_families": 4,
+    "minimum_resolved_fraction": 0.9,
+    "positive_paired_family_95ci_against_each_control": true,
+    "require_both_native_and_reference_nonzero_same_sign": true
+  }
+}

@@ -114,6 +114,70 @@ def export_graph(root, release):
                         "record_measurements": witness,
                     }
                 )
+        routing = root / f"q-{model}-confirmation"
+        if (routing / "COMPLETE").is_file():
+            summary = json.loads((routing / "summary.json").read_text())
+            shown = next(
+                r
+                for r in jsonl(routing / "records.jsonl")
+                if r["arm"] == f"top{len(summary['q_order'])}"
+            )
+            edges.append(
+                {
+                    "role": "partial routing group",
+                    "evidence": "E2 group",
+                    "confirmation": decision[model]["q"]["qualified"],
+                    "record": shown["record"],
+                    "head": shown["head"],
+                    "components": [
+                        {
+                            "layer": shown["layer"],
+                            "matrix": "q",
+                            "bank": "PRE",
+                            "index": f,
+                            "position": shown["query"],
+                            "anchor": shown["anchor"],
+                        }
+                        for f in summary["q_order"]
+                    ],
+                    "witness_active": shown["features"],
+                    "stats": decision[model]["q"],
+                    "units": "alternate minus selected attention mass",
+                }
+            )
+        parent = root / f"parent-{model}-discovery" / "records.jsonl"
+        if parent.is_file():
+            for row in list({r["source"]: r for r in jsonl(parent)}.values()):
+                layer_o, ident = row["source"].split(".o/")
+                edges.append(
+                    {
+                        "role": "entity message to routing group",
+                        "evidence": ["E3", "E4"],
+                        "confirmation": False,
+                        "record": row["record"],
+                        "source": {
+                            "layer": int(layer_o[1:]),
+                            "matrix": "o",
+                            "bank": "MID",
+                            "index": int(ident),
+                            "position": row["query"],
+                            "anchor": row["anchor"],
+                        },
+                        "receivers": [
+                            {
+                                "layer": int(row["receiver"].split(".")[0][1:]),
+                                "matrix": "q",
+                                "bank": "PRE",
+                                "index": f,
+                                "position": row["query"],
+                                "anchor": row["anchor"],
+                            }
+                            for f in row["q_active"]
+                        ],
+                        "boundary": "physical O write, live native intermediate blocks and Q group restoration",
+                        "record_measurements": row,
+                    }
+                )
         result[model] = edges
     match = json.loads((root / "semantic-ot" / "matching.json").read_text())
     write_json(
@@ -143,7 +207,7 @@ def main():
             path = src / name
             if name.endswith(".jsonl"):
                 with path.open("rb") as fin, (dst / f"{name}.gz").open("wb") as fout:
-                    with gzip.GzipFile(fileobj=fout, filename="", mtime=0) as gz:
+                    with gzip.GzipFile(fileobj=fout, filename="", mode="wb", mtime=0) as gz:
                         shutil.copyfileobj(fin, gz)
             else:
                 shutil.copyfile(path, dst / name)

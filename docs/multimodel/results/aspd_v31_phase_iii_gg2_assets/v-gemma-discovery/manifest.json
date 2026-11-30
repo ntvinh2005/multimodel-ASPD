@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "records.jsonl": "ae1fe29d05c8b8108e38b2342619360fe12151c1634ab2f9bb26705bd2b40733",
+    "summary.json": "8fdf3392f8cedb5dbc034835fb3a54a4cc5730bb60ce26beb487c4ff02071b74"
+  },
+  "cases": 24,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "freezeSha256": null,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "jointSha256": "803031e7c4772bb07f4a2d43ad98ba2b8cd19d434eea81a0cdf78ff20d20d75a",
+  "max_rss_kib": 5624392,
+  "mode": "v",
+  "model": "gemma",
+  "peak_gpu_reserved_bytes": 7019167744,
+  "preparedSha256": "57bc2f3626731fc94382a1d3c576c0d846f8178864097cfebd5df8f41819218c",
+  "seconds": 8.667918776161969,
+  "source": {
+    "created_utc": "2026-11-30T09:20:11.614206+00:00",
+    "cuda": "12.8",
+    "git_sha": "69cb26d795ac938fb14023528ae3e8a8d1c5edb2",
+    "git_tracked_changes": false,
+    "hostname": "c0800a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53496651",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_discovery",
+  "tf32": false
+}

@@ -1,0 +1,43 @@
+{
+  "artifacts": {
+    "rule.json": "30cfe146b87e55a98b89fec8f74322fc3bb89d8d5f9926126443503abe6784a9"
+  },
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "discovery": {
+    "gemma:q": "d3a494230c2441c775929d8a473e94aa4ac8d3d0c80cf6f12c417a2ae8ba2132",
+    "gemma:v": "70c55195d16eaaa22651ad0c1753e408828fb0d368edcc9a9c5f72bddef0764e",
+    "granite:v": "64c30c15054ee1abc105996f71b0d8a8bd7f56d221caaa70b3e04c9fe99d50b3"
+  },
+  "preparedSha256": "9f1e88c1e8c8bb50763c4a5702ce3f7334b6ef4f1b594eea354e66492cf913e1",
+  "source": {
+    "created_utc": "2026-11-30T09:24:11.199875+00:00",
+    "cuda": "12.8",
+    "git_sha": "9b2236b945d8158055c425882574913b591e4c55",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg2_freeze",
+  "targets": {
+    "gemma": {
+      "q": [
+        4312,
+        4461
+      ],
+      "v": [
+        5801,
+        5811,
+        1261
+      ]
+    },
+    "granite": {
+      "q": [],
+      "v": [
+        3821
+      ]
+    }
+  }
+}
