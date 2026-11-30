@@ -60,8 +60,8 @@ def expression(prefix, first, second, connector=" to ", start="From "):
 
 def ranks_text(names, ranks, listed, irrelevant, paraphrase):
     if paraphrase:
-        assignment = "; ".join(f"{names[j]} has rank {ranks[j]}" for j in listed)
-        return f"Rank assignments: {assignment}. Unused labels: {', '.join(irrelevant)}. "
+        assignment = "; ".join(f"{names[j]}:{ranks[j]}" for j in listed)
+        return f"Rankings: {assignment}. Unused labels: {', '.join(irrelevant)}. "
     assignment = "; ".join(f"{names[j]}={ranks[j]}" for j in listed)
     return f"Ranks: {assignment}. Unused labels: {', '.join(irrelevant)}. "
 

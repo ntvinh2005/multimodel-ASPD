@@ -166,6 +166,16 @@ def collect(pool, rows, model, task):
     }
 
 
+def preparation_rows(root, manifest):
+    with verified(root, manifest, "discovery.jsonl").open() as stream:
+        return {key(row): row for row in map(json.loads, stream)}
+
+
+def is_pool_unchanged(group, known, prior_group, prior_rows):
+    """Transfer only identical complete joint encoder inputs in original order."""
+    return group == prior_group and all(known[k] == prior_rows[k] for k in group["examples"])
+
+
 def main_run(args):
     if os.environ.get("EXPERIMENT_C2_GPU_AUTHORIZED") != "1" or not os.environ.get("SLURM_JOB_ID"):
         raise ValueError("Central Slurm GPU admission is required")
@@ -180,14 +190,41 @@ def main_run(args):
         or prep["backgroundSha256"] != sha256_file(args.background / "manifest.json")
     ):
         raise ValueError("C2 sealed inputs changed")
-    with verified(args.prepared, prep, "discovery.jsonl").open() as stream:
-        known = {key(r): r for r in map(json.loads, stream)}
+    known = preparation_rows(args.prepared, prep)
     groups = read(verified(args.prepared, prep, "pools.json"))
     requested = [group for group in groups if group["family"] < args.families]
     previous = sealed(args.reuse, "COMPLETE") if args.reuse else None
     prep_sha = sha256_file(args.prepared / "manifest.json")
-    if previous and (previous["preparationSha256"] != prep_sha or previous["split"] != "discovery"):
-        raise ValueError("Pilot belongs to another preparation or split")
+    unchanged = set()
+    if previous:
+        if (
+            previous["split"] != "discovery"
+            or previous["dataset"] != design.DATASET
+            or previous["backgroundSha256"] != prep["backgroundSha256"]
+        ):
+            raise ValueError("Pilot uses a different discovery contract")
+        if previous["preparationSha256"] == prep_sha:
+            unchanged = set(previous["pools"])
+        else:
+            if args.reuse_prepared is None:
+                raise ValueError("Cross-preparation reuse requires the original sealed preparation")
+            old_prep = sealed(args.reuse_prepared, "PREPARED")
+            if (
+                sha256_file(args.reuse_prepared / "manifest.json") != previous["preparationSha256"]
+                or old_prep["backgroundSha256"] != prep["backgroundSha256"]
+            ):
+                raise ValueError("Original pilot preparation or natural background changed")
+            prior_rows = preparation_rows(args.reuse_prepared, old_prep)
+            prior_groups = {
+                g["background"]: g
+                for g in read(verified(args.reuse_prepared, old_prep, "pools.json"))
+            }
+            unchanged = {
+                group["background"]
+                for group in requested
+                if group["background"] in previous["pools"]
+                and is_pool_unchanged(group, known, prior_groups[group["background"]], prior_rows)
+            }
     args.output.mkdir()
     start = time.monotonic()
     measured, timings, names = [], {}, []
@@ -198,7 +235,7 @@ def main_run(args):
             start_group = time.monotonic()
             index = group["background"]
             group_names = [f"pool-{index}-{m}.json" for m in LOCAL]
-            if previous and index in previous["pools"]:
+            if index in unchanged:
                 for name in group_names:
                     shutil.copyfile(verified(args.reuse, previous, name), args.output / name)
             else:
@@ -249,6 +286,7 @@ def main_run(args):
                 "poolSeconds": timings,
                 "peakGpuAllocatedBytes": torch.cuda.max_memory_allocated(),
                 "reusePilotSha256": sha256_file(args.reuse / "manifest.json") if previous else None,
+                "reusedInputIdenticalPools": sorted(unchanged.intersection(measured)),
                 "backend": backend.provenance(),
                 "runtime": runtime_provenance(),
                 "artifacts": {n: sha256_file(args.output / n) for n in names},
@@ -264,6 +302,7 @@ def main():
     for flag in ("config", "prepared", "background", "output"):
         parser.add_argument(f"--{flag}", type=Path, required=True)
     parser.add_argument("--reuse", type=Path)
+    parser.add_argument("--reuse-prepared", type=Path)
     parser.add_argument(
         "--families", choices=range(1, design.FAMILIES + 1), required=True, type=int
     )

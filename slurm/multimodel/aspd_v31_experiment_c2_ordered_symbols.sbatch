@@ -25,6 +25,9 @@ if [[ -n ${REUSE:-} ]]; then
     test "$(cat "$REUSE/COMPLETE")" = "${REUSE_SHA:?}"
     extra+=(--reuse "$REUSE")
 fi
+if [[ -n ${REUSE_PREPARED:-} ]]; then
+    extra+=(--reuse-prepared "$REUSE_PREPARED")
+fi
 exec /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -u \
   -m aspd.multimodel.cli.measure_ordered_symbols \
   --config configs/multimodel/aspd_v3/experiment_c2_ordered_symbols_v1.yaml \

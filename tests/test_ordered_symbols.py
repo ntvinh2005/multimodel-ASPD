@@ -1,5 +1,7 @@
 from collections import Counter
 
+from aspd.multimodel.cli.measure_ordered_symbols import is_pool_unchanged
+from aspd.multimodel.cli.summarize_ordered_symbols import group_interval, paired_interval
 from aspd.multimodel.v3 import ordered_symbols as design
 
 
@@ -83,3 +85,20 @@ def test_natural_ordinal_contrasts_and_explicit_unranked_controls():
         for domain in ("cities", "people", "colors"):
             assert by_domain[domain, "forward"]["rank_delta"] is None
     assert len(set(all_prompts)) == len(all_prompts)
+
+
+def test_pool_reuse_rejects_one_edited_prompt_or_pool_reorder():
+    group = {"background": 512, "examples": ["x", "y"]}
+    original = {"x": {"input_ids": [1, 2]}, "y": {"input_ids": [2, 3]}}
+    edited = original | {"y": {"input_ids": [2, 4]}}
+    assert is_pool_unchanged(group, original, group, original)
+    assert not is_pool_unchanged(group, edited, group, original)
+    assert not is_pool_unchanged(group, original, group | {"examples": ["y", "x"]}, original)
+
+
+def test_statistics_count_families_and_match_control_support():
+    rows = [{"family": 1, "value": 3}, {"family": 1, "value": 5}, {"family": 2, "value": 1}]
+    summary = group_interval(rows, lambda row: row["value"])
+    assert summary["n"] == 2 and summary["mean"] == 2.5
+    paired = paired_interval({1: 9, 2: 3, 3: 99}, {1: 5, 2: 1, 4: 100})
+    assert paired["n"] == 2 and paired["mean"] == 3
