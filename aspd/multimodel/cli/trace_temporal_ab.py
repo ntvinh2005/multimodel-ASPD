@@ -99,10 +99,10 @@ def design(families, split):
             )
 
 
-def pack(rows, tokenizer, budget, dataset=DATASET):
+def pack(rows, tokenizer, budget, dataset=DATASET, group_key="group"):
     groups = defaultdict(list)
     for row in rows:
-        groups[row["group"]].append(verified(row, tokenizer, dataset=dataset))
+        groups[row[group_key]].append(verified(row, tokenizer, dataset=dataset))
     return pack_groups(list(groups.values()), budget)
 
 
@@ -144,7 +144,9 @@ def prepare(args, reference):
     )
 
 
-def encode_support(backend, rows, meta, tokenizers, background, begin, dataset=DATASET):
+def encode_support(
+    backend, rows, meta, tokenizers, background, begin, dataset=DATASET, group_key="group"
+):
     manifest, digest = sealed(background)
     stream = manifest["streamProvenance"]
     config = backend.config.data
@@ -158,7 +160,7 @@ def encode_support(backend, rows, meta, tokenizers, background, begin, dataset=D
         or stream["selected_split"] != "validation"
     ):
         raise ValueError("natural background is incompatible with the checkpoint and stream")
-    packs = pack(rows, tokenizers, meta["task_budget"], dataset)
+    packs = pack(rows, tokenizers, meta["task_budget"], dataset, group_key)
     if len(packs) != meta["pools"]:
         raise ValueError("natural pool inputs differ from preparation")
     coordinates = {r["id"]: r["anchors"]["month_end"] for r in rows}
