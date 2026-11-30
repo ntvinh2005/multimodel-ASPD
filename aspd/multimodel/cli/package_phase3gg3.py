@@ -249,6 +249,44 @@ def make_graph(runs, release, discovery, confirmation):
             "g8": current.get("g8_pair"),
         },
     )
+    upstream, _ = measured(runs, ["staged-granite-confirmation"])
+    downstream, _ = measured(runs, ["downstream-granite-confirmation"])
+    matched = {
+        (r["id"], r["source_anchor"], r["receiver_anchor"]): r
+        for r in downstream
+        if any(
+            y["matrix"] == "mlp_down" and y["id"] == 6850 and abs(y["effect"]) > 10 * y["floor"]
+            for y in r.get("readouts", [])
+        )
+    }
+    for row in upstream:
+        key = (row["id"], row["source_anchor"], row["receiver_anchor"])
+        if key not in matched or not any(
+            x["id"] == 3821 and x["supported"] for x in row.get("o", [])
+        ):
+            continue
+        other = matched[key]
+        selected_down = next(
+            x for x in other["readouts"] if x["matrix"] == "mlp_down" and x["id"] == 6850
+        )
+        examples.append(
+            {
+                "model": "granite",
+                "path": "two verified experiments at the same exact anchors",
+                "text": prompts[row["id"]]["prompt"],
+                "node_chain": [
+                    node(20, "mlp_down", "MID", 7417, row["source"], row["source_anchor"]),
+                    node(22, "v", "PRE", 1529, row["source"], row["source_anchor"]),
+                    node(22, "o", "MID", 3821, row["query"], row["receiver_anchor"]),
+                    node(22, "mlp_down", "MID", 6850, row["query"], row["receiver_anchor"]),
+                ],
+                "staged_down_to_o": row,
+                "o_to_down": selected_down,
+                "explanation": "The upstream staged Down-to-O test and separate O-to-Down test used this same prompt, source and continuation tokens.",
+                "limit": "The terminal Down response to the original L20 Down removal was not measured as a single uninterrupted intervention.",
+            }
+        )
+        break
     write_json(release / "witnesses.json", examples)
 
 

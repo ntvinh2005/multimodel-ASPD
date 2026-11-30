@@ -1,0 +1,2152 @@
+{
+  "candidate_groups_from_original_ot": [
+    [
+      "gemma.L15.mlp_down/7417",
+      "gemma.L16.v/1529",
+      "granite.L20.mlp_down/7417",
+      "granite.L22.v/1529"
+    ],
+    [
+      "gemma.L16.o/1261",
+      "granite.L22.o/5141"
+    ],
+    [
+      "gemma.L16.o/5801",
+      "granite.L22.o/3821",
+      "granite.L22.o/6850"
+    ],
+    [
+      "gemma.L16.o/5811"
+    ]
+  ],
+  "g8": {
+    "both_qualified": false,
+    "difference": {
+      "ci95": [
+        -1.1702134385704994,
+        0.8721465989947319
+      ],
+      "mean": -0.1749899610877037,
+      "n": 4
+    },
+    "equivalence_margin": 0.1,
+    "equivalent": false,
+    "exact_paired_prompts": 4
+  },
+  "models": {
+    "gemma": {
+      "new": [
+        {
+          "confirmed": true,
+          "evidence": [
+            "E3",
+            "E2",
+            "E4"
+          ],
+          "id": "staged-1261",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                0.0012903272017259345,
+                0.0015112739742107804
+              ],
+              "mean": 0.0014031537721166387,
+              "n": 12
+            },
+            "families": 12,
+            "floor": {
+              "ci95": [
+                5.942557897166504e-05,
+                0.00010721249685351108
+              ],
+              "mean": 8.054238909001772e-05,
+              "n": 12
+            },
+            "learned": {
+              "ci95": [
+                -0.00020946588426795643,
+                -0.00015352955831910247
+              ],
+              "mean": -0.00018067741939375992,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0011121710555244135,
+                0.0013224125426442392
+              ],
+              "mean": 0.0012224763527228788,
+              "n": 12
+            },
+            "norm": {
+              "ci95": [
+                0.00032335363856266967,
+                0.0004066069894633983
+              ],
+              "mean": 0.000365881493659496,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.0009314667973740142,
+                0.0011387190095926295
+              ],
+              "mean": 0.0010372722784571427,
+              "n": 12
+            },
+            "population": 24,
+            "qualified": true,
+            "resolved": 22,
+            "signed": {
+              "ci95": [
+                0.0012903272017259345,
+                0.0015112739742107804
+              ],
+              "mean": 0.0014031537721166387,
+              "n": 12
+            },
+            "zero_restoration": true
+          },
+          "witness": 4
+        },
+        {
+          "confirmed": true,
+          "evidence": [
+            "E3",
+            "E2",
+            "E4"
+          ],
+          "id": "staged-5801",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                0.006865454014041462,
+                0.00836241463305972
+              ],
+              "mean": 0.007635921860734622,
+              "n": 12
+            },
+            "families": 12,
+            "floor": {
+              "ci95": [
+                3.7738107736610496e-05,
+                6.574694440738918e-05
+              ],
+              "mean": 5.180475030404826e-05,
+              "n": 12
+            },
+            "learned": {
+              "ci95": [
+                -0.0019270979191181445,
+                -0.0015158728870422542
+              ],
+              "mean": -0.0017345098895020783,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0052289467294637385,
+                0.006521283016506156
+              ],
+              "mean": 0.005901411971232544,
+              "n": 12
+            },
+            "norm": {
+              "ci95": [
+                0.0019986079599523996,
+                0.002447735540893821
+              ],
+              "mean": 0.0022319431251768642,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.0048630935882101765,
+                0.005931415086403527
+              ],
+              "mean": 0.005403978735557757,
+              "n": 12
+            },
+            "population": 24,
+            "qualified": true,
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                0.006865454014041462,
+                0.00836241463305972
+              ],
+              "mean": 0.007635921860734622,
+              "n": 12
+            },
+            "zero_restoration": true
+          },
+          "witness": 5
+        },
+        {
+          "confirmed": true,
+          "evidence": [
+            "E3",
+            "E2",
+            "E4"
+          ],
+          "id": "staged-5811",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                0.001359034466228574,
+                0.001708047506084161
+              ],
+              "mean": 0.0015303569768245022,
+              "n": 24
+            },
+            "families": 24,
+            "floor": {
+              "ci95": [
+                4.156216915968495e-05,
+                6.101994076743722e-05
+              ],
+              "mean": 5.1043220688976966e-05,
+              "n": 24
+            },
+            "learned": {
+              "ci95": [
+                -0.00037077434793673095,
+                -0.00027145569583808543
+              ],
+              "mean": -0.0003205123596975075,
+              "n": 24
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0010736413825346365,
+                0.001356687950237756
+              ],
+              "mean": 0.0012098446171269945,
+              "n": 24
+            },
+            "norm": {
+              "ci95": [
+                0.00035676301940081127,
+                0.00046184388888453507
+              ],
+              "mean": 0.0004083325898136536,
+              "n": 24
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.001001619796909381,
+                0.0012473610273862807
+              ],
+              "mean": 0.0011220243870108486,
+              "n": 24
+            },
+            "population": 48,
+            "qualified": true,
+            "resolved": 46,
+            "signed": {
+              "ci95": [
+                0.001359034466228574,
+                0.001708047506084161
+              ],
+              "mean": 0.0015303569768245022,
+              "n": 24
+            },
+            "zero_restoration": true
+          },
+          "witness": 6
+        },
+        {
+          "confirmed": true,
+          "evidence": [
+            "E3",
+            "E4"
+          ],
+          "id": "query-parent",
+          "raw": "parent-gemma-confirmation",
+          "witness_record": {
+            "anchor": "54a8d9b13a20c2a412311afd58584751322ef57ad2388466425c0ca95773f949",
+            "attenuation": 0.0043697357177734375,
+            "donor": "iiin-gg_3_confirmation-00/n1/day_first/core/10",
+            "entity_span": [
+              33
+            ],
+            "family": "iiin-gg_3_confirmation-00",
+            "floor": 7.008227165261616e-09,
+            "format": "day_first",
+            "head_write_norm": 0.43886643648147583,
+            "learned": -0.017217636108398438,
+            "learned_peer": 5141,
+            "norm": -0.004101753234863281,
+            "parent_head": 7,
+            "q_active": [
+              4312
+            ],
+            "q_coefficients": [
+              -0.3403688073158264
+            ],
+            "query": 42,
+            "receiver": "L16.q",
+            "receiver_head": 4,
+            "record": "iiin-gg_3_confirmation-00/n1/day_first/core/00",
+            "reference": 0.03126831352710724,
+            "resolved": true,
+            "restoration_rounding_l2": 0.025480180978775024,
+            "restored": 0.026407241821289062,
+            "route": 0.0307769775390625,
+            "source": "L15.o/7994"
+          }
+        }
+      ],
+      "prior_gg2_evidence": [
+        {
+          "boundary": "fixed native routing, combined across all heads",
+          "confirmation": true,
+          "evidence": "E2",
+          "receiver": {
+            "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+            "bank": "MID",
+            "index": 1261,
+            "layer": 16,
+            "matrix": "o",
+            "position": 42
+          },
+          "record": "iiin-gg2_confirmation-00/n1/day_first/core/00",
+          "source": {
+            "anchor": "886ce3eb2d0e2590635a6e2a36fc048a23d5ce836df21349052eaf0e44f1b2ce",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 16,
+            "matrix": "v",
+            "position": 27
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.009065721004056589,
+                0.010547415739468609
+              ],
+              "mean": 0.009771779645234346,
+              "n": 12
+            },
+            "between_shape_floor": {
+              "ci95": [
+                0.0014461313295669241,
+                0.0025237173622675376
+              ],
+              "mean": 0.0019404203552160955,
+              "n": 12
+            },
+            "cases": 24,
+            "floor": {
+              "ci95": [
+                7.174785974631467e-05,
+                0.00012336970864730288
+              ],
+              "mean": 9.659370043380022e-05,
+              "n": 12
+            },
+            "learned": {
+              "ci95": [
+                0.006693732108033146,
+                0.009144583820913491
+              ],
+              "mean": 0.007847663461385915,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0011488467720482732,
+                0.0027467510057855786
+              ],
+              "mean": 0.0019241161838484306,
+              "n": 12
+            },
+            "norm": {
+              "ci95": [
+                0.004704041810327908,
+                0.005520713437484421
+              ],
+              "mean": 0.005124360759509727,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.004304403056206259,
+                0.005040008878859225
+              ],
+              "mean": 0.004647418885724619,
+              "n": 12
+            },
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                0.009065721004056589,
+                0.010547415739468609
+              ],
+              "mean": 0.009771779645234346,
+              "n": 12
+            }
+          },
+          "units": "signed receiver coefficient times write norm divided by archive sigma"
+        },
+        {
+          "boundary": "one O-only physical write or its selective restoration; native gated MLP live",
+          "confirmation": true,
+          "evidence": [
+            "E2",
+            "E4"
+          ],
+          "receiver": {
+            "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+            "bank": "MID",
+            "index": 1261,
+            "layer": 16,
+            "matrix": "mlp_down",
+            "position": 42
+          },
+          "record": "iiin-gg2_confirmation-00/n1/day_first/core/00",
+          "source": {
+            "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+            "bank": "MID",
+            "index": 1261,
+            "layer": 16,
+            "matrix": "o",
+            "position": 42
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.0008842073278174211,
+                0.001404531845491874
+              ],
+              "mean": 0.0011393086177425478,
+              "n": 12
+            },
+            "attenuation": {
+              "ci95": [
+                0.0009607624194056067,
+                0.0014063086052071108
+              ],
+              "mean": 0.0011845218662832242,
+              "n": 12
+            },
+            "cases": 24,
+            "floor": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.00028582913614627614,
+                0.0007182179141220025
+              ],
+              "mean": 0.0004922270031784137,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.0005183303430537005,
+                0.0010620317306328762
+              ],
+              "mean": 0.0007741086882712503,
+              "n": 12
+            },
+            "qualified": true,
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                -0.0014013276278168026,
+                -0.00087985850500066
+              ],
+              "mean": -0.0011367173833605193,
+              "n": 12
+            }
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "boundary": "live intervening native blocks, fixed-route V-only terminal injection",
+          "confirmation": false,
+          "continuation_o": {
+            "anchor": "4766ecf1ddc3100490d5e2f566cd4a7c4156cc9bfd2c3579727309ad6f3156a0",
+            "bank": "MID",
+            "index": 1261,
+            "layer": 16,
+            "matrix": "o",
+            "position": 42
+          },
+          "evidence": "E3",
+          "receiver": {
+            "anchor": "92a7cee2a395791c5e60e3c6025273458fbfb5869f9af7817d48558362cfe111",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 16,
+            "matrix": "v",
+            "position": 27
+          },
+          "record": "iiin-gg_shape_discovery-00/n1/day_first/core/00",
+          "record_measurements": {
+            "coactive": true,
+            "down_layer": 15,
+            "family": "iiin-gg_shape_discovery-00",
+            "format": "day_first",
+            "o": [
+              {
+                "changed_month_axis": 0.00824982300400734,
+                "clean_coefficient": 0.7957900166511536,
+                "feature": 5811,
+                "learned": -0.0005323615041561425,
+                "native": 0.0019678426906466484,
+                "native_rounding": 1.7772302953744656e-06,
+                "norm": -1.2827253703662223e-09,
+                "restore": 0.0,
+                "shape_floor": 0.004571258556097746,
+                "write_norm": 1.0
+              },
+              {
+                "changed_month_axis": 0.09629777818918228,
+                "clean_coefficient": -1.240808367729187,
+                "feature": 1261,
+                "learned": -0.0007035520975477993,
+                "native": 0.0021651145070791245,
+                "native_rounding": 5.10759673488792e-05,
+                "norm": 3.840823481482403e-08,
+                "restore": 0.0,
+                "shape_floor": 0.00121169607155025,
+                "write_norm": 1.0
+              }
+            ],
+            "o_support": [
+              5811,
+              1261
+            ],
+            "peer": 1383,
+            "query": 42,
+            "realized_down_norm": 0.6114869713783264,
+            "receiver_anchor": "4766ecf1ddc3100490d5e2f566cd4a7c4156cc9bfd2c3579727309ad6f3156a0",
+            "record": "iiin-gg_shape_discovery-00/n1/day_first/core/00",
+            "selected": true,
+            "source": 27,
+            "source_anchor": "92a7cee2a395791c5e60e3c6025273458fbfb5869f9af7817d48558362cfe111",
+            "value_floor": 0.0001739149447530508,
+            "value_layer": 16,
+            "value_learned": 0.021132593974471092,
+            "value_norm": 6.512034451588988e-05,
+            "value_signed": -0.07193519920110703
+          },
+          "source": {
+            "anchor": "92a7cee2a395791c5e60e3c6025273458fbfb5869f9af7817d48558362cfe111",
+            "bank": "MID",
+            "index": 7417,
+            "layer": 15,
+            "matrix": "mlp_down",
+            "position": 27
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "boundary": "fixed native routing, combined across all heads",
+          "confirmation": true,
+          "evidence": "E2",
+          "receiver": {
+            "anchor": "a06528f5b120fe35b3a073e6bd6b16dbc052b2ddf10e216320b01b1afd63fdda",
+            "bank": "MID",
+            "index": 5801,
+            "layer": 16,
+            "matrix": "o",
+            "position": 40
+          },
+          "record": "iiin-gg2_confirmation-01/n1/day_first/core/10",
+          "source": {
+            "anchor": "a8befb4c84dec59ebfc54dde17e4a68b528ac64689ddc307e57661d1858fc38f",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 16,
+            "matrix": "v",
+            "position": 23
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.041289174653744945,
+                0.047653110199219854
+              ],
+              "mean": 0.044391607477640115,
+              "n": 12
+            },
+            "between_shape_floor": {
+              "ci95": [
+                0.00163692712517521,
+                0.002578260858126668
+              ],
+              "mean": 0.002098862526281664,
+              "n": 12
+            },
+            "cases": 24,
+            "floor": {
+              "ci95": [
+                4.9942959839673526e-05,
+                0.00010105495532949739
+              ],
+              "mean": 7.387627262763392e-05,
+              "n": 12
+            },
+            "learned": {
+              "ci95": [
+                0.019821562188493166,
+                0.02706269454016971
+              ],
+              "mean": 0.023599946784088388,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.017502589873523298,
+                0.025205874076830996
+              ],
+              "mean": 0.020791660693551723,
+              "n": 12
+            },
+            "norm": {
+              "ci95": [
+                0.0005028681561877117,
+                0.0005798296025507928
+              ],
+              "mean": 0.0005424270069246025,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.04073881528865968,
+                0.04710568465867861
+              ],
+              "mean": 0.04384918047071551,
+              "n": 12
+            },
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                0.041289174653744945,
+                0.047653110199219854
+              ],
+              "mean": 0.044391607477640115,
+              "n": 12
+            }
+          },
+          "units": "signed receiver coefficient times write norm divided by archive sigma"
+        },
+        {
+          "boundary": "one O-only physical write or its selective restoration; native gated MLP live",
+          "confirmation": false,
+          "evidence": [
+            "E1"
+          ],
+          "receiver": {
+            "anchor": "a06528f5b120fe35b3a073e6bd6b16dbc052b2ddf10e216320b01b1afd63fdda",
+            "bank": "MID",
+            "index": 3927,
+            "layer": 16,
+            "matrix": "mlp_down",
+            "position": 40
+          },
+          "record": "iiin-gg2_confirmation-01/n1/day_first/core/10",
+          "source": {
+            "anchor": "a06528f5b120fe35b3a073e6bd6b16dbc052b2ddf10e216320b01b1afd63fdda",
+            "bank": "MID",
+            "index": 5801,
+            "layer": 16,
+            "matrix": "o",
+            "position": 40
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.0007917450024857923,
+                0.0009733074920101595
+              ],
+              "mean": 0.0008776436625339556,
+              "n": 12
+            },
+            "attenuation": {
+              "ci95": [
+                0.0007749556218859273,
+                0.000955012104837749
+              ],
+              "mean": 0.0008696242480823457,
+              "n": 12
+            },
+            "cases": 24,
+            "floor": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                -9.320327622693488e-05,
+                0.00035076453993193916
+              ],
+              "mean": 0.00015006704772228355,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.00041468717984874577,
+                0.0006522752193480603
+              ],
+              "mean": 0.000527434818650363,
+              "n": 12
+            },
+            "qualified": false,
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                -0.0009733074920101596,
+                -0.0007917450024857926
+              ],
+              "mean": -0.0008776436625339556,
+              "n": 12
+            }
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "boundary": "live intervening native blocks, fixed-route V-only terminal injection",
+          "confirmation": false,
+          "continuation_o": {
+            "anchor": "2233a097fbb490309bdf22cc4ae495ced60bee1c6bf61a8b6084ecdd75a42be1",
+            "bank": "MID",
+            "index": 5801,
+            "layer": 16,
+            "matrix": "o",
+            "position": 40
+          },
+          "evidence": "E3",
+          "receiver": {
+            "anchor": "26fce73f0b0fffe46c65314992ae733ad964a01c0d0e03968775502ce32c5c33",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 16,
+            "matrix": "v",
+            "position": 8
+          },
+          "record": "iiin-gg_shape_discovery-01/n1/day_first/core/10",
+          "record_measurements": {
+            "coactive": true,
+            "down_layer": 15,
+            "family": "iiin-gg_shape_discovery-01",
+            "format": "day_first",
+            "o": [
+              {
+                "changed_month_axis": 0.041544899344444275,
+                "clean_coefficient": -0.7889551520347595,
+                "feature": 5801,
+                "learned": -0.0018141710897907615,
+                "native": 0.007756213657557964,
+                "native_rounding": 4.2874209611909464e-05,
+                "norm": 0.0008685590582899749,
+                "restore": 0.0,
+                "shape_floor": 0.0,
+                "write_norm": 1.0
+              },
+              {
+                "changed_month_axis": -0.00406500231474638,
+                "clean_coefficient": 1.2485134601593018,
+                "feature": 5811,
+                "learned": -0.00040222430834546685,
+                "native": 0.0013720954302698374,
+                "native_rounding": 0.00012273843458388,
+                "norm": 0.00019375777628738433,
+                "restore": 0.0,
+                "shape_floor": 0.0,
+                "write_norm": 1.0
+              }
+            ],
+            "o_support": [
+              5801,
+              5811
+            ],
+            "peer": 1117,
+            "query": 40,
+            "realized_down_norm": 0.8754753470420837,
+            "receiver_anchor": "2233a097fbb490309bdf22cc4ae495ced60bee1c6bf61a8b6084ecdd75a42be1",
+            "record": "iiin-gg_shape_discovery-01/n1/day_first/core/10",
+            "selected": true,
+            "source": 8,
+            "source_anchor": "26fce73f0b0fffe46c65314992ae733ad964a01c0d0e03968775502ce32c5c33",
+            "value_floor": 0.0008701113401912153,
+            "value_layer": 16,
+            "value_learned": 0.02300233393907547,
+            "value_norm": -0.010665266774594784,
+            "value_signed": -0.09352300316095352
+          },
+          "source": {
+            "anchor": "26fce73f0b0fffe46c65314992ae733ad964a01c0d0e03968775502ce32c5c33",
+            "bank": "MID",
+            "index": 7417,
+            "layer": 15,
+            "matrix": "mlp_down",
+            "position": 8
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "boundary": "fixed native routing, combined across all heads",
+          "confirmation": true,
+          "evidence": "E2",
+          "receiver": {
+            "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+            "bank": "MID",
+            "index": 5811,
+            "layer": 16,
+            "matrix": "o",
+            "position": 42
+          },
+          "record": "iiin-gg2_confirmation-00/n1/day_first/core/00",
+          "source": {
+            "anchor": "886ce3eb2d0e2590635a6e2a36fc048a23d5ce836df21349052eaf0e44f1b2ce",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 16,
+            "matrix": "v",
+            "position": 27
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.009777234508510447,
+                0.01173710661981507
+              ],
+              "mean": 0.010758653540203037,
+              "n": 24
+            },
+            "between_shape_floor": {
+              "ci95": [
+                0.0020007150420951803,
+                0.0030008119919405847
+              ],
+              "mean": 0.0024713632513642856,
+              "n": 24
+            },
+            "cases": 48,
+            "floor": {
+              "ci95": [
+                7.309117200406944e-05,
+                9.964267523609274e-05
+              ],
+              "mean": 8.60945523868395e-05,
+              "n": 24
+            },
+            "learned": {
+              "ci95": [
+                0.002270913565856366,
+                0.0029396957931870325
+              ],
+              "mean": 0.0025832874453044496,
+              "n": 24
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0072264838599342815,
+                0.009132270224775614
+              ],
+              "mean": 0.008175366094898587,
+              "n": 24
+            },
+            "norm": {
+              "ci95": [
+                0.004362128423902808,
+                0.005241366444170125
+              ],
+              "mean": 0.004796088748359277,
+              "n": 24
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.005413737558046705,
+                0.006513034499766945
+              ],
+              "mean": 0.005962564791843761,
+              "n": 24
+            },
+            "resolved": 48,
+            "signed": {
+              "ci95": [
+                0.009777234508510447,
+                0.01173710661981507
+              ],
+              "mean": 0.010758653540203037,
+              "n": 24
+            }
+          },
+          "units": "signed receiver coefficient times write norm divided by archive sigma"
+        },
+        {
+          "boundary": "one O-only physical write or its selective restoration; native gated MLP live",
+          "confirmation": true,
+          "evidence": [
+            "E2",
+            "E4"
+          ],
+          "receiver": {
+            "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+            "bank": "MID",
+            "index": 5811,
+            "layer": 16,
+            "matrix": "mlp_down",
+            "position": 42
+          },
+          "record": "iiin-gg2_confirmation-00/n1/day_first/core/00",
+          "source": {
+            "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+            "bank": "MID",
+            "index": 5811,
+            "layer": 16,
+            "matrix": "o",
+            "position": 42
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.0017157895212221775,
+                0.0019895740963571974
+              ],
+              "mean": 0.0018501437322508234,
+              "n": 24
+            },
+            "attenuation": {
+              "ci95": [
+                0.001755594517585261,
+                0.0020106647316841496
+              ],
+              "mean": 0.0018821736662554638,
+              "n": 24
+            },
+            "cases": 48,
+            "floor": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 24
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0014380888439672408,
+                0.0017178661652998525
+              ],
+              "mean": 0.0015738984032414767,
+              "n": 24
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.0015596994649574943,
+                0.0018280516161932306
+              ],
+              "mean": 0.0016913243181306825,
+              "n": 24
+            },
+            "qualified": true,
+            "resolved": 48,
+            "signed": {
+              "ci95": [
+                -0.001989574096357198,
+                -0.0017157895212221775
+              ],
+              "mean": -0.0018501437322508234,
+              "n": 24
+            }
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "boundary": "live intervening native blocks, fixed-route V-only terminal injection",
+          "confirmation": false,
+          "continuation_o": {
+            "anchor": "4766ecf1ddc3100490d5e2f566cd4a7c4156cc9bfd2c3579727309ad6f3156a0",
+            "bank": "MID",
+            "index": 5811,
+            "layer": 16,
+            "matrix": "o",
+            "position": 42
+          },
+          "evidence": "E3",
+          "receiver": {
+            "anchor": "92a7cee2a395791c5e60e3c6025273458fbfb5869f9af7817d48558362cfe111",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 16,
+            "matrix": "v",
+            "position": 27
+          },
+          "record": "iiin-gg_shape_discovery-00/n1/day_first/core/00",
+          "record_measurements": {
+            "coactive": true,
+            "down_layer": 15,
+            "family": "iiin-gg_shape_discovery-00",
+            "format": "day_first",
+            "o": [
+              {
+                "changed_month_axis": 0.00824982300400734,
+                "clean_coefficient": 0.7957900166511536,
+                "feature": 5811,
+                "learned": -0.0005323615041561425,
+                "native": 0.0019678426906466484,
+                "native_rounding": 1.7772302953744656e-06,
+                "norm": -1.2827253703662223e-09,
+                "restore": 0.0,
+                "shape_floor": 0.004571258556097746,
+                "write_norm": 1.0
+              },
+              {
+                "changed_month_axis": 0.09629777818918228,
+                "clean_coefficient": -1.240808367729187,
+                "feature": 1261,
+                "learned": -0.0007035520975477993,
+                "native": 0.0021651145070791245,
+                "native_rounding": 5.10759673488792e-05,
+                "norm": 3.840823481482403e-08,
+                "restore": 0.0,
+                "shape_floor": 0.00121169607155025,
+                "write_norm": 1.0
+              }
+            ],
+            "o_support": [
+              5811,
+              1261
+            ],
+            "peer": 1383,
+            "query": 42,
+            "realized_down_norm": 0.6114869713783264,
+            "receiver_anchor": "4766ecf1ddc3100490d5e2f566cd4a7c4156cc9bfd2c3579727309ad6f3156a0",
+            "record": "iiin-gg_shape_discovery-00/n1/day_first/core/00",
+            "selected": true,
+            "source": 27,
+            "source_anchor": "92a7cee2a395791c5e60e3c6025273458fbfb5869f9af7817d48558362cfe111",
+            "value_floor": 0.0001739149447530508,
+            "value_layer": 16,
+            "value_learned": 0.021132593974471092,
+            "value_norm": 6.512034451588988e-05,
+            "value_signed": -0.07193519920110703
+          },
+          "source": {
+            "anchor": "92a7cee2a395791c5e60e3c6025273458fbfb5869f9af7817d48558362cfe111",
+            "bank": "MID",
+            "index": 7417,
+            "layer": 15,
+            "matrix": "mlp_down",
+            "position": 27
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "components": [
+            {
+              "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+              "bank": "PRE",
+              "index": 4312,
+              "layer": 16,
+              "matrix": "q",
+              "position": 42
+            },
+            {
+              "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+              "bank": "PRE",
+              "index": 4461,
+              "layer": 16,
+              "matrix": "q",
+              "position": 42
+            }
+          ],
+          "confirmation": true,
+          "evidence": "E2 group",
+          "head": 4,
+          "record": "iiin-gg2_confirmation-00/n1/day_first/core/00",
+          "role": "partial routing group",
+          "stats": {
+            "cases": 48,
+            "learned_advantage": {
+              "ci95": [
+                0.03741762042045593,
+                0.07553735766559837
+              ],
+              "mean": 0.057311790684858956,
+              "n": 24
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.058915993416061005,
+                0.10022228139763074
+              ],
+              "mean": 0.07874440774321556,
+              "n": 24
+            },
+            "qualified": true,
+            "recovery": {
+              "ci95": [
+                0.043028565819837605,
+                0.06692675616661443
+              ],
+              "mean": 0.05462959293433628,
+              "n": 24
+            },
+            "resolved": 48,
+            "route": {
+              "ci95": [
+                0.05872901408001781,
+                0.09441023506224154
+              ],
+              "mean": 0.07606149092316628,
+              "n": 24
+            }
+          },
+          "units": "alternate minus selected attention mass",
+          "witness_active": [
+            4312
+          ]
+        },
+        {
+          "boundary": "physical O write, live native intermediate blocks and Q group restoration",
+          "confirmation": false,
+          "evidence": [
+            "E3",
+            "E4"
+          ],
+          "receivers": [
+            {
+              "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+              "bank": "PRE",
+              "index": 4312,
+              "layer": 16,
+              "matrix": "q",
+              "position": 42
+            },
+            {
+              "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+              "bank": "PRE",
+              "index": 4461,
+              "layer": 16,
+              "matrix": "q",
+              "position": 42
+            }
+          ],
+          "record": "iiin-gg_shape_discovery-11/n1/month_first/core/10",
+          "record_measurements": {
+            "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+            "attenuation": 0.0011434555053710938,
+            "donor": "iiin-gg_shape_discovery-11/n1/month_first/core/00",
+            "entity_span": [
+              33
+            ],
+            "family": "iiin-gg_shape_discovery-11",
+            "floor": 0.0,
+            "format": "month_first",
+            "head_write_norm": 0.33474472165107727,
+            "learned": 0.004231452941894531,
+            "learned_peer": 499,
+            "norm": -0.009061813354492188,
+            "parent_head": 7,
+            "q_active": [
+              4312,
+              4461
+            ],
+            "q_coefficients": [
+              0.2518591582775116,
+              0.08796824514865875
+            ],
+            "query": 42,
+            "receiver": "L16.q",
+            "receiver_head": 4,
+            "record": "iiin-gg_shape_discovery-11/n1/month_first/core/10",
+            "restored": -0.006275653839111328,
+            "route": -0.005132198333740234,
+            "source": "L15.o/7994"
+          },
+          "role": "entity message to routing group",
+          "source": {
+            "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+            "bank": "MID",
+            "index": 7994,
+            "layer": 15,
+            "matrix": "o",
+            "position": 42
+          }
+        },
+        {
+          "boundary": "physical O write, live native intermediate blocks and Q group restoration",
+          "confirmation": false,
+          "evidence": [
+            "E3",
+            "E4"
+          ],
+          "receivers": [
+            {
+              "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+              "bank": "PRE",
+              "index": 4312,
+              "layer": 16,
+              "matrix": "q",
+              "position": 44
+            }
+          ],
+          "record": "iiin-gg_shape_discovery-08/n1/month_first/core/00",
+          "record_measurements": {
+            "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+            "attenuation": 0.0026688575744628906,
+            "donor": "iiin-gg_shape_discovery-08/n1/month_first/core/10",
+            "entity_span": [
+              33
+            ],
+            "family": "iiin-gg_shape_discovery-08",
+            "floor": 0.0,
+            "format": "month_first",
+            "head_write_norm": 0.6671350002288818,
+            "learned": 0.005877971649169922,
+            "learned_peer": 7173,
+            "norm": -0.007475852966308594,
+            "parent_head": 7,
+            "q_active": [
+              4312
+            ],
+            "q_coefficients": [
+              0.2292628288269043
+            ],
+            "query": 44,
+            "receiver": "L16.q",
+            "receiver_head": 4,
+            "record": "iiin-gg_shape_discovery-08/n1/month_first/core/00",
+            "restored": 0.01772785186767578,
+            "route": 0.020396709442138672,
+            "source": "L15.o/7171"
+          },
+          "role": "entity message to routing group",
+          "source": {
+            "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+            "bank": "MID",
+            "index": 7171,
+            "layer": 15,
+            "matrix": "o",
+            "position": 44
+          }
+        }
+      ]
+    },
+    "granite": {
+      "new": [
+        {
+          "confirmed": true,
+          "evidence": [
+            "E3",
+            "E2",
+            "E4"
+          ],
+          "id": "staged-3821",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                0.0013548581800023384,
+                0.0020505208737934787
+              ],
+              "mean": 0.0017085494800994638,
+              "n": 12
+            },
+            "families": 12,
+            "floor": {
+              "ci95": [
+                3.34780062075879e-05,
+                6.749130176710117e-05
+              ],
+              "mean": 5.0318312181237466e-05,
+              "n": 12
+            },
+            "learned": {
+              "ci95": [
+                -0.00019770520886860747,
+                2.178344828583551e-05
+              ],
+              "mean": -9.951025382785399e-05,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0011531607246581645,
+                0.001816098502003645
+              ],
+              "mean": 0.0014885741832889228,
+              "n": 12
+            },
+            "norm": {
+              "ci95": [
+                3.6995396088303676e-06,
+                2.00533058553091e-05
+              ],
+              "mean": 1.1557605457013231e-05,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.0013457585193019724,
+                0.0020284345219640904
+              ],
+              "mean": 0.0016954356633507677,
+              "n": 12
+            },
+            "population": 22,
+            "qualified": true,
+            "resolved": 20,
+            "signed": {
+              "ci95": [
+                0.0013548581800023384,
+                0.0020505208737934787
+              ],
+              "mean": 0.0017085494800994638,
+              "n": 12
+            },
+            "zero_restoration": true
+          },
+          "witness": 8
+        },
+        {
+          "confirmed": true,
+          "evidence": [
+            "E2",
+            "E4"
+          ],
+          "id": "mlp_down/6850",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                0.00027764686381601675,
+                0.00039573799447036127
+              ],
+              "mean": 0.0003348529093424683,
+              "n": 12
+            },
+            "attenuation": {
+              "ci95": [
+                0.0002568066696464181,
+                0.0003824132305832487
+              ],
+              "mean": 0.00032044023051488085,
+              "n": 12
+            },
+            "families": 12,
+            "floor": {
+              "ci95": [
+                1.6674069532503683e-11,
+                3.039228128424535e-11
+              ],
+              "mean": 2.3419488570652902e-11,
+              "n": 12
+            },
+            "id": 6850,
+            "identity_exact": true,
+            "learned": {
+              "ci95": [
+                2.157847856949502e-05,
+                0.00012455078424409292
+              ],
+              "mean": 7.177657859832227e-05,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.00016664437634593318,
+                0.00027656131068169997
+              ],
+              "mean": 0.00021976409036975988,
+              "n": 12
+            },
+            "matrix": "mlp_down",
+            "norm": {
+              "ci95": [
+                -5.2341204135094203e-05,
+                5.5051783562021215e-05
+              ],
+              "mean": 7.417195320158498e-07,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.00017638551574634677,
+                0.0003281704544860985
+              ],
+              "mean": 0.0002501048421284698,
+              "n": 12
+            },
+            "population": 24,
+            "qualified": true,
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                0.00025977441656171627,
+                0.0003934560222868792
+              ],
+              "mean": 0.0003260258295843717,
+              "n": 12
+            }
+          },
+          "witness": 9
+        },
+        {
+          "confirmed": false,
+          "evidence": [
+            "E1"
+          ],
+          "id": "mlp_gate/2011",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                4.218305490129834e-05,
+                7.587808194826223e-05
+              ],
+              "mean": 5.820893007198306e-05,
+              "n": 11
+            },
+            "attenuation": {
+              "ci95": [
+                4.100865563404196e-05,
+                7.782243333580978e-05
+              ],
+              "mean": 5.7484020957913756e-05,
+              "n": 11
+            },
+            "families": 11,
+            "floor": {
+              "ci95": [
+                1.3229013843969866e-12,
+                6.622775055637368e-12
+              ],
+              "mean": 3.637978807091713e-12,
+              "n": 11
+            },
+            "id": 2011,
+            "identity_exact": true,
+            "learned": {
+              "ci95": [
+                -4.272628819783429e-05,
+                3.168907364645499e-05
+              ],
+              "mean": -1.5366935754586435e-06,
+              "n": 11
+            },
+            "learned_advantage": {
+              "ci95": [
+                -5.671169779733728e-06,
+                3.3257576544863016e-05
+              ],
+              "mean": 1.3031481020417148e-05,
+              "n": 11
+            },
+            "matrix": "mlp_gate",
+            "norm": {
+              "ci95": [
+                -2.9582679384144617e-05,
+                3.3295567277491487e-05
+              ],
+              "mean": 2.186331337063827e-06,
+              "n": 11
+            },
+            "norm_advantage": {
+              "ci95": [
+                -4.078222280606331e-06,
+                3.237558670951494e-05
+              ],
+              "mean": 1.2994977871792138e-05,
+              "n": 11
+            },
+            "population": 11,
+            "qualified": false,
+            "resolved": 11,
+            "signed": {
+              "ci95": [
+                -7.587808194826224e-05,
+                -4.218305490129834e-05
+              ],
+              "mean": -5.820893007198306e-05,
+              "n": 11
+            }
+          },
+          "witness": 10
+        },
+        {
+          "confirmed": false,
+          "evidence": [
+            "E1"
+          ],
+          "id": "mlp_up/6850",
+          "statistics": {
+            "absolute": {
+              "ci95": [
+                5.8772967511799835e-05,
+                0.00010764702356690728
+              ],
+              "mean": 8.231650133438961e-05,
+              "n": 12
+            },
+            "attenuation": {
+              "ci95": [
+                1.694174158236213e-05,
+                4.547300992498999e-05
+              ],
+              "mean": 3.168294559448744e-05,
+              "n": 12
+            },
+            "families": 12,
+            "floor": {
+              "ci95": [
+                4.168517383125921e-12,
+                8.261243541104099e-12
+              ],
+              "mean": 6.139089236967266e-12,
+              "n": 12
+            },
+            "id": 6850,
+            "identity_exact": true,
+            "learned": {
+              "ci95": [
+                -5.641512154438051e-05,
+                -1.0520495635724109e-05
+              ],
+              "mean": -3.3827114826578963e-05,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                9.227475706966952e-06,
+                5.285693299187007e-05
+              ],
+              "mean": 2.9434163974902578e-05,
+              "n": 12
+            },
+            "matrix": "mlp_up",
+            "norm": {
+              "ci95": [
+                -1.944895962277352e-05,
+                3.870709833648787e-05
+              ],
+              "mean": 8.685566048901213e-06,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                -1.73035988476992e-06,
+                6.445976971107823e-05
+              ],
+              "mean": 3.200790031125204e-05,
+              "n": 12
+            },
+            "population": 24,
+            "qualified": false,
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                -0.00010226614050452554,
+                -5.121006159545991e-05
+              ],
+              "mean": -7.497645314439676e-05,
+              "n": 12
+            }
+          },
+          "witness": 11
+        },
+        {
+          "confirmed": false,
+          "evidence": [
+            "E3",
+            "E4"
+          ],
+          "id": "query-parent",
+          "raw": "parent-granite-confirmation",
+          "witness_record": {
+            "anchor": "4f7728ae3b66ebc1e8467f461c6d6f80b0f00b06a2e4b0c0547f4e3a9cdab102",
+            "attenuation": 0.007018625736236572,
+            "donor": "iiin-gg_3_confirmation-02/n1/day_first/core/10",
+            "entity_span": [
+              37,
+              38
+            ],
+            "family": "iiin-gg_3_confirmation-02",
+            "floor": 3.6885054011115415e-08,
+            "format": "day_first",
+            "head_write_norm": 1.0704418420791626,
+            "learned": -0.0066127777099609375,
+            "learned_peer": 499,
+            "norm": -0.004147946834564209,
+            "parent_head": 4,
+            "q_active": [
+              4312,
+              8083,
+              1386
+            ],
+            "q_coefficients": [
+              0.003003958612680435,
+              0.6557945609092712,
+              0.38752079010009766
+            ],
+            "query": 43,
+            "receiver": "L19.q",
+            "receiver_head": 24,
+            "record": "iiin-gg_3_confirmation-02/n1/day_first/core/00",
+            "reference": 0.02750694751739502,
+            "resolved": true,
+            "restoration_rounding_l2": 0.0501801036298275,
+            "restored": 0.019030272960662842,
+            "route": 0.026048898696899414,
+            "source": "L18.o/7171"
+          }
+        }
+      ],
+      "prior_gg2_evidence": [
+        {
+          "boundary": "fixed native routing, combined across all heads",
+          "confirmation": true,
+          "evidence": "E2",
+          "receiver": {
+            "anchor": "a06528f5b120fe35b3a073e6bd6b16dbc052b2ddf10e216320b01b1afd63fdda",
+            "bank": "MID",
+            "index": 3821,
+            "layer": 22,
+            "matrix": "o",
+            "position": 45
+          },
+          "record": "iiin-gg2_confirmation-01/n1/day_first/core/10",
+          "source": {
+            "anchor": "a8befb4c84dec59ebfc54dde17e4a68b528ac64689ddc307e57661d1858fc38f",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 22,
+            "matrix": "v",
+            "position": 26
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.00934427785226338,
+                0.012065566114082077
+              ],
+              "mean": 0.010589746554614976,
+              "n": 12
+            },
+            "between_shape_floor": {
+              "ci95": [
+                0.0005896842088882673,
+                0.0009715816925942514
+              ],
+              "mean": 0.00077153377352109,
+              "n": 12
+            },
+            "cases": 24,
+            "floor": {
+              "ci95": [
+                3.1216814596983035e-05,
+                6.111891098541378e-05
+              ],
+              "mean": 4.574116628456674e-05,
+              "n": 12
+            },
+            "learned": {
+              "ci95": [
+                0.002256590617192463,
+                0.003748984375124562
+              ],
+              "mean": 0.002961716651043389,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                0.0060621530363278,
+                0.009371006792995708
+              ],
+              "mean": 0.007628029903571587,
+              "n": 12
+            },
+            "norm": {
+              "ci95": [
+                0.0029289997758799777,
+                0.003835817836079514
+              ],
+              "mean": 0.0033408968592993915,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.006417219327340718,
+                0.008235504486583521
+              ],
+              "mean": 0.0072488496953155845,
+              "n": 12
+            },
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                0.00934427785226338,
+                0.012065566114082077
+              ],
+              "mean": 0.010589746554614976,
+              "n": 12
+            }
+          },
+          "units": "signed receiver coefficient times write norm divided by archive sigma"
+        },
+        {
+          "boundary": "one O-only physical write or its selective restoration; native gated MLP live",
+          "confirmation": false,
+          "evidence": [
+            "E1"
+          ],
+          "receiver": {
+            "anchor": "a06528f5b120fe35b3a073e6bd6b16dbc052b2ddf10e216320b01b1afd63fdda",
+            "bank": "MID",
+            "index": 2724,
+            "layer": 22,
+            "matrix": "mlp_down",
+            "position": 45
+          },
+          "record": "iiin-gg2_confirmation-01/n1/day_first/core/10",
+          "source": {
+            "anchor": "a06528f5b120fe35b3a073e6bd6b16dbc052b2ddf10e216320b01b1afd63fdda",
+            "bank": "MID",
+            "index": 3821,
+            "layer": 22,
+            "matrix": "o",
+            "position": 45
+          },
+          "stats": {
+            "abs": {
+              "ci95": [
+                0.0002430071479864182,
+                0.0005694478941866991
+              ],
+              "mean": 0.00040286642827898805,
+              "n": 12
+            },
+            "attenuation": {
+              "ci95": [
+                -2.3549584500415222e-05,
+                0.00045990104845590907
+              ],
+              "mean": 0.00023184050904016354,
+              "n": 12
+            },
+            "cases": 24,
+            "floor": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 12
+            },
+            "learned_advantage": {
+              "ci95": [
+                -0.0001120255752596222,
+                0.00028870309484242777
+              ],
+              "mean": 9.341117318702648e-05,
+              "n": 12
+            },
+            "norm_advantage": {
+              "ci95": [
+                5.988637916279535e-05,
+                0.00041714102112943376
+              ],
+              "mean": 0.00022953294370609,
+              "n": 12
+            },
+            "qualified": false,
+            "resolved": 24,
+            "signed": {
+              "ci95": [
+                0.00021850862290193616,
+                0.0005586264655600341
+              ],
+              "mean": 0.0003876555292663397,
+              "n": 12
+            }
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "boundary": "live intervening native blocks, fixed-route V-only terminal injection",
+          "confirmation": false,
+          "continuation_o": {
+            "anchor": "2233a097fbb490309bdf22cc4ae495ced60bee1c6bf61a8b6084ecdd75a42be1",
+            "bank": "MID",
+            "index": 3821,
+            "layer": 22,
+            "matrix": "o",
+            "position": 45
+          },
+          "evidence": "E3",
+          "receiver": {
+            "anchor": "26fce73f0b0fffe46c65314992ae733ad964a01c0d0e03968775502ce32c5c33",
+            "bank": "PRE",
+            "index": 1529,
+            "layer": 22,
+            "matrix": "v",
+            "position": 9
+          },
+          "record": "iiin-gg_shape_discovery-01/n1/day_first/core/10",
+          "record_measurements": {
+            "coactive": true,
+            "down_layer": 20,
+            "family": "iiin-gg_shape_discovery-01",
+            "format": "day_first",
+            "o": [
+              {
+                "changed_month_axis": -0.006373518146574497,
+                "clean_coefficient": 0.47811809182167053,
+                "feature": 6850,
+                "learned": -3.620495772338472e-05,
+                "native": -0.0010901977075263858,
+                "native_rounding": 0.00012154055730206892,
+                "norm": -3.4896695524366805e-06,
+                "restore": 0.0,
+                "shape_floor": 0.0014384461101144552,
+                "write_norm": 0.9999999403953552
+              },
+              {
+                "changed_month_axis": -0.010375365614891052,
+                "clean_coefficient": -0.157497376203537,
+                "feature": 3821,
+                "learned": 1.4102332897891756e-05,
+                "native": 0.0007312995730899274,
+                "native_rounding": 5.683086783392355e-06,
+                "norm": 4.315631031204248e-06,
+                "restore": 0.0,
+                "shape_floor": 0.0004903468070551753,
+                "write_norm": 1.0
+              },
+              {
+                "changed_month_axis": 0.0017339370679110289,
+                "clean_coefficient": 0.5620017051696777,
+                "feature": 5141,
+                "learned": -1.1618372809607536e-05,
+                "native": -0.0004947661072947085,
+                "native_rounding": 3.91484318242874e-05,
+                "norm": -2.3606098409345577e-07,
+                "restore": 0.0,
+                "shape_floor": 0.0018258547643199563,
+                "write_norm": 1.0
+              }
+            ],
+            "o_support": [
+              6850,
+              3821,
+              5141
+            ],
+            "peer": 1117,
+            "query": 45,
+            "realized_down_norm": 7.823494911193848,
+            "receiver_anchor": "2233a097fbb490309bdf22cc4ae495ced60bee1c6bf61a8b6084ecdd75a42be1",
+            "record": "iiin-gg_shape_discovery-01/n1/day_first/core/10",
+            "selected": true,
+            "source": 9,
+            "source_anchor": "26fce73f0b0fffe46c65314992ae733ad964a01c0d0e03968775502ce32c5c33",
+            "value_floor": 0.0013637185329571366,
+            "value_layer": 22,
+            "value_learned": -0.005543954204767942,
+            "value_norm": -0.002803412964567542,
+            "value_signed": -0.0747203603386879
+          },
+          "source": {
+            "anchor": "26fce73f0b0fffe46c65314992ae733ad964a01c0d0e03968775502ce32c5c33",
+            "bank": "MID",
+            "index": 7417,
+            "layer": 20,
+            "matrix": "mlp_down",
+            "position": 9
+          },
+          "units": "signed normalized receiver coefficient"
+        },
+        {
+          "components": [
+            {
+              "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+              "bank": "PRE",
+              "index": 4312,
+              "layer": 19,
+              "matrix": "q",
+              "position": 46
+            },
+            {
+              "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+              "bank": "PRE",
+              "index": 1149,
+              "layer": 19,
+              "matrix": "q",
+              "position": 46
+            },
+            {
+              "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+              "bank": "PRE",
+              "index": 8083,
+              "layer": 19,
+              "matrix": "q",
+              "position": 46
+            },
+            {
+              "anchor": "55b87fc0f5fb41fd704d9760c3b87df02419ebad344b0270300943f8a2e3a7f1",
+              "bank": "PRE",
+              "index": 1386,
+              "layer": 19,
+              "matrix": "q",
+              "position": 46
+            }
+          ],
+          "confirmation": true,
+          "evidence": "E2 group",
+          "head": 24,
+          "record": "iiin-gg2_confirmation-00/n1/day_first/core/00",
+          "role": "partial routing group",
+          "stats": {
+            "cases": 48,
+            "learned_advantage": {
+              "ci95": [
+                0.06675315825656677,
+                0.2028621412153976
+              ],
+              "mean": 0.1296045995938281,
+              "n": 24
+            },
+            "norm_advantage": {
+              "ci95": [
+                0.20975622190550589,
+                0.36253086283492536
+              ],
+              "mean": 0.2837657346390188,
+              "n": 24
+            },
+            "qualified": true,
+            "recovery": {
+              "ci95": [
+                0.16845578609857736,
+                0.28234586150329904
+              ],
+              "mean": 0.22407194917056414,
+              "n": 24
+            },
+            "resolved": 48,
+            "route": {
+              "ci95": [
+                0.1867178400241149,
+                0.33735444199604286
+              ],
+              "mean": 0.2619922681090732,
+              "n": 24
+            }
+          },
+          "units": "alternate minus selected attention mass",
+          "witness_active": [
+            4312,
+            1386
+          ]
+        },
+        {
+          "boundary": "physical O write, live native intermediate blocks and Q group restoration",
+          "confirmation": false,
+          "evidence": [
+            "E3",
+            "E4"
+          ],
+          "receivers": [
+            {
+              "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+              "bank": "PRE",
+              "index": 4312,
+              "layer": 19,
+              "matrix": "q",
+              "position": 47
+            },
+            {
+              "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+              "bank": "PRE",
+              "index": 1149,
+              "layer": 19,
+              "matrix": "q",
+              "position": 47
+            },
+            {
+              "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+              "bank": "PRE",
+              "index": 8083,
+              "layer": 19,
+              "matrix": "q",
+              "position": 47
+            },
+            {
+              "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+              "bank": "PRE",
+              "index": 1386,
+              "layer": 19,
+              "matrix": "q",
+              "position": 47
+            }
+          ],
+          "record": "iiin-gg_shape_discovery-11/n1/month_first/core/10",
+          "record_measurements": {
+            "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+            "attenuation": -0.0018460750579833984,
+            "donor": "iiin-gg_shape_discovery-11/n1/month_first/core/00",
+            "entity_span": [
+              37,
+              38
+            ],
+            "family": "iiin-gg_shape_discovery-11",
+            "floor": 0.0,
+            "format": "month_first",
+            "head_write_norm": 0.11963573843240738,
+            "learned": 0.002556741237640381,
+            "learned_peer": 4967,
+            "norm": -0.0002727508544921875,
+            "parent_head": 4,
+            "q_active": [
+              4312,
+              1149,
+              8083,
+              1386
+            ],
+            "q_coefficients": [
+              -0.40500083565711975,
+              -0.0008773617446422577,
+              -0.05648694187402725,
+              -0.18757185339927673
+            ],
+            "query": 47,
+            "receiver": "L19.q",
+            "receiver_head": 24,
+            "record": "iiin-gg_shape_discovery-11/n1/month_first/core/10",
+            "restored": -0.0033077597618103027,
+            "route": -0.005153834819793701,
+            "source": "L18.o/6608"
+          },
+          "role": "entity message to routing group",
+          "source": {
+            "anchor": "2ce7ceb218be6c6cca16276ab30bf050d587f871472738b1903db772b8cd0bc3",
+            "bank": "MID",
+            "index": 6608,
+            "layer": 18,
+            "matrix": "o",
+            "position": 47
+          }
+        },
+        {
+          "boundary": "physical O write, live native intermediate blocks and Q group restoration",
+          "confirmation": false,
+          "evidence": [
+            "E3",
+            "E4"
+          ],
+          "receivers": [
+            {
+              "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+              "bank": "PRE",
+              "index": 4312,
+              "layer": 19,
+              "matrix": "q",
+              "position": 45
+            },
+            {
+              "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+              "bank": "PRE",
+              "index": 8083,
+              "layer": 19,
+              "matrix": "q",
+              "position": 45
+            }
+          ],
+          "record": "iiin-gg_shape_discovery-08/n1/month_first/core/00",
+          "record_measurements": {
+            "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+            "attenuation": 0.0023799538612365723,
+            "donor": "iiin-gg_shape_discovery-08/n1/month_first/core/10",
+            "entity_span": [
+              37,
+              38
+            ],
+            "family": "iiin-gg_shape_discovery-08",
+            "floor": 0.0,
+            "format": "month_first",
+            "head_write_norm": 1.0166891813278198,
+            "learned": 6.306171417236328e-05,
+            "learned_peer": 1088,
+            "norm": 0.0009028911590576172,
+            "parent_head": 4,
+            "q_active": [
+              4312,
+              8083
+            ],
+            "q_coefficients": [
+              -0.17842070758342743,
+              0.9887548685073853
+            ],
+            "query": 45,
+            "receiver": "L19.q",
+            "receiver_head": 24,
+            "record": "iiin-gg_shape_discovery-08/n1/month_first/core/00",
+            "restored": 0.03171372413635254,
+            "route": 0.03409367799758911,
+            "source": "L18.o/7171"
+          },
+          "role": "entity message to routing group",
+          "source": {
+            "anchor": "79e1e1c8cf687375eabaeb18d588ff81133f0089f4bf8b460e4a52ee5d652f0f",
+            "bank": "MID",
+            "index": 7171,
+            "layer": 18,
+            "matrix": "o",
+            "position": 45
+          }
+        }
+      ]
+    }
+  },
+  "prior_revision": "34fee158be8b1d33cec1dddbfcf522c2f9d79b11",
+  "same_exact_anchor_required": true,
+  "support_audit": {
+    "gemma.L15.mlp_down/7417": {
+      "families": 24,
+      "prompts": 48
+    },
+    "gemma.L16.o/1261": {
+      "families": 12,
+      "prompts": 24
+    },
+    "gemma.L16.o/5801": {
+      "families": 12,
+      "prompts": 24
+    },
+    "gemma.L16.o/5811": {
+      "families": 24,
+      "prompts": 48
+    },
+    "gemma.L16.v/1529": {
+      "families": 24,
+      "prompts": 48
+    },
+    "granite.L20.mlp_down/7417": {
+      "families": 24,
+      "prompts": 48
+    },
+    "granite.L22.o/3821": {
+      "families": 12,
+      "prompts": 24
+    },
+    "granite.L22.o/5141": null,
+    "granite.L22.o/6850": null,
+    "granite.L22.v/1529": {
+      "families": 24,
+      "prompts": 48
+    }
+  },
+  "verified_functional_supernodes": []
+}

@@ -1,0 +1,28 @@
+{
+  "artifacts": {
+    "summary.json": "a42e8e17fc4a3bbcafd98790149e0e95dc10d212802942ae49fcfd60264e1421"
+  },
+  "confirmationSha256": "f270ddee15ced0dbe9412885d113294c28110a97a5e5cc9bae97d419685bdd2d",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "kind": "confirmation",
+  "ruleSha256": "7087d0c15e7195405758505b00cf0dd8af2de2a90b72e6157e52c49504bc99dc",
+  "source": {
+    "created_utc": "2026-11-30T10:15:25.717679+00:00",
+    "cuda": "12.8",
+    "git_sha": "92710cd50f8d6fe291c1d6bbd13e37327822709c",
+    "git_tracked_changes": true,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "sources": {
+    "gemma:functional": "4e7dc0cb02d18a6fcd3f7d91bddeb4cf1bbcc791cc65efe27880a03c3ce69845",
+    "gemma:staged": "ec2a72c312c3e076e40834db2de248cdc71dfa4f4e904b99a2a855370bdce820",
+    "granite:downstream": "fbe243ecb9c5080cb0ab9d4bdad87f8328b94fafc00cf727fce4b013c8b8dd28",
+    "granite:functional": "5deb527f2a280435bce0d626e5632f6ed145ceade68977e26bfe5fb0c7d200f7",
+    "granite:staged": "f5e6179dd1e3e6b4ca305c0458e57dd5c7dfc64febab6c44d4dc5bcbc139f698"
+  },
+  "targets": {}
+}

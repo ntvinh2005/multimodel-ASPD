@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "records.jsonl": "b7523eb951e13586cdf784f76ecdbebc29beaa8de0b229609b2766f0a2699db6",
+    "summary.json": "2baa0099b6bd9aa26eee63f9756940c2a568ae1790b6e8a353e23255e86e6f5c"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "jointSha256": "c079942c54af7d432f809671acc515d804a9d9950cfbed1e09e12cccb3358c1e",
+  "max_rss_kib": 5702420,
+  "mode": "staged",
+  "model": "granite",
+  "native_lanes": 14,
+  "peak_gpu_reserved_bytes": 10498342912,
+  "planSha256": null,
+  "preparedSha256": "f270ddee15ced0dbe9412885d113294c28110a97a5e5cc9bae97d419685bdd2d",
+  "ruleSha256": "7087d0c15e7195405758505b00cf0dd8af2de2a90b72e6157e52c49504bc99dc",
+  "seconds": 22.83302908204496,
+  "source": {
+    "created_utc": "2026-11-30T10:11:37.996941+00:00",
+    "cuda": "12.8",
+    "git_sha": "18de1d641670fc7eb05d61ac696e222b8503a70b",
+    "git_tracked_changes": false,
+    "hostname": "c0802a-s17.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53501397",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg3_confirmation",
+  "tf32": false
+}

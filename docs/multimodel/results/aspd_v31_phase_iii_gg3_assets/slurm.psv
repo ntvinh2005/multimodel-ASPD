@@ -1,0 +1,17 @@
+JobID|JobName|Partition|Submit|Start|End|ElapsedRaw|State|ExitCode|AllocCPUS|AllocTRES
+53499971|aspd-gg2-factorial|hpg-rtx6000|2026-11-30T04:55:54|2026-11-30T04:56:02|2026-11-30T04:56:35|33|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53500036|aspd-phase3gg-joint|hpg-b200|2026-11-30T04:57:30|2026-11-30T05:04:12|2026-11-30T05:08:49|277|COMPLETED|0:0|4|billing=4,cpu=4,energy=159290,gres/gpu:b200=1,gres/gpu=1,mem=18G,node=1
+53500673|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:02:04|2026-11-30T05:03:32|2026-11-30T05:04:06|34|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53500674|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:02:04|2026-11-30T05:03:32|2026-11-30T05:04:10|38|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53500779|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:04:40|2026-11-30T05:05:02|2026-11-30T05:05:39|37|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53500780|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:04:40|2026-11-30T05:05:02|2026-11-30T05:05:37|35|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53500930|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:06:20|2026-11-30T05:06:31|2026-11-30T05:07:07|36|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53500931|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:06:20|2026-11-30T05:06:31|2026-11-30T05:07:04|33|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501397|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:09:38|2026-11-30T05:11:01|2026-11-30T05:11:40|39|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501398|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:09:38|2026-11-30T05:11:01|2026-11-30T05:11:35|34|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501399|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:09:38|2026-11-30T05:11:01|2026-11-30T05:11:41|40|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501759|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:12:32|2026-11-30T05:14:02|2026-11-30T05:14:39|37|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501760|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:12:32|2026-11-30T05:14:02|2026-11-30T05:14:41|39|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501761|aspd-gg3-qparent|hpg-rtx6000|2026-11-30T05:12:32|2026-11-30T05:14:02|2026-11-30T05:14:41|39|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501957|aspd-gg3-qparent|hpg-rtx6000|2026-11-30T05:15:54|2026-11-30T05:17:03|2026-11-30T05:17:41|38|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
+53501958|aspd-phase3gg3|hpg-rtx6000|2026-11-30T05:15:55|2026-11-30T05:17:03|2026-11-30T05:17:35|32|COMPLETED|0:0|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1
