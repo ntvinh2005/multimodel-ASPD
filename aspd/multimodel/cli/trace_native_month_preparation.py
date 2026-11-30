@@ -153,18 +153,13 @@ def evaluate(unit, cases, measures, site, middle, mode, device):
             amplitude,
         )
         keys = list(raw_arms)
-        live = native_source_path(
-            unit,
-            raw,
-            site,
-            middle,
-            native,
-            head,
-            torch.stack(list(raw_arms.values())).to(device),
-            mode=mode,
-        )
+        live_edits = torch.stack(list(raw_arms.values())).to(device)
+        live = native_source_path(unit, raw, site, middle, native, head, live_edits, mode=mode)
         arms = live["value"] - live["value"][0]
-        edits = torch.stack([raw_arms["identity"], crossed]).to(device)
+        # Equal kernel shapes keep the independent clean preflight from
+        # conflating restoration with FP32 variation between batch kernels.
+        edits = torch.zeros_like(live_edits)
+        edits[1] = crossed.to(device)
         restoration = {}
         for actors in (("attn",), ("mlp",), ("attn", "mlp")):
             shot = native_source_path(
