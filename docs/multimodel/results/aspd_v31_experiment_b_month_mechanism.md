@@ -107,3 +107,22 @@ python -m aspd.multimodel.cli.trace_month_component prepare \
 ```
 
 The targeted native B pilot uses a single Slurm allocation for SmolLM2 and Granite, with separate sequential processes and output seals. It changes the upstream state before the nominated operation and preserves the already-established recipient Q/K routing when carrying the late measured V difference to the query. The existing direct receiver evaluation establishes content transport. This new source restoration asks which preceding native operation contributes to that content under the declared boundary.
+
+## Balanced pilot results
+
+The balanced discovery job 53443496 evaluated 178 source profiles, 113 receiver-local MLP records and 32 clamped-corridor date records. The run took 247.45 seconds and used 63.09 GiB of peak PyTorch reserved GPU memory. Checkpoint loading is included. Identical-arm replay produced zero message and receiver drift. The independent single-versus-batched V discrepancy was at most 4.11e-6 in day-first and 1.06e-5 in ISO. All 6 and 5 active date removals, respectively, cleared ten times the corresponding message norm floor.
+
+At the marked month end, MID:27 fired on 6/6 August–December day-first dates, 5/6 corresponding ISO dates, and 0/10 earlier dates in either format. With both date donors never jointly active, no Month/27 donor scalar could be compared on this cohort. Removing its clean Down write shifted the late message toward the foil by +0.0605 in day-first and +0.0837 in ISO, compared with +0.0153 and +0.0297 for norm-matched same-matrix learned writes. The foil lay outside the naturally supported donor set. This makes category or gain modulation a viable account.
+
+| Receiver-local removal, patched minus clean | Families | Mean signed normalized Down effect | Mean norm-control magnitude |
+|---|---:|---:|---:|
+| Gemma L14 Gate/MID:7417, day-first | 6 | +0.1261 | 0.0184 |
+| Gemma L14 Up/MID:27, day-first | 6 | +0.3386 | 0.0126 |
+| Gemma L14 Up/MID:27, ISO | 5 | +0.3613 | 0.0174 |
+| Gemma L14 Gate/MID:7417, ISO | 0 | unavailable | unavailable |
+
+The sign is the change in gated receiving coefficient multiplied by the write norm and divided by the archived output scale. It is the opposite subtraction convention to a clean-minus-intervened Taylor estimate. These same-anchor replay effects verify that replacing the indicated input contribution can affect the native local Down computation on the tested active discovery cases. They do not establish a stronger feature-selective interpretation. The preliminary learned peers were inactive for these local rows. The active-cohort run expands the peer search using naturally coactive cases and calibrates the matched removal norm per case.
+
+The corridor nominates L15 attention and L19 MLP as the strongest relative propagation sites in their operation classes. Both are carried forward as restoration targets. A passive probe of the A candidate L15 Down/MID:7417 at the same B month token showed a mean +0.02656 coefficient response to L14 Down/27 removal in six coactive day-first families. This measured response is total under the source corridor and could reach the readout through several live computations. It neither tests a direct ASPD edge nor places the two previously measured circuits on one anchor.
+
+In the next run, live and restored source replays use equal padded batch shapes. Candidate-donor and Down-removal interventions each receive a separate norm-matched learned and random control. Cross-format donor effects are available in both their natural scale and a version matched to the within-format edit norm.

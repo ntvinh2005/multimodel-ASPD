@@ -117,7 +117,11 @@ def corridor_summary(rows):
             arms = {"cases": len(conditions), "fraction_resolved_above_10x_floor": substantive}
             for key in ("message_fraction", "mlp_fraction", "message_l2", "mlp_l2", "write_l2"):
                 arms[key] = by_family((r["group"], r["arms"][name][key]) for r in conditions)
-            if name.startswith("restore_"):
+            if name.startswith("restore_") or name in (
+                "half_remove",
+                "active_learned_remove",
+                "norm_matched_remove",
+            ):
                 reference = "remove"
             else:
                 reference = "month_same_format"

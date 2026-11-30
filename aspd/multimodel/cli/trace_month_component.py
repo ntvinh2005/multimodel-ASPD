@@ -425,29 +425,54 @@ def local_effects(model, factors, io, profiles, messages, selected, seed):
     return out
 
 
+def coactive_peers(cases, support, catalog):
+    """Return a short matrix-matched peer cohort nominated by active family coverage."""
+    gathered = {p: set() for p in MATRICES}
+    for fmt in FORMATS:
+        observed = [r for r in cases if r["role"] == "date" and r["format"] == fmt]
+        for part, target in TARGETS.items():
+            groups = defaultdict(set)
+            beta = catalog[MATRICES[part]].beta
+            for row in observed:
+                alive = set(support[row["id"]]["mid_ids"])
+                if {27, target} <= alive:
+                    for i in alive - set(TARGETS.values()):
+                        if beta[i] > 0.07:
+                            groups[i].add(row["group"])
+            ranked = sorted(
+                groups, key=lambda i: (-len(groups[i]), abs(float(beta[i] - beta[target])), i)
+            )
+            gathered[part].update(ranked[:16])
+    return gathered
+
+
 def choose_controls(profiles, peers):
     means = {}
     for fmt in FORMATS:
-        records = [p for row, p in profiles if row["role"] == "date" and row["format"] == fmt]
+        records = [
+            (row, p) for row, p in profiles if row["role"] == "date" and row["format"] == fmt
+        ]
         means[fmt] = {}
         for part in ("gate", "up", "down"):
             target = (part, TARGETS[part])
-            eligible = [p for p in records if p[target]["active"] and p["down", 27]["active"]]
+            eligible = [
+                (r, p) for r, p in records if p[target]["active"] and p["down", 27]["active"]
+            ]
             ranked = []
             for i in peers[part]:
-                coactive = [p for p in eligible if p[part, i]["active"]]
+                coactive = [(r, p) for r, p in eligible if p[part, i]["active"]]
                 score = (
                     np.mean(
                         [
                             abs(abs(p[part, i]["signed_write"]) - abs(p[target]["signed_write"]))
-                            for p in coactive
+                            for _, p in coactive
                         ]
                     )
                     if coactive
                     else float("inf")
                 )
-                ranked.append((-len(coactive), score, i))
-            means[fmt][part] = min(ranked)[2] if eligible and min(ranked)[0] < 0 else None
+                ranked.append((-len({r["group"] for r, _ in coactive}), -len(coactive), score, i))
+            means[fmt][part] = min(ranked)[3] if eligible and min(ranked)[0] < 0 else None
     return means
 
 
@@ -515,17 +540,25 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
             d["e"] * u if active and d["donor_active"] and d["reference_active"] else None
         )
     patch = messages["month_same_format"]
-    norm = float(patch.norm() if patch is not None else messages["remove"].norm())
-    messages["norm_matched"] = matched_change(
-        torch.randn(u.shape, device=device, generator=generator), norm
-    )
+    remove_norm = float(messages["remove"].norm())
+    norm = float(patch.norm()) if patch is not None else remove_norm
+    noise = torch.randn(u.shape, device=device, generator=generator)
     peer_component = profiles[ident].get(("down", peer))
     peer_u = factor[MATRICES["down"]][0][peer] if peer is not None else None
-    messages["active_learned"] = (
-        matched_change(-peer_component["e"] * peer_u, norm)
-        if peer_component and peer_component["active"]
-        else None
+    peer_edit = (
+        -peer_component["e"] * peer_u if peer_component and peer_component["active"] else None
     )
+    messages["norm_matched"] = matched_change(noise, norm)
+    messages["active_learned"] = matched_change(peer_edit, norm) if peer_edit is not None else None
+    if patch is not None:
+        messages["norm_matched_remove"] = matched_change(noise, remove_norm)
+        messages["active_learned_remove"] = (
+            matched_change(peer_edit, remove_norm) if peer_edit is not None else None
+        )
+        cross = messages["month_cross_format"]
+        messages["month_cross_format_equal_norm"] = (
+            matched_change(cross, norm) if cross is not None else None
+        )
     names = [k for k, v in messages.items() if v is not None]
     edits = torch.stack([messages[k] for k in names])
     head_layer, head = HEADS[MODEL]
@@ -545,7 +578,9 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
         return delta.transpose(1, 2) @ base["mass"]
 
     delta_message = refs(live)
-    restoration_edit = torch.stack([messages["identity"], messages["remove"]])
+    # Keep the live and restoration passes on the same native kernel shapes.
+    restoration_edit = torch.zeros_like(edits)
+    restoration_edit[1] = messages["remove"]
     restore_names = [f"restore_L{j:02d}_{kind}" for j, kind in sites]
     rest = [
         trace_month_corridor(model, raw, head_layer, head, restoration_edit, restore=(j, kind))
@@ -554,7 +589,7 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
     for shot in rest:
         if float((shot["value"][0] - live["value"][0]).abs().max()) > 1e-5:
             raise ValueError("restoration clean row diverges from the live replay")
-    arms = torch.cat([delta_message, *[refs(shot)[1:] for shot in rest]])
+    arms = torch.cat([delta_message, *[refs(shot)[1:2] for shot in rest]])
     output = replay_receiver_layer(
         unit,
         raw["ids"],
@@ -664,6 +699,7 @@ def run(args, reference):
     peers = {p: all_controls(catalog, p) for p in MATRICES}
     peers["down"] = sorted(set(peers["down"]) | set(CONTROLS.values()))
     previous = None
+    restoration_sha = None
     if args.plan:
         previous, _ = sealed(args.plan)
         if previous["prepared_sha"] != prep_sha or previous["split"] != "discovery":
@@ -679,6 +715,14 @@ def run(args, reference):
         sites = [(d["layer"], k) for k, d in planned["restorations"].items()]
     else:
         sites = []
+        if args.restoration_from:
+            old, restoration_sha = sealed(args.restoration_from)
+            if old["split"] != "discovery" or old["checkpointSha256"] != prep["checkpointSha256"]:
+                raise ValueError("restoration nominations require compatible discovery evidence")
+            nominations = json.loads((args.restoration_from / "plan.json").read_text())[
+                "restorations"
+            ]
+            sites = [(d["layer"], k) for k, d in nominations.items()]
     args.output.mkdir()
     backend = V31CheckpointBackend(
         backend_options(reference), work_dir=args.output / "stream_state"
@@ -693,6 +737,9 @@ def run(args, reference):
             tokenizers,
             reference["batch_topk"]["task_anchor_budget_per_pool"],
         )
+        if args.plan is None and prep.get("cohort") == "active":
+            nominated = coactive_peers(cases, support, catalog)
+            peers = {part: sorted(set(values) | nominated[part]) for part, values in peers.items()}
         model = backend.source_model(MODEL)
         model.float().config._attn_implementation = "eager"
         factors = backend.factors(MODEL)
@@ -776,7 +823,10 @@ def run(args, reference):
                 if len(results) % 8 == 0:
                     print(f"replayed {len(results)} date recipients", flush=True)
         if previous is None:
-            planned = {"controls": selected, "restorations": nominate_sites(results)}
+            planned = {
+                "controls": selected,
+                "restorations": nominations if args.restoration_from else nominate_sites(results),
+            }
     finally:
         backend.close()
     _write_jsonl(args.output / "profiles.jsonl", profile_rows)
@@ -790,6 +840,7 @@ def run(args, reference):
             "split": args.split,
             "prepared_sha": prep_sha,
             "background_sha": background_sha,
+            "restoration_plan_sha": restoration_sha,
             "checkpointSha256": prep["checkpointSha256"],
             "profiles": len(profile_rows),
             "local": len(local_rows),
@@ -816,6 +867,7 @@ def main():
     p.add_argument("--background", type=Path)
     p.add_argument("--plan", type=Path)
     p.add_argument("--cohort", choices=("balanced", "active"), default="balanced")
+    p.add_argument("--restoration-from", type=Path)
     p.add_argument("--split", choices=("discovery", "heldout"), default="discovery")
     args = p.parse_args()
     _, reference = read_contract(args.config)

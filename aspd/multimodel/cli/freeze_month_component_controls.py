@@ -63,12 +63,16 @@ def main():
                 continue
             beta = catalog[matrix].beta
             controls = eligible_controls(relevant, beta, TARGETS[part])
-            selected = next((c for c in controls if c["families"] >= MIN_DISCOVERY_FAMILIES), None)
+            qualified = [c for c in controls if c["families"] >= MIN_DISCOVERY_FAMILIES]
+            measured = plan["controls"][fmt][part]
+            selected = next((c for c in qualified if c["id"] == measured), None)
+            if selected is None and qualified:
+                selected = qualified[0]
             plan["controls"][fmt][part] = selected["id"] if selected is not None else None
             support[fmt][part] = controls
     plan["control_selection"] = {
         "epoch": "before any heldout evaluation",
-        "selection": "same matrix, beta > .07, ranked independent joint-support families, then cases, beta match, stable id",
+        "selection": "same matrix, beta > .07, retain the measured prior norm-calibrated match if it qualifies; otherwise rank independent joint-support families, cases, beta and stable id",
         "min_discovery_families": MIN_DISCOVERY_FAMILIES,
         "min_confirmation_families": MIN_CONFIRMATION_FAMILIES,
         "norm_matching": "normalize learned removal direction to target rank-one write norm in each active case",
