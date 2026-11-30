@@ -1,0 +1,7 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  6.54it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 12.42it/s]
+/blue/thai/share/multimodel-ASPD/repo/.venv/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict_loader.py:153: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.77it/s]
+Completed C2 background 512, family 0: 2.68s
+Completed C2 background 513, family 0: 2.69s

@@ -1,0 +1,3 @@
+JobID|State|AllocCPUS|AllocTRES|Elapsed|ExitCode
+53452288|COMPLETED|4|billing=4,cpu=4,energy=132542,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|00:04:17|0:0
+53453029|COMPLETED|4|billing=4,cpu=4,energy=120875,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|00:03:57|0:0

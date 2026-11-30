@@ -1,0 +1,26 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.64it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 10.05it/s]
+/blue/thai/share/multimodel-ASPD/repo/.venv/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict_loader.py:153: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 115.30it/s]
+Completed C2 background 512, family 0: 1.70s
+Completed C2 background 513, family 0: 0.01s
+Completed C2 background 514, family 1: 1.26s
+Completed C2 background 515, family 1: 2.58s
+Completed C2 background 516, family 2: 1.27s
+Completed C2 background 517, family 2: 2.43s
+Completed C2 background 518, family 3: 1.25s
+Completed C2 background 519, family 3: 2.40s
+Completed C2 background 520, family 4: 1.27s
+Completed C2 background 521, family 4: 2.38s
+Completed C2 background 522, family 5: 1.29s
+Completed C2 background 523, family 5: 2.44s
+Completed C2 background 524, family 6: 1.24s
+Completed C2 background 525, family 6: 2.41s
+Completed C2 background 526, family 7: 1.26s
+Completed C2 background 527, family 7: 2.39s
+Completed C2 background 528, family 8: 1.25s
+Completed C2 background 529, family 8: 2.42s
+Completed C2 background 530, family 9: 1.23s
+Completed C2 background 531, family 9: 2.30s
+Completed C2 background 532, family 9: 0.49s

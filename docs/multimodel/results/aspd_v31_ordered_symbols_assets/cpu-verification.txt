@@ -1,0 +1,6 @@
+python -m pytest -q tests/test_ordered_symbols.py tests/test_relational_composition.py
+13 passed in 3.42s
+ruff check on the C2 preparer, runner, summarizer, generator, and tests
+All checks passed
+bash -n slurm/multimodel/aspd_v31_experiment_c2_ordered_symbols.sbatch
+Exit 0
