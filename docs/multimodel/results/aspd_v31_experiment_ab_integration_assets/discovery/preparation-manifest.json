@@ -1,0 +1,35 @@
+{
+  "artifacts": {
+    "cohort.jsonl": "050b84bb7c674c61143839c22106b64882739146e5d3bb312fcb1188d6ca17a3"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "temporal-experiment-ab-integration-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "driver_sha": "3f3f5d6f51d70b97ece1045ef3e5935cd73b815aac0fce15211a77d922add7f7",
+  "families": 10,
+  "models": {
+    "gemma": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "granite": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "smol": "31b70e2e869a7173562077fd711b654946d38674"
+  },
+  "pools": 3,
+  "rows": 120,
+  "source": {
+    "created_utc": "2026-11-30T04:01:08.059873+00:00",
+    "cuda": "12.8",
+    "git_sha": "91d6501c598d5377e0161d392b51b830af76a4b6",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery",
+  "task_budget": 1536,
+  "tokenizer_revisions": {
+    "gemma": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "granite": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "smol": "31b70e2e869a7173562077fd711b654946d38674"
+  }
+}
