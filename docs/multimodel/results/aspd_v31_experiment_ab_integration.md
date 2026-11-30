@@ -29,3 +29,31 @@ python -m aspd.multimodel.cli.trace_temporal_ab summarize \
   --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \
   --prepared "$OUTPUT" --output "$SUMMARY"
 ```
+
+## Discovery observation and confirmation decision
+
+Job 53451928 measured 120 cases from 10 families on one B200 and four CPUs. The first two-family canary took 5.16 seconds. All native cases took 23.82 seconds, and the runner took 253.74 seconds including the checkpoint load and joint encoding. Slurm allocation elapsed 4m34s. Peak PyTorch reserved memory was 65.33 GB (60.85 GiB). No-op replay and clean L22 V recovery were exact in every case.
+
+All 20 late written dates were A/B/V coactive and had an active same-matrix control. The signed normalized B→A coefficient shift was +0.02580 [0.02131, 0.03000]. It exceeded the random write by +0.00849 [0.00063, 0.01545], while the learned magnitude exceeded the B target shift by +0.02329 [0.01385, 0.03383]. Thus B removal causes a bounded total A response, but the coefficient magnitude itself did not demonstrate feature-specific coupling.
+
+| Selective A restoration during B removal | Signed attenuation [family 95% CI] | Advantage over active learned restoration | Advantage over random restoration |
+|---|---:|---:|---:|
+| L22 H1 month-foil oriented source message | +0.001694 [0.001273, 0.002058] | +0.004870 [0.003665, 0.006121] | +0.002089 [0.001287, 0.002901] |
+| L22 query MLP | +0.000179 [0.000092, 0.000273] | +0.000523 [0.000303, 0.000749] | +0.000225 [0.000064, 0.000408] |
+
+The native L19 and joint restores did not independently beat the random comparator for the receiving MLP. Written code rows also showed selective A attenuation, so the discovery data alone do not establish that the route is calendar-specific. This nominated only the matched-control A-selective restoration in the original late-date boundary.
+
+The frozen independent test uses 24 fresh families, separate new prefixes and query templates, different date values and distinct joint natural backdrops within the sealed cache. Confirmation requires at least 12 eligible paired families, positive pointwise 95% lower bounds for signed attenuation and its advantages over both controls at both receivers, and the established 10× backend floor with at least 90% numerical resolution. Other premeasured arms remain comparators. A successful test would support a contribution mediated through the rank-one L15 A write within the tested corridor. It would leave exact intermediate nodes, a direct cross-layer edge, and any specific L16 V bridge open.
+
+```bash
+python -m aspd.multimodel.cli.trace_temporal_ab freeze \
+  --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \
+  --prepared "$DISCOVERY" --summary "$DISCOVERY_SUMMARY" --output "$FREEZE"
+python -m aspd.multimodel.cli.trace_temporal_ab prepare \
+  --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \
+  --split heldout --families 24 --output "$CONFIRMATION_PREPARED"
+python -m aspd.multimodel.cli.trace_temporal_ab run \
+  --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \
+  --prepared "$CONFIRMATION_PREPARED" --background "$BACKGROUND" \
+  --freeze "$FREEZE" --output "$CONFIRMATION_OUTPUT"
+```

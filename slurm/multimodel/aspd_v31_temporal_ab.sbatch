@@ -19,6 +19,11 @@ test ! -e "${OUTPUT:?fresh output path}"
 export HF_HOME=/blue/thai/vinhnguyen1/multimodel-ASPD/cache/huggingface
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+extra=()
+if [[ ${STAGE:-discovery} == heldout ]]; then
+    test "$(cat "${FREEZE:?sealed AB discovery freeze}/COMPLETE")" = "${FREEZE_SHA:?AB freeze hash}"
+    extra+=(--freeze "$FREEZE")
+fi
 exec ../../.venv/bin/python -u -m aspd.multimodel.cli.trace_temporal_ab run \
   --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \
-  --prepared "$PREPARED" --background "$BACKGROUND" --output "$OUTPUT"
+  --prepared "$PREPARED" --background "$BACKGROUND" --output "$OUTPUT" "${extra[@]}"

@@ -63,6 +63,44 @@ TEMPLATES = (
         "What month appears in the entry?",
     ),
 )
+HOLDOUT_TEMPLATES = (
+    (
+        "The visitor book shows the date: ",
+        "The visitor book shows the code: ",
+        "A new visitor book gives the date: ",
+        "What month is named here?",
+    ),
+    (
+        "The work order lists a date of ",
+        "The work order lists a code of ",
+        "The contractor describes the date as ",
+        "Give the displayed month.",
+    ),
+    (
+        "This service record displays the date: ",
+        "This service record displays the code: ",
+        "The service note reports the date: ",
+        "Read out the month.",
+    ),
+    (
+        "The customs entry marks the date as ",
+        "The customs entry marks the code as ",
+        "A customs form presents the date as ",
+        "Report the month shown.",
+    ),
+    (
+        "The storage label states the date: ",
+        "The storage label states the code: ",
+        "The storage tag indicates a date of ",
+        "State the month in this label.",
+    ),
+    (
+        "The invoice sheet sets the date at ",
+        "The invoice sheet sets the code at ",
+        "The invoice note prints the date as ",
+        "Read the named month.",
+    ),
+)
 PAIRS = ((9, 10), (10, 12), (11, 9), (12, 11), (9, 12))
 
 
@@ -73,7 +111,8 @@ def design(families, split):
         early, day = 1 + (5 * i) % 8, 13 + (3 * i) % 16
         day_foil = 13 + (3 * i + 5) % 16
         year = (2230 if split == "discovery" else 2330) + 3 * i
-        lead, code, alt, query = TEMPLATES[(i + (split == "heldout")) % len(TEMPLATES)]
+        templates = HOLDOUT_TEMPLATES if split == "heldout" else TEMPLATES
+        lead, code, alt, query = templates[i % len(templates)]
         for role, fmt, mm, other, dd, yy, prefix in (
             ("date", "day_first", month, foil, day, year, lead),
             ("changed_day", "day_first", month, foil, day_foil, year, lead),
@@ -285,6 +324,12 @@ def record_case(row, unit, factors, support, norms, cache, date_pair, device):
         },
         "message_floor": msgfloor,
         "receiving_mlp_floor": mlpfloor,
+        "restore_A_message_l2": float(
+            (msg[ARMS.index("remove_B")] - msg[ARMS.index("restore_A")]).norm()
+        ),
+        "restore_A_mlp_l2": float(
+            (mlp[ARMS.index("remove_B")] - mlp[ARMS.index("restore_A")]).norm()
+        ),
         "arms": reps,
     }
 
@@ -298,8 +343,21 @@ def run(args, reference):
         or meta["checkpointSha256"] != reference["checkpoint_manifest_sha256"]
     ):
         raise ValueError("prepared AB cohort mismatches the frozen checkpoint")
-    if meta["split"] != "discovery":
-        raise ValueError("AB discovery runner cannot open heldout preparations")
+    frozen_sha = None
+    if meta["split"] == "heldout":
+        if args.freeze is None:
+            raise ValueError("AB confirmation needs a sealed discovery freeze")
+        freeze, frozen_sha = sealed(args.freeze)
+        if (
+            freeze["dataset"] != DATASET
+            or freeze["checkpointSha256"] != meta["checkpointSha256"]
+            or freeze["min_families"] > meta["families"]
+            or freeze["control"] != COMPONENTS["C"].key
+            or freeze["primary"] != "written_date_selective_A_restoration"
+        ):
+            raise ValueError("frozen scope, coverage, control or checkpoint differs")
+    elif args.freeze is not None:
+        raise ValueError("discovery cannot consume a confirmation freeze")
     rows = list(jsonl(args.prepared / "cohort.jsonl"))
     _, tokenizers = load_tokenizer_contract(reference)
     args.output.mkdir()
@@ -308,7 +366,9 @@ def run(args, reference):
     backend = V31CheckpointBackend(
         backend_options(reference), work_dir=args.output / "stream_state"
     )
-    support, bg_sha = encode_support(backend, rows, meta, tokenizers, args.background, 520)
+    support, bg_sha = encode_support(
+        backend, rows, meta, tokenizers, args.background, 536 if frozen_sha else 520
+    )
     model = backend.source_model("gemma")
     model.float().config._attn_implementation = "eager"
     unit = SimpleNamespace(forward_model=model, text_backbone=model.model, key="gemma")
@@ -367,6 +427,7 @@ def run(args, reference):
             "gpu_reserved_bytes": torch.cuda.max_memory_reserved(),
             "rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
             "driver_sha": sha256_file(Path(__file__)),
+            "freeze_sha": frozen_sha,
         },
         ["records.jsonl"],
     )
@@ -463,15 +524,107 @@ def summarize(args):
                         f"restore_{restore}_axis_month_{node}_over_{peer or 'none'}"
                     ] = family_ci(vals)
         final["populations"][condition] = metrics
+    if meta.get("freeze_sha") is not None:
+        primary = final["populations"]["date"]
+        bounds = [
+            r["ci95"][0]
+            for k, r in primary["rows"].items()
+            if k.startswith("restore_A_axis_month") and r["ci95"] is not None and r["n"] >= 12
+        ]
+        count = primary["coactive"]
+        conditional = [
+            r
+            for r in records
+            if r["format"] == "day_first"
+            and r["role"] == "date"
+            and all(r["active"][k] for k in ("A", "B", "V"))
+        ]
+        resolved = {
+            "message": sum(
+                r["restore_A_message_l2"] > 10 * r["message_floor"] for r in conditional
+            ),
+            "mlp": sum(r["restore_A_mlp_l2"] > 10 * r["receiving_mlp_floor"] for r in conditional),
+        }
+        final["frozen_confirmation"] = {
+            "frozen_sha": meta["freeze_sha"],
+            "primary": "written_date_selective_A_restoration",
+            "restore_numerical_resolution": resolved,
+            "primary_cases": count,
+            "qualifies": (
+                primary["learned_families"] >= 12
+                and len(bounds) == 6
+                and min(bounds) > 0
+                and count > 0
+                and primary["message_floor_resolved"] >= 0.9 * count
+                and max(resolved.values()) <= count
+                and min(resolved.values()) >= 0.9 * count
+            ),
+        }
     write_json(args.output, final)
+
+
+def freeze(args):
+    source, source_sha = sealed(args.prepared)
+    if source["split"] != "discovery" or source["dataset"] != DATASET:
+        raise ValueError("confirmation nomination needs matching sealed discovery")
+    summary = json.loads(args.summary.read_text())
+    if summary["source_sha"] != source_sha:
+        raise ValueError("discovery summary does not describe the source seal")
+    target = summary["populations"]["date"]
+    bounds = [
+        r["ci95"][0]
+        for k, r in target["rows"].items()
+        if k.startswith("restore_A_axis_month") and r["ci95"] is not None
+    ]
+    if not (
+        target["learned_families"] >= 8
+        and len(bounds) == 6
+        and min(bounds) > 0
+        and target["message_floor_resolved"] >= 0.9 * target["coactive"]
+    ):
+        raise ValueError("discovery cannot qualify selective A mediation for confirmation")
+    args.output.mkdir()
+    plan = {
+        "dataset": DATASET,
+        "checkpointSha256": source["checkpointSha256"],
+        "discovery_sha": source_sha,
+        "discovery_summary_sha": sha256_file(args.summary),
+        "primary": "written_date_selective_A_restoration",
+        "primary_source": COMPONENTS["B"].key,
+        "mediator": COMPONENTS["A"].key,
+        "control": COMPONENTS["C"].key,
+        "random_control": "seeded same-norm source write",
+        "coactivity": [COMPONENTS[k].key for k in ("B", "A", "V")],
+        "population": "all written late-date prompts selected before intervention",
+        "min_families": 12,
+        "planned_families": 24,
+        "standard": "pointwise paired family 95% lower bound above zero for restoration and its advantages over both controls at each readout",
+        "backend_floor_multiplier": 10,
+        "required_resolution_rate": 0.9,
+        "readouts": [
+            "L22 H1 month-foil oriented message",
+            "L22 query MLP month-foil directed normal projection",
+        ],
+        "secondary": [
+            "same-surface written code",
+            "L19 native MLP restore",
+            "joint native L19 and selective A restore",
+            "direct A and V removal",
+            "population coactivity including ISO",
+        ],
+    }
+    write_json(args.output / "plan.json", plan)
+    seal(args.output, plan, ["plan.json"])
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("prepare", "run", "summarize"))
+    p.add_argument("action", choices=("prepare", "run", "summarize", "freeze"))
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--prepared", type=Path)
     p.add_argument("--background", type=Path)
+    p.add_argument("--freeze", type=Path)
+    p.add_argument("--summary", type=Path)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--families", type=int, default=10)
     p.add_argument("--split", choices=("discovery", "heldout"), default="discovery")
@@ -481,6 +634,8 @@ def main():
         prepare(args, reference)
     elif args.action == "run":
         run(args, reference)
+    elif args.action == "freeze":
+        freeze(args)
     else:
         summarize(args)
 
