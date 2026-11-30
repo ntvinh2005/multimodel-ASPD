@@ -292,7 +292,13 @@ def screen(args, registry, tokens, meta):
     permitted = (
         ("gg_confirmation",) if color_only else ("discovery", "behavior_confirmation", "gg_n2")
     )
-    if any(prep.get(k) != v for k, v in meta.items()) or prep["split"] not in permitted:
+    expected = dict(meta)
+    if color_only:
+        # Seal from the original N1/N5 pairwise cohort generator.
+        expected["naturalDriverSha256"] = (
+            "84c5775bafab7454c605cb6ee1e939bc4c875a9dc36a0a3ba4ed5425079b97d8"
+        )
+    if any(prep.get(k) != v for k, v in expected.items()) or prep["split"] not in permitted:
         raise ValueError("active configuration or split is incompatible")
     if (color_only or prep["split"] in ("behavior_confirmation", "gg_n2")) and (
         args.limit_families or not args.freeze or sealed(args.freeze)[1] != prep["freezeSha256"]
@@ -391,6 +397,8 @@ def screen(args, registry, tokens, meta):
             **meta,
             "split": prep["split"],
             "model": model,
+            "preparedDriverSha256": prep["naturalDriverSha256"],
+            "taskFilter": "n5_color" if color_only else None,
             "preparedSha256": prep_sha,
             "freezeSha256": prep["freezeSha256"],
             "benchmark": args.limit_families is not None,
