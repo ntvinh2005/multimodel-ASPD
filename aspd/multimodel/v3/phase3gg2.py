@@ -16,7 +16,17 @@ def hook(stack, module, fn, *, pre=False, kw=False):
 
 
 @torch.inference_mode()
-def local(unit, ids, layer, *, q_edits=None, input_edits=None, write_edits=None, query=None):
+def local(
+    unit,
+    ids,
+    layer,
+    *,
+    q_edits=None,
+    input_edits=None,
+    write_edits=None,
+    query=None,
+    capture_logits=False,
+):
     """Run same-shaped native lanes and return the actual matrix inputs and outputs."""
     block = unit.text_backbone.layers[layer]
     attn = block.self_attn
@@ -61,9 +71,10 @@ def local(unit, ids, layer, *, q_edits=None, input_edits=None, write_edits=None,
         hook(stack, attn.o_proj, o_input, pre=True)
         hook(stack, attn.o_proj, tap("o", write_edits, query))
         hook(stack, block.mlp.down_proj, tap("down"))
-        hook(stack, block, stop)
+        if not capture_logits:
+            hook(stack, block, stop)
         try:
-            unit.forward_model(
+            output = unit.forward_model(
                 input_ids=torch.tensor(ids, device="cuda"),
                 use_cache=False,
                 return_dict=True,
@@ -73,7 +84,9 @@ def local(unit, ids, layer, *, q_edits=None, input_edits=None, write_edits=None,
         except Boundary:
             pass
         else:
-            raise ValueError("missed local block")
+            if not capture_logits:
+                raise ValueError("missed local block")
+            seen["logits"] = output.logits[:, -1].float()
     return seen
 
 

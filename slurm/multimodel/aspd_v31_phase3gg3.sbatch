@@ -18,6 +18,7 @@ export HF_HOME=/blue/thai/share/multimodel-ASPD/cache/huggingface
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 extra=()
+if [[ "${MARGIN_DIAGNOSTIC:-0}" == 1 ]]; then extra+=(--margin-diagnostic --largest-families 4); fi
 if [[ -n "${FREEZE:-}" ]]; then extra+=(--plan "$FREEZE"); fi
 /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -u -m aspd.multimodel.cli.measure_phase3gg3 \
  --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml --prepared "${PREPARED:?}" \

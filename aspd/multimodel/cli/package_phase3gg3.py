@@ -33,6 +33,53 @@ def measured(root, names):
     return [], None
 
 
+def prior_witnesses():
+    def rows(path):
+        with gzip.open(path, "rt") as f:
+            return [json.loads(line) for line in f]
+
+    prep = {r["id"]: r for r in rows(GG2_ASSETS / "confirmation" / "cohort.jsonl.gz")}
+    confirmed = []
+    for model, layer, o_id, down_id in (
+        ("gemma", 16, 5811, 5811),
+        ("gemma", 16, 1261, 1261),
+        ("gemma", 16, 5801, None),
+        ("granite", 22, 3821, None),
+    ):
+        measured = rows(GG2_ASSETS / f"v-{model}-confirmation" / "records.jsonl.gz")
+        sample = next(
+            r
+            for r in measured
+            if r.get("o_id") == o_id
+            and r.get("resolved")
+            and r["selected"]
+            and (down_id is None or any(x["id"] == down_id for x in r["down"]))
+        )
+        indicator = next((d for d in sample["down"] if d["id"] == down_id), None)
+        chain = [
+            node(layer, "v", "PRE", 1529, sample["source"], sample["source_anchor"]),
+            node(layer, "o", "MID", o_id, sample["query"], sample["receiver_anchor"]),
+        ]
+        if indicator is not None:
+            chain.append(
+                node(layer, "mlp_down", "MID", down_id, sample["query"], sample["receiver_anchor"])
+            )
+        confirmed.append(
+            {
+                "model": model,
+                "path": "GG2 independently confirmed replay",
+                "revision": GG2_SHA,
+                "text": prep[sample["record"]]["prompt"],
+                "node_chain": chain,
+                "measurement": {k: v for k, v in sample.items() if k != "down"},
+                "mlp_readout": indicator,
+                "explanation": "conditional physical V-to-O edge in a fixed-routing intervention; if shown, a separate O-only and restoration arm measures the downstream projection",
+                "limit": "This reproduces a particular local causal readout. No month semantics or native routing function follows from the fixed-route edge.",
+            }
+        )
+    return confirmed
+
+
 def make_graph(runs, release, discovery, confirmation):
     prior = json.loads((GG2_ASSETS / "graph.json").read_text())
     match = json.loads((GG2_ASSETS / "semantic-ot" / "matching.json").read_text())
@@ -48,7 +95,7 @@ def make_graph(runs, release, discovery, confirmation):
     prompts = {
         r["id"]: r for cohort in (confirmation, discovery) for r in jsonl(cohort / "cohort.jsonl")
     }
-    examples = []
+    examples = prior_witnesses()
     output = {}
     for model, (parent, target, receiver) in LAYERS.items():
         graph = {"prior_gg2_evidence": prior["models"][model], "new": []}
@@ -182,7 +229,9 @@ def make_graph(runs, release, discovery, confirmation):
                 {
                     "id": "query-parent",
                     "evidence": ["E3", "E4"],
-                    "confirmed": False,
+                    "confirmed": json.loads((runs / path / "summary.json").read_text())[
+                        p["source"].split("/")[-1]
+                    ]["qualified"],
                     "witness_record": p,
                     "raw": path,
                 }

@@ -319,7 +319,7 @@ def downstream(setup, cases, locked):
 
 
 @torch.inference_mode()
-def convergence(setup, cases, locked):
+def convergence(setup, cases, locked, margin_diagnostic=False):
     uq, vq = setup.factor("q")
     uv, vv = setup.factor("v")
     uo, vo = setup.factor("o")
@@ -396,7 +396,12 @@ def convergence(setup, cases, locked):
             for j, k in enumerate(oids, 11):
                 writes[j] = -(vo[k] @ joint) * uo[k]
             replay = setup.local(
-                ids, q_edits=qs, input_edits=vv_edit, write_edits=writes, query=query
+                ids,
+                q_edits=qs,
+                input_edits=vv_edit,
+                write_edits=writes,
+                query=query,
+                capture_logits=margin_diagnostic,
             )
             if not torch.equal(replay["o"][0], replay["o"][1]) or not torch.equal(
                 replay["probability"], routing["probability"]
@@ -424,6 +429,19 @@ def convergence(setup, cases, locked):
                 source_write_rms=float(vwrite.norm()),
                 receivers=[],
             )
+            v_clean = clean["v"][0, source].float()
+            direct_messages = torch.stack([setup.message(p, v_clean) for p in probs]) + vv_edit
+            data["source_message_l2_change"] = (
+                (direct_messages - direct_messages[0]).norm(dim=-1).tolist()
+            )
+            if margin_diagnostic:
+                own = n["answers"][a["options"].index(a["answer"])][0]
+                alternate = n["answers"][a["options"].index(b["answer"])][0]
+                logits = replay["logits"]
+                margin = logits[:, alternate] - logits[:, own]
+                data["alternate_minus_original_candidate_logit_shift"] = (
+                    margin - margin[0]
+                ).tolist()
             rp = replay["probability"][:, head, query].float()
             contrast = g.route(rp, source_slots(a, "gemma"), a["source_slot"], b["source_slot"])
             effect_o = replay["o_in"][:, query].float() - base
@@ -630,6 +648,7 @@ def main():
     )
     p.add_argument("--model", choices=s.MODELS, required=True)
     p.add_argument("--plan", type=Path)
+    p.add_argument("--margin-diagnostic", action="store_true")
     p.add_argument("--largest-families", type=int)
     args = p.parse_args()
     t = time.monotonic()
@@ -682,7 +701,7 @@ def main():
     elif args.mode == "downstream":
         rows = downstream(setup, cases, locked)
     elif args.mode == "convergence":
-        rows = convergence(setup, cases, locked)
+        rows = convergence(setup, cases, locked, args.margin_diagnostic)
     else:
         rows = functional(setup, cases, all_rows)
     args.output.mkdir(exist_ok=False)
