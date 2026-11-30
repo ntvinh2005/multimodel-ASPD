@@ -1,0 +1,100 @@
+{
+  "artifacts": {
+    "pair_margins.jsonl": "514112b453f6b0984122ea79bcbba7df6a24f53726016630c4cce73c7eb59912",
+    "scores.jsonl": "688a0124b58adbb619994d9a88c1312087728b125d8a76d2ce2eb6d18d1aa8a6",
+    "summary.json": "5475a5e3cf609e903393ce8c99aa160e04ec013e728d125b43ed51ff00e9173b"
+  },
+  "benchmark": false,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "families": [
+    "iiin-gg_n2-00",
+    "iiin-gg_n2-01",
+    "iiin-gg_n2-02",
+    "iiin-gg_n2-03",
+    "iiin-gg_n2-04",
+    "iiin-gg_n2-05",
+    "iiin-gg_n2-06",
+    "iiin-gg_n2-07",
+    "iiin-gg_n2-08",
+    "iiin-gg_n2-09",
+    "iiin-gg_n2-10",
+    "iiin-gg_n2-11",
+    "iiin-gg_n2-12",
+    "iiin-gg_n2-13",
+    "iiin-gg_n2-14",
+    "iiin-gg_n2-15",
+    "iiin-gg_n2-16",
+    "iiin-gg_n2-17",
+    "iiin-gg_n2-18",
+    "iiin-gg_n2-19",
+    "iiin-gg_n2-20",
+    "iiin-gg_n2-21",
+    "iiin-gg_n2-22",
+    "iiin-gg_n2-23"
+  ],
+  "freezeSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "max_rss_kib": 5764444,
+  "model": "gemma",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "naturalDesignSha256": "aee7b05bf546eb3dd60933dc6cfa44a3d49e183709d94cd0cb39de9d95476d7a",
+  "naturalDriverSha256": "84c5775bafab7454c605cb6ee1e939bc4c875a9dc36a0a3ba4ed5425079b97d8",
+  "peak_gpu_reserved_bytes": 6002049024,
+  "preparedSha256": "de99e29f3e182d87efb34846a2951e884944c6f3a196d330b16484a966ad7081",
+  "rows": 1680,
+  "rule": {
+    "accuracy": 0.85,
+    "assignment": 0.75,
+    "complete_n3": 0.5,
+    "cross_format": "separate descriptive analysis",
+    "minimum_rows_per_family_format": "one complete query factorial",
+    "order": [
+      "n3",
+      "n2_four",
+      "n2_three",
+      "n1"
+    ],
+    "primary_formats": [
+      "day_first",
+      "month_first"
+    ],
+    "primary_mode": "single native token in all three models with exact prefix",
+    "query_switch": 0.75,
+    "reorder": 0.75,
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%",
+    "stratum": 0.7,
+    "tie_credit": "1/number tied"
+  },
+  "seconds": 20.29338555596769,
+  "source": {
+    "created_utc": "2026-11-30T07:49:01.931630+00:00",
+    "cuda": "12.8",
+    "git_sha": "244d2f20c52794d5d70e7a10d7122d1c15892469",
+    "git_tracked_changes": false,
+    "hostname": "c0801a-s17.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53479653",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_n2"
+}

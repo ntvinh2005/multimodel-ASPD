@@ -1,0 +1,46 @@
+{
+  "artifacts": {
+    "criteria.json": "337c5638b1959189288188ee6becca4c44155ba04d16c23aa40f0edf676acbd3"
+  },
+  "confirmationSha256": "3c5ad85e079dfcf3cfac440bf0a81f734b4b0887f947b8969e1dfb7211d9c778",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "discovery": {
+    "gemma": "89e54ea46aac909b3c5cc12e2791d10e264892fbac0cdd8049ecd3c7e4687b24",
+    "granite": "f4964427003255f503888db06911caf7bb859df42893f9d932073b1aab996ced"
+  },
+  "nativeNominations": {
+    "gemma": "3541d55e9f580eba4b69e5d61d865e0cb1524d32ce6a586058d0a7cf0cde4c33",
+    "granite": "07f06627e4da541996dc01297cb4ae6cc8ccadbf67e964ccdc3b290482308578"
+  },
+  "parents": {
+    "gemma": [
+      [
+        15,
+        7
+      ]
+    ],
+    "granite": [
+      [
+        18,
+        4
+      ],
+      [
+        17,
+        12
+      ]
+    ]
+  },
+  "registrationSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "source": {
+    "created_utc": "2026-11-30T08:12:10.432317+00:00",
+    "cuda": "12.8",
+    "git_sha": "dfec5c40593eed5b765fc1527625c8da4e4b6e29",
+    "git_tracked_changes": true,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_frontier_lock"
+}

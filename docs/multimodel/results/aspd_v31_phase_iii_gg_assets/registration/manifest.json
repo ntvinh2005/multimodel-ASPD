@@ -1,0 +1,65 @@
+{
+  "artifacts": {
+    "registration.json": "1207360706de7b7ea2363417dc5e9e6f9a455ad555d87c36cc743c880060a82e"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "fresh_cohorts": {
+    "gg_confirmation": 24,
+    "gg_discovery": 12,
+    "gg_n2": 24,
+    "gg_transfer": 24
+  },
+  "joint_order": [
+    "gemma",
+    "smol",
+    "granite"
+  ],
+  "n1_requalification": false,
+  "native_checks": "same-batch parity, independent floor, lexical, active-peer, equal-norm and novel content",
+  "native_nomination": "top recipient routing head, top covered head, historical head",
+  "naturalDesignSha256": "aee7b05bf546eb3dd60933dc6cfa44a3d49e183709d94cd0cb39de9d95476d7a",
+  "ot_cutoff": 0.012002102680746701,
+  "primary_format": [
+    "day_first",
+    "month_first"
+  ],
+  "primary_models": [
+    "gemma",
+    "granite"
+  ],
+  "prior_decision_sha": "8deb24c9d7fc2cadf6f4b62e6a3635d00dfe513d3b05a0a8da2d9808f3c27dcb",
+  "prior_discovery_sha": "35860933316636fc7ca29cf40bd8ec1aecdb9652df576465d4abeabe8a6374bd",
+  "prior_failures": {
+    "gemma": [],
+    "granite": [],
+    "smol": [
+      "accuracy",
+      "query_switch",
+      "assignment",
+      "reorder"
+    ]
+  },
+  "prior_publication": "f7f7c1d912e81887b0a964d01edb6199d360bebf",
+  "prior_scores": {
+    "gemma": "c5ba35b7db8b1395f335db65f0bb37653e8e24adbc90a57efe2122852ef22124",
+    "granite": "98432eb29458f53b9316a63d699f7347fd3e919ea0b5514ae94116ceeb793a57",
+    "smol": "64e9bc4304d51c41a9f5e5749ff3f3085f8763d0784ad362c849a8051a2787de"
+  },
+  "prior_three_model_pass": false,
+  "scope_selected_after_prior_results": true,
+  "selected": "n1",
+  "source": {
+    "created_utc": "2026-11-30T07:46:31.404750+00:00",
+    "cuda": "12.8",
+    "git_sha": "01b4423ca961cf2fd8ec90e46e11e00b86e912e2",
+    "git_tracked_changes": true,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_admission"
+}

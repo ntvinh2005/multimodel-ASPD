@@ -1,0 +1,23 @@
+[
+  {
+    "axis": "entity",
+    "head": 27,
+    "layer": 33,
+    "nominations": [
+      "top_routing",
+      "historical"
+    ],
+    "rank_mean": 1.545468697945277,
+    "task": "n1"
+  },
+  {
+    "axis": "entity",
+    "head": 24,
+    "layer": 19,
+    "nominations": [
+      "top_covered"
+    ],
+    "rank_mean": 1.0142257412274678,
+    "task": "n1"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "nominations.json": "0cd318ffaaa5dd4b8ad1376cb5cb88cbed90fae7ce916618b9a7219e70499838",
+    "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replays.jsonl": "24dc61cc534a1628379f1b400f0d0dd0f21d3f55cee387290e10963ebd99933a",
+    "summary.json": "b32d9cc020ea9dd54bd7152340295ac8d5989880524c935b05ade1beb9950d14"
+  },
+  "behaviorSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "benchmark": false,
+  "cases": 48,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "gpu": "NVIDIA B200",
+  "max_rss_kib": 5807636,
+  "model": "gemma",
+  "modelIdentity": {
+    "id": "google/gemma-2-2b-it",
+    "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+  },
+  "nativeSourceSha256": "7d17be58b70f5647a35cc58287eef3bf4112dcc51015654c2af7aa835d791850",
+  "peak_gpu_reserved_bytes": 5647630336,
+  "preparedSha256": "3c5ad85e079dfcf3cfac440bf0a81f734b4b0887f947b8969e1dfb7211d9c778",
+  "replays": 96,
+  "seconds": 57.728059948422015,
+  "source": {
+    "created_utc": "2026-11-30T08:01:28.749967+00:00",
+    "cuda": "12.8",
+    "git_sha": "7e74225deeddb906a238d7ef7d9a1d78488202dc",
+    "git_tracked_changes": false,
+    "hostname": "c0901a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53481995",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "circuit_confirmation",
+  "task": "n1"
+}

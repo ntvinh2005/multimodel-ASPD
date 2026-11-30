@@ -1,0 +1,41 @@
+{
+  "N2DecisionSha256": "310906681e2791734d4e99d0a5fc56d5e5e044a67f5470dfd46bc8fcd817d121",
+  "artifacts": {
+    "nominations.json": "e7fa8f56b45146d385f3fabe27b123de64269a9ebf9b6bade41119f1d9cb562f",
+    "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replays.jsonl": "65f3e4c513e972def1d9d60e782bb7956e6843e646baddf595131626c01bc087",
+    "summary.json": "8377fe5e0fb869a31e54358c2cc373f59a72377a802167f4155777a6efe49dd6"
+  },
+  "behaviorSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "benchmark": false,
+  "cases": 48,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "max_rss_kib": 5766412,
+  "model": "gemma",
+  "modelIdentity": {
+    "id": "google/gemma-2-2b-it",
+    "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+  },
+  "nativeSourceSha256": "0830ebd15283a71625212f80338e9b0ae4c01d3531f01d70889ef9ce7a27c8d1",
+  "peak_gpu_reserved_bytes": 5886705664,
+  "preparedSha256": "de99e29f3e182d87efb34846a2951e884944c6f3a196d330b16484a966ad7081",
+  "replays": 96,
+  "seconds": 41.53529519261792,
+  "source": {
+    "created_utc": "2026-11-30T08:23:45.930215+00:00",
+    "cuda": "12.8",
+    "git_sha": "528f95629e86a11bfd8829cb2dbd8f0bc7f85d27",
+    "git_tracked_changes": false,
+    "hostname": "c0801a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53488334",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_n2_generalization",
+  "task": "n2_four"
+}

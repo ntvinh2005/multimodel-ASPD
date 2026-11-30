@@ -1,0 +1,516 @@
+{
+  "all_month_panel_audits": [
+    {
+      "format": "day_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "day_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "day_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "day_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "day_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "day_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "iso",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "iso",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "iso",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "iso",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "iso",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "iso",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "mixed",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "mixed",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "mixed",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "mixed",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "mixed",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "mixed",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "month_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "month_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "month_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 0,
+      "task": "n1"
+    },
+    {
+      "format": "month_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "gemma",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "month_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "smol",
+      "style": 1,
+      "task": "n1"
+    },
+    {
+      "format": "month_first",
+      "lengths": {
+        "April": 1,
+        "August": 1,
+        "December": 1,
+        "February": 1,
+        "January": 1,
+        "July": 1,
+        "June": 1,
+        "March": 1,
+        "May": 1,
+        "November": 1,
+        "October": 1,
+        "September": 1
+      },
+      "model": "granite",
+      "style": 1,
+      "task": "n1"
+    }
+  ],
+  "candidate_lengths": {
+    "gemma": {
+      "1": 1200
+    },
+    "granite": {
+      "1": 1200
+    },
+    "smol": {
+      "1": 1200
+    }
+  },
+  "common_single_rows": 528,
+  "exact_anchors": {
+    "completed_source": 528,
+    "query.entity": 528,
+    "query.event": 384,
+    "receiver": 528,
+    "source.0.date": 528,
+    "source.0.entity": 528,
+    "source.0.event": 384,
+    "source.0.value": 528,
+    "source.1.date": 528,
+    "source.1.entity": 528,
+    "source.1.event": 384,
+    "source.1.value": 528,
+    "source.2.date": 144,
+    "source.2.entity": 144,
+    "source.2.value": 144
+  },
+  "families": 12,
+  "rows": 528,
+  "sequence_rows": {}
+}

@@ -1,0 +1,17 @@
+{
+  "failures": {
+    "n2_four": {
+      "gemma": [],
+      "granite": []
+    },
+    "n2_three": {
+      "gemma": [],
+      "granite": []
+    }
+  },
+  "qualified": [
+    "n2_four",
+    "n2_three"
+  ],
+  "selected": "n2_four"
+}

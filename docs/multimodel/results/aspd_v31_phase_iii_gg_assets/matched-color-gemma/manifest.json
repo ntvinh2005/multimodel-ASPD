@@ -1,0 +1,102 @@
+{
+  "artifacts": {
+    "pair_margins.jsonl": "38362f90e905e209f1946bc55694aaf00140159414613613de3c54814f47a8d0",
+    "scores.jsonl": "5dd4e21e284a925f0c4d3e8eafc166244180b037e615dcba4be3d97000b2c8d5",
+    "summary.json": "23d50717fe8de92ca70ca41cd245c7cbf49d5185a037fd94f04c2f5b3ebc78ff"
+  },
+  "benchmark": false,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "families": [
+    "iiin-gg_shape_confirmation-00",
+    "iiin-gg_shape_confirmation-01",
+    "iiin-gg_shape_confirmation-02",
+    "iiin-gg_shape_confirmation-03",
+    "iiin-gg_shape_confirmation-04",
+    "iiin-gg_shape_confirmation-05",
+    "iiin-gg_shape_confirmation-06",
+    "iiin-gg_shape_confirmation-07",
+    "iiin-gg_shape_confirmation-08",
+    "iiin-gg_shape_confirmation-09",
+    "iiin-gg_shape_confirmation-10",
+    "iiin-gg_shape_confirmation-11",
+    "iiin-gg_shape_confirmation-12",
+    "iiin-gg_shape_confirmation-13",
+    "iiin-gg_shape_confirmation-14",
+    "iiin-gg_shape_confirmation-15",
+    "iiin-gg_shape_confirmation-16",
+    "iiin-gg_shape_confirmation-17",
+    "iiin-gg_shape_confirmation-18",
+    "iiin-gg_shape_confirmation-19",
+    "iiin-gg_shape_confirmation-20",
+    "iiin-gg_shape_confirmation-21",
+    "iiin-gg_shape_confirmation-22",
+    "iiin-gg_shape_confirmation-23"
+  ],
+  "freezeSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "max_rss_kib": 5707252,
+  "model": "gemma",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "naturalDesignSha256": "aee7b05bf546eb3dd60933dc6cfa44a3d49e183709d94cd0cb39de9d95476d7a",
+  "naturalDriverSha256": "5dd5fc9e4f0f4e0a1866e01fbd252ecc421cbff6af15f79ca670d3f6e1cccb8b",
+  "peak_gpu_reserved_bytes": 5639241728,
+  "preparedDriverSha256": "84c5775bafab7454c605cb6ee1e939bc4c875a9dc36a0a3ba4ed5425079b97d8",
+  "preparedSha256": "3c5ad85e079dfcf3cfac440bf0a81f734b4b0887f947b8969e1dfb7211d9c778",
+  "rows": 288,
+  "rule": {
+    "accuracy": 0.85,
+    "assignment": 0.75,
+    "complete_n3": 0.5,
+    "cross_format": "separate descriptive analysis",
+    "minimum_rows_per_family_format": "one complete query factorial",
+    "order": [
+      "n3",
+      "n2_four",
+      "n2_three",
+      "n1"
+    ],
+    "primary_formats": [
+      "day_first",
+      "month_first"
+    ],
+    "primary_mode": "single native token in all three models with exact prefix",
+    "query_switch": 0.75,
+    "reorder": 0.75,
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%",
+    "stratum": 0.7,
+    "tie_credit": "1/number tied"
+  },
+  "seconds": 12.235668988898396,
+  "source": {
+    "created_utc": "2026-11-30T08:26:25.251500+00:00",
+    "cuda": "12.8",
+    "git_sha": "98131fde07a7c3898a5fc278b9db0cd2c2dcd71a",
+    "git_tracked_changes": false,
+    "hostname": "c0801a-s13.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53488855",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_confirmation",
+  "taskFilter": "n5_color"
+}

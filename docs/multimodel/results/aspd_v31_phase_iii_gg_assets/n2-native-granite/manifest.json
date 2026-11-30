@@ -1,0 +1,41 @@
+{
+  "N2DecisionSha256": "310906681e2791734d4e99d0a5fc56d5e5e044a67f5470dfd46bc8fcd817d121",
+  "artifacts": {
+    "nominations.json": "d5ef09bed98ecea4a7dd6643000b1343d606050d714bb1996daad2ba7d53a94d",
+    "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replays.jsonl": "22bf2c6edbdea9a246deb500acfb4e84e77a57325b484f4269cfa8c913f74fc2",
+    "summary.json": "f5fa5d5f343b46819df08067a4ff7609b07778bf29d7c967fc995895d661fe96"
+  },
+  "behaviorSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "benchmark": false,
+  "cases": 48,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "max_rss_kib": 5781212,
+  "model": "granite",
+  "modelIdentity": {
+    "id": "ibm-granite/granite-3.3-2b-instruct",
+    "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+  },
+  "nativeSourceSha256": "0830ebd15283a71625212f80338e9b0ae4c01d3531f01d70889ef9ce7a27c8d1",
+  "peak_gpu_reserved_bytes": 5666504704,
+  "preparedSha256": "de99e29f3e182d87efb34846a2951e884944c6f3a196d330b16484a966ad7081",
+  "replays": 96,
+  "seconds": 46.02083773678169,
+  "source": {
+    "created_utc": "2026-11-30T08:23:50.621895+00:00",
+    "cuda": "12.8",
+    "git_sha": "528f95629e86a11bfd8829cb2dbd8f0bc7f85d27",
+    "git_tracked_changes": false,
+    "hostname": "c0805a-s9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53488335",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "gg_n2_generalization",
+  "task": "n2_four"
+}

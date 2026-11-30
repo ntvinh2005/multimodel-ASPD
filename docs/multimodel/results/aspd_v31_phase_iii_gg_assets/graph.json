@@ -1,0 +1,462 @@
+{
+  "native_edges": [
+    {
+      "model": "gemma",
+      "source": "L16H4:message_at_continuation",
+      "destination": "L22H1:Q_at_continuation",
+      "source_origin": "early head at continuation",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "weights": {
+        "Q_alternate_fraction": {
+          "ci95": [
+            0.14281072305748238,
+            0.16691188071078308
+          ],
+          "mean": 0.15457641457517943,
+          "n": 24
+        },
+        "advantage_norm": {
+          "ci95": [
+            0.056523841619491574,
+            0.07579107495645682
+          ],
+          "mean": 0.06628577907880147,
+          "n": 24
+        },
+        "mediation": {
+          "ci95": [
+            0.047626044352849325,
+            0.06727167281011738
+          ],
+          "mean": 0.05703967312971751,
+          "n": 24
+        },
+        "output_restored": {
+          "ci95": [
+            0.8671223958333334,
+            1.265657552083333
+          ],
+          "mean": 1.05859375,
+          "n": 24
+        },
+        "output_total": {
+          "ci95": [
+            0.9622395833333334,
+            1.4114908854166663
+          ],
+          "mean": 1.1809895833333333,
+          "n": 24
+        },
+        "route_isolated_Q": {
+          "ci95": [
+            0.046646229053537054,
+            0.06649128744999568
+          ],
+          "mean": 0.056185558438301086,
+          "n": 24
+        },
+        "route_norm": {
+          "ci95": [
+            -0.015411811073621114,
+            -0.004249843706687293
+          ],
+          "mean": -0.009562661250432333,
+          "n": 24
+        },
+        "route_restored": {
+          "ci95": [
+            -0.0009494862208763758,
+            0.00036179460585117275
+          ],
+          "mean": -0.00031655530134836834,
+          "n": 24
+        },
+        "route_total": {
+          "ci95": [
+            0.047220916176835694,
+            0.06703409105539321
+          ],
+          "mean": 0.05672311782836914,
+          "n": 24
+        }
+      },
+      "units": "route quantities use alternate-minus-selected attention mass",
+      "boundary": "between-operations native stack live"
+    },
+    {
+      "model": "gemma",
+      "source": "L15H7:message_at_continuation",
+      "destination": "L16H4:Q_at_continuation",
+      "source_origin": "continuation entity span",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "weights": {
+        "Q_alternate_fraction": {
+          "ci95": [
+            0.1829773958209747,
+            0.30771274565680257
+          ],
+          "mean": 0.24324766856928667,
+          "n": 24
+        },
+        "advantage_norm": {
+          "ci95": [
+            0.06778708218286435,
+            0.1800576361672332
+          ],
+          "mean": 0.12174479352931182,
+          "n": 24
+        },
+        "mediation": {
+          "ci95": [
+            0.0714085607479016,
+            0.18196609864632282
+          ],
+          "mean": 0.12445056686798732,
+          "n": 24
+        },
+        "output_restored": {
+          "ci95": [
+            0.5455403645833333,
+            1.0533854166666667
+          ],
+          "mean": 0.7890625,
+          "n": 24
+        },
+        "output_total": {
+          "ci95": [
+            0.6613932291666667,
+            1.3645833333333333
+          ],
+          "mean": 0.9986979166666666,
+          "n": 24
+        },
+        "route_isolated_Q": {
+          "ci95": [
+            0.06957920414085189,
+            0.17989615326126415
+          ],
+          "mean": 0.12238286683956782,
+          "n": 24
+        },
+        "route_norm": {
+          "ci95": [
+            -0.008218254785363872,
+            0.011106087593361735
+          ],
+          "mean": 0.002117327724893888,
+          "n": 24
+        },
+        "route_restored": {
+          "ci95": [
+            -0.0009444221543769042,
+            -0.00029154488195975623
+          ],
+          "mean": -0.0005884456137816111,
+          "n": 24
+        },
+        "route_total": {
+          "ci95": [
+            0.07085222570846478,
+            0.18120431757221614
+          ],
+          "mean": 0.1238621212542057,
+          "n": 24
+        }
+      },
+      "units": "route quantities use alternate-minus-selected attention mass",
+      "boundary": "between-operations native stack live"
+    },
+    {
+      "model": "granite",
+      "source": "L19H24:message_at_continuation",
+      "destination": "L33H27:Q_at_continuation",
+      "source_origin": "early head at continuation",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "weights": {
+        "Q_alternate_fraction": {
+          "ci95": [
+            0.03401166279193906,
+            0.04974657021424112
+          ],
+          "mean": 0.041972932745314516,
+          "n": 24
+        },
+        "advantage_norm": {
+          "ci95": [
+            0.00938757173717022,
+            0.07735973267505558
+          ],
+          "mean": 0.041622710724671684,
+          "n": 24
+        },
+        "mediation": {
+          "ci95": [
+            0.03844260796904564,
+            0.08771564867347476
+          ],
+          "mean": 0.0614817813038826,
+          "n": 24
+        },
+        "output_restored": {
+          "ci95": [
+            0.170556640625,
+            0.34770507812499973
+          ],
+          "mean": 0.2571614583333333,
+          "n": 24
+        },
+        "output_total": {
+          "ci95": [
+            0.27732747395833335,
+            0.693359375
+          ],
+          "mean": 0.462890625,
+          "n": 24
+        },
+        "route_isolated_Q": {
+          "ci95": [
+            0.03779454212635756,
+            0.08675797649969658
+          ],
+          "mean": 0.06058011204004288,
+          "n": 24
+        },
+        "route_norm": {
+          "ci95": [
+            0.008312945564587912,
+            0.029192752763628937
+          ],
+          "mean": 0.018835375706354778,
+          "n": 24
+        },
+        "route_restored": {
+          "ci95": [
+            -0.0017423342913389205,
+            -0.00044090772668520635
+          ],
+          "mean": -0.0010236948728561401,
+          "n": 24
+        },
+        "route_total": {
+          "ci95": [
+            0.03759591051687797,
+            0.08702667026470104
+          ],
+          "mean": 0.06045808643102646,
+          "n": 24
+        }
+      },
+      "units": "route quantities use alternate-minus-selected attention mass",
+      "boundary": "between-operations native stack live"
+    },
+    {
+      "model": "granite",
+      "source": "L18H4:message_at_continuation",
+      "destination": "L19H24:Q_at_continuation",
+      "source_origin": "continuation entity span",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "weights": {
+        "Q_alternate_fraction": {
+          "ci95": [
+            0.10899573211888007,
+            0.20136464865839418
+          ],
+          "mean": 0.15238005896875015,
+          "n": 24
+        },
+        "advantage_norm": {
+          "ci95": [
+            0.09138073890935629,
+            0.19577986826188862
+          ],
+          "mean": 0.14095819710443416,
+          "n": 24
+        },
+        "mediation": {
+          "ci95": [
+            0.09597654373695452,
+            0.2028054441946248
+          ],
+          "mean": 0.14657966326922178,
+          "n": 24
+        },
+        "output_restored": {
+          "ci95": [
+            -0.0026041666666666665,
+            0.25133463541666645
+          ],
+          "mean": 0.11848958333333333,
+          "n": 24
+        },
+        "output_total": {
+          "ci95": [
+            0.052718098958333334,
+            0.3691569010416666
+          ],
+          "mean": 0.201171875,
+          "n": 24
+        },
+        "route_isolated_Q": {
+          "ci95": [
+            0.09448074241324017,
+            0.20021272408387933
+          ],
+          "mean": 0.1443149334130188,
+          "n": 24
+        },
+        "route_norm": {
+          "ci95": [
+            -0.005964928679168225,
+            0.011605089514826725
+          ],
+          "mean": 0.002325525817771753,
+          "n": 24
+        },
+        "route_restored": {
+          "ci95": [
+            -0.005226065567694604,
+            -0.0016058546025305995
+          ],
+          "mean": -0.0032959403470158577,
+          "n": 24
+        },
+        "route_total": {
+          "ci95": [
+            0.09357714946381748,
+            0.1989771728869527
+          ],
+          "mean": 0.14328372292220592,
+          "n": 24
+        }
+      },
+      "units": "route quantities use alternate-minus-selected attention mass",
+      "boundary": "between-operations native stack live"
+    },
+    {
+      "model": "granite",
+      "source": "L17H12:message_at_continuation",
+      "destination": "L19H24:Q_at_continuation",
+      "source_origin": "continuation entity span",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "weights": {
+        "Q_alternate_fraction": {
+          "ci95": [
+            0.12355697191427074,
+            0.18608827906621928
+          ],
+          "mean": 0.15460233566894507,
+          "n": 24
+        },
+        "advantage_norm": {
+          "ci95": [
+            0.04684024046485623,
+            0.12187244491651648
+          ],
+          "mean": 0.08307192660868168,
+          "n": 24
+        },
+        "mediation": {
+          "ci95": [
+            0.06255728867836297,
+            0.1228530579789852
+          ],
+          "mean": 0.09124974999576807,
+          "n": 24
+        },
+        "output_restored": {
+          "ci95": [
+            0.26235351562500003,
+            0.6927083333333334
+          ],
+          "mean": 0.4537760416666667,
+          "n": 24
+        },
+        "output_total": {
+          "ci95": [
+            0.265625,
+            0.8229329427083332
+          ],
+          "mean": 0.5084635416666666,
+          "n": 24
+        },
+        "route_isolated_Q": {
+          "ci95": [
+            0.05756861432261454,
+            0.1196771380472152
+          ],
+          "mean": 0.08683974226005375,
+          "n": 24
+        },
+        "route_norm": {
+          "ci95": [
+            -0.009586136788129807,
+            0.030073662567883717
+          ],
+          "mean": 0.009895686681071917,
+          "n": 24
+        },
+        "route_restored": {
+          "ci95": [
+            0.0006543348931397001,
+            0.0028909020979578292
+          ],
+          "mean": 0.0017178632939855258,
+          "n": 24
+        },
+        "route_total": {
+          "ci95": [
+            0.0646979995071888,
+            0.12441246239468454
+          ],
+          "mean": 0.0929676132897536,
+          "n": 24
+        }
+      },
+      "units": "route quantities use alternate-minus-selected attention mass",
+      "boundary": "between-operations native stack live"
+    }
+  ],
+  "qualified_aspd_supernodes": [],
+  "candidate_aspd_groups": [
+    [
+      "gemma.L14.mlp_down/27"
+    ],
+    [
+      "gemma.L14.mlp_down/50"
+    ],
+    [
+      "gemma.L14.mlp_down/1383"
+    ],
+    [
+      "gemma.L15.mlp_gate/1117"
+    ],
+    [
+      "gemma.L15.mlp_down/7417",
+      "gemma.L16.v/1529",
+      "granite.L20.mlp_down/7417",
+      "granite.L22.v/1529"
+    ],
+    [
+      "granite.L20.mlp_gate/1117"
+    ],
+    [
+      "granite.L23.v/4616"
+    ]
+  ],
+  "evidence_note": "ASPD groups are OT-only discovery nominations"
+}

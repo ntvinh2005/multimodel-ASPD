@@ -1,0 +1,77 @@
+{
+  "families": [
+    {
+      "family": "iiin-gg_shape_discovery-00",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_discovery-01",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_discovery-02",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_discovery-03",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_discovery-04",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_discovery-05",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_discovery-06",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_discovery-07",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_discovery-08",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_discovery-09",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_discovery-10",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_discovery-11",
+      "shape_group": 0
+    }
+  ],
+  "name_blocks": [
+    [
+      "Iris",
+      "Jonah",
+      "Noah",
+      "Quinn",
+      "Rosa",
+      "Vera"
+    ],
+    [
+      "Carla",
+      "Liam",
+      "Umar",
+      "Xavier",
+      "Zoe"
+    ],
+    [
+      "Alice",
+      "Bob",
+      "Daniel",
+      "Peter",
+      "Simon"
+    ]
+  ],
+  "selection": "native receiver shape only, before observing support or model outputs"
+}

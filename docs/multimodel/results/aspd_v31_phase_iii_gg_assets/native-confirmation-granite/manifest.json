@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "nominations.json": "8da7eacb2b07d21d08825d4e21c1b449d9d66a723147a78bbf1395628a3b112d",
+    "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replays.jsonl": "3abd427466c9e0b09739eb12ff2d507fc85b584b33bba5d8e45bfeacda1e7bd0",
+    "summary.json": "644aca4af5dc12a723f6948f6b0624f17458f61464e8e1a72faccaf82cfaa080"
+  },
+  "behaviorSha256": "5b4b487ba515c3b645ae5e566d45b92770f5ad643134c541d6bb7c97799998b7",
+  "benchmark": false,
+  "cases": 48,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "gpu": "NVIDIA B200",
+  "max_rss_kib": 5825208,
+  "model": "granite",
+  "modelIdentity": {
+    "id": "ibm-granite/granite-3.3-2b-instruct",
+    "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+  },
+  "nativeSourceSha256": "7d17be58b70f5647a35cc58287eef3bf4112dcc51015654c2af7aa835d791850",
+  "peak_gpu_reserved_bytes": 5349834752,
+  "preparedSha256": "3c5ad85e079dfcf3cfac440bf0a81f734b4b0887f947b8969e1dfb7211d9c778",
+  "replays": 96,
+  "seconds": 56.47899140790105,
+  "source": {
+    "created_utc": "2026-11-30T08:01:33.873168+00:00",
+    "cuda": "12.8",
+    "git_sha": "7e74225deeddb906a238d7ef7d9a1d78488202dc",
+    "git_tracked_changes": false,
+    "hostname": "c0909a-s5.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53481996",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "circuit_confirmation",
+  "task": "n1"
+}

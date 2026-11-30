@@ -1,0 +1,125 @@
+{
+  "families": [
+    {
+      "family": "iiin-gg_shape_confirmation-00",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-01",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-02",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-03",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-04",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-05",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-06",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-07",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-08",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-09",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-10",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-11",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-12",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-13",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-14",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-15",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-16",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-17",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-18",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-19",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-20",
+      "shape_group": 2
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-21",
+      "shape_group": 0
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-22",
+      "shape_group": 1
+    },
+    {
+      "family": "iiin-gg_shape_confirmation-23",
+      "shape_group": 0
+    }
+  ],
+  "name_blocks": [
+    [
+      "Iris",
+      "Jonah",
+      "Noah",
+      "Quinn",
+      "Rosa",
+      "Vera"
+    ],
+    [
+      "Carla",
+      "Liam",
+      "Umar",
+      "Xavier",
+      "Zoe"
+    ],
+    [
+      "Alice",
+      "Bob",
+      "Daniel",
+      "Peter",
+      "Simon"
+    ]
+  ],
+  "selection": "native receiver shape only, before observing support or model outputs"
+}

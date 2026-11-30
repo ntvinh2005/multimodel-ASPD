@@ -1,0 +1,46 @@
+{
+  "fresh_cohorts": {
+    "gg_confirmation": 24,
+    "gg_discovery": 12,
+    "gg_n2": 24,
+    "gg_transfer": 24
+  },
+  "joint_order": [
+    "gemma",
+    "smol",
+    "granite"
+  ],
+  "n1_requalification": false,
+  "native_checks": "same-batch parity, independent floor, lexical, active-peer, equal-norm and novel content",
+  "native_nomination": "top recipient routing head, top covered head, historical head",
+  "ot_cutoff": 0.012002102680746701,
+  "primary_format": [
+    "day_first",
+    "month_first"
+  ],
+  "primary_models": [
+    "gemma",
+    "granite"
+  ],
+  "prior_decision_sha": "8deb24c9d7fc2cadf6f4b62e6a3635d00dfe513d3b05a0a8da2d9808f3c27dcb",
+  "prior_discovery_sha": "35860933316636fc7ca29cf40bd8ec1aecdb9652df576465d4abeabe8a6374bd",
+  "prior_failures": {
+    "gemma": [],
+    "granite": [],
+    "smol": [
+      "accuracy",
+      "query_switch",
+      "assignment",
+      "reorder"
+    ]
+  },
+  "prior_publication": "f7f7c1d912e81887b0a964d01edb6199d360bebf",
+  "prior_scores": {
+    "gemma": "c5ba35b7db8b1395f335db65f0bb37653e8e24adbc90a57efe2122852ef22124",
+    "granite": "98432eb29458f53b9316a63d699f7347fd3e919ea0b5514ae94116ceeb793a57",
+    "smol": "64e9bc4304d51c41a9f5e5749ff3f3085f8763d0784ad362c849a8051a2787de"
+  },
+  "prior_three_model_pass": false,
+  "scope_selected_after_prior_results": true,
+  "selected": "n1"
+}
