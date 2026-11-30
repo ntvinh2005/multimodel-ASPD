@@ -19,6 +19,11 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 config=configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml
 py=/blue/thai/share/multimodel-ASPD/repo/.venv/bin/python
+if [[ -n "${N2_DECISION:-}" ]]; then
+ exec "$py" -u -m aspd.multimodel.cli.trace_phase3n_native --config "$config" \
+  --prepared "$PREPARED" --behavior "${REGISTRATION:?}" --model "${MODEL:?}" --output "${OUTPUT:?}" \
+  --nomination "${NATIVE_DISCOVERY:?sealed native confirmation}" --generalization "$N2_DECISION"
+fi
 if [[ "${MODEL:?one model}" == smol ]]; then
  exec "$py" -u -m aspd.multimodel.cli.trace_phase3n_native --config "$config" \
   --prepared "$PREPARED" --behavior "${REGISTRATION:?}" --model smol --output "${OUTPUT:?}" \

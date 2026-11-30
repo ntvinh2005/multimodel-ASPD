@@ -21,7 +21,7 @@ from aspd.multimodel.v3.models import load_frozen_v3_model
 from aspd.multimodel.v3.phase31b_native import native_capture, nominate, rank_observation
 
 
-def admit(behavior, prepared, nomination, model, comparisons=()):
+def admit(behavior, prepared, nomination, model, comparisons=(), generalization=None):
     decision, lock = sealed(behavior)
     prep, prep_sha = sealed(prepared)
     task = decision["selected"]
@@ -50,6 +50,24 @@ def admit(behavior, prepared, nomination, model, comparisons=()):
             or prep["naturalDesignSha256"] != decision["naturalDesignSha256"]
         ):
             raise ValueError("pairwise native admission contract mismatch")
+        if generalization is not None:
+            n2, _ = sealed(generalization)
+            nominated, _ = sealed(nomination)
+            new_task = n2["selected"]
+            if (
+                prep["split"] != "gg_n2"
+                or n2["split"] != "gg_n2"
+                or n2["preparedSha256"] != prep_sha
+                or n2["discoveryLockSha256"] != lock
+                or new_task not in n2["qualified"]
+                or nominated["behaviorSha256"] != lock
+                or nominated["model"] != model
+                or nominated["task"] != "n1"
+                or nominated["split"] != "circuit_confirmation"
+            ):
+                raise ValueError("N2 generalization requires the exact N1 confirmation sites")
+            plan = json.loads((nomination / "nominations.json").read_text())
+            return new_task, lock, prep_sha, [{**site, "task": new_task} for site in plan]
         if prep["split"] == "gg_discovery" and nomination is None:
             return task, lock, prep_sha, None
         if prep["split"] == "gg_confirmation" and nomination is not None:
@@ -100,13 +118,19 @@ def main():
     for name in ("config", "prepared", "behavior", "output"):
         p.add_argument(f"--{name}", required=True, type=Path)
     p.add_argument("--nomination", type=Path)
+    p.add_argument("--generalization", type=Path)
     p.add_argument("--comparisons", nargs=2, type=Path, default=())
     p.add_argument("--limit-families", type=int)
     p.add_argument("--model", choices=MODEL_ORDER, required=True)
     args = p.parse_args()
     started = time.monotonic()
     task, lock, prep_sha, plan = admit(
-        args.behavior, args.prepared, args.nomination, args.model, args.comparisons
+        args.behavior,
+        args.prepared,
+        args.nomination,
+        args.model,
+        args.comparisons,
+        args.generalization,
     )
     if plan is not None and args.limit_families is not None:
         raise ValueError("cannot partially open an independently frozen circuit cohort")
@@ -171,7 +195,10 @@ def main():
             "dataset": DATASET,
             "task": task,
             "model": model,
-            "split": "circuit_confirmation" if args.nomination else "discovery",
+            "split": "gg_n2_generalization"
+            if args.generalization
+            else ("circuit_confirmation" if args.nomination else "discovery"),
+            "N2DecisionSha256": sealed(args.generalization)[1] if args.generalization else None,
             "behaviorSha256": lock,
             "preparedSha256": prep_sha,
             "benchmark": args.limit_families is not None,
