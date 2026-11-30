@@ -186,41 +186,43 @@ DATE_PATTERNS = (
 
 
 def parse_answer(raw):
-    """Parse an unambiguous full date or isolated year from the first answer line."""
+    """Accept one unambiguous value even when a model adds prose or markup."""
     text = raw.strip()
-    if not text:
-        return None, None, False
-    line = text.splitlines()[0].strip()
-    bare = line.strip(' `*"').rstrip(".")
-    normalized = re.sub(
-        r"^(?:answer:|(?:the )?(?:full |complete )?date (?:is|was)|(?:the )?year (?:is|was))\s*",
-        "",
-        bare,
-        flags=re.I,
-    )
-    if re.fullmatch(r"\d{4}", normalized):
-        return "year", normalized, text == normalized
+    values, exact = set(), set()
+    date_like = False
     for regex, indices in DATE_PATTERNS:
-        m = re.fullmatch(regex, normalized, re.I)
-        if m is None:
-            continue
-        year, month, day = (m.group(j) for j in indices)
-        try:
-            month = int(month) if month.isdigit() else MONTHS[month.casefold()]
-            return "date", date(int(year), month, int(day)).isoformat(), text == normalized
-        except ValueError:
-            return None, None, False
-    numeric = re.fullmatch(r"(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})", normalized)
-    if numeric:
-        first, second, year = map(int, numeric.groups())
-        possible = set()
-        for month, day in ((first, second), (second, first)):
+        for m in re.finditer(rf"(?<![\w/\-])(?:{regex})(?![\w/\-])", text, re.I):
+            date_like = True
+            year, month, day = (m.group(j) for j in indices)
             try:
-                possible.add(date(year, month, day).isoformat())
+                month = int(month) if month.isdigit() else MONTHS[month.casefold()]
+                value = date(int(year), month, int(day)).isoformat()
             except ValueError:
                 continue
-        if len(possible) == 1:
-            return "date", possible.pop(), text == normalized
+            values.add(value)
+            if m.group() == text:
+                exact.add(value)
+    for numeric in re.finditer(
+        r"(?<![\w/\-])(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})(?![\w/\-])", text
+    ):
+        date_like = True
+        first, second, year = map(int, numeric.groups())
+        for month, day in ((first, second), (second, first)):
+            try:
+                value = date(year, month, day).isoformat()
+            except ValueError:
+                continue
+            values.add(value)
+            if numeric.group() == text:
+                exact.add(value)
+    if date_like and len(values) == 1:
+        value = values.pop()
+        return "date", value, value in exact
+    if not date_like:
+        years = set(re.findall(r"(?<!\w)\d{4}(?!\w)", text))
+        if len(years) == 1:
+            year = years.pop()
+            return "year", year, text == year
     return None, None, False
 
 

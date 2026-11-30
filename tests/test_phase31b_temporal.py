@@ -64,3 +64,15 @@ def test_frozen_decision_priority():
         failed[key] = {"model": []}
         result = decision_from_failures(failed)
         assert result["outcome"] == {"p1": "D", "p3_entity": "C", "p3_event": "B", "p2": "A"}[key]
+
+
+def test_full_date_prose_is_semantic_but_not_bare_compliance():
+    assert task.parse_answer("Maya checked the inventory on **21 April 2049**.") == (
+        "date",
+        "2049-04-21",
+        False,
+    )
+    assert task.parse_answer("It was April 21, 2049.\nPossibly 22 April 2049.")[0] is None
+    assert task.parse_answer("03/04/2049")[0] is None
+    assert task.parse_answer("04/21/2049") == ("date", "2049-04-21", True)
+    assert task.parse_answer("It happened in 2049.") == ("year", "2049", False)
