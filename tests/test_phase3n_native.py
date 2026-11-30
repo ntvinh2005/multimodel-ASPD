@@ -51,3 +51,11 @@ def test_no_answer_after_reset_with_rotation():
     assert torch.equal(output["message"][0], output["message"][1])
     assert torch.equal(output["route"][0], output["route"][1])
     assert not torch.equal(output["route"][1], output["route"][2])
+
+
+def test_natural_projection_accepts_native_tensors():
+    from aspd.multimodel.v3.phase3n_native import _direction
+
+    assert _direction(torch.tensor([0.0, 1.0]), torch.tensor([0.0, 2.0]))[
+        "signed_fraction"
+    ] == pytest.approx(0.5)

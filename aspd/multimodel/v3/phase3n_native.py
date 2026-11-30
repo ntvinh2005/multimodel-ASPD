@@ -106,7 +106,12 @@ def factorial(rows, selected_delta, alternate_delta, selected_span, alternate_sp
 
 
 def _direction(value, ref):
-    return contrast_projection(value.cpu(), torch.zeros_like(value).cpu(), ref.cpu(), noise_floor=0)
+    return contrast_projection(
+        value.float().cpu().numpy(),
+        torch.zeros_like(value).float().cpu().numpy(),
+        ref.float().cpu().numpy(),
+        noise_floor=0,
+    )
 
 
 @torch.inference_mode()
@@ -161,7 +166,7 @@ def test_site(unit, model, tok, a, b, release, states, options_at):
         "no_op_route": route_delta[1],
     }
     # Insert an unseen month at either source independently. Other source tokens stay exact.
-    start_seed = (int(a["family"].rsplit("-", 1)[1]) + layer) % len(MONTHS)
+    start_seed = (int(a["family"].rsplit("-", 1)[1])) % len(MONTHS)
     replacement = None
     for j in range(len(MONTHS)):
         month = MONTHS[(start_seed + j) % len(MONTHS)]
