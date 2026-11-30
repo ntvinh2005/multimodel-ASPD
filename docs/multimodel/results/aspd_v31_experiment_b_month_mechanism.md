@@ -1,0 +1,38 @@
+# Experiment B · What prepares a transferable month signal?
+
+## Scope and status
+
+The prior fixed-routing interventions identify a native retrieval route in each model. Gemma L22 H1, SmolLM2 L21 H2 and Granite L33 H27 send month information to the query, where the native MLP responds. Granite supports bidirectional source interchange at the final month token after L32. SmolLM2 supports one direction into ISO after L16. The Gemma L14 Down/MID:27 removal changes a small, reproducible part of the late message in both formats under the earlier source corridor. These results define the starting points for the new study. [Pinned prior Experiment B report](https://github.com/ntvinh2005/multimodel-ASPD/blob/44f043f88a4eefff9145e8c7a98efe20a614a8c3/docs/multimodel/results/aspd_v3_1_temporal_experiment_b.md)
+
+The initial targeted GPU run tests Gemma. The existing Granite and SmolLM2 source, value, query and control captures are available for later targeted analysis. Native layer and ASPD component identities refer to the frozen model revisions at checkpoint step 61,036. The intervention study keeps the original binary BatchTopK support and obtains it jointly from all three models.
+
+## Gemma hypotheses and missing tests
+
+At one earlier held-out June anchor, the rank-one L14 Up/MID:27 and L14 Gate/MID:7417 writes were measured as Taylor parents of L14 Down/MID:27, with normalized weights 0.0462 and 0.0422. The prior study tested removal of the Down write and restoration of the late L22 V value. It did not perturb the Gate/Up contributions for that specific L14 Down receiver, interchange the Down coefficient between matched month conditions, or restore a native write between L15 and L21.
+
+The local replay changes only the candidate Gate or Up message going into the gated product read by Down/27 at the native month-end position. It retains every other contribution at its captured value. The Down gate is fixed and the native gated multiplication runs again. Separate arms remove Gate, Up, and both. Same-branch learned controls must be active and are scaled to the target removal norm. Seeded random writes match the same norm. Source and receiver support are recorded for every case.
+
+The end-to-end source corridor changes only the rank-one Down/27 write at the final source token, clamping residual states outside the exact native source span at each block. Native attention, residual additions, normalization and MLPs inside the span remain live. The late message uses the clean recipient's routing weights and selected query receiver. We record the signed change relative to the clean within-format month difference in both the late message and receiving MLP. Native-attention or native-MLP restoration replaces only the chosen operation's write at the final source token with its clean value while preserving the earlier intervention. This is a mediation test at a native-operation boundary. The source-to-receiver directional effect follows the declared corridor, and the individual internal ASPD connections remain to be localized.
+
+Month-change coefficient shifts compete against the same-month paraphrase and field shifts, changed product identifiers and changed day digits. Coefficient interchanges require active support in the receiver and both donors. A secondary readout measures Gemma L15 Down/MID:7417 along the same B corridor when its gate is active. It tests a distinct candidate under a common anchor. The historical A circuit and B measurements come from separate examples.
+
+The split contains 8 discovery families and 24 fresh confirmation families, with different families and wording between splits. Each family changes month independently of day and year. Both source formats, written and numerical query answers, and verbal March examples are recorded, with the primary causal replay confined to the written-answer date recipients. Values and formatting controls are separate conditions. The finalized tests will use family-level comparison, report the joint-support population separately, check identity error and backend discrepancy, and preserve every control arm. The exploratory scan nominates at most one native attention and one native MLP restoration site by their median change divided by the preceding residual change on discovery.
+
+Only the sealed natural background portion of Experiment C's cached 2,048-anchor validation pools is loaded. The earlier C task or reserved confirmation prompts are not used. Discovery and held-out task anchors are newly encoded with the original natural pool merge and gate-selection contract.
+
+## Reproduce the Gemma pilot
+
+The clone is based on prior B commit `44f043f88a4eefff9145e8c7a98efe20a614a8c3`. The exact CLI is `aspd.multimodel.cli.trace_month_component`. Use the pinned project Python environment and offline model cache. Prepare both splits with seed 918347. Run discovery with the provided Slurm wrapper after verifying the task and background seals. The holdout requires the sealed discovery nomination.
+
+```bash
+CONFIG=configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml
+python -m aspd.multimodel.cli.trace_month_component prepare \
+  --config "$CONFIG" --output ../experiment-b-month-component-v1-prepared
+python -m aspd.multimodel.cli.trace_month_component run \
+  --config "$CONFIG" --prepared ../experiment-b-month-component-v1-prepared \
+  --background ../experiment-c-intervals/artifacts/checkpoint-run-v1/background-pools \
+  --split discovery --output ../experiment-b-month-component-v1-discovery
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m pytest -q \
+  tests/test_temporal_month_corridor.py tests/test_temporal_internal_edges.py \
+  tests/test_temporal_attention_edges.py
+```
