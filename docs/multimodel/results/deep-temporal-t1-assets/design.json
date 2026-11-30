@@ -1,0 +1,52 @@
+{
+  "confirmation_requires": "lead-approved frozen plan and complete discovery",
+  "contrasts": {
+    "implicit_explicit": [
+      "implicit_month",
+      "explicit_base"
+    ],
+    "joint": [
+      "explicit_base",
+      "explicit_joint_edit"
+    ],
+    "preserve_end": [
+      "explicit_base",
+      "explicit_start_edit"
+    ],
+    "preserve_start": [
+      "explicit_base",
+      "explicit_end_edit"
+    ],
+    "same_duration": [
+      "explicit_base",
+      "same_duration_elsewhere"
+    ],
+    "same_end_different_granularity": [
+      "implicit_month",
+      "day_at_end"
+    ],
+    "same_start_different_granularity": [
+      "implicit_month",
+      "day_at_start"
+    ],
+    "shared_containment_queries": [
+      "contains_start_probe",
+      "contains_end_probe"
+    ],
+    "single_day_form": [
+      "day_at_start",
+      "explicit_day"
+    ],
+    "year_form": [
+      "year",
+      "explicit_year"
+    ]
+  },
+  "experiment": "t1-implicit-intervals-v2",
+  "proposed_decisions": {
+    "forced_accuracy_min": 0.8,
+    "literal_accuracy_min": 0.8,
+    "min_confirmation_families": 20,
+    "primary_ci_lower_vs_chance": 0.5
+  }
+}

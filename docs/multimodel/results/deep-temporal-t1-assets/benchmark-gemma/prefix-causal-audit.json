@@ -1,0 +1,330 @@
+[
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_end-iso/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_end-iso/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "17ecfc97c2ffd70159d718d4b304b0b205470b9b0799ced36c807833636ab920",
+      "4a7400e02d0a8f1e8169f9fcf2c7a0ef83b53b9a80ea8b524bb4a80db6d167c8"
+    ],
+    "variant": "day_at_end-iso"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_end-words/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_end-words/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "c43bfca10400ab987e0b6bf0e45c58a295c1b67c70746f00e378a22a1a4531ad",
+      "e23ee9ce2ca3829064f694cc78845b814216b82bf9d2c7c4f2b23142da490218"
+    ],
+    "variant": "day_at_end-words"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_start-iso/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_start-iso/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "8edaa8feb2a29131a554eb1359d7fa1857ba3e715d7b997feef8b255f40edfc7",
+      "087dcaccae01efe33dd01c6842e78035327af2a4e47a754a176a14ba06fafc5c"
+    ],
+    "variant": "day_at_start-iso"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_start-words/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/day_at_start-words/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "fd8cc088d2b1764bbd05dd2d07feb7bc7086e5aded12fa8f704a8ab5286400a4",
+      "16640011eb90e0fabd022cb032859dc956cf098205a34f40f90aea618436156a"
+    ],
+    "variant": "day_at_start-words"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/december-iso/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/december-iso/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "aa6f21c1bfe14de3f27a0d8bf4360c8671082d3d3896b87289bedb797e71a12d",
+      "cd1035d653664750b7e1c5389c39cabd687f7aec24f43fa1ea013ec26957ac72"
+    ],
+    "variant": "december-iso"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/december-words/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/december-words/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "6667bf40800595866f2902556c0e9c4c67b7234b38b0d0a72b274f364bcfd20f",
+      "8ef5fc982a664e9668ba2c4a6a257b790eeafe4d98e2b9d27d9e9c7b08eadad4"
+    ],
+    "variant": "december-words"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/explicit_base-iso/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/explicit_base-iso/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "059dadab73c542e14d70224731da3f0de902d45c6eb1f24c0cac5524bb7b8293",
+      "fa3c2245d851a990446d20bf79f68fc3d8aec2fdea1dd02d336f9852b45d88cf"
+    ],
+    "variant": "explicit_base-iso"
+  },
+  {
+    "examples": [
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/explicit_base-words/start/literal/0",
+      "t1-implicit-intervals-v1/discovery/t1-discovery-00/explicit_base-words/end/literal/0"
+    ],
+    "family": "t1-discovery-00",
+    "per_layer_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_anchors": [
+      "2e3ef3b2fd3d06744d5043b8bcbaed2fca553df848b6fb455d0dae06e8e674b5",
+      "4c417f15dc783c0c4f27b86e4e9f24c5da1725ade66a77e2515810c0b1504a55"
+    ],
+    "variant": "explicit_base-words"
+  }
+]

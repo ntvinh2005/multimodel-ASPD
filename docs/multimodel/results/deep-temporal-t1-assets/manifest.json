@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "audit.json": "4b93edc5e19ecc7f7e2b9a3fd14931e687ed42d8ffcc5a7c901b2be69f4d8b01",
+    "design.json": "0f96ba126072bd52ded28a82b63cf7f529b6ed9576aa8fba9aaedcf59cc25198",
+    "discovery.jsonl": "3d7bd8875c65488cbfe3e5168340715384471b56c2c932723de92bcaa91c15b4",
+    "heldout.jsonl": "0e6e322b2584b6059952a990fe283c51d404f93fca6fb75d5204a651f4fe82be"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+  "dataset": "t1-implicit-intervals-v2",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "designSourceSha256": "0145a2c4d2f0db1b1ea054aa281696f66018d6a91de455dc31f4e53fb16dfd4d",
+  "driverSha256": "8d33d518f10314d64d71e66af60afc0ed54c292c0585d8f96aa2f53d13d46a46",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "source": {
+    "created_utc": "2026-11-30T03:31:43.994979+00:00",
+    "cuda": "12.8",
+    "git_sha": "9400049eede76a7d4614d0d0eb51fd6b560b7b29",
+    "git_tracked_changes": true,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70"
+}

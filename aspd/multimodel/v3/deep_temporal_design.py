@@ -7,7 +7,7 @@ from datetime import date, timedelta
 
 from aspd.multimodel.v3.deep_temporal import Context, cases
 
-EXPERIMENT = "t1-implicit-intervals-v1"
+EXPERIMENT = "t1-implicit-intervals-v2"
 DAY = timedelta(days=1)
 
 TEMPLATES = {
@@ -118,6 +118,8 @@ def generate(split):
             ),
             ("day_at_start", "day", source, source, "day"),
             ("day_at_end", "day", finish, finish, "day"),
+            ("explicit_day", "explicit_interval", source, source, "day"),
+            ("explicit_year", "explicit_interval", date(year, 1, 1), date(year, 12, 31), "year"),
             ("other_month", "implicit_month", *month2, "month"),
             ("year", "implicit_year", date(year, 1, 1), date(year, 12, 31), "year"),
             ("january", "implicit_month", *month_interval(year, 1), "month"),
@@ -169,6 +171,27 @@ def generate(split):
                         meta,
                         reverse=(i + j) % 2 == 0,
                     )
+                if name == "implicit_month" or name in (
+                    "explicit_base",
+                    "explicit_start_edit",
+                    "explicit_end_edit",
+                    "explicit_joint_edit",
+                ):
+                    for role, probe in (("start", source + 4 * DAY), ("end", finish - DAY)):
+                        included = a <= probe <= b
+                        yield from cases(
+                            EXPERIMENT,
+                            split,
+                            family,
+                            f"{name}-{style}",
+                            context,
+                            f"contains_{role}_probe",
+                            f"{qlead} Does {fmt(probe, style)} fall within the stated period?",
+                            "yes" if included else "no",
+                            "no" if included else "yes",
+                            {**meta, "probe_day": probe.isoformat()},
+                            reverse=(i + j) % 2 == 0,
+                        )
                 if name == "implicit_month":
                     control = interval_context(
                         "The non-calendar product label is ", "product", a, b, style
@@ -219,6 +242,9 @@ def signatures(split):
 
 CONTROLLED_CONTRASTS = {
     "implicit_explicit": ["implicit_month", "explicit_base"],
+    "single_day_form": ["day_at_start", "explicit_day"],
+    "year_form": ["year", "explicit_year"],
+    "shared_containment_queries": ["contains_start_probe", "contains_end_probe"],
     "preserve_end": ["explicit_base", "explicit_start_edit"],
     "preserve_start": ["explicit_base", "explicit_end_edit"],
     "joint": ["explicit_base", "explicit_joint_edit"],
