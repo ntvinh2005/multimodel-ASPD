@@ -238,16 +238,67 @@ def native_archive(prepared, archive):
     }
 
 
+def native_causal(directory):
+    manifest, digest = sealed(directory)
+    rows = list(jsonl(directory / "native-preparation.jsonl"))
+    formats = {}
+    for fmt in ("day_first", "iso"):
+        cases = [r for r in rows if r["format"] == fmt]
+        arms = sorted({a for r in cases for a in r["arms"]})
+        entries = {}
+        for arm in arms:
+            ref = "cross_changed"
+            contrasts = {}
+            for metric in ("message_fraction", "mlp_fraction", "message_l2", "mlp_l2"):
+                series = []
+                paired = []
+                for row in cases:
+                    if arm not in row["arms"]:
+                        continue
+                    value = row["arms"][arm][metric]
+                    base = row["arms"][ref][metric]
+                    series.append((row["group"], value))
+                    if ref != arm and None not in (value, base):
+                        paired.append((row["group"], base - value))
+                contrasts[metric] = by_family(series)
+                if arm != ref:
+                    contrasts["cross_changed_minus_" + metric] = by_family(paired)
+            contrasts["resolved_10x_message_floor"] = by_family(
+                (row["group"], float(row["arms"][arm]["message_l2"] > 10 * row["message_floor_l2"]))
+                for row in cases
+                if arm in row["arms"]
+            )
+            entries[arm] = contrasts
+        contrasts = {}
+        for metric in ("message_fraction", "mlp_fraction"):
+            a, b = "cross_content_residual", "cross_code_matched_norm"
+            contrasts[metric] = by_family(
+                (r["group"], r["arms"][a][metric] - r["arms"][b][metric])
+                for r in cases
+                if None not in (r["arms"][a][metric], r["arms"][b][metric])
+            )
+        formats[fmt] = {
+            "cases": len(cases),
+            "identity_max_l2": max(r["same_batch_identity_l2"] for r in cases),
+            "max_clean_v_discrepancy": max(r["capture_value_max_abs_error"] for r in cases),
+            "arms": entries,
+            "matched_content_minus_code": contrasts,
+        }
+    return {"sha": digest, "manifest": manifest, "formats": formats}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--component", type=Path, nargs="*", default=[])
     parser.add_argument("--native-archive", type=Path, nargs="*", default=[])
     parser.add_argument("--native-prepared", type=Path)
+    parser.add_argument("--native-causal", type=Path, nargs="*", default=[])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     out = {
         "component": {p.name: summarize_component(p) for p in args.component},
         "native": {p.name: native_archive(args.native_prepared, p) for p in args.native_archive},
+        "native_causal": {p.name: native_causal(p) for p in args.native_causal},
     }
     args.output.mkdir()
     write_json(args.output / "summary.json", out)
