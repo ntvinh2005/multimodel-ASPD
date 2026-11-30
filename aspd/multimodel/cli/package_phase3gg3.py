@@ -1,0 +1,233 @@
+"""Seal presentation graphs and exact GG3 witnesses from measured records."""
+
+import argparse
+import gzip
+import json
+import shutil
+from pathlib import Path
+
+from aspd.multimodel.cli.evaluate_temporal_format import jsonl, sealed
+from aspd.multimodel.posthoc.artifacts import sha256_file, write_json
+
+GG2_SHA = "34fee158be8b1d33cec1dddbfcf522c2f9d79b11"
+GG2_ASSETS = Path("docs/multimodel/results/aspd_v31_phase_iii_gg2_assets")
+LAYERS = {"gemma": (15, 16, 5801), "granite": (20, 22, 3821)}
+
+
+def node(layer, matrix, bank, index, pos, anchor):
+    return {
+        "layer": layer,
+        "matrix": matrix,
+        "bank": bank,
+        "index": index,
+        "position": pos,
+        "anchor": anchor,
+    }
+
+
+def measured(root, names):
+    for name in names:
+        if (root / name / "COMPLETE").is_file():
+            sealed(root / name)
+            return list(jsonl(root / name / "records.jsonl")), name
+    return [], None
+
+
+def make_graph(runs, release, discovery, confirmation):
+    prior = json.loads((GG2_ASSETS / "graph.json").read_text())
+    match = json.loads((GG2_ASSETS / "semantic-ot" / "matching.json").read_text())
+    current = {}
+    if (runs / "final-adjudication" / "COMPLETE").is_file():
+        sealed(runs / "final-adjudication")
+        current = json.loads((runs / "final-adjudication" / "summary.json").read_text())
+    nom = (
+        json.loads((runs / "nomination" / "summary.json").read_text())
+        if (runs / "nomination" / "summary.json").exists()
+        else {}
+    )
+    prompts = {
+        r["id"]: r for cohort in (confirmation, discovery) for r in jsonl(cohort / "cohort.jsonl")
+    }
+    examples = []
+    output = {}
+    for model, (parent, target, receiver) in LAYERS.items():
+        graph = {"prior_gg2_evidence": prior["models"][model], "new": []}
+        rows, path = measured(runs, [f"staged-{model}-confirmation", f"staged-{model}-discovery"])
+        statistics = (
+            current.get(f"{model}:staged")
+            if path and path.endswith("confirmation")
+            else nom.get(f"{model}:staged")
+        )
+        if rows and statistics:
+            for k, value in statistics.items():
+                if k == "upstream":
+                    continue
+                for r in rows:
+                    measure = next(
+                        (o for o in r.get("o", []) if o["id"] == int(k) and o["supported"]), None
+                    )
+                    if measure is None or r.get("peer_parent") is None:
+                        continue
+                    witness = {
+                        "model": model,
+                        "path": path,
+                        "text": prompts[r["id"]]["prompt"],
+                        "node_chain": [
+                            node(parent, "mlp_down", "MID", 7417, r["source"], r["source_anchor"]),
+                            node(target, "v", "PRE", 1529, r["source"], r["source_anchor"]),
+                            node(target, "o", "MID", int(k), r["query"], r["receiver_anchor"]),
+                        ],
+                        "measurement": r,
+                        "exact_source_receiver": measure,
+                        "explanation": "one upstream Down write edited across live native blocks; then only the measured V change enters the fixed O receiver. With the upstream edit still applied, restoring the staged V message recreates the clean O input.",
+                        "limit": "E3 source corridor may include other native computations; fixed-route transfer does not identify month identity.",
+                    }
+                    examples.append(witness)
+                    graph["new"].append(
+                        {
+                            "id": f"staged-{k}",
+                            "evidence": ["E3", "E2", "E4"],
+                            "confirmed": value["qualified"] and path.endswith("confirmation"),
+                            "statistics": value,
+                            "witness": len(examples) - 1,
+                        }
+                    )
+                    break
+        rows, path = measured(
+            runs, [f"downstream-{model}-confirmation", f"downstream-{model}-discovery"]
+        )
+        stats = (
+            current.get(f"{model}:downstream")
+            if path and path.endswith("confirmation")
+            else nom.get(f"{model}:downstream")
+        )
+        if rows and stats:
+            shown = {
+                f"{r['matrix']}/{r['id']}": r
+                for r in stats.values()
+                if r["qualified"] or (path and path.endswith("confirmation"))
+            }
+            for k, v in shown.items():
+                for r in rows:
+                    data = next(
+                        (
+                            x
+                            for x in r.get("readouts", [])
+                            if f"{x['matrix']}/{x['id']}" == k
+                            and abs(x["effect"]) > 10 * x["floor"]
+                        ),
+                        None,
+                    )
+                    if data is None:
+                        continue
+                    examples.append(
+                        {
+                            "model": model,
+                            "path": path,
+                            "text": prompts[r["id"]]["prompt"],
+                            "node_chain": [
+                                node(target, "v", "PRE", 1529, r["source"], r["source_anchor"]),
+                                node(
+                                    target, "o", "MID", receiver, r["query"], r["receiver_anchor"]
+                                ),
+                                node(
+                                    target,
+                                    data["matrix"],
+                                    "MID",
+                                    data["id"],
+                                    r["query"],
+                                    r["receiver_anchor"],
+                                ),
+                            ],
+                            "exact_readout": data,
+                            "condition": {a: b for a, b in r.items() if a != "readouts"},
+                            "explanation": "one O contribution in the native residual/gated MLP was separately edited; O restoration keeps the V intervention in place.",
+                            "limit": "this identifies a receiving projection and selective attenuation, not a semantic function or a direct Gate-to-Down link.",
+                        }
+                    )
+                    graph["new"].append(
+                        {
+                            "id": k,
+                            "evidence": ["E2", "E4"] if v["qualified"] else ["E1"],
+                            "confirmed": v["qualified"] and path.endswith("confirmation"),
+                            "statistics": v,
+                            "witness": len(examples) - 1,
+                        }
+                    )
+                    break
+        rows, path = measured(
+            runs, [f"functional-{model}-confirmation", f"functional-{model}-discovery"]
+        )
+        for r in rows:
+            if r.get("contrast") == "month" and r.get("fraction") is not None:
+                examples.append(
+                    {
+                        "model": model,
+                        "path": path,
+                        "text": prompts[r["id"]]["prompt"],
+                        "node_chain": [
+                            node(target, "v", "PRE", 1529, r["source"], r["source_anchor"]),
+                            node(target, "o", "MID", receiver, r["query"], r["receiver_anchor"]),
+                        ],
+                        "measurement": r,
+                        "explanation": "surgical donor month at its native source position, only one V write passed through recipient's fixed routing",
+                        "limit": "a single example does not qualify a month identity carrier; use family-level control comparisons.",
+                    }
+                )
+                break
+        rows, path = measured(runs, [f"parent-{model}-confirmation"])
+        if rows:
+            p = rows[0]
+            graph["new"].append(
+                {
+                    "id": "query-parent",
+                    "evidence": ["E3", "E4"],
+                    "confirmed": False,
+                    "witness_record": p,
+                    "raw": path,
+                }
+            )
+        output[model] = graph
+    write_json(
+        release / "graph.json",
+        {
+            "models": output,
+            "same_exact_anchor_required": True,
+            "prior_revision": GG2_SHA,
+            "candidate_groups_from_original_ot": match["candidate_groups"],
+            "support_audit": match["confirmation_support"],
+            "verified_functional_supernodes": [],
+            "g8": current.get("g8_pair"),
+        },
+    )
+    write_json(release / "witnesses.json", examples)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for k in ("runs", "release", "discovery", "confirmation"):
+        p.add_argument(f"--{k}", type=Path, required=True)
+    a = p.parse_args()
+    a.release.mkdir(exist_ok=True)
+    for src in sorted(a.runs.iterdir()):
+        if not (src / "COMPLETE").is_file():
+            continue
+        metadata, _ = sealed(src)
+        dst = a.release / src.name
+        dst.mkdir(exist_ok=True)
+        for name in ("COMPLETE", "manifest.json", *metadata["artifacts"]):
+            if name.endswith(".jsonl"):
+                with (src / name).open("rb") as fin, (dst / f"{name}.gz").open("wb") as fout:
+                    with gzip.GzipFile(fileobj=fout, filename="", mode="wb", mtime=0) as zipped:
+                        shutil.copyfileobj(fin, zipped)
+            else:
+                shutil.copyfile(src / name, dst / name)
+    make_graph(a.runs, a.release, a.discovery, a.confirmation)
+    paths = sorted(f for f in a.release.rglob("*") if f.is_file() and f.name != "SHA256SUMS")
+    (a.release / "SHA256SUMS").write_text(
+        "".join(f"{sha256_file(f)}  {f.relative_to(a.release)}\n" for f in paths)
+    )
+
+
+if __name__ == "__main__":
+    main()
