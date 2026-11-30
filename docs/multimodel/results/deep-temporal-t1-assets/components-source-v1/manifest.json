@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "anchors.jsonl": "548cc135e948c1a807a3320ce202a8eebab40ee8077502dca315e53482b31cd5",
+    "components.jsonl": "3541dd25a1e09e6af099a371982402591f14843c9b353619e4b2699c98254ea6",
+    "observations.npz": "c5ced8735281421d527fda99aa3b270437f93e0c98dc733f2ea495aa5e51c28d",
+    "pools.json": "6d3719e7973fdfa12c7cc369e7eed6da4ea8158f9a018039ef8c37feda1d7011"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "t1-implicit-intervals-v2",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "driverSha256": "aab2edea93c8e95bcc8c48f0a963ec029a76fe5f8933b67afa3d9feb059f72a3",
+  "peak_gpu_reserved_bytes": 62620958720,
+  "preparedSha256": "b8964f18743545b563a003b9b8bce3302d84afe405c4b5973b5bd0eaa2a65c79",
+  "rss_kib": 6158244,
+  "seconds": 273.2393571007997,
+  "source": {
+    "created_utc": "2026-11-30T03:51:44.283675+00:00",
+    "cuda": "12.8",
+    "git_sha": "04a56513b7cfb74c27b55d844e1173767cafb0ac",
+    "git_tracked_changes": false,
+    "hostname": "c0906a-s25.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53450090",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}

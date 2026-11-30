@@ -1,0 +1,3296 @@
+[
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.9
+      ],
+      "mean": 0.75,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        1.8935937408450991,
+        3.3437500269664455
+      ],
+      "mean": 2.600000004284084,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "calendar_domain",
+    "prompts": 20,
+    "stratum": "calendar_semantics/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.625,
+        0.925
+      ],
+      "mean": 0.775,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        2.3562499711290004,
+        4.068749981513246
+      ],
+      "mean": 3.199999983049929,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "calendar_domain",
+    "prompts": 20,
+    "stratum": "calendar_semantics/implicit_month/words/month",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.3812500008009374,
+        0.012500002291053533
+      ],
+      "mean": -0.18749999403953552,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "calendar_domain",
+    "prompts": 20,
+    "stratum": "product_label/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -1.2562499903142452,
+        -0.9124999888055026
+      ],
+      "mean": -1.081249987334013,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "calendar_domain",
+    "prompts": 20,
+    "stratum": "product_label/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -0.2875000005960464,
+        2.174999858736992
+      ],
+      "mean": 0.9312499284744262,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "calendar_domain",
+    "prompts": 10,
+    "stratum": "calendar_semantics/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -0.4749999529123306,
+        1.85
+      ],
+      "mean": 0.6750000238418579,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "calendar_domain",
+    "prompts": 10,
+    "stratum": "calendar_semantics/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        3.6625000703334805,
+        4.21875
+      ],
+      "mean": 3.937499976158142,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "calendar_domain",
+    "prompts": 10,
+    "stratum": "product_label/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        2.687499976158142,
+        2.8874999767541882
+      ],
+      "mean": 2.793749976158142,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "calendar_domain",
+    "prompts": 10,
+    "stratum": "product_label/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -2.9283594163064843,
+        3.4532031395647205
+      ],
+      "mean": 0.2781250250991434,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 40,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -2.8596093525318427,
+        3.0375000064610505
+      ],
+      "mean": 0.10937501536682248,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 40,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -2.3753125197580087,
+        4.031406273972242
+      ],
+      "mean": 0.843750000372529,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.27999999999999997,
+        0.8400000000000001
+      ],
+      "mean": 0.5599999999999999,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        -1.6176562598741147,
+        4.273812492724508
+      ],
+      "mean": 1.3924999840836971,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -2.050156264541438,
+        4.093749948499026
+      ],
+      "mean": 1.024999961303547,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -3.743906271269079,
+        2.7062500316801015
+      ],
+      "mean": -0.525000001071021,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        -2.078937516077422,
+        3.0863124741727943
+      ],
+      "mean": 0.48624998467974356,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -3.081406217096373,
+        2.093750007919734
+      ],
+      "mean": -0.4874999662861228,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        -2.303164083548472,
+        4.204765630232286
+      ],
+      "mean": 0.9437499842839315,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 80,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        -3.8546875009528594,
+        3.128203119846875
+      ],
+      "mean": -0.3562500102678314,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 80,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -2.5312499160133304,
+        2.806250078417361
+      ],
+      "mean": 0.1500000580213964,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -4.181406307595316,
+        1.8437500118417667
+      ],
+      "mean": -1.106250035855919,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.25,
+        0.75
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.6343749767541885,
+        0.49687494069337845
+      ],
+      "mean": -0.02812497615814209,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.9
+      ],
+      "mean": 0.75,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        0.2812500584125519,
+        0.8250000366568566
+      ],
+      "mean": 0.5562500476837158,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 20,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.4,
+        1.0
+      ],
+      "mean": 0.7,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        0.43109375000000005,
+        2.24375
+      ],
+      "mean": 1.36875,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.9000000000000001,
+        1.0
+      ],
+      "mean": 0.96,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        1.416187519788742,
+        2.822656326532363
+      ],
+      "mean": 2.026875,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.85,
+        1.0
+      ],
+      "mean": 0.95,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        1.2185936117172242,
+        2.243750001192093
+      ],
+      "mean": 1.7374999523162842,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.7,
+        1.0
+      ],
+      "mean": 0.9,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        0.6123437511920929,
+        1.54375
+      ],
+      "mean": 1.0937500238418578,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.76,
+        0.96
+      ],
+      "mean": 0.86,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        0.51875,
+        1.29253125
+      ],
+      "mean": 0.87375,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 2
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.3,
+        0.8
+      ],
+      "mean": 0.55,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -0.05640624999999999,
+        0.73125
+      ],
+      "mean": 0.3125,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 3
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.3,
+        0.8125
+      ],
+      "mean": 0.5625,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -0.2656250125169754,
+        0.6641406127810474
+      ],
+      "mean": 0.2015624761581421,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 40,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.3375,
+        0.7753124999999983
+      ],
+      "mean": 0.5625,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -0.2828125417232513,
+        0.3234765806794164
+      ],
+      "mean": 0.029687488079071046,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 40,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 3
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.15,
+        0.75
+      ],
+      "mean": 0.45,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -0.2375,
+        0.19375
+      ],
+      "mean": -0.0125,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 10,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.0,
+        0.3
+      ],
+      "mean": 0.1,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -1.4687499058246611,
+        -0.6125000476837158
+      ],
+      "mean": -1.03125,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains",
+    "prompts": 10,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.53125,
+        0.6625
+      ],
+      "mean": 0.59375,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        0.9717968862794805,
+        1.9750390819634775
+      ],
+      "mean": 1.4734375146916137,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_end_probe",
+    "prompts": 80,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.575
+      ],
+      "mean": 0.525,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        0.667148434179253,
+        1.1078124975558603
+      ],
+      "mean": 0.8953125128522516,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_end_probe",
+    "prompts": 80,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        4.893437501871959,
+        6.231250021769665
+      ],
+      "mean": 5.74999999627471,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_end_probe",
+    "prompts": 20,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        5.1187500408943745,
+        6.60625001021428
+      ],
+      "mean": 5.843750013783574,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_end_probe",
+    "prompts": 20,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.65,
+        0.925
+      ],
+      "mean": 0.8,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        0.6015234142541885,
+        1.562578101456165
+      ],
+      "mean": 1.1124999880790711,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_end_probe",
+    "prompts": 40,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.85
+      ],
+      "mean": 0.725,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        0.38591796875,
+        0.8445507812499998
+      ],
+      "mean": 0.60546875,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_end_probe",
+    "prompts": 40,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.7,
+        1.0
+      ],
+      "mean": 0.9,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -0.19390634417533875,
+        1.04375
+      ],
+      "mean": 0.5562499523162842,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_end_probe",
+    "prompts": 10,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        -0.33124993085861204,
+        0.7812499523162841
+      ],
+      "mean": 0.2124999761581421,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_end_probe",
+    "prompts": 10,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        0.22808596197341102,
+        0.5124999899009709
+      ],
+      "mean": 0.374999989499338,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_start_probe",
+    "prompts": 80,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        0.5499609248808701,
+        1.1375000169253326
+      ],
+      "mean": 0.8453124999301508,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_start_probe",
+    "prompts": 80,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        6.324843713629526,
+        6.993749868944287
+      ],
+      "mean": 6.656249982304871,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_start_probe",
+    "prompts": 20,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        5.79359367362922,
+        7.293749980842695
+      ],
+      "mean": 6.537499978672713,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "contains_start_probe",
+    "prompts": 20,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        0.26169920921325684,
+        0.5562695893645285
+      ],
+      "mean": 0.41484384536743163,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_start_probe",
+    "prompts": 40,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.9
+      ],
+      "mean": 0.75,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        0.24683593750000002,
+        0.6969140624999998
+      ],
+      "mean": 0.4734375,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_start_probe",
+    "prompts": 40,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        1.4498437499999999,
+        2.25625
+      ],
+      "mean": 1.85625,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_start_probe",
+    "prompts": 10,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        0.749843703508377,
+        1.55625
+      ],
+      "mean": 1.1562499523162841,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "contains_start_probe",
+    "prompts": 10,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.175,
+        0.775
+      ],
+      "mean": 0.475,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -1.0937499961163848,
+        0.7125781239662315
+      ],
+      "mean": -0.19999999906867744,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 40,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -1.637499982835725,
+        0.8532031402084972
+      ],
+      "mean": -0.39062498733401296,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 40,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -1.1376562902797014,
+        1.1812500040978193
+      ],
+      "mean": 0.012499997019767761,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.38500000000000006,
+        0.77
+      ],
+      "mean": 0.575,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        -0.6614687619850739,
+        2.8325312584502385
+      ],
+      "mean": 1.047499994118698,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.4,
+        0.7
+      ],
+      "mean": 0.55,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -1.7189062485785689,
+        1.2189062397670922
+      ],
+      "mean": -0.4062500164378434,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.8
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -1.7937499806843697,
+        1.2315624837856722
+      ],
+      "mean": -0.2812500037252903,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.25999999999999995,
+        0.73
+      ],
+      "mean": 0.48999999999999994,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        -1.1894062330599409,
+        2.411500040012061
+      ],
+      "mean": 0.5687500239768998,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.625,
+        0.925
+      ],
+      "mean": 0.775,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.38750002429063896,
+        2.1064062226098024
+      ],
+      "mean": 0.8437499741790816,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.2,
+        0.425
+      ],
+      "mean": 0.3125,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        -1.0187890451395651,
+        0.6109765804896594
+      ],
+      "mean": -0.20937498495914042,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 80,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.21875,
+        0.55
+      ],
+      "mean": 0.38125,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        -0.4828124872298213,
+        1.0125000130562694
+      ],
+      "mean": 0.2484375140396878,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 80,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.75
+      ],
+      "mean": 0.6,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.700156336465152,
+        0.9501562189939423
+      ],
+      "mean": 0.056249991548247634,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.75
+      ],
+      "mean": 0.6,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.700156336465152,
+        0.9501562189939423
+      ],
+      "mean": 0.056249991548247634,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.3,
+        0.9
+      ],
+      "mean": 0.6,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        0.4375000107288361,
+        5.0750780713558195
+      ],
+      "mean": 2.7531249701976774,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        1.0
+      ],
+      "mean": 0.8,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        0.749765575826168,
+        4.622109399288891
+      ],
+      "mean": 2.73125,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 20,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        4.556249939203263,
+        5.812656273245811
+      ],
+      "mean": 5.181249964237213,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.8700000000000001,
+        0.9800000000000001
+      ],
+      "mean": 0.93,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        2.4063886218667028,
+        3.427903827428817
+      ],
+      "mean": 2.9493517518043513,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        3.5310936826467514,
+        4.906406431794166
+      ],
+      "mean": 4.31875,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        5.312499969899655,
+        5.887500041872263
+      ],
+      "mean": 5.612500077486038,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6799999999999999,
+        0.8600000000000001
+      ],
+      "mean": 0.7699999999999999,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        0.7622496923208236,
+        1.641881969809532
+      ],
+      "mean": 1.1846640539169313,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        2.5000000593066214,
+        3.8192187598347638
+      ],
+      "mean": 3.181250011920929,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.575,
+        0.8
+      ],
+      "mean": 0.675,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        0.2534872408211231,
+        1.6515693184733384
+      ],
+      "mean": 0.8792733013629913,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 40,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.85,
+        1.0
+      ],
+      "mean": 0.925,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        2.4489075800031426,
+        3.9188127052038904
+      ],
+      "mean": 3.1659381210803987,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 40,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        2.3499999671429395,
+        4.049999934509397
+      ],
+      "mean": 3.1999999463558195,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 10,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        2.3499999671429395,
+        4.049999934509397
+      ],
+      "mean": 3.1999999463558195,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "duration",
+    "prompts": 10,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.25,
+        0.4756249999999966
+      ],
+      "mean": 0.375,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -1.5375000014010585,
+        0.11578126175620042
+      ],
+      "mean": -0.6968749954598025,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 40,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.175,
+        0.475
+      ],
+      "mean": 0.325,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -1.1969531317951623,
+        0.7094531031302171
+      ],
+      "mean": -0.26875001547159627,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 40,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.0,
+        0.125
+      ],
+      "mean": 0.05,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -3.987499963856535,
+        -1.7937499973527156
+      ],
+      "mean": -2.868749973597005,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 2
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.78,
+        0.9
+      ],
+      "mean": 0.8400000000000001,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        2.4374687329618028,
+        4.178968706829152
+      ],
+      "mean": 3.2924999829567967,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        7.124765502015216,
+        8.77835932514048
+      ],
+      "mean": 7.924999911530176,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.3,
+        0.7
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.5754687332501635,
+        0.7562500277720392
+      ],
+      "mean": 0.07500002798624336,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.8099999999999999,
+        0.9349999999999999
+      ],
+      "mean": 0.875,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        4.173718755940296,
+        5.602015603512627
+      ],
+      "mean": 4.865624993359088,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        6.209140647818567,
+        9.028125087643566
+      ],
+      "mean": 7.618750018608989,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.675,
+        0.925
+      ],
+      "mean": 0.8,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        1.5929101819537754,
+        4.617285186715816
+      ],
+      "mean": 3.0968750122090567,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 80,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.825,
+        0.9875
+      ],
+      "mean": 0.91875,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        1.9866210858464182,
+        3.204785150104289
+      ],
+      "mean": 2.545312498015119,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 80,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        3.874921840042225,
+        6.528124866065919
+      ],
+      "mean": 5.190624928206671,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        3.9248437629640103,
+        6.650000071141403
+      ],
+      "mean": 5.268750014225953,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.45,
+        0.85
+      ],
+      "mean": 0.65,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        0.4767000958323479,
+        3.1565512290596947
+      ],
+      "mean": 1.8354161024093627,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.65,
+        0.95
+      ],
+      "mean": 0.8,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        0.780941196680069,
+        3.613219181299209
+      ],
+      "mean": 2.22347149848938,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 20,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        6.402958785891533,
+        10.063423989415167
+      ],
+      "mean": 8.475069379806518,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        7.904486732780934,
+        10.039302736043927
+      ],
+      "mean": 9.019711034297943,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        7.93471413910389,
+        11.086413879990577
+      ],
+      "mean": 9.531374788284301,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        4.22433216586709,
+        7.409191056936978
+      ],
+      "mean": 5.786331397294998,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        8.201468410253526,
+        10.2011963211298
+      ],
+      "mean": 9.184815900325777,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        8.272385718375444,
+        11.535724549889563
+      ],
+      "mean": 9.915913861989974,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.85,
+        1.0
+      ],
+      "mean": 0.925,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        3.6229371175169947,
+        5.637629873007535
+      ],
+      "mean": 4.627640581130981,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 40,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        3.03979939520359,
+        3.9936798167228695
+      ],
+      "mean": 3.5200842142105104,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 40,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.7,
+        1.0
+      ],
+      "mean": 0.9,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        2.5626479852199555,
+        5.57766885817051
+      ],
+      "mean": 4.208647131919861,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 10,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        4.356056846380234,
+        5.769353551864623
+      ],
+      "mean": 5.049014234542847,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "end",
+    "prompts": 10,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.35,
+        0.65
+      ],
+      "mean": 0.5,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        -0.6001562596042641,
+        1.4626562377929795
+      ],
+      "mean": 0.34999998604180294,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "integer_range",
+    "prompts": 20,
+    "stratum": "integer-range/-/-/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.7,
+        1.0
+      ],
+      "mean": 0.9,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        3.006645493805409,
+        5.9515371249616145
+      ],
+      "mean": 4.544458162784577,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "integer_range",
+    "prompts": 10,
+    "stratum": "integer-range/-/-/-",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.5,
+        0.575
+      ],
+      "mean": 0.525,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -1.112578114028147,
+        0.8500781594133145
+      ],
+      "mean": -0.16562497303530108,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 40,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.525,
+        0.75
+      ],
+      "mean": 0.625,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        -0.3782031470147194,
+        1.7595312412011836
+      ],
+      "mean": 0.6812499912572093,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 40,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        4.962500089925598,
+        6.63140636855096
+      ],
+      "mean": 5.793750072771218,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.739875,
+        0.8701249999999994
+      ],
+      "mean": 0.805,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        3.464984371579194,
+        4.062531237097981
+      ],
+      "mean": 3.7668749875819776,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 1
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        8.228046784892648,
+        10.684374946636234
+      ],
+      "mean": 9.44687493351812,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        3.8748437057995035,
+        5.881249943089715
+      ],
+      "mean": 4.768749975788523,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.8399999999999999,
+        0.9550000000000001
+      ],
+      "mean": 0.9,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 50,
+      "1": 50
+    },
+    "margin": {
+      "ci95": [
+        2.648593734745111,
+        3.6800312215835
+      ],
+      "mean": 3.148749983277521,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 100,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 2
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        8.293593722278128,
+        10.281406355727013
+      ],
+      "mean": 9.28750002389861,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        5.314043007424625,
+        6.1851757669555445
+      ],
+      "mean": 5.755468770225707,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 80,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 40,
+      "1": 40
+    },
+    "margin": {
+      "ci95": [
+        5.074921901453362,
+        6.189062525721492
+      ],
+      "mean": 5.625000017799903,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 80,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        6.687500033632824,
+        8.293749828261353
+      ],
+      "mean": 7.4937499967112675,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        6.8562500614362945,
+        7.525156346162475
+      ],
+      "mean": 7.1875000049592925,
+      "n": 10
+    },
+    "mode": "forced",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.9
+      ],
+      "mean": 0.75,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        0.41516325682401656,
+        5.237988912165164
+      ],
+      "mean": 2.9187200009822845,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/day/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.6,
+        0.95
+      ],
+      "mean": 0.8,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 10,
+      "1": 10
+    },
+    "margin": {
+      "ci95": [
+        2.1285865187644957,
+        6.864759037494658
+      ],
+      "mean": 4.4873724520206455,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 20,
+    "stratum": "-/day/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        8.55779540002346,
+        10.143499505221843
+      ],
+      "mean": 9.30712149143219,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        8.416197728469966,
+        9.823343306154014
+      ],
+      "mean": 9.141274195313454,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/iso/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        8.585991466641426,
+        10.51398004323244
+      ],
+      "mean": 9.515847146511078,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        6.587738792598248,
+        9.182633595913648
+      ],
+      "mean": 7.962768477201462,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/day",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.74,
+        0.96
+      ],
+      "mean": 0.86,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 25,
+      "1": 25
+    },
+    "margin": {
+      "ci95": [
+        3.7190258738398554,
+        7.844348354011773
+      ],
+      "mean": 5.7773498189449315,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 50,
+    "stratum": "-/explicit_interval/words/interval",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        5.162938989251852,
+        7.8878267294168465
+      ],
+      "mean": 6.586133509874344,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 10,
+    "stratum": "-/explicit_interval/words/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        6.153868897855282,
+        7.306171063557266
+      ],
+      "mean": 6.737169295549393,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 40,
+    "stratum": "-/implicit_month/iso/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        0.925,
+        1.0
+      ],
+      "mean": 0.975,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 20,
+      "1": 20
+    },
+    "margin": {
+      "ci95": [
+        5.480695261657238,
+        8.346817066073418
+      ],
+      "mean": 6.90874742269516,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 40,
+    "stratum": "-/implicit_month/words/month",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        5.0141571661829945,
+        7.290312768220902
+      ],
+      "mean": 6.210001933574676,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 10,
+    "stratum": "-/implicit_year/iso/year",
+    "ties": 0
+  },
+  {
+    "accuracy": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "n": 10
+    },
+    "answer_order": {
+      "0": 5,
+      "1": 5
+    },
+    "margin": {
+      "ci95": [
+        3.820994446277618,
+        4.899577114582061
+      ],
+      "mean": 4.370733833312988,
+      "n": 10
+    },
+    "mode": "literal",
+    "operation": "start",
+    "prompts": 10,
+    "stratum": "-/implicit_year/words/year",
+    "ties": 0
+  }
+]

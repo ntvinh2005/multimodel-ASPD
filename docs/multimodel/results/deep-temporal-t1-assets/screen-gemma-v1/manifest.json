@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "prefix-causal-audit.json": "28dc2fb72696523c42000194913efe3d1f61f00af7d644c92db5aaac91a706fc",
+    "scores.jsonl": "72d2c59c49e9cf64deb630a5497cb93586d4210e4e9f0ac1363e4fbeab04c8ba",
+    "summary.json": "6517e5c69c1638852e89154dee30b20949695eb69ca0632e4642ba5797a0af15"
+  },
+  "benchmark": false,
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "configSha256": "eccb0145f6e555c4b478d386699a0b719ec738c91dfeb7dab4cc17c030f8e0c2",
+  "dataset": "t1-implicit-intervals-v2",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "designSourceSha256": "0145a2c4d2f0db1b1ea054aa281696f66018d6a91de455dc31f4e53fb16dfd4d",
+  "driverSha256": "8d33d518f10314d64d71e66af60afc0ed54c292c0585d8f96aa2f53d13d46a46",
+  "families": 10,
+  "model": "gemma",
+  "models": {
+    "gemma": {
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "peak_gpu_reserved_bytes": 5498732544,
+  "preparedSha256": "b8964f18743545b563a003b9b8bce3302d84afe405c4b5973b5bd0eaa2a65c79",
+  "rss_kib": 5833028,
+  "seconds": 156.17042233422399,
+  "source": {
+    "created_utc": "2026-11-30T03:38:30.700037+00:00",
+    "cuda": "12.8",
+    "git_sha": "a5016645d90a0db25d2799277ccc7b9ce8c80183",
+    "git_tracked_changes": false,
+    "hostname": "c1006a-s15.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53449110",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}
