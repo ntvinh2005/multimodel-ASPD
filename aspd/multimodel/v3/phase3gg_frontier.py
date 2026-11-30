@@ -198,8 +198,8 @@ def key_measure(unit, row, model, tok, site, device="cuda"):
 
     def edit(_module, _args, out):
         y = out.clone()
-        y[2, columns, key_slice] = out[2, columns, key_slice].float() + delta
-        y[3, columns, key_slice] = out[3, columns, key_slice].float() + peer
+        y[2, columns, key_slice] = (out[2, columns, key_slice].float() + delta).to(out.dtype)
+        y[3, columns, key_slice] = (out[3, columns, key_slice].float() + peer).to(out.dtype)
         return y
 
     def route(_module, _args, out):
