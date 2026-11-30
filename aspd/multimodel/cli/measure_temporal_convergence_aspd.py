@@ -49,11 +49,11 @@ MIN_ACTIVE_DISCOVERY = 3
 GRAPH_CASES_PER_MODEL = 4
 
 
-def verified(row, tokenizers):
+def verified(row, tokenizers, *, dataset=DATASET):
     aligned = align_canonical_text(
         row["prompt"],
         document_id=row["id"],
-        source_group=DATASET + "/" + row["split"],
+        source_group=dataset + "/" + row["split"],
         tokenizers=tokenizers,
         model_order=MODEL_ORDER,
         max_length=192,

@@ -235,11 +235,11 @@ def core_families(prior, historical):
         yield f"heldout/{i:02d}", "heldout", ds, *positions[(i // 3) % len(positions)]
 
 
-def encode(record, tokenizers):
+def encode(record, tokenizers, *, dataset=DATASET):
     result = align_canonical_text(
         record["prompt"],
         document_id=record["id"],
-        source_group=DATASET + "/" + record["split"],
+        source_group=dataset + "/" + record["split"],
         tokenizers=tokenizers,
         model_order=MODEL_ORDER,
         max_length=192,
