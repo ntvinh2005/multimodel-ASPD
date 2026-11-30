@@ -288,17 +288,21 @@ def episode_margins(rows):
 def screen(args, registry, tokens, meta):
     t0 = time.monotonic()
     prep, prep_sha = sealed(args.prepared)
-    if any(prep.get(k) != v for k, v in meta.items()) or prep["split"] not in (
-        "discovery",
-        "behavior_confirmation",
-        "gg_n2",
-    ):
+    color_only = args.pairwise_color_control
+    permitted = (
+        ("gg_confirmation",) if color_only else ("discovery", "behavior_confirmation", "gg_n2")
+    )
+    if any(prep.get(k) != v for k, v in meta.items()) or prep["split"] not in permitted:
         raise ValueError("active configuration or split is incompatible")
-    if prep["split"] in ("behavior_confirmation", "gg_n2") and (
+    if (color_only or prep["split"] in ("behavior_confirmation", "gg_n2")) and (
         args.limit_families or not args.freeze or sealed(args.freeze)[1] != prep["freezeSha256"]
     ):
         raise ValueError("confirmation requires all independent families and its frozen decision")
     rows = list(jsonl(args.prepared / "cohort.jsonl"))
+    if color_only:
+        rows = [r for r in rows if r["task"] == "n5_color"]
+        if len({r["family"] for r in rows}) < 24:
+            raise ValueError("color control requires the independent 24-family cohort")
     families = sorted({r["family"] for r in rows})
     if args.limit_families is not None:
         if not 1 <= args.limit_families < len(families):
@@ -481,6 +485,7 @@ def main():
     score.add_argument("--model", choices=MODEL_ORDER, required=True)
     score.add_argument("--prepared", type=Path, required=True)
     score.add_argument("--limit-families", type=int)
+    score.add_argument("--pairwise-color-control", action="store_true")
     dec = modes.add_parser("decide")
     dec.add_argument(
         "--split", choices=("discovery", "behavior_confirmation", "gg_n2"), required=True

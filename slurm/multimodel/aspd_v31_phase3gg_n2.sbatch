@@ -17,8 +17,14 @@ test "$(cat "${PREPARED:?sealed independent cohort}/COMPLETE")" = "${PREP_SHA:?c
 export HF_HOME=/blue/thai/share/multimodel-ASPD/cache/huggingface
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-for model in gemma granite; do
+models=(gemma granite)
+optional=()
+if [[ "${COLOR_CONTROL:-0}" == 1 ]]; then
+  models=(gemma smol granite)
+  optional+=(--pairwise-color-control)
+fi
+for model in "${models[@]}"; do
   /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -u -m aspd.multimodel.cli.evaluate_phase3n_temporal screen \
     --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml --prepared "$PREPARED" \
-    --freeze "${FREEZE:?pairwise authorization}" --model "$model" --output "${OUTPUT:?output prefix}-$model"
+    --freeze "${FREEZE:?pairwise authorization}" --model "$model" --output "${OUTPUT:?output prefix}-$model" "${optional[@]}"
 done
