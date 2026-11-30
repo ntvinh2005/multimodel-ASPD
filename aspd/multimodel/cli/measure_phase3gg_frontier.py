@@ -33,23 +33,33 @@ def main():
     for name in ("config", "prepared", "registration", "native-run", "output"):
         p.add_argument(f"--{name}", required=True, type=Path)
     p.add_argument("--model", choices=("gemma", "granite"), required=True)
+    p.add_argument("--frontier-lock", type=Path)
     args = p.parse_args()
     begun = time.monotonic()
     registration, rsha = sealed(args.registration)
     prep, psha = sealed(args.prepared)
     nom, nsha = sealed(args.native_run)
+    lock, lock_sha = sealed(args.frontier_lock) if args.frontier_lock else (None, None)
+    expected_split = "gg_confirmation" if lock else "gg_discovery"
     if (
         registration["split"] != "gg_admission"
-        or prep["split"] != "gg_discovery"
+        or prep["split"] != expected_split
         or prep["freezeSha256"] != rsha
         or nom["model"] != args.model
-        or nom["preparedSha256"] != psha
+        or (not lock and nom["preparedSha256"] != psha)
         or nom["benchmark"]
         or nom["split"] != "discovery"
         or nom["behaviorSha256"] != rsha
     ):
         raise ValueError("requires registered pairwise native discovery")
     model = args.model
+    if lock and (
+        lock["split"] != "gg_frontier_lock"
+        or lock["confirmationSha256"] != psha
+        or lock["nativeNominations"][model] != nsha
+        or lock["registrationSha256"] != rsha
+    ):
+        raise ValueError("frontier confirmation requires frozen parents and matching input")
     early, late = choose_sites(args.native_run)
     registry, toks, meta = reference(args.config)
     unit = load_frozen_v3_model(registry[model], "cuda", local_files_only=True)
@@ -58,28 +68,33 @@ def main():
     cases = list(matched_cases(raw, model, "n1", None))
     scores = defaultdict(list)
     nom_items = []
-    for family, fmt, _axis, a, b in cases:
-        n = a["native"][model]
-        q = n["receiver"]
-        pair = f.paired_capture(unit, a, b, model)
-        (left, qa), (right, qb) = pair
-        _, sl = f.late_attention(unit, early)
-        natural = qb[early[0]][sl].float() - qa[early[0]][sl].float()
-        g = f.q_gradient(unit, n["ids"], early, q, natural / natural.norm().clamp_min(1e-8))
-        for layer, head, s, _ in f.entity_candidates(left, right, a, b, model, q, g):
-            scores[layer, head].append((family, s))
-            nom_items.append(
-                {
-                    "family": family,
-                    "format": fmt,
-                    "recipient": a["id"],
-                    "layer": layer,
-                    "head": head,
-                    "Q_direction_gradient_dot_entity_message": s,
-                }
-            )
-    peak = sorted(((paired_bootstrap(v)["mean"], k) for k, v in scores.items()), reverse=True)[:3]
-    frozen_parents = [tuple(k) for _, k in peak]
+    if lock:
+        frozen_parents = [tuple(parent) for parent in lock["parents"][model]]
+    else:
+        for family, fmt, _axis, a, b in cases:
+            n = a["native"][model]
+            q = n["receiver"]
+            pair = f.paired_capture(unit, a, b, model)
+            (left, qa), (right, qb) = pair
+            _, sl = f.late_attention(unit, early)
+            natural = qb[early[0]][sl].float() - qa[early[0]][sl].float()
+            g = f.q_gradient(unit, n["ids"], early, q, natural / natural.norm().clamp_min(1e-8))
+            for layer, head, s, _ in f.entity_candidates(left, right, a, b, model, q, g):
+                scores[layer, head].append((family, s))
+                nom_items.append(
+                    {
+                        "family": family,
+                        "format": fmt,
+                        "recipient": a["id"],
+                        "layer": layer,
+                        "head": head,
+                        "Q_direction_gradient_dot_entity_message": s,
+                    }
+                )
+        peak = sorted(((paired_bootstrap(v)["mean"], k) for k, v in scores.items()), reverse=True)[
+            :3
+        ]
+        frozen_parents = [tuple(k) for _, k in peak]
     print("early", early, "late", late, "entity candidates", frozen_parents, flush=True)
     rows = []
     for family, fmt, _axis, a, b in cases:
@@ -208,7 +223,8 @@ def main():
         args.output,
         {
             "model": model,
-            "split": "gg_discovery",
+            "split": expected_split,
+            "frontierLockSha256": lock_sha,
             "preparedSha256": psha,
             "nativeNominationSha256": nsha,
             "checkpointSha256": meta["checkpointSha256"],

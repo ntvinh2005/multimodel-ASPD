@@ -24,6 +24,8 @@ if [[ "${MODEL:?one model}" == smol ]]; then
   --prepared "$PREPARED" --behavior "${REGISTRATION:?}" --model smol --output "${OUTPUT:?}" \
   --comparisons "${GEMMA_CONFIRM:?}" "${GRANITE_CONFIRM:?}"
 fi
+extra=()
+if [[ -n "${FRONTIER_LOCK:-}" ]]; then extra+=(--frontier-lock "$FRONTIER_LOCK"); fi
 exec "$py" -u -m aspd.multimodel.cli.measure_phase3gg_frontier --config "$config" \
  --prepared "$PREPARED" --registration "${REGISTRATION:?}" --model "$MODEL" \
- --native-run "${NATIVE_DISCOVERY:?measured nominations required}" --output "${OUTPUT:?}"
+ --native-run "${NATIVE_DISCOVERY:?measured nominations required}" --output "${OUTPUT:?}" "${extra[@]}"
