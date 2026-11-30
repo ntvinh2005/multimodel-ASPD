@@ -124,9 +124,12 @@ def prepare(args, reference):
                 "text",
             )
             rows[split].append(encode(row, tokenizers))
-    for records in rows.values():
-        for row in records:
-            verified(row, tokenizers)
+    budget = reference["batch_topk"]["task_anchor_budget_per_pool"]
+    pools = {
+        split: len(pack_task_cases(records, tokenizers, budget)) for split, records in rows.items()
+    }
+    if any(n > 16 for n in pools.values()):
+        raise ValueError("task preparation exceeds the background-pool range")
     args.output.mkdir()
     for split in ("discovery", "heldout"):
         _write_jsonl(args.output / f"{split}.jsonl", rows[split])
@@ -139,6 +142,8 @@ def prepare(args, reference):
             "model_revisions": {k: registry[k].revision for k in registry},
             "tokenizer_revisions": {k: registry[k].tokenizer_revision for k in registry},
             "staged_families": {"discovery": N_DISCOVERY, "heldout": N_CONFIRMATION},
+            "task_budget": budget,
+            "task_pool_count": pools,
             "driverSha256": sha256_file(Path(__file__)),
         },
         ["discovery.jsonl", "heldout.jsonl"],
@@ -152,21 +157,29 @@ def all_controls(catalog, part):
     return sorted(other, key=lambda i: (-float(beta[i]), i))[:24]
 
 
-def load_support(backend, args, prep, rows, tokenizers):
+def pack_task_cases(rows, tokenizers, budget):
+    by_group = defaultdict(list)
+    for row in rows:
+        by_group[row["group"]].append(verified(row, tokenizers))
+    return pack_groups(list(by_group.values()), budget)
+
+
+def load_support(backend, args, prep, rows, tokenizers, budget):
     cache, cache_sha = sealed(args.background)
     stream = cache["streamProvenance"]
     if (
         cache["checkpointSha256"] != prep["checkpointSha256"]
         or stream["model_order"] != list(backend.model_keys)
         or stream["tokenizer_revisions"] != prep["tokenizer_revisions"]
+        or stream["dataset_id"] != backend.config.data.dataset_id
         or stream["dataset_revision"] != backend.config.data.dataset_revision
+        or stream["sequence_length"] != backend.config.data.sequence_length
         or stream["selected_split"] != "validation"
     ):
         raise ValueError("cached natural background is incompatible with the frozen run")
-    by_group = defaultdict(list)
-    for row in rows:
-        by_group[row["group"]].append(verified(row, tokenizers))
-    packed = pack_groups(list(by_group.values()), 512)
+    packed = pack_task_cases(rows, tokenizers, budget)
+    if prep["task_budget"] != budget or len(packed) != prep["task_pool_count"][args.split]:
+        raise ValueError("runtime batching differs from the sealed task preparation")
     processed = {}
     next_pool = 512 if args.split == "discovery" else 528
     if len(packed) > 16:
@@ -285,7 +298,8 @@ def local_effects(model, factors, io, profiles, messages, selected, seed):
                 shift = {**clean, base: 0.0}
                 result = read(shift)
             else:
-                control = MLPMessage(p, delta, message.write_vector, True)
+                sign = -1.0 if message.clean_coefficient < 0 else 1.0
+                control = MLPMessage(p, sign * delta, message.write_vector, True)
                 read_control = gated_mlp_readout(messages={label: control}, **options)
                 result = read_control({label: 0.0})
             rows[label] = {"delta": result - baseline, "norm": float(x.norm())}
@@ -308,7 +322,7 @@ def choose_controls(profiles, peers):
                 score = (
                     np.mean(
                         [
-                            abs(p[part, i]["signed_write"] - p[target]["signed_write"])
+                            abs(abs(p[part, i]["signed_write"]) - abs(p[target]["signed_write"]))
                             for p in coactive
                         ]
                     )
@@ -544,7 +558,14 @@ def run(args, reference):
     )
     profile_rows, local_rows, results = [], [], []
     try:
-        support, background_sha = load_support(backend, args, prep, cases, tokenizers)
+        support, background_sha = load_support(
+            backend,
+            args,
+            prep,
+            cases,
+            tokenizers,
+            reference["batch_topk"]["task_anchor_budget_per_pool"],
+        )
         model = backend.source_model(MODEL)
         model.float().config._attn_implementation = "eager"
         factors = backend.factors(MODEL)

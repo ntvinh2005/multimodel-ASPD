@@ -36,3 +36,24 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 python -m pytest -q \
   tests/test_temporal_month_corridor.py tests/test_temporal_internal_edges.py \
   tests/test_temporal_attention_edges.py
 ```
+
+## Archive reanalysis
+
+The previous sealed 24-family Gemma observation archive supplies a result that narrows the Gate/7417 hypothesis before the new GPU work. At the final month token, MID:7417 is active in 48/48 day-first dates and 48/48 day-first prompts with different day and year. It is inactive in 48/48 ISO dates and 48/48 written product labels. This gate can condition a day-first branch in those examples. The earlier ISO Down/27 effect must arrive without that Gate/7417 rank-one write under the frozen support. Instrumenting Gemma L15 Down/MID:7417 separately keeps this result compatible with the A hypothesis about processing a written number–month expression.
+
+MID:27 has support in 23/48 day-first dates and 26/48 written product labels. In ISO it has support in 18/48 dates and zero support in 48 numeric product-code and 48 day-number cases each. The local token IDs are preserved by these controls. The native token positions differ, so the ISO result establishes context dependence in this corpus and leaves position and field parsing unresolved. Neither activation comparison identifies the payload of the write. [Prior confirmation component records](https://github.com/ntvinh2005/multimodel-ASPD/tree/44f043f88a4eefff9145e8c7a98efe20a614a8c3/docs/multimodel/results/aspd_v3_1_temporal_experiment_b_assets/convergence)
+
+The archive analysis also measures how the source geometry changes after removing within-pair numerical day and product-label directions. For each family and each format, least squares removes the recorded directions in the model's own vector space. Day-first has one lexical control. ISO has numeric code and day controls. The archived states and native source anchors are joined through their sealed preparation records. These are descriptive post-hoc projections and preserve the earlier causal evidence.
+
+| Prior site | Raw cross-format month-change cosine | Cosine after removing tested control directions |
+|---|---:|---:|
+| Granite L32, final source | 0.706 | 0.309 |
+| Granite L33 H27, isolated message | 0.933 | 0.144 |
+| SmolLM2 L16, final source | 0.664 | 0.244 |
+| SmolLM2 L21 H2, isolated message | 0.782 | 0.147 |
+
+The larger original cosine contains a substantial part aligned with the matched day/code direction. The residualized directions keep some alignment. Removing that subspace changes the vectors and leaves the relative contributions of lexical and calendar evidence to natural retrieval unresolved. Because native residual states may contain both, the next intervention changes the source before the candidate block, restores the block's clean attention and MLP writes separately, and tests a norm-matched donor with those control directions removed. The primary receiver is the already-localized native message and the receiving MLP. The source restoration sites are frozen from the prior findings. For SmolLM2, edit after L15 and restore at L16 across the month span. For Granite, edit after L31 and restore at L32 at the final month token. The results will test native-operation mediation under the declared boundary.
+
+## Stronger batching preflight
+
+Tokenizing the real discovery prompts revealed 498–538 aligned anchors per independent group. The draft 512 task cap would have rejected five intact groups before any model load. The corrected preparation uses the frozen existing 1,536 task-anchor budget and verifies both split partitions at preparation and runtime. The total pool remains exactly 2,048 anchors. The prompt IDs, corpus content and native token positions remain identical to the earlier prepared task payload. C's natural validation pool files are used independently of its experimental task prompts. The split ranges remain separate.
