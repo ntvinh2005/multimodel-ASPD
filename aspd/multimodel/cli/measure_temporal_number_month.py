@@ -270,23 +270,54 @@ def read_delta(trace, pos, delta, read):
     return (patched - native.float()) @ read
 
 
-def exact_cases(backend, model, groups, captured, candidates, saved, profiles, importance, source):
+@torch.no_grad()
+def native_o_write(trace, pos, delta, module):
+    """Use the native O projection at both inputs and record cast error."""
+    clean = trace.head_output[pos].flatten()
+    patched = (clean.float() + delta.flatten()).to(clean.dtype)
+    outputs = module(torch.stack([clean, patched])).float()
+    realized = outputs[1] - outputs[0]
+    reference = module.weight.float() @ delta.flatten()
+    return realized, realized - reference
+
+
+def exact_cases(
+    backend,
+    model,
+    groups,
+    captured,
+    candidates,
+    saved,
+    profiles,
+    importance,
+    source,
+    native_spec=None,
+    historical_peers=None,
+):
     _, first, down, terminal = MEMBERS[model][:4]
     factors = backend.factors(model)
     specs = backend.hook_specs(model)
     device = backend.device
     layer = source.matrix.layer
     wu, rv = factors[source.matrix]
+    native_module = (
+        backend.source_model(model).get_submodule(native_spec.module_path)
+        if native_spec is not None
+        else None
+    )
+    historical_peers = historical_peers or {}
     out = []
     for family, group in groups.items():
         for rec, donor in PRIMARY + SECONDARY:
             r, d = group[rec], group[donor]
             eid, did = r["example"]["id"], d["example"]["id"]
-            active = bool(saved[eid]["mid"][source.feature] & saved[did]["mid"][source.feature])
+            active = native_module is not None or bool(
+                saved[eid]["mid"][source.feature] & saved[did]["mid"][source.feature]
+            )
             trace, parity = captured[family][rec]
             pos = final_position(r, model)
             prefix = r["models"][model]["input_ids"][: pos + 1]
-            arms = {}
+            arms, cast_errors = {}, {}
             donors = {"identity": rec, "cross_number": donor, "remove_number": None}
             if rec == "n0_m0" and donor == "n1_m0":
                 donors.update(
@@ -299,29 +330,40 @@ def exact_cases(backend, model, groups, captured, candidates, saved, profiles, i
                 )
             for name, key in donors.items():
                 raw = swap(rec, key, layer, model, group, captured[family])
-                arms[name] = (
-                    read_delta(trace[layer], pos, raw, rv[source.feature]) * wu[source.feature]
-                )
+                if native_module is None:
+                    arms[name] = (
+                        read_delta(trace[layer], pos, raw, rv[source.feature]) * wu[source.feature]
+                    )
+                else:
+                    arms[name], cast_error = native_o_write(trace[layer], pos, raw, native_module)
+                    cast_errors[name] = float(cast_error.norm())
+                    if name == "cross_number":
+                        arms["cast_disagreement"] = cast_error
             target = arms["cross_number"]
             seed = int(hashlib.sha256(f"{eid}/{model}".encode()).hexdigest()[:12], 16)
             arms["norm_matched"] = random_write(target, seed)
             arms["restore_down"] = target
-            controls = [
-                c for c in candidates[layer] if c != source and saved[eid]["mid"][c.feature]
-            ]
+            if eid in saved:
+                controls = [
+                    c for c in candidates[layer] if c != source and saved[eid]["mid"][c.feature]
+                ]
+            else:
+                peer_key = historical_peers.get((model, eid, did))
+                controls = [ComponentId.from_key(peer_key)] if peer_key else []
             # Match a same-matrix learned output direction and edit size. Choose
             # from active peers with a comparable clean rank-one write norm.
             if controls:
                 native = trace[layer].head_output[pos].flatten().float()
                 norm = float(target.norm())
+                matched_direction = target if native_module is not None else wu[source.feature]
                 controls = [
                     c
                     for c in controls
                     if abs(
                         float(
                             wu[c.feature]
-                            @ wu[source.feature]
-                            / (wu[c.feature].norm() * wu[source.feature].norm()).clamp_min(1e-20)
+                            @ matched_direction
+                            / (wu[c.feature].norm() * matched_direction.norm()).clamp_min(1e-20)
                         )
                     )
                     < 0.85
@@ -352,8 +394,11 @@ def exact_cases(backend, model, groups, captured, candidates, saved, profiles, i
                 peer = None
             receiver_tuple = (first, down, terminal)
             support = {
-                c.gate: bool(saved[eid][c.gate.site][c.feature]) for c in (*receiver_tuple, source)
+                source.gate: bool(saved[eid]["mid"][source.feature]) if eid in saved else False
             }
+            # A physical O matrix and Down can share a gate ID. Preserve the
+            # captured receiver support even when whole O has no learned gate.
+            support.update({c.gate: profiles[model, eid, c.key]["active"] for c in receiver_tuple})
             interventions = [
                 Intervention(
                     name, source, float(active), restore=name == "restore_down", write_delta=value
@@ -391,7 +436,10 @@ def exact_cases(backend, model, groups, captured, candidates, saved, profiles, i
                         "recipient_number_positions": r["native_number"][model],
                         "donor_number_positions": d["native_number"][model],
                         "receiver_position": pos,
-                        "source": source.key,
+                        "source": source.key if native_module is None else source.matrix.key,
+                        "source_candidate": source.key,
+                        "boundary": "rank_one" if native_module is None else "native_o",
+                        "native_o_cast_error_l2": cast_errors,
                         "receiver": c.key,
                         "source_joint_active": active,
                         "receiver_active": support[c.gate],
@@ -419,9 +467,12 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--max-pools", type=int)
     parser.add_argument("--freeze", type=Path)
+    parser.add_argument("--reuse-benchmark", type=Path)
     args = parser.parse_args()
-    if args.max_pools is not None and (args.max_pools < 1 or args.freeze):
+    if args.max_pools is not None and (args.max_pools < 1 or args.freeze or args.reuse_benchmark):
         parser.error("pool capping is a benchmark-only operation")
+    if args.freeze and args.reuse_benchmark:
+        parser.error("independent confirmation cannot reuse discovery measurements")
     start = monotonic()
     spec, ref = read_contract(args.config)
     prep, prep_sha = sealed(args.prepared)
@@ -440,11 +491,43 @@ def main():
         raise ValueError("independent confirmation requires an eligible, sealed discovery decision")
     all_rows = {r["example"]["id"]: r for r in jsonl(args.prepared / f"{split}.jsonl")}
     plan = json.loads((args.prepared / "pools.json").read_text())[split][: args.max_pools]
+    pool_numbers = [r["pool"] for r in plan]
+    saved, groups, historical_groups, nominations = {}, defaultdict(dict), defaultdict(dict), {}
+    observed, taylor, causal, heads = [], [], [], []
+    reused, reuse_sha, prior_families = None, None, 0
+    if args.reuse_benchmark:
+        reused, reuse_sha = sealed(args.reuse_benchmark)
+        prior_pools = reused["poolNumbers"]
+        if (
+            not reused["benchmark"]
+            or reused["split"] != "discovery"
+            or reused["preparedSha256"] != prep_sha
+            or reused["checkpointSha256"] != prep["checkpointSha256"]
+            or not 0 < len(prior_pools) < len(plan)
+            or prior_pools != pool_numbers[: len(prior_pools)]
+        ):
+            raise ValueError("requires the sealed benchmark from the identical initial pool prefix")
+        prior_families = reused["resource"]["families"]
+        observed, taylor, causal, heads = (
+            list(jsonl(args.reuse_benchmark / f"{stream}.jsonl"))
+            for stream in ("profiles", "taylor", "causal", "attention")
+        )
+        nominations = json.loads((args.reuse_benchmark / "nominations.json").read_text())
+        prefix = {eid for p in plan[: len(prior_pools)] for eid in p["example_ids"]}
+        if {r["example"] for r in observed if r["point"] == "complete"} != prefix:
+            raise ValueError("initial benchmark profiles differ from prepared anchors")
+        for eid in sorted(prefix):
+            row = all_rows[eid]
+            historical_groups[row["example"]["group"]][row["example"]["condition"]] = row
+        plan = plan[len(prior_pools) :]
+    historical_peers = {
+        (r["model"], r["recipient"], r["donor"]): r["active_control"]
+        for r in causal
+        if r["active_control"]
+    }
     args.output.mkdir()
     importance, reps = _load_references(Path(ref["components"]["reference_posthoc_root"]))
     backend = V31CheckpointBackend(backend_options(ref), work_dir=args.output / "stream-state")
-    observed, taylor, causal, heads = [], [], [], []
-    saved, groups, nominations = {}, defaultdict(dict), {}
     try:
         for p_index, pool in enumerate(plan):
             tick = monotonic()
@@ -469,7 +552,7 @@ def main():
             observed.extend(
                 measure_pool(backend, records, encoded, task_pool, importance, pool["pool"], saved)
             )
-            if p_index == 0 and args.freeze is None:
+            if p_index == 0 and args.freeze is None and not reused:
                 wanted = {
                     r["final_anchor_id"] for r in records if r["example"]["condition"] == "n0_m0"
                 }
@@ -498,7 +581,10 @@ def main():
                 ranked, discovered = candidate_scan(
                     model, groups, captured, candidates, saved, backend.factors(model), importance
                 )
-                nominations[model] = ranked
+                if reused:
+                    ranked = nominations[model]
+                else:
+                    nominations[model] = ranked
                 heads.extend(discovered)
                 if not ranked:
                     continue
@@ -516,6 +602,28 @@ def main():
                     source,
                 )
             )
+            if reused:
+                all_groups = {**historical_groups, **groups}
+                site = source.matrix.layer
+                native_captures = capture_groups(
+                    backend, model, historical_groups, {site: specs[site]}
+                )
+                native_captures.update(captured)
+                causal.extend(
+                    exact_cases(
+                        backend,
+                        model,
+                        all_groups,
+                        native_captures,
+                        candidates,
+                        saved,
+                        profiles,
+                        importance,
+                        source,
+                        native_spec=specs[site],
+                        historical_peers=historical_peers,
+                    )
+                )
             print(
                 f"{model} {source.key}: {len(groups)} families, {monotonic() - tick:.2f}s",
                 flush=True,
@@ -543,8 +651,9 @@ def main():
         "seconds": monotonic() - start,
         "peakGpuAllocatedBytes": torch.cuda.max_memory_allocated(),
         "peakRssKiB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        "pools": len(plan),
-        "families": len(groups),
+        "pools": len(pool_numbers),
+        "families": len(groups) + prior_families,
+        "freshFamilies": len(groups),
         "profiles": len(observed),
         "replay_rows": len(causal),
     }
@@ -560,7 +669,10 @@ def main():
             "checkpointSha256": prep["checkpointSha256"],
             "models": prep["models"],
             "backend": provenance,
-            "poolNumbers": [r["pool"] for r in plan],
+            "poolNumbers": pool_numbers,
+            "reusedBenchmarkSha256": reuse_sha,
+            "reusedBenchmarkSlurmId": reused["resource"]["slurmJobId"] if reused else None,
+            "nativeOLocalControlTest": bool(reused),
             "resource": metrics,
         },
         filenames,

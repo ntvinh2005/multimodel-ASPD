@@ -19,6 +19,10 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 extra=()
 if [[ -n "${MAX_POOLS:-}" ]]; then extra+=(--max-pools "$MAX_POOLS"); fi
+if [[ -n "${REUSE_BENCHMARK:-}" ]]; then
+    test "$(cat "$REUSE_BENCHMARK/COMPLETE")" = "${REUSE_BENCHMARK_SHA:?pinned benchmark output}"
+    extra+=(--reuse-benchmark "$REUSE_BENCHMARK")
+fi
 if [[ -n "${FREEZE:-}" ]]; then
     test "$(cat "$FREEZE/COMPLETE")" = "${FREEZE_SHA:?pinned discovery decisions}"
     extra+=(--freeze "$FREEZE")

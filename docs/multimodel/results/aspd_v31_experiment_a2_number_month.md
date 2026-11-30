@@ -24,6 +24,20 @@ For the missing incoming path, the bounded scan inspects covered native O matric
 
 The independent direction contrast is toward the clean donor Down value for a fixed month, averaged within each family. An alternate number should exceed same-number wording, active learned same-matrix, and matched-norm controls while both endpoints have natural support, identity replay is exact, and the target response exceeds clean native disagreement. Directional success in only one month, weak controls, or insufficient joint support leaves number transfer unresolved. A restoration response must exceed measured disagreement to support Down mediation.
 
+## Nine-family benchmark
+
+Slurm job 53452329 completed A2 discovery pool 525 (nine families, 153 prompts). Its driver took 251.13 seconds and peaked at 64.87 GB of GPU allocation and 6,047,148 KiB of host RSS. The pool measurement took 3.69 seconds after checkpoint load. The three model-specific attention and replay scans took 9.51 seconds in aggregate. The 486 replay rows have exact recipient-identity and clamped outside-write parity.
+
+| Model | Nominated individual O write | Down, first month donor-directed normalized change [95% family CI] | Outcome |
+|---|---|---|---|
+| Gemma | L13 O/MID:7417 | +0.002808 [−0.000294, +0.006351] | Same-number code control exceeds the target by +0.005191 [0.001518, 0.008578]. |
+| SmolLM2 | L08 O/MID:8033 | −0.000045 [−0.000105, +0.000013] | Five resolved families for the first month, seven for the second. Matched-norm advantages are negative in both. |
+| Granite | L18 O/MID:2279 | +0.000665 [0.000282, 0.001085] | Matched-norm comparison spans zero. The effect falls below the measured native backend floor. |
+
+None passed the joint controls. This motivates one diagnostic of whether the native O change is distributed outside the nominated rank-one write. The diagnostic keeps the same selected physical O layers and the same strict recipient routing and source-token edits. It changes the entire native O projection's response to the selected number-span donor. Every other recipient write keeps the earlier replay boundary. It measures projection cast disagreement against an FP32 linear reference and separately propagates that disagreement to provide a receiver-wise numerical floor. This is an exact specified native O edit followed by a bounded downstream response. It cannot itself establish which individual factors carry the response.
+
+Natural gates and profiles from pool 525 are reused after verifying the benchmark seal and exact anchor coverage. The diagnostic adds the originally planned tenth family in pool 526. Historical matched learned directions are reused only when their original active comparison is present, then rescaled to the appropriate realised native write norm. The independent reserved split remains unmeasured.
+
 ## Reproduction
 
 Preparation uses the cached natural validation background and pinned tokenizers. The Slurm wrapper checks the source and preparation pins and uses one B200 and four CPU cores for up to 20 minutes. Run with a fresh output location and `MAX_POOLS=1` for the initial benchmark. Discovery uses all planned pools. Independent families require a sealed eligible discovery decision.
