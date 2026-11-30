@@ -1,0 +1,4155 @@
+{
+  "scope": "Historical Taylor only. A final source anchors, B measured target anchors.",
+  "sha256": {
+    "taylor_targets.csv": "4c4530fb456607d0a051231e74330d85fe7434799b21640d41a1608f62c53990",
+    "taylor_edges.csv": "7de4a9082b1060e4beb60bb15104b823f5584815f0ce7108e51881a060e55afc",
+    "source_contributions.csv": "95ae62127134e07222989ab75bed9f9fc2e28c1c18cdc3c32eb005ce604b7a6b",
+    "aspd-discovery-taylor.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "aspd-confirmation-taylor.jsonl.gz": "fcee6f3153ba14c38bfb0d78e434576a6a0820ce27cc6147b7d1f44d93aa51d9"
+  },
+  "A": [
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L15.mlp_gate/1117",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 48,
+      "target_coverage": {
+        "discovery/calendar_long_field_2": 3,
+        "discovery/calendar_long_field_2_distractor": 3,
+        "discovery/calendar_short_field_1": 3,
+        "discovery/role_calendar": 3,
+        "discovery/role_warehouse": 3,
+        "discovery/warehouse_long_field_2": 3,
+        "discovery/warehouse_long_field_2_distractor": 3,
+        "discovery/warehouse_short_field_1": 3,
+        "heldout/calendar_long_field_2": 3,
+        "heldout/calendar_long_field_2_distractor": 3,
+        "heldout/calendar_short_field_1": 3,
+        "heldout/role_calendar": 3,
+        "heldout/role_warehouse": 3,
+        "heldout/warehouse_long_field_2": 3,
+        "heldout/warehouse_long_field_2_distractor": 3,
+        "heldout/warehouse_short_field_1": 3
+      },
+      "direct_count": 48,
+      "direct_groups": 6,
+      "direct_distinct_prefixes": 12,
+      "direct_mean_E": -0.08350955384473006,
+      "direct_mean_w": 0.06709870130735071,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [
+        {
+          "anchor": "5878beb2e8d8c5c188f6b3c23454cf72e7028c8af4a6f21f94db3657d9024247",
+          "example": "discovery/routing/000/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08399288356304169,
+          "w": 0.06748704964486257,
+          "rank": 5
+        },
+        {
+          "anchor": "47e8f27090cf85062c9438d5f062f676cc652f24fa1e973556ee2cb264b46f32",
+          "example": "discovery/routing/000/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10401632636785507,
+          "w": 0.08357559216543527,
+          "rank": 5
+        },
+        {
+          "anchor": "5281259a6f2235cce37ba21b755bf057bfa87b09a0b2ec3fba1a717a48e9e270",
+          "example": "discovery/routing/000/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08399288356304169,
+          "w": 0.06748704964486257,
+          "rank": 5
+        },
+        {
+          "anchor": "d390bd49384f0cc9fb40fe4bbac4295767078e41da9ab1d9f65609647d9a0525",
+          "example": "discovery/routing/000/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08399288356304169,
+          "w": 0.06748704964486257,
+          "rank": 5
+        },
+        {
+          "anchor": "b96fc17ed423879813eba29d9d986f82abc07408e6b9e2414e501819f0b8c7cb",
+          "example": "discovery/routing/000/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08399288356304169,
+          "w": 0.06748704964486257,
+          "rank": 5
+        },
+        {
+          "anchor": "8efbbb34638e21d0cc3107de7064b86fba68e72095851346087bd8367e087510",
+          "example": "discovery/routing/000/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10401632636785507,
+          "w": 0.08357559216543527,
+          "rank": 5
+        },
+        {
+          "anchor": "9d29ea92833476c50764c8c0d235e9a80745c8e9d8a06e4ac7a73255c8148dbb",
+          "example": "discovery/routing/000/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10401632636785507,
+          "w": 0.08357559216543527,
+          "rank": 5
+        },
+        {
+          "anchor": "7e21b7c0043053d6434b4d5b0eca4d944bcfe397c094f130b6a40c8eded49554",
+          "example": "discovery/routing/000/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10401632636785507,
+          "w": 0.08357559216543527,
+          "rank": 5
+        },
+        {
+          "anchor": "58a4f65d2da99268ed8c1f06edc3da5e4241faae2eb75fb2a62de52727b70474",
+          "example": "discovery/routing/007/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07247091829776764,
+          "w": 0.05822931959824131,
+          "rank": 5
+        },
+        {
+          "anchor": "520bd6eeefd7c35d91516bb1c344a5ee386e6762d03e8ea4247b655f171b47f6",
+          "example": "discovery/routing/007/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09654334932565689,
+          "w": 0.07757116475149588,
+          "rank": 5
+        },
+        {
+          "anchor": "863161fe867610239008de3422f2d43cddddb9d577b4cf4a603af5f70d5a5356",
+          "example": "discovery/routing/007/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07247091829776764,
+          "w": 0.05822931959824131,
+          "rank": 5
+        },
+        {
+          "anchor": "b9808f4f88bbbb758df0b194b6cee4cab24444ee657cbcf02e096ce4f3eeb72e",
+          "example": "discovery/routing/007/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07247091829776764,
+          "w": 0.05822931959824131,
+          "rank": 5
+        },
+        {
+          "anchor": "e0340e9379e2f8fa4255d3804706ce5ffc569b371d3671a37f139af511d3add9",
+          "example": "discovery/routing/007/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07247091829776764,
+          "w": 0.05822931959824131,
+          "rank": 5
+        },
+        {
+          "anchor": "3a2880fadca1acf55936b12d229ae2c892776527ce1892c5fd2320745b7a13a2",
+          "example": "discovery/routing/007/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09654334932565689,
+          "w": 0.07757116475149588,
+          "rank": 5
+        },
+        {
+          "anchor": "e543b9e460eb1c056ed7f3dd08ca85f9dfabeccc5154cc79499923c08d0d60a8",
+          "example": "discovery/routing/007/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09654334932565689,
+          "w": 0.07757116475149588,
+          "rank": 5
+        },
+        {
+          "anchor": "b2796762d903bb717b214c6cd7636b47ac809b99b2f4cb8970407aaa6963206a",
+          "example": "discovery/routing/007/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09654334932565689,
+          "w": 0.07757116475149588,
+          "rank": 5
+        },
+        {
+          "anchor": "7ed8ef6709c373d363d32abc9afff440884e6427030371c466c8c797dfff9229",
+          "example": "discovery/routing/014/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06946101039648056,
+          "w": 0.055810902759293714,
+          "rank": 6
+        },
+        {
+          "anchor": "4d46000e35b612e1d93761a3cdd6fd990574ec224476573b80c560e56b6c4396",
+          "example": "discovery/routing/014/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09020845592021942,
+          "w": 0.07248117084234773,
+          "rank": 5
+        },
+        {
+          "anchor": "c820e15df05946808b34d5881afec4e19ef1c077e9ed133f9d01ffd559bb0e33",
+          "example": "discovery/routing/014/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06946101039648056,
+          "w": 0.055810902759293714,
+          "rank": 6
+        },
+        {
+          "anchor": "fb22b423d24cf89e6959bcfd308a327a32e3c87f6ab29ed0c6b932ce381245e0",
+          "example": "discovery/routing/014/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06946101039648056,
+          "w": 0.055810902759293714,
+          "rank": 6
+        },
+        {
+          "anchor": "dc649697aa6fb621732779acb80bf2a299c13928dc18c9004f30d9b0637e94d8",
+          "example": "discovery/routing/014/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06946101039648056,
+          "w": 0.055810902759293714,
+          "rank": 6
+        },
+        {
+          "anchor": "8d3539eaba92d4cba1409724a696471619ed5312eef3f1e14c18b85ede624e7c",
+          "example": "discovery/routing/014/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09020845592021942,
+          "w": 0.07248117084234773,
+          "rank": 5
+        },
+        {
+          "anchor": "b2527a84d646e21ac57b9e642aebfe4ca8475ee532a4105fd87962632d41e906",
+          "example": "discovery/routing/014/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09020845592021942,
+          "w": 0.07248117084234773,
+          "rank": 5
+        },
+        {
+          "anchor": "139b167732785c45f6a33b557f4b00f9bc486fe6b3ff4cf2fe3a81b5f5e40934",
+          "example": "discovery/routing/014/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.09020845592021942,
+          "w": 0.07248117084234773,
+          "rank": 5
+        },
+        {
+          "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+          "example": "heldout/routing/000/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06434332579374313,
+          "w": 0.05169891826488755,
+          "rank": 8
+        },
+        {
+          "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+          "example": "heldout/routing/000/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07591520994901657,
+          "w": 0.060996757407240434,
+          "rank": 6
+        },
+        {
+          "anchor": "7c156dd484b9653aa30f8f90e16a1ee738bf2beeeca0d8189c6b8c9121a39e83",
+          "example": "heldout/routing/000/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06434332579374313,
+          "w": 0.05169891826488755,
+          "rank": 8
+        },
+        {
+          "anchor": "28fd4c29c6d5637bd9af05825c23ee40c7fa26f9eea8459ed122c2a6b4acedf6",
+          "example": "heldout/routing/000/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06434332579374313,
+          "w": 0.05169891826488755,
+          "rank": 8
+        },
+        {
+          "anchor": "f8782d4d47c7210092cc7a6f68cc1532bb2612612bf900c99158f1d5497c554d",
+          "example": "heldout/routing/000/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.06434332579374313,
+          "w": 0.05169891826488755,
+          "rank": 8
+        },
+        {
+          "anchor": "19fdba87ab009880d5ecc369fc504e4b8991d8a8e5c145914954a18501925f22",
+          "example": "heldout/routing/000/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07591520994901657,
+          "w": 0.060996757407240434,
+          "rank": 6
+        },
+        {
+          "anchor": "bb36c206dbe233124e6468a0d2282d01d51a3e7a2427308fc3150e0d255dd539",
+          "example": "heldout/routing/000/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07591520994901657,
+          "w": 0.060996757407240434,
+          "rank": 6
+        },
+        {
+          "anchor": "5c04876d5a528698aac20c5c81cacbc7723af62511516b878346b9e805ed0210",
+          "example": "heldout/routing/000/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07591520994901657,
+          "w": 0.060996757407240434,
+          "rank": 6
+        },
+        {
+          "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+          "example": "heldout/routing/007/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07559381425380707,
+          "w": 0.06073852068148296,
+          "rank": 4
+        },
+        {
+          "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+          "example": "heldout/routing/007/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08777914196252823,
+          "w": 0.07052925271891992,
+          "rank": 4
+        },
+        {
+          "anchor": "2c6b5aefc1387594ebad63ed89859fb8a1e733eef6f5e96bf37b37fef23aa53d",
+          "example": "heldout/routing/007/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07559381425380707,
+          "w": 0.06073852068148296,
+          "rank": 4
+        },
+        {
+          "anchor": "d53397e8cf7d73f25cbda3a2a7d2db165fcb2e4d3a812ae608262cc7f8c46c54",
+          "example": "heldout/routing/007/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07559381425380707,
+          "w": 0.06073852068148296,
+          "rank": 4
+        },
+        {
+          "anchor": "1e32e5f2f9c2db2c86674a4582663018a1c0d1ee31e284bd1a311a4bdc53ea01",
+          "example": "heldout/routing/007/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07559381425380707,
+          "w": 0.06073852068148296,
+          "rank": 4
+        },
+        {
+          "anchor": "c966f3891af43b36011ee3a57f134b18e777dd18b45cde037807a1b3656cf412",
+          "example": "heldout/routing/007/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08777914196252823,
+          "w": 0.07052925271891992,
+          "rank": 4
+        },
+        {
+          "anchor": "ac21442f62491c326992671d2a4a339ee567d35654aec2b69f2e1465949c181d",
+          "example": "heldout/routing/007/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08777914196252823,
+          "w": 0.07052925271891992,
+          "rank": 4
+        },
+        {
+          "anchor": "369a078198a72a9a8c1cd2d15e51a4195b6de7392c8111734c9879dde710f237",
+          "example": "heldout/routing/007/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.08777914196252823,
+          "w": 0.07052925271891992,
+          "rank": 4
+        },
+        {
+          "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+          "example": "heldout/routing/014/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07518760114908218,
+          "w": 0.06041213441157491,
+          "rank": 6
+        },
+        {
+          "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+          "example": "heldout/routing/014/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10660260915756226,
+          "w": 0.08565363244242634,
+          "rank": 4
+        },
+        {
+          "anchor": "5324c906fc38350f85c1a934d14b8a49b41c8963cfcc1ea4ce72c4ff296444e7",
+          "example": "heldout/routing/014/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07518760114908218,
+          "w": 0.06041213441157491,
+          "rank": 6
+        },
+        {
+          "anchor": "02389fc876251533cb063814f95f05d2493d4c7198ba289c045046bb9f5df8f5",
+          "example": "heldout/routing/014/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07518760114908218,
+          "w": 0.06041213441157491,
+          "rank": 6
+        },
+        {
+          "anchor": "d0d356170cb068c897bbb215dd023e678fb1b44d49bfde6fb7417c6f7a92718b",
+          "example": "heldout/routing/014/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.07518760114908218,
+          "w": 0.06041213441157491,
+          "rank": 6
+        },
+        {
+          "anchor": "1440237e8a691434c382d1b5a30e2a3ea267a9b8e46797dacb7f6b9fdd8addbf",
+          "example": "heldout/routing/014/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10660260915756226,
+          "w": 0.08565363244242634,
+          "rank": 4
+        },
+        {
+          "anchor": "b6695b076a41bd4228ba4d842a1ee5572690908a9d708978c72be10f8a33affc",
+          "example": "heldout/routing/014/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10660260915756226,
+          "w": 0.08565363244242634,
+          "rank": 4
+        },
+        {
+          "anchor": "40f6b824bcb8a16d606badb3c9c804866e1cbd6a472d7064ad68fd109a4cd956",
+          "example": "heldout/routing/014/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": -0.10660260915756226,
+          "w": 0.08565363244242634,
+          "rank": 4
+        }
+      ],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 48,
+      "target_coverage": {
+        "discovery/calendar_long_field_2": 3,
+        "discovery/calendar_long_field_2_distractor": 3,
+        "discovery/calendar_short_field_1": 3,
+        "discovery/role_calendar": 3,
+        "discovery/role_warehouse": 3,
+        "discovery/warehouse_long_field_2": 3,
+        "discovery/warehouse_long_field_2_distractor": 3,
+        "discovery/warehouse_short_field_1": 3,
+        "heldout/calendar_long_field_2": 3,
+        "heldout/calendar_long_field_2_distractor": 3,
+        "heldout/calendar_short_field_1": 3,
+        "heldout/role_calendar": 3,
+        "heldout/role_warehouse": 3,
+        "heldout/warehouse_long_field_2": 3,
+        "heldout/warehouse_long_field_2_distractor": 3,
+        "heldout/warehouse_short_field_1": 3
+      },
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 64,
+      "via_one_anchor_count": 48,
+      "direct_witnesses": [],
+      "two_edge_witnesses": [
+        {
+          "anchor": "5878beb2e8d8c5c188f6b3c23454cf72e7028c8af4a6f21f94db3657d9024247",
+          "example": "discovery/routing/000/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.10308939218521118,
+              "w": 0.08283080921205532,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.6986306309700012,
+              "w": 0.029144943956584592,
+              "rank": 9
+            }
+          ]
+        },
+        {
+          "anchor": "5878beb2e8d8c5c188f6b3c23454cf72e7028c8af4a6f21f94db3657d9024247",
+          "example": "discovery/routing/000/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08399288356304169,
+              "w": 0.06748704964486257,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3676108121871948,
+              "w": 0.057052952889101775,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "47e8f27090cf85062c9438d5f062f676cc652f24fa1e973556ee2cb264b46f32",
+          "example": "discovery/routing/000/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09111510962247849,
+              "w": 0.07320964942654601,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.49743372201919556,
+              "w": 0.020751563569773188,
+              "rank": 10
+            }
+          ]
+        },
+        {
+          "anchor": "47e8f27090cf85062c9438d5f062f676cc652f24fa1e973556ee2cb264b46f32",
+          "example": "discovery/routing/000/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10401632636785507,
+              "w": 0.08357559216543527,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.243854284286499,
+              "w": 0.05189017171399159,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "5281259a6f2235cce37ba21b755bf057bfa87b09a0b2ec3fba1a717a48e9e270",
+          "example": "discovery/routing/000/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.10308939218521118,
+              "w": 0.08283080921205532,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.6986306309700012,
+              "w": 0.029144943956584592,
+              "rank": 9
+            }
+          ]
+        },
+        {
+          "anchor": "5281259a6f2235cce37ba21b755bf057bfa87b09a0b2ec3fba1a717a48e9e270",
+          "example": "discovery/routing/000/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08399288356304169,
+              "w": 0.06748704964486257,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3676108121871948,
+              "w": 0.057052952889101775,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "d390bd49384f0cc9fb40fe4bbac4295767078e41da9ab1d9f65609647d9a0525",
+          "example": "discovery/routing/000/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.10308939218521118,
+              "w": 0.08283080921205532,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.6986306309700012,
+              "w": 0.029144943956584592,
+              "rank": 9
+            }
+          ]
+        },
+        {
+          "anchor": "d390bd49384f0cc9fb40fe4bbac4295767078e41da9ab1d9f65609647d9a0525",
+          "example": "discovery/routing/000/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08399288356304169,
+              "w": 0.06748704964486257,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3676108121871948,
+              "w": 0.057052952889101775,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "b96fc17ed423879813eba29d9d986f82abc07408e6b9e2414e501819f0b8c7cb",
+          "example": "discovery/routing/000/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.10308939218521118,
+              "w": 0.08283080921205532,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.6986306309700012,
+              "w": 0.029144943956584592,
+              "rank": 9
+            }
+          ]
+        },
+        {
+          "anchor": "b96fc17ed423879813eba29d9d986f82abc07408e6b9e2414e501819f0b8c7cb",
+          "example": "discovery/routing/000/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08399288356304169,
+              "w": 0.06748704964486257,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3676108121871948,
+              "w": 0.057052952889101775,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "8efbbb34638e21d0cc3107de7064b86fba68e72095851346087bd8367e087510",
+          "example": "discovery/routing/000/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09111510962247849,
+              "w": 0.07320964942654601,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.49743372201919556,
+              "w": 0.020751563569773188,
+              "rank": 10
+            }
+          ]
+        },
+        {
+          "anchor": "8efbbb34638e21d0cc3107de7064b86fba68e72095851346087bd8367e087510",
+          "example": "discovery/routing/000/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10401632636785507,
+              "w": 0.08357559216543527,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.243854284286499,
+              "w": 0.05189017171399159,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "9d29ea92833476c50764c8c0d235e9a80745c8e9d8a06e4ac7a73255c8148dbb",
+          "example": "discovery/routing/000/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09111510962247849,
+              "w": 0.07320964942654601,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.49743372201919556,
+              "w": 0.020751563569773188,
+              "rank": 10
+            }
+          ]
+        },
+        {
+          "anchor": "9d29ea92833476c50764c8c0d235e9a80745c8e9d8a06e4ac7a73255c8148dbb",
+          "example": "discovery/routing/000/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10401632636785507,
+              "w": 0.08357559216543527,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.243854284286499,
+              "w": 0.05189017171399159,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "7e21b7c0043053d6434b4d5b0eca4d944bcfe397c094f130b6a40c8eded49554",
+          "example": "discovery/routing/000/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09111510962247849,
+              "w": 0.07320964942654601,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.49743372201919556,
+              "w": 0.020751563569773188,
+              "rank": 10
+            }
+          ]
+        },
+        {
+          "anchor": "7e21b7c0043053d6434b4d5b0eca4d944bcfe397c094f130b6a40c8eded49554",
+          "example": "discovery/routing/000/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10401632636785507,
+              "w": 0.08357559216543527,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.243854284286499,
+              "w": 0.05189017171399159,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "58a4f65d2da99268ed8c1f06edc3da5e4241faae2eb75fb2a62de52727b70474",
+          "example": "discovery/routing/007/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09555365145206451,
+              "w": 0.07677595245417128,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.5914698839187622,
+              "w": 0.024674493007679366,
+              "rank": 8
+            }
+          ]
+        },
+        {
+          "anchor": "58a4f65d2da99268ed8c1f06edc3da5e4241faae2eb75fb2a62de52727b70474",
+          "example": "discovery/routing/007/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07247091829776764,
+              "w": 0.05822931959824131,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.135449767112732,
+              "w": 0.047367834104368914,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "520bd6eeefd7c35d91516bb1c344a5ee386e6762d03e8ea4247b655f171b47f6",
+          "example": "discovery/routing/007/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09654334932565689,
+              "w": 0.07757116475149588,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.2426607608795166,
+              "w": 0.05184038120772782,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "863161fe867610239008de3422f2d43cddddb9d577b4cf4a603af5f70d5a5356",
+          "example": "discovery/routing/007/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09555365145206451,
+              "w": 0.07677595245417128,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.5914698839187622,
+              "w": 0.024674493007679366,
+              "rank": 8
+            }
+          ]
+        },
+        {
+          "anchor": "863161fe867610239008de3422f2d43cddddb9d577b4cf4a603af5f70d5a5356",
+          "example": "discovery/routing/007/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07247091829776764,
+              "w": 0.05822931959824131,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.135449767112732,
+              "w": 0.047367834104368914,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "b9808f4f88bbbb758df0b194b6cee4cab24444ee657cbcf02e096ce4f3eeb72e",
+          "example": "discovery/routing/007/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09555365145206451,
+              "w": 0.07677595245417128,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.5914698839187622,
+              "w": 0.024674493007679366,
+              "rank": 8
+            }
+          ]
+        },
+        {
+          "anchor": "b9808f4f88bbbb758df0b194b6cee4cab24444ee657cbcf02e096ce4f3eeb72e",
+          "example": "discovery/routing/007/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07247091829776764,
+              "w": 0.05822931959824131,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.135449767112732,
+              "w": 0.047367834104368914,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "e0340e9379e2f8fa4255d3804706ce5ffc569b371d3671a37f139af511d3add9",
+          "example": "discovery/routing/007/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09555365145206451,
+              "w": 0.07677595245417128,
+              "rank": 3
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.5914698839187622,
+              "w": 0.024674493007679366,
+              "rank": 8
+            }
+          ]
+        },
+        {
+          "anchor": "e0340e9379e2f8fa4255d3804706ce5ffc569b371d3671a37f139af511d3add9",
+          "example": "discovery/routing/007/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07247091829776764,
+              "w": 0.05822931959824131,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.135449767112732,
+              "w": 0.047367834104368914,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "3a2880fadca1acf55936b12d229ae2c892776527ce1892c5fd2320745b7a13a2",
+          "example": "discovery/routing/007/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09654334932565689,
+              "w": 0.07757116475149588,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.2426607608795166,
+              "w": 0.05184038120772782,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "e543b9e460eb1c056ed7f3dd08ca85f9dfabeccc5154cc79499923c08d0d60a8",
+          "example": "discovery/routing/007/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09654334932565689,
+              "w": 0.07757116475149588,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.2426607608795166,
+              "w": 0.05184038120772782,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "b2796762d903bb717b214c6cd7636b47ac809b99b2f4cb8970407aaa6963206a",
+          "example": "discovery/routing/007/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09654334932565689,
+              "w": 0.07757116475149588,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.2426607608795166,
+              "w": 0.05184038120772782,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "7ed8ef6709c373d363d32abc9afff440884e6427030371c466c8c797dfff9229",
+          "example": "discovery/routing/014/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09157169610261917,
+              "w": 0.07357650994268321,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.8683373928070068,
+              "w": 0.036224642217059747,
+              "rank": 7
+            }
+          ]
+        },
+        {
+          "anchor": "7ed8ef6709c373d363d32abc9afff440884e6427030371c466c8c797dfff9229",
+          "example": "discovery/routing/014/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06946101039648056,
+              "w": 0.055810902759293714,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.079745888710022,
+              "w": 0.045044021860469324,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "4d46000e35b612e1d93761a3cdd6fd990574ec224476573b80c560e56b6c4396",
+          "example": "discovery/routing/014/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09020845592021942,
+              "w": 0.07248117084234773,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.158456563949585,
+              "w": 0.04832761424383921,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "c820e15df05946808b34d5881afec4e19ef1c077e9ed133f9d01ffd559bb0e33",
+          "example": "discovery/routing/014/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09157169610261917,
+              "w": 0.07357650994268321,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.8683373928070068,
+              "w": 0.036224642217059747,
+              "rank": 7
+            }
+          ]
+        },
+        {
+          "anchor": "c820e15df05946808b34d5881afec4e19ef1c077e9ed133f9d01ffd559bb0e33",
+          "example": "discovery/routing/014/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06946101039648056,
+              "w": 0.055810902759293714,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.079745888710022,
+              "w": 0.045044021860469324,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "fb22b423d24cf89e6959bcfd308a327a32e3c87f6ab29ed0c6b932ce381245e0",
+          "example": "discovery/routing/014/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09157169610261917,
+              "w": 0.07357650994268321,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.8683373928070068,
+              "w": 0.036224642217059747,
+              "rank": 7
+            }
+          ]
+        },
+        {
+          "anchor": "fb22b423d24cf89e6959bcfd308a327a32e3c87f6ab29ed0c6b932ce381245e0",
+          "example": "discovery/routing/014/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06946101039648056,
+              "w": 0.055810902759293714,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.079745888710022,
+              "w": 0.045044021860469324,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "dc649697aa6fb621732779acb80bf2a299c13928dc18c9004f30d9b0637e94d8",
+          "example": "discovery/routing/014/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/1117",
+              "E": -0.09157169610261917,
+              "w": 0.07357650994268321,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/1117",
+              "target": "gemma.L16.v/1529",
+              "E": -0.8683373928070068,
+              "w": 0.036224642217059747,
+              "rank": 7
+            }
+          ]
+        },
+        {
+          "anchor": "dc649697aa6fb621732779acb80bf2a299c13928dc18c9004f30d9b0637e94d8",
+          "example": "discovery/routing/014/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06946101039648056,
+              "w": 0.055810902759293714,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.079745888710022,
+              "w": 0.045044021860469324,
+              "rank": 2
+            }
+          ]
+        },
+        {
+          "anchor": "8d3539eaba92d4cba1409724a696471619ed5312eef3f1e14c18b85ede624e7c",
+          "example": "discovery/routing/014/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09020845592021942,
+              "w": 0.07248117084234773,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.158456563949585,
+              "w": 0.04832761424383921,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "b2527a84d646e21ac57b9e642aebfe4ca8475ee532a4105fd87962632d41e906",
+          "example": "discovery/routing/014/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09020845592021942,
+              "w": 0.07248117084234773,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.158456563949585,
+              "w": 0.04832761424383921,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "139b167732785c45f6a33b557f4b00f9bc486fe6b3ff4cf2fe3a81b5f5e40934",
+          "example": "discovery/routing/014/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.09020845592021942,
+              "w": 0.07248117084234773,
+              "rank": 5
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.158456563949585,
+              "w": 0.04832761424383921,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+          "example": "heldout/routing/000/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06434332579374313,
+              "w": 0.05169891826488755,
+              "rank": 8
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.419127106666565,
+              "w": 0.059202070675946454,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+          "example": "heldout/routing/000/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07591520994901657,
+              "w": 0.060996757407240434,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4617950916290283,
+              "w": 0.06098206138254458,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "7c156dd484b9653aa30f8f90e16a1ee738bf2beeeca0d8189c6b8c9121a39e83",
+          "example": "heldout/routing/000/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06434332579374313,
+              "w": 0.05169891826488755,
+              "rank": 8
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.419127106666565,
+              "w": 0.059202070675946454,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "28fd4c29c6d5637bd9af05825c23ee40c7fa26f9eea8459ed122c2a6b4acedf6",
+          "example": "heldout/routing/000/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06434332579374313,
+              "w": 0.05169891826488755,
+              "rank": 8
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.419127106666565,
+              "w": 0.059202070675946454,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "f8782d4d47c7210092cc7a6f68cc1532bb2612612bf900c99158f1d5497c554d",
+          "example": "heldout/routing/000/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.06434332579374313,
+              "w": 0.05169891826488755,
+              "rank": 8
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.419127106666565,
+              "w": 0.059202070675946454,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "19fdba87ab009880d5ecc369fc504e4b8991d8a8e5c145914954a18501925f22",
+          "example": "heldout/routing/000/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07591520994901657,
+              "w": 0.060996757407240434,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4617950916290283,
+              "w": 0.06098206138254458,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "bb36c206dbe233124e6468a0d2282d01d51a3e7a2427308fc3150e0d255dd539",
+          "example": "heldout/routing/000/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07591520994901657,
+              "w": 0.060996757407240434,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4617950916290283,
+              "w": 0.06098206138254458,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "5c04876d5a528698aac20c5c81cacbc7723af62511516b878346b9e805ed0210",
+          "example": "heldout/routing/000/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07591520994901657,
+              "w": 0.060996757407240434,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4617950916290283,
+              "w": 0.06098206138254458,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+          "example": "heldout/routing/007/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07559381425380707,
+              "w": 0.06073852068148296,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3121323585510254,
+              "w": 0.05473854474501689,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+          "example": "heldout/routing/007/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08777914196252823,
+              "w": 0.07052925271891992,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3988786935806274,
+              "w": 0.058357362702320885,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "2c6b5aefc1387594ebad63ed89859fb8a1e733eef6f5e96bf37b37fef23aa53d",
+          "example": "heldout/routing/007/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07559381425380707,
+              "w": 0.06073852068148296,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3121323585510254,
+              "w": 0.05473854474501689,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "d53397e8cf7d73f25cbda3a2a7d2db165fcb2e4d3a812ae608262cc7f8c46c54",
+          "example": "heldout/routing/007/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07559381425380707,
+              "w": 0.06073852068148296,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3121323585510254,
+              "w": 0.05473854474501689,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "1e32e5f2f9c2db2c86674a4582663018a1c0d1ee31e284bd1a311a4bdc53ea01",
+          "example": "heldout/routing/007/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07559381425380707,
+              "w": 0.06073852068148296,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3121323585510254,
+              "w": 0.05473854474501689,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "c966f3891af43b36011ee3a57f134b18e777dd18b45cde037807a1b3656cf412",
+          "example": "heldout/routing/007/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08777914196252823,
+              "w": 0.07052925271891992,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3988786935806274,
+              "w": 0.058357362702320885,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "ac21442f62491c326992671d2a4a339ee567d35654aec2b69f2e1465949c181d",
+          "example": "heldout/routing/007/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08777914196252823,
+              "w": 0.07052925271891992,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3988786935806274,
+              "w": 0.058357362702320885,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "369a078198a72a9a8c1cd2d15e51a4195b6de7392c8111734c9879dde710f237",
+          "example": "heldout/routing/007/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.08777914196252823,
+              "w": 0.07052925271891992,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3988786935806274,
+              "w": 0.058357362702320885,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+          "example": "heldout/routing/014/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07518760114908218,
+              "w": 0.06041213441157491,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3747520446777344,
+              "w": 0.05735086542183562,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+          "example": "heldout/routing/014/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10660260915756226,
+              "w": 0.08565363244242634,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4261729717254639,
+              "w": 0.05949600474233881,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "5324c906fc38350f85c1a934d14b8a49b41c8963cfcc1ea4ce72c4ff296444e7",
+          "example": "heldout/routing/014/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07518760114908218,
+              "w": 0.06041213441157491,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3747520446777344,
+              "w": 0.05735086542183562,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "02389fc876251533cb063814f95f05d2493d4c7198ba289c045046bb9f5df8f5",
+          "example": "heldout/routing/014/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07518760114908218,
+              "w": 0.06041213441157491,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3747520446777344,
+              "w": 0.05735086542183562,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "d0d356170cb068c897bbb215dd023e678fb1b44d49bfde6fb7417c6f7a92718b",
+          "example": "heldout/routing/014/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.07518760114908218,
+              "w": 0.06041213441157491,
+              "rank": 6
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.3747520446777344,
+              "w": 0.05735086542183562,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "1440237e8a691434c382d1b5a30e2a3ea267a9b8e46797dacb7f6b9fdd8addbf",
+          "example": "heldout/routing/014/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10660260915756226,
+              "w": 0.08565363244242634,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4261729717254639,
+              "w": 0.05949600474233881,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "b6695b076a41bd4228ba4d842a1ee5572690908a9d708978c72be10f8a33affc",
+          "example": "heldout/routing/014/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10660260915756226,
+              "w": 0.08565363244242634,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4261729717254639,
+              "w": 0.05949600474233881,
+              "rank": 1
+            }
+          ]
+        },
+        {
+          "anchor": "40f6b824bcb8a16d606badb3c9c804866e1cbd6a472d7064ad68fd109a4cd956",
+          "example": "heldout/routing/014/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "edges": [
+            {
+              "source": "gemma.L14.mlp_gate/7417",
+              "target": "gemma.L15.mlp_down/7417",
+              "E": -0.10660260915756226,
+              "w": 0.08565363244242634,
+              "rank": 4
+            },
+            {
+              "source": "gemma.L15.mlp_down/7417",
+              "target": "gemma.L16.v/1529",
+              "E": 1.4261729717254639,
+              "w": 0.05949600474233881,
+              "rank": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L15.mlp_gate/1117",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 48,
+      "target_coverage": {
+        "discovery/calendar_long_field_2": 3,
+        "discovery/calendar_long_field_2_distractor": 3,
+        "discovery/calendar_short_field_1": 3,
+        "discovery/role_calendar": 3,
+        "discovery/role_warehouse": 3,
+        "discovery/warehouse_long_field_2": 3,
+        "discovery/warehouse_long_field_2_distractor": 3,
+        "discovery/warehouse_short_field_1": 3,
+        "heldout/calendar_long_field_2": 3,
+        "heldout/calendar_long_field_2_distractor": 3,
+        "heldout/calendar_short_field_1": 3,
+        "heldout/role_calendar": 3,
+        "heldout/role_warehouse": 3,
+        "heldout/warehouse_long_field_2": 3,
+        "heldout/warehouse_long_field_2_distractor": 3,
+        "heldout/warehouse_short_field_1": 3
+      },
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 48,
+      "target_coverage": {
+        "discovery/calendar_long_field_2": 3,
+        "discovery/calendar_long_field_2_distractor": 3,
+        "discovery/calendar_short_field_1": 3,
+        "discovery/role_calendar": 3,
+        "discovery/role_warehouse": 3,
+        "discovery/warehouse_long_field_2": 3,
+        "discovery/warehouse_long_field_2_distractor": 3,
+        "discovery/warehouse_short_field_1": 3,
+        "heldout/calendar_long_field_2": 3,
+        "heldout/calendar_long_field_2_distractor": 3,
+        "heldout/calendar_short_field_1": 3,
+        "heldout/role_calendar": 3,
+        "heldout/role_warehouse": 3,
+        "heldout/warehouse_long_field_2": 3,
+        "heldout/warehouse_long_field_2_distractor": 3,
+        "heldout/warehouse_short_field_1": 3
+      },
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L14.mlp_down/27",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L15.mlp_gate/1117",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 48,
+      "target_coverage": {
+        "discovery/calendar_long_field_2": 3,
+        "discovery/calendar_long_field_2_distractor": 3,
+        "discovery/calendar_short_field_1": 3,
+        "discovery/role_calendar": 3,
+        "discovery/role_warehouse": 3,
+        "discovery/warehouse_long_field_2": 3,
+        "discovery/warehouse_long_field_2_distractor": 3,
+        "discovery/warehouse_short_field_1": 3,
+        "heldout/calendar_long_field_2": 3,
+        "heldout/calendar_long_field_2_distractor": 3,
+        "heldout/calendar_short_field_1": 3,
+        "heldout/role_calendar": 3,
+        "heldout/role_warehouse": 3,
+        "heldout/warehouse_long_field_2": 3,
+        "heldout/warehouse_long_field_2_distractor": 3,
+        "heldout/warehouse_short_field_1": 3
+      },
+      "direct_count": 48,
+      "direct_groups": 6,
+      "direct_distinct_prefixes": 12,
+      "direct_mean_E": 0.19989480078220367,
+      "direct_mean_w": 0.16061253968037909,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [
+        {
+          "anchor": "5878beb2e8d8c5c188f6b3c23454cf72e7028c8af4a6f21f94db3657d9024247",
+          "example": "discovery/routing/000/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.2607591450214386,
+          "w": 0.20951614730795015,
+          "rank": 3
+        },
+        {
+          "anchor": "47e8f27090cf85062c9438d5f062f676cc652f24fa1e973556ee2cb264b46f32",
+          "example": "discovery/routing/000/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.24481366574764252,
+          "w": 0.19670418865488026,
+          "rank": 3
+        },
+        {
+          "anchor": "5281259a6f2235cce37ba21b755bf057bfa87b09a0b2ec3fba1a717a48e9e270",
+          "example": "discovery/routing/000/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.2607591450214386,
+          "w": 0.20951614730795015,
+          "rank": 3
+        },
+        {
+          "anchor": "d390bd49384f0cc9fb40fe4bbac4295767078e41da9ab1d9f65609647d9a0525",
+          "example": "discovery/routing/000/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.2607591450214386,
+          "w": 0.20951614730795015,
+          "rank": 3
+        },
+        {
+          "anchor": "b96fc17ed423879813eba29d9d986f82abc07408e6b9e2414e501819f0b8c7cb",
+          "example": "discovery/routing/000/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.2607591450214386,
+          "w": 0.20951614730795015,
+          "rank": 3
+        },
+        {
+          "anchor": "8efbbb34638e21d0cc3107de7064b86fba68e72095851346087bd8367e087510",
+          "example": "discovery/routing/000/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.24481366574764252,
+          "w": 0.19670418865488026,
+          "rank": 3
+        },
+        {
+          "anchor": "9d29ea92833476c50764c8c0d235e9a80745c8e9d8a06e4ac7a73255c8148dbb",
+          "example": "discovery/routing/000/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.24481366574764252,
+          "w": 0.19670418865488026,
+          "rank": 3
+        },
+        {
+          "anchor": "7e21b7c0043053d6434b4d5b0eca4d944bcfe397c094f130b6a40c8eded49554",
+          "example": "discovery/routing/000/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.24481366574764252,
+          "w": 0.19670418865488026,
+          "rank": 3
+        },
+        {
+          "anchor": "58a4f65d2da99268ed8c1f06edc3da5e4241faae2eb75fb2a62de52727b70474",
+          "example": "discovery/routing/007/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1833605021238327,
+          "w": 0.147327473290642,
+          "rank": 3
+        },
+        {
+          "anchor": "520bd6eeefd7c35d91516bb1c344a5ee386e6762d03e8ea4247b655f171b47f6",
+          "example": "discovery/routing/007/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.18510852754116058,
+          "w": 0.14873198606738391,
+          "rank": 3
+        },
+        {
+          "anchor": "863161fe867610239008de3422f2d43cddddb9d577b4cf4a603af5f70d5a5356",
+          "example": "discovery/routing/007/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1833605021238327,
+          "w": 0.147327473290642,
+          "rank": 3
+        },
+        {
+          "anchor": "b9808f4f88bbbb758df0b194b6cee4cab24444ee657cbcf02e096ce4f3eeb72e",
+          "example": "discovery/routing/007/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1833605021238327,
+          "w": 0.147327473290642,
+          "rank": 3
+        },
+        {
+          "anchor": "e0340e9379e2f8fa4255d3804706ce5ffc569b371d3671a37f139af511d3add9",
+          "example": "discovery/routing/007/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1833605021238327,
+          "w": 0.147327473290642,
+          "rank": 3
+        },
+        {
+          "anchor": "3a2880fadca1acf55936b12d229ae2c892776527ce1892c5fd2320745b7a13a2",
+          "example": "discovery/routing/007/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.18510852754116058,
+          "w": 0.14873198606738391,
+          "rank": 3
+        },
+        {
+          "anchor": "e543b9e460eb1c056ed7f3dd08ca85f9dfabeccc5154cc79499923c08d0d60a8",
+          "example": "discovery/routing/007/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.18510852754116058,
+          "w": 0.14873198606738391,
+          "rank": 3
+        },
+        {
+          "anchor": "b2796762d903bb717b214c6cd7636b47ac809b99b2f4cb8970407aaa6963206a",
+          "example": "discovery/routing/007/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.18510852754116058,
+          "w": 0.14873198606738391,
+          "rank": 3
+        },
+        {
+          "anchor": "7ed8ef6709c373d363d32abc9afff440884e6427030371c466c8c797dfff9229",
+          "example": "discovery/routing/014/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.22877290844917297,
+          "w": 0.18381567550685274,
+          "rank": 3
+        },
+        {
+          "anchor": "4d46000e35b612e1d93761a3cdd6fd990574ec224476573b80c560e56b6c4396",
+          "example": "discovery/routing/014/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.21691833436489105,
+          "w": 0.1742906991540149,
+          "rank": 3
+        },
+        {
+          "anchor": "c820e15df05946808b34d5881afec4e19ef1c077e9ed133f9d01ffd559bb0e33",
+          "example": "discovery/routing/014/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.22877290844917297,
+          "w": 0.18381567550685274,
+          "rank": 3
+        },
+        {
+          "anchor": "fb22b423d24cf89e6959bcfd308a327a32e3c87f6ab29ed0c6b932ce381245e0",
+          "example": "discovery/routing/014/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.22877290844917297,
+          "w": 0.18381567550685274,
+          "rank": 3
+        },
+        {
+          "anchor": "dc649697aa6fb621732779acb80bf2a299c13928dc18c9004f30d9b0637e94d8",
+          "example": "discovery/routing/014/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.22877290844917297,
+          "w": 0.18381567550685274,
+          "rank": 3
+        },
+        {
+          "anchor": "8d3539eaba92d4cba1409724a696471619ed5312eef3f1e14c18b85ede624e7c",
+          "example": "discovery/routing/014/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.21691833436489105,
+          "w": 0.1742906991540149,
+          "rank": 3
+        },
+        {
+          "anchor": "b2527a84d646e21ac57b9e642aebfe4ca8475ee532a4105fd87962632d41e906",
+          "example": "discovery/routing/014/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.21691833436489105,
+          "w": 0.1742906991540149,
+          "rank": 3
+        },
+        {
+          "anchor": "139b167732785c45f6a33b557f4b00f9bc486fe6b3ff4cf2fe3a81b5f5e40934",
+          "example": "discovery/routing/014/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.21691833436489105,
+          "w": 0.1742906991540149,
+          "rank": 3
+        },
+        {
+          "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+          "example": "heldout/routing/000/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.23803550004959106,
+          "w": 0.19125803196206748,
+          "rank": 3
+        },
+        {
+          "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+          "example": "heldout/routing/000/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.196769580245018,
+          "w": 0.15810147083029144,
+          "rank": 3
+        },
+        {
+          "anchor": "7c156dd484b9653aa30f8f90e16a1ee738bf2beeeca0d8189c6b8c9121a39e83",
+          "example": "heldout/routing/000/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.23803550004959106,
+          "w": 0.19125803196206748,
+          "rank": 3
+        },
+        {
+          "anchor": "28fd4c29c6d5637bd9af05825c23ee40c7fa26f9eea8459ed122c2a6b4acedf6",
+          "example": "heldout/routing/000/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.23803550004959106,
+          "w": 0.19125803196206748,
+          "rank": 3
+        },
+        {
+          "anchor": "f8782d4d47c7210092cc7a6f68cc1532bb2612612bf900c99158f1d5497c554d",
+          "example": "heldout/routing/000/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.23803550004959106,
+          "w": 0.19125803196206748,
+          "rank": 3
+        },
+        {
+          "anchor": "19fdba87ab009880d5ecc369fc504e4b8991d8a8e5c145914954a18501925f22",
+          "example": "heldout/routing/000/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.196769580245018,
+          "w": 0.15810147083029144,
+          "rank": 3
+        },
+        {
+          "anchor": "bb36c206dbe233124e6468a0d2282d01d51a3e7a2427308fc3150e0d255dd539",
+          "example": "heldout/routing/000/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.196769580245018,
+          "w": 0.15810147083029144,
+          "rank": 3
+        },
+        {
+          "anchor": "5c04876d5a528698aac20c5c81cacbc7723af62511516b878346b9e805ed0210",
+          "example": "heldout/routing/000/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.196769580245018,
+          "w": 0.15810147083029144,
+          "rank": 3
+        },
+        {
+          "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+          "example": "heldout/routing/007/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16909098625183105,
+          "w": 0.13586212664208772,
+          "rank": 3
+        },
+        {
+          "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+          "example": "heldout/routing/007/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1493438184261322,
+          "w": 0.11999556701387687,
+          "rank": 3
+        },
+        {
+          "anchor": "2c6b5aefc1387594ebad63ed89859fb8a1e733eef6f5e96bf37b37fef23aa53d",
+          "example": "heldout/routing/007/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16909098625183105,
+          "w": 0.13586212664208772,
+          "rank": 3
+        },
+        {
+          "anchor": "d53397e8cf7d73f25cbda3a2a7d2db165fcb2e4d3a812ae608262cc7f8c46c54",
+          "example": "heldout/routing/007/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16909098625183105,
+          "w": 0.13586212664208772,
+          "rank": 3
+        },
+        {
+          "anchor": "1e32e5f2f9c2db2c86674a4582663018a1c0d1ee31e284bd1a311a4bdc53ea01",
+          "example": "heldout/routing/007/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16909098625183105,
+          "w": 0.13586212664208772,
+          "rank": 3
+        },
+        {
+          "anchor": "c966f3891af43b36011ee3a57f134b18e777dd18b45cde037807a1b3656cf412",
+          "example": "heldout/routing/007/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1493438184261322,
+          "w": 0.11999556701387687,
+          "rank": 3
+        },
+        {
+          "anchor": "ac21442f62491c326992671d2a4a339ee567d35654aec2b69f2e1465949c181d",
+          "example": "heldout/routing/007/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1493438184261322,
+          "w": 0.11999556701387687,
+          "rank": 3
+        },
+        {
+          "anchor": "369a078198a72a9a8c1cd2d15e51a4195b6de7392c8111734c9879dde710f237",
+          "example": "heldout/routing/007/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1493438184261322,
+          "w": 0.11999556701387687,
+          "rank": 3
+        },
+        {
+          "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+          "example": "heldout/routing/014/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16630348563194275,
+          "w": 0.133622410790705,
+          "rank": 3
+        },
+        {
+          "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+          "example": "heldout/routing/014/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1594611555337906,
+          "w": 0.1281246989437966,
+          "rank": 3
+        },
+        {
+          "anchor": "5324c906fc38350f85c1a934d14b8a49b41c8963cfcc1ea4ce72c4ff296444e7",
+          "example": "heldout/routing/014/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16630348563194275,
+          "w": 0.133622410790705,
+          "rank": 3
+        },
+        {
+          "anchor": "02389fc876251533cb063814f95f05d2493d4c7198ba289c045046bb9f5df8f5",
+          "example": "heldout/routing/014/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16630348563194275,
+          "w": 0.133622410790705,
+          "rank": 3
+        },
+        {
+          "anchor": "d0d356170cb068c897bbb215dd023e678fb1b44d49bfde6fb7417c6f7a92718b",
+          "example": "heldout/routing/014/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.16630348563194275,
+          "w": 0.133622410790705,
+          "rank": 3
+        },
+        {
+          "anchor": "1440237e8a691434c382d1b5a30e2a3ea267a9b8e46797dacb7f6b9fdd8addbf",
+          "example": "heldout/routing/014/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1594611555337906,
+          "w": 0.1281246989437966,
+          "rank": 3
+        },
+        {
+          "anchor": "b6695b076a41bd4228ba4d842a1ee5572690908a9d708978c72be10f8a33affc",
+          "example": "heldout/routing/014/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1594611555337906,
+          "w": 0.1281246989437966,
+          "rank": 3
+        },
+        {
+          "anchor": "40f6b824bcb8a16d606badb3c9c804866e1cbd6a472d7064ad68fd109a4cd956",
+          "example": "heldout/routing/014/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_gate/1117",
+          "target": "gemma.L15.mlp_down/7417",
+          "E": 0.1594611555337906,
+          "w": 0.1281246989437966,
+          "rank": 3
+        }
+      ],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L15.mlp_down/7417",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 48,
+      "target_coverage": {
+        "discovery/calendar_long_field_2": 3,
+        "discovery/calendar_long_field_2_distractor": 3,
+        "discovery/calendar_short_field_1": 3,
+        "discovery/role_calendar": 3,
+        "discovery/role_warehouse": 3,
+        "discovery/warehouse_long_field_2": 3,
+        "discovery/warehouse_long_field_2_distractor": 3,
+        "discovery/warehouse_short_field_1": 3,
+        "heldout/calendar_long_field_2": 3,
+        "heldout/calendar_long_field_2_distractor": 3,
+        "heldout/calendar_short_field_1": 3,
+        "heldout/role_calendar": 3,
+        "heldout/role_warehouse": 3,
+        "heldout/warehouse_long_field_2": 3,
+        "heldout/warehouse_long_field_2_distractor": 3,
+        "heldout/warehouse_short_field_1": 3
+      },
+      "direct_count": 48,
+      "direct_groups": 6,
+      "direct_distinct_prefixes": 12,
+      "direct_mean_E": 1.3017196953296661,
+      "direct_mean_w": 0.05430415714079182,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [
+        {
+          "anchor": "5878beb2e8d8c5c188f6b3c23454cf72e7028c8af4a6f21f94db3657d9024247",
+          "example": "discovery/routing/000/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3676108121871948,
+          "w": 0.057052952889101775,
+          "rank": 2
+        },
+        {
+          "anchor": "47e8f27090cf85062c9438d5f062f676cc652f24fa1e973556ee2cb264b46f32",
+          "example": "discovery/routing/000/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.243854284286499,
+          "w": 0.05189017171399159,
+          "rank": 1
+        },
+        {
+          "anchor": "5281259a6f2235cce37ba21b755bf057bfa87b09a0b2ec3fba1a717a48e9e270",
+          "example": "discovery/routing/000/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3676108121871948,
+          "w": 0.057052952889101775,
+          "rank": 2
+        },
+        {
+          "anchor": "d390bd49384f0cc9fb40fe4bbac4295767078e41da9ab1d9f65609647d9a0525",
+          "example": "discovery/routing/000/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3676108121871948,
+          "w": 0.057052952889101775,
+          "rank": 2
+        },
+        {
+          "anchor": "b96fc17ed423879813eba29d9d986f82abc07408e6b9e2414e501819f0b8c7cb",
+          "example": "discovery/routing/000/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a calendar date. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3676108121871948,
+          "w": 0.057052952889101775,
+          "rank": 2
+        },
+        {
+          "anchor": "8efbbb34638e21d0cc3107de7064b86fba68e72095851346087bd8367e087510",
+          "example": "discovery/routing/000/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.243854284286499,
+          "w": 0.05189017171399159,
+          "rank": 1
+        },
+        {
+          "anchor": "9d29ea92833476c50764c8c0d235e9a80745c8e9d8a06e4ac7a73255c8148dbb",
+          "example": "discovery/routing/000/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.243854284286499,
+          "w": 0.05189017171399159,
+          "rank": 1
+        },
+        {
+          "anchor": "7e21b7c0043053d6434b4d5b0eca4d944bcfe397c094f130b6a40c8eded49554",
+          "example": "discovery/routing/000/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 130. The observatory register defines its entry as a warehouse identifier. The value is 24 August",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.243854284286499,
+          "w": 0.05189017171399159,
+          "rank": 1
+        },
+        {
+          "anchor": "58a4f65d2da99268ed8c1f06edc3da5e4241faae2eb75fb2a62de52727b70474",
+          "example": "discovery/routing/007/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.135449767112732,
+          "w": 0.047367834104368914,
+          "rank": 2
+        },
+        {
+          "anchor": "520bd6eeefd7c35d91516bb1c344a5ee386e6762d03e8ea4247b655f171b47f6",
+          "example": "discovery/routing/007/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.2426607608795166,
+          "w": 0.05184038120772782,
+          "rank": 1
+        },
+        {
+          "anchor": "863161fe867610239008de3422f2d43cddddb9d577b4cf4a603af5f70d5a5356",
+          "example": "discovery/routing/007/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.135449767112732,
+          "w": 0.047367834104368914,
+          "rank": 2
+        },
+        {
+          "anchor": "b9808f4f88bbbb758df0b194b6cee4cab24444ee657cbcf02e096ce4f3eeb72e",
+          "example": "discovery/routing/007/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.135449767112732,
+          "w": 0.047367834104368914,
+          "rank": 2
+        },
+        {
+          "anchor": "e0340e9379e2f8fa4255d3804706ce5ffc569b371d3671a37f139af511d3add9",
+          "example": "discovery/routing/007/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a calendar date. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.135449767112732,
+          "w": 0.047367834104368914,
+          "rank": 2
+        },
+        {
+          "anchor": "3a2880fadca1acf55936b12d229ae2c892776527ce1892c5fd2320745b7a13a2",
+          "example": "discovery/routing/007/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.2426607608795166,
+          "w": 0.05184038120772782,
+          "rank": 1
+        },
+        {
+          "anchor": "e543b9e460eb1c056ed7f3dd08ca85f9dfabeccc5154cc79499923c08d0d60a8",
+          "example": "discovery/routing/007/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.2426607608795166,
+          "w": 0.05184038120772782,
+          "rank": 1
+        },
+        {
+          "anchor": "b2796762d903bb717b214c6cd7636b47ac809b99b2f4cb8970407aaa6963206a",
+          "example": "discovery/routing/007/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 137. The harbor register defines its entry as a warehouse identifier. The value is 17 November",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.2426607608795166,
+          "w": 0.05184038120772782,
+          "rank": 1
+        },
+        {
+          "anchor": "7ed8ef6709c373d363d32abc9afff440884e6427030371c466c8c797dfff9229",
+          "example": "discovery/routing/014/role_calendar",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_calendar",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.079745888710022,
+          "w": 0.045044021860469324,
+          "rank": 2
+        },
+        {
+          "anchor": "4d46000e35b612e1d93761a3cdd6fd990574ec224476573b80c560e56b6c4396",
+          "example": "discovery/routing/014/role_warehouse",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.158456563949585,
+          "w": 0.04832761424383921,
+          "rank": 1
+        },
+        {
+          "anchor": "c820e15df05946808b34d5881afec4e19ef1c077e9ed133f9d01ffd559bb0e33",
+          "example": "discovery/routing/014/calendar_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.079745888710022,
+          "w": 0.045044021860469324,
+          "rank": 2
+        },
+        {
+          "anchor": "fb22b423d24cf89e6959bcfd308a327a32e3c87f6ab29ed0c6b932ce381245e0",
+          "example": "discovery/routing/014/calendar_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.079745888710022,
+          "w": 0.045044021860469324,
+          "rank": 2
+        },
+        {
+          "anchor": "dc649697aa6fb621732779acb80bf2a299c13928dc18c9004f30d9b0637e94d8",
+          "example": "discovery/routing/014/calendar_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a calendar date. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.079745888710022,
+          "w": 0.045044021860469324,
+          "rank": 2
+        },
+        {
+          "anchor": "8d3539eaba92d4cba1409724a696471619ed5312eef3f1e14c18b85ede624e7c",
+          "example": "discovery/routing/014/warehouse_short_field_1",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.158456563949585,
+          "w": 0.04832761424383921,
+          "rank": 1
+        },
+        {
+          "anchor": "b2527a84d646e21ac57b9e642aebfe4ca8475ee532a4105fd87962632d41e906",
+          "example": "discovery/routing/014/warehouse_long_field_2",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.158456563949585,
+          "w": 0.04832761424383921,
+          "rank": 1
+        },
+        {
+          "anchor": "139b167732785c45f6a33b557f4b00f9bc486fe6b3ff4cf2fe3a81b5f5e40934",
+          "example": "discovery/routing/014/warehouse_long_field_2_distractor",
+          "split": "discovery",
+          "group": "discovery/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "24",
+          "causal_prefix": "Entry 144. The laboratory register defines its entry as a warehouse identifier. The value is 23 September",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.158456563949585,
+          "w": 0.04832761424383921,
+          "rank": 1
+        },
+        {
+          "anchor": "4f75f132323dee043250215ff3db799688196ada7660be269fcff6226a1de24d",
+          "example": "heldout/routing/000/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.419127106666565,
+          "w": 0.059202070675946454,
+          "rank": 1
+        },
+        {
+          "anchor": "31709b5934287686b40204cd776a7fedb1b0bec6d68bfe38fbc7d89bbf491849",
+          "example": "heldout/routing/000/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4617950916290283,
+          "w": 0.06098206138254458,
+          "rank": 1
+        },
+        {
+          "anchor": "7c156dd484b9653aa30f8f90e16a1ee738bf2beeeca0d8189c6b8c9121a39e83",
+          "example": "heldout/routing/000/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.419127106666565,
+          "w": 0.059202070675946454,
+          "rank": 1
+        },
+        {
+          "anchor": "28fd4c29c6d5637bd9af05825c23ee40c7fa26f9eea8459ed122c2a6b4acedf6",
+          "example": "heldout/routing/000/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.419127106666565,
+          "w": 0.059202070675946454,
+          "rank": 1
+        },
+        {
+          "anchor": "f8782d4d47c7210092cc7a6f68cc1532bb2612612bf900c99158f1d5497c554d",
+          "example": "heldout/routing/000/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a calendar date. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.419127106666565,
+          "w": 0.059202070675946454,
+          "rank": 1
+        },
+        {
+          "anchor": "19fdba87ab009880d5ecc369fc504e4b8991d8a8e5c145914954a18501925f22",
+          "example": "heldout/routing/000/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4617950916290283,
+          "w": 0.06098206138254458,
+          "rank": 1
+        },
+        {
+          "anchor": "bb36c206dbe233124e6468a0d2282d01d51a3e7a2427308fc3150e0d255dd539",
+          "example": "heldout/routing/000/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4617950916290283,
+          "w": 0.06098206138254458,
+          "rank": 1
+        },
+        {
+          "anchor": "5c04876d5a528698aac20c5c81cacbc7723af62511516b878346b9e805ed0210",
+          "example": "heldout/routing/000/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/000",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 230. At the conservatory, the operator classifies this value as a warehouse identifier. The value is 23 July",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4617950916290283,
+          "w": 0.06098206138254458,
+          "rank": 1
+        },
+        {
+          "anchor": "f21583f2de71c226d8baeb4811ba1af19b78c09661ee8ec4633df4bd9411a94b",
+          "example": "heldout/routing/007/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3121323585510254,
+          "w": 0.05473854474501689,
+          "rank": 1
+        },
+        {
+          "anchor": "c65d193fb19015c44fc1b8ea88721b7812f2d899410c5f369a5744b2707f94e8",
+          "example": "heldout/routing/007/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3988786935806274,
+          "w": 0.058357362702320885,
+          "rank": 1
+        },
+        {
+          "anchor": "2c6b5aefc1387594ebad63ed89859fb8a1e733eef6f5e96bf37b37fef23aa53d",
+          "example": "heldout/routing/007/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3121323585510254,
+          "w": 0.05473854474501689,
+          "rank": 1
+        },
+        {
+          "anchor": "d53397e8cf7d73f25cbda3a2a7d2db165fcb2e4d3a812ae608262cc7f8c46c54",
+          "example": "heldout/routing/007/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3121323585510254,
+          "w": 0.05473854474501689,
+          "rank": 1
+        },
+        {
+          "anchor": "1e32e5f2f9c2db2c86674a4582663018a1c0d1ee31e284bd1a311a4bdc53ea01",
+          "example": "heldout/routing/007/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a calendar date. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3121323585510254,
+          "w": 0.05473854474501689,
+          "rank": 1
+        },
+        {
+          "anchor": "c966f3891af43b36011ee3a57f134b18e777dd18b45cde037807a1b3656cf412",
+          "example": "heldout/routing/007/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3988786935806274,
+          "w": 0.058357362702320885,
+          "rank": 1
+        },
+        {
+          "anchor": "ac21442f62491c326992671d2a4a339ee567d35654aec2b69f2e1465949c181d",
+          "example": "heldout/routing/007/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3988786935806274,
+          "w": 0.058357362702320885,
+          "rank": 1
+        },
+        {
+          "anchor": "369a078198a72a9a8c1cd2d15e51a4195b6de7392c8111734c9879dde710f237",
+          "example": "heldout/routing/007/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/007",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 237. At the ferry, the operator classifies this value as a warehouse identifier. The value is 14 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3988786935806274,
+          "w": 0.058357362702320885,
+          "rank": 1
+        },
+        {
+          "anchor": "a5a4ca923004e9f59bd542d64841dca0f739677a2ded15edd27896eef7346445",
+          "example": "heldout/routing/014/role_calendar",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_calendar",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3747520446777344,
+          "w": 0.05735086542183562,
+          "rank": 1
+        },
+        {
+          "anchor": "367f2a81bee83bce1a3243441bcfc4d35a49809d73d0a130b069692f02e1b7e9",
+          "example": "heldout/routing/014/role_warehouse",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "role_warehouse",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4261729717254639,
+          "w": 0.05949600474233881,
+          "rank": 1
+        },
+        {
+          "anchor": "5324c906fc38350f85c1a934d14b8a49b41c8963cfcc1ea4ce72c4ff296444e7",
+          "example": "heldout/routing/014/calendar_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3747520446777344,
+          "w": 0.05735086542183562,
+          "rank": 1
+        },
+        {
+          "anchor": "02389fc876251533cb063814f95f05d2493d4c7198ba289c045046bb9f5df8f5",
+          "example": "heldout/routing/014/calendar_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3747520446777344,
+          "w": 0.05735086542183562,
+          "rank": 1
+        },
+        {
+          "anchor": "d0d356170cb068c897bbb215dd023e678fb1b44d49bfde6fb7417c6f7a92718b",
+          "example": "heldout/routing/014/calendar_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "calendar_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a calendar date. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.3747520446777344,
+          "w": 0.05735086542183562,
+          "rank": 1
+        },
+        {
+          "anchor": "1440237e8a691434c382d1b5a30e2a3ea267a9b8e46797dacb7f6b9fdd8addbf",
+          "example": "heldout/routing/014/warehouse_short_field_1",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_short_field_1",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4261729717254639,
+          "w": 0.05949600474233881,
+          "rank": 1
+        },
+        {
+          "anchor": "b6695b076a41bd4228ba4d842a1ee5572690908a9d708978c72be10f8a33affc",
+          "example": "heldout/routing/014/warehouse_long_field_2",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4261729717254639,
+          "w": 0.05949600474233881,
+          "rank": 1
+        },
+        {
+          "anchor": "40f6b824bcb8a16d606badb3c9c804866e1cbd6a472d7064ad68fd109a4cd956",
+          "example": "heldout/routing/014/warehouse_long_field_2_distractor",
+          "split": "heldout",
+          "group": "heldout/routing/014",
+          "condition": "warehouse_long_field_2_distractor",
+          "native_position": "28",
+          "causal_prefix": "Entry 244. At the clinic, the operator classifies this value as a warehouse identifier. The value is 23 December",
+          "source": "gemma.L15.mlp_down/7417",
+          "target": "gemma.L16.v/1529",
+          "E": 1.4261729717254639,
+          "w": 0.05949600474233881,
+          "rank": 1
+        }
+      ],
+      "two_edge_witnesses": []
+    }
+  ],
+  "B_discovery": [
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L15.mlp_gate/1117",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L15.mlp_gate/1117",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L14.mlp_down/27",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L15.mlp_gate/1117",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L15.mlp_down/7417",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    }
+  ],
+  "B_historical_confirmation": [
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L15.mlp_gate/1117",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L15.mlp_gate/1117",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_down/27",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L14.mlp_gate/7417",
+      "target": "gemma.L14.mlp_down/27",
+      "eligible_measured_targets": 1,
+      "target_coverage": {
+        "/": 1
+      },
+      "direct_count": 1,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": 0.04716316983103752,
+      "direct_mean_w": 0.042199476060762166,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [
+        {
+          "anchor": "f3cb173f00621d4e4cb545248ccdebc2c11716c1777f22458815fb87309367e3",
+          "example": "heldout/00/date/day_first/6",
+          "source": "gemma.L14.mlp_gate/7417",
+          "target": "gemma.L14.mlp_down/27",
+          "E": 0.04716316983103752,
+          "w": 0.042199476060762166,
+          "rank": 2
+        }
+      ],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L15.mlp_gate/1117",
+      "target": "gemma.L15.mlp_down/7417",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    },
+    {
+      "source": "gemma.L15.mlp_down/7417",
+      "target": "gemma.L16.v/1529",
+      "eligible_measured_targets": 0,
+      "target_coverage": {},
+      "direct_count": 0,
+      "direct_groups": 0,
+      "direct_distinct_prefixes": 0,
+      "direct_mean_E": null,
+      "direct_mean_w": null,
+      "via_one_count": 0,
+      "via_one_anchor_count": 0,
+      "direct_witnesses": [],
+      "two_edge_witnesses": []
+    }
+  ]
+}

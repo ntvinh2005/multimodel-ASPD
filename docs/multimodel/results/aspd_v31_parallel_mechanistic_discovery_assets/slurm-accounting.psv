@@ -1,0 +1,15 @@
+JobID|State|Start|End|Elapsed|AllocCPUS|AllocTRES|ExitCode
+53442818|PENDING|Unknown|Unknown|00:00:00|0||0:0
+53442829|COMPLETED|2026-11-29T21:39:38|2026-11-29T21:44:00|00:04:22|4|billing=4,cpu=4,energy=143804,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53442831|COMPLETED|2026-11-29T21:39:38|2026-11-29T21:44:10|00:04:32|4|billing=4,cpu=4,energy=122748,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53443496|COMPLETED|2026-11-29T21:43:32|2026-11-29T21:47:57|00:04:25|4|billing=4,cpu=4,energy=121934,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53444240|COMPLETED|2026-11-29T21:47:37|2026-11-29T21:50:53|00:03:16|4|billing=4,cpu=4,energy=105086,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53444637|FAILED|2026-11-29T21:51:31|2026-11-29T21:51:50|00:00:19|4|billing=4,cpu=4,energy=10690,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|1:0
+53444738|COMPLETED|2026-11-29T21:51:31|2026-11-29T21:55:24|00:03:53|4|billing=4,cpu=4,energy=108970,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53444746|COMPLETED|2026-11-29T21:55:23|2026-11-29T22:00:06|00:04:43|4|billing=4,cpu=4,energy=146126,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53445259|COMPLETED|2026-11-29T21:55:23|2026-11-29T21:58:47|00:03:24|4|billing=4,cpu=4,energy=116754,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53445285|COMPLETED|2026-11-29T22:02:58|2026-11-29T22:06:38|00:03:40|4|billing=4,cpu=4,energy=115564,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53445891|COMPLETED|2026-11-29T22:02:58|2026-11-29T22:04:26|00:01:28|4|billing=4,cpu=4,energy=41452,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53446377|COMPLETED|2026-11-29T22:06:49|2026-11-29T22:11:32|00:04:43|4|billing=4,cpu=4,energy=127689,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53446685|COMPLETED|2026-11-29T22:10:30|2026-11-29T22:15:12|00:04:42|4|billing=4,cpu=4,energy=136042,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
+53446942|COMPLETED|2026-11-29T22:14:09|2026-11-29T22:14:52|00:00:43|4|billing=4,cpu=4,energy=19986,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|0:0
