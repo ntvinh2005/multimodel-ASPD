@@ -549,6 +549,12 @@ def run(args, reference):
             raise ValueError("freeze requires discovery measurements on the same preparation")
         planned = json.loads((args.plan / "plan.json").read_text())
         selected = planned["controls"]
+        peers = {
+            p: sorted(
+                set(peers[p]) | {selected[f][p] for f in FORMATS if selected[f][p] is not None}
+            )
+            for p in MATRICES
+        }
         sites = [(d["layer"], k) for k, d in planned["restorations"].items()]
     else:
         sites = []

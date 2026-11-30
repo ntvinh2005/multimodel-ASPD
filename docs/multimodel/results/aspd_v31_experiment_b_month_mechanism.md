@@ -57,3 +57,38 @@ The larger original cosine contains a substantial part aligned with the matched 
 ## Stronger batching preflight
 
 Tokenizing the real discovery prompts revealed 498–538 aligned anchors per independent group. The draft 512 task cap would have rejected five intact groups before any model load. The corrected preparation uses the frozen existing 1,536 task-anchor budget and verifies both split partitions at preparation and runtime. The total pool remains exactly 2,048 anchors. The prompt IDs, corpus content and native token positions remain identical to the earlier prepared task payload. C's natural validation pool files are used independently of its experimental task prompts. The split ranges remain separate.
+
+The native archive release includes [family-level intervals and source checksums](aspd_v31_experiment_b_month_mechanism_assets/archive-audit/summary.json). Its archived 24-family confirmation was already examined by the previous study. The projection is a secondary archive analysis and does not supply independent confirmation of the new restoration hypothesis.
+
+## Frozen confirmation gate
+
+The corrected discovery uses four intact natural pools with 1,018, 1,054, 1,513 and 518 task anchors respectively. Every pool has exactly 2,048 anchors once the cached natural background is added. The 24 independent holdout families occupy twelve pools, none shared with discovery. Both corpora preserve their original file hashes after the preflight correction.
+
+The preliminary global-β control screen has limited coverage. In the historical B support archive, the top 24 same-matrix coefficients by mean component size offer only two eligible Gate cases and zero Up cases. β-qualified components beyond that shortlist coactivate much more often. Gemma L14 Gate/MID:774, Gate/MID:1117 and Gate/MID:2279 each coactivate on all 23 historical day-first dates with both candidate gates active. Gemma L14 Up/MID:5223 and Up/MID:1657 each coactivate on all 18 historical active ISO months. These counts nominate learned competitors. Comparisons on the new study use live discovery support, rather than selecting based on held-out effects.
+
+The final control plan uses the sealed discovery responses. Within the same matrix, eligible β above 0.07 is ranked first by independent joint-support families, then by cases, then by closeness to the target's archived β. The matched learned edit has the target rank-one message norm in every active case. The analysis requires three eligible discovery families to nominate a control, at least twelve eligible holdout families per claimed contrast, and paired 95% intervals above zero for the target advantage. The corridor comparison also requires 90% of paired cases to resolve above ten times the same-case message floor. Those criteria apply independently to each direction. Sparse support takes precedence over apparent large single-case effects.
+
+```bash
+python -m aspd.multimodel.cli.freeze_month_component_controls \
+  --config "$CONFIG" --discovery ../experiment-b-month-component-v1-discovery-packed \
+  --output ../experiment-b-month-component-v1-frozen-controls
+python -m aspd.multimodel.cli.trace_month_component run \
+  --config "$CONFIG" --prepared ../experiment-b-month-component-v1-prepared-packed \
+  --background ../experiment-c-intervals/artifacts/checkpoint-run-v1/background-pools \
+  --split heldout --plan ../experiment-b-month-component-v1-frozen-controls \
+  --output ../experiment-b-month-component-v1-confirmation-packed
+```
+
+## Gemma path under test
+
+```mermaid
+flowchart LR
+  G["L14 Gate/MID:7417<br/>June at native token 11"] -->|"Prior day-first Taylor w 0.0422"| D["L14 Down/MID:27<br/>same anchor"]
+  U["L14 Up/MID:27<br/>same anchor"] -->|"Prior Taylor w 0.0462"| D
+  D -->|"Prior clamped rank-one removal"| R["L15–L21 native source corridor<br/>intermediate operation unresolved"]
+  R --> V["L22 native V"]
+  V -->|"Prior clean V restoration cancels downstream response"| H["L22 H1 → O at query token 28"]
+  H -->|"Prior fixed-routing receiver replay"| M["L22 native MLP"]
+```
+
+This archived June witness has prompt ID `heldout/00/date/day_first/6` and source anchor `f3cb173f00621d4e4cb545248ccdebc2c11716c1777f22458815fb87309367e3`. The numerical Gate and Up weights are same-anchor local Taylor measurements at that anchor. Their targeted exact local tests are the initial new Gemma stage. The L15 Down/MID:7417 exploratory corridor response has independent evidence status. The fact that its numerical gate ID matches the L14 Gate input doesn't establish that they perform the same operation.
