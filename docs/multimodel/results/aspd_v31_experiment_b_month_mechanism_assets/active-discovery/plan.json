@@ -1,0 +1,24 @@
+{
+  "controls": {
+    "day_first": {
+      "down": 1117,
+      "gate": 1117,
+      "up": 685
+    },
+    "iso": {
+      "down": 1657,
+      "gate": null,
+      "up": 685
+    }
+  },
+  "restorations": {
+    "attn": {
+      "discovery_median_ratio": 0.020974014663379583,
+      "layer": 15
+    },
+    "mlp": {
+      "discovery_median_ratio": 0.0145930506603339,
+      "layer": 19
+    }
+  }
+}

@@ -511,7 +511,21 @@ def compare_coefficient(cases, baseline, profiles, target):
     return matched
 
 
-def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites, device, support):
+def corridor_case(
+    model,
+    unit,
+    cases,
+    row,
+    traces,
+    profiles,
+    factor,
+    peer,
+    sites,
+    device,
+    support,
+    *,
+    scoped_restoration=False,
+):
     ident = row["id"]
     raw = row["models"][MODEL]
     base = traces[ident]
@@ -526,7 +540,7 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
     u = factor[MATRICES["down"]][0][TARGETS["down"]]
     e = profiles[ident][label]["e"]
     active = profiles[ident][label]["active"]
-    donor = compare_coefficient(cases, row, profiles, label)
+    donor = {} if scoped_restoration else compare_coefficient(cases, row, profiles, label)
     generator = torch.Generator(device=device).manual_seed(
         int(hashlib.sha256(ident.encode()).hexdigest()[:12], 16)
     )
@@ -539,7 +553,7 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
         messages[name] = (
             d["e"] * u if active and d["donor_active"] and d["reference_active"] else None
         )
-    patch = messages["month_same_format"]
+    patch = messages.get("month_same_format")
     remove_norm = float(messages["remove"].norm())
     norm = float(patch.norm()) if patch is not None else remove_norm
     noise = torch.randn(u.shape, device=device, generator=generator)
@@ -578,18 +592,25 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
         return delta.transpose(1, 2) @ base["mass"]
 
     delta_message = refs(live)
+    sources = ["remove"]
+    if scoped_restoration:
+        sources += [name for name in ("active_learned", "norm_matched") if name in names]
     # Keep the live and restoration passes on the same native kernel shapes.
     restoration_edit = torch.zeros_like(edits)
-    restoration_edit[1] = messages["remove"]
-    restore_names = [f"restore_L{j:02d}_{kind}" for j, kind in sites]
-    rest = [
-        trace_month_corridor(model, raw, head_layer, head, restoration_edit, restore=(j, kind))
-        for j, kind in sites
-    ]
-    for shot in rest:
+    for i, name in enumerate(sources, start=1):
+        restoration_edit[i] = messages[name]
+    restore = {}
+    for j, kind in sites:
+        shot = trace_month_corridor(
+            model, raw, head_layer, head, restoration_edit, restore=(j, kind)
+        )
         if float((shot["value"][0] - live["value"][0]).abs().max()) > 1e-5:
             raise ValueError("restoration clean row diverges from the live replay")
-    arms = torch.cat([delta_message, *[refs(shot)[1:2] for shot in rest]])
+        effects = refs(shot)
+        for i, name in enumerate(sources, start=1):
+            suffix = "" if name == "remove" else f"_{name}"
+            restore[f"restore_L{j:02d}_{kind}{suffix}"] = effects[i : i + 1]
+    arms = torch.cat([delta_message, *restore.values()])
     output = replay_receiver_layer(
         unit,
         raw["ids"],
@@ -651,10 +672,10 @@ def corridor_case(model, unit, cases, row, traces, profiles, factor, peer, sites
                 "message_l2": float(arms[i].norm()),
                 "mlp_l2": float(mlp[i].norm()),
                 "write_l2": float(
-                    (messages["remove"] if name in restore_names else messages[name]).norm()
+                    (messages["remove"] if name in restore else messages[name]).norm()
                 ),
             }
-            for i, name in enumerate([*names, *restore_names])
+            for i, name in enumerate([*names, *restore])
         },
     }
 
@@ -685,6 +706,8 @@ def nominate_sites(rows):
 def run(args, reference):
     if args.split == "heldout" and not args.plan:
         raise ValueError("held-out replay needs frozen controls and restorations")
+    if args.scope != "full" and args.split != "heldout":
+        raise ValueError("scoped replay requires a sealed holdout protocol")
     torch.backends.cuda.matmul.allow_tf32 = False
     start = time.monotonic()
     prep, prep_sha = sealed(args.prepared)
@@ -705,6 +728,8 @@ def run(args, reference):
         if previous["prepared_sha"] != prep_sha or previous["split"] != "discovery":
             raise ValueError("freeze requires discovery measurements on the same preparation")
         planned = json.loads((args.plan / "plan.json").read_text())
+        if planned.get("scope", "full") != args.scope:
+            raise ValueError("held-out execution scope differs from the frozen plan")
         selected = planned["controls"]
         peers = {
             p: sorted(
@@ -713,6 +738,10 @@ def run(args, reference):
             for p in MATRICES
         }
         sites = [(d["layer"], k) for k, d in planned["restorations"].items()]
+        if args.scope == "local-written-restoration":
+            if (19, "mlp") not in sites:
+                raise ValueError("written-only restoration requires the frozen L19 MLP")
+            sites = [(19, "mlp")]
     else:
         sites = []
         if args.restoration_from:
@@ -728,6 +757,11 @@ def run(args, reference):
         backend_options(reference), work_dir=args.output / "stream_state"
     )
     profile_rows, local_rows, results = [], [], []
+    scoped = args.scope == "local-written-restoration"
+
+    def corridor_readout(row):
+        return row["role"] == "date" and (not scoped or row["format"] == "day_first")
+
     try:
         support, background_sha = load_support(
             backend,
@@ -769,7 +803,7 @@ def run(args, reference):
                     },
                 }
             )
-            if row["role"] == "date":
+            if corridor_readout(row):
                 native_data[row["id"]] = capture(unit, raw, *HEADS[MODEL], backend.device)[0]
         if previous is None:
             selected = choose_controls([(r, profiles[r["id"]]) for r in cases], peers)
@@ -805,7 +839,7 @@ def run(args, reference):
                     "effects": ld,
                 }
             )
-            if row["role"] == "date":
+            if corridor_readout(row):
                 observation = corridor_case(
                     model,
                     unit,
@@ -818,6 +852,7 @@ def run(args, reference):
                     sites,
                     backend.device,
                     support[ident],
+                    scoped_restoration=scoped,
                 )
                 results.append(observation)
                 if len(results) % 8 == 0:
@@ -838,6 +873,7 @@ def run(args, reference):
         {
             "dataset": DATASET,
             "split": args.split,
+            "scope": args.scope,
             "prepared_sha": prep_sha,
             "background_sha": background_sha,
             "restoration_plan_sha": restoration_sha,
@@ -868,6 +904,7 @@ def main():
     p.add_argument("--plan", type=Path)
     p.add_argument("--cohort", choices=("balanced", "active"), default="balanced")
     p.add_argument("--restoration-from", type=Path)
+    p.add_argument("--scope", choices=("full", "local-written-restoration"), default="full")
     p.add_argument("--split", choices=("discovery", "heldout"), default="discovery")
     args = p.parse_args()
     _, reference = read_contract(args.config)

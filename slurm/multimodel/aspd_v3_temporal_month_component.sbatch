@@ -22,7 +22,7 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 extra=()
 if [[ ${STAGE:-discovery} == heldout ]]; then
-    extra+=(--plan "${PLAN:?sealed discovery}")
+    extra+=(--plan "${PLAN:?sealed discovery}" --scope "${SCOPE:-full}")
 elif [[ -n ${RESTORATION_FROM:-} ]]; then
     extra+=(--restoration-from "$RESTORATION_FROM")
 fi

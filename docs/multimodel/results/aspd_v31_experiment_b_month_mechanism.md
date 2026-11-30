@@ -140,3 +140,37 @@ The balanced run's [raw sealed discovery records](aspd_v31_experiment_b_month_me
 The primary test requires natural activity in the recipient, donor, and donor reference for the exact same component identity. The effect must point toward the donor month on both the fixed-routing L22 H1 value message and the native receiving MLP. The paired-family 95% lower bound must be positive in each readout and for the relevant active same-matrix norm-matched, random norm-matched, same-month wording/field and same-surface context comparisons. The minimum is twelve independent paired families per required contrast. At least 90% of candidate message effects must exceed ten times their measured numerical floor. Inactive controls retain their natural support observations and leave the causal comparison unavailable. A cross-format mechanism additionally requires both recipient formats and the matched-norm cross-format comparison to meet the criteria. Signed effect is patched minus clean in the recipient's frozen component or natural readout direction.
 
 Only the 24 within-active families are eligible for a renewed Gemma confirmation. Those inputs are disjoint from prior archives and both discovery cohorts. Each claim remains conditional on its own support, norms, and stability. The earlier balanced holdout remains reserved. Should the donor manipulation fail to qualify on discovery, the remaining positive local interaction and measured native mediation can be reported without promoting identity transfer. The native SmolLM2 and Granite confirmation decision is separate and uses the predeclared scoped preparation path.
+
+## Within-active discovery
+
+Slurm job 53445259 completed all 224 profiles, 160 local records and 32 date-corridor replays in 198.67 seconds inside the runner. Peak PyTorch reserved memory was about 60.95 GiB. The output seals are available with the [per-case records](aspd_v31_experiment_b_month_mechanism_assets/active-discovery/manifest.json) and [paired intervals](aspd_v31_experiment_b_month_mechanism_assets/active-discovery-summary/summary.json).
+
+All 16 marked late-month dates in each format activate MID:27. All 16 exact-surface, exact-native-position code contexts also activate it, including ISO. Bare ISO product codes and tagged ISO day numbers give 0/16 each. Early-month conditions give 2/8 in day-first and 0/8 in ISO. MID:7417 fires in all 16 day-first dates, all 16 same-surface code contexts, and all eight early-month date controls, but no standalone written product labels or ISO dates. These controls support a written-date-like structure response for the Gate branch and a late-month/token pattern for the Up-to-Down branch. The tested arbitrary code context preserves the visible date-like structure and leaves support intact. Bare numerical token identity is insufficient in ISO.
+
+Positive donor effects alone did not meet the frozen identity rule. Within-active donor edits averaged +0.02530 in the late written-format message and +0.02383 in ISO. The corresponding receiving MLP directional fractions were +0.00127 and +0.00271. Written receiving MLP advantage over the norm-matched random control was +0.000526 [−0.000291, +0.001359]. ISO message advantage over the active learned control was +0.002119 [−0.003971, +0.008097]. Its MLP advantage also failed the paired rule. The raw cross-format donor scalars often differ in size. Equal-norm cross-format and same-format interventions converge when both scalar changes share sign, because the same physical rank-one write direction is used. This equality is a consequence of the intervention, so it supplies no separate identity evidence.
+
+| Exact local discovery edge | Signed normalized receiver response [95% CI] | Advantage over active norm-matched learned peer [95% CI] |
+|---|---:|---:|
+| Gemma L14 Gate/MID:7417 → L14 Down/MID:27, day-first | +0.1680 [0.1521, 0.1825] | +0.01967 [0.01007, 0.02797] |
+| Gemma L14 Up/MID:27 → L14 Down/MID:27, day-first | +0.4112 [0.3353, 0.4865] | +0.4080 [0.3329, 0.4825] |
+| Gemma L14 Up/MID:27 → L14 Down/MID:27, ISO | +0.5118 [0.4663, 0.5625] | +0.5102 [0.4647, 0.5608] |
+
+Each row uses eight independent families and 16 jointly active prompts. The Gate is inactive in ISO. Removal produces a positive change in the Down coefficient; natural coefficients are negative in the observed gauge. The L14 Gate learned peer is L14 Gate/MID:1117, which also has a large local effect. The learned Up peer is L14 Up/MID:685 in both formats. The target advantage over seeded random norm controls is positive in all three local rows. These are exactly controlled local dependencies on discovery examples. They leave whether the component function is unique against a broader matched population open.
+
+Restoring the native L19 MLP write during Down/27 removal reduces the day-first donor-oriented message by +0.008116 [0.004760, 0.012374] and the receiving MLP by +0.000806 [0.000517, 0.001090]. L19 in ISO does not reduce both readouts, and L15 attention restoration increases the response in both formats. The L19 native mediation remains unqualified against restoration controls in the discovery pilot. The A L15 Down/MID:7417 readout changes by mean +0.03856 under the written Down/27 corridor intervention. This passive readout remains a total consequence of the B boundary.
+
+## Scope of the fresh causal confirmation
+
+The scoped holdout uses the 24 untouched independent late-month families. It tests the three exact local rows above and preserves the L19 MLP restoration at the written source token as a secondary path test. It does not repeat individual month-identity transfer or promote the L15 restorative candidate. The L19 test restores the same native operator under three separate source interventions. These are Down/27 removal, a same-matrix learned removal matched to the Down write norm, and a seeded random write of the same norm. The signed target attenuation is compared pairwise with both equally strong control attenuations, in the same recipient message and MLP readouts. Each local or path claim uses at least twelve jointly active paired families, positive pointwise 95% lower bounds for its predeclared signed effect and paired control advantages, and the established numerical checks.
+
+```bash
+python -m aspd.multimodel.cli.freeze_month_component_controls \
+  --config "$CONFIG" --discovery ../experiment-b-month-component-v2-active-discovery \
+  --scope local-written-restoration --output ../experiment-b-month-component-v2-local-frozen
+python -m aspd.multimodel.cli.trace_month_component run \
+  --config "$CONFIG" --prepared ../experiment-b-month-component-v2-active-prepared \
+  --background ../experiment-c-intervals/artifacts/checkpoint-run-v1/background-pools \
+  --split heldout --scope local-written-restoration \
+  --plan ../experiment-b-month-component-v2-local-frozen \
+  --output ../experiment-b-month-component-v2-local-confirmation
+```

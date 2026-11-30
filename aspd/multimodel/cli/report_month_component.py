@@ -142,7 +142,41 @@ def corridor_summary(rows):
         output[fmt]["l15_down_7417_total_corridor_response"] = by_family(
             (r["group"], r["exploratory_l15_down_7417"]["remove_e_change"]) for r in out
         )
+    written = [
+        r
+        for r in rows
+        if r["format"] == "day_first"
+        and r["active"]
+        and "restore_L19_mlp_norm_matched" in r["arms"]
+    ]
+    if written:
+        output["written_L19_paired_mediation"] = paired_mediation(written)
     return output
+
+
+def paired_mediation(rows):
+    primary = ("remove", "restore_L19_mlp")
+    alt = {
+        "learned": ("active_learned", "restore_L19_mlp_active_learned"),
+        "norm": ("norm_matched", "restore_L19_mlp_norm_matched"),
+    }
+
+    def attenuation(row, names, metric):
+        vals = [row["arms"][name][metric] for name in names if name in row["arms"]]
+        return vals[0] - vals[1] if len(vals) == 2 and None not in vals else None
+
+    result = {}
+    for metric in ("message_fraction", "mlp_fraction"):
+        values = [(r["group"], attenuation(r, primary, metric)) for r in rows]
+        result[metric] = {"target_attenuation": by_family(values)}
+        for control, names in alt.items():
+            paired = []
+            for r, (group, primary_effect) in zip(rows, values, strict=True):
+                secondary = attenuation(r, names, metric)
+                if None not in (primary_effect, secondary):
+                    paired.append((group, primary_effect - secondary))
+            result[metric][f"target_minus_{control}_attenuation"] = by_family(paired)
+    return result
 
 
 def summarize_component(directory):

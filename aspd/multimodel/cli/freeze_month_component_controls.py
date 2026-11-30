@@ -43,6 +43,7 @@ def main():
     p.add_argument("--config", required=True, type=Path)
     p.add_argument("--discovery", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--scope", choices=("full", "local-written-restoration"), default="full")
     args = p.parse_args()
     _, ref = read_contract(args.config)
     manifest, digest = sealed(args.discovery)
@@ -80,6 +81,38 @@ def main():
         "paired_intervals": "pointwise matched-family 95 percent bootstrap, compare each available control directly",
         "missing": "an inactive or underpowered learned control leaves specificity unresolved",
     }
+    plan["scope"] = args.scope
+    if args.scope == "local-written-restoration":
+        plan["frozen_targets"] = {
+            "independent_confirm_families": 24,
+            "local": [
+                {
+                    "format": "day_first",
+                    "parent": "gemma.L14.mlp_gate/7417",
+                    "receiver": "gemma.L14.mlp_down/27",
+                },
+                {
+                    "format": "day_first",
+                    "parent": "gemma.L14.mlp_up/27",
+                    "receiver": "gemma.L14.mlp_down/27",
+                },
+                {
+                    "format": "iso",
+                    "parent": "gemma.L14.mlp_up/27",
+                    "receiver": "gemma.L14.mlp_down/27",
+                },
+            ],
+            "local_sign": "positive normalized receiving coefficient, patched minus clean",
+            "local_criteria": "positive signed effect; paired magnitude advantage over matched active same-matrix and random norm controls",
+            "written_restoration": {
+                "layer": 19,
+                "operator": "native_mlp",
+                "format": "day_first",
+                "sign": "positive attenuation of donor-directed message and MLP effects",
+                "criteria": "paired positive restoration attenuation with attenuation contrasts for learned and random strength-matched source perturbations; message resolution measured separately",
+            },
+            "independent_unit": "family mean; pointwise matched-family 95 percent bootstrap, each lower bound above zero; minimum 12 eligible families",
+        }
     args.output.mkdir()
     write_json(args.output / "plan.json", plan)
     write_json(args.output / "candidate-control-support.json", support)
