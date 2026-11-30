@@ -1,0 +1,89 @@
+{
+  "artifacts": {
+    "family-00-gemma-profiles.json": "881289eb100d83080ded130d2ec7f66f517a81b8d90ea444ec92d3001019bfa1",
+    "family-00-granite-profiles.json": "88b175c842144c58b9ca932f0cc722fdf7dc7b46f059217be78778acb95d3ae1",
+    "family-00-interventions.json": "e5e23daca967ee9b143850e3fbf39007999bd33c1094135c9494f88ba2ba481e",
+    "family-00-smol-profiles.json": "808c97043c6513a3cd51ff0015d26efe7ed76f78ba5c3f033fa7acc8c88d09b2",
+    "family-01-gemma-profiles.json": "f2570fc55135b82a4815252ac26002c61f1da647d201186dd778ee6e31c6be77",
+    "family-01-granite-profiles.json": "67444772945edf51d6379c90acfd014c365cb96bc128e083070ac7b631f7a19a",
+    "family-01-interventions.json": "6b54b6c5c61ee539dc63177e5d0040978050e55435d045303eea737ecf222d8c",
+    "family-01-smol-profiles.json": "0c2a7a24fc48fe84dba38921636bd2745862719f62d72704b6ce37ebbc79b4ee",
+    "family-02-gemma-profiles.json": "cc1cee7a180d4d23214fd679c05944650e4c7c33fc900390eec46c81a9f39fed",
+    "family-02-granite-profiles.json": "eddb8298303bd1c1814a86f01bb2be6152f873fc95fe93fc215fa4e341b7ff23",
+    "family-02-interventions.json": "c9797a3c5a2827bedaedbb1f3eb84d917adfe0942bc870073b42a4c92c9edcf6",
+    "family-02-smol-profiles.json": "50204026befbdaa12f126b31dab3d31eb9e437d952fe3118b2945312598ddf59",
+    "family-03-gemma-profiles.json": "20eb723f809595f75d6f0963ad9353a0ff3e2cf4d16706e6dabf0503766effbb",
+    "family-03-granite-profiles.json": "db5c56ee8ff2292a1fd9052904d97317a87ebeffb07885fc856b6463a108850c",
+    "family-03-interventions.json": "ef93ae6a196a40080a17597204a5c700798d84f35436b30fe297a938844df0b9",
+    "family-03-smol-profiles.json": "8e178bb5db0f4f6fa4e7c172dbf5c15bcf94142f17d66343e10d987c66c0ba38",
+    "family-04-gemma-profiles.json": "89774b8f87363aa073c64615443136484f6c44fe88259c98014c91ab723b84f2",
+    "family-04-granite-profiles.json": "7b4372991475b8eb1f39aa6576c55a2b8a947a98e98e321eb36baf3ccafc012b",
+    "family-04-interventions.json": "fa9e460a4bc170c948d0aa9a4963de00757bceb05e71471bc5e544a39276e46e",
+    "family-04-smol-profiles.json": "9d06dd732b6b86527ee3275dbea8041553f1167a19ad49b7adf2eca8b6b05812",
+    "family-05-gemma-profiles.json": "b04a57e1cf65ece869ee22c38a606cadacf83705e8299d5868c07a8dbd9bf2ab",
+    "family-05-granite-profiles.json": "4dd8cdaf9e73bfd6932c142da4dc5b662df705587abde722b910c365bd515a49",
+    "family-05-interventions.json": "be2f359ff244e68602d2dfb79b962363a6416ff92307d75b6e40acde0aa2fa8d",
+    "family-05-smol-profiles.json": "62205828da771be58a454a85128ae69b5a91c1f12095dad40fff43387d15b00f",
+    "family-06-gemma-profiles.json": "348b2bad25b034d82ab8121019039feafe053a70e95689cd74bcbf144daa988c",
+    "family-06-granite-profiles.json": "b2030fc9d91460b14b6c4f7dd02816658c9a5d065df4ce5e8d6dc5cb8dbe94af",
+    "family-06-interventions.json": "db78bb3ed7f6fcd253ed234545d34f60074d8f00dddb8dec6e34f364708d52f4",
+    "family-06-smol-profiles.json": "183d625f65dfb6096b4cb21417ffaa8ca27723b82e1f40c4d78dfa94208457d3",
+    "family-07-gemma-profiles.json": "71f6257ef6f62c07838b006882e7004a29e180d4c2547a8dd2af98d40a9ed07b",
+    "family-07-granite-profiles.json": "b49f57c0f337c04ff8a06a1b4781f4c46b043e9a398b43503d45c67747e19f9a",
+    "family-07-interventions.json": "93d0aa364e7f46218ad42284514d41c08400f0d49d31db9513e8b9801f252c4d",
+    "family-07-smol-profiles.json": "811051488c32f5c37bc3b0482883826748cf8839fcdbded726c0859a75884328"
+  },
+  "backend": {
+    "backend": "v31_checkpoint",
+    "checkpoint": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step16000_authfix_5ca3b43/checkpoints/step-000061036",
+    "checkpoint_step": 61036,
+    "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+    "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+    "config_matches_checkpoint_manifest": true,
+    "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+    "gate": "per-anchor z-score -> ReLU -> pool-wide BatchTopK; g = 1[g^s > 0]",
+    "models": {
+      "gemma": {
+        "model_id": "google/gemma-2-2b-it",
+        "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+        "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+      },
+      "granite": {
+        "model_id": "ibm-granite/granite-3.3-2b-instruct",
+        "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+        "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+      },
+      "smol": {
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+      }
+    },
+    "pool_anchors": 2048,
+    "scientific_status": "IMPLEMENTED_NOT_VALIDATED",
+    "skipped_config_checks": [
+      "validate_preflight_evidence",
+      "validate_exact_resume_evidence"
+    ],
+    "source_dtype": "bfloat16",
+    "split": "validation"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "experiment-c-endpoint-binding-v1",
+  "elapsedSeconds": 310.09203834924847,
+  "families": 8,
+  "peakGpuAllocatedBytes": 60742901760,
+  "preparationSha256": "b6719d4ab83b08cdeeed96eb5843af2367cb2a402d76e25c6a10a22d39b293b0",
+  "runtime": {
+    "created_utc": "2026-11-30T00:37:31.492661+00:00",
+    "cuda": "12.8",
+    "git_sha": "56a1960f1bac9fb88a3dc6b97ec156c799d0bb31",
+    "git_tracked_changes": false,
+    "hostname": "c0903a-s25.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53425474",
+    "torch": "2.8.0+cu128"
+  },
+  "split": "discovery"
+}

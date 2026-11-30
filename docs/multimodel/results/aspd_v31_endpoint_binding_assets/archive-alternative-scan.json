@@ -1,0 +1,134 @@
+{
+  "archives": {
+    "discovery": {
+      "Gemma_L16_O_parents_of_Down4089_at_second_endpoint": {
+        "gemma.L16.o/1441": 1,
+        "gemma.L16.o/4089": 10
+      },
+      "V_assays": {
+        "granite.L22.v/2735 -> granite.L22.o/4089": {
+          "available": false
+        },
+        "granite.L22.v/321 -> granite.L22.o/4089": {
+          "available": true,
+          "price": {
+            "families": 24,
+            "joint_active": 20,
+            "joint_active_in_reference_and_first_donor": 18,
+            "native_first_change_mean_abs": 1.3284094333648682,
+            "native_second_change_neg_control_mean_abs": 0.0
+          },
+          "temporal": {
+            "families": 24,
+            "joint_active": 24,
+            "joint_active_in_reference_and_first_donor": 24,
+            "native_first_change_mean_abs": 0.5177962183952332,
+            "native_second_change_neg_control_mean_abs": 0.0
+          }
+        },
+        "granite.L22.v/4801 -> granite.L22.o/4089": {
+          "available": false
+        },
+        "granite.L22.v/6227 -> granite.L22.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/2563 -> smol.L08.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/2735 -> smol.L08.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/7600 -> smol.L08.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/8147 -> smol.L08.o/4089": {
+          "available": true,
+          "price": {
+            "families": 24,
+            "joint_active": 16,
+            "joint_active_in_reference_and_first_donor": 12,
+            "native_first_change_mean_abs": 0.5029812455177307,
+            "native_second_change_neg_control_mean_abs": 0.0
+          },
+          "temporal": {
+            "families": 24,
+            "joint_active": 23,
+            "joint_active_in_reference_and_first_donor": 23,
+            "native_first_change_mean_abs": 0.4331578314304352,
+            "native_second_change_neg_control_mean_abs": 0.0
+          }
+        },
+        "smol.L08.v/989 -> smol.L08.o/4089": {
+          "available": false
+        }
+      },
+      "graph_manifest_sha256": "1c465749358f3b8809f41cdbf8f38b0fd1e1f66aff0377af267294c5bde83c3f",
+      "profile_manifest_sha256": "9b472c07bad224131e136316204b4bda6e472d88489a45080e37b8cdfcfc3b74"
+    },
+    "heldout": {
+      "Gemma_L16_O_parents_of_Down4089_at_second_endpoint": {
+        "gemma.L16.o/4089": 11
+      },
+      "V_assays": {
+        "granite.L22.v/2735 -> granite.L22.o/4089": {
+          "available": false
+        },
+        "granite.L22.v/321 -> granite.L22.o/4089": {
+          "available": true,
+          "price": {
+            "families": 24,
+            "joint_active": 19,
+            "joint_active_in_reference_and_first_donor": 17,
+            "native_first_change_mean_abs": 0.8462955355644226,
+            "native_second_change_neg_control_mean_abs": 0.0
+          },
+          "temporal": {
+            "families": 24,
+            "joint_active": 24,
+            "joint_active_in_reference_and_first_donor": 24,
+            "native_first_change_mean_abs": 0.5514642000198364,
+            "native_second_change_neg_control_mean_abs": 0.0
+          }
+        },
+        "granite.L22.v/4801 -> granite.L22.o/4089": {
+          "available": false
+        },
+        "granite.L22.v/6227 -> granite.L22.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/2563 -> smol.L08.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/2735 -> smol.L08.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/7600 -> smol.L08.o/4089": {
+          "available": false
+        },
+        "smol.L08.v/8147 -> smol.L08.o/4089": {
+          "available": true,
+          "price": {
+            "families": 24,
+            "joint_active": 11,
+            "joint_active_in_reference_and_first_donor": 10,
+            "native_first_change_mean_abs": 0.6623613834381104,
+            "native_second_change_neg_control_mean_abs": 0.0
+          },
+          "temporal": {
+            "families": 24,
+            "joint_active": 22,
+            "joint_active_in_reference_and_first_donor": 22,
+            "native_first_change_mean_abs": 0.5002116560935974,
+            "native_second_change_neg_control_mean_abs": 0.0
+          }
+        },
+        "smol.L08.v/989 -> smol.L08.o/4089": {
+          "available": false
+        }
+      },
+      "graph_manifest_sha256": "7377baadc42fdb91cef9725a6aa5a2b71c9bcadc9a865f0a2a52878f12e242dc",
+      "profile_manifest_sha256": "435aaf82b2678cf3d4674d125b59eed7119ec84ad4eb08201a5fb5837622da7d"
+    }
+  },
+  "scope": "Prior measurement screens only. Endpoint-binding confirmation remained sealed."
+}

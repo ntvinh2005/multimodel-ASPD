@@ -1,0 +1,4 @@
+JobID|JobName|State|Submit|Start|End|Elapsed|AllocCPUS|AllocTRES|MaxRSS|ExitCode
+53425474|aspd-exp-c-binding|COMPLETED|2026-11-29T19:28:27|2026-11-29T19:32:04|2026-11-29T19:37:32|00:05:28|4|billing=4,cpu=4,energy=149370,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1||0:0
+53425474.batch|batch|COMPLETED|2026-11-29T19:32:04|2026-11-29T19:32:04|2026-11-29T19:37:32|00:05:28|4|cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1|2134976K|0:0
+53425474.extern|extern|COMPLETED|2026-11-29T19:32:04|2026-11-29T19:32:04|2026-11-29T19:37:32|00:05:28|4|billing=4,cpu=4,gres/gpu:b200=1,gres/gpu=1,mem=32G,node=1||0:0

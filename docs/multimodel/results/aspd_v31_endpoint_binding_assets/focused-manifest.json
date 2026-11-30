@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "family-00-native-message.json": "63591a12140438b7ee27360074a28d05b55133afa25261fdafec902e64b272ca",
+    "family-01-native-message.json": "7e24927dde032ea660ab6f3a8dcb7ad45f689805739aa009a74aa3eae7146048",
+    "family-02-native-message.json": "73be7f9cbe8718065e1f5b5f951af98466d4f295fe25a7d8849d2679ec855ea6",
+    "family-03-native-message.json": "6d49e100d17ee6a807cda889e1964bfae1ab1afb5472b05185e9f36b3137a07c",
+    "family-04-native-message.json": "ae150842f1a3e66c3e611f0723f899bc177d1326554ed3fbf60a24da99134c15",
+    "family-05-native-message.json": "6b573b557cb0c13d5fe2e6aef49e97fa9c1a290ba16edf64a25183a271be2bc6",
+    "family-06-native-message.json": "58a1b755647f78f082deaf8a184dfb2d799386bec45797b32ae49d6c9e59b3eb",
+    "family-07-native-message.json": "96057c09c2ef5432d71ededd19a72926bfc33f0867067408c47f2ca02bcde703"
+  },
+  "backgroundSha256": "b83d21e7cbdc2fd666bfbf61e469152e3ab72a871e61224172734492e3e96fa1",
+  "checkpointSha256": "735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969",
+  "dataset": "experiment-c-endpoint-binding-v1",
+  "elapsedSeconds": 283.80973549187183,
+  "families": 8,
+  "peakGpuAllocatedBytes": 60742842368,
+  "preparationSha256": "b6719d4ab83b08cdeeed96eb5843af2367cb2a402d76e25c6a10a22d39b293b0",
+  "runtime": {
+    "created_utc": "2026-11-30T00:52:16.347345+00:00",
+    "cuda": "12.8",
+    "git_sha": "56a1960f1bac9fb88a3dc6b97ec156c799d0bb31",
+    "git_tracked_changes": true,
+    "hostname": "c0909a-s15.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": "53427916",
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "71fd7b88fa550fa3504637ce4a3f2e2774875299f5f75266e471fa230b8cfa77",
+  "split": "discovery"
+}

@@ -1,0 +1,35 @@
+aspd/multimodel/cli/audit_interval_archive.py: OK
+aspd/multimodel/cli/cache_interval_background.py: OK
+aspd/multimodel/cli/evaluate_temporal.py: OK
+aspd/multimodel/cli/measure_endpoint_binding.py: OK
+aspd/multimodel/cli/measure_interval_extension.py: OK
+aspd/multimodel/cli/measure_temporal_conditional_behavior.py: OK
+aspd/multimodel/cli/prepare_endpoint_binding.py: OK
+aspd/multimodel/cli/prepare_interval_extension.py: OK
+aspd/multimodel/cli/prepare_temporal.py: OK
+aspd/multimodel/posthoc/endpoint_binding.py: OK
+aspd/multimodel/posthoc/interval_isolation.py: OK
+aspd/multimodel/posthoc/v31_backend.py: OK
+aspd/multimodel/v3/endpoint_binding.py: OK
+aspd/multimodel/v3/interval_extension.py: OK
+aspd/multimodel/v3/temporal.py: OK
+aspd/multimodel/v3/temporal_aspd_receiver_paths.py: OK
+aspd/multimodel/v3/temporal_phase2.py: OK
+aspd/multimodel/v3/temporal_receiver_paths.py: OK
+configs/multimodel/aspd_v3/experiment_c_endpoint_binding_v1.yaml: OK
+configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml: OK
+slurm/multimodel/aspd_v31_experiment_c_endpoint_binding.sbatch: OK
+tests/test_endpoint_binding.py: OK
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 131.90it/s]
+/blue/thai/share/multimodel-ASPD/repo/.venv/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict_loader.py:153: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  4.50it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  8.88it/s]
+Completed family 1 of 8
+Completed family 2 of 8
+Completed family 3 of 8
+Completed family 4 of 8
+Completed family 5 of 8
+Completed family 6 of 8
+Completed family 7 of 8
+Completed family 8 of 8
