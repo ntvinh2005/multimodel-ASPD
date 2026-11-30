@@ -174,7 +174,7 @@ def batch_scores(model, specs, device, batch_size):
 
 
 @torch.inference_mode()
-def greedy(model, tokenizer, rows, device, batch_size):
+def greedy(model, tokenizer, rows, device, batch_size, *, max_new_tokens=12):
     """Use exact-length batches and deterministic free continuation from the scored prefix."""
     buckets = defaultdict(list)
     for i, row in enumerate(rows):
@@ -193,7 +193,7 @@ def greedy(model, tokenizer, rows, device, batch_size):
                 attention_mask=torch.ones_like(x),
                 do_sample=False,
                 num_beams=1,
-                max_new_tokens=12,
+                max_new_tokens=max_new_tokens,
                 eos_token_id=stop,
                 pad_token_id=pad,
             )
