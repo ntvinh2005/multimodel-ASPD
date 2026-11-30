@@ -19,6 +19,7 @@ class Intervention:
     donor: float | None = None
     restore: bool = False
     norm_control_seed: int | None = None
+    write_delta: torch.Tensor | None = None
 
 
 class _BoundaryReached(Exception):
@@ -102,7 +103,12 @@ def replay(model, specs, factors, ids, position, components, gates, intervention
                     u = factors[matrix][0][source.feature].float()
                     clean = values[source][0] if gates[source.gate] else 0.0
                     target = 0.0 if arm.donor is None else arm.donor
-                    delta = arm.strength * (target - clean) * u
+                    if arm.write_delta is None:
+                        delta = arm.strength * (target - clean) * u
+                    else:
+                        if arm.write_delta.shape != base.shape:
+                            raise ValueError("requested direct write delta has the wrong shape")
+                        delta = arm.strength * arm.write_delta
                     if arm.norm_control_seed is not None:
                         generator = torch.Generator(device=device).manual_seed(arm.norm_control_seed)
                         direction = torch.randn(u.shape, generator=generator, device=device)

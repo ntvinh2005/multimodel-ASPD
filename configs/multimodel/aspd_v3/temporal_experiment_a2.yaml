@@ -1,0 +1,12 @@
+schema_version: 1
+experiment_id: temporal-experiment-a2-number-month-v1
+reference_contract: configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml
+reference_contract_sha256: ffb7465dc4225a0af966d5c3f29c95746be117954d55de463857203e96258d77
+checkpoint_step: 61036
+seed: 172651
+discovery_groups: 10
+heldout_groups: 24
+task_anchors_per_pool: 1536
+discovery_background_first: 525
+heldout_background_first: 548
+bootstrap_resamples: 4000
