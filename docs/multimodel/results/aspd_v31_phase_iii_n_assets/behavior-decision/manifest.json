@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "decision.json": "d1e4d3d44a84c33426ebdc2ae5797ab03fcc2a50ad5891e475b14cfca5f726e4"
+  },
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "discoveryLockSha256": "35860933316636fc7ca29cf40bd8ec1aecdb9652df576465d4abeabe8a6374bd",
+  "naturalDesignSha256": "58ae2a26d858f405ec3e3c410b1bdba1bcf559eac407f0d91e896e81bd50fd37",
+  "preparedSha256": "7ed4220134e71a6856bea2f9f9de5e4e1e6fbe91f73875ff109f663d4a046471",
+  "qualified": [],
+  "rule": {
+    "accuracy": 0.85,
+    "assignment": 0.75,
+    "complete_n3": 0.5,
+    "cross_format": "separate descriptive analysis",
+    "minimum_rows_per_family_format": "one complete query factorial",
+    "order": [
+      "n3",
+      "n2_four",
+      "n2_three",
+      "n1"
+    ],
+    "primary_formats": [
+      "day_first",
+      "month_first"
+    ],
+    "primary_mode": "single native token in all three models with exact prefix",
+    "query_switch": 0.75,
+    "reorder": 0.75,
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%",
+    "stratum": 0.7,
+    "tie_credit": "1/number tied"
+  },
+  "screens": [
+    "c5ba35b7db8b1395f335db65f0bb37653e8e24adbc90a57efe2122852ef22124",
+    "64e9bc4304d51c41a9f5e5749ff3f3085f8763d0784ad362c849a8051a2787de",
+    "98432eb29458f53b9316a63d699f7347fd3e919ea0b5514ae94116ceeb793a57"
+  ],
+  "selected": null,
+  "source": {
+    "created_utc": "2026-11-30T07:14:38.302408+00:00",
+    "cuda": "12.8",
+    "git_sha": "f83cbfcfb4b4068c471fd7f10b60db142e15a20d",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "behavior_confirmation"
+}

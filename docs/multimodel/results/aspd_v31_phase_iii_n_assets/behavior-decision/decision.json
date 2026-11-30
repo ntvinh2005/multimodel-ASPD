@@ -1,0 +1,16 @@
+{
+  "failures": {
+    "n1": {
+      "gemma": [],
+      "granite": [],
+      "smol": [
+        "accuracy",
+        "query_switch",
+        "assignment",
+        "reorder"
+      ]
+    }
+  },
+  "qualified": [],
+  "selected": null
+}

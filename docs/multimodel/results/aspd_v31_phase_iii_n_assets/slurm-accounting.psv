@@ -1,0 +1,10 @@
+JobID|State|Partition|Start|End|Elapsed|AllocCPUS|AllocTRES|ExitCode
+53472724|COMPLETED|hpg-b200|2026-11-30T02:09:19|2026-11-30T02:10:11|00:00:52|2|billing=2,cpu=2,energy=25772,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1|0:0
+53472725|COMPLETED|hpg-b200|2026-11-30T02:09:19|2026-11-30T02:10:03|00:00:44|2|billing=2,cpu=2,energy=21275,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1|0:0
+53472726|COMPLETED|hpg-b200|2026-11-30T02:09:19|2026-11-30T02:10:17|00:00:58|2|billing=2,cpu=2,energy=27508,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1|0:0
+53472898|COMPLETED|hpg-rtx6000|2026-11-30T02:10:53|2026-11-30T02:11:34|00:00:41|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1|0:0
+53472899|COMPLETED|hpg-rtx6000|2026-11-30T02:10:53|2026-11-30T02:11:31|00:00:38|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1|0:0
+53472900|COMPLETED|hpg-rtx6000|2026-11-30T02:10:53|2026-11-30T02:11:40|00:00:47|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1|0:0
+53473362|COMPLETED|hpg-rtx6000|2026-11-30T02:13:54|2026-11-30T02:14:27|00:00:33|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1|0:0
+53473363|COMPLETED|hpg-rtx6000|2026-11-30T02:13:54|2026-11-30T02:14:27|00:00:33|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1|0:0
+53473364|COMPLETED|hpg-rtx6000|2026-11-30T02:13:54|2026-11-30T02:14:32|00:00:38|2|billing=2,cpu=2,gres/gpu=1,mem=12G,node=1|0:0

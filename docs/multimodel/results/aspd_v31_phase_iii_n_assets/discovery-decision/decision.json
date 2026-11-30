@@ -1,0 +1,55 @@
+{
+  "failures": {
+    "n1": {
+      "gemma": [],
+      "granite": [],
+      "smol": []
+    },
+    "n2_four": {
+      "gemma": [],
+      "granite": [],
+      "smol": [
+        "accuracy",
+        "position_or_format",
+        "query_switch",
+        "assignment",
+        "reorder"
+      ]
+    },
+    "n2_three": {
+      "gemma": [],
+      "granite": [],
+      "smol": [
+        "accuracy",
+        "position_or_format",
+        "query_switch",
+        "assignment",
+        "reorder"
+      ]
+    },
+    "n3": {
+      "gemma": [],
+      "granite": [
+        "accuracy",
+        "position_or_format",
+        "query_switch",
+        "assignment",
+        "reorder",
+        "factorial"
+      ],
+      "smol": [
+        "accuracy",
+        "position_or_format",
+        "query_switch",
+        "assignment",
+        "reorder",
+        "factorial",
+        "shortcut"
+      ]
+    }
+  },
+  "qualified": [
+    "n1"
+  ],
+  "selected": "n1"
+}

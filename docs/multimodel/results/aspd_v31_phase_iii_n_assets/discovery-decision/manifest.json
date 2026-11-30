@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "decision.json": "b22ce751bc4e775cc98fe880fcd64bbe220fa752a18879695c769d9256cfd9ea"
+  },
+  "dataset": "phase-iii-n-natural-temporal-v1",
+  "designSha256": "cd67f8606347b5ad5e31556c3a4b20f496f8d8f3658678f9441822e2ec346eab",
+  "discoveryLockSha256": null,
+  "naturalDesignSha256": "58ae2a26d858f405ec3e3c410b1bdba1bcf559eac407f0d91e896e81bd50fd37",
+  "preparedSha256": "52d29fca92c57bbc447249c387d7deba6fa975472f9e6789d0d60538e5bb3939",
+  "qualified": [
+    "n1"
+  ],
+  "rule": {
+    "accuracy": 0.85,
+    "assignment": 0.75,
+    "complete_n3": 0.5,
+    "cross_format": "separate descriptive analysis",
+    "minimum_rows_per_family_format": "one complete query factorial",
+    "order": [
+      "n3",
+      "n2_four",
+      "n2_three",
+      "n1"
+    ],
+    "primary_formats": [
+      "day_first",
+      "month_first"
+    ],
+    "primary_mode": "single native token in all three models with exact prefix",
+    "query_switch": 0.75,
+    "reorder": 0.75,
+    "shortcut_ci_lower": "strictly positive paired family bootstrap, 95%",
+    "stratum": 0.7,
+    "tie_credit": "1/number tied"
+  },
+  "screens": [
+    "7b629f77b169dcba050cc01889379b314ab2cc732c0ac9233d7d7008a1cce1d2",
+    "68bfdefbe3cf6dfe7f913be0904c1f161a98c4c8a84766d6cc45856cd49e833c",
+    "66f061ab612570cc56c907bfa86cd2711d94ca909b117a07addfada6c4629e7a"
+  ],
+  "selected": "n1",
+  "source": {
+    "created_utc": "2026-11-30T07:12:02.873847+00:00",
+    "cuda": "12.8",
+    "git_sha": "f83cbfcfb4b4068c471fd7f10b60db142e15a20d",
+    "git_tracked_changes": false,
+    "hostname": "login9.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "sourceSha256": "4dffddc5845718a0e13505d66f618fce640e0736f838290329caf81c5cdf1d70",
+  "split": "discovery"
+}
