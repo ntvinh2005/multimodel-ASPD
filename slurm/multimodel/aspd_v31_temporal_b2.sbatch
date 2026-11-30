@@ -21,4 +21,5 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 exec ../../.venv/bin/python -u -m aspd.multimodel.cli.profile_temporal_b2 run \
   --config configs/multimodel/aspd_v3/temporal_experiment_b_v2.yaml \
-  --prepared "$PREPARED" --background "$BACKGROUND" --output "$OUTPUT" --causal
+  --prepared "$PREPARED" --background "$BACKGROUND" --output "$OUTPUT" --causal \
+  --split "${SPLIT:-discovery}"

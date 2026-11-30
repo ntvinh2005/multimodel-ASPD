@@ -50,3 +50,58 @@ def test_b2_never_forces_inactive_preferred_candidate():
         for i, _, feature, stratum in selected
         if feature == 27
     )
+
+
+def test_b2_heldout_nomination_and_population_are_frozen_independently_of_gates():
+    from aspd.multimodel.v3.temporal_b2_causal import FROZEN
+
+    rows = list(cohort(24, "heldout"))
+    support = np.zeros((len(rows), 1384), dtype=bool)
+    cases = declared_cases(rows, support, FROZEN, frozen=True)
+    preferred = [(ix, feature) for ix, _, feature, role in cases if role == "preferred"]
+    counts = Counter((rows[i]["form"], feature, rows[i]["label"]) for i, feature in preferred)
+    assert len(rows) == 960
+    assert counts == {
+        (form, feature, month): n
+        for form in ("written", "iso")
+        for feature, month, n in ((50, 1, 12), (50, 2, 12), (1383, 4, 24))
+    }
+    assert all(rows[i]["split"] == "heldout" for i, _, _, _ in cases)
+
+
+def test_b2_frozen_rejects_unresolved_learned_contrasts_and_missing_support():
+    import copy
+
+    from aspd.multimodel.v3.temporal_b2_causal import qualify
+
+    arms = {
+        name: {"message_fraction": value, "mlp_fraction": value, "message_l2": 1, "mlp_l2": 1}
+        for name, value in [("identity", 0), ("remove", 0.4), ("learned", 0.1), ("random", 0.1)]
+    }
+    rows = [
+        dict(
+            group=f"family-{i}",
+            feature=50,
+            form="written",
+            stratum="preferred",
+            active=True,
+            learned_peer=7417,
+            arms=arms,
+            floor=0.00001,
+            mlp_floor=0.00001,
+            control_contrast_l2={
+                "learned": {"message": 1, "mlp": 1},
+                "random": {"message": 1, "mlp": 1},
+            },
+        )
+        for i in range(24)
+    ]
+    assert qualify(rows)["50/written"]["qualifies"]
+    uncertain = copy.deepcopy(rows)
+    for item in uncertain[:3]:
+        item["control_contrast_l2"] = {
+            "learned": {"message": 1, "mlp": 0},
+            "random": {"message": 1, "mlp": 1},
+        }
+    assert not qualify(uncertain)["50/written"]["qualifies"]
+    assert not qualify(rows[:11])["50/written"]["qualifies"]

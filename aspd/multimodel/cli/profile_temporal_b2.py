@@ -66,11 +66,23 @@ TEMPLATE = (
 )
 
 
-def cohort(families):
+HOLDOUT_FORMS = ("written", "written_code", "iso", "iso_code", "day_number")
+HOLDOUT_MONTHS = (1, 2, 3, 4, 5, 9, 10, 11)
+HOLDOUT_PREFIXES = (
+    "The registry gives the date: ",
+    "The receipt prints the date as ",
+    "A clerk transcribes the date: ",
+    "A branch office lists the date as ",
+    "The reader sees the date: ",
+    "The agency reports the date as ",
+)
+
+
+def cohort(families, split="discovery"):
     for i in range(families):
-        group = f"b2/discovery/{i:02d}"
-        year, day = 2475 + 3 * i, 17 + i
-        for month in range(1, 13):
+        group = f"b2/{split}/{i:02d}"
+        year, day = (2475 + 3 * i, 17 + i) if split == "discovery" else (2555 + 3 * i, 5 + i)
+        for month in range(1, 13) if split == "discovery" else HOLDOUT_MONTHS:
             name, digit = calendar.month_name[month], f"{month:02d}"
             iso = f"{year:04d}-{digit}-{day:02d}"
             alternate = 9 if month != 9 else 4
@@ -95,10 +107,16 @@ def cohort(families):
                     if form == "ranked_label"
                     else TEXT[form].replace("Annotated form", TEMPLATE[i % len(TEMPLATE)])
                 )
+                if split == "heldout":
+                    if form not in HOLDOUT_FORMS:
+                        continue
+                    prefix = HOLDOUT_PREFIXES[i % len(HOLDOUT_PREFIXES)]
+                    if form.endswith("_code"):
+                        prefix = prefix.replace("date", "code")
                 # Match the native token and shape at the ending anchor whenever possible.
                 rec = family_record(
                     group,
-                    "discovery",
+                    split,
                     marked,
                     fmt,
                     month,
@@ -114,7 +132,9 @@ def cohort(families):
                     role=form,
                     form=form,
                     rank=ordered.index(name) + 1 if form == "ranked_label" else None,
-                    pool_group=f"{group}/half-{((month - 1 + 5 * i) % 12) // 6}",
+                    pool_group=f"{group}/half-{((month - 1 + 5 * i) % 12) // 6}"
+                    if split == "discovery"
+                    else group,
                 )
                 yield rec
 
@@ -136,11 +156,17 @@ def profiles_input(rows, pad, device):
 
 def prepare(args, reference):
     registry, tokenizers = load_tokenizer_contract(reference)
-    rows = [encode(r, tokenizers, dataset=DATASET) for r in cohort(args.families)]
+    if args.split == "heldout" and args.families != 24:
+        raise ValueError("B2 confirmation requires the frozen 24-family design")
+    from aspd.multimodel.v3.temporal_b2_causal import freeze_manifest
+
+    rows = [encode(r, tokenizers, dataset=DATASET) for r in cohort(args.families, args.split)]
     budget = reference["batch_topk"]["task_anchor_budget_per_pool"]
     pools = len(pack(rows, tokenizers, budget, DATASET, "pool_group"))
     if pools > 24:
-        raise ValueError(f"B2 needs {pools} discovery background pools, above cached 24")
+        raise ValueError(
+            f"B2 needs {pools} discovery background pools, above the 24-pool stage budget"
+        )
     lookup = {(r["group"], r["form"], r["label"]): r for r in rows}
     counts = Counter()
     for row in rows:
@@ -163,7 +189,8 @@ def prepare(args, reference):
             "checkpointSha256": reference["checkpoint_manifest_sha256"],
             "models": {k: registry[k].revision for k in registry},
             "tokenizer_revisions": {k: registry[k].tokenizer_revision for k in registry},
-            "split": "discovery",
+            "split": args.split,
+            "frozen_plan": freeze_manifest() if args.split == "heldout" else None,
             "families": args.families,
             "rows": len(rows),
             "pools": pools,
@@ -325,16 +352,47 @@ def analyze_main(rows, gates, scores, raw, signed):
     return {"forms": forms, "exact_surface_date_minus_code_ungated": matched}
 
 
+def confirmation_coverage(rows, gate, raw, signed):
+    """Population and exact-code controls remain distinct from active causal qualification."""
+    by_key = {(r["group"], r["form"], r["label"]): i for i, r in enumerate(rows)}
+    summaries = {}
+    for feature in (27, 50, 1383):
+        for form in HOLDOUT_FORMS:
+            for month in HOLDOUT_MONTHS:
+                indexes = [i for (g, f, m), i in by_key.items() if f == form and m == month]
+                cell = {
+                    "support": int(gate[indexes, feature].sum()),
+                    "total": len(indexes),
+                    "ungated": paired_ci(raw[indexes, feature]),
+                    "signed_normalized": paired_ci(signed[indexes, feature]),
+                }
+                if form in ("written", "iso"):
+                    delta = [
+                        raw[i, feature]
+                        - raw[by_key[rows[i]["group"], f"{form}_code", month], feature]
+                        for i in indexes
+                    ]
+                    cell["matched_ungated_date_minus_code"] = paired_ci(delta)
+                summaries[f"{feature}/{form}/{month:02d}"] = cell
+    return {"all_natural_support_and_contributions": summaries}
+
+
 def run(args, reference):
     started = time.monotonic()
     torch.backends.cuda.matmul.allow_tf32 = False
     meta, prep = sealed(args.prepared)
+    from aspd.multimodel.v3.temporal_b2_causal import FROZEN, causal_followup, freeze_manifest
+
+    heldout = args.split == "heldout"
     if (
         meta["dataset"] != DATASET
         or meta["checkpointSha256"] != reference["checkpoint_manifest_sha256"]
-        or meta["split"] != "discovery"
+        or meta["split"] != args.split
+        or (heldout and (meta["families"] != 24 or meta["frozen_plan"] != freeze_manifest()))
     ):
-        raise ValueError("B2 preparation differs from the specified discovery checkpoint")
+        raise ValueError(
+            "B2 preparation differs from the specified split, checkpoint or frozen design"
+        )
     rows = list(jsonl(args.prepared / "cohort.jsonl"))
     _, tokenizer = load_tokenizer_contract(reference)
     args.output.mkdir()
@@ -344,13 +402,24 @@ def run(args, reference):
         backend_options(reference), work_dir=args.output / "stream_state"
     )
     support, bg = encode_support(
-        backend, rows, meta, tokenizer, args.background, 512, DATASET, "pool_group"
+        backend,
+        rows,
+        meta,
+        tokenizer,
+        args.background,
+        532 if heldout else 512,
+        DATASET,
+        "pool_group",
     )
     model = backend.source_model("gemma")
     model.float().config._attn_implementation = "eager"
     factors = backend.factors("gemma")
     importance, reps = _load_references(Path(reference["components"]["reference_posthoc_root"]))
-    selection, specs = matrix_candidates(backend, importance, reps, support)
+    if heldout:
+        selection = {DOWN: list(range(8192))}
+        specs = {s.matrix: s for s in backend.hook_specs("gemma") if s.matrix == DOWN}
+    else:
+        selection, specs = matrix_candidates(backend, importance, reps, support)
     layers = list(selection)
     device = backend.device
     pad = tokenizer["gemma"].pad_token_id
@@ -387,9 +456,14 @@ def run(args, reference):
             gates[i, gate] = True
             scores[i, gate] = score
     signed = raw * artifact_specs[DOWN][1].cpu().numpy()[None] * gates
-    ranking = rank_complements(gates, signed, rows, importance[DOWN].beta)
-    main = analyze_main(rows, gates, scores, raw, signed)
-    main["L14_down_complementary_nominations"] = ranking
+    if heldout:
+        ranking = FROZEN
+        main = confirmation_coverage(rows, gates, raw, signed)
+        main["frozen_plan"] = freeze_manifest()
+    else:
+        ranking = rank_complements(gates, signed, rows, importance[DOWN].beta)
+        main = analyze_main(rows, gates, scores, raw, signed)
+        main["L14_down_complementary_nominations"] = ranking
     main["selected_matrix_features"] = {j.key: picked for j, picked in selection.items()}
     main["solo_batch_projection_max_abs"] = errors
     main["natural_background_fire_count"] = int(importance.gate_fire_counts("mid")[27])
@@ -421,8 +495,6 @@ def run(args, reference):
     if args.causal:
         for i, row in enumerate(rows):
             row["down_projection_all"] = raw[i]
-        from aspd.multimodel.v3.temporal_b2_causal import causal_followup
-
         causal_followup(
             model,
             factors,
@@ -432,6 +504,7 @@ def run(args, reference):
             output=args.output,
             device=device,
             importance=importance,
+            frozen=heldout,
         )
     files = ["native_projections.npz", "down_support.npz", "profiles.jsonl", "summary.json"]
     if args.causal:
@@ -446,7 +519,7 @@ def run(args, reference):
             "families": meta["families"],
             "cases": len(rows),
             "backend": backend.provenance(),
-            "split": "discovery",
+            "split": args.split,
             "seconds": time.monotonic() - started,
             "gpu_reserved_bytes": torch.cuda.max_memory_reserved(),
             "rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
@@ -464,6 +537,7 @@ def main():
     p.add_argument("--background", type=Path)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--families", type=int, default=10)
+    p.add_argument("--split", choices=("discovery", "heldout"), default="discovery")
     p.add_argument("--causal", action="store_true")
     args = p.parse_args()
     _, reference = read_contract(args.config)

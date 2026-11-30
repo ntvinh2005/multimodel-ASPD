@@ -1,4 +1,4 @@
-"""Bounded discovery-only test of specialized Gemma L14 Down writes."""
+"""Bounded discovery and independent testing of specialized Gemma L14 Down writes."""
 
 import hashlib
 import time
@@ -18,8 +18,47 @@ from aspd.multimodel.v3.temporal_receiver_paths import replay_receiver_layer
 
 DOWN = MatrixId("gemma", 14, "mlp_down")
 
+# Selected from the discovery cohort before measuring any fresh examples.
+FROZEN = (
+    {
+        "feature": 50,
+        "joint_preferred_months_without_27": [1, 2],
+        "nonpreferred_months": [3, 5, 9, 10],
+    },
+    {
+        "feature": 1383,
+        "joint_preferred_months_without_27": [4],
+        "nonpreferred_months": [1, 2, 5, 9, 10],
+    },
+)
+FROZEN_PEERS = {
+    (50, "written", 1): (7417,),
+    (50, "written", 2): (7417,),
+    (50, "iso", 1): (4259,),
+    (50, "iso", 2): (7983, 1657),
+    (1383, "written", 4): (7417, 1117),
+    (1383, "iso", 4): (1657,),
+}
+MIN_FAMILIES = 12
+FLOOR_MULTIPLIER = 10
+MIN_RESOLVED_FRACTION = 0.90
 
-def declared_cases(rows, gate, ranking, maximum=2):
+
+def freeze_manifest():
+    return {
+        "candidates": list(FROZEN),
+        "preferred_peers": {"/".join(map(str, key)): list(v) for key, v in FROZEN_PEERS.items()},
+        "minimum_matched_families_each_candidate_format": MIN_FAMILIES,
+        "minimum_positive_control_contrasts": 6,
+        "minimum_resolved_fraction": MIN_RESOLVED_FRACTION,
+        "floor_multiplier": FLOOR_MULTIPLIER,
+        "predefined_target": "remove rank-one write; signed change toward clean next-month donor",
+        "precision": "removal and paired removal-minus-control vectors at both recipient levels",
+        "restoration": "restore clean L22 source-span V in the native fixed-routing receiver",
+    }
+
+
+def declared_cases(rows, gate, ranking, maximum=2, *, frozen=False):
     """Select preferred/nonpreferred coverage without reading any intervention outcomes."""
     candidates = ranking[:maximum]
     lookup = defaultdict(dict)
@@ -28,7 +67,7 @@ def declared_cases(rows, gate, ranking, maximum=2):
             lookup[row["group"], row["form"]][row["label"]] = i
     result = []
     for (family, _form), idx in sorted(lookup.items()):
-        for candidate in [{"feature": 27}, *candidates]:
+        for candidate in candidates if frozen else [{"feature": 27}, *candidates]:
             feature = candidate["feature"]
             flags = []
             if feature == 27:
@@ -42,7 +81,9 @@ def declared_cases(rows, gate, ranking, maximum=2):
                     (False, candidate["nonpreferred_months"]),
                 ]
             for prefer, months in flags:
-                available = [m for m in months if not prefer or gate[idx[m], feature]]
+                available = [m for m in months if m in idx and 1 + m % 12 in idx]
+                if prefer and not frozen:
+                    available = [m for m in available if gate[idx[m], feature]]
                 if not available:
                     continue
                 # Rotate the selected represented month across the family index.
@@ -55,12 +96,14 @@ def declared_cases(rows, gate, ranking, maximum=2):
     return result
 
 
-def causal_followup(model, factors, rows, *, gate, ranking, output, device, importance):
+def causal_followup(
+    model, factors, rows, *, gate, ranking, output, device, importance, frozen=False
+):
     start = time.monotonic()
     unit = SimpleNamespace(forward_model=model, text_backbone=model.model, key="gemma")
     u, v = factors[DOWN]
     others = [r["feature"] for r in ranking[:2]]
-    cases = declared_cases(rows, gate, ranking)
+    cases = declared_cases(rows, gate, ranking, frozen=frozen)
     capture_cache = {}
     completed = []
     eligible = np.asarray(importance[DOWN].beta) > 0.07
@@ -83,7 +126,11 @@ def causal_followup(model, factors, rows, *, gate, ranking, output, device, impo
             if gate[i, feature]
             else torch.zeros_like(u[feature])
         )
-        nz = [j for j in np.flatnonzero(gate[i] & eligible) if j not in {27, *others}]
+        if frozen and stratum == "preferred":
+            peer_ids = FROZEN_PEERS[feature, row["form"], row["label"]]
+        else:
+            peer_ids = np.flatnonzero(gate[i] & eligible)
+        nz = [j for j in peer_ids if gate[i, j] and eligible[j] and j not in {27, *others}]
         size = float(target.norm())
         peer = None
         if nz and size:
@@ -128,7 +175,16 @@ def causal_followup(model, factors, rows, *, gate, ranking, output, device, impo
             "joint_restore_target",
         )
         trace = trace_month_corridor(model, raw, 22, 1, edits)
-        messages = (trace["value"] - trace["value"][0]).transpose(1, 2) @ base["mass"]
+        value = trace["value"]
+        if frozen:
+            # Clone the intervened row, then replace the complete measured source-span
+            # V values at the declared fixed-routing receiver with their clean values.
+            restore = value[1].clone()
+            restore[:] = value[0]
+            value = torch.cat((value, restore[None]))
+            edits = torch.cat((edits, target[None]))
+            names += ("restore_late_v",)
+        messages = (value - value[0]).transpose(1, 2) @ base["mass"]
         recv = replay_receiver_layer(
             unit,
             raw["ids"],
@@ -147,6 +203,9 @@ def causal_followup(model, factors, rows, *, gate, ranking, output, device, impo
         )
         if torch.count_nonzero(messages[0]) or torch.count_nonzero(mlp[0]):
             raise ValueError("B2 no-op parity failed")
+        mlp_floor = float((recv["mlp_write_before"][0].cpu() - base["mlp_write"]).norm())
+        if frozen and (torch.count_nonzero(messages[-1]) or torch.count_nonzero(mlp[-1])):
+            raise ValueError("B2 late clean V restoration failed")
         x = (
             foil["message"] * (base["mass"].sum() / foil["mass"].sum().clamp_min(1e-12))
             - base["message"]
@@ -166,11 +225,20 @@ def causal_followup(model, factors, rows, *, gate, ranking, output, device, impo
             "source_token": raw["source"][-1],
             "query_token": raw["positions"]["query"],
             "floor": floor,
+            "mlp_floor": mlp_floor,
+            "control_contrast_l2": {
+                name: {
+                    "message": float((messages[1] - messages[j]).norm()),
+                    "mlp": float((mlp[1] - mlp[j]).norm()),
+                }
+                for j, name in [(2, "learned"), (3, "random")]
+            },
             "arms": {
                 name: {
                     "message_fraction": fraction(messages[t], x),
                     "mlp_fraction": fraction(mlp[t], y),
                     "message_l2": float(messages[t].norm()),
+                    "mlp_l2": float(mlp[t].norm()),
                     "source_write_l2": float(edits[t].norm()),
                 }
                 for t, name in enumerate(names)
@@ -209,6 +277,10 @@ def causal_followup(model, factors, rows, *, gate, ranking, output, device, impo
                     by_family[grp].append(x)
                 value[f"{field}/{label}"] = paired_ci([sum(r) / len(r) for r in by_family.values()])
         summaries["/".join(map(str, cell))] = {"cases": len(xs), **value}
+    if frozen:
+        qualification = qualify(completed)
+    else:
+        qualification = None
     _write_jsonl(output / "causal.jsonl", completed)
     write_json(
         output / "causal_summary.json",
@@ -217,5 +289,60 @@ def causal_followup(model, factors, rows, *, gate, ranking, output, device, impo
             "measured": len(completed),
             "seconds": time.monotonic() - start,
             "results": summaries,
+            "frozen_confirmation": qualification,
         },
     )
+
+
+def qualify(rows):
+    """Require matched preferred-family confidence intervals and measured precision."""
+    results = {}
+    for feature in (50, 1383):
+        for form in ("written", "iso"):
+            cases = [
+                r
+                for r in rows
+                if r["feature"] == feature and r["form"] == form and r["stratum"] == "preferred"
+            ]
+            matched = [
+                r
+                for r in cases
+                if r["active"]
+                and r["learned_peer"] is not None
+                and all(
+                    r["arms"][a][f] is not None
+                    for a in ("remove", "learned", "random")
+                    for f in ("message_fraction", "mlp_fraction")
+                )
+            ]
+            signed = {}
+            resolved = {}
+            for level, floor_key in (("message", "floor"), ("mlp", "mlp_floor")):
+                for comparator in ("identity", "learned", "random"):
+                    by_family = defaultdict(list)
+                    family_resolved = defaultdict(list)
+                    field = f"{level}_fraction"
+                    for r in matched:
+                        v = r["arms"]["remove"][field] - r["arms"][comparator][field]
+                        by_family[r["group"]].append(v)
+                        norm = (
+                            r["arms"]["remove"][f"{level}_l2"]
+                            if comparator == "identity"
+                            else r["control_contrast_l2"][comparator][level]
+                        )
+                        family_resolved[r["group"]].append(norm > FLOOR_MULTIPLIER * r[floor_key])
+                    key = f"{level}/{comparator}"
+                    signed[key] = paired_ci([sum(v) / len(v) for v in by_family.values()])
+                    resolved[key] = sum(all(v) for v in family_resolved.values())
+            n = len({r["group"] for r in matched})
+            results[f"{feature}/{form}"] = {
+                "planned_families": len({r["group"] for r in cases}),
+                "active_families": len({r["group"] for r in cases if r["active"]}),
+                "matched_families": n,
+                "signed_fraction_ci": signed,
+                "resolved_families": resolved,
+                "qualifies": n >= MIN_FAMILIES
+                and all(r["ci95"] is not None and r["ci95"][0] > 0 for r in signed.values())
+                and all(k >= MIN_RESOLVED_FRACTION * n for k in resolved.values()),
+            }
+    return results
