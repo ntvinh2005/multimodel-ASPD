@@ -1,0 +1,33 @@
+schema_version: 1
+experiment_id: open-ended-discovery-v1
+reference_contract: configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml
+reference_contract_sha256: ffb7465dc4225a0af966d5c3f29c95746be117954d55de463857203e96258d77
+checkpoint_step: 61036
+seed: 920361
+batch_size: 4
+task_anchor_budget: 1536
+pool_anchors: 2048
+canary_samples: 256
+canary_ablations_per_model: 32
+# Validation profiles may only run after an independent numerical canary passes.
+canary:
+  min_same_sign: 0.80
+  min_spearman: 0.70
+  min_resolved_fraction: 0.75
+  min_native_context_coverage: 0.55
+  slope_epsilon: 0.125
+  floor_multiplier: 10
+# CPU clustering uses discovery for all fitting, development for selection/evaluation.
+clustering:
+  ranks: [8, 16, 24]
+  iterations: 35
+  repeats: 3
+  text_embedding: discovery_tfidf_truncated_svd
+  text_dimensions: 96
+  model_view_weight: equal_unit_norm
+  feature_columns_per_view: 4096
+  nmf_l1: 0.02
+  private_weight: 1.0
+  association_quantile: 0.90
+
+projection_precision: widened-float32

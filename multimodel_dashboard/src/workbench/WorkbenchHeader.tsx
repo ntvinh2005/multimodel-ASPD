@@ -1,7 +1,7 @@
 import { CircuitLibraryButton } from "./CircuitLibrary";
 import { ResearchNotesLibrary } from "./ResearchNotes";
 
-export type CircuitView = "natural" | "induction" | "negation";
+export type CircuitView = "natural" | "induction" | "negation" | "open-ended";
 
 export default function WorkbenchHeader({ title, view, onChangeView, checkpoint, onOpenCandidate }: {
   title: string;
@@ -19,6 +19,7 @@ export default function WorkbenchHeader({ title, view, onChangeView, checkpoint,
           <option value="natural">Natural Validation</option>
           <option value="induction">Induction</option>
           <option value="negation">Negation</option>
+          <option value="open-ended">Open-ended Discovery</option>
         </select>
       </label>
       <ResearchNotesLibrary buttonLabel="Notes library" onOpenCandidate={onOpenCandidate} />

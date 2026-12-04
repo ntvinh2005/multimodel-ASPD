@@ -1,0 +1,54 @@
+body:has(.uw-shell--open-ended) { min-width: 0; }
+.oed { color-scheme: light; color: #000; background: #fff; max-width: 1560px; margin: 0 auto; padding: 1.1rem 1.5rem 2rem; }
+.oed h2, .oed h3, .oed h4 { color: #000; margin: 0 0 .6rem; }
+.oed p { margin: .4rem 0 .8rem; }
+.oed button, .oed select, .oed option, .oed input, .oed textarea {
+  color: #000; background: #fff; border: 1px solid #c7c9ce; border-radius: .3rem; font: inherit;
+}
+.oed button, .oed input, .oed select, .oed textarea { padding: .37rem .48rem; }
+.oed :is(button,select,input,textarea):focus-visible { outline: 2px solid #245999; outline-offset: 2px; }
+.oed button { cursor: pointer; }
+.oed button[aria-pressed="true"] { border-color: #000; box-shadow: inset 0 0 0 1px #000; }
+.oed label { min-width: 0; display: grid; gap: .27rem; margin: .5rem 0; font-size: .88rem; }
+.oed-grid { display: grid; grid-template-columns: minmax(14rem, 21rem) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1.15rem; }
+.oed-catalog, .oed-panel { padding: 1rem; border: 1px solid #d7d9de; border-radius: .52rem; min-width: 0; }
+.oed :is(select, input, textarea) { min-width: 0; max-width: 100%; }
+.oed-catalog select { width: 100%; }
+.oed-detail { overflow-wrap: anywhere; min-width: 0; display: grid; gap: .8rem; }
+.oed-patterns, .oed-context-options { display: grid; gap: .35rem; max-height: 28rem; overflow: auto; padding: 2px; }
+.oed-patterns button, .oed-context-options button { text-align: left; }
+.oed-patterns button span { display: block; margin-top: .2rem; font-size: .81rem; }
+.oed-metrics { display: flex; flex-wrap: wrap; gap: .72rem 1.5rem; margin: .8rem 0; }
+.oed-metrics strong, .oed-metrics span { display: block; }
+.oed-metrics strong { font-size: 1.16rem; }
+.oed-metrics span, .oed-caption, .oed small { color: #353840; font-size: .82rem; }
+.oed-pair, .oed-models { display: grid; gap: .7rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.oed-models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.oed-models > div { padding: .65rem; border: 1px solid #d7d9de; border-radius: .35rem; }
+.oed-models p { font-size: .79rem; }
+.oed-plot { display: block; min-height: 12rem; width: 100%; margin: .2rem 0; background: #fff; }
+.oed-plot text { fill: #000; font-size: 10px; }
+.oed-plot circle { fill: #959da8; opacity: .42; cursor: pointer; }
+.oed-plot [data-kind="member"] { fill: #346da4; opacity: .8; }
+.oed-plot [data-kind="selected"] { fill: #fff; stroke: #000; stroke-width: 2; opacity: 1; }
+.oed-component { display: flex; justify-content: space-between; gap: .4rem; width: 100%; margin-top: .2rem; overflow-wrap: anywhere; font-size: .8rem !important; }
+.oed-overlap button { margin: 0 .3rem .35rem 0; }
+.oed-text { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid #adb5bf; padding-left: .65rem; }
+.oed-tools { display: flex; gap: 1rem; flex-wrap: wrap; }
+.oed-heatmap { display: flex; gap: .25rem; flex-wrap: wrap; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+.oed-heatmap [data-state="missing"] { background: repeating-linear-gradient(135deg, #fff, #fff 4px, #eceef1 4px, #eceef1 6px); }
+.oed-heatmap [data-state="inactive"] { border-style: dashed; }
+.oed-heatmap [data-state="zero"] { border-color: #595f68; }
+.oed-notes textarea { width: 100%; min-height: 4rem; resize: vertical; }
+.oed-notes label:has([type="checkbox"]) { display: flex; align-items: center; }
+@media (max-width: 930px) {
+  .oed-grid, .oed-pair, .oed-models { grid-template-columns: minmax(0, 1fr); }
+  .oed { padding: .8rem; }
+}
+
+@media (max-width: 560px) {
+  .uw-shell--open-ended { padding: 12px; }
+  .uw-shell--open-ended .uw-header { flex-wrap: wrap; align-items: flex-start; }
+  .uw-shell--open-ended .uw-header-actions { min-width: 0; max-width: 100%; }
+  .oed-heatmap button { max-width: 100%; overflow-wrap: anywhere; }
+}
