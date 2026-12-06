@@ -142,6 +142,10 @@ def summarize_bank(run, meta, manifest, site, spec, interpretability_rows):
             flat = 0
             targets = list(baseline)
             for arm, result in enumerate(bank["arms"]):
+                if "effective_dictionary_size" in result:
+                    result["observed_active_features_in_pool"] = result.pop(
+                        "effective_dictionary_size"
+                    )
                 kind = result["protocol"]
                 label = (result["model"], result["layer"])
                 if kind != "zero":
@@ -202,7 +206,7 @@ def summarize_bank(run, meta, manifest, site, spec, interpretability_rows):
         by_doc, active, floors, repeats=spec["bootstrap_replicates"], seed=spec["seed"]
     )
     pooled_firing = sensitivity_from_sums(extra["fires"], np.asarray(anchor_count))
-    effective = (extra["fires"] > 0).sum(axis=1)
+    observed_across_pools = (extra["fires"] > 0).sum(axis=1)
     n_doc = len(documents)
     rng = np.random.default_rng(spec["seed"])
     weights = rng.multinomial(n_doc, np.full(n_doc, 1 / n_doc), size=spec["bootstrap_replicates"])
@@ -249,7 +253,7 @@ def summarize_bank(run, meta, manifest, site, spec, interpretability_rows):
                 "mask": label,
                 "count": sum(r["dominant"] == label for r in gate_rows),
                 "sensitivityMass": scalar(np.nansum(primary[i])),
-                "effectiveDictionary": int(effective[i]),
+                "observedActiveFeaturesAcrossPools": int(observed_across_pools[i]),
             }
             for i, label in enumerate(conditions)
         ],

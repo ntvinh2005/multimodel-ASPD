@@ -20,3 +20,7 @@
 .lfc blockquote { margin: .4rem 0; padding: .5rem; background: #fff; border-left: 3px solid #286778; overflow-wrap: anywhere; white-space: pre-wrap; }
 .lfc mark { color: #000; background: #f1dac3; }
 @media (max-width: 1000px) { .lfc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.lfc-stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: .65rem; }
+.lfc-stage-grid .lfc-card { margin-block: .4rem; }
+.lfc-stage-grid .lfc-bars { height: 64px; }
+.lfc caption { text-align: left; margin-block: .45rem; }

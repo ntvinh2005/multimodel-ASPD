@@ -139,7 +139,7 @@ def score_summary(
         "deactivated": int((first & ~second).sum()),
         "retained_strictly_above_clean_threshold": int((first & above).sum()),
         "clean_active_tied_at_clean_threshold": int((first & equal).sum()),
-        "effective_dictionary_size": int(second.any(dim=0).sum()),
+        "observed_active_features_in_pool": int(second.any(dim=0).sum()),
         "anchors": context_size,
     }
     arrays = {

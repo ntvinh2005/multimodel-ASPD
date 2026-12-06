@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import a1SummaryUrl from "../../../docs/multimodel/results/aspd_v31_layer_functional_coherence_a1_assets/summary.json?url";
+import a1PreUrl from "../../../docs/multimodel/results/aspd_v31_layer_functional_coherence_a1_assets/pre-gates.json.gz?url";
+import a1MidUrl from "../../../docs/multimodel/results/aspd_v31_layer_functional_coherence_a1_assets/mid-gates.json.gz?url";
 import "./layerFunctionalCoherence.css";
 
 type Bank = "pre" | "mid";
@@ -38,39 +41,43 @@ const percent = (value: number | null) => value === null ? "Unavailable" : `${(v
 const conditionLabel = ([model, layer]: Condition) => `${label[model]} L${layer}`;
 const assetRoot = `${import.meta.env.BASE_URL}layer-coherence/`;
 
-function useMeasured<T>(path?: string) {
+function useMeasured<T>(path?: string, gzip = false) {
   const [state, setState] = useState<{ path: string; data?: T; unavailable?: boolean }>();
   useEffect(() => {
     if (!path) return;
     const controller = new AbortController();
-    fetch(assetRoot + path, { signal: controller.signal })
+    fetch(path, { signal: controller.signal })
       .then(async response => {
         if (!response.ok) throw new Error("Unavailable");
+        if (gzip && response.body && !response.headers.get("content-encoding")) {
+          return await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).json() as T;
+        }
         return await response.json() as T;
       })
       .then(data => setState({ path, data }))
       .catch(() => { if (!controller.signal.aborted) setState({ path, unavailable: true }); });
     return () => controller.abort();
-  }, [path]);
+  }, [path, gzip]);
   return state?.path === path ? state : undefined;
 }
 
 export default function LayerFunctionalCoherence() {
   const [site, setSite] = useState<Bank>("pre");
-  const release = useMeasured<Release>("summary.json");
+  const release = useMeasured<Release>(assetRoot + "summary.json");
   const compatible = release?.data?.schemaVersion === 1 && release.data.measured;
-  const data = useMeasured<BankData>(compatible ? `${site}.json` : undefined);
-  const contexts = useMeasured<Record<number, Example[]>>(data?.data ? `${site}-contexts.json` : undefined);
+  const data = useMeasured<BankData>(compatible ? `${assetRoot}${site}.json` : undefined);
+  const contexts = useMeasured<Record<number, Example[]>>(data?.data ? `${assetRoot}${site}-contexts.json` : undefined);
   return <main className="lfc">
     <header><h2>Layer Functional Coherence</h2><p>Mask one frozen encoder layer input and measure the change in shared-gate sensitivity.</p></header>
+    <div className="lfc-controls" aria-label="Gate bank">
+      {(["pre", "mid"] as const).map(bank => <button type="button" key={bank}
+        aria-pressed={bank === site} onClick={() => setSite(bank)}>{bank.toUpperCase()}</button>)}
+    </div>
+    <StageComparison site={site} />
     {compatible ? <>
       <p>{release.data!.lane === "canary" ? "Numerical canary" : "Pilot"} · {release.data!.poolCount} complete pools</p>
       {release.data!.lane === "canary" && release.data!.canaryQualified === false &&
         <p className="lfc-decision" role="status">The canary failed the cross-precision criterion. The figures below describe these two pools.</p>}
-      <div className="lfc-controls" aria-label="Gate bank">
-        {(["pre", "mid"] as const).map(bank => <button type="button" key={bank}
-          aria-pressed={bank === site} onClick={() => setSite(bank)}>{bank.toUpperCase()}</button>)}
-      </div>
       {data?.data ? <BankView key={site} site={site} data={data.data} contexts={contexts?.data} />
         : <p role="status">{data?.unavailable ? "Measured bank data is unavailable." : "Loading measured bank…"}</p>}
     </> : <p role="status">{release?.unavailable || release?.data
@@ -79,12 +86,19 @@ export default function LayerFunctionalCoherence() {
   </main>;
 }
 
-function Histogram({ values, upper }: {values: (number | null)[]; upper: number}) {
+function histogramBins(values: (number | null)[], upper: number) {
   const bins = Array.from({length: upper - 1}, () => 0);
   for (const x of values) if (x !== null) {
     bins[Math.max(0, Math.min(bins.length - 1, Math.ceil(x) - 2))] += 1;
   }
-  const max = Math.max(1, ...bins);
+  return bins;
+}
+
+function Histogram({ values, upper, maxCount = 1 }: {
+  values: (number | null)[]; upper: number; maxCount?: number;
+}) {
+  const bins = histogramBins(values, upper);
+  const max = Math.max(maxCount, ...bins);
   return <div className="lfc-bars" role="img" aria-label={bins.map((n, i) => `${i+1} to ${i+2}: ${n}`).join(", ")}>
     {bins.map((n, i) => <div key={i} title={`${i+1}–${i+2}: ${n} gates`}>
       <span style={{height: `${n / max * 100}%`}} /><small>{upper <= 8 || [0, 4, 9, 14, 19, 22].includes(i) ? i+2 : ""}</small>
@@ -223,4 +237,119 @@ function GateContexts({rows, intervention, mask}: {rows?: Example[]; interventio
       <tr><th>Binary support</th><td>{context.clean[3] > 0 ? "Active" : "Inactive"}</td>
         <td>{edited ? edited[3] > 0 ? "Active" : "Inactive" : "Unavailable"}</td></tr></tbody></table>
   </div>;
+}
+
+const comparisonStages = [
+  ["raw", "Raw projection logits", "raw logit units"],
+  ["normalized", "Z-score logits", "standardized logit units"],
+  ["relative_code", "Relative sparse code", "fraction of clean code"],
+  ["binary", "Binary gate support", "fraction of clean firings lost"],
+  ["fixed_normalization", "Fixed clean normalization", "standardized logit units"],
+] as const;
+const comparisonPairs = [
+  ["normalized_minus_raw", "Z-score − raw"],
+  ["fixed_minus_raw", "Fixed normalization − raw"],
+  ["normalized_minus_fixed", "Z-score − fixed normalization"],
+] as const;
+type Scope = "global" | Model;
+type Cohort = "observed" | "at_least_20";
+type StageKey = typeof comparisonStages[number][0];
+type PairKey = typeof comparisonPairs[number][0];
+type MetricStage = Distribution & {
+  max_sensitivity: Distribution; observed_no_change: number; positive_at_or_below_floor: number;
+};
+type StageSummary = {
+  population: number; stages: Record<StageKey, MetricStage>;
+  paired: Record<PairKey, {
+    common_gates: number; delta: Distribution; higher: number; lower: number; tied: number;
+  }>;
+};
+type StageRelease = {
+  anchors: number; documents: number; crossPrecisionQualified: boolean;
+  scopes: Scope[];
+  banks: Record<Bank, {
+    scopes: Record<Scope, Record<Cohort, StageSummary>>;
+    unobserved_gates: number;
+    example_anchor_count: number;
+    normalization_and_competition: {
+      full_pool_clean_active_retention: number;
+      fixed_clean_threshold_retention_bounds: [number, number];
+    };
+  }>;
+};
+type StageGates = {
+  firingCounts: number[]; contribution: (number | null)[];
+  coherence: (number | null)[][][]; maxSensitivity: (number | null)[][][];
+};
+
+function StageComparison({site}: {site: Bank}) {
+  const [scope, setScope] = useState<Scope>("global");
+  const [cohort, setCohort] = useState<Cohort>("observed");
+  const [gateQuery, setGateQuery] = useState("");
+  const release = useMeasured<StageRelease>(a1SummaryUrl);
+  const gates = useMeasured<StageGates>(site === "pre" ? a1PreUrl : a1MidUrl, true);
+  const bank = release?.data?.banks[site];
+  const summary = bank?.scopes[scope][cohort];
+  const gateData = gates?.data;
+  const scopeIndex = release?.data?.scopes.indexOf(scope) ?? 0;
+  const upper = scope === "global" ? 24 : 8;
+  const series = useMemo(() => gateData?.coherence[scopeIndex].map(stage =>
+    stage.filter((_, id) => gateData.firingCounts[id] >= (cohort === "at_least_20" ? 20 : 1))
+  ), [gateData, scopeIndex, cohort]);
+  const maxCount = series ? Math.max(1, ...series.flatMap(values => histogramBins(values, upper))) : 1;
+  const gate = /^\d+$/.test(gateQuery) ? Number(gateQuery) : undefined;
+  const found = gate !== undefined && gateData && gate < gateData.firingCounts.length;
+  const retention = bank?.normalization_and_competition;
+  return <section className="lfc-card" aria-label="Experiment A.1 comparison">
+    <h3>Experiment A.1 · Coherence across encoder stages</h3>
+    {bank && summary ? <>
+      <p>{release.data!.anchors.toLocaleString()} aligned anchors · {release.data!.documents} documents · Whole-pool zero masks</p>
+      {release.data!.crossPrecisionQualified === false &&
+        <p className="lfc-decision" role="status">Descriptive BF16 canary. The normalized-logit BF16–FP32 qualification failed.</p>}
+      <div className="lfc-controls">
+        <label>A.1 scope <select value={scope} onChange={e => setScope(e.target.value as Scope)}>
+          <option value="global">All 24 model layers</option>
+          {models.map(model => <option key={model} value={model}>{label[model]}</option>)}
+        </select></label>
+        <label>Clean firing cohort <select value={cohort} onChange={e => setCohort(e.target.value as Cohort)}>
+          <option value="observed">All observed gates</option><option value="at_least_20">At least 20 clean firings</option>
+        </select></label>
+      </div>
+      <p>Lower coherence indicates sensitivity concentrated in fewer layer inputs. Each stage uses the same clean-active anchors for a gate. Histograms share a count scale. The selection contains {summary.population.toLocaleString()} gates. {bank.unobserved_gates.toLocaleString()} dictionary entries never fired in this bank.</p>
+      <div className="lfc-stage-grid">
+        {comparisonStages.map(([key, name, units], i) => {
+          const stage = summary.stages[key];
+          return <div className="lfc-card" key={key}>
+            <h4>{name}</h4>
+            <p>Median {format(stage.median)} · Coherence ≤ 2 {percent(stage.le2)}</p>
+            {series && <Histogram values={series[i]} upper={upper} maxCount={maxCount} />}
+            <p>{stage.resolved.toLocaleString()} ratios · {stage.observed_no_change.toLocaleString()} with zero maximum · {stage.positive_at_or_below_floor.toLocaleString()} positive below or at repeat floor</p>
+            <p>Median maximum sensitivity {format(stage.max_sensitivity.median)} ({units})</p>
+          </div>;
+        })}
+      </div>
+      {gates?.unavailable && <p role="status">Bank-level gate measurements could not be loaded.</p>}
+      <div className="lfc-scroll"><table>
+        <caption>Paired coherence differences · Positive means sensitivity is more spread across layer inputs in the first named stage.</caption>
+        <thead><tr><th>Difference</th><th>Paired gates</th><th>Median difference</th><th>Higher</th><th>Lower</th><th>Tied</th></tr></thead>
+        <tbody>{comparisonPairs.map(([key, name]) => {
+          const row = summary.paired[key];
+          return <tr key={key}><th>{name}</th><td>{row.common_gates.toLocaleString()}</td>
+            <td>{format(row.delta.median)}</td><td>{row.higher.toLocaleString()}</td>
+            <td>{row.lower.toLocaleString()}</td><td>{row.tied.toLocaleString()}</td></tr>;
+        })}</tbody>
+      </table></div>
+      {retention && <p>BatchTopK retained {percent(retention.full_pool_clean_active_retention)} of clean-active entries. Keeping the clean threshold would retain {percent(retention.fixed_clean_threshold_retention_bounds[0])}–{percent(retention.fixed_clean_threshold_retention_bounds[1])}, depending on ties.</p>}
+      <label>Compare a gate ID <input inputMode="numeric" value={gateQuery} onChange={e => setGateQuery(e.target.value)} placeholder="0–8191" /></label>
+      {found ? <div className="lfc-scroll"><table>
+        <caption>{site.toUpperCase()}:{gate} · {gateData.firingCounts[gate].toLocaleString()} clean firings · Mean normalized physical contribution {format(gateData.contribution[gate])}</caption>
+        <thead><tr><th>Stage</th><th>Coherence</th><th>Maximum sensitivity</th><th>Units</th></tr></thead>
+        <tbody>{comparisonStages.map(([key, name, units], i) => <tr key={key}><th>{name}</th>
+          <td>{format(gateData.coherence[scopeIndex][i][gate])}</td>
+          <td>{format(gateData.maxSensitivity[scopeIndex][i][gate])}</td><td>{units}</td>
+        </tr>)}</tbody>
+      </table></div> : gateQuery && <p role="status">{gateData ? "Enter a gate ID from 0 through 8191." : "Gate measurements are unavailable."}</p>}
+      <p>Fixed normalization applies the clean feature-axis mean and scale to the masked raw logits. Exact per-anchor aggregation is available for {bank.example_anchor_count} archived anchors.</p>
+    </> : <p role="status">{release?.unavailable ? "Experiment A.1 data is unavailable." : "Loading Experiment A.1 measurements…"}</p>}
+  </section>;
 }

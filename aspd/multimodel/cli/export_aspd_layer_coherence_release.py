@@ -90,6 +90,10 @@ def run_export(run, review, pilot_pools, accounting, source_lock, documentation,
                     )
                 )
             for entry in bank["arms"]:
+                if "effective_dictionary_size" in entry:
+                    entry["observed_active_features_in_pool"] = entry.pop(
+                        "effective_dictionary_size"
+                    )
                 arm = (archive_id, site, entry["protocol"], entry["model"], entry["layer"])
                 effects.append(
                     (
@@ -109,7 +113,7 @@ def run_export(run, review, pilot_pools, accounting, source_lock, documentation,
                                 "deactivated",
                                 "retained_strictly_above_clean_threshold",
                                 "clean_active_tied_at_clean_threshold",
-                                "effective_dictionary_size",
+                                "observed_active_features_in_pool",
                                 "anchors",
                             )
                         ),
@@ -149,7 +153,7 @@ def run_export(run, review, pilot_pools, accounting, source_lock, documentation,
                 "deactivated",
                 "retained_strictly_above_clean_threshold",
                 "clean_active_tied_at_clean_threshold",
-                "effective_dictionary_size",
+                "observed_active_features_in_pool",
                 "anchors",
             ),
             effects,
