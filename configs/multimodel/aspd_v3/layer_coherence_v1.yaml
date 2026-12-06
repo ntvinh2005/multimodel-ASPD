@@ -1,0 +1,23 @@
+schema_version: 1
+experiment_id: layer-functional-coherence-a-v1
+reference_contract: configs/multimodel/aspd_v3/induction_mechanism_eval_v1.yaml
+reference_contract_sha256: ffb7465dc4225a0af966d5c3f29c95746be117954d55de463857203e96258d77
+checkpoint_step: 61036
+exposures: 500006912
+pools: {calibration: 2, canary: 2, pilot: 32}
+canary_pool_indices: [512, 513]
+calibration_pool_indices: [516, 517]
+mask: zero
+relative_epsilon: 1.0e-8
+resolution_multiplier: 10
+minimum_numeric_floor: 1.0e-7
+canary_precision:
+  minimum_resolved_fraction: 0.75
+  minimum_sign_agreement: 0.80
+low_support_display_count: 20
+mean_replacement_offsets: [0, 7]
+mean_diagnostic_pools: 2
+single_anchor_diagnostic_pools: 2
+inspection_anchors_per_pool: 2
+bootstrap_replicates: 200
+seed: 610361

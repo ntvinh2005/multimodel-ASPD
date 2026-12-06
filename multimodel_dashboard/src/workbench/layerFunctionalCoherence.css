@@ -1,0 +1,22 @@
+.lfc { color: #000; background: #fff; color-scheme: light; max-width: 1450px; margin: auto; padding: 1rem; }
+.lfc :is(h2,h3,h4,p) { margin-block: .4rem .75rem; }
+.lfc-card { border: 1px solid #cad4d7; border-radius: .4rem; padding: .8rem; margin-block: .75rem; min-width: 0; }
+.lfc-decision { border-left: 3px solid #775128; padding: .5rem .65rem; }
+.lfc-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: .8rem; }
+.lfc-controls { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: .55rem; }
+.lfc :is(button,select,input) { color: #000; background: #fff; border: 1px solid #97aeb5; border-radius: .26rem; padding: .28rem .48rem; }
+.lfc button { cursor: pointer; }
+.lfc button[aria-pressed="true"] { outline: 2px solid #275866; outline-offset: -2px; }
+.lfc-scroll { overflow: auto; margin: .35rem 0; }
+.lfc table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.lfc :is(td,th) { border-bottom: 1px solid #e3e8ea; text-align: left; padding: .26rem .3rem; }
+.lfc-heatmap td { text-align: center; min-width: 58px; }
+.lfc-heatmap td :is(button,div) { width: 100%; padding: .3rem; display: block; white-space: nowrap; }
+.lfc-heatmap small { display: block; margin-bottom: .12rem; }
+.lfc-bars { height: 110px; display: flex; gap: .2rem; align-items: stretch; border-bottom: 1px solid #aaa; margin: .6rem 0 1.5rem; }
+.lfc-bars > div { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.lfc-bars span { background: #277886; }
+.lfc-bars small { position: absolute; top: 100%; text-align: center; width: 100%; }
+.lfc blockquote { margin: .4rem 0; padding: .5rem; background: #fff; border-left: 3px solid #286778; overflow-wrap: anywhere; white-space: pre-wrap; }
+.lfc mark { color: #000; background: #f1dac3; }
+@media (max-width: 1000px) { .lfc-grid { grid-template-columns: minmax(0, 1fr); gap: 0; } }

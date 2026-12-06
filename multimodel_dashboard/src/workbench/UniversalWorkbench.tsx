@@ -28,6 +28,7 @@ import "./activationExamples.css";
 
 const SemanticSupernodeDiscovery = lazy(() => import("./SemanticSupernodeDiscovery"));
 const OpenEndedDiscovery = lazy(() => import("./OpenEndedDiscovery"));
+const LayerFunctionalCoherence = lazy(() => import("./LayerFunctionalCoherence"));
 const InductionGateExplorer = lazy(() => import("./InductionGateExplorer"));
 
 const palette = ["#51d6c3", "#f0b45b", "#8ca8ff", "#de7cdf", "#73c982", "#ed7d77", "#55a6d9", "#c49a6c"];
@@ -50,8 +51,10 @@ const naturalViews = [
 ] as const;
 
 function CircuitWorkbench() {
-  const [circuitView, setCircuitView] = useState<CircuitView>(() =>
-    new URLSearchParams(window.location.search).get("view") === "open-ended" ? "open-ended" : "natural");
+  const [circuitView, setCircuitView] = useState<CircuitView>(() => {
+    const view = new URLSearchParams(window.location.search).get("view");
+    return view === "open-ended" || view === "layer-coherence" ? view : "natural";
+  });
   const [gateIds, setGateIds] = useState(defaultGates);
   const [gateQuery, setGateQuery] = useState("");
   const [modelIds, setModelIds] = useState(new Set(data.models.map((model) => model.id)));
@@ -184,6 +187,11 @@ function CircuitWorkbench() {
   function togglePinnedComponent(id: string) { setPinnedComponentIds((old) => old.includes(id) ? old.filter((item) => item !== id) : [...old, id]); }
   function togglePinnedEdge(id: string) { setPinnedEdgeIds((old) => old.includes(id) ? old.filter((item) => item !== id) : [...old, id]); }
 
+  if (circuitView === "layer-coherence") return <div className="uw-shell uw-shell--open-ended">
+    <WorkbenchHeader title="Circuit Workbench" view="layer-coherence" checkpoint={naturalCheckpoint}
+      onChangeView={setCircuitView} onOpenCandidate={openExpandedCandidate} />
+    <Suspense fallback={<p role="status">Loading Layer Functional Coherence…</p>}><LayerFunctionalCoherence /></Suspense>
+  </div>;
   if (circuitView === "open-ended") return <div className="uw-shell uw-shell--open-ended">
     <WorkbenchHeader title="Circuit Workbench" view="open-ended" checkpoint={naturalCheckpoint}
       onChangeView={setCircuitView} onOpenCandidate={openExpandedCandidate} />

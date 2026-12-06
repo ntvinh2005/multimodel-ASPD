@@ -1,7 +1,7 @@
 import { CircuitLibraryButton } from "./CircuitLibrary";
 import { ResearchNotesLibrary } from "./ResearchNotes";
 
-export type CircuitView = "natural" | "induction" | "negation" | "open-ended";
+export type CircuitView = "natural" | "induction" | "negation" | "open-ended" | "layer-coherence";
 
 export default function WorkbenchHeader({ title, view, onChangeView, checkpoint, onOpenCandidate }: {
   title: string;
@@ -20,6 +20,7 @@ export default function WorkbenchHeader({ title, view, onChangeView, checkpoint,
           <option value="induction">Induction</option>
           <option value="negation">Negation</option>
           <option value="open-ended">Open-ended Discovery</option>
+          <option value="layer-coherence">Layer Functional Coherence</option>
         </select>
       </label>
       <ResearchNotesLibrary buttonLabel="Notes library" onOpenCandidate={onOpenCandidate} />
