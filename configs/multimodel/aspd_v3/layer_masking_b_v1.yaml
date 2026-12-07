@@ -1,0 +1,19 @@
+schema_version: 1
+experiment: aspd-v31-layer-masking-b-v1
+base_config: configs/multimodel/aspd_v3/main500m_preparation_v1.yaml
+base_config_sha256: f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be
+probabilities: {B0: 0.0, B1: 0.05}
+optimizer_steps: 12208
+effective_batch_anchors: 8192
+accepted_exposures: 100007936
+milestone_steps: [1221, 3052, 6104, 12208]
+preflight_steps: 4
+output_root: /blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/layer-masking-b-v1
+project_storage_roots:
+  - /blue/thai/share/multimodel-ASPD
+  - /blue/thai/vinhnguyen1/aspd_v3
+  - /orange/thai/vinhnguyen1/aspd_v3
+  - /orange/thai/vinhnguyen1/multimodel-ASPD
+storage_ceiling_bytes: 1000000000000
+checkpoint_size_reference: /blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/deleted_checkpoint_manifests/2026-11-11_storage_cleanup/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step10000_timeoutfix_6cf7d07-step-000013000/manifest.json
+checkpoint_size_reference_sha256: e87e32d62137c879d14f26a321fb0b009e4373a0075a9a67e58256616731549e

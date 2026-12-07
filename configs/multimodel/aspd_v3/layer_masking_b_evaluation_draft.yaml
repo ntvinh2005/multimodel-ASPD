@@ -1,0 +1,22 @@
+schema_version: 1
+status: DRAFT_PENDING_FROZEN_EVALUATION
+primary_checkpoint_step: 12208
+acceptance_unit: matched_run_seed_0
+primary_semantic_endpoint: arm_blinded_heldout_balanced_accuracy
+primary_evaluation_input: clean_unmasked_encoder
+independent_resampling_units:
+  faithfulness: source_document
+  semantics: gate_or_physical_component_with_linked_documents
+  mechanisms: independent_prompt_family
+arms: [B0, B1]
+milestones: [1221, 3052, 6104, 12208]
+heldout_pool_manifest_sha256: null
+canary_pool_manifest_sha256: null
+calibration_pool_manifest_sha256: null
+semantic_sampler_manifest_sha256: null
+judge_qualification_sha256: null
+causal_budget_manifest_sha256: null
+reconstruction_noninferiority_margins: null
+interpretability_minimum_improvement: null
+causal_acceptance_criteria: null
+precision_rules_by_stage: null

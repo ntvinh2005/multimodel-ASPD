@@ -26,6 +26,7 @@ from aspd.multimodel.v3.encoder import (
     pack_cross_model_tokens,
 )
 from aspd.multimodel.v3.gating import V3BatchTopK
+from aspd.multimodel.v3.layer_masking import mask_encoder_inputs
 from aspd.multimodel.v3.objective import (
     auxk_activation_scores,
     auxk_dead_feature_loss,
@@ -342,6 +343,7 @@ class ModelOwnedMain2B(nn.Module):
         *,
         update_statistics: bool = True,
         collect_diagnostics: bool = False,
+        layer_keep: Tensor | None = None,
     ) -> tuple[
         dict[str, Tensor], dict[str, Any], dict[str, SparseSupport], dict[str, SparseSupport]
     ]:
@@ -355,9 +357,17 @@ class ModelOwnedMain2B(nn.Module):
         self.latest_normalized_logits: dict[str, Tensor] = {}
         self.latest_projection_logits: dict[str, Tensor] = {}
         self.latest_gate_diagnostics: dict[str, dict[str, float | int]] = {}
+        layer_keep = (
+            layer_keep.to(batch.valid_anchors.device)
+            if self.training and layer_keep is not None
+            else None
+        )
         for site in SITE_ORDER:
             with torch.profiler.record_function(f"aspd/{site}/local_packing_intra"):
-                local_tokens = self.local_encoders[site](batch.activations[site])
+                activations = batch.activations[site]
+                if layer_keep is not None:
+                    activations = mask_encoder_inputs(activations, layer_keep, batch.valid_anchors)
+                local_tokens = self.local_encoders[site](activations)
             with torch.profiler.record_function(f"aspd/{site}/latent_all_gather"):
                 gathered = _differentiable_all_gather(
                     local_tokens, expected_world_size=len(self.model_order)

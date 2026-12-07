@@ -24,3 +24,4 @@
 .lfc-stage-grid .lfc-card { margin-block: .4rem; }
 .lfc-stage-grid .lfc-bars { height: 64px; }
 .lfc caption { text-align: left; margin-block: .45rem; }
+.lfc-training-plot { display: block; width: 100%; max-width: 900px; margin: .5rem 0; }

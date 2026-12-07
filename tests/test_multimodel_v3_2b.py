@@ -1922,9 +1922,11 @@ def _assert_nested_equal(left, right) -> None:
 
 
 def _distributed_model_owned_worker(
-    rank: int, world_size: int, init_file: str, checkpoint_root: str
+    rank: int, world_size: int, init_file: str, checkpoint_root: str, masking: bool
 ) -> None:
     import torch.distributed as dist
+
+    from aspd.multimodel.v3.layer_masking import sample_layer_keep
 
     os.environ["GLOO_SOCKET_IFNAME"] = "lo"
     dist.init_process_group(
@@ -1943,10 +1945,38 @@ def _distributed_model_owned_worker(
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda _step: 1.0)
     capture = _tiny_capture(registry[key], rank)
 
-    def update() -> None:
+    for site in ("pre", "mid"):
+        model.local_encoders[site].register_forward_pre_hook(
+            lambda _encoder, inputs, site=site: observed_encoder_inputs.update({site: inputs[0]})
+        )
+    clean_capture = {
+        site: tuple(tensor.clone() for tensor in capture.activations[site])
+        for site in ("pre", "mid")
+    }
+    observed_encoder_inputs = {}
+    mask_history = {}
+
+    def update(step: int) -> None:
         optimizer.zero_grad(set_to_none=True)
-        scores, sparse, continuous, binary = model.encode(capture)
+        keep = sample_layer_keep(
+            0.05 if masking else 0.0, seed=0, completed_steps=step,
+            pool_index=0, model_rank=rank, anchor_shape=(1, 2),
+        )
+        if keep is not None:
+            if step in mask_history:
+                assert torch.equal(keep, mask_history[step])
+            mask_history[step] = keep.clone()
+        scores, sparse, continuous, binary = model.encode(capture, layer_keep=keep)
         for site in ("pre", "mid"):
+            for layer, (clean, actual) in enumerate(
+                zip(clean_capture[site], observed_encoder_inputs[site], strict=True)
+            ):
+                expected = clean if keep is None else clean.masked_fill(~keep[..., layer, None], 0)
+                torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+                assert torch.equal(clean, capture.activations[site][layer])
+            support_peers = [None] * world_size
+            dist.all_gather_object(support_peers, (sparse[site].values > 0).cpu().tolist())
+            assert all(value == support_peers[0] for value in support_peers[1:])
             for state in model.gates[site].state_dict().values():
                 gathered = [torch.empty_like(state) for _ in range(world_size)]
                 dist.all_gather(gathered, state)
@@ -1955,13 +1985,22 @@ def _distributed_model_owned_worker(
             model.activation_loss_terms(capture, scores, sparse, continuous)
         )
         internal_terms = list(model.internal_loss_terms(capture, binary))
-        loss = sum(
+        activation_loss = sum(
             coefficient * (activation + 0.03125 * auxk)
             for _name, activation, auxk, coefficient in activation_terms
-        ) + sum(
+        )
+        internal_loss = sum(
             coefficient * value for _name, _site, value, coefficient in internal_terms
         )
-        loss.backward()
+        internal_loss.backward()
+        assert all(parameter.grad is None for parameter in model.shared_encoders.parameters())
+        assert all(parameter.grad is None for parameter in model.local_encoders.parameters())
+        assert all(parameter.grad is None for parameter in model.activation_banks.parameters())
+        assert all(parameter.grad is not None for parameter in model.matrix_bank.parameters())
+        matrix_gradients = [parameter.grad.clone() for parameter in model.matrix_bank.parameters()]
+        activation_loss.backward()
+        for parameter, internal_grad in zip(model.matrix_bank.parameters(), matrix_gradients, strict=True):
+            torch.testing.assert_close(parameter.grad, internal_grad, rtol=0, atol=0)
         model.all_reduce_shared_gradients_()
         assert all(parameter.grad is not None for parameter in model.shared_encoders.parameters())
         assert all(parameter.grad is not None for parameter in model.local_encoders.parameters())
@@ -1972,7 +2011,15 @@ def _distributed_model_owned_worker(
         model.normalize_decoders_(project_gradients=False)
         scheduler.step()
 
-    update()
+    model.eval()
+    with torch.no_grad():
+        baseline = model.encode(capture, update_statistics=False)[0]
+        bypassed = model.encode(
+            capture, update_statistics=False, layer_keep=torch.zeros((1, 2, 8), dtype=torch.bool)
+        )[0]
+    _assert_nested_equal(baseline, bypassed)
+    model.train()
+    update(0)
     manager = ModelOwnedCheckpoint(checkpoint_root, keep_complete=2)
     if rank == 0:
         # A fresh external-resume namespace has no checkpoint root until its first
@@ -2031,7 +2078,7 @@ def _distributed_model_owned_worker(
     dist.barrier()
 
     # Compare one uninterrupted update with the exact same update after external-state reload.
-    update()
+    update(1)
     uninterrupted_model = {
         name: value.detach().clone() for name, value in model.state_dict().items()
     }
@@ -2047,7 +2094,7 @@ def _distributed_model_owned_worker(
         dataset_manifest_sha256="b" * 64,
         expected_model_key=key,
     )
-    update()
+    update(1)
     _assert_nested_equal(model.state_dict(), uninterrupted_model)
     _assert_nested_equal(optimizer.state_dict(), uninterrupted_optimizer)
     _assert_nested_equal(scheduler.state_dict(), uninterrupted_scheduler)
@@ -2115,13 +2162,16 @@ def _distributed_model_owned_worker(
     dist.destroy_process_group()
 
 
-def test_model_owned_distributed_gradients_optimizer_and_checkpoint(tmp_path: Path) -> None:
+@pytest.mark.parametrize("masking", [False, True])
+def test_model_owned_distributed_gradients_optimizer_and_checkpoint(
+    tmp_path: Path, masking: bool
+) -> None:
     import torch.multiprocessing as mp
 
     init_file = tmp_path / f"dist-{uuid4().hex}"
     mp.spawn(
         _distributed_model_owned_worker,
-        args=(3, str(init_file), str(tmp_path / "checkpoint")),
+        args=(3, str(init_file), str(tmp_path / "checkpoint"), masking),
         nprocs=3,
         join=True,
     )

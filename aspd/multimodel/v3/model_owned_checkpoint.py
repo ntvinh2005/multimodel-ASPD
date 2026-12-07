@@ -35,11 +35,18 @@ class ModelOwnedCheckpoint:
 
     SCHEMA_VERSION = 1
 
-    def __init__(self, root: str | Path, *, keep_complete: int = 2):
+    def __init__(
+        self,
+        root: str | Path,
+        *,
+        keep_complete: int = 2,
+        protected_steps: tuple[int, ...] = (),
+    ):
         if keep_complete < 2:
             raise ValueError("model-owned training retains at least two checkpoints")
         self.root = Path(root)
         self.keep_complete = keep_complete
+        self.protected_checkpoints = frozenset(f"step-{step:09d}" for step in protected_steps)
 
     @staticmethod
     def _rank_world() -> tuple[int, int]:
@@ -472,8 +479,9 @@ class ModelOwnedCheckpoint:
             complete = self.complete_checkpoints()
             retain_before_write = max(1, self.keep_complete - 1)
             for path in complete[:-retain_before_write]:
-                shutil.rmtree(path)
-                removed.append(path)
+                if path.name not in self.protected_checkpoints:
+                    shutil.rmtree(path)
+                    removed.append(path)
         dist.barrier()
         return removed
 
@@ -482,7 +490,8 @@ class ModelOwnedCheckpoint:
         removed: list[Path] = []
         if rank == 0:
             for path in self.complete_checkpoints()[: -self.keep_complete]:
-                shutil.rmtree(path)
-                removed.append(path)
+                if path.name not in self.protected_checkpoints:
+                    shutil.rmtree(path)
+                    removed.append(path)
         dist.barrier()
         return removed

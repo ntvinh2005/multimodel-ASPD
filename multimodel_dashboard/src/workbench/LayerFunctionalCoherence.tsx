@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import a1SummaryUrl from "../../../docs/multimodel/results/aspd_v31_layer_functional_coherence_a1_assets/summary.json?url";
 import a1PreUrl from "../../../docs/multimodel/results/aspd_v31_layer_functional_coherence_a1_assets/pre-gates.json.gz?url";
 import a1MidUrl from "../../../docs/multimodel/results/aspd_v31_layer_functional_coherence_a1_assets/mid-gates.json.gz?url";
+import experimentBStatus from "../../../docs/multimodel/results/aspd_v31_layer_masking_b_assets/summary.json";
 import "./layerFunctionalCoherence.css";
 
 type Bank = "pre" | "mid";
@@ -74,6 +75,7 @@ export default function LayerFunctionalCoherence() {
         aria-pressed={bank === site} onClick={() => setSite(bank)}>{bank.toUpperCase()}</button>)}
     </div>
     <StageComparison site={site} />
+    <LayerMaskingComparison />
     {compatible ? <>
       <p>{release.data!.lane === "canary" ? "Numerical canary" : "Pilot"} · {release.data!.poolCount} complete pools</p>
       {release.data!.lane === "canary" && release.data!.canaryQualified === false &&
@@ -351,5 +353,82 @@ function StageComparison({site}: {site: Bank}) {
       </table></div> : gateQuery && <p role="status">{gateData ? "Enter a gate ID from 0 through 8191." : "Gate measurements are unavailable."}</p>}
       <p>Fixed normalization applies the clean feature-axis mean and scale to the masked raw logits. Exact per-anchor aggregation is available for {bank.example_anchor_count} archived anchors.</p>
     </> : <p role="status">{release?.unavailable ? "Experiment A.1 data is unavailable." : "Loading Experiment A.1 measurements…"}</p>}
+  </section>;
+}
+
+type TrainLoss = "total" | "activation" | "internal" | "auxk";
+type MaskingArm = "B0" | "B1";
+type TrainingReading = {
+  exposures: number;
+  loss: Record<TrainLoss, number>;
+  anchorsPerSecond: number;
+};
+type MaskingRelease = {
+  schemaVersion: 1;
+  plannedExposures: number;
+  matchedSteps: number;
+  storage: {
+    status: string;
+    used_bytes: number;
+    projected_bytes: number;
+    ceiling_bytes: number;
+    phase: "preflight" | "main";
+  };
+  arms: Record<MaskingArm, {
+    probability: number;
+    latestStep: number;
+    curve: TrainingReading[];
+    milestones: (TrainingReading & {step: number; checkpointSha256: string})[];
+  } | null>;
+};
+
+const trainingMetrics: Record<TrainLoss, string> = {
+  total: "Total objective",
+  activation: "Activation FVU",
+  internal: "Internal FVU",
+  auxk: "AuxK loss",
+};
+const maskingArms = ["B0", "B1"] as const;
+const milestoneExposures = [10002432, 25001984, 50003968, 100007936];
+
+function LayerMaskingComparison() {
+  const [metric, setMetric] = useState<TrainLoss>("total");
+  const archive = useMeasured<MaskingRelease>(`${assetRoot}experiment-b/summary.json`);
+  const data = archive?.data?.schemaVersion === 1 ? archive.data : experimentBStatus as MaskingRelease;
+  const readings = maskingArms.map(arm => data.arms[arm]?.curve ?? []);
+  const losses = readings.flatMap(curve => curve.map(row => row.loss[metric]));
+  const low = Math.min(0, ...losses);
+  const span = Math.max(1e-8, Math.max(0, ...losses) - low);
+  const gb = (bytes: number) => (bytes / 1e9).toFixed(1);
+  return <section className="lfc-card" aria-label="Stochastic layer masking experiment">
+    <h3>Experiment B · Training with stochastic layer masking</h3>
+    <p>Matched ASPD v3.1 runs with 0% masking in B0 and 5% in B1. One mask is shared by PRE and MID during training.</p>
+    {data.storage.status === "STORAGE_BLOCKED" &&
+      <p className="lfc-decision" role="status">Storage admission blocked. The {data.storage.phase} projection was {gb(data.storage.projected_bytes)} GB against a {gb(data.storage.ceiling_bytes)} GB project ceiling.</p>}
+    {losses.length === 0 && <p>Training curves and held-out outcomes are unavailable.</p>}
+    {losses.length > 0 && <>
+      <label>Training metric <select value={metric} onChange={event => setMetric(event.target.value as TrainLoss)}>
+        {Object.entries(trainingMetrics).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+      </select></label>
+      <p>Y-axis {format(low)} to {format(low + span)}. X-axis accepted exposures from 0 to {data.plannedExposures.toLocaleString()}. B0 solid, B1 dashed. {data.matchedSteps.toLocaleString()} steps verified with identical ordered anchors.</p>
+      <svg className="lfc-training-plot" viewBox="0 0 620 140" role="img" aria-label={`${trainingMetrics[metric]} by accepted exposure`}>
+        <path d="M 10 8 V 128 H 610" fill="none" stroke="#6a7b80" />
+        {readings.map((curve, i) => <polyline key={maskingArms[i]} fill="none" stroke={i ? "#9b4d35" : "#277886"}
+          strokeDasharray={i ? "6 4" : undefined} strokeWidth="2"
+          points={curve.map(row => `${10 + row.exposures / data.plannedExposures * 600},${128 - (row.loss[metric] - low) / span * 120}`).join(" ")} />)}
+      </svg>
+    </>}
+    <div className="lfc-scroll"><table>
+      <caption>Protected milestone checkpoints · {trainingMetrics[metric]} measured on training pools</caption>
+      <thead><tr><th>Accepted exposures</th><th>B0 · No mask</th><th>B1 · 5% mask</th></tr></thead>
+      <tbody>{milestoneExposures.map(exposures => <tr key={exposures}><th>{exposures.toLocaleString()}</th>
+        {maskingArms.map(arm => {
+          const milestone = data.arms[arm]?.milestones.find(row => row.exposures === exposures);
+          return <td key={arm}>{milestone
+            ? <>{format(milestone.loss[metric])} · <code title={milestone.checkpointSha256}>{milestone.checkpointSha256.slice(0, 12)}</code></>
+            : "Unavailable"}</td>;
+        })}
+      </tr>)}</tbody>
+    </table></div>
   </section>;
 }

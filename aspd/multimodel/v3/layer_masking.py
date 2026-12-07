@@ -1,0 +1,250 @@
+"""Experiment B's isolated, stateless training-time layer mask."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import shutil
+import subprocess
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+import torch
+import yaml
+from torch import Tensor
+
+BASE_CONFIG_SHA256 = "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be"
+DATASET_MANIFEST_SHA256 = "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f"
+ALIGNMENT_MANIFEST_SHA256 = "44e9301642275e6175124ed79e209b089d47f133cfc51a45079fd3c5301f685e"
+MILESTONE_STEPS = (1221, 3052, 6104, 12208)
+PREFLIGHT_STEPS = 4
+RNG_DOMAIN = "aspd-v31-layer-masking-b-v1"
+ARM_PROBABILITY = {"B0": 0.0, "B1": 0.05}
+
+
+def sample_layer_keep(
+    probability: float,
+    *,
+    seed: int,
+    completed_steps: int,
+    pool_index: int,
+    model_rank: int,
+    anchor_shape: tuple[int, int],
+) -> Tensor | None:
+    """Draw independent model/layer/anchor bits with a dedicated CPU RNG."""
+    if probability == 0:
+        return None
+    if not 0 < probability < 1:
+        raise ValueError("layer masking probability must be in [0, 1)")
+    if completed_steps < 0 or pool_index not in range(4) or model_rank not in range(3):
+        raise ValueError("invalid layer-mask replay coordinates")
+    coordinate = f"{RNG_DOMAIN}/{seed}/{completed_steps}/{pool_index}/{model_rank}"
+    counter_seed = int.from_bytes(hashlib.sha256(coordinate.encode()).digest()[:8], "big")
+    generator = torch.Generator(device="cpu").manual_seed(counter_seed)
+    return torch.rand((*anchor_shape, 8), generator=generator, dtype=torch.float32) >= probability
+
+
+def mask_encoder_inputs(
+    activations: Sequence[Tensor], keep: Tensor, valid_anchors: Tensor
+) -> tuple[Tensor, ...]:
+    """Zero only selected encoder reads. Leave padded rows and frozen captures intact."""
+    if keep.dtype != torch.bool or keep.shape != (*valid_anchors.shape, len(activations)):
+        raise ValueError("layer mask must be boolean [batch, anchor, layer]")
+    keep = keep.to(device=valid_anchors.device) | ~valid_anchors.unsqueeze(-1)
+    return tuple(
+        value.masked_fill(~keep[..., layer, None], 0) for layer, value in enumerate(activations)
+    )
+
+
+def file_sha(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+@dataclass(frozen=True)
+class LayerMaskingRun:
+    config_sha256: str
+    base_config_sha256: str
+    arm: str
+    root: Path
+    storage_roots: tuple[Path, ...]
+    storage_ceiling: int
+    full_checkpoint_reference_bytes: int
+
+    @classmethod
+    def load(cls, path: Path, base: Path, arm: str) -> LayerMaskingRun:
+        data = yaml.safe_load(path.read_text())
+        if (
+            data["schema_version"] != 1
+            or data["experiment"] != RNG_DOMAIN
+            or arm not in ARM_PROBABILITY
+            or data["probabilities"] != ARM_PROBABILITY
+            or tuple(data["milestone_steps"]) != MILESTONE_STEPS
+            or data["optimizer_steps"] != MILESTONE_STEPS[-1]
+            or data["effective_batch_anchors"] != 8192
+            or data["accepted_exposures"] != MILESTONE_STEPS[-1] * 8192
+            or data["preflight_steps"] != PREFLIGHT_STEPS
+            or file_sha(base) != BASE_CONFIG_SHA256
+            or data["base_config_sha256"] != BASE_CONFIG_SHA256
+            or data["storage_ceiling_bytes"] != 10**12
+        ):
+            raise ValueError("Experiment B frozen scientific or storage contract changed")
+        root = Path(data["output_root"])
+        storage_roots = tuple(Path(p) for p in data["project_storage_roots"])
+        if root.name != "layer-masking-b-v1" or not any(
+            root.resolve().is_relative_to(p.resolve()) for p in storage_roots
+        ):
+            raise ValueError("Experiment B requires its dedicated accounted output namespace")
+        reference = Path(data["checkpoint_size_reference"])
+        if file_sha(reference) != data["checkpoint_size_reference_sha256"]:
+            raise ValueError("historical checkpoint-size evidence checksum mismatch")
+        manifest = json.loads(reference.read_text())
+        if manifest["status"] != "COMPLETE" or manifest["world_size"] != 3:
+            raise ValueError("checkpoint size reference must be a complete three-rank run")
+        return cls(
+            file_sha(path),
+            BASE_CONFIG_SHA256,
+            arm,
+            root,
+            storage_roots,
+            data["storage_ceiling_bytes"],
+            int(manifest["bytes_before_manifest"]),
+        )
+
+    @property
+    def probability(self) -> float:
+        return ARM_PROBABILITY[self.arm]
+
+    def run_dir(self, phase: str) -> Path:
+        if phase not in {"main", "preflight"}:
+            raise ValueError("Experiment B supports only preflight and main")
+        return self.root / phase / self.arm
+
+    def metadata(self) -> dict[str, str | float]:
+        return {
+            "experiment": RNG_DOMAIN,
+            "arm": self.arm,
+            "probability": self.probability,
+            "contract_sha256": self.config_sha256,
+        }
+
+    def execution_fingerprint(self) -> str:
+        return hashlib.sha256(
+            (self.base_config_sha256 + json.dumps(self.metadata(), sort_keys=True)).encode()
+        ).hexdigest()
+
+    def storage_projection(self, phase: str, used_bytes: int) -> dict[str, int | str]:
+        if used_bytes < 0:
+            raise ValueError("project storage measurement must be nonnegative")
+        # The main lane retains eight milestones, seven of which already exist
+        # at the final write, plus the live rolling checkpoint at that boundary.
+        # Reserve a second rolling copy for interruption/atomic retry headroom.
+        self.run_dir(phase)
+        snapshots = (2 * len(MILESTONE_STEPS) + 2) if phase == "main" else 2
+        reserve = 16 * 1024**3
+        projected = used_bytes + snapshots * self.full_checkpoint_reference_bytes + reserve
+        return {
+            "status": "PASS" if projected <= self.storage_ceiling else "STORAGE_BLOCKED",
+            "phase": phase,
+            "used_bytes": used_bytes,
+            "reference_checkpoint_bytes": self.full_checkpoint_reference_bytes,
+            "checkpoint_slots": snapshots,
+            "growth_and_staging_reserve_bytes": reserve,
+            "projected_bytes": projected,
+            "ceiling_bytes": self.storage_ceiling,
+        }
+
+    def measure_storage(self, phase: str) -> dict[str, int | str]:
+        # A single invocation counts shared inodes once across the declared roots.
+        # Filesystem quota/free space is checked separately from the project cap.
+        roots = tuple(dict.fromkeys(path.resolve(strict=True) for path in self.storage_roots))
+        output = subprocess.run(
+            ["du", "-x", "-s", "-c", "-B1", *map(str, roots)],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        total = output.splitlines()[-1].split()
+        if total[1:] != ["total"]:
+            raise RuntimeError("could not account for project storage")
+        projection = self.storage_projection(phase, int(total[0]))
+        parent = self.root
+        while not parent.exists():
+            parent = parent.parent
+        projection["filesystem_free_bytes"] = shutil.disk_usage(parent).free
+        additional = int(projection["projected_bytes"]) - int(projection["used_bytes"])
+        if projection["filesystem_free_bytes"] < additional:
+            projection["status"] = "STORAGE_BLOCKED"
+        return projection
+
+
+def validate_paired_preflights(
+    baseline: dict, treatment: dict, *, git_sha: str, contract_sha256: str
+) -> None:
+    for arm, reading in zip(ARM_PROBABILITY, (baseline, treatment), strict=True):
+        metadata = reading.get("stochastic_layer_masking") or {}
+        if (
+            reading.get("status") != "PASS"
+            or reading.get("mode") != "preflight"
+            or reading.get("world_size") != 3
+            or reading.get("logical_target_count") != 168
+            or reading.get("optimizer_steps") != PREFLIGHT_STEPS
+            or reading.get("git_sha") != git_sha
+            or reading.get("config_file_sha256") != BASE_CONFIG_SHA256
+            or reading.get("dataset_manifest_sha256") != DATASET_MANIFEST_SHA256
+            or reading.get("alignment_manifest_sha256") != ALIGNMENT_MANIFEST_SHA256
+            or reading.get("uninterrupted_vs_resumed_next_update") != "BITWISE_EXACT"
+            or reading.get("dcp_save_reload_resume_update") != "PASS"
+            or reading.get("checkpoint_parameter_and_adam_restore_probe") != "PASS"
+            or reading.get("checkpoint_bytes", 0) <= 0
+            or reading.get("layer_masking_support_agreement") != "PASS"
+            or metadata
+            != {
+                "experiment": RNG_DOMAIN,
+                "arm": arm,
+                "probability": ARM_PROBABILITY[arm],
+                "contract_sha256": contract_sha256,
+            }
+        ):
+            raise ValueError(f"Experiment B preflight failed for arm {arm}")
+        rows = reading.get("layer_masking_by_rank", ())
+        if len(rows) != PREFLIGHT_STEPS or any(len(row) != 3 for row in rows):
+            raise ValueError(f"Experiment B preflight has incomplete mask counts for {arm}")
+        probability = ARM_PROBABILITY[arm]
+        for rank, owner in enumerate(("gemma", "smol", "granite")):
+            counts = [step[rank] for step in rows]
+            if any(
+                row["model"] != owner
+                or row["eligible"] != 8192 * 8
+                or not 0 <= row["masked"] <= row["eligible"]
+                for row in counts
+            ):
+                raise ValueError(f"invalid layer-mask opportunities for {arm}/{owner}")
+            observed = sum(row["masked"] for row in counts)
+            total = sum(row["eligible"] for row in counts)
+            tolerance = 6 * math.sqrt(total * probability * (1 - probability))
+            if abs(observed - total * probability) > tolerance:
+                raise ValueError(f"Experiment B mask frequency failed for {arm}/{owner}")
+    for key in ("initial_common_state_by_rank", "layer_masking_preflight_anchor_digests"):
+        if not baseline.get(key) or baseline[key] != treatment.get(key):
+            raise ValueError(f"Experiment B preflight mismatch at {key}")
+
+
+def require_layer_masking_evaluation_protocol(protocol: dict) -> None:
+    """Keep final results closed until the experiment's confirmatory rules are registered."""
+    fields = (
+        "heldout_pool_manifest_sha256",
+        "semantic_sampler_manifest_sha256",
+        "judge_qualification_sha256",
+        "causal_budget_manifest_sha256",
+        "reconstruction_noninferiority_margins",
+        "interpretability_minimum_improvement",
+        "causal_acceptance_criteria",
+        "precision_rules_by_stage",
+    )
+    if protocol.get("status") != "FROZEN_RESEARCHER_APPROVED" or any(
+        not protocol.get(key) for key in fields
+    ):
+        raise ValueError("Experiment B confirmatory protocol is not frozen")

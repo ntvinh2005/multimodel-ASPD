@@ -1,0 +1,61 @@
+# Experiment B · Stochastic layer masking
+
+**Status: implementation and CPU regression verified. GPU preflight and production are storage-blocked. Scientific outcome: inconclusive.** No Experiment B training or evaluation measurements exist. The Workbench displays the measured storage audit and leaves the arm results unavailable. [Audit and Workbench payload](aspd_v31_layer_masking_b_assets/summary.json)
+
+## Baseline provenance
+
+The existing milestone diagnostic records optimizer step **12,208** at **100,007,936** accepted aligned anchor exposures. Its SHA-256 is `f608064ca4c073e3971c6c23e9f79c601f2a964932bd4b354984263da0946eba`. It refers to a historical checkpoint manifest with SHA-256 `8cbc2f4e4cbb1d3774894c90f73567ff38913097514f1e8cc0f9b319778474ea`. The recorded checkpoint directory and its COMPLETE marker are absent. The inspected project and checkpoint archive roots contain the diagnostic but no recoverable step-12,208 bundle. The reported exposure count alone cannot establish a restorable matched B0 or provide weights for held-out evaluation. The execution configuration therefore specifies **B0 and B1 from the same fresh seed 0 initialization**. The retained step-61,036 checkpoint and the step-13,000 records serve only as historical provenance. The latter supplies a nearby checkpoint-size estimate.
+
+The implementation uses the historical v3.1 config by file SHA-256, its dataset manifest `a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f`, and alignment manifest `44e9301642275e6175124ed79e209b089d47f133cfc51a45079fd3c5301f685e`. The same pinned source models, tokenizers, 168 matrices and three-rank model-owned trainer are used. Adam, learning rates, z-score, native targets, normalization, ReLU, BatchTopK and AuxK come from the original config. B's separate execution contract fixes 12,208 steps and preserves the original 500M launch path and runs. [Experiment B run configuration](../../../configs/multimodel/aspd_v3/layer_masking_b_v1.yaml)
+
+## Mask and exact resume
+
+For model $n$, layer $\ell$ and aligned anchor $\alpha$, draw $M_{\ell,\alpha}^{(n)}\sim\mathrm{Bernoulli}(1-q_L)$ independently and change only the encoder read.
+
+$$
+\widetilde r_{p,\alpha}^{(n)}=
+\operatorname{Concat}_{\ell\in\mathcal L^{(n)}}
+\left(M_{\ell,\alpha}^{(n)}h_{\ell,p,t^{(n)}(\alpha)}^{(n)}\right).
+$$
+
+Both PRE and MID use the same mask at that model and anchor. B1 sets $q_L=0.05$ with zero fill and no rescaling. B0 sets $q_L=0$ and follows the original encoder input path. Both losses receive the unchanged captures. The encoder disables masking in evaluation mode. The primary objective is unchanged, $\mathcal L_{\mathrm{ASPD}}=\mathcal L_{\mathrm{internal}}+\mathcal L_{\mathrm{activation}}+\lambda_{\mathrm{AuxK}}\mathcal L_{\mathrm{AuxK}}$. The design adapts the per-token, per-layer Bernoulli intervention from fmxcoders while keeping the Multimodel ASPD decomposition and training recipe. [fmxcoders, §3.3 and Appendix A.1](https://arxiv.org/html/2605.09438v1)
+
+A dedicated CPU generator is keyed by a fixed namespace, seed, zero-based completed optimizer step, natural pool ordinal and owner rank. Each draw is an anchor-by-layer Bernoulli matrix. No default CPU or CUDA RNG is consumed. Checkpoint resume restores the stream cursor, buffered pool, deduplication ledger, optimizer and completed step. Those coordinates reconstruct the next bit mask. The same parameter initialization digest and the ordered anchor digest for every shared training step are required for the paired comparison. The GPU preflight also requires exact per-bank gate-support equality across the three ranks, expected mask frequency for each owner, and equality of mask digests and parameter/Adam state on an uninterrupted and resumed update. The GPU preflight remains outstanding.
+
+The exact exposure milestones are 10,002,432 (1,221 steps), 25,001,984 (3,052), 50,003,968 (6,104) and 100,007,936 (12,208). The rolling checkpoint pruner protects all four in both arms. Each saved milestone uses the original full-resume format. Existing model health checks and their checkpoint-and-pause behavior remain active. Normal milestone writes continue through the authorized 100M endpoint.
+
+## Storage admission
+
+The audit counted **953,860,976,640 B** across the known project roots, including shared HPC storage and the project roots on the second filesystem. The project-wide ceiling in `AGENTS.md` is **1,000,000,000,000 B**. Available space on the containing filesystem was 1,650,611,302,400 B. The project ceiling is the binding limit.
+
+| Quantity | Bytes |
+| --- | ---: |
+| Project usage at audited snapshot | 953,860,976,640 |
+| Headroom under the project ceiling | 46,139,023,360 |
+| Analytical single-checkpoint FP32 weights and Adam tensor floor | 127,261,532,160 |
+| Historical step-13,000 complete checkpoint size reference | 138,879,325,405 |
+| Eight milestone checkpoints, analytical tensor floor alone | 1,018,092,257,280 |
+| Two-arm preflight projection including staging reserve | 1,248,799,496,634 |
+| Production projection from the same snapshot, including rolling and staging slots | 2,359,834,099,874 |
+
+The analytical floor is 10,605,127,680 stored trainable parameters across the three owner states, including shared replicas, at 12 bytes per parameter for FP32 weight and two FP32 Adam tensors. It excludes recovery databases, manifests and temporary writes. This lower bound alone exceeds the ceiling even on an empty project footprint. The production projection uses eight protected milestones, two rolling/staging checkpoint slots and a 16 GiB additional reserve. The audit exited with code 2 and `STORAGE_BLOCKED`. Zero Slurm jobs were submitted and Experiment B used zero GPU hours. No historical artifact was removed or relocated. Execution needs a researcher-approved checkpoint retention or archival arrangement that satisfies the project ceiling, or a revised ceiling.
+
+## Held-out evaluation and decision rules
+
+The draft registry leaves the held-out pool, judge, sampling, causal budget, precision criteria and numeric acceptance margins unapproved. Final held-out outcomes remain closed. The available evaluation work is the existing FVU and feature evaluation infrastructure, the new optional compact coherence archive, and the Workbench exporter for sealed training records. A complete Experiment B held-out adapter and prospective execution for the two arms remain pending.
+
+- **Faithfulness.** Reuse the document-split joint pools and evaluate unmasked weights by model, bank and matrix. Pair reconstruction FVU and native-logit effects on aligned documents. Report the positive direction for degradation and the prespecified noninferiority margins on both model-specific and aggregate endpoints.
+- **Interpretability.** Use held-out balanced interpretation accuracy as the primary outcome and stratify shared gates and physical components by firing frequency and contribution. Blind arm identity, fix the sample sizes and evaluator budget, and keep matched negative documents separate from hypothesis formation. Calibrate the intruder evaluator with balanced position and order permutations on independent controls. Earlier biased/unvalidated results remain exploratory. Evaluate semantic coherence, polysemanticity and frequency-stratified Jaccard as diagnostics, with eligible-feature coverage and near-duplicate control.
+- **Functional coherence.** The optional `retain_clean_active_anchor_readouts` setting retains signed raw, normalized, fixed-clean-normalization, relative sparse-code and binary-support changes for every observed clean-active gate-anchor pair in every single-layer zero arm. The archive preserves canonical anchor coordinates and document membership for both orders of aggregation. The optional canary records clean replay and BF16-to-widened-FP32 effect disagreement separately by stage. Relative-code cross-precision comparisons explicitly exclude reference-inactive clean entries and report that coverage. Qualification criteria are still required per stage and backend. Experiment A's failed normalized canary remains in the historical record.
+- **Mechanistic evidence.** Use equal, frozen model-local and cross-model search budgets, independent candidate confirmation families, and matched active and norm controls. Compare structural yield separately from functional specificity, and report ablation and restoration success with independent-family uncertainty. A lower criterion would mix architecture-dependent structural recurrence with causal discovery yield.
+- **Outcome classification.** A qualified primary semantic gain with faithful reconstruction and qualifying causal evidence is preliminary genuine interpretability improvement. A gain limited to masking robustness or coherence is robustness only. A qualified semantic gain with reconstruction degradation outside the frozen margin is a trade-off. A tight interval inside the prespecified practically negligible region with otherwise adequate coverage supports no measurable improvement. Inadequate coverage, evaluator qualification, precision, causal evidence or data yields an inconclusive result when it prevents adjudication. A single matched seed supports an initial within-seed comparison.
+
+## Reproduction
+
+Use the `audit_aspd_layer_masking_b` CLI to regenerate the storage check and the `export_aspd_layer_masking_b` CLI to publish a sealed Workbench summary. The launch template requires the same clean reviewed commit and the selected arm. It enforces the original training invariants and refuses admission after a failed storage audit. Production also requires both arm-matched three-rank preflight reports. The Workbench view is `?view=layer-coherence`. It shows the bundled status and can load a newer measured export from `layer-coherence/experiment-b/summary.json`. [Slurm template](../../../slurm/multimodel/aspd_v31_layer_masking_b.sbatch) · [Draft evaluation registry](../../../configs/multimodel/aspd_v3/layer_masking_b_evaluation_draft.yaml)
+
+## Verification log
+
+- The focused CPU suite of 67 tests passed using `env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python -m pytest -q tests/test_multimodel_v31_layer_masking.py tests/test_multimodel_v3_2b.py tests/test_layer_functional_coherence.py tests/test_layer_functional_coherence_a1.py --tb=short`. The three-rank Gloo regression exercised both arms, exact shared support, preservation of clean captures, separated gradient routes, unmasked evaluation and a bitwise model/Adam/scheduler update after restoration. The only warning was the existing PyTorch CSR beta warning. This test used synthetic captures on CPU.
+- After the held-out readout guard was added, the 16 focused masking and coherence tests passed again. Ruff, `git diff --check` and Slurm shell syntax checks passed.
+- Production TypeScript and Vite checks passed. Chromium opened the actual storage-blocked release, verified unavailable training curves and the 100,007,936-exposure milestone row, and exercised the existing measured Experiment A and A.1 views.

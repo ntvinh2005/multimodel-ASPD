@@ -13,6 +13,7 @@ from time import monotonic
 import numpy as np
 import torch
 import torch.nn.functional as F
+import yaml
 
 from aspd.multimodel.cli.evaluate_aspd_v3_negation import backend_options
 from aspd.multimodel.cli.prepare_aspd_v3_negation import read_contract
@@ -23,10 +24,18 @@ from aspd.multimodel.discovery.layer_coherence import (
     replace_layer,
     score_summary,
 )
+from aspd.multimodel.discovery.layer_coherence_anchor import (
+    STAGE_NAMES as ANCHOR_STAGE_NAMES,
+)
+from aspd.multimodel.discovery.layer_coherence_anchor import (
+    clean_active_changes,
+    stage_precision,
+)
 from aspd.multimodel.discovery.open_ended_cache import open_manifest, seal, sha, write_json
 from aspd.multimodel.posthoc.v31_backend import V31CheckpointBackend, _pad_id
 from aspd.multimodel.v3.activation_targets import prepare_activation_target
 from aspd.multimodel.v3.hooks import logical_weight_bias
+from aspd.multimodel.v3.layer_masking import require_layer_masking_evaluation_protocol
 from aspd.multimodel.v3.objective import full_activation_fvu, masked_fvu
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
 from aspd.multimodel.v3.sparse_support import prepare_sparse_support
@@ -43,10 +52,10 @@ def cached_pool(root, manifest, index):
     return pool
 
 
-def open_pool_source(root, checkpoint):
+def open_pool_source(root, checkpoint, *, pinned_source=None):
     manifest, checksum = open_manifest(root, files=[])
     if (
-        manifest["checkpointSha256"] != checkpoint
+        (checksum != pinned_source if pinned_source else manifest["checkpointSha256"] != checkpoint)
         or manifest["streamProvenance"]["selected_split"] != "validation"
         or tuple(manifest["streamProvenance"]["model_order"]) != MODELS
     ):
@@ -177,7 +186,7 @@ def snapshot(reads, indices, retained):
     return [sampled[i, ids].tolist() for i, ids in enumerate(retained)]
 
 
-def precision_audit(backend, owner, site, inputs, clean, valid, tokens):
+def precision_audit(backend, owner, site, inputs, clean, valid, tokens, *, repeated=None, spec=None):
     """Compare BF16 autocast with frozen FP32 encoder weights on the same capture."""
     reference_tokens = {
         m: backend.owners[m].local_encoders[site](tuple(x.float() for x in inputs[m]))
@@ -186,6 +195,14 @@ def precision_audit(backend, owner, site, inputs, clean, valid, tokens):
     reference = readout(owner, site, reference_tokens, valid)
     active = clean.support
     clean_gap = (reference.normalized.float() - clean.normalized.float()).abs()
+    if repeated is not None:
+        coordinates = active.nonzero(as_tuple=True)
+        kwargs = {
+            "normalization_epsilon": owner.shared_encoders[site].readout.logit_normalization_epsilon,
+            "relative_epsilon": spec["relative_epsilon"],
+        }
+        repeat_deltas = clean_active_changes(clean, repeated, coordinates, **kwargs)
+        widened_active = reference.support[coordinates]
     results = []
     for model in MODELS:
         offset = 3
@@ -213,6 +230,13 @@ def precision_audit(backend, owner, site, inputs, clean, valid, tokens):
                 "fraction_effect_gt_10x_precision_gap": float(usable.float().mean()),
             }
         )
+        if repeated is not None:
+            results[-1]["stage_diagnostics"] = stage_precision(
+                clean_active_changes(clean, native, coordinates, **kwargs),
+                clean_active_changes(reference, wide, coordinates, **kwargs),
+                repeat_deltas,
+                widened_active,
+            )
     return results
 
 
@@ -328,9 +352,11 @@ def measure_pool(backend, pool, spec, means, mode, pool_number, destination):
                 for gates, row in zip(retained, snapshot(clean, indices, retained), strict=True)
             ],
         }
+        retain_anchor_readouts = spec.get("retain_clean_active_anchor_readouts", False)
         if mode == "canary":
             bank["encoder_precision"] = precision_audit(
-                backend, owner, site, inputs, clean, valid, tokens
+                backend, owner, site, inputs, clean, valid, tokens,
+                repeated=repeated if retain_anchor_readouts else None, spec=spec,
             )
         output = {
             "active_by_doc": active_by_doc,
@@ -338,6 +364,11 @@ def measure_pool(backend, pool, spec, means, mode, pool_number, destination):
             "contribution_sum": contribution,
             "baseline_fvu_by_doc": baseline_docs,
         }
+        if retain_anchor_readouts:
+            coordinates = clean.support.nonzero(as_tuple=True)
+            output["clean_active_coordinates"] = torch.stack(coordinates).cpu().numpy()
+            output["clean_active_document_indices"] = np.asarray(mapping)[output["clean_active_coordinates"][1]]
+            bank["clean_active_delta_stages"] = list(ANCHOR_STAGE_NAMES)
         zero = []
         for model in MODELS:
             for offset, layer in enumerate(backend.registry[model].layers):
@@ -396,6 +427,12 @@ def measure_pool(backend, pool, spec, means, mode, pool_number, destination):
                         output[f"fvu_document_delta_{arm}"] = document_fvu - baseline_docs
                     if replacement == "zero":
                         zero.append(arrays.pop("normalized_document_sums"))
+                        if retain_anchor_readouts:
+                            output[f"clean_active_deltas_{arm}"] = clean_active_changes(
+                                clean, edited, coordinates,
+                                normalization_epsilon=owner.shared_encoders[site].readout.logit_normalization_epsilon,
+                                relative_epsilon=spec["relative_epsilon"],
+                            ).cpu().numpy()
                     elif replacement == "single_anchor":
                         # Full-pool re-ranking may change companion support. Their encoder scores are fixed.
                         summary["anchor_row"] = indices[0]
@@ -448,8 +485,8 @@ def measure_pool(backend, pool, spec, means, mode, pool_number, destination):
     write_json(destination / f"pool-{pool_number:03d}.json", meta)
 
 
-def read_pools(root, spec, checkpoint, lane, first):
-    manifest, cache_sha = open_pool_source(root, checkpoint)
+def read_pools(root, spec, checkpoint, lane, first, *, pinned_source=None):
+    manifest, cache_sha = open_pool_source(root, checkpoint, pinned_source=pinned_source)
     allowed = set(range(manifest["firstPool"], manifest["firstPool"] + manifest["discoveryPools"]))
     primary = (
         spec["canary_pool_indices"]
@@ -473,11 +510,35 @@ def main():
     parser.add_argument("--pilot-first", type=int, default=0)
     parser.add_argument("--canary", type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--experiment-b-protocol", type=Path)
     args = parser.parse_args()
     spec, ref = read_contract(args.config)
     checkpoint = ref["checkpoint_manifest_sha256"]
+    checkpoint_metadata = json.loads((Path(ref["checkpoint"]) / "manifest.json").read_text())
+    experiment_b = checkpoint_metadata.get("experiment_metadata", {}).get("stochastic_layer_masking")
+    pinned_background = pinned_calibration = None
+    protocol_sha = None
+    if experiment_b:
+        if args.experiment_b_protocol is None:
+            raise ValueError("Experiment B requires a registered coherence protocol")
+        protocol = yaml.safe_load(args.experiment_b_protocol.read_text())
+        protocol_sha = sha(args.experiment_b_protocol)
+        if args.lane == "pilot":
+            require_layer_masking_evaluation_protocol(protocol)
+        if not spec.get("retain_clean_active_anchor_readouts"):
+            raise ValueError("Experiment B must retain every clean-active anchor readout")
+        pinned_background = protocol.get(
+            "heldout_pool_manifest_sha256" if args.lane == "pilot" else "canary_pool_manifest_sha256"
+        )
+        pinned_calibration = protocol.get("calibration_pool_manifest_sha256")
+        if not pinned_background or not pinned_calibration:
+            raise ValueError("Experiment B must pin the shared background and calibration pools")
+    elif args.experiment_b_protocol:
+        raise ValueError("the Experiment B protocol requires an Experiment B checkpoint")
     calibration_root = args.calibration_background or args.background
-    manifest, calibration_sha = open_pool_source(calibration_root, checkpoint)
+    manifest, calibration_sha = open_pool_source(
+        calibration_root, checkpoint, pinned_source=pinned_calibration
+    )
     allowed = range(manifest["firstPool"], manifest["firstPool"] + manifest["discoveryPools"])
     if any(i not in allowed for i in spec["calibration_pool_indices"]):
         raise ValueError("calibration source is not designated discovery")
@@ -485,7 +546,7 @@ def main():
         cached_pool(calibration_root, manifest, i) for i in spec["calibration_pool_indices"]
     ]
     pools, pool_sha, indices = read_pools(
-        args.background, spec, checkpoint, args.lane, args.pilot_first
+        args.background, spec, checkpoint, args.lane, args.pilot_first, pinned_source=pinned_background
     )
     measured_docs = sorted({doc for pool in pools for doc in pool.document_ids})
     calibration_docs = {doc for pool in calibration for doc in pool.document_ids}
@@ -501,6 +562,7 @@ def main():
             or not canary["qualified"]
             or canary["config_sha256"] != sha(args.config)
             or canary["calibration_sha256"] != calibration_sha
+            or canary.get("evaluation_protocol_sha256") != protocol_sha
             or set(canary["documents"]) & set(measured_docs)
         ):
             raise ValueError("pilot cohort overlaps canary or its assay does not match")
@@ -548,11 +610,39 @@ def main():
             and row["sign_agreement_all"] >= gates["minimum_sign_agreement"]
             for row in quality
         )
+    stage_qualification = None
+    if experiment_b and args.lane == "canary":
+        rules = protocol.get("precision_rules_by_stage") or {}
+        stage_qualification = {}
+        for name in ANCHOR_STAGE_NAMES:
+            rule = rules.get(name)
+            if not rule:
+                stage_qualification[name] = False
+                continue
+            stage_qualification[name] = all(
+                entry["stage_diagnostics"][name]["fraction_nonzero_effect_gt_10x_gap"] is not None
+                and entry["stage_diagnostics"][name]["fraction_nonzero_effect_gt_10x_gap"]
+                >= rule["minimum_resolved_fraction_among_nonzero"]
+                and entry["stage_diagnostics"][name]["sign_agreement_nonzero"]
+                >= rule["minimum_sign_agreement_among_nonzero"]
+                and entry["stage_diagnostics"][name]["paired_nonzero_entries"]
+                >= rule["minimum_paired_nonzero_entries"]
+                for entry in quality
+            )
+        qualified = all(stage_qualification.values())
     seal(
         args.output,
         {
             "lane": args.lane,
             "qualified": qualified,
+            **(
+                {
+                    "stochastic_layer_masking": experiment_b,
+                    "evaluation_protocol_sha256": protocol_sha,
+                    "stage_qualification": stage_qualification,
+                }
+                if experiment_b else {}
+            ),
             "documents": measured_docs,
             "checkpoint_sha256": checkpoint,
             "config_sha256": sha(args.config),

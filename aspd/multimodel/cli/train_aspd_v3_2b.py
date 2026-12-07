@@ -59,6 +59,23 @@ from aspd.multimodel.v3.granite_normalized_config import (
     load_granite_normalized_target_config,
 )
 from aspd.multimodel.v3.hooks import assert_frozen_backbone, logical_weight_bias
+from aspd.multimodel.v3.layer_masking import (
+    ALIGNMENT_MANIFEST_SHA256 as MASKING_ALIGNMENT_SHA256,
+)
+from aspd.multimodel.v3.layer_masking import (
+    DATASET_MANIFEST_SHA256 as MASKING_DATASET_SHA256,
+)
+from aspd.multimodel.v3.layer_masking import (
+    MILESTONE_STEPS as MASKING_MILESTONE_STEPS,
+)
+from aspd.multimodel.v3.layer_masking import (
+    PREFLIGHT_STEPS as MASKING_PREFLIGHT_STEPS,
+)
+from aspd.multimodel.v3.layer_masking import (
+    LayerMaskingRun,
+    sample_layer_keep,
+    validate_paired_preflights,
+)
 from aspd.multimodel.v3.main500m_config import (
     EXPERIMENT_FAMILY as MAIN500M_EXPERIMENT_FAMILY,
 )
@@ -251,6 +268,9 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--local-files-only", action="store_true")
     parser.add_argument("--skip-checkpoint", action="store_true")
     parser.add_argument("--controlled-contract", type=Path)
+    parser.add_argument("--layer-masking-config", type=Path)
+    parser.add_argument("--layer-masking-arm", choices=("B0", "B1"))
+    parser.add_argument("--layer-masking-storage-report", type=Path)
     parser.add_argument(
         "--resume-checkpoint",
         type=Path,
@@ -824,10 +844,23 @@ def _model_owned_backward(
     matrix_backward_chunk: int,
     auxk_may_be_active: bool,
     collect_diagnostics: bool = False,
+    layer_keep: torch.Tensor | None = None,
+    verify_shared_support: bool = False,
 ) -> dict[str, float]:
     scores, sparse, continuous_support, binary_support = model.encode(
-        capture, collect_diagnostics=collect_diagnostics
+        capture, collect_diagnostics=collect_diagnostics, layer_keep=layer_keep
     )
+    if verify_shared_support:
+        support_digests = {
+            site: hashlib.sha256(
+                (sparse[site].values > 0).nonzero().cpu().numpy().tobytes()
+            ).hexdigest()
+            for site in ("pre", "mid")
+        }
+        peers = [None] * dist.get_world_size()
+        dist.all_gather_object(peers, support_digests)
+        if any(value != support_digests for value in peers):
+            raise RuntimeError("Experiment B shared BatchTopK support differs across ranks")
     activation_values: list[torch.Tensor] = []
     auxk_values: list[torch.Tensor] = []
     details: dict[str, torch.Tensor] = {}
@@ -1132,11 +1165,60 @@ def _canonical_metric_rows(
     return rows, replay_evidence
 
 
+def _authorize_layer_masking(args: argparse.Namespace, git_sha: str) -> LayerMaskingRun | None:
+    options = (args.layer_masking_config, args.layer_masking_arm, args.layer_masking_storage_report)
+    if not any(options):
+        return None
+    if not all(options):
+        raise ValueError("Experiment B requires config, arm, and a Slurm storage audit")
+    run = LayerMaskingRun.load(args.layer_masking_config, args.config, args.layer_masking_arm)
+    expected_steps = MASKING_PREFLIGHT_STEPS if args.mode == "preflight" else MASKING_MILESTONE_STEPS[-1]
+    if (
+        args.run_dir != run.run_dir(args.mode)
+        or args.max_steps != expected_steps
+        or args.strategy != "model_owned"
+        or args.skip_checkpoint
+        or args.resume_checkpoint is not None
+    ):
+        raise ValueError("Experiment B requires the frozen mode, namespace, and exact step budget")
+    if args.mode == "preflight" and args.continuation_authorization is not None:
+        raise ValueError("Experiment B preflight has no continuation path")
+    if args.mode == "preflight" and args.run_dir.exists():
+        raise ValueError("Experiment B preflight output already exists")
+    if args.mode == "main" and args.run_dir.exists() and not sorted(
+        args.run_dir.glob("checkpoints/step-*/COMPLETE")
+    ):
+        raise ValueError("Experiment B cannot resume an existing directory without a complete checkpoint")
+    job_id = os.environ.get("SLURM_JOB_ID")
+    audit = json.loads(args.layer_masking_storage_report.read_text())
+    expected = run.storage_projection(args.mode, int(audit["used_bytes"]))
+    if (
+        not job_id
+        or audit.get("slurm_job_id") != job_id
+        or audit.get("git_sha") != git_sha
+        or audit.get("contract_sha256") != run.config_sha256
+        or any(audit.get(key) != value for key, value in expected.items())
+        or expected["status"] != "PASS"
+        or int(audit["filesystem_free_bytes"]) < expected["projected_bytes"] - expected["used_bytes"]
+    ):
+        raise RuntimeError("Experiment B project storage admission failed")
+    if args.mode == "main":
+        reports = [
+            json.loads((run.root / "preflight" / arm / "preflight_report.json").read_text())
+            for arm in ("B0", "B1")
+        ]
+        validate_paired_preflights(*reports, git_sha=git_sha, contract_sha256=run.config_sha256)
+    return run
+
+
 def main() -> None:
     args = _parse_args()
     git_sha = _require_clean_worktree()
+    layer_masking = _authorize_layer_masking(args, git_sha)
     config = _load_training_config(args.config)
-    if config.experiment_family == MAIN500M_EXPERIMENT_FAMILY:
+    if layer_masking is not None:
+        config.validate_three_way_alignment_evidence()
+    elif config.experiment_family == MAIN500M_EXPERIMENT_FAMILY:
         # This happens before NCCL initialization or any source-model/tokenizer load.
         _authorize_main500m_mode(config, args)
     elif args.continuation_authorization is not None:
@@ -1278,6 +1360,12 @@ def main() -> None:
             raise RuntimeError("gate-collapse recovery is limited to preflight and pilot modes")
     model_order = tuple(config.architecture.model_order)
     logical_target_count = len(model_order) * 8 * 7
+    masking_metadata = None if layer_masking is None else layer_masking.metadata()
+    review_milestones = (
+        tuple(step * 8192 for step in MASKING_MILESTONE_STEPS)
+        if layer_masking is not None
+        else getattr(getattr(config, "monitoring", None), "staged_milestone_exposures", ())
+    )
     controlled = None
     controlled_sha = None
     source_runtime = None
@@ -1317,7 +1405,7 @@ def main() -> None:
         if required_main_steps is None:
             required_main_steps = config.data.optimizer_steps
         required_main_steps = int(required_main_steps)
-        if args.max_steps != required_main_steps:
+        if layer_masking is None and args.max_steps != required_main_steps:
             raise RuntimeError("main mode cannot reduce the frozen 61,036-step budget")
     if args.resume_checkpoint is not None and (
         args.strategy != "model_owned" or args.skip_checkpoint
@@ -1387,6 +1475,11 @@ def main() -> None:
     alignment_manifest = _read_manifest(
         Path(config.runtime.alignment_manifest), "ASPD_V3_ON_THE_FLY_ALIGNMENT_MANIFEST"
     )
+    if layer_masking is not None and (
+        dataset_manifest["manifest_sha256"] != MASKING_DATASET_SHA256
+        or alignment_manifest["manifest_sha256"] != MASKING_ALIGNMENT_SHA256
+    ):
+        raise ValueError("Experiment B requires the historical v3.1 training stream provenance")
     if dataset_manifest["resolved_revision"] != config.data.dataset_revision:
         raise ValueError("dataset manifest does not resolve to the pinned revision")
     if alignment_manifest["model_order"] != list(model_order):
@@ -1397,7 +1490,7 @@ def main() -> None:
             alignment_manifest,
             dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
         )
-    if args.mode in {"main", "pilot"}:
+    if layer_masking is None and args.mode in {"main", "pilot"}:
         preflight_path = Path(config.runtime.preflight_evidence)
         if not preflight_path.is_file():
             raise RuntimeError("main-2b-v1 requires immutable distributed preflight evidence")
@@ -1512,6 +1605,7 @@ def main() -> None:
         checkpoint_manager: Any = ModelOwnedCheckpoint(
             args.run_dir / "checkpoints",
             keep_complete=config.runtime.keep_complete_checkpoints,
+            protected_steps=MASKING_MILESTONE_STEPS if layer_masking is not None else (),
         )
         if controlled is not None:
             source_runtime, source_checkpoint_manifest = checkpoint_manager.load_model_only(
@@ -1673,6 +1767,9 @@ def main() -> None:
                 }
             ),
         }
+        if layer_masking is not None:
+            run_manifest["stochastic_layer_masking"] = masking_metadata
+            run_manifest["optimizer_step_budget"] = args.max_steps
         if controlled is not None:
             run_manifest["controlled_retrain"] = {
                 "contract_path": str(args.controlled_contract),
@@ -1709,6 +1806,11 @@ def main() -> None:
             ):
                 if existing_manifest.get(key) != run_manifest[key]:
                     raise ValueError(f"existing run manifest changed at {key}")
+            if any(
+                existing_manifest.get(key) != run_manifest.get(key)
+                for key in ("stochastic_layer_masking", "optimizer_step_budget")
+            ):
+                raise ValueError("existing Experiment B run identity changed")
             if existing_manifest.get("controlled_retrain") != run_manifest.get(
                 "controlled_retrain"
             ):
@@ -1768,6 +1870,8 @@ def main() -> None:
             }
             if mismatch:
                 raise ValueError(f"controlled checkpoint resume provenance mismatch: {mismatch}")
+        if restored_runtime.get("stochastic_layer_masking") != masking_metadata:
+            raise ValueError("checkpoint stochastic layer masking identity changed")
         completed_steps = int(restored_runtime["completed_steps"])
         consumed_continuation_authorizations = list(
             restored_runtime.get("consumed_continuation_authorizations", [])
@@ -1800,20 +1904,24 @@ def main() -> None:
                 if rank == 0:
                     continuation_record = load_continuation_authorization(
                         args.continuation_authorization,
-                        authorization_root=Path(
-                            config.runtime.continuation_authorization_root
+                        authorization_root=(
+                            layer_masking.root / "continuation_authorizations"
+                            if layer_masking is not None
+                            else Path(config.runtime.continuation_authorization_root)
                         ),
                         pending_review=pending_review,
                         execution_contract_fingerprint=(
-                            config.execution_contract_fingerprint()
+                            layer_masking.execution_fingerprint()
+                            if layer_masking is not None
+                            else config.execution_contract_fingerprint()
                         ),
                         checkpoint_manifest_sha256=_sha256(latest / "manifest.json"),
                         approved_through_exposures=next_review_exposure(
                             int(pending_review["accepted_exposures"]),
-                            config.monitoring.staged_milestone_exposures,
+                            review_milestones,
                         ),
                         final_approved_through_exposures=(
-                            config.monitoring.staged_milestone_exposures[-1]
+                            review_milestones[-1]
                         ),
                     )
                 continuation_record = _broadcast_object(continuation_record)
@@ -1915,6 +2023,7 @@ def main() -> None:
     checkpoint_probe_optimizer_key = None
     checkpoint_probe_optimizer_value = None
     checkpoint_retry_pending = False
+    mask_replay_reference = None
     health_pause_requested = False
     milestone_pause_requested = False
     diagnostic_steps = {1, 2, 10, 50, 128, 256, 300, 500, 800, 1000, 1221}
@@ -1948,12 +2057,14 @@ def main() -> None:
         step_started = time.perf_counter()
         stage: dict[str, float] = {}
         step_anchor_ids: list[str] = []
+        local_mask_digest = hashlib.sha256() if layer_masking is not None else None
+        local_masked_entries = 0
         pool_losses: list[dict[str, float]] = []
         milestone_diagnostics_required = bool(
             config.experiment_family == MAIN500M_EXPERIMENT_FAMILY
             and milestone_diagnostic_due(
                 (completed_steps + 1) * 8192,
-                config.monitoring.staged_milestone_exposures,
+                review_milestones,
             )
         )
         if diagnostic_parameter_steps:
@@ -2024,6 +2135,20 @@ def main() -> None:
                 if args.strategy == "model_owned":
                     with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=True):
                         if controlled is None:
+                            layer_keep = None
+                            if layer_masking is not None:
+                                with _timed(args.profile_stages, stage, "layer_mask_sampling"):
+                                    layer_keep = sample_layer_keep(
+                                        layer_masking.probability,
+                                        seed=config.optimization.seed,
+                                        completed_steps=completed_steps,
+                                        pool_index=pool_index,
+                                        model_rank=rank,
+                                        anchor_shape=tuple(capture.valid_anchors.shape),
+                                    )
+                                    if layer_keep is not None and local_mask_digest is not None:
+                                        local_mask_digest.update(layer_keep.numpy().tobytes())
+                                        local_masked_entries += layer_keep.numel() - int(layer_keep.sum())
                             losses = _model_owned_backward(
                                 model,
                                 capture,
@@ -2038,6 +2163,8 @@ def main() -> None:
                                     >= ORIGINAL_ASPD_N_POOLS_TO_DEAD
                                 ),
                                 collect_diagnostics=collect_step_diagnostics,
+                                layer_keep=layer_keep,
+                                verify_shared_support=layer_masking is not None and args.mode == "preflight",
                             )
                         else:
                             losses = _controlled_activation_backward(
@@ -2163,6 +2290,18 @@ def main() -> None:
             dist.all_gather_object(
                 decoder_norms_by_rank, model.activation_decoder_norm_report()
             )
+        mask_diagnostics = None
+        if local_mask_digest is not None:
+            mask_diagnostics = [None] * world
+            dist.all_gather_object(
+                mask_diagnostics,
+                {
+                    "model": local_key,
+                    "sha256": local_mask_digest.hexdigest(),
+                    "masked": local_masked_entries,
+                    "eligible": len(step_anchor_ids) * 8,
+                },
+            )
         health = None
         if rank == 0:
             ordered_anchor_digest = hashlib.sha256()
@@ -2192,6 +2331,8 @@ def main() -> None:
                     "storage_free_bytes": shutil.disk_usage(args.run_dir).free,
                     "diagnostic_parameter_step": diagnostic_parameter_step,
                 }
+            if mask_diagnostics is not None:
+                metrics_row["layer_masking_by_rank"] = mask_diagnostics
             if getattr(config, "monitoring", None) is not None and collect_step_diagnostics:
                 if health_monitor is None:
                     raise RuntimeError(
@@ -2224,22 +2365,23 @@ def main() -> None:
             and args.mode == "main"
             and milestone_diagnostic_due(
                 counter_payload["accepted"],
-                config.monitoring.staged_milestone_exposures,
+                review_milestones,
             )
         )
         final_continuation_authorized = bool(
             config.experiment_family == MAIN500M_EXPERIMENT_FAMILY
             and continuation_authorized_through(
                 consumed_continuation_authorizations,
-                config.monitoring.staged_milestone_exposures[-1],
+                review_milestones[-1],
             )
         )
         milestone_pause_requested = bool(
             milestone_diagnostic_requested
+            and layer_masking is None
             and not final_continuation_authorized
             and milestone_pause_due(
                 counter_payload["accepted"],
-                config.monitoring.staged_milestone_exposures,
+                review_milestones,
             )
         )
         pause_reasons = [
@@ -2295,16 +2437,17 @@ def main() -> None:
                     if complete
                     else args.resume_checkpoint
                 )
-                if storage_reference is None:
+                if storage_reference is not None:
+                    latest_manifest = json.loads(
+                        (storage_reference / "manifest.json").read_text(encoding="utf-8")
+                    )
+                    estimated_checkpoint_bytes = int(latest_manifest["bytes_before_manifest"])
+                elif layer_masking is not None:
+                    estimated_checkpoint_bytes = layer_masking.full_checkpoint_reference_bytes
+                else:
                     raise RuntimeError(
                         "main checkpoint replacement has no complete recovery source"
                     )
-                latest_manifest = json.loads(
-                    (storage_reference / "manifest.json").read_text(encoding="utf-8")
-                )
-                estimated_checkpoint_bytes = int(
-                    latest_manifest["bytes_before_manifest"]
-                )
                 growth_margin_bytes = max(
                     CHECKPOINT_GROWTH_MINIMUM_BYTES,
                     estimated_checkpoint_bytes // 10,
@@ -2382,6 +2525,8 @@ def main() -> None:
                     consumed_continuation_authorizations
                 ),
             }
+            if layer_masking is not None:
+                runtime_state["stochastic_layer_masking"] = masking_metadata
             save_started = time.perf_counter()
             if args.strategy == "model_owned":
                 checkpoint_manifest = checkpoint_manager.save(
@@ -2410,6 +2555,11 @@ def main() -> None:
                             getattr(config.objective, "oracle_norm_evaluation", False)
                         ),
                         "factorial_arm_id": getattr(config, "arm_id", None),
+                        **(
+                            {"stochastic_layer_masking": masking_metadata}
+                            if layer_masking is not None
+                            else {}
+                        ),
                         "encoder_mixer": getattr(
                             config.architecture, "encoder_mixer", "hierarchical_transformer"
                         ),
@@ -2543,7 +2693,7 @@ def main() -> None:
                     {
                         "schema_version": 1,
                         "status": "CONTINUE_TO_FINAL"
-                        if final_continuation_authorized
+                        if final_continuation_authorized or layer_masking is not None
                         else "PENDING_RESEARCHER_REVIEW",
                         "optimizer_step": completed_steps,
                         "accepted_exposures": int(counter_payload["accepted"]),
@@ -2563,6 +2713,7 @@ def main() -> None:
             dist.all_gather_object(gathered_digests, local_digest)
             if not exact_resume_replay:
                 exact_resume_reference_digests = gathered_digests
+                mask_replay_reference = mask_diagnostics
                 if (
                     checkpoint_path is None
                     or checkpoint_probe_parameter is None
@@ -2637,6 +2788,8 @@ def main() -> None:
                     f"reference={exact_resume_reference_digests}, "
                     f"resumed={exact_resume_replayed_digests}"
                 )
+            if mask_replay_reference != mask_diagnostics:
+                raise RuntimeError("uninterrupted and resumed layer-mask sequences differ")
             exact_resume_parity = "BITWISE_EXACT"
         if args.mode == "resume_validation" and completed_steps == args.max_steps:
             if resume_validation_contract is None:
@@ -2851,6 +3004,17 @@ def main() -> None:
                 consumed_continuation_authorizations
             ),
         }
+        if layer_masking is not None:
+            report["stochastic_layer_masking"] = masking_metadata
+            report["storage_admission"] = json.loads(args.layer_masking_storage_report.read_text())
+            if args.mode == "preflight":
+                report["layer_masking_support_agreement"] = "PASS"
+                report["layer_masking_preflight_anchor_digests"] = [
+                    row["ordered_anchor_ids_sha256"] for row in rows
+                ]
+                report["layer_masking_by_rank"] = [
+                    row["layer_masking_by_rank"] for row in rows
+                ]
         if health_pause_requested or milestone_pause_requested:
             report["scientific_review"] = milestone_scientific_summary(rows[-1])
             report["recovery_checkpoint"] = {
@@ -2919,7 +3083,11 @@ def main() -> None:
             and not health_pause_requested
             and not milestone_pause_requested
         ):
-            expected_preflight = Path(config.runtime.preflight_evidence)
+            expected_preflight = (
+                args.run_dir / "preflight_report.json"
+                if layer_masking is not None
+                else Path(config.runtime.preflight_evidence)
+            )
             if args.run_dir != expected_preflight.parent:
                 raise ValueError(
                     "final preflight run directory must equal the configured evidence directory"
