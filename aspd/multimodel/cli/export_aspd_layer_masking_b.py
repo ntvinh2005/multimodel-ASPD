@@ -62,6 +62,9 @@ def load_measured_arm(run: LayerMaskingRun) -> tuple[dict, dict, list[str]] | No
             continue
         checkpoint = root / "checkpoints" / f"step-{step:09d}"
         marker = checkpoint / "COMPLETE"
+        if not marker.is_file() and step == MILESTONE_STEPS[-1]:
+            checkpoint = root / "weights" / f"step-{step:09d}"
+            marker = checkpoint / "COMPLETE"
         if not marker.is_file():
             continue
         checkpoint_manifest = checkpoint / "manifest.json"

@@ -22,6 +22,11 @@ MILESTONE_STEPS = (1221, 3052, 6104, 12208)
 PREFLIGHT_STEPS = 4
 PROJECT_STORAGE_CEILING_BYTES = 1_000_000_000_000
 MAX_PREFLIGHT_STORAGE_CEILING_BYTES = 1_100_000_000_000
+PRODUCTION_STORAGE_CEILING_BYTES = 1_120_000_000_000
+PRODUCTION_STORAGE_MODE = "rolling_full_final_fp32_v1"
+PREFLIGHT_EXECUTION_SHA = "efb8d853d4f87bc15d68d6ced6599d45c8a66315"
+FINAL_WEIGHTS_ESTIMATE_BYTES = 42_422_330_604
+LIVE_LEDGER_RESERVE_BYTES = 12 * 1024**3
 RNG_DOMAIN = "aspd-v31-layer-masking-b-v1"
 ARM_PROBABILITY = {"B0": 0.0, "B1": 0.05}
 
@@ -172,7 +177,11 @@ class LayerMaskingRun:
             == peer.metadata()
         )
 
-    def storage_projection(self, phase: str, used_bytes: int) -> dict[str, int | str]:
+    def storage_projection(
+        self, phase: str, used_bytes: int, *, lean_production: bool = False
+    ) -> dict[str, int | str]:
+        if lean_production and phase != "main":
+            raise ValueError("rolling production policy requires main mode")
         if used_bytes < 0:
             raise ValueError("project storage measurement must be nonnegative")
         # The main lane retains eight milestones, seven of which already exist
@@ -187,7 +196,33 @@ class LayerMaskingRun:
             snapshots = 2 * len(MILESTONE_STEPS) + 2
             ceiling = self.storage_ceiling
         reserve = 16 * 1024**3
-        projected = used_bytes + snapshots * self.full_checkpoint_reference_bytes + reserve
+        weights = ledger = credit = 0
+        if lean_production:
+            ceiling = PRODUCTION_STORAGE_CEILING_BYTES
+            snapshots = 2
+            # B1's audit already includes B0's final weights and frozen run ledger.
+            weights = FINAL_WEIGHTS_ESTIMATE_BYTES if self.arm == "B0" else 0
+            ledger = LIVE_LEDGER_RESERVE_BYTES * (2 if self.arm == "B0" else 1)
+            # Existing complete checkpoints are already included in used_bytes on resume.
+            # Count an allocated-byte lower bound for only unlinked regular shard files.
+            for marker in self.run_dir("main").glob("checkpoints/step-*/COMPLETE"):
+                manifest = marker.parent / "manifest.json"
+                if json.loads(marker.read_text()).get("manifest_sha256") != file_sha(manifest):
+                    raise ValueError("cannot credit a production checkpoint with an invalid seal")
+                credit += sum(
+                    file.stat().st_blocks * 512
+                    for file in marker.parent.rglob("*")
+                    if not file.is_symlink() and file.is_file() and file.stat().st_nlink == 1
+                )
+            credit = min(credit, used_bytes, snapshots * self.full_checkpoint_reference_bytes)
+        projected = (
+            used_bytes
+            - credit
+            + snapshots * self.full_checkpoint_reference_bytes
+            + reserve
+            + weights
+            + ledger
+        )
         return {
             "status": "PASS" if projected <= ceiling else "STORAGE_BLOCKED",
             "phase": phase,
@@ -197,9 +232,19 @@ class LayerMaskingRun:
             "growth_and_staging_reserve_bytes": reserve,
             "projected_bytes": projected,
             "ceiling_bytes": ceiling,
+            **(
+                {
+                    "production_storage_mode": PRODUCTION_STORAGE_MODE,
+                    "existing_checkpoint_credit_bytes": credit,
+                    "retained_weights_reserve_bytes": weights,
+                    "live_ledger_reserve_bytes": ledger,
+                }
+                if lean_production
+                else {}
+            ),
         }
 
-    def measure_storage(self, phase: str) -> dict[str, int | str]:
+    def project_usage_bytes(self) -> int:
         # A single invocation counts shared inodes once across the declared roots.
         # Filesystem quota/free space is checked separately from the project cap.
         roots = tuple(dict.fromkeys(path.resolve(strict=True) for path in self.storage_roots))
@@ -212,7 +257,12 @@ class LayerMaskingRun:
         total = output.splitlines()[-1].split()
         if total[1:] != ["total"]:
             raise RuntimeError("could not account for project storage")
-        projection = self.storage_projection(phase, int(total[0]))
+        return int(total[0])
+
+    def measure_storage(self, phase: str, *, lean_production: bool = False) -> dict[str, int | str]:
+        projection = self.storage_projection(
+            phase, self.project_usage_bytes(), lean_production=lean_production
+        )
         parent = self.root
         while not parent.exists():
             parent = parent.parent

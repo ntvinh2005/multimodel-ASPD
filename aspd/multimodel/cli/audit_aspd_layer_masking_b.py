@@ -16,11 +16,12 @@ def main() -> None:
     parser.add_argument("--base-config", type=Path, required=True)
     parser.add_argument("--arm", choices=("B0", "B1"), required=True)
     parser.add_argument("--phase", choices=("preflight", "main"), required=True)
+    parser.add_argument("--lean-production", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     run = LayerMaskingRun.load(args.config, args.base_config, args.arm)
     admission = {
-        **run.measure_storage(args.phase),
+        **run.measure_storage(args.phase, lean_production=args.lean_production),
         "contract_sha256": run.config_sha256,
         "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"),

@@ -1,6 +1,16 @@
 # Experiment B · Stochastic layer masking
 
-**Status: implementation and CPU regression verified. GPU preflight and production are storage-blocked. Scientific outcome: inconclusive.** No Experiment B training or evaluation measurements exist. The Workbench displays the measured storage audit and leaves the arm results unavailable. [Audit and Workbench payload](aspd_v31_layer_masking_b_assets/summary.json)
+**Production update, 2026-12-07.** The matched GPU preflights passed on RTX PRO 6000 (B0 job `54475489`, B1 job `54475490`). The researcher approved sequential production and a checkpoint-retention exception. The original implementation and storage findings below remain part of the experiment record. [Pinned preflight report](https://github.com/ntvinh2005/multimodel-ASPD/blob/8b0e182f5d7e3737901c4fe94ee46323cb136e55/docs/multimodel/results/aspd_v31_layer_masking_b_preflight.md)
+
+## Production storage and recovery
+
+Production uses one three-GPU allocation at a time. B1 depends on the successful completion and finalization of B0. Each arm trains from the same fresh initialization to 12,208 optimizer steps. The production policy changes checkpoint retention and keeps the training configuration, mask-generating stream and checkpoint-resume behavior from the qualified preflight.
+
+The approved cleanup removed approximately 254.58 GB in two engineering-only full-resume bundles and 55.33 GB in two duplicate ledger copies. The original preflight measurement reports and the 500M checkpoint remain available. The post-cleanup audit measured 744,030,588,928 bytes of project storage and projected 1,107,161,243,302 bytes for sequential production under the Experiment B ceiling of 1,120,000,000,000 bytes. The scheduler launcher repeats the audit before each arm. The trainer also checks the projected project and filesystem usage before each checkpoint write.
+
+At 10M, 25M and 50M, production retains diagnostics and checkpoint manifests. The full optimizer checkpoints rotate in two slots, preserving an available recovery checkpoint during each subsequent save. At 100M, the finalizer independently verifies the full checkpoint seal, retains the exact FP32 model shards with their own DCP metadata and manifests, and then reclaims that arm's rotating full checkpoints. The compact terminal weights are for evaluation. Exact optimizer resume is available through the full checkpoints during training. B1 finalization verifies the complete paired initialization and ordered anchor ledgers before sealing its weights.
+
+**Original status: implementation and CPU regression verified. GPU preflight and production are storage-blocked. Scientific outcome: inconclusive.** No Experiment B training or evaluation measurements exist. The Workbench displays the measured storage audit and leaves the arm results unavailable. [Audit and Workbench payload](aspd_v31_layer_masking_b_assets/summary.json)
 
 ## Baseline provenance
 

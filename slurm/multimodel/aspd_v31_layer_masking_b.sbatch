@@ -39,9 +39,13 @@ BASE_CONFIG=configs/multimodel/aspd_v3/main500m_preparation_v1.yaml
 MASKING_CONFIG=configs/multimodel/aspd_v3/layer_masking_b_v1.yaml
 AUDIT_DIR=$(mktemp -d "${SLURM_TMPDIR:-/tmp}/aspd-layer-masking.XXXXXX")
 AUDIT_PATH="${AUDIT_DIR}/storage.json"
+STORAGE_ARGS=()
+if [[ "${PHASE}" == main ]]; then
+  STORAGE_ARGS=(--lean-production)
+fi
 "${PYTHON}" -m aspd.multimodel.cli.audit_aspd_layer_masking_b \
   --config "${MASKING_CONFIG}" --base-config "${BASE_CONFIG}" \
-  --arm "${ARM}" --phase "${PHASE}" --output "${AUDIT_PATH}"
+  --arm "${ARM}" --phase "${PHASE}" --output "${AUDIT_PATH}" "${STORAGE_ARGS[@]}"
 RUN_DIR=$("${PYTHON}" -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_dir"])' "${AUDIT_PATH}")
 
 CONTINUATION_ARGS=()
@@ -69,7 +73,8 @@ setsid "${TORCHRUN}" --standalone --nnodes=1 --nproc-per-node=3 \
   -m aspd.multimodel.cli.train_aspd_v3_2b --mode "${PHASE}" --strategy model_owned \
   --config "${BASE_CONFIG}" --run-dir "${RUN_DIR}" --max-steps "${STEPS}" --warmup-steps 0 \
   --local-files-only --layer-masking-config "${MASKING_CONFIG}" --layer-masking-arm "${ARM}" \
-  --layer-masking-storage-report "${AUDIT_PATH}" "${CONTINUATION_ARGS[@]}" &
+  --layer-masking-storage-report "${AUDIT_PATH}" --layer-masking-lean-production \
+  "${CONTINUATION_ARGS[@]}" &
 TRAINER_PID=$!
 while true; do
   TRAINER_RC=0
@@ -78,4 +83,10 @@ while true; do
     break
   fi
 done
-exit "${TRAINER_RC}"
+if [[ "${TRAINER_RC}" -ne 0 ]]; then
+  exit "${TRAINER_RC}"
+fi
+# B1 uses afterok. A signal-only checkpoint must not release the dependent arm.
+"${PYTHON}" -m aspd.multimodel.cli.finalize_aspd_layer_masking_b \
+  --config "${MASKING_CONFIG}" --base-config "${BASE_CONFIG}" --arm "${ARM}" \
+  --source-git-sha "$3"

@@ -216,3 +216,82 @@ def test_preflight_exception_counts_only_pending_checkpoint_writes(tmp_path):
     assert second["status"] == "PASS"
     manifest.write_text('{"status":"tampered"}')
     assert treatment.storage_projection("preflight", with_baseline)["status"] == "STORAGE_BLOCKED"
+
+
+def test_lean_production_envelope_accounts_for_weights_ledgers_and_staging(tmp_path):
+    from dataclasses import replace
+
+    from aspd.multimodel.v3.layer_masking import (
+        FINAL_WEIGHTS_ESTIMATE_BYTES,
+        LIVE_LEDGER_RESERVE_BYTES,
+        PRODUCTION_STORAGE_CEILING_BYTES,
+        PRODUCTION_STORAGE_MODE,
+    )
+
+    run = LayerMaskingRun("b" * 64, "a" * 64, "B0", tmp_path, (tmp_path,), 10**12, 138_879_325_405)
+    used = 743_300_000_000
+    start = run.storage_projection("main", used, lean_production=True)
+    assert start["status"] == "PASS"
+    assert start["production_storage_mode"] == PRODUCTION_STORAGE_MODE
+    assert start["ceiling_bytes"] == PRODUCTION_STORAGE_CEILING_BYTES
+    assert start["checkpoint_slots"] == 2
+    assert start["retained_weights_reserve_bytes"] == FINAL_WEIGHTS_ESTIMATE_BYTES
+    assert start["live_ledger_reserve_bytes"] == 2 * LIVE_LEDGER_RESERVE_BYTES
+    peer_bytes = FINAL_WEIGHTS_ESTIMATE_BYTES + LIVE_LEDGER_RESERVE_BYTES
+    followup = replace(run, arm="B1").storage_projection(
+        "main", used + peer_bytes, lean_production=True
+    )
+    assert followup["projected_bytes"] == start["projected_bytes"]
+    assert (
+        run.storage_projection("main", used + 25_000_000_000, lean_production=True)["status"]
+        == "STORAGE_BLOCKED"
+    )
+    with pytest.raises(ValueError, match="main mode"):
+        run.storage_projection("preflight", used, lean_production=True)
+
+
+def test_final_model_hardlinks_load_exact_weights_after_full_prune(tmp_path):
+    import shutil
+
+    import torch.distributed.checkpoint as dcp
+
+    from aspd.multimodel.cli.finalize_aspd_layer_masking_b import retain_model_only
+    from aspd.multimodel.v3.data import write_json_immutable
+    from aspd.multimodel.v3.layer_masking import file_sha
+
+    source = tmp_path / "checkpoints" / "step-000012208"
+    rank = source / "rank-00000"
+    rank.mkdir(parents=True)
+    model = {"weight": torch.arange(12, dtype=torch.float32).reshape(3, 4)}
+    optimizer = {"moments": torch.ones_like(model["weight"])}
+    dcp.save(
+        {"model": model, "optimizer": optimizer},
+        storage_writer=dcp.FileSystemWriter(rank / "dcp", single_file_per_rank=False),
+        no_dist=True,
+    )
+    write_json_immutable(
+        rank / "sidecar.json", {"runtime_state": {"stream": {}, "accepted_exposures": 100007936}}
+    )
+    write_json_immutable(
+        source / "manifest.json",
+        {
+            "world_size": 1,
+            "status": "COMPLETE",
+            "step": 12208,
+            "rank_sidecar_sha256": {"rank-00000": file_sha(rank / "sidecar.json")},
+            "rank_dcp_metadata_sha256": {"rank-00000": file_sha(rank / "dcp" / ".metadata")},
+        },
+    )
+    write_json_immutable(
+        source / "COMPLETE", {"manifest_sha256": file_sha(source / "manifest.json")}
+    )
+    output = tmp_path / "weights" / source.name
+    compact = retain_model_only(source, output)
+    assert compact["checkpoint_kind"] == "model_only"
+    assert retain_model_only(source, output) == compact
+    shutil.rmtree(source)
+    reader = dcp.FileSystemReader(output / "rank-00000" / "dcp")
+    assert list(reader.read_metadata().state_dict_metadata) == ["model.weight"]
+    restored = {"model": {"weight": torch.zeros_like(model["weight"])}}
+    dcp.load(restored, storage_reader=reader, no_dist=True)
+    assert torch.equal(model["weight"], restored["model"]["weight"])

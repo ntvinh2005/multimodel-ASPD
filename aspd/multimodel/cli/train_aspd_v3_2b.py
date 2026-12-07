@@ -69,12 +69,15 @@ from aspd.multimodel.v3.layer_masking import (
     MILESTONE_STEPS as MASKING_MILESTONE_STEPS,
 )
 from aspd.multimodel.v3.layer_masking import (
-    PREFLIGHT_STEPS as MASKING_PREFLIGHT_STEPS,
-)
-from aspd.multimodel.v3.layer_masking import (
+    PREFLIGHT_EXECUTION_SHA,
+    PRODUCTION_STORAGE_CEILING_BYTES,
+    PRODUCTION_STORAGE_MODE,
     LayerMaskingRun,
     sample_layer_keep,
     validate_paired_preflights,
+)
+from aspd.multimodel.v3.layer_masking import (
+    PREFLIGHT_STEPS as MASKING_PREFLIGHT_STEPS,
 )
 from aspd.multimodel.v3.main500m_config import (
     EXPERIMENT_FAMILY as MAIN500M_EXPERIMENT_FAMILY,
@@ -271,6 +274,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--layer-masking-config", type=Path)
     parser.add_argument("--layer-masking-arm", choices=("B0", "B1"))
     parser.add_argument("--layer-masking-storage-report", type=Path)
+    parser.add_argument("--layer-masking-lean-production", action="store_true")
     parser.add_argument(
         "--resume-checkpoint",
         type=Path,
@@ -1168,6 +1172,8 @@ def _canonical_metric_rows(
 def _authorize_layer_masking(args: argparse.Namespace, git_sha: str) -> LayerMaskingRun | None:
     options = (args.layer_masking_config, args.layer_masking_arm, args.layer_masking_storage_report)
     if not any(options):
+        if args.layer_masking_lean_production:
+            raise ValueError("lean production requires Experiment B")
         return None
     if not all(options):
         raise ValueError("Experiment B requires config, arm, and a Slurm storage audit")
@@ -1191,7 +1197,9 @@ def _authorize_layer_masking(args: argparse.Namespace, git_sha: str) -> LayerMas
         raise ValueError("Experiment B cannot resume an existing directory without a complete checkpoint")
     job_id = os.environ.get("SLURM_JOB_ID")
     audit = json.loads(args.layer_masking_storage_report.read_text())
-    expected = run.storage_projection(args.mode, int(audit["used_bytes"]))
+    expected = run.storage_projection(
+        args.mode, int(audit["used_bytes"]), lean_production=args.layer_masking_lean_production
+    )
     if (
         not job_id
         or audit.get("slurm_job_id") != job_id
@@ -1207,7 +1215,24 @@ def _authorize_layer_masking(args: argparse.Namespace, git_sha: str) -> LayerMas
             json.loads((run.root / "preflight" / arm / "preflight_report.json").read_text())
             for arm in ("B0", "B1")
         ]
-        validate_paired_preflights(*reports, git_sha=git_sha, contract_sha256=run.config_sha256)
+        validate_paired_preflights(
+            *reports,
+            git_sha=PREFLIGHT_EXECUTION_SHA if args.layer_masking_lean_production else git_sha,
+            contract_sha256=run.config_sha256,
+        )
+        if args.layer_masking_lean_production and run.arm == "B1":
+            peer_receipt = run.root / "main" / "B0" / "FINAL_WEIGHTS.json"
+            peer = json.loads(peer_receipt.read_text())
+            weights = run.root / "main" / "B0" / "weights" / f"step-{MASKING_MILESTONE_STEPS[-1]:09d}"
+            marker = json.loads((weights / "COMPLETE").read_text())
+            if (
+                peer.get("status") != "PASS"
+                or peer.get("source_git_sha") != git_sha
+                or peer.get("removed_full_checkpoints") is not True
+                or marker["manifest_sha256"] != _sha256(weights / "manifest.json")
+                or peer["weights_manifest_sha256"] != marker["manifest_sha256"]
+            ):
+                raise ValueError("B1 requires B0's sealed compact final weights and reclaimed rolling storage")
     return run
 
 
@@ -1605,7 +1630,11 @@ def main() -> None:
         checkpoint_manager: Any = ModelOwnedCheckpoint(
             args.run_dir / "checkpoints",
             keep_complete=config.runtime.keep_complete_checkpoints,
-            protected_steps=MASKING_MILESTONE_STEPS if layer_masking is not None else (),
+            protected_steps=(
+                MASKING_MILESTONE_STEPS
+                if layer_masking is not None and not args.layer_masking_lean_production
+                else ()
+            ),
         )
         if controlled is not None:
             source_runtime, source_checkpoint_manifest = checkpoint_manager.load_model_only(
@@ -1770,6 +1799,8 @@ def main() -> None:
         if layer_masking is not None:
             run_manifest["stochastic_layer_masking"] = masking_metadata
             run_manifest["optimizer_step_budget"] = args.max_steps
+            if args.layer_masking_lean_production:
+                run_manifest["production_storage_mode"] = PRODUCTION_STORAGE_MODE
         if controlled is not None:
             run_manifest["controlled_retrain"] = {
                 "contract_path": str(args.controlled_contract),
@@ -1808,7 +1839,7 @@ def main() -> None:
                     raise ValueError(f"existing run manifest changed at {key}")
             if any(
                 existing_manifest.get(key) != run_manifest.get(key)
-                for key in ("stochastic_layer_masking", "optimizer_step_budget")
+                for key in ("stochastic_layer_masking", "optimizer_step_budget", "production_storage_mode")
             ):
                 raise ValueError("existing Experiment B run identity changed")
             if existing_manifest.get("controlled_retrain") != run_manifest.get(
@@ -2473,6 +2504,17 @@ def main() -> None:
                         growth_margin_bytes=growth_margin_bytes,
                     ),
                 }
+                if args.layer_masking_lean_production:
+                    project_used_bytes = layer_masking.project_usage_bytes()
+                    next_write_bytes = max(
+                        estimated_checkpoint_bytes, layer_masking.full_checkpoint_reference_bytes
+                    ) + growth_margin_bytes
+                    storage_preflight["project_used_bytes"] = project_used_bytes
+                    storage_preflight["project_ceiling_bytes"] = PRODUCTION_STORAGE_CEILING_BYTES
+                    storage_preflight["project_peak_bytes"] = project_used_bytes + next_write_bytes
+                    storage_preflight["ready"] &= (
+                        storage_preflight["project_peak_bytes"] <= PRODUCTION_STORAGE_CEILING_BYTES
+                    )
                 _append_jsonl(
                     args.run_dir / "checkpoint_storage_preflight.jsonl",
                     storage_preflight,
@@ -2687,6 +2729,12 @@ def main() -> None:
             if rank == 0 and milestone_diagnostic_requested:
                 if checkpoint_path is None or checkpoint_manifest is None:
                     raise RuntimeError("milestone diagnostic has no complete checkpoint")
+                if args.layer_masking_lean_production:
+                    ledger_dir = args.run_dir / "milestone_manifests"
+                    ledger_dir.mkdir(exist_ok=True)
+                    write_json_immutable(
+                        ledger_dir / f"step-{completed_steps:09d}.json", checkpoint_manifest
+                    )
                 write_json_immutable(
                     args.run_dir
                     / f"milestone_diagnostic_step_{completed_steps:09d}.json",
