@@ -8,7 +8,7 @@ import math
 import shutil
 import subprocess
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import torch
@@ -20,6 +20,8 @@ DATASET_MANIFEST_SHA256 = "a258974d21ceac3457529644be07459518fde7bc28501abde5c67
 ALIGNMENT_MANIFEST_SHA256 = "44e9301642275e6175124ed79e209b089d47f133cfc51a45079fd3c5301f685e"
 MILESTONE_STEPS = (1221, 3052, 6104, 12208)
 PREFLIGHT_STEPS = 4
+PROJECT_STORAGE_CEILING_BYTES = 1_000_000_000_000
+MAX_PREFLIGHT_STORAGE_CEILING_BYTES = 1_100_000_000_000
 RNG_DOMAIN = "aspd-v31-layer-masking-b-v1"
 ARM_PROBABILITY = {"B0": 0.0, "B1": 0.05}
 
@@ -72,10 +74,19 @@ class LayerMaskingRun:
     storage_roots: tuple[Path, ...]
     storage_ceiling: int
     full_checkpoint_reference_bytes: int
+    preflight_storage_ceiling: int | None = None
 
     @classmethod
     def load(cls, path: Path, base: Path, arm: str) -> LayerMaskingRun:
         data = yaml.safe_load(path.read_text())
+        preflight_ceiling = data.get("preflight_storage_ceiling_bytes")
+        if preflight_ceiling is not None and (
+            type(preflight_ceiling) is not int
+            or not PROJECT_STORAGE_CEILING_BYTES
+            <= preflight_ceiling
+            <= MAX_PREFLIGHT_STORAGE_CEILING_BYTES
+        ):
+            raise ValueError("Experiment B preflight storage exception is out of bounds")
         if (
             data["schema_version"] != 1
             or data["experiment"] != RNG_DOMAIN
@@ -88,7 +99,7 @@ class LayerMaskingRun:
             or data["preflight_steps"] != PREFLIGHT_STEPS
             or file_sha(base) != BASE_CONFIG_SHA256
             or data["base_config_sha256"] != BASE_CONFIG_SHA256
-            or data["storage_ceiling_bytes"] != 10**12
+            or data["storage_ceiling_bytes"] != PROJECT_STORAGE_CEILING_BYTES
         ):
             raise ValueError("Experiment B frozen scientific or storage contract changed")
         root = Path(data["output_root"])
@@ -111,6 +122,7 @@ class LayerMaskingRun:
             storage_roots,
             data["storage_ceiling_bytes"],
             int(manifest["bytes_before_manifest"]),
+            preflight_ceiling,
         )
 
     @property
@@ -135,6 +147,31 @@ class LayerMaskingRun:
             (self.base_config_sha256 + json.dumps(self.metadata(), sort_keys=True)).encode()
         ).hexdigest()
 
+    def _retained_peer_preflight_checkpoint(self) -> bool:
+        peer = replace(self, arm="B1" if self.arm == "B0" else "B0")
+        root = peer.run_dir("preflight")
+        joint_report = root / "preflight_report.json"
+        checkpoint = root / "checkpoints" / f"step-{PREFLIGHT_STEPS - 1:09d}"
+        if not joint_report.is_file() or not (checkpoint / "COMPLETE").is_file():
+            return False
+        report = json.loads(joint_report.read_text())
+        manifest_path = checkpoint / "manifest.json"
+        marker = json.loads((checkpoint / "COMPLETE").read_text())
+        manifest = json.loads(manifest_path.read_text())
+        return (
+            report.get("status") == "PASS"
+            and report.get("optimizer_steps") == PREFLIGHT_STEPS
+            and report.get("uninterrupted_vs_resumed_next_update") == "BITWISE_EXACT"
+            and report.get("stochastic_layer_masking") == peer.metadata()
+            and Path(report["checkpoint_path"]) == checkpoint
+            and marker.get("manifest_sha256") == file_sha(manifest_path)
+            and manifest.get("status") == "COMPLETE"
+            and manifest.get("step") == PREFLIGHT_STEPS - 1
+            and manifest.get("world_size") == 3
+            and manifest.get("experiment_metadata", {}).get("stochastic_layer_masking")
+            == peer.metadata()
+        )
+
     def storage_projection(self, phase: str, used_bytes: int) -> dict[str, int | str]:
         if used_bytes < 0:
             raise ValueError("project storage measurement must be nonnegative")
@@ -142,18 +179,24 @@ class LayerMaskingRun:
         # at the final write, plus the live rolling checkpoint at that boundary.
         # Reserve a second rolling copy for interruption/atomic retry headroom.
         self.run_dir(phase)
-        snapshots = (2 * len(MILESTONE_STEPS) + 2) if phase == "main" else 2
+        if phase == "preflight":
+            # The retained peer already contributes to used_bytes. Count only pending writes.
+            snapshots = 2 - int(self._retained_peer_preflight_checkpoint())
+            ceiling = self.preflight_storage_ceiling or self.storage_ceiling
+        else:
+            snapshots = 2 * len(MILESTONE_STEPS) + 2
+            ceiling = self.storage_ceiling
         reserve = 16 * 1024**3
         projected = used_bytes + snapshots * self.full_checkpoint_reference_bytes + reserve
         return {
-            "status": "PASS" if projected <= self.storage_ceiling else "STORAGE_BLOCKED",
+            "status": "PASS" if projected <= ceiling else "STORAGE_BLOCKED",
             "phase": phase,
             "used_bytes": used_bytes,
             "reference_checkpoint_bytes": self.full_checkpoint_reference_bytes,
             "checkpoint_slots": snapshots,
             "growth_and_staging_reserve_bytes": reserve,
             "projected_bytes": projected,
-            "ceiling_bytes": self.storage_ceiling,
+            "ceiling_bytes": ceiling,
         }
 
     def measure_storage(self, phase: str) -> dict[str, int | str]:

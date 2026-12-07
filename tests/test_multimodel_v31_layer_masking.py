@@ -156,3 +156,63 @@ def test_production_admission_rejects_mismatched_preflight_anchor_order():
     mismatched["layer_masking_by_rank"][0][0]["masked"] = 0
     with pytest.raises(ValueError, match="mask frequency"):
         validate_paired_preflights(control, mismatched, git_sha="source", contract_sha256="config")
+
+
+def test_preflight_exception_counts_only_pending_checkpoint_writes(tmp_path):
+    import json
+    from dataclasses import replace
+
+    from aspd.multimodel.v3.layer_masking import file_sha
+
+    initial_bytes = 798_593_073_152
+    baseline = LayerMaskingRun(
+        "b" * 64,
+        "a" * 64,
+        "B0",
+        tmp_path,
+        (tmp_path,),
+        1_000_000_000_000,
+        138_879_325_405,
+        1_100_000_000_000,
+    )
+    first = baseline.storage_projection("preflight", initial_bytes)
+    assert first["status"] == "PASS"
+    assert first["checkpoint_slots"] == 2
+    assert first["ceiling_bytes"] == 1_100_000_000_000
+    assert baseline.storage_projection("main", initial_bytes)["ceiling_bytes"] == 1_000_000_000_000
+
+    treatment = replace(baseline, arm="B1")
+    with_baseline = initial_bytes + 127_271_274_517
+    assert treatment.storage_projection("preflight", with_baseline)["status"] == "STORAGE_BLOCKED"
+
+    root = baseline.run_dir("preflight")
+    checkpoint = root / "checkpoints" / "step-000000003"
+    checkpoint.mkdir(parents=True)
+    manifest = checkpoint / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "status": "COMPLETE",
+                "step": 3,
+                "world_size": 3,
+                "experiment_metadata": {"stochastic_layer_masking": baseline.metadata()},
+            }
+        )
+    )
+    (checkpoint / "COMPLETE").write_text(json.dumps({"manifest_sha256": file_sha(manifest)}))
+    (root / "preflight_report.json").write_text(
+        json.dumps(
+            {
+                "status": "PASS",
+                "optimizer_steps": 4,
+                "checkpoint_path": str(checkpoint),
+                "uninterrupted_vs_resumed_next_update": "BITWISE_EXACT",
+                "stochastic_layer_masking": baseline.metadata(),
+            }
+        )
+    )
+    second = treatment.storage_projection("preflight", with_baseline)
+    assert second["checkpoint_slots"] == 1
+    assert second["status"] == "PASS"
+    manifest.write_text('{"status":"tampered"}')
+    assert treatment.storage_projection("preflight", with_baseline)["status"] == "STORAGE_BLOCKED"

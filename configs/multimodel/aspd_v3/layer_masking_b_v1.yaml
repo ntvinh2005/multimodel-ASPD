@@ -15,5 +15,7 @@ project_storage_roots:
   - /orange/thai/vinhnguyen1/aspd_v3
   - /orange/thai/vinhnguyen1/multimodel-ASPD
 storage_ceiling_bytes: 1000000000000
+# Researcher granted a small Experiment B exception. Bound it to paired preflight.
+preflight_storage_ceiling_bytes: 1100000000000
 checkpoint_size_reference: /blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/deleted_checkpoint_manifests/2026-11-11_storage_cleanup/aspd_v3_1_three_model_168targets_c8192_k32_500m_v1_resume_step10000_timeoutfix_6cf7d07-step-000013000/manifest.json
 checkpoint_size_reference_sha256: e87e32d62137c879d14f26a321fb0b009e4373a0075a9a67e58256616731549e
