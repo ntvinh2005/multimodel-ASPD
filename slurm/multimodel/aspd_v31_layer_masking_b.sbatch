@@ -13,10 +13,17 @@
 #SBATCH --error=/blue/thai/share/multimodel-ASPD/logs/aspd-v31-layer-masking-%j.err
 set -euo pipefail
 
+HISTORICAL_BASELINE=""
 case "${1:-} ${2:-}" in
   "preflight B0"|"preflight B1") PHASE=preflight; ARM=$2; STEPS=4 ;;
   "main B0"|"main B1") PHASE=main; ARM=$2; STEPS=12208 ;;
-  *) echo "Supply phase (preflight or main), arm (B0 or B1), and reviewed commit." >&2; exit 2 ;;
+  "main-historical B1")
+    PHASE=main
+    ARM=B1
+    STEPS=12208
+    HISTORICAL_BASELINE=docs/multimodel/results/aspd_v31_layer_masking_b_assets/historical_b0_100m_diagnostic.json
+    ;;
+  *) echo "Supply preflight or main with an arm, or main-historical B1, and the reviewed commit." >&2; exit 2 ;;
 esac
 cd "${SLURM_SUBMIT_DIR:?Submit from the reviewed Experiment B worktree}"
 if [[ "$(git rev-parse HEAD)" != "${3:?Pass the reviewed commit}" || -n "$(git status --porcelain)" ]]; then
@@ -40,12 +47,18 @@ MASKING_CONFIG=configs/multimodel/aspd_v3/layer_masking_b_v1.yaml
 AUDIT_DIR=$(mktemp -d "${SLURM_TMPDIR:-/tmp}/aspd-layer-masking.XXXXXX")
 AUDIT_PATH="${AUDIT_DIR}/storage.json"
 STORAGE_ARGS=()
+HISTORICAL_TRAINER_ARGS=()
+HISTORICAL_RECORD_ARGS=()
+if [[ -n "${HISTORICAL_BASELINE}" ]]; then
+  HISTORICAL_TRAINER_ARGS=(--layer-masking-historical-baseline "${HISTORICAL_BASELINE}")
+  HISTORICAL_RECORD_ARGS=(--historical-baseline "${HISTORICAL_BASELINE}")
+fi
 if [[ "${PHASE}" == main ]]; then
   STORAGE_ARGS=(--lean-production)
 fi
 "${PYTHON}" -m aspd.multimodel.cli.audit_aspd_layer_masking_b \
   --config "${MASKING_CONFIG}" --base-config "${BASE_CONFIG}" \
-  --arm "${ARM}" --phase "${PHASE}" --output "${AUDIT_PATH}" "${STORAGE_ARGS[@]}"
+  --arm "${ARM}" --phase "${PHASE}" --output "${AUDIT_PATH}" "${STORAGE_ARGS[@]}" "${HISTORICAL_RECORD_ARGS[@]}"
 RUN_DIR=$("${PYTHON}" -c 'import json,sys; print(json.load(open(sys.argv[1]))["run_dir"])' "${AUDIT_PATH}")
 
 CONTINUATION_ARGS=()
@@ -74,7 +87,7 @@ setsid "${TORCHRUN}" --standalone --nnodes=1 --nproc-per-node=3 \
   --config "${BASE_CONFIG}" --run-dir "${RUN_DIR}" --max-steps "${STEPS}" --warmup-steps 0 \
   --local-files-only --layer-masking-config "${MASKING_CONFIG}" --layer-masking-arm "${ARM}" \
   --layer-masking-storage-report "${AUDIT_PATH}" --layer-masking-lean-production \
-  "${CONTINUATION_ARGS[@]}" &
+  "${HISTORICAL_TRAINER_ARGS[@]}" "${CONTINUATION_ARGS[@]}" &
 TRAINER_PID=$!
 while true; do
   TRAINER_RC=0
@@ -89,4 +102,4 @@ fi
 # B1 uses afterok. A signal-only checkpoint must not release the dependent arm.
 "${PYTHON}" -m aspd.multimodel.cli.finalize_aspd_layer_masking_b \
   --config "${MASKING_CONFIG}" --base-config "${BASE_CONFIG}" --arm "${ARM}" \
-  --source-git-sha "$3"
+  --source-git-sha "$3" "${HISTORICAL_RECORD_ARGS[@]}"

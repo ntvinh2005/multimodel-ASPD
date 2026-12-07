@@ -66,15 +66,16 @@ from aspd.multimodel.v3.layer_masking import (
     DATASET_MANIFEST_SHA256 as MASKING_DATASET_SHA256,
 )
 from aspd.multimodel.v3.layer_masking import (
-    MILESTONE_STEPS as MASKING_MILESTONE_STEPS,
-)
-from aspd.multimodel.v3.layer_masking import (
+    HISTORICAL_BASELINE_SHA256,
     PREFLIGHT_EXECUTION_SHA,
     PRODUCTION_STORAGE_CEILING_BYTES,
     PRODUCTION_STORAGE_MODE,
     LayerMaskingRun,
     sample_layer_keep,
     validate_paired_preflights,
+)
+from aspd.multimodel.v3.layer_masking import (
+    MILESTONE_STEPS as MASKING_MILESTONE_STEPS,
 )
 from aspd.multimodel.v3.layer_masking import (
     PREFLIGHT_STEPS as MASKING_PREFLIGHT_STEPS,
@@ -275,6 +276,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--layer-masking-arm", choices=("B0", "B1"))
     parser.add_argument("--layer-masking-storage-report", type=Path)
     parser.add_argument("--layer-masking-lean-production", action="store_true")
+    parser.add_argument("--layer-masking-historical-baseline", type=Path)
     parser.add_argument(
         "--resume-checkpoint",
         type=Path,
@@ -1172,12 +1174,17 @@ def _canonical_metric_rows(
 def _authorize_layer_masking(args: argparse.Namespace, git_sha: str) -> LayerMaskingRun | None:
     options = (args.layer_masking_config, args.layer_masking_arm, args.layer_masking_storage_report)
     if not any(options):
-        if args.layer_masking_lean_production:
-            raise ValueError("lean production requires Experiment B")
+        if args.layer_masking_lean_production or args.layer_masking_historical_baseline:
+            raise ValueError("lean production and historical baseline require Experiment B")
         return None
     if not all(options):
         raise ValueError("Experiment B requires config, arm, and a Slurm storage audit")
-    run = LayerMaskingRun.load(args.layer_masking_config, args.config, args.layer_masking_arm)
+    run = LayerMaskingRun.load(
+        args.layer_masking_config,
+        args.config,
+        args.layer_masking_arm,
+        historical_baseline=args.layer_masking_historical_baseline,
+    )
     expected_steps = MASKING_PREFLIGHT_STEPS if args.mode == "preflight" else MASKING_MILESTONE_STEPS[-1]
     if (
         args.run_dir != run.run_dir(args.mode)
@@ -1220,7 +1227,7 @@ def _authorize_layer_masking(args: argparse.Namespace, git_sha: str) -> LayerMas
             git_sha=PREFLIGHT_EXECUTION_SHA if args.layer_masking_lean_production else git_sha,
             contract_sha256=run.config_sha256,
         )
-        if args.layer_masking_lean_production and run.arm == "B1":
+        if args.layer_masking_lean_production and run.arm == "B1" and not run.historical_baseline:
             peer_receipt = run.root / "main" / "B0" / "FINAL_WEIGHTS.json"
             peer = json.loads(peer_receipt.read_text())
             weights = run.root / "main" / "B0" / "weights" / f"step-{MASKING_MILESTONE_STEPS[-1]:09d}"
@@ -1801,6 +1808,8 @@ def main() -> None:
             run_manifest["optimizer_step_budget"] = args.max_steps
             if args.layer_masking_lean_production:
                 run_manifest["production_storage_mode"] = PRODUCTION_STORAGE_MODE
+            if layer_masking.historical_baseline:
+                run_manifest["historical_b0_diagnostic_sha256"] = HISTORICAL_BASELINE_SHA256
         if controlled is not None:
             run_manifest["controlled_retrain"] = {
                 "contract_path": str(args.controlled_contract),
@@ -1839,7 +1848,12 @@ def main() -> None:
                     raise ValueError(f"existing run manifest changed at {key}")
             if any(
                 existing_manifest.get(key) != run_manifest.get(key)
-                for key in ("stochastic_layer_masking", "optimizer_step_budget", "production_storage_mode")
+                for key in (
+                    "stochastic_layer_masking",
+                    "optimizer_step_budget",
+                    "production_storage_mode",
+                    "historical_b0_diagnostic_sha256",
+                )
             ):
                 raise ValueError("existing Experiment B run identity changed")
             if existing_manifest.get("controlled_retrain") != run_manifest.get(

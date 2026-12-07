@@ -1,5 +1,18 @@
 # Experiment B · Stochastic layer masking
 
+## Active scope · B1 with a historical B0 reference
+
+The researcher directed us to defer retraining B0 and use the existing 100M records. Slurm job `54497317` stopped before the first checkpoint. Its training log records 239 optimizer steps and 1,957,888 accepted exposures. The original dependent B1 job `54497319` became ineligible. The `main-historical B1` launch path runs the 5% masking arm to 100,007,936 accepted exposures with the same frozen training configuration and checkpoint-retention safeguards. It requires the archived baseline diagnostic's exact SHA-256 and records that digest in the storage admission, run manifest and final weights receipt.
+
+The historical diagnostic comes from Slurm job `50735017` at optimizer step 12,208. The checkpoint manifest SHA-256 is `8cbc2f4e4cbb1d3774894c90f73567ff38913097514f1e8cc0f9b319778474ea`. The historical run manifest records the same base configuration, dataset and alignment manifest digests as the Experiment B contract. Its diagnostic identifies step 12,207 as the parameter step associated with the readouts. [Original 100M diagnostic](aspd_v31_layer_masking_b_assets/historical_b0_100m_diagnostic.json)
+
+| Historical training diagnostic | Count | Mean | Maximum |
+| --- | ---: | ---: | ---: |
+| Activation full FVU | 48 | 0.423269 | 0.471806 |
+| Internal FVU | 168 | 0.453810 | 0.687488 |
+
+The archive also retains 276 gate readouts and the measured health fields. These are historical training diagnostics. The baseline weights are unavailable in the audited roots, so paired held-out interpretability and causal comparisons remain unmeasured. The original plan and preflight results are preserved below.
+
 **Production update, 2026-12-07.** The matched GPU preflights passed on RTX PRO 6000 (B0 job `54475489`, B1 job `54475490`). The researcher approved sequential production and a checkpoint-retention exception. The original implementation and storage findings below remain part of the experiment record. [Pinned preflight report](https://github.com/ntvinh2005/multimodel-ASPD/blob/8b0e182f5d7e3737901c4fe94ee46323cb136e55/docs/multimodel/results/aspd_v31_layer_masking_b_preflight.md)
 
 ## Production storage and recovery

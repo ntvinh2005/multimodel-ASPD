@@ -295,3 +295,33 @@ def test_final_model_hardlinks_load_exact_weights_after_full_prune(tmp_path):
     restored = {"model": {"weight": torch.zeros_like(model["weight"])}}
     dcp.load(restored, storage_reader=reader, no_dist=True)
     assert torch.equal(model["weight"], restored["model"]["weight"])
+
+
+def test_historical_baseline_admits_only_b1_rolling_production(tmp_path: Path):
+    from aspd.multimodel.v3.layer_masking import (
+        FINAL_WEIGHTS_ESTIMATE_BYTES,
+        HISTORICAL_BASELINE_SHA256,
+        file_sha,
+    )
+
+    raw = (
+        Path(__file__).resolve().parents[1]
+        / "docs/multimodel/results/aspd_v31_layer_masking_b_assets/historical_b0_100m_diagnostic.json"
+    )
+    assert file_sha(raw) == HISTORICAL_BASELINE_SHA256
+    run = LayerMaskingRun(
+        "b" * 64, "a" * 64, "B1", tmp_path, (tmp_path,), 10**12, 138_879_325_405,
+        historical_baseline=True,
+    )
+    audit = run.storage_projection("main", 744_030_588_928, lean_production=True)
+    assert audit["status"] == "PASS"
+    assert audit["historical_b0_diagnostic_sha256"] == HISTORICAL_BASELINE_SHA256
+    assert audit["retained_weights_reserve_bytes"] == FINAL_WEIGHTS_ESTIMATE_BYTES
+    with pytest.raises(ValueError, match="requires rolling B1"):
+        run.storage_projection("main", 0)
+    with pytest.raises(ValueError, match="requires B1"):
+        LayerMaskingRun.load(raw, raw, "B0", historical_baseline=raw)
+    altered = tmp_path / "altered.json"
+    altered.write_text("{}")
+    with pytest.raises(ValueError, match="pinned 100M"):
+        LayerMaskingRun.load(raw, raw, "B1", historical_baseline=altered)

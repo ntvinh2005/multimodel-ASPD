@@ -18,6 +18,7 @@ from torch import Tensor
 BASE_CONFIG_SHA256 = "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be"
 DATASET_MANIFEST_SHA256 = "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f"
 ALIGNMENT_MANIFEST_SHA256 = "44e9301642275e6175124ed79e209b089d47f133cfc51a45079fd3c5301f685e"
+HISTORICAL_BASELINE_SHA256 = "f608064ca4c073e3971c6c23e9f79c601f2a964932bd4b354984263da0946eba"
 MILESTONE_STEPS = (1221, 3052, 6104, 12208)
 PREFLIGHT_STEPS = 4
 PROJECT_STORAGE_CEILING_BYTES = 1_000_000_000_000
@@ -80,9 +81,16 @@ class LayerMaskingRun:
     storage_ceiling: int
     full_checkpoint_reference_bytes: int
     preflight_storage_ceiling: int | None = None
+    historical_baseline: bool = False
 
     @classmethod
-    def load(cls, path: Path, base: Path, arm: str) -> LayerMaskingRun:
+    def load(
+        cls, path: Path, base: Path, arm: str, *, historical_baseline: Path | None = None
+    ) -> LayerMaskingRun:
+        if historical_baseline is not None and (
+            arm != "B1" or file_sha(historical_baseline) != HISTORICAL_BASELINE_SHA256
+        ):
+            raise ValueError("historical baseline requires B1 and the pinned 100M diagnostics")
         data = yaml.safe_load(path.read_text())
         preflight_ceiling = data.get("preflight_storage_ceiling_bytes")
         if preflight_ceiling is not None and (
@@ -128,6 +136,7 @@ class LayerMaskingRun:
             data["storage_ceiling_bytes"],
             int(manifest["bytes_before_manifest"]),
             preflight_ceiling,
+            historical_baseline is not None,
         )
 
     @property
@@ -182,6 +191,8 @@ class LayerMaskingRun:
     ) -> dict[str, int | str]:
         if lean_production and phase != "main":
             raise ValueError("rolling production policy requires main mode")
+        if self.historical_baseline and (not lean_production or self.arm != "B1"):
+            raise ValueError("historical baseline requires rolling B1 production")
         if used_bytes < 0:
             raise ValueError("project storage measurement must be nonnegative")
         # The main lane retains eight milestones, seven of which already exist
@@ -201,7 +212,11 @@ class LayerMaskingRun:
             ceiling = PRODUCTION_STORAGE_CEILING_BYTES
             snapshots = 2
             # B1's audit already includes B0's final weights and frozen run ledger.
-            weights = FINAL_WEIGHTS_ESTIMATE_BYTES if self.arm == "B0" else 0
+            weights = (
+                FINAL_WEIGHTS_ESTIMATE_BYTES
+                if self.arm == "B0" or self.historical_baseline
+                else 0
+            )
             ledger = LIVE_LEDGER_RESERVE_BYTES * (2 if self.arm == "B0" else 1)
             # Existing complete checkpoints are already included in used_bytes on resume.
             # Count an allocated-byte lower bound for only unlinked regular shard files.
@@ -232,6 +247,11 @@ class LayerMaskingRun:
             "growth_and_staging_reserve_bytes": reserve,
             "projected_bytes": projected,
             "ceiling_bytes": ceiling,
+            **(
+                {"historical_b0_diagnostic_sha256": HISTORICAL_BASELINE_SHA256}
+                if self.historical_baseline
+                else {}
+            ),
             **(
                 {
                     "production_storage_mode": PRODUCTION_STORAGE_MODE,

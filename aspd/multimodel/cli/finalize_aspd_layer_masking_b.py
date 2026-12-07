@@ -15,6 +15,7 @@ from torch.distributed.checkpoint import FileSystemReader
 
 from aspd.multimodel.v3.data import write_json_immutable
 from aspd.multimodel.v3.layer_masking import (
+    HISTORICAL_BASELINE_SHA256,
     MILESTONE_STEPS,
     PRODUCTION_STORAGE_MODE,
     LayerMaskingRun,
@@ -160,6 +161,7 @@ def finalize(run: LayerMaskingRun, git_sha: str) -> dict:
     report = json.loads((root / "benchmark_report.json").read_text())
     identity = json.loads((root / "run_manifest.json").read_text())
     step = MILESTONE_STEPS[-1]
+    historical_sha = HISTORICAL_BASELINE_SHA256 if run.historical_baseline else None
     if (
         report["status"] != "PASS"
         or report["optimizer_steps"] != step
@@ -168,10 +170,11 @@ def finalize(run: LayerMaskingRun, git_sha: str) -> dict:
         or identity["git_sha"] != git_sha
         or identity.get("production_storage_mode") != PRODUCTION_STORAGE_MODE
         or identity.get("stochastic_layer_masking") != run.metadata()
+        or identity.get("historical_b0_diagnostic_sha256") != historical_sha
     ):
         raise ValueError("finalization requires the authorized completed 100M training run")
     steps = ordered_steps(root / "metrics.jsonl")
-    if run.arm == "B1":
+    if run.arm == "B1" and not run.historical_baseline:
         predecessor = root.parent / "B0"
         baseline = json.loads((predecessor / "run_manifest.json").read_text())
         if (
@@ -222,7 +225,10 @@ def finalize(run: LayerMaskingRun, git_sha: str) -> dict:
         "source_git_sha": git_sha,
         "optimizer_steps": step,
         "accepted_exposures": step * 8192,
-        "matched_production_anchor_steps": step if run.arm == "B1" else None,
+        "matched_production_anchor_steps": (
+            step if run.arm == "B1" and not run.historical_baseline else None
+        ),
+        **({"historical_b0_diagnostic_sha256": historical_sha} if historical_sha else {}),
         "weights_path": str(weights),
         "weights_manifest_sha256": file_sha(weights / "manifest.json"),
         "source_checkpoint_manifest_sha256": compact["source_checkpoint_manifest_sha256"],
@@ -243,8 +249,11 @@ def main() -> None:
     parser.add_argument("--base-config", required=True, type=Path)
     parser.add_argument("--arm", required=True, choices=("B0", "B1"))
     parser.add_argument("--source-git-sha", required=True)
+    parser.add_argument("--historical-baseline", type=Path)
     args = parser.parse_args()
-    run = LayerMaskingRun.load(args.config, args.base_config, args.arm)
+    run = LayerMaskingRun.load(
+        args.config, args.base_config, args.arm, historical_baseline=args.historical_baseline
+    )
     print(json.dumps(finalize(run, args.source_git_sha), sort_keys=True))
 
 

@@ -111,7 +111,11 @@ def export_comparison(runs: dict[str, LayerMaskingRun], storage: dict, output: P
     }:
         raise ValueError("storage audit does not match the experiment configuration")
     loaded = {arm: load_measured_arm(run) for arm, run in runs.items()}
-    baseline, treatment = loaded["B0"], loaded["B1"]
+    treatment = loaded["B1"]
+    historical = treatment[1].get("historical_b0_diagnostic_sha256") if treatment else None
+    if historical is not None:
+        loaded["B0"] = None
+    baseline = loaded["B0"]
     matched_steps = 0
     if baseline and treatment:
         for key in (
@@ -132,6 +136,7 @@ def export_comparison(runs: dict[str, LayerMaskingRun], storage: dict, output: P
         "plannedExposures": MILESTONE_STEPS[-1] * 8192,
         "storage": storage,
         "matchedSteps": matched_steps,
+        **({"historicalB0DiagnosticSha256": historical} if historical else {}),
         "arms": {arm: data[0] if data else None for arm, data in loaded.items()},
     }
     output.mkdir(parents=True, exist_ok=False)
