@@ -1,0 +1,51 @@
+{
+  "bytes_before_manifest": 127271274180,
+  "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+  "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+  "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+  "experiment_metadata": {
+    "activation_reconstruction_scale": "none",
+    "activation_target_epsilon": 1e-06,
+    "activation_target_normalization": "per_anchor_l2",
+    "auxk_score_source": "post_relu",
+    "auxk_softplus_temperature": null,
+    "encoder_mixer": "hierarchical_transformer",
+    "experiment_family": "aspd_v3_1_three_model_main500m",
+    "factorial_arm_id": null,
+    "model_order": [
+      "gemma",
+      "smol",
+      "granite"
+    ],
+    "oracle_norm_evaluation": false,
+    "stochastic_layer_masking": {
+      "arm": "B0",
+      "contract_sha256": "1e226e5102c409092c07a8e1efb4546642f9381b04d0e3c9f058883eada574cf",
+      "experiment": "aspd-v31-layer-masking-b-v1",
+      "probability": 0.0
+    }
+  },
+  "file_count_before_manifest": 3173,
+  "rank_dcp_metadata_sha256": {
+    "rank-00000": "f5f6be95bd694eada96eeab7a94d0950df6833d63f8438d16b47e3703ba6eafd",
+    "rank-00001": "b8881d0a0dab4b6267e880bb47cb3bb8cbda714d23d9a34c9c394b0d314112ad",
+    "rank-00002": "7a4092acf825ee8487cfb014549351bd46121e6487251441881051ea937ecc48"
+  },
+  "rank_sidecar_sha256": {
+    "rank-00000": "9fb92424d307ffcb65d905f6e8ab7f50f75e22ad356e36994d6f4bd06ed314a4",
+    "rank-00001": "0e07cbd6f9d69c7b00a5900c47f64d579d57dcaa2c679b9e93fad520f704b9c8",
+    "rank-00002": "0397145d6e33cb454308bed8e39f35c1d5830f2cd2bda94cae6aefc4486abb1a"
+  },
+  "recovery_database_bytes": {
+    "exposure_ledger.sqlite": 2453504,
+    "stream_dedup.sqlite": 53248
+  },
+  "recovery_database_sha256": {
+    "exposure_ledger.sqlite": "e0bfa743a7cc46526b6a71b4f4ba54d9020aff3fece985273dec6f7196590da9",
+    "stream_dedup.sqlite": "1be3609d7276bfa2da6c080cbdc109165d29d555deab3a0568e2668cab1879fe"
+  },
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "step": 3,
+  "world_size": 3
+}

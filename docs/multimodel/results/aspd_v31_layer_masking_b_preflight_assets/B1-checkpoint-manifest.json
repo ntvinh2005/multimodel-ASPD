@@ -1,0 +1,51 @@
+{
+  "bytes_before_manifest": 127271274230,
+  "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+  "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+  "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+  "experiment_metadata": {
+    "activation_reconstruction_scale": "none",
+    "activation_target_epsilon": 1e-06,
+    "activation_target_normalization": "per_anchor_l2",
+    "auxk_score_source": "post_relu",
+    "auxk_softplus_temperature": null,
+    "encoder_mixer": "hierarchical_transformer",
+    "experiment_family": "aspd_v3_1_three_model_main500m",
+    "factorial_arm_id": null,
+    "model_order": [
+      "gemma",
+      "smol",
+      "granite"
+    ],
+    "oracle_norm_evaluation": false,
+    "stochastic_layer_masking": {
+      "arm": "B1",
+      "contract_sha256": "1e226e5102c409092c07a8e1efb4546642f9381b04d0e3c9f058883eada574cf",
+      "experiment": "aspd-v31-layer-masking-b-v1",
+      "probability": 0.05
+    }
+  },
+  "file_count_before_manifest": 3173,
+  "rank_dcp_metadata_sha256": {
+    "rank-00000": "7c84fd3935cadb88bc683b8acb3ee249db33de0b487ef30628d751eac0c24806",
+    "rank-00001": "d4e10c0d4d0b753328e910b54fa3f3c70708b641f28902575cf2a75e255b99eb",
+    "rank-00002": "2b148fd211bec3e254ef627f9e965aa2a91a43a734161e0c486f7d0ed366f343"
+  },
+  "rank_sidecar_sha256": {
+    "rank-00000": "5d01d8be58cfb31b971353a3808fe55066aed91a19616cbb58e4cefc0868dbbd",
+    "rank-00001": "6829941d66de8bbdca03628969697e95224bde07790d1a370493c2a2affc638f",
+    "rank-00002": "e6c750fa397459d6cb9c9ab7f78e54db10f9de978eda8a478f9d0a0ee4e77bc5"
+  },
+  "recovery_database_bytes": {
+    "exposure_ledger.sqlite": 2453504,
+    "stream_dedup.sqlite": 53248
+  },
+  "recovery_database_sha256": {
+    "exposure_ledger.sqlite": "70d57e00af5b6b5bc2c57b21b781a2ae91a2b357a4873b20de3c6e82a85035af",
+    "stream_dedup.sqlite": "1be3609d7276bfa2da6c080cbdc109165d29d555deab3a0568e2668cab1879fe"
+  },
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "step": 3,
+  "world_size": 3
+}

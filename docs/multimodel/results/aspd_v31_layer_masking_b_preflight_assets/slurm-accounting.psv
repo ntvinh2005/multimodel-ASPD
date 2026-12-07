@@ -1,0 +1,3 @@
+JobID|State|ElapsedRaw|ExitCode|Partition|NodeList|AllocTRES
+54475489|COMPLETED|427|0:0|hpg-rtx6000|c0803a-s5|billing=8,cpu=8,gres/gpu=3,mem=96G,node=1
+54475490|COMPLETED|290|0:0|hpg-rtx6000|c0802a-s17|billing=8,cpu=8,gres/gpu=3,mem=96G,node=1
