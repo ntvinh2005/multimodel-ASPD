@@ -27,3 +27,21 @@ The numerical cutoff was 1e-5. These timings and memory measurements cover the s
 The measured synthetic report is stored in the Experiment C output root at `engineering/job_54692572/auxk_backends.json`. Its SHA-256 is `050646b40274b033dd4b9c755aaab3da5e07d25910387f4deff37f92ba9b72b5`. The first continuation log is `logs/aspd-c-olmo-training-54688965.out` under the project root.
 
 The CPU regressions for Experiment C and the AuxK gradient test passed with 52 tests. One sandboxed attempt hit the socket restriction when Gloo initialized. The permitted rerun included the two-rank test.
+
+## Verified FP32 backend and resumed training
+
+The corrected synthetic job 54694338 and native-pool job 54694339 both exited `0:0`. The native replay used a shared 2,048-anchor validation pool, two B200 owners, and the same step-500 checkpoint. It exercised the actual activation and internal loss calls without allocating Adam or taking optimizer steps.
+
+| Native-pool metric | Reference | MilSub |
+|---|---:|---:|
+| Maximum per-loss relative error | 1.28e-7 | 0 |
+| Maximum decoder-gradient relative L2 error | 2.09e-8 | 2.15e-8 |
+| Maximum encoder-gradient relative L2 error | 5.99e-4 | 5.93e-4 |
+| Indexed peak allocation | 128.40 GB | 128.40 GB |
+| FP32 AuxK peak allocation | 42.90 GB | 42.90 GB |
+| Indexed pool forward and backward time | 4.041 s | 4.038 s |
+| FP32 AuxK pool forward and backward time | 1.419 s | 1.413 s |
+
+The original canary criteria applied, with loss and direct decoder error at most 1e-5 and encoder-gradient error at most 5e-3 under BF16 autocast. The measurements cover one validation pool and exclude training throughput and Adam memory. The native result is `evaluation/job_54694339/validation.json`, SHA-256 `9e4cbbeaea192070e6363bcb79533618642099f192a8c311ec851e9b704e3704`.
+
+Slurm allocated two B200 GPUs to continuation job 54694715 on December 8, 2026. It uses commit `9832ae38d96ded587154ae7d5997991860ef7876` and restores the step-500 checkpoint with the admitted FP32 AuxK backend. Its cumulative target is step 1,221, or 10,002,432 anchors. The stage admission measured 822.41 GB in project usage and projected a 941.51 GB peak under the 1 TB ceiling. Job 54694729 is queued to measure validation FVU after the checkpoint is complete. CPU job 54689907 is preparing the byte-prefix-preserving corpus extension for the 500M target.
