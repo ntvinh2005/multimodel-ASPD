@@ -8,8 +8,8 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c-olmo-native-%j.out
 set -euo pipefail
 
-action="${1:?Supply behavior or localize}"
-case "${action}" in behavior|localize) ;; *) exit 2 ;; esac
+action="${1:?Supply behavior, localize, or precision}"
+case "${action}" in behavior|localize|precision) ;; *) exit 2 ;; esac
 reviewed_sha="${2:?Supply the reviewed source commit}"
 snapshot_root="${3:?Supply the two verified local model snapshot directories}"
 cd "${SLURM_SUBMIT_DIR:?Run from the reviewed Experiment C worktree}"
@@ -29,6 +29,12 @@ python="${root}/repo/.venv/bin/python"
 if [[ "${action}" == "localize" ]]; then
     exec "${python}" -m aspd.multimodel.cli.experiment_c_localization \
         --snapshots "${snapshot_root}" --output "${out}/localization_discovery.json"
+fi
+if [[ "${action}" == "precision" ]]; then
+    prefix="${4:?Supply the immutable bounded Pile shard prefix}"
+    exec "${python}" -m aspd.multimodel.cli.experiment_c_precision \
+        --snapshots "${snapshot_root}" --pile-prefix "${prefix}" \
+        --output "${out}/precision.json"
 fi
 "${python}" -m aspd.multimodel.cli.experiment_c_inference \
     --snapshots "${snapshot_root}" --device cuda:0 --arm reference \
