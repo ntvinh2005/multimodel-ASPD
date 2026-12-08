@@ -1,0 +1,328 @@
+"""Verify actual corpus materialization and prepare evidence for the bounded C run."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from aspd.multimodel.cli.experiment_c_confirm import validate_measurement
+from aspd.multimodel.cli.experiment_c_olmo_milsub import read, write
+from aspd.multimodel.v3.data import HashSplitPolicy, SourceDocument
+from aspd.multimodel.v3.experiment_c import (
+    BOUNDED_TRAINING_STEPS,
+    ORDER,
+    ExperimentC,
+    digest,
+    resource_projection,
+    sha256,
+)
+from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
+from aspd.multimodel.v3.experiment_c_behavior_gate import validate_gate
+from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
+from aspd.multimodel.v3.olmo2 import load_olmo_tokenizer
+
+MINIMUM_CORPUS = {"general": 90_007_143, "related": 10_000_793}
+PREFLIGHT_MINIMUM = 4
+
+
+def reference(path):
+    return {"path": str(path.resolve(strict=True)), "sha256": sha256(path)}
+
+
+def identity(config, kind):
+    return {
+        "schema_version": 1,
+        "kind": kind,
+        "experiment": config.experiment_family,
+        "source_revisions": {source.key: source.revision for source in config.models},
+        "status": "PASS",
+    }
+
+
+def validate_compiled_streams(config, capacity_path, snapshots):
+    corpus = read(capacity_path)
+    if corpus["general_revision"] != config.data["dataset_revision"]:
+        raise PermissionError("compiled Pile revision differs from the approved source")
+    pointers = corpus["candidate_document_streams"]
+    refs = {
+        key: EvidenceRef.model_validate(
+            {field: pointers[key][field] for field in ("path", "sha256")}
+        )
+        for key in ("general", "related")
+    }
+    seen = set()
+    counts = dict.fromkeys(refs, 0)
+    docs = dict.fromkeys(refs, 0)
+    data = config.data
+    split_policy = HashSplitPolicy(
+        data["split_modulus"],
+        frozenset(data["validation_buckets"]),
+        frozenset(data["test_buckets"]),
+        data["split_seed"],
+    )
+    for domain, artifact in refs.items():
+        with artifact.path.open("rb") as handle:
+            observed = hashlib.sha256()
+            for raw in handle:
+                observed.update(raw)
+                row = json.loads(raw)
+                text_hash = hashlib.sha256(row["text"].encode()).hexdigest()
+                document = SourceDocument(text_hash, row["source_group"], row["text"], row["id"])
+                if (
+                    row["content_sha256"] != text_hash
+                    or text_hash in seen
+                    or row["domain"] != domain
+                    or row["split"] != split_policy.split(document)
+                    or not 0 < row["accepted_anchors"] <= config.data["sequence_length"]
+                    or not row["source_uri"]
+                    or not row["license"]
+                ):
+                    raise ValueError(f"invalid or duplicate compiled document in {domain}")
+                seen.add(text_hash)
+                docs[domain] += 1
+                if row["split"] == "train":
+                    counts[domain] += row["accepted_anchors"]
+        if (
+            observed.hexdigest() != artifact.sha256
+            or counts[domain] != corpus["accepted_train_anchors"][domain]
+        ):
+            raise PermissionError(f"{domain} compiled manifest checksum or count mismatch")
+        if counts[domain] < MINIMUM_CORPUS[domain]:
+            raise PermissionError(
+                f"{domain} train-anchor capacity {counts[domain]} < {MINIMUM_CORPUS[domain]}"
+            )
+    tokenizers = {key: load_olmo_tokenizer(snapshots / key) for key in ORDER}
+    revisions = {source.key: source.revision for source in config.models}
+    with TemporaryDirectory(prefix="aspd-c-500-corpus-") as root:
+        stream = manifest_mixed_stream(
+            config, Path(root), refs["general"], refs["related"], tokenizers, revisions
+        )
+        try:
+            # Candidate order is the immutable file order. Capture the first
+            # boundary at which both streams have partially consumed documents.
+            for pool_number in range(1, 9):
+                stream.next_pool()
+                cursor = stream.state_dict()
+                if cursor["general"]["pending"] and cursor["related"]["pending"]:
+                    prefix = pool_number
+                    break
+            else:
+                raise PermissionError("could not exercise exact pending-document replay")
+            expected = [digest(stream.next_pool().to_payload()) for _ in range(4)]
+            stream.load_state_dict(cursor)
+            replayed = [digest(stream.next_pool().to_payload()) for _ in range(4)]
+            if expected != replayed:
+                raise PermissionError("mixed stream replay differs on the compiled corpus")
+        finally:
+            stream.close()
+    return refs, counts, docs, {"saved_after_pools": prefix, "replayed_pool_sha256": replayed}
+
+
+def prepare_static(config, args):
+    if (
+        Path(config.data["related_source_manifest"] or "").resolve()
+        != (args.output / "related_sources.json").resolve()
+    ):
+        raise PermissionError("config must pin the real corpus source manifest output")
+    summary = read(args.review)
+    c1_ref = EvidenceRef.model_validate(summary["c1"]["raw_evidence"])
+    validate_measurement(c1_ref.load(), config.selected_layers)
+    validate_gate(summary["c0"], {source.key: source.revision for source in config.models})
+    for source in config.models:
+        source.verify_payload(args.snapshots / source.key)
+    streams, counts, documents, replay = validate_compiled_streams(
+        config, args.capacity, args.snapshots
+    )
+    compiled = read(args.capacity)
+    args.output.mkdir(parents=True, exist_ok=False)
+    source_manifest = args.output / "related_sources.json"
+    write(
+        source_manifest,
+        {
+            **identity(config, "related_sources"),
+            "sources": [
+                {"dataset": config.data["dataset_id"], "revision": config.data["dataset_revision"]},
+                *compiled["supplemental_inputs"],
+            ],
+        },
+    )
+    dataset_manifest = args.output / "dataset.json"
+    write(
+        dataset_manifest,
+        {
+            **identity(config, "dataset"),
+            "general_dataset_revision": config.data["dataset_revision"],
+            "aligned_train_anchors": counts,
+            "documents": documents,
+            "deduplication_verified": True,
+            "split_leakage_verified": True,
+            "related_source_manifest": str(source_manifest),
+            "related_source_manifest_sha256": sha256(source_manifest),
+            "general_stream": streams["general"].model_dump(mode="json"),
+            "related_stream": streams["related"].model_dump(mode="json"),
+            "capacity_measurement": reference(args.capacity),
+        },
+    )
+    alignment = args.output / "alignment.json"
+    write(
+        alignment,
+        {
+            **identity(config, "alignment"),
+            "dataset_sha256": sha256(dataset_manifest),
+            "policy": "exact_canonical_prefix_intersection",
+            "future_token_leakage": False,
+            "pending_document_resume_verified": True,
+            "ordered_replay": replay,
+            "tokenizer_sha256": {
+                source.key: sha256(args.snapshots / source.key / "tokenizer.json")
+                for source in config.models
+            },
+        },
+    )
+    sources = args.output / "source_verification.json"
+    write(
+        sources,
+        {
+            **identity(config, "source_verification"),
+            "snapshots": str(args.snapshots),
+            "weights": {source.key: source.weight_sha256 for source in config.models},
+        },
+    )
+    c0 = args.output / "c0.json"
+    write(c0, summary["c0"])
+    write(
+        args.output / "static_evidence.json",
+        {
+            "source_verification": reference(sources),
+            "dataset": reference(dataset_manifest),
+            "alignment": reference(alignment),
+            "c0": reference(c0),
+            "c1": c1_ref.model_dump(mode="json"),
+        },
+    )
+
+
+def prepare_stage(config, args):
+    evidence = read(args.static)
+    if set(evidence) != {"source_verification", "dataset", "alignment", "c0", "c1"}:
+        raise PermissionError("static evidence must have the measured experiment identity")
+    roots = [
+        str(Path(root).resolve(strict=True)) for root in config.runtime["project_storage_roots"]
+    ]
+    measured = subprocess.check_output(["du", "-x", "-s", "-c", "-B1", *roots], text=True)
+    total = measured.strip().splitlines()[-1].split()
+    if total[1:] != ["total"]:
+        raise RuntimeError("usage scan lacks a project total")
+    plan = resource_projection(
+        config,
+        used_bytes=int(total[0]),
+        exposures=args.steps * 8192,
+        source_payloads_in_baseline=True,
+        staging_slots=1,
+        filesystem_free_bytes=shutil.disk_usage(roots[0]).free,
+    )
+    if not plan["storage_projection_qualifies"]:
+        raise PermissionError("live stage storage exceeds the project ceiling")
+    args.output.mkdir(parents=True, exist_ok=False)
+    storage = args.output / "storage.json"
+    write(
+        storage,
+        {
+            **identity(config, "storage"),
+            **plan,
+            "project_root": roots[0],
+            "project_storage_roots": roots,
+            "measured_at": datetime.now(UTC).isoformat(),
+            "authorized_exposures": args.steps * 8192,
+        },
+    )
+    evidence["storage"] = reference(storage)
+    if args.preflight_report:
+        report = read(args.preflight_report)
+        if (
+            args.steps != BOUNDED_TRAINING_STEPS
+            or report["status"] != "PASS"
+            or report["mode"] != "preflight"
+            or report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
+        ):
+            raise PermissionError("a bounded continuation requires a passing preflight")
+        checkpoint = verify_checkpoint(report, report["optimizer_steps"])
+        executed = args.output / "predecessor.json"
+        write(
+            executed,
+            {
+                **identity(config, "predecessor"),
+                "stage": "preflight",
+                "completed_steps": report["optimizer_steps"],
+                "reviewed_git_sha": report["git_sha"],
+                "scientific_configuration_sha256": config.fingerprint(),
+                "checkpoint_manifest": reference(checkpoint / "manifest.json"),
+                "stage_report": reference(args.preflight_report),
+            },
+        )
+        evidence["predecessor"] = reference(executed)
+    elif not PREFLIGHT_MINIMUM <= args.steps <= 20:
+        raise PermissionError("a preflight cannot exceed 20 steps")
+    write(args.output / "evidence.json", evidence)
+
+
+def verify_checkpoint(report, steps):
+    checkpoint = Path(report["checkpoint_path"])
+    manifest = checkpoint / "manifest.json"
+    metadata = read(manifest)
+    if (
+        report["status"] != "PASS"
+        or report["optimizer_steps"] != steps
+        or report["accepted_exposures"] != steps * 8192
+        or report["experiment_c_final_accounting"]
+        != {
+            "accepted_exposures": steps * 8192,
+            "unique_anchors": steps * 8192,
+            "repeated_exposures": 0,
+        }
+        or metadata["status"] != "COMPLETE"
+        or metadata["step"] != steps
+        or read(checkpoint / "COMPLETE")["manifest_sha256"] != sha256(manifest)
+    ):
+        raise PermissionError("run report or recovery checkpoint does not match the expected step")
+    return checkpoint
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True)
+    action = parser.add_subparsers(dest="action", required=True)
+    static = action.add_parser("qualify-corpus")
+    for field in ("snapshots", "capacity", "review", "output"):
+        static.add_argument(f"--{field}", type=Path, required=True)
+    stage = action.add_parser("stage-evidence")
+    stage.add_argument("--static", type=Path, required=True)
+    stage.add_argument("--output", type=Path, required=True)
+    stage.add_argument("--steps", type=int, required=True)
+    stage.add_argument("--preflight-report", type=Path)
+    complete = action.add_parser("verify-completion")
+    complete.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    config = ExperimentC.load(args.config)
+    if args.action == "verify-completion":
+        report = read(args.report)
+        if report["mode"] != "pilot" or report["config_fingerprint"] != config.fingerprint():
+            raise PermissionError("bounded completion has the wrong stage or configuration")
+        print(verify_checkpoint(report, BOUNDED_TRAINING_STEPS))
+        return
+    args.output = args.output.resolve()
+    if args.action == "qualify-corpus":
+        args.snapshots = args.snapshots.resolve(strict=True)
+        prepare_static(config, args)
+    else:
+        prepare_stage(config, args)
+
+
+if __name__ == "__main__":
+    main()

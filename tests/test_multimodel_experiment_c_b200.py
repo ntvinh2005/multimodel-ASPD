@@ -366,6 +366,32 @@ def test_corpus_worker_rejects_empty_source_document_without_tokenizing():
     assert (related, count, shingles) == (False, 0, set())
 
 
+def test_bounded_completion_requires_exact_exposures_and_sealed_checkpoint(tmp_path):
+    from aspd.multimodel.cli.experiment_c_prepare_500 import verify_checkpoint
+    from aspd.multimodel.v3.experiment_c import sha256
+
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"status": "COMPLETE", "step": 500}))
+    (tmp_path / "COMPLETE").write_text(json.dumps({"manifest_sha256": sha256(manifest)}))
+    report = {
+        "checkpoint_path": str(tmp_path),
+        "status": "PASS",
+        "optimizer_steps": 500,
+        "accepted_exposures": 4_096_000,
+        "experiment_c_final_accounting": {
+            "accepted_exposures": 4_096_000,
+            "unique_anchors": 4_096_000,
+            "repeated_exposures": 0,
+        },
+    }
+    assert verify_checkpoint(report, 500) == tmp_path
+    with pytest.raises(PermissionError, match="expected step"):
+        verify_checkpoint(report, 499)
+    manifest.write_text(json.dumps({"status": "COMPLETE", "step": 500, "changed": True}))
+    with pytest.raises(PermissionError, match="expected step"):
+        verify_checkpoint(report, 500)
+
+
 def test_numeric_confirmation_checks_and_exact_jaccard():
     from aspd.multimodel.cli.experiment_c_capacity import DuplicateScreen
     from aspd.multimodel.cli.experiment_c_confirm import qualification, summarize
