@@ -221,13 +221,18 @@ def test_two_domain_stream_rolls_back_pending_and_dedup_coordinates(tmp_path):
         ("storage", "storage admission"),
         ("exposures", "stage ceiling"),
         ("stale", "storage admission"),
+        ("bounded", None),
+        ("bounded_unbound", "stage-bound authorization"),
+        ("bounded_bad_parent", "verified preflight and successor"),
+        ("bounded_wrong_digest", "preflight.json"),
     ],
 )
 def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, match):
     from datetime import UTC, datetime, timedelta
+    from types import SimpleNamespace
 
     from aspd.multimodel.cli import experiment_c_confirm
-    from aspd.multimodel.v3 import experiment_c_behavior_gate
+    from aspd.multimodel.v3 import experiment_c_admission, experiment_c_behavior_gate
     from aspd.multimodel.v3.experiment_c import Source
 
     # This test isolates authorization and storage branches from measurement fixtures.
@@ -267,7 +272,9 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
     related_ref = record("related_sources", sources=["fixture"])
     related.write_bytes(Path(related_ref["path"]).read_bytes())
     layers = list(cfg.selected_layers)
-    steps = 4
+    bounded = mutate.startswith("bounded")
+    stage = "pilot" if bounded else "preflight"
+    steps = 1221 if bounded else 4
     evidence = {
         "source_verification": record(
             "source_verification",
@@ -330,9 +337,74 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
     )
     if mutate == "hash":
         evidence["alignment"]["sha256"] = "0" * 64
+    if bounded:
+        base = {
+            "git_sha": "b" * 40,
+            "strategy": "model_owned",
+            "world_size": 2,
+            "config_fingerprint": cfg.fingerprint(),
+            "dataset_manifest_sha256": evidence["dataset"]["sha256"],
+            "alignment_manifest_sha256": evidence["alignment"]["sha256"],
+            "runtime_fingerprint": "r" * 64,
+            "model_revisions": revisions,
+        }
+        preflight = record(
+            "preflight",
+            **base,
+            mode="preflight",
+            optimizer_steps=4,
+            checkpoint_path=str(tmp_path / "preflight_checkpoint"),
+            uninterrupted_vs_resumed_next_update="BITWISE_EXACT",
+            checkpoint_parameter_and_adam_restore_probe="PASS",
+            dcp_save_reload_resume_update="PASS",
+        )
+        checkpoint = record(
+            "checkpoint",
+            status="COMPLETE",
+            world_size=2,
+            config_fingerprint=cfg.fingerprint(),
+            step=500,
+            dataset_manifest_sha256=evidence["dataset"]["sha256"],
+        )
+        (tmp_path / "COMPLETE").write_text(json.dumps({"manifest_sha256": checkpoint["sha256"]}))
+        evidence["predecessor"] = record(
+            "predecessor",
+            stage="bounded_pilot",
+            reviewed_git_sha="a" * 40,
+            completed_steps=500,
+            scientific_configuration_sha256=cfg.fingerprint(),
+            checkpoint_manifest=checkpoint,
+            stage_report=record(
+                "report",
+                **base,
+                mode="pilot",
+                optimizer_steps=500,
+                accepted_exposures=4_096_000,
+                experiment_c_final_accounting={
+                    "repeated_exposures": 0,
+                    "unique_anchors": 4_096_000,
+                },
+                checkpoint_path=str(tmp_path),
+                external_resume_checkpoint=str(tmp_path / "preflight_checkpoint"),
+                source_state_immutability_by_rank=[
+                    {"model": key, "status": "PASS", "initial_sha256": "same", "final_sha256": "same"}
+                    for key in revisions
+                ],
+            ),
+            original_preflight=(
+                {**preflight, "sha256": "f" * 64} if mutate == "bounded_wrong_digest" else preflight
+            ),
+        )
+        monkeypatch.setattr(
+            experiment_c_admission.subprocess,
+            "run",
+            lambda *args, **kwargs: SimpleNamespace(
+                returncode=1 if mutate == "bounded_bad_parent" else 0
+            ),
+        )
     authorization = {
         "experiment": cfg.experiment_family,
-        "stage": "preflight",
+        "stage": stage,
         "git_sha": "c" * 40 if mutate == "commit" else "a" * 40,
         "scientific_configuration_sha256": cfg.fingerprint(),
         "selected_layers": layers,
@@ -340,10 +412,22 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
         "evidence": evidence,
         "authorized_exposures": steps * 8192,
     }
+    if mutate == "bounded_unbound":
+        del authorization["stage"], authorization["evidence"], authorization["authorized_exposures"]
+        authorization.update(
+            schema_version="conditional_v1",
+            static_evidence={
+                name: evidence[name]
+                for name in ("source_verification", "dataset", "alignment", "c0", "c1")
+            },
+            maximum_optimizer_steps=61036,
+            preflight_optimizer_steps=4,
+            maximum_execution_hours=120,
+        )
 
     def validate():
         return cfg.training_admission(
-            "preflight",
+            stage,
             authorization,
             git_sha="a" * 40,
             config_sha="0" * 64 if mutate == "config" else cfg.fingerprint(),

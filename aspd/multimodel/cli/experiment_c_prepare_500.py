@@ -1,4 +1,4 @@
-"""Verify actual corpus materialization and prepare evidence for the bounded C run."""
+"""Verify materialized corpus evidence and prepare checkpoint-bound C stages."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from aspd.multimodel.cli.experiment_c_olmo_milsub import read, write
 from aspd.multimodel.v3.data import HashSplitPolicy, SourceDocument
 from aspd.multimodel.v3.experiment_c import (
     BOUNDED_TRAINING_STEPS,
+    MILESTONES,
     ORDER,
     ExperimentC,
     digest,
@@ -25,6 +26,8 @@ from aspd.multimodel.v3.experiment_c import (
 from aspd.multimodel.v3.experiment_c_admission import (
     EvidenceRef,
     existing_recovery_checkpoint_bytes,
+    validate_bounded_pilot_lineage,
+    validate_preflight_report,
 )
 from aspd.multimodel.v3.experiment_c_behavior_gate import validate_gate
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
@@ -217,19 +220,50 @@ def prepare_stage(config, args):
         raise PermissionError("static evidence must have the measured experiment identity")
     checkpoint = None
     occupied_bytes = 0
+    predecessor = None
     if args.preflight_report:
         report = read(args.preflight_report)
-        if (
-            args.steps != BOUNDED_TRAINING_STEPS
-            or report["status"] != "PASS"
-            or report["mode"] != "preflight"
-            or report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
-        ):
-            raise PermissionError("a bounded continuation requires a passing preflight")
+        if args.steps != BOUNDED_TRAINING_STEPS:
+            raise PermissionError("the bounded continuation requires a passing preflight")
+        validate_preflight_report(report)
         checkpoint = verify_checkpoint(report, report["optimizer_steps"])
-        occupied_bytes = existing_recovery_checkpoint_bytes(config, checkpoint)
+        predecessor = {
+            "stage": "preflight",
+            "reviewed_git_sha": report["git_sha"],
+            "stage_report": reference(args.preflight_report),
+        }
+    elif args.predecessor_report:
+        if args.steps not in MILESTONES:
+            raise PermissionError("continuation must target an approved optimizer milestone")
+        report = read(args.predecessor_report)
+        prior_index = MILESTONES.index(args.steps) - 1
+        expected_steps = MILESTONES[prior_index] if prior_index >= 0 else BOUNDED_TRAINING_STEPS
+        checkpoint = verify_checkpoint(report, expected_steps)
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        predecessor = {
+            "stage": "bounded_pilot"
+            if prior_index < 0
+            else "pilot"
+            if prior_index == 0
+            else "production",
+            "reviewed_git_sha": head,
+            "stage_report": reference(args.predecessor_report),
+        }
+        if prior_index < 0:
+            if args.original_preflight is None:
+                raise PermissionError("the bounded pilot requires its verified preflight report")
+            predecessor["original_preflight"] = reference(args.original_preflight)
+            validate_bounded_pilot_lineage(predecessor, report, git_sha=head)
+        elif report["git_sha"] != head or report["mode"] != (
+            "pilot" if prior_index == 0 else "main"
+        ):
+            raise PermissionError("milestone predecessor has the wrong execution identity")
     elif not PREFLIGHT_MINIMUM <= args.steps <= 20:
         raise PermissionError("a preflight cannot exceed 20 steps")
+    if args.original_preflight and (predecessor is None or predecessor["stage"] != "bounded_pilot"):
+        raise PermissionError("original preflight evidence is only for resuming the bounded pilot")
+    if checkpoint is not None:
+        occupied_bytes = existing_recovery_checkpoint_bytes(config, checkpoint)
     roots = [
         str(Path(root).resolve(strict=True)) for root in config.runtime["project_storage_roots"]
     ]
@@ -262,18 +296,16 @@ def prepare_stage(config, args):
         },
     )
     evidence["storage"] = reference(storage)
-    if checkpoint is not None:
+    if checkpoint is not None and predecessor is not None:
         executed = args.output / "predecessor.json"
         write(
             executed,
             {
                 **identity(config, "predecessor"),
-                "stage": "preflight",
+                **predecessor,
                 "completed_steps": report["optimizer_steps"],
-                "reviewed_git_sha": report["git_sha"],
                 "scientific_configuration_sha256": config.fingerprint(),
                 "checkpoint_manifest": reference(checkpoint / "manifest.json"),
-                "stage_report": reference(args.preflight_report),
             },
         )
         evidence["predecessor"] = reference(executed)
@@ -313,7 +345,10 @@ def main():
     stage.add_argument("--static", type=Path, required=True)
     stage.add_argument("--output", type=Path, required=True)
     stage.add_argument("--steps", type=int, required=True)
-    stage.add_argument("--preflight-report", type=Path)
+    predecessor = stage.add_mutually_exclusive_group()
+    predecessor.add_argument("--preflight-report", type=Path)
+    predecessor.add_argument("--predecessor-report", type=Path)
+    stage.add_argument("--original-preflight", type=Path)
     complete = action.add_parser("verify-completion")
     complete.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()

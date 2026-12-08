@@ -240,7 +240,14 @@ class ExperimentC(BaseModel):
             raise PermissionError(
                 "training authorization identity or exposure ceiling does not match"
             )
-        validate_evidence(self, stage, evidence, steps=steps, git_sha=git_sha)
+        if authorization.get("schema_version") == "conditional_v1":
+            validate_evidence(self, stage, evidence, steps=steps, git_sha=git_sha)
+        else:
+            # The stage-specific contract above binds the predecessor evidence and its
+            # checkpoint digest to the authorized execution commit.
+            validate_evidence(
+                self, stage, evidence, steps=steps, git_sha=git_sha, predecessor_bound=True
+            )
 
 
 def resource_projection(

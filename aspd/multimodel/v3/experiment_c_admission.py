@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import json
+import re
 import stat
+import subprocess
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from aspd.multimodel.v3.experiment_c import MILESTONES, sha256
+from aspd.multimodel.v3.experiment_c import BOUNDED_TRAINING_STEPS, MILESTONES, sha256
 
 
 class EvidenceRef(BaseModel):
@@ -55,7 +57,50 @@ def existing_recovery_checkpoint_bytes(config, checkpoint: Path) -> int:
     return total
 
 
-def validate_evidence(config, stage, evidence, *, steps, git_sha):
+def validate_preflight_report(report: dict) -> None:
+    if (
+        report["status"] != "PASS"
+        or report["mode"] != "preflight"
+        or not 4 <= report["optimizer_steps"] <= 20
+        or report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
+        or report["checkpoint_parameter_and_adam_restore_probe"] != "PASS"
+        or report["dcp_save_reload_resume_update"] != "PASS"
+    ):
+        raise PermissionError("engineering preflight did not verify exact recovery and replay")
+
+
+def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
+    """Bind a completed bounded pilot to its exact-resume preflight and successor commit."""
+    preflight = EvidenceRef.model_validate(previous["original_preflight"]).load()
+    validate_preflight_report(preflight)
+    prior_commit = stage_report["git_sha"]
+    if (
+        stage_report["mode"] != "pilot"
+        or stage_report["optimizer_steps"] != BOUNDED_TRAINING_STEPS
+        or stage_report["external_resume_checkpoint"] != preflight["checkpoint_path"]
+        or any(
+            preflight[key] != stage_report[key]
+            for key in (
+                "git_sha",
+                "config_fingerprint",
+                "dataset_manifest_sha256",
+                "alignment_manifest_sha256",
+                "runtime_fingerprint",
+                "model_revisions",
+            )
+        )
+        or not re.fullmatch(r"[0-9a-f]{40}", prior_commit)
+        or subprocess.run(
+            ["git", "merge-base", "--is-ancestor", prior_commit, git_sha],
+            capture_output=True,
+            check=False,
+        ).returncode
+        != 0
+    ):
+        raise PermissionError("bounded pilot is not linked to the verified preflight and successor")
+
+
+def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bound=False):
     expected = {"source_verification", "dataset", "alignment", "storage", "c0", "c1"}
     if stage != "preflight":
         expected.add("predecessor")
@@ -152,9 +197,20 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
             previous = records["predecessor"]
             checkpoint = EvidenceRef.model_validate(previous["checkpoint_manifest"]).load()
             stage_report = EvidenceRef.model_validate(previous["stage_report"]).load()
+            resumes_bounded = (
+                stage == "pilot" and steps == MILESTONES[0] and previous["stage"] == "bounded_pilot"
+            )
+            if resumes_bounded:
+                if not predecessor_bound:
+                    raise PermissionError("bounded pilot resume requires stage-bound authorization")
+                validate_bounded_pilot_lineage(previous, stage_report, git_sha=git_sha)
+            source_states = stage_report["source_state_immutability_by_rank"]
             if (
                 stage_report["status"] != "PASS"
-                or stage_report["git_sha"] != git_sha
+                or (not resumes_bounded and stage_report["git_sha"] != git_sha)
+                or stage_report.get("pending_review") is not None
+                or Path(stage_report["checkpoint_path"])
+                != Path(previous["checkpoint_manifest"]["path"]).parent
                 or stage_report["strategy"] != "model_owned"
                 or stage_report["world_size"] != 2
                 or stage_report["config_fingerprint"] != config.fingerprint()
@@ -166,23 +222,18 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
                 or stage_report["experiment_c_final_accounting"]["unique_anchors"]
                 != stage_report["accepted_exposures"]
                 or stage_report["model_revisions"] != revisions
+                or len(source_states) != len(revisions)
+                or {row["model"] for row in source_states} != set(revisions)
                 or not all(
-                    row["status"] == "PASS"
-                    for row in stage_report["source_state_immutability_by_rank"]
+                    row["status"] == "PASS" and row["initial_sha256"] == row["final_sha256"]
+                    for row in source_states
                 )
             ):
                 raise PermissionError(
                     "predecessor training evidence failed readiness or provenance checks"
                 )
-            if stage == "pilot" and (
-                stage_report["mode"] != "preflight"
-                or stage_report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
-                or stage_report["checkpoint_parameter_and_adam_restore_probe"] != "PASS"
-                or stage_report["dcp_save_reload_resume_update"] != "PASS"
-            ):
-                raise PermissionError(
-                    "engineering preflight did not verify exact recovery and replay"
-                )
+            if stage == "pilot" and not resumes_bounded:
+                validate_preflight_report(stage_report)
             if (
                 previous["reviewed_git_sha"] != git_sha
                 or previous["scientific_configuration_sha256"] != config.fingerprint()
@@ -197,6 +248,7 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
                 != previous["checkpoint_manifest"]["sha256"]
                 or (
                     stage == "pilot"
+                    and not resumes_bounded
                     and (
                         previous["stage"] != "preflight"
                         or not 4 <= previous["completed_steps"] <= 20
@@ -204,7 +256,13 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
                 )
                 or (
                     stage == "production"
-                    and previous["completed_steps"] != MILESTONES[MILESTONES.index(steps) - 1]
+                    and (
+                        previous["completed_steps"] != MILESTONES[MILESTONES.index(steps) - 1]
+                        or (previous["stage"], stage_report["mode"])
+                        != (
+                            ("pilot", "pilot") if steps == MILESTONES[1] else ("production", "main")
+                        )
+                    )
                 )
             ):
                 raise PermissionError("continuation authorization is stale or mismatched")
