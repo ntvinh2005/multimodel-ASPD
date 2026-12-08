@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=aspd-c-olmo-training-guard
-#SBATCH --partition=hpg-rtx6000
-#SBATCH --gres=gpu:rtx_pro_6000:2
+#SBATCH --partition=hpg-b200
+#SBATCH --gres=gpu:b200:2
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=96G
+#SBATCH --time=5-00:00:00
 set -euo pipefail
 
 stage="${1:?Supply preflight, pilot, or production}"

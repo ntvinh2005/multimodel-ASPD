@@ -5,7 +5,7 @@ decoding:
   top_p: 1.0
   top_k: 50
   seed: 42
-  max_new_tokens: 128
+  max_new_tokens: 512
 independent_unit: prompt_family
 minimum_qer: 0.65
 minimum_qer_gain: 0.4

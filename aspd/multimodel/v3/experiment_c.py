@@ -136,7 +136,11 @@ class ExperimentC(BaseModel):
             for k, v in {
                 "strategy": "model_owned",
                 "world_size": 2,
-                "gpu_class": "rtx_pro_6000",
+                "gpu_class": "b200",
+                "gpu_count": 2,
+                "maximum_execution_hours": 120,
+                "target_training_hours": 96,
+                "target_anchors_per_second": 1500,
                 "storage_ceiling_bytes": 10**12,
                 "checkpoint_every_steps": 1000,
                 "keep_complete_checkpoints": 2,
