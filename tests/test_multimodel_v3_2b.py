@@ -913,6 +913,30 @@ def test_main500m_health_monitor_fails_closed_on_incomplete_scheduled_diagnostic
     assert {event["code"] for event in result["events"]} == {"MISSING_DIAGNOSTICS"}
 
 
+def test_main500m_health_monitor_accepts_two_model_owners_and_requires_both() -> None:
+    from types import SimpleNamespace
+
+    metrics = _complete_main500m_diagnostic(diagnostic_step=0, accepted_exposures=8192)
+    metrics["loss"] = {
+        key: value for key, value in metrics["loss"].items() if "third" not in key
+    }
+    metrics["gradient_norms_by_rank"].pop()
+    thresholds = SimpleNamespace(
+        **{
+            **_main500m_config().monitoring.model_dump(),
+            "expected_gate_groups": 4,
+            "expected_activation_fvu_metrics": 32,
+            "expected_internal_fvu_metrics": 112,
+            "expected_gradient_reports": 2,
+        }
+    )
+    assert evaluate_main500m_health(metrics, thresholds)["status"] == "PASS"
+    metrics["gradient_norms_by_rank"].pop()
+    failed = evaluate_main500m_health(metrics, thresholds)
+    assert failed["status"] == "ABORT"
+    assert [event["code"] for event in failed["events"]] == ["MISSING_DIAGNOSTICS"]
+
+
 def test_main500m_sustained_gate_failure_checkpoints_then_pauses_and_resumes_state() -> None:
     thresholds = _main500m_config().monitoring
     monitor = SustainedMain500MHealthMonitor(thresholds)

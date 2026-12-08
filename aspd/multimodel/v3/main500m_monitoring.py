@@ -121,8 +121,13 @@ def _missing_diagnostics(
         defects.append(f"internal_fvu={internal_count} expected={expected_internal}")
 
     gradient_reports = metrics.get("gradient_norms_by_rank") or []
-    if len(gradient_reports) != 3 or any(report is None for report in gradient_reports):
-        defects.append(f"gradient_reports={len(gradient_reports)} expected=3 complete")
+    expected_gradients = int(getattr(thresholds, "expected_gradient_reports", 3))
+    if len(gradient_reports) != expected_gradients or any(
+        report is None for report in gradient_reports
+    ):
+        defects.append(
+            f"gradient_reports={len(gradient_reports)} expected={expected_gradients} complete"
+        )
     return defects
 
 

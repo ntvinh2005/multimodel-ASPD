@@ -126,6 +126,7 @@ class TrainingBridge:
             "expected_gate_groups": 2 * model_count,
             "expected_activation_fvu_metrics": 2 * model_count * layer_count,
             "expected_internal_fvu_metrics": 7 * model_count * layer_count,
+            "expected_gradient_reports": spec.runtime["world_size"],
         }
         self.config = SimpleNamespace(
             experiment_family=spec.experiment_family,
