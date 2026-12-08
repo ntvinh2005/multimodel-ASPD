@@ -15,7 +15,7 @@ authorization="${4:?Supply the Experiment C authorization}"
 evidence="${5:?Supply the Experiment C evidence manifest}"
 case "${stage}" in
     preflight) mode=preflight; test "$#" -eq 5 ;;
-    pilot) mode=pilot; test "$#" -eq 6 ;;
+    pilot) mode=pilot; test "$#" -eq 6; [[ "${steps}" == 500 || "${steps}" == 1221 ]] ;;
     production) mode=main; test "$#" -eq 6 ;;
     *) exit 2 ;;
 esac

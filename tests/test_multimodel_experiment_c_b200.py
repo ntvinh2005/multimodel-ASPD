@@ -358,6 +358,14 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
         validate()
 
 
+def test_corpus_worker_rejects_empty_source_document_without_tokenizing():
+    from aspd.multimodel.cli.experiment_c_capacity import inspect_document
+
+    row = {"text": "", "source_group": "Wikipedia (en)", "domain": "general"}
+    _, related, count, shingles = inspect_document(row)
+    assert (related, count, shingles) == (False, 0, set())
+
+
 def test_numeric_confirmation_checks_and_exact_jaccard():
     from aspd.multimodel.cli.experiment_c_capacity import DuplicateScreen
     from aspd.multimodel.cli.experiment_c_confirm import qualification, summarize
@@ -450,3 +458,61 @@ def test_verified_rolling_retains_rollback_on_interruption(tmp_path, monkeypatch
     data.write_text(original)
     assert manager.verify_and_rotate(new) == [old]
     assert new.is_dir() and not old.exists()
+
+
+def test_500_step_scope_is_cumulative_and_rejects_other_ceiling(monkeypatch):
+    from aspd.multimodel.v3 import experiment_c_admission
+
+    spec = ExperimentC.load(CONFIG)
+    payload = spec.model_dump()
+    payload["data"]["related_source_manifest"] = "/experiment-c/verified-related.json"
+    cfg = ExperimentC.model_validate(payload)
+    evidence = {
+        key: {"path": f"/experiment-c/{key}.json", "sha256": "1" * 64}
+        for key in ("source_verification", "dataset", "alignment", "c0", "c1")
+    }
+    git_commit = "a" * 40
+    authorization = {
+        "schema_version": "conditional_v1",
+        "experiment": cfg.experiment_family,
+        "git_sha": git_commit,
+        "scientific_configuration_sha256": cfg.fingerprint(),
+        "selected_layers": list(cfg.selected_layers),
+        "runtime": {"gpu_class": "b200", "gpu_count": 2, "world_size": 2},
+        "static_evidence": evidence,
+        "maximum_optimizer_steps": 500,
+        "preflight_optimizer_steps": 4,
+        "maximum_execution_hours": 120,
+    }
+    observed = []
+
+    def check(_config, stage, _evidence, *, steps, git_sha):
+        observed.append((stage, steps, git_sha))
+
+    monkeypatch.setattr(experiment_c_admission, "validate_evidence", check)
+    for stage, steps in (("preflight", 4), ("pilot", 500)):
+        cfg.training_admission(
+            stage,
+            authorization,
+            git_sha=git_commit,
+            config_sha=cfg.fingerprint(),
+            evidence=evidence,
+            steps=steps,
+        )
+    for stage, steps in (
+        ("preflight", 500),
+        ("pilot", 501),
+        ("pilot", 1221),
+        ("production", 3052),
+        ("preflight", 5),
+    ):
+        with pytest.raises(PermissionError, match="ceiling"):
+            cfg.training_admission(
+                stage,
+                authorization,
+                git_sha=git_commit,
+                config_sha=cfg.fingerprint(),
+                evidence=evidence,
+                steps=steps,
+            )
+    assert observed == [("preflight", 4, git_commit), ("pilot", 500, git_commit)]

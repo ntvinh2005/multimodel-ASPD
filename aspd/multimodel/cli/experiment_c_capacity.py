@@ -117,6 +117,8 @@ def inspect_document(row):
         and len(RELATED.findall(text)) >= 2
         and not MILITARY.search(text)
     )
+    if not text:
+        return content, is_related, 0, set()
     aligned = align_canonical_text(
         text,
         document_id=content,
@@ -188,6 +190,10 @@ def main():
             for row, result in zip(batch, evaluate(inspect_document, batch), strict=True):
                 corpus["documents_read"] += 1
                 content, is_related, aligned_count, fivegrams = result
+                if not aligned_count:
+                    reason = "no_aligned_anchors" if row["text"] else "empty_document"
+                    corpus[reason] += 1
+                    continue
                 source = row["source_group"]
                 domain = "related" if is_related else "general"
                 doc = SourceDocument(content, source, row["text"], row["id"])

@@ -24,6 +24,7 @@ MODELS = (
 )
 ORDER = ("reference", "milsub")
 MILESTONES = (1221, 3052, 6104, 12208, 30518, 61036)
+BOUNDED_TRAINING_STEPS = 500
 
 
 def sha256(path: Path) -> str:
@@ -189,7 +190,7 @@ class ExperimentC(BaseModel):
             not re.fullmatch(r"[0-9a-f]{40}", git_sha)
             or config_sha != self.fingerprint()
             or (stage == "preflight" and not 4 <= steps <= 20)
-            or (stage == "pilot" and steps != MILESTONES[0])
+            or (stage == "pilot" and steps not in (BOUNDED_TRAINING_STEPS, MILESTONES[0]))
             or (stage == "production" and steps not in MILESTONES[1:])
         ):
             raise PermissionError(
@@ -221,7 +222,7 @@ class ExperimentC(BaseModel):
             if (
                 authorization != expected
                 or len(static) != 5
-                or ceiling not in MILESTONES[3:]
+                or ceiling not in (BOUNDED_TRAINING_STEPS, *MILESTONES[3:])
                 or type(preflight) is not int
                 or not 4 <= preflight <= 20
                 or (stage == "preflight" and steps != preflight)
