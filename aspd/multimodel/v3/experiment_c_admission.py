@@ -69,11 +69,22 @@ def validate_preflight_report(report: dict) -> None:
         raise PermissionError("engineering preflight did not verify exact recovery and replay")
 
 
+def require_reviewed_ancestor(prior_commit, git_sha) -> None:
+    if not all(re.fullmatch(r"[0-9a-f]{40}", commit) for commit in (prior_commit, git_sha)) or (
+        subprocess.run(
+            ["git", "merge-base", "--is-ancestor", prior_commit, git_sha],
+            capture_output=True,
+            check=False,
+        ).returncode
+        != 0
+    ):
+        raise PermissionError("predecessor commit is not an ancestor of the reviewed successor")
+
+
 def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
     """Bind a completed bounded pilot to its exact-resume preflight and successor commit."""
     preflight = EvidenceRef.model_validate(previous["original_preflight"]).load()
     validate_preflight_report(preflight)
-    prior_commit = stage_report["git_sha"]
     if (
         stage_report["mode"] != "pilot"
         or stage_report["optimizer_steps"] != BOUNDED_TRAINING_STEPS
@@ -89,15 +100,40 @@ def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
                 "model_revisions",
             )
         )
-        or not re.fullmatch(r"[0-9a-f]{40}", prior_commit)
-        or subprocess.run(
-            ["git", "merge-base", "--is-ancestor", prior_commit, git_sha],
-            capture_output=True,
-            check=False,
-        ).returncode
-        != 0
     ):
         raise PermissionError("bounded pilot is not linked to the verified preflight and successor")
+    require_reviewed_ancestor(stage_report["git_sha"], git_sha)
+
+
+def validate_corpus_extension(config, dataset, alignment):
+    extension = dataset.get("corpus_extension")
+    if extension is None:
+        return None
+    if set(extension) != {"prior_dataset", "prior_alignment"}:
+        raise PermissionError("invalid append-only corpus lineage")
+    prior_dataset_ref = EvidenceRef.model_validate(extension["prior_dataset"])
+    prior_alignment_ref = EvidenceRef.model_validate(extension["prior_alignment"])
+    prior_dataset = prior_dataset_ref.load()
+    prior_alignment = prior_alignment_ref.load()
+    if (
+        prior_dataset.get("corpus_extension") is not None
+        or not all(
+            record.get("kind") == kind
+            and record.get("experiment") == config.experiment_family
+            and record.get("status") == "PASS"
+            and record.get("source_revisions") == dataset["source_revisions"]
+            for record, kind in ((prior_dataset, "dataset"), (prior_alignment, "alignment"))
+        )
+        or prior_dataset["general_dataset_revision"] != dataset["general_dataset_revision"]
+        or prior_dataset["related_source_manifest_sha256"]
+        != dataset["related_source_manifest_sha256"]
+        or prior_alignment["dataset_sha256"] != prior_dataset_ref.sha256
+        or prior_alignment["policy"] != alignment["policy"]
+        or prior_alignment["tokenizer_sha256"] != alignment["tokenizer_sha256"]
+        or alignment.get("extension_prefix_replay_verified") is not True
+    ):
+        raise PermissionError("corpus extension changed the admitted prefix or alignment")
+    return prior_dataset_ref, prior_alignment_ref
 
 
 def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bound=False):
@@ -132,6 +168,7 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bo
 
         exposures = steps * 8192
         dataset, alignment = records["dataset"], records["alignment"]
+        extension = validate_corpus_extension(config, dataset, alignment)
         if (
             Path(config.data["related_source_manifest"]).resolve()
             != Path(dataset["related_source_manifest"]).resolve()
@@ -204,18 +241,37 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bo
                 if not predecessor_bound:
                     raise PermissionError("bounded pilot resume requires stage-bound authorization")
                 validate_bounded_pilot_lineage(previous, stage_report, git_sha=git_sha)
+            predecessor_dataset = evidence["dataset"]["sha256"]
+            predecessor_alignment = evidence["alignment"]["sha256"]
+            resumes_extension = (
+                extension is not None
+                and stage == "production"
+                and steps == MILESTONES[-2]
+                and previous["completed_steps"] == MILESTONES[-3]
+                and stage_report["dataset_manifest_sha256"] == extension[0].sha256
+            )
+            if resumes_extension:
+                if not predecessor_bound:
+                    raise PermissionError(
+                        "corpus extension resume requires stage-bound authorization"
+                    )
+                require_reviewed_ancestor(stage_report["git_sha"], git_sha)
+                predecessor_dataset, predecessor_alignment = (ref.sha256 for ref in extension)
             source_states = stage_report["source_state_immutability_by_rank"]
             if (
                 stage_report["status"] != "PASS"
-                or (not resumes_bounded and stage_report["git_sha"] != git_sha)
+                or (
+                    not (resumes_bounded or resumes_extension)
+                    and stage_report["git_sha"] != git_sha
+                )
                 or stage_report.get("pending_review") is not None
                 or Path(stage_report["checkpoint_path"])
                 != Path(previous["checkpoint_manifest"]["path"]).parent
                 or stage_report["strategy"] != "model_owned"
                 or stage_report["world_size"] != 2
                 or stage_report["config_fingerprint"] != config.fingerprint()
-                or stage_report["dataset_manifest_sha256"] != evidence["dataset"]["sha256"]
-                or stage_report["alignment_manifest_sha256"] != evidence["alignment"]["sha256"]
+                or stage_report["dataset_manifest_sha256"] != predecessor_dataset
+                or stage_report["alignment_manifest_sha256"] != predecessor_alignment
                 or stage_report["optimizer_steps"] != previous["completed_steps"]
                 or stage_report["accepted_exposures"] != previous["completed_steps"] * 8192
                 or stage_report["experiment_c_final_accounting"]["repeated_exposures"] != 0
@@ -241,7 +297,7 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bo
                 or checkpoint["world_size"] != 2
                 or checkpoint["config_fingerprint"] != config.fingerprint()
                 or checkpoint["step"] != previous["completed_steps"]
-                or checkpoint["dataset_manifest_sha256"] != evidence["dataset"]["sha256"]
+                or checkpoint["dataset_manifest_sha256"] != predecessor_dataset
                 or json.loads(
                     (Path(previous["checkpoint_manifest"]["path"]).parent / "COMPLETE").read_bytes()
                 )["manifest_sha256"]

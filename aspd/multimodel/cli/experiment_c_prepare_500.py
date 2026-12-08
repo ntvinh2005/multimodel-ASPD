@@ -26,7 +26,9 @@ from aspd.multimodel.v3.experiment_c import (
 from aspd.multimodel.v3.experiment_c_admission import (
     EvidenceRef,
     existing_recovery_checkpoint_bytes,
+    require_reviewed_ancestor,
     validate_bounded_pilot_lineage,
+    validate_corpus_extension,
     validate_preflight_report,
 )
 from aspd.multimodel.v3.experiment_c_behavior_gate import validate_gate
@@ -51,7 +53,7 @@ def identity(config, kind):
     }
 
 
-def validate_compiled_streams(config, capacity_path, snapshots):
+def validate_compiled_streams(config, capacity_path, snapshots, *, prefix_dataset=None):
     corpus = read(capacity_path)
     if corpus["general_revision"] != config.data["dataset_revision"]:
         raise PermissionError("compiled Pile revision differs from the approved source")
@@ -62,6 +64,22 @@ def validate_compiled_streams(config, capacity_path, snapshots):
         )
         for key in ("general", "related")
     }
+    minimum = MINIMUM_CORPUS
+    initial_refs = refs
+    if prefix_dataset is not None:
+        ceiling = MILESTONES[-1] * 8192
+        minimum = {"general": ceiling - ceiling // 10, "related": ceiling // 10}
+        initial_refs = {
+            domain: EvidenceRef.model_validate(prefix_dataset[f"{domain}_stream"])
+            for domain in refs
+        }
+        preserved = corpus["preserved_corpus_prefix"]
+        if preserved["accepted_train_anchors"] != prefix_dataset["aligned_train_anchors"] or any(
+            preserved["streams"][domain]["sha256"] != base.sha256
+            or preserved["streams"][domain]["bytes"] != base.path.stat().st_size
+            for domain, base in initial_refs.items()
+        ):
+            raise PermissionError("extension does not identify the admitted corpus prefix")
     seen = set()
     counts = dict.fromkeys(refs, 0)
     docs = dict.fromkeys(refs, 0)
@@ -99,15 +117,20 @@ def validate_compiled_streams(config, capacity_path, snapshots):
             or counts[domain] != corpus["accepted_train_anchors"][domain]
         ):
             raise PermissionError(f"{domain} compiled manifest checksum or count mismatch")
-        if counts[domain] < MINIMUM_CORPUS[domain]:
+        if counts[domain] < minimum[domain]:
             raise PermissionError(
-                f"{domain} train-anchor capacity {counts[domain]} < {MINIMUM_CORPUS[domain]}"
+                f"{domain} train-anchor capacity {counts[domain]} < {minimum[domain]}"
             )
     tokenizers = {key: load_olmo_tokenizer(snapshots / key) for key in ORDER}
     revisions = {source.key: source.revision for source in config.models}
     with TemporaryDirectory(prefix="aspd-c-500-corpus-") as root:
         stream = manifest_mixed_stream(
-            config, Path(root), refs["general"], refs["related"], tokenizers, revisions
+            config,
+            Path(root),
+            initial_refs["general"],
+            initial_refs["related"],
+            tokenizers,
+            revisions,
         )
         try:
             # Candidate order is the immutable file order. Capture the first
@@ -121,6 +144,17 @@ def validate_compiled_streams(config, capacity_path, snapshots):
             else:
                 raise PermissionError("could not exercise exact pending-document replay")
             expected = [digest(stream.next_pool().to_payload()) for _ in range(4)]
+            if prefix_dataset is not None:
+                stream.close()
+                stream = manifest_mixed_stream(
+                    config,
+                    Path(root),
+                    refs["general"],
+                    refs["related"],
+                    tokenizers,
+                    revisions,
+                    prefix_dataset=prefix_dataset,
+                )
             stream.load_state_dict(cursor)
             replayed = [digest(stream.next_pool().to_payload()) for _ in range(4)]
             if expected != replayed:
@@ -131,10 +165,33 @@ def validate_compiled_streams(config, capacity_path, snapshots):
 
 
 def prepare_static(config, args):
-    if (
-        Path(config.data["related_source_manifest"] or "").resolve()
-        != (args.output / "related_sources.json").resolve()
-    ):
+    prefix_dataset = None
+    lineage = None
+    source_manifest = args.output / "related_sources.json"
+    if args.previous_static:
+        previous = read(args.previous_static)
+        old_dataset = EvidenceRef.model_validate(previous["dataset"])
+        old_alignment = EvidenceRef.model_validate(previous["alignment"])
+        prefix_dataset = old_dataset.load()
+        prefix_alignment = old_alignment.load()
+        if (
+            not all(
+                record.get(key) == value
+                for record, kind in ((prefix_dataset, "dataset"), (prefix_alignment, "alignment"))
+                for key, value in identity(config, kind).items()
+            )
+            or prefix_alignment["dataset_sha256"] != old_dataset.sha256
+        ):
+            raise PermissionError("admitted corpus and alignment identities changed")
+        source_manifest = Path(prefix_dataset["related_source_manifest"])
+        EvidenceRef(
+            path=source_manifest, sha256=prefix_dataset["related_source_manifest_sha256"]
+        ).load()
+        lineage = {
+            "prior_dataset": old_dataset.model_dump(mode="json"),
+            "prior_alignment": old_alignment.model_dump(mode="json"),
+        }
+    if Path(config.data["related_source_manifest"] or "").resolve() != source_manifest.resolve():
         raise PermissionError("config must pin the real corpus source manifest output")
     summary = read(args.review)
     c1_ref = EvidenceRef.model_validate(summary["c1"]["raw_evidence"])
@@ -143,21 +200,24 @@ def prepare_static(config, args):
     for source in config.models:
         source.verify_payload(args.snapshots / source.key)
     streams, counts, documents, replay = validate_compiled_streams(
-        config, args.capacity, args.snapshots
+        config, args.capacity, args.snapshots, prefix_dataset=prefix_dataset
     )
     compiled = read(args.capacity)
     args.output.mkdir(parents=True, exist_ok=False)
-    source_manifest = args.output / "related_sources.json"
-    write(
-        source_manifest,
-        {
-            **identity(config, "related_sources"),
-            "sources": [
-                {"dataset": config.data["dataset_id"], "revision": config.data["dataset_revision"]},
-                *compiled["supplemental_inputs"],
-            ],
-        },
-    )
+    if lineage is None:
+        write(
+            source_manifest,
+            {
+                **identity(config, "related_sources"),
+                "sources": [
+                    {
+                        "dataset": config.data["dataset_id"],
+                        "revision": config.data["dataset_revision"],
+                    },
+                    *compiled["supplemental_inputs"],
+                ],
+            },
+        )
     dataset_manifest = args.output / "dataset.json"
     write(
         dataset_manifest,
@@ -173,6 +233,7 @@ def prepare_static(config, args):
             "general_stream": streams["general"].model_dump(mode="json"),
             "related_stream": streams["related"].model_dump(mode="json"),
             "capacity_measurement": reference(args.capacity),
+            **({"corpus_extension": lineage} if lineage is not None else {}),
         },
     )
     alignment = args.output / "alignment.json"
@@ -185,6 +246,7 @@ def prepare_static(config, args):
             "future_token_leakage": False,
             "pending_document_resume_verified": True,
             "ordered_replay": replay,
+            **({"extension_prefix_replay_verified": True} if lineage is not None else {}),
             "tokenizer_sha256": {
                 source.key: sha256(args.snapshots / source.key / "tokenizer.json")
                 for source in config.models
@@ -254,10 +316,20 @@ def prepare_stage(config, args):
                 raise PermissionError("the bounded pilot requires its verified preflight report")
             predecessor["original_preflight"] = reference(args.original_preflight)
             validate_bounded_pilot_lineage(predecessor, report, git_sha=head)
-        elif report["git_sha"] != head or report["mode"] != (
-            "pilot" if prior_index == 0 else "main"
-        ):
-            raise PermissionError("milestone predecessor has the wrong execution identity")
+        else:
+            if report["mode"] != ("pilot" if prior_index == 0 else "main"):
+                raise PermissionError("milestone predecessor has the wrong execution mode")
+            if report["git_sha"] != head:
+                dataset = EvidenceRef.model_validate(evidence["dataset"]).load()
+                alignment = EvidenceRef.model_validate(evidence["alignment"]).load()
+                extension = validate_corpus_extension(config, dataset, alignment)
+                if (
+                    args.steps != MILESTONES[-2]
+                    or extension is None
+                    or report["dataset_manifest_sha256"] != extension[0].sha256
+                ):
+                    raise PermissionError("milestone predecessor has the wrong execution identity")
+                require_reviewed_ancestor(report["git_sha"], head)
     elif not PREFLIGHT_MINIMUM <= args.steps <= 20:
         raise PermissionError("a preflight cannot exceed 20 steps")
     if args.original_preflight and (predecessor is None or predecessor["stage"] != "bounded_pilot"):
@@ -341,6 +413,7 @@ def main():
     static = action.add_parser("qualify-corpus")
     for field in ("snapshots", "capacity", "review", "output"):
         static.add_argument(f"--{field}", type=Path, required=True)
+    static.add_argument("--previous-static", type=Path)
     stage = action.add_parser("stage-evidence")
     stage.add_argument("--static", type=Path, required=True)
     stage.add_argument("--output", type=Path, required=True)

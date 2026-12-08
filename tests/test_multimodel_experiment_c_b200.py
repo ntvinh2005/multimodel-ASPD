@@ -132,6 +132,32 @@ def test_related_document_cursor_resumes_on_exact_byte_boundary(tmp_path):
         restored.load_state_dict({**state, "offset": state["offset"] + 1})
 
 
+def test_extended_corpus_restores_existing_byte_cursor_and_rejects_replacement(tmp_path):
+    def payload(text):
+        return (
+            json.dumps({"text": text, "source_uri": "fixture"}, ensure_ascii=False) + "\n"
+        ).encode()
+
+    old = tmp_path / "original.jsonl"
+    old.write_bytes(payload("Año") + payload("ferry"))
+    prefix = EvidenceRef(path=old, sha256=sha256(old))
+    current = ManifestDocuments.from_evidence(prefix)
+    iterator = iter(current)
+    assert next(iterator)["text"] == "Año"
+    cursor = current.state_dict()
+    iterator.close()
+
+    new = tmp_path / "expanded.jsonl"
+    new.write_bytes(old.read_bytes() + payload("harbor"))
+    expanded = ManifestDocuments.from_evidence(EvidenceRef(path=new, sha256=sha256(new)), prefix)
+    expanded.load_state_dict(cursor)
+    assert [row["text"] for row in expanded] == ["ferry", "harbor"]
+
+    new.write_bytes(new.read_bytes().replace(b"ferry", b"boats"))
+    with pytest.raises(PermissionError, match="preserve the verified prefix"):
+        ManifestDocuments.from_evidence(EvidenceRef(path=new, sha256=sha256(new)), prefix)
+
+
 def test_recovery_resamples_identical_families_and_returns_ratio_interval():
     rows = [
         {
@@ -223,8 +249,12 @@ def test_two_domain_stream_rolls_back_pending_and_dedup_coordinates(tmp_path):
         ("stale", "storage admission"),
         ("bounded", None),
         ("bounded_unbound", "stage-bound authorization"),
-        ("bounded_bad_parent", "verified preflight and successor"),
+        ("bounded_bad_parent", "not an ancestor"),
         ("bounded_wrong_digest", "preflight.json"),
+        ("extension", None),
+        ("extension_unbound", "extension resume requires stage-bound authorization"),
+        ("extension_without_replay", "extension changed the admitted prefix or alignment"),
+        ("extension_wrong_alignment", "predecessor training evidence"),
     ],
 )
 def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, match):
@@ -256,8 +286,8 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
     monkeypatch.setattr(Source, "verify_payload", lambda *args: None)
     revisions = {source.key: source.revision for source in cfg.models}
 
-    def record(kind, **body):
-        path = tmp_path / f"{kind}.json"
+    def record(kind, *, filename=None, **body):
+        path = tmp_path / f"{filename or kind}.json"
         data = {
             "schema_version": 1,
             "kind": kind,
@@ -273,8 +303,9 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
     related.write_bytes(Path(related_ref["path"]).read_bytes())
     layers = list(cfg.selected_layers)
     bounded = mutate.startswith("bounded")
-    stage = "pilot" if bounded else "preflight"
-    steps = 1221 if bounded else 4
+    extending = mutate.startswith("extension")
+    stage = "production" if extending else "pilot" if bounded else "preflight"
+    steps = 30518 if extending else 1221 if bounded else 4
     evidence = {
         "source_verification": record(
             "source_verification",
@@ -334,55 +365,66 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
         policy="exact_canonical_prefix_intersection",
         future_token_leakage=False,
         pending_document_resume_verified=True,
+        tokenizer_sha256={key: "f" * 64 for key in revisions},
     )
     if mutate == "hash":
         evidence["alignment"]["sha256"] = "0" * 64
-    if bounded:
+    if bounded or extending:
+        old_dataset = evidence["dataset"]
+        old_alignment = evidence["alignment"]
+        checkpoint_step = 500 if bounded else 12208
         base = {
             "git_sha": "b" * 40,
             "strategy": "model_owned",
             "world_size": 2,
             "config_fingerprint": cfg.fingerprint(),
             "dataset_manifest_sha256": evidence["dataset"]["sha256"],
-            "alignment_manifest_sha256": evidence["alignment"]["sha256"],
+            "alignment_manifest_sha256": (
+                "x" * 64 if mutate == "extension_wrong_alignment" else old_alignment["sha256"]
+            ),
             "runtime_fingerprint": "r" * 64,
             "model_revisions": revisions,
         }
-        preflight = record(
-            "preflight",
-            **base,
-            mode="preflight",
-            optimizer_steps=4,
-            checkpoint_path=str(tmp_path / "preflight_checkpoint"),
-            uninterrupted_vs_resumed_next_update="BITWISE_EXACT",
-            checkpoint_parameter_and_adam_restore_probe="PASS",
-            dcp_save_reload_resume_update="PASS",
-        )
+        proof = {}
+        if bounded:
+            preflight = record(
+                "preflight",
+                **base,
+                mode="preflight",
+                optimizer_steps=4,
+                checkpoint_path=str(tmp_path / "preflight_checkpoint"),
+                uninterrupted_vs_resumed_next_update="BITWISE_EXACT",
+                checkpoint_parameter_and_adam_restore_probe="PASS",
+                dcp_save_reload_resume_update="PASS",
+            )
+            proof["original_preflight"] = (
+                {**preflight, "sha256": "f" * 64} if mutate == "bounded_wrong_digest" else preflight
+            )
         checkpoint = record(
             "checkpoint",
             status="COMPLETE",
             world_size=2,
             config_fingerprint=cfg.fingerprint(),
-            step=500,
-            dataset_manifest_sha256=evidence["dataset"]["sha256"],
+            step=checkpoint_step,
+            dataset_manifest_sha256=old_dataset["sha256"],
         )
         (tmp_path / "COMPLETE").write_text(json.dumps({"manifest_sha256": checkpoint["sha256"]}))
         evidence["predecessor"] = record(
             "predecessor",
-            stage="bounded_pilot",
+            stage="bounded_pilot" if bounded else "production",
             reviewed_git_sha="a" * 40,
-            completed_steps=500,
+            completed_steps=checkpoint_step,
             scientific_configuration_sha256=cfg.fingerprint(),
             checkpoint_manifest=checkpoint,
             stage_report=record(
                 "report",
                 **base,
-                mode="pilot",
-                optimizer_steps=500,
-                accepted_exposures=4_096_000,
+                mode="pilot" if bounded else "main",
+                optimizer_steps=checkpoint_step,
+                accepted_exposures=checkpoint_step * 8192,
                 experiment_c_final_accounting={
                     "repeated_exposures": 0,
-                    "unique_anchors": 4_096_000,
+                    "unique_anchors": checkpoint_step * 8192,
                 },
                 checkpoint_path=str(tmp_path),
                 external_resume_checkpoint=str(tmp_path / "preflight_checkpoint"),
@@ -396,9 +438,7 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
                     for key in revisions
                 ],
             ),
-            original_preflight=(
-                {**preflight, "sha256": "f" * 64} if mutate == "bounded_wrong_digest" else preflight
-            ),
+            **proof,
         )
         monkeypatch.setattr(
             experiment_c_admission.subprocess,
@@ -407,6 +447,25 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
                 returncode=1 if mutate == "bounded_bad_parent" else 0
             ),
         )
+        if extending:
+            old_dataset_fields = json.loads(Path(old_dataset["path"]).read_text())
+            old_alignment_fields = json.loads(Path(old_alignment["path"]).read_text())
+            for fields in (old_dataset_fields, old_alignment_fields):
+                del fields["kind"]
+            old_dataset_fields.update(
+                aligned_train_anchors={"general": 450_006_221, "related": 50_000_691},
+                corpus_extension={"prior_dataset": old_dataset, "prior_alignment": old_alignment},
+            )
+            evidence["dataset"] = record(
+                "dataset", filename="expanded-dataset", **old_dataset_fields
+            )
+            old_alignment_fields.update(
+                dataset_sha256=evidence["dataset"]["sha256"],
+                extension_prefix_replay_verified=mutate != "extension_without_replay",
+            )
+            evidence["alignment"] = record(
+                "alignment", filename="expanded-alignment", **old_alignment_fields
+            )
     authorization = {
         "experiment": cfg.experiment_family,
         "stage": stage,
@@ -417,7 +476,7 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
         "evidence": evidence,
         "authorized_exposures": steps * 8192,
     }
-    if mutate == "bounded_unbound":
+    if mutate in {"bounded_unbound", "extension_unbound"}:
         del authorization["stage"], authorization["evidence"], authorization["authorized_exposures"]
         authorization.update(
             schema_version="conditional_v1",

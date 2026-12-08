@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 from aspd.multimodel.v3.data import HashSplitPolicy
 from aspd.multimodel.v3.experiment_c import ORDER, ExperimentC
-from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
+from aspd.multimodel.v3.experiment_c_admission import EvidenceRef, validate_corpus_extension
 from aspd.multimodel.v3.experiment_c_data import MixedAnchorStream
 from aspd.multimodel.v3.olmo2 import (
     load_frozen_olmo,
@@ -33,6 +33,30 @@ class ManifestDocuments:
         self.path = path
         self.identity = identity
         self.offset = 0
+
+    @classmethod
+    def from_evidence(cls, ref: EvidenceRef, prefix: EvidenceRef | None = None):
+        """Verify a complete stream and optionally preserve its original cursor identity."""
+        with ref.path.open("rb") as stream:
+            if prefix is None:
+                observed = hashlib.file_digest(stream, "sha256").hexdigest()
+            else:
+                prefix_bytes = prefix.path.stat().st_size
+                if not 0 < prefix_bytes < ref.path.stat().st_size:
+                    raise PermissionError("corpus extension must append to a nonempty prefix")
+                digest = hashlib.sha256()
+                remaining = prefix_bytes
+                while remaining and (chunk := stream.read(min(remaining, 1024**2))):
+                    digest.update(chunk)
+                    remaining -= len(chunk)
+                if remaining or not chunk.endswith(b"\n") or digest.hexdigest() != prefix.sha256:
+                    raise PermissionError("extended corpus does not preserve the verified prefix")
+                while chunk := stream.read(1024**2):
+                    digest.update(chunk)
+                observed = digest.hexdigest()
+        if observed != ref.sha256:
+            raise PermissionError(f"corpus stream has an invalid digest: {ref.path.name}")
+        return cls(ref.path, prefix.sha256 if prefix is not None else ref.sha256)
 
     def __iter__(self):
         with self.path.open("rb") as source:
@@ -83,6 +107,12 @@ class TrainingBridge:
         )
         self.dataset = EvidenceRef.model_validate(evidence["dataset"]).load()
         self.alignment = EvidenceRef.model_validate(evidence["alignment"]).load()
+        extension = validate_corpus_extension(spec, self.dataset, self.alignment)
+        self.prefix_dataset = extension[0].load() if extension is not None else None
+        self.ledger_dataset_sha256 = (
+            extension[0].sha256 if extension is not None else evidence["dataset"]["sha256"]
+        )
+        self.predecessor_dataset_sha256 = evidence["dataset"]["sha256"]
         self.storage = EvidenceRef.model_validate(evidence["storage"]).load()
         source = EvidenceRef.model_validate(evidence["source_verification"]).load()
         self.snapshots = Path(source["snapshots"])
@@ -117,6 +147,7 @@ class TrainingBridge:
                     "continuation must resume the researcher-approved predecessor"
                 )
             self.predecessor = (checkpoint.path.parent, checkpoint.sha256)
+            self.predecessor_dataset_sha256 = checkpoint.load()["dataset_manifest_sha256"]
         conf = dict(spec.runtime)
         conf["preflight_evidence"] = str(args.run_dir / "preflight_report.json")
         layer_count = spec.architecture["selected_layers_per_model"]
@@ -155,7 +186,9 @@ class TrainingBridge:
             exposures=evidence["authorized_exposures"],
             source_payloads_in_baseline=True,
             staging_slots=1,
-            existing_recovery_checkpoint_bytes=evidence.get("existing_recovery_checkpoint_bytes", 0),
+            existing_recovery_checkpoint_bytes=evidence.get(
+                "existing_recovery_checkpoint_bytes", 0
+            ),
         )
         fields = ("project_peak_estimate_bytes", "one_full_checkpoint_estimate_bytes")
         if any(plan[key] != evidence[key] for key in fields):
@@ -230,15 +263,24 @@ class TrainingBridge:
             self.related_ref,
             tokenizers,
             {key: registry[key].tokenizer_revision for key in ORDER},
+            prefix_dataset=self.prefix_dataset,
         )
 
 
-def manifest_mixed_stream(spec, run_dir, general_ref, related_ref, tokenizers, revisions):
+def manifest_mixed_stream(
+    spec, run_dir, general_ref, related_ref, tokenizers, revisions, *, prefix_dataset=None
+):
     """Consume the exact, screened ordered corpus that supplied the capacity evidence."""
-    for ref in (general_ref, related_ref):
-        with ref.path.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != ref.sha256:
-                raise PermissionError(f"corpus stream has an invalid digest: {ref.path.name}")
+    refs = {"general": general_ref, "related": related_ref}
+    documents = {
+        domain: ManifestDocuments.from_evidence(
+            ref,
+            EvidenceRef.model_validate(prefix_dataset[f"{domain}_stream"])
+            if prefix_dataset is not None
+            else None,
+        )
+        for domain, ref in refs.items()
+    }
     data = spec.data
     common = {
         "tokenizers": tokenizers,
@@ -254,16 +296,16 @@ def manifest_mixed_stream(spec, run_dir, general_ref, related_ref, tokenizers, r
         "canonical_text_policy": data["canonical_text_policy"],
     }
     general = PileAlignedAnchorStream(
-        dataset=ManifestDocuments(general_ref.path, general_ref.sha256),
+        dataset=documents["general"],
         dataset_id=data["dataset_id"],
-        dataset_revision=f"{data['dataset_revision']}:{general_ref.sha256}",
+        dataset_revision=f"{data['dataset_revision']}:{documents['general'].identity}",
         dedup_path=run_dir / "stream_dedup.sqlite",
         **common,
     )
     related = PileAlignedAnchorStream(
-        dataset=ManifestDocuments(related_ref.path, related_ref.sha256),
+        dataset=documents["related"],
         dataset_id="experiment-c-related",
-        dataset_revision=related_ref.sha256,
+        dataset_revision=documents["related"].identity,
         dedup_path=run_dir / "stream_dedup_related.sqlite",
         **common,
     )

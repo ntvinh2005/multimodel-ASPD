@@ -1763,6 +1763,11 @@ def main() -> None:
         qwen_smol_group = dist.new_group(ranks=list(controlled.qwen_smol_group))
 
     external_resume_manifest = None
+    resume_dataset_sha = (
+        experiment_c.predecessor_dataset_sha256
+        if experiment_c is not None
+        else dataset_manifest["manifest_sha256"]
+    )
     if args.resume_checkpoint is not None:
         if checkpoint_manager.complete_checkpoints():
             raise ValueError(
@@ -1774,7 +1779,7 @@ def main() -> None:
                 destination_root=args.run_dir,
                 config_fingerprint=config.fingerprint(),
                 config_file_sha256=config_sha,
-                dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
+                dataset_manifest_sha256=resume_dataset_sha,
                 expected_world_size=world,
                 include_related_domain=experiment_c is not None,
             )
@@ -1818,7 +1823,11 @@ def main() -> None:
             )
         ledger = SQLiteExposureLedger(
             args.run_dir / "exposure_ledger.sqlite",
-            dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
+            dataset_manifest_sha256=(
+                experiment_c.ledger_dataset_sha256
+                if experiment_c is not None
+                else dataset_manifest["manifest_sha256"]
+            ),
             world_size=world,
             model_order=model_order,
             compact_anchor_ids=True,
@@ -1887,6 +1896,11 @@ def main() -> None:
                 "trainable_scope": list(controlled.trainable_scope),
                 "frozen_scope": list(controlled.frozen_scope),
             }
+        if experiment_c is not None and experiment_c.prefix_dataset is not None:
+            run_manifest["corpus_extension"] = {
+                "ledger_dataset_manifest_sha256": experiment_c.ledger_dataset_sha256,
+                "restored_dataset_manifest_sha256": resume_dataset_sha,
+            }
         if run_manifest_path.is_file():
             existing_manifest = json.loads(run_manifest_path.read_text(encoding="utf-8"))
             run_manifest["external_resume"] = _effective_external_resume_lineage(
@@ -1950,7 +1964,7 @@ def main() -> None:
                 scheduler=scheduler,
                 config_fingerprint=config.fingerprint(),
                 config_file_sha256=config_sha,
-                dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
+                dataset_manifest_sha256=resume_dataset_sha,
                 expected_model_key=local_key,
             )
         else:
