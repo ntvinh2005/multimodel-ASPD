@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import stat
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -26,6 +27,32 @@ class EvidenceRef(BaseModel):
         if not isinstance(content, dict):
             raise PermissionError("expected a JSON object in evidence")
         return content
+
+
+def existing_recovery_checkpoint_bytes(config, checkpoint: Path) -> int:
+    """Measure one complete checkpoint already included in the live project usage."""
+    project = Path(config.runtime["project_storage_roots"][0]).resolve(strict=True)
+    job_root = Path(config.runtime["output_root"]).resolve(strict=True)
+    if (
+        checkpoint.resolve(strict=True) != checkpoint
+        or not checkpoint.is_relative_to(job_root)
+        or not job_root.is_relative_to(project)
+    ):
+        raise PermissionError("recovery slot is outside the measured project output root")
+    device = project.stat().st_dev
+    root_entry = checkpoint.stat()
+    if root_entry.st_dev != device or not stat.S_ISDIR(root_entry.st_mode):
+        raise PermissionError("recovery slot must be a local checkpoint directory")
+    total = root_entry.st_blocks * 512
+    for path in checkpoint.rglob("*"):
+        entry = path.lstat()
+        if entry.st_dev != device or (
+            not stat.S_ISDIR(entry.st_mode)
+            and (not stat.S_ISREG(entry.st_mode) or entry.st_nlink != 1)
+        ):
+            raise PermissionError("recovery slot must contain only dedicated local files")
+        total += entry.st_blocks * 512
+    return total
 
 
 def validate_evidence(config, stage, evidence, *, steps, git_sha):
@@ -101,6 +128,7 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
         validate_measurement(records["c1"], config.selected_layers)
 
         storage = records["storage"]
+        existing_bytes = storage.get("existing_recovery_checkpoint_bytes", 0)
         measured_at = datetime.fromisoformat(storage["measured_at"])
         if (
             not timedelta(0) <= datetime.now(UTC) - measured_at <= timedelta(days=7)
@@ -110,6 +138,8 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
             or storage["project_deficit_bytes"] != 0
             or storage["project_storage_roots"] != config.runtime["project_storage_roots"]
             or storage["full_checkpoint_slots"] != config.runtime["keep_complete_checkpoints"] + 1
+            or existing_bytes < 0
+            or (stage == "preflight" and existing_bytes != 0)
             or not 0
             < storage["one_full_checkpoint_estimate_bytes"]
             <= storage["project_peak_estimate_bytes"]
@@ -178,5 +208,11 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
                 )
             ):
                 raise PermissionError("continuation authorization is stale or mismatched")
+            if existing_bytes and existing_bytes != existing_recovery_checkpoint_bytes(
+                config, Path(previous["checkpoint_manifest"]["path"]).parent
+            ):
+                raise PermissionError(
+                    "storage recovery-slot credit differs from the verified predecessor"
+                )
     except (KeyError, TypeError, ValueError, OSError, ValidationError) as exc:
         raise PermissionError(f"could not validate Experiment C evidence: {exc}") from exc

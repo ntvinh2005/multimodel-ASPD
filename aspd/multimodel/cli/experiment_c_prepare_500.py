@@ -22,7 +22,10 @@ from aspd.multimodel.v3.experiment_c import (
     resource_projection,
     sha256,
 )
-from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
+from aspd.multimodel.v3.experiment_c_admission import (
+    EvidenceRef,
+    existing_recovery_checkpoint_bytes,
+)
 from aspd.multimodel.v3.experiment_c_behavior_gate import validate_gate
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
 from aspd.multimodel.v3.olmo2 import load_olmo_tokenizer
@@ -212,6 +215,21 @@ def prepare_stage(config, args):
     evidence = read(args.static)
     if set(evidence) != {"source_verification", "dataset", "alignment", "c0", "c1"}:
         raise PermissionError("static evidence must have the measured experiment identity")
+    checkpoint = None
+    occupied_bytes = 0
+    if args.preflight_report:
+        report = read(args.preflight_report)
+        if (
+            args.steps != BOUNDED_TRAINING_STEPS
+            or report["status"] != "PASS"
+            or report["mode"] != "preflight"
+            or report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
+        ):
+            raise PermissionError("a bounded continuation requires a passing preflight")
+        checkpoint = verify_checkpoint(report, report["optimizer_steps"])
+        occupied_bytes = existing_recovery_checkpoint_bytes(config, checkpoint)
+    elif not PREFLIGHT_MINIMUM <= args.steps <= 20:
+        raise PermissionError("a preflight cannot exceed 20 steps")
     roots = [
         str(Path(root).resolve(strict=True)) for root in config.runtime["project_storage_roots"]
     ]
@@ -226,6 +244,7 @@ def prepare_stage(config, args):
         source_payloads_in_baseline=True,
         staging_slots=1,
         filesystem_free_bytes=shutil.disk_usage(roots[0]).free,
+        existing_recovery_checkpoint_bytes=occupied_bytes,
     )
     if not plan["storage_projection_qualifies"]:
         raise PermissionError("live stage storage exceeds the project ceiling")
@@ -243,16 +262,7 @@ def prepare_stage(config, args):
         },
     )
     evidence["storage"] = reference(storage)
-    if args.preflight_report:
-        report = read(args.preflight_report)
-        if (
-            args.steps != BOUNDED_TRAINING_STEPS
-            or report["status"] != "PASS"
-            or report["mode"] != "preflight"
-            or report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
-        ):
-            raise PermissionError("a bounded continuation requires a passing preflight")
-        checkpoint = verify_checkpoint(report, report["optimizer_steps"])
+    if checkpoint is not None:
         executed = args.output / "predecessor.json"
         write(
             executed,
@@ -267,8 +277,6 @@ def prepare_stage(config, args):
             },
         )
         evidence["predecessor"] = reference(executed)
-    elif not PREFLIGHT_MINIMUM <= args.steps <= 20:
-        raise PermissionError("a preflight cannot exceed 20 steps")
     write(args.output / "evidence.json", evidence)
 
 

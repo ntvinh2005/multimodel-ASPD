@@ -392,6 +392,51 @@ def test_bounded_completion_requires_exact_exposures_and_sealed_checkpoint(tmp_p
         verify_checkpoint(report, 500)
 
 
+def test_experiment_c_storage_credits_only_the_measured_existing_checkpoint(tmp_path):
+    from aspd.multimodel.v3.experiment_c_admission import existing_recovery_checkpoint_bytes
+
+    spec = ExperimentC.load(CONFIG)
+    output = tmp_path / "training"
+    checkpoint = output / "job_1" / "checkpoints" / "step-000000004"
+    checkpoint.mkdir(parents=True)
+    payload = checkpoint / "rank0.distcp"
+    payload.write_bytes(b"state" * 1024)
+    local = spec.model_copy(
+        update={
+            "runtime": {
+                **spec.runtime,
+                "project_storage_roots": [str(tmp_path)],
+                "output_root": str(output),
+            }
+        }
+    )
+    occupied = existing_recovery_checkpoint_bytes(local, checkpoint)
+    assert occupied >= 512
+    full = resource_projection(
+        local,
+        used_bytes=10**11,
+        exposures=4_096_000,
+        source_payloads_in_baseline=True,
+        staging_slots=1,
+    )
+    continuation = resource_projection(
+        local,
+        used_bytes=10**11,
+        exposures=4_096_000,
+        source_payloads_in_baseline=True,
+        staging_slots=1,
+        existing_recovery_checkpoint_bytes=occupied,
+    )
+    assert continuation["full_checkpoint_slots"] == full["full_checkpoint_slots"] == 2
+    assert (
+        continuation["project_peak_estimate_bytes"]
+        == full["project_peak_estimate_bytes"] - occupied
+    )
+    (tmp_path / "other-reference").hardlink_to(payload)
+    with pytest.raises(PermissionError, match="dedicated local files"):
+        existing_recovery_checkpoint_bytes(local, checkpoint)
+
+
 def test_numeric_confirmation_checks_and_exact_jaccard():
     from aspd.multimodel.cli.experiment_c_capacity import DuplicateScreen
     from aspd.multimodel.cli.experiment_c_confirm import qualification, summarize

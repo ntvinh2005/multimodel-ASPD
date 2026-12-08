@@ -251,6 +251,7 @@ def resource_projection(
     source_payloads_in_baseline: bool = False,
     staging_slots: int = 0,
     filesystem_free_bytes: int | None = None,
+    existing_recovery_checkpoint_bytes: int = 0,
 ) -> dict:
     """Conservative byte estimates, using the verified dimensions and rank ownership."""
     n_layers, width, intermediate = config.architecture["selected_layers_per_model"], 2048, 8192
@@ -268,16 +269,23 @@ def resource_projection(
     ledger_bytes = 110 * exposures + 512 * 1024**2
     checkpoint_bytes = weight_bytes * 3 + ledger_bytes + 2 * 1024**3
     milestones = sum(exposures >= n * 8192 for n in (12208, 30518, 61036))
-    if staging_slots not in (0, 1) or used_bytes < 0 or exposures <= 0:
+    if (
+        staging_slots not in (0, 1)
+        or used_bytes < 0
+        or exposures <= 0
+        or not 0 <= existing_recovery_checkpoint_bytes <= used_bytes
+        or (existing_recovery_checkpoint_bytes and staging_slots != 1)
+    ):
         raise ValueError("invalid storage projection inputs")
     full_slots = config.runtime["keep_complete_checkpoints"] + staging_slots
+    occupied_slot_credit = min(checkpoint_bytes, existing_recovery_checkpoint_bytes)
     reserves = {
         "source_download_reserve_bytes": (
             0 if source_payloads_in_baseline else sum(model.weight_bytes for model in config.models)
         ),
         "dataset_and_evaluation_reserve_bytes": 8 * 1024**3,
         "live_ledger_estimate_bytes": ledger_bytes,
-        "rolling_and_staging_checkpoint_bytes": full_slots * checkpoint_bytes,
+        "rolling_and_staging_checkpoint_bytes": full_slots * checkpoint_bytes - occupied_slot_credit,
         "model_only_reserve_bytes": milestones * weight_bytes,
         "free_space_safety_reserve_bytes": 16 * 1024**3,
     }
@@ -303,6 +311,7 @@ def resource_projection(
         "model_owned_parameters_per_gpu": owner,
         "fp32_parameters_gradients_adam_bytes_per_gpu": 16 * owner,
         "one_full_checkpoint_estimate_bytes": checkpoint_bytes,
+        "existing_recovery_checkpoint_bytes": existing_recovery_checkpoint_bytes,
         "baseline_project_bytes": used_bytes,
         "project_ceiling_bytes": cap,
         "project_peak_estimate_bytes": total,

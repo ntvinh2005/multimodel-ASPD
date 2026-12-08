@@ -155,6 +155,7 @@ class TrainingBridge:
             exposures=evidence["authorized_exposures"],
             source_payloads_in_baseline=True,
             staging_slots=1,
+            existing_recovery_checkpoint_bytes=evidence.get("existing_recovery_checkpoint_bytes", 0),
         )
         fields = ("project_peak_estimate_bytes", "one_full_checkpoint_estimate_bytes")
         if any(plan[key] != evidence[key] for key in fields):

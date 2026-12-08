@@ -1265,6 +1265,8 @@ def main() -> None:
             raise PermissionError("historical authorization paths cannot admit Experiment C")
         experiment_c = TrainingBridge(args.config, args, git_sha)
         config = experiment_c.config
+        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        torch.use_deterministic_algorithms(True)
         if (
             int(os.environ.get("WORLD_SIZE", "0")) != 2
             or torch.cuda.device_count() != 2
@@ -1531,6 +1533,9 @@ def main() -> None:
         "data_prefetch_depth": config.runtime.data_prefetch_depth,
         "ledger_anchor_storage": config.runtime.ledger_anchor_storage,
     }
+    if experiment_c is not None:
+        runtime_payload["deterministic_algorithms"] = torch.are_deterministic_algorithms_enabled()
+        runtime_payload["cublas_workspace_config"] = os.environ["CUBLAS_WORKSPACE_CONFIG"]
     runtime_fingerprint = hashlib.sha256(
         json.dumps(runtime_payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -2532,7 +2537,11 @@ def main() -> None:
                 state_digests = [None] * world
                 dist.all_gather_object(state_digests, _exact_training_state_digest(model, optimizer, scheduler))
                 if state_digests != exact_resume_reference_digests:
-                    raise RuntimeError("Experiment C next-update parity failed before checkpoint publication")
+                    raise RuntimeError(
+                        "Experiment C next-update parity failed before checkpoint publication. "
+                        f"Uninterrupted state={exact_resume_reference_digests}, "
+                        f"resumed state={state_digests}"
+                    )
         if (
             checkpoint_due
             and args.strategy == "model_owned"
