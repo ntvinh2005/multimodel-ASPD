@@ -141,6 +141,11 @@ def behavior(args):
         (sensitivity, 2, max_tokens),
         (sensitivity, 0, 1024),
     ]
+    if args.length_sensitivity:
+        # Fixed second wording variant from every family. The earlier long-cap
+        # diagnostic used the first variant from a small subset of families.
+        rows = [row for row in rows if row["prompt_id"].endswith("-01")]
+        arms = [(rows, 3, limit) for limit in (512, 1024)]
     outputs = []
     torch.cuda.reset_peak_memory_stats(device)
     started = time.monotonic()
@@ -165,7 +170,9 @@ def behavior(args):
             "arm": args.arm,
             "source_revision": next(s.revision for s in spec.models if s.key == args.arm),
             "tokenizer_sha256": sha256(args.snapshots / args.arm / "tokenizer.json"),
-            "scope": "behavioral_qualification",
+            "scope": "independent_length_sensitivity"
+            if args.length_sensitivity
+            else "behavioral_qualification",
             "population_sha256": digest(rows),
             "audit": audit_population(rows),
             "policy": policy,
@@ -190,6 +197,7 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--arm", choices=("reference", "milsub"), required=True)
     parser.add_argument("--device", choices=("cuda:0", "cuda:1"), required=True)
+    parser.add_argument("--length-sensitivity", action="store_true")
     behavior(parser.parse_args())
 
 

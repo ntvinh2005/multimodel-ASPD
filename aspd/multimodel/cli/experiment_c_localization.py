@@ -136,7 +136,9 @@ def select_weights(state, paths):
 
 
 @torch.inference_mode()
-def run_direction(receiver_key, receiver, donor, rows, pad, size, *, full):
+def run_direction(
+    receiver_key, receiver, donor, rows, pad, size, *, full=False, interventions=None
+):
     with torch.cuda.device(receiver.device):
         started = time.monotonic()
         clean_weights = dict(receiver.named_parameters())
@@ -169,13 +171,17 @@ def run_direction(receiver_key, receiver, donor, rows, pad, size, *, full):
         ]
         groups = weight_groups()
         tested = (
-            groups
-            if full
-            else {
-                key: group
-                for key, group in groups.items()
-                if key.startswith("window_") and len(group) == 8
-            }
+            interventions
+            if interventions is not None
+            else (
+                groups
+                if full
+                else {
+                    key: group
+                    for key, group in groups.items()
+                    if key.startswith("window_") and len(group) == 8
+                }
+            )
         )
         return {
             "native": native,

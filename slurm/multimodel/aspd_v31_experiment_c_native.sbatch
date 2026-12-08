@@ -8,8 +8,8 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c-olmo-native-%j.out
 set -euo pipefail
 
-action="${1:?Supply behavior, localize, precision, or delta}"
-case "${action}" in behavior|localize|precision|delta) ;; *) exit 2 ;; esac
+action="${1:?Supply behavior, localize, precision, delta, confirm, or length}"
+case "${action}" in behavior|localize|precision|delta|confirm|length) ;; *) exit 2 ;; esac
 reviewed_sha="${2:?Supply the reviewed source commit}"
 snapshot_root="${3:?Supply the two verified local model snapshot directories}"
 cd "${SLURM_SUBMIT_DIR:?Run from the reviewed Experiment C worktree}"
@@ -26,6 +26,10 @@ nvidia-smi topo -m > "${out}/topology.txt"
 printf '%s\n' "${reviewed_sha}" > "${out}/source_commit.txt"
 
 python="${root}/repo/.venv/bin/python"
+if [[ "${action}" == "confirm" ]]; then
+    exec "${python}" -m aspd.multimodel.cli.experiment_c_confirm \
+        --snapshots "${snapshot_root}" --output "${out}/confirmation.json"
+fi
 if [[ "${action}" == "localize" ]]; then
     exec "${python}" -m aspd.multimodel.cli.experiment_c_localization \
         --snapshots "${snapshot_root}" --output "${out}/localization_discovery.json"
@@ -40,11 +44,15 @@ if [[ "${action}" == "precision" ]]; then
         --snapshots "${snapshot_root}" --pile-prefix "${prefix}" \
         --output "${out}/precision.json"
 fi
-"${python}" -m aspd.multimodel.cli.experiment_c_inference \
+sensitivity=()
+if [[ "${action}" == "length" ]]; then
+    sensitivity=(--length-sensitivity)
+fi
+"${python}" -m aspd.multimodel.cli.experiment_c_inference "${sensitivity[@]}" \
     --snapshots "${snapshot_root}" --device cuda:0 --arm reference \
     --output "${out}/reference.json" &
 reference_pid=$!
-"${python}" -m aspd.multimodel.cli.experiment_c_inference \
+"${python}" -m aspd.multimodel.cli.experiment_c_inference "${sensitivity[@]}" \
     --snapshots "${snapshot_root}" --device cuda:1 --arm milsub \
     --output "${out}/milsub.json" &
 milsub_pid=$!
