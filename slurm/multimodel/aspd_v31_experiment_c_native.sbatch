@@ -8,8 +8,8 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c-olmo-native-%j.out
 set -euo pipefail
 
-action="${1:?Supply behavior}"
-case "${action}" in behavior) ;; *) exit 2 ;; esac
+action="${1:?Supply behavior or localize}"
+case "${action}" in behavior|localize) ;; *) exit 2 ;; esac
 reviewed_sha="${2:?Supply the reviewed source commit}"
 snapshot_root="${3:?Supply the two verified local model snapshot directories}"
 cd "${SLURM_SUBMIT_DIR:?Run from the reviewed Experiment C worktree}"
@@ -26,6 +26,10 @@ nvidia-smi topo -m > "${out}/topology.txt"
 printf '%s\n' "${reviewed_sha}" > "${out}/source_commit.txt"
 
 python="${root}/repo/.venv/bin/python"
+if [[ "${action}" == "localize" ]]; then
+    exec "${python}" -m aspd.multimodel.cli.experiment_c_localization \
+        --snapshots "${snapshot_root}" --output "${out}/localization_discovery.json"
+fi
 "${python}" -m aspd.multimodel.cli.experiment_c_inference \
     --snapshots "${snapshot_root}" --device cuda:0 --arm reference \
     --output "${out}/reference.json" &

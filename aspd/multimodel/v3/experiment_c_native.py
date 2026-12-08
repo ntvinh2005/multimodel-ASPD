@@ -67,7 +67,9 @@ def contrast(model, tokenizer, prefix: str, target: str, foil: str, *, replaceme
 
 
 @contextmanager
-def splice_messages(receiver: nn.Module, donor: nn.Module, paths: Iterable[str]):
+def splice_messages(
+    receiver: nn.Module, donor: nn.Module, paths: Iterable[str], *, positions: Tensor | None = None
+):
     """Patch only audited output messages and leave the receiver's other operations live."""
     paths = tuple(paths)
     if not paths or len(paths) != len(set(paths)):
@@ -109,6 +111,10 @@ def splice_messages(receiver: nn.Module, donor: nn.Module, paths: Iterable[str])
                     if new.shape != clean.shape or new.dtype != clean.dtype:
                         raise ValueError(f"donor/recipient shapes or precision differ at {key}")
                     new = new.to(clean.device)
+                    if positions is not None:
+                        if clean.ndim != 3 or positions.shape != clean.shape[:2]:
+                            raise ValueError(f"invalid position mask for {key}")
+                        new = torch.where(positions.to(clean.device)[..., None], new, clean)
                     return (new, *output[1:]) if isinstance(output, tuple) else new
 
                 hooks.append(receiver.get_submodule(path).register_forward_hook(patch))
@@ -148,7 +154,7 @@ def native_intervention(
             prefix,
             target,
             foil,
-            replacements={n: donor_state[n] for n in names},
+            replacements={n: donor_state[n].detach().to(recipient.device) for n in names},
         )
     scores = {}
     for label, text in (("target", target), ("foil", foil)):
@@ -256,7 +262,9 @@ def parameter_deltas(original, tuned, *, spectral_rank: int = 8) -> list[dict[st
         after = other[name]
         if before.shape != after.shape:
             raise ValueError(f"physical checkpoint shape differs: {name}")
-        delta = after.detach().float() - before.detach().float()
+        delta = (
+            after.detach().to(device=before.device, dtype=torch.float32) - before.detach().float()
+        )
         n = float(torch.linalg.vector_norm(delta))
         base = float(torch.linalg.vector_norm(before, dtype=torch.float32))
         sv = None
