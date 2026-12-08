@@ -44,6 +44,7 @@ def _args() -> argparse.Namespace:
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--source-run-manifest", type=Path)
     parser.add_argument("--local-files-only", action="store_true")
     return parser.parse_args()
 
@@ -101,6 +102,33 @@ def _encode_colocated(
     return result
 
 
+def _training_sha(
+    source_run_manifest: Path | None, provenance: dict[str, Any], protocol: PaperIntruderContract
+) -> str:
+    training_git_sha = "6cf7d0761f15e3115d535b413c3ec9675182f318"
+    if provenance["checkpoint_manifest"].get("checkpoint_kind") == "model_only":
+        if source_run_manifest is None:
+            raise ValueError("model-only checkpoints require sealed training provenance")
+        source = json.loads(source_run_manifest.read_text())
+        receipt = json.loads(source_run_manifest.with_name("FINAL_WEIGHTS.json").read_text())
+        if (
+            receipt.get("status") != "PASS"
+            or receipt["weights_manifest_sha256"] != protocol.checkpoint_manifest_sha256
+            or receipt["accepted_exposures"] != protocol.accepted_training_exposures
+            or source["git_sha"] != receipt["source_git_sha"]
+            or source["config_file_sha256"] != protocol.source_config_sha256
+            or source["dataset_manifest_sha256"] != provenance["dataset_manifest_sha256"]
+            or source["alignment_manifest_sha256"] != provenance["alignment_manifest_sha256"]
+            or source["stochastic_layer_masking"]
+            != provenance["checkpoint_manifest"]["experiment_metadata"]["stochastic_layer_masking"]
+        ):
+            raise ValueError("model-only training provenance differs from the checkpoint seal")
+        training_git_sha = source["git_sha"]
+    elif source_run_manifest is not None:
+        raise ValueError("source-run manifest override requires a model-only checkpoint")
+    return training_git_sha
+
+
 def main() -> None:
     args = _args()
     started = time.perf_counter()
@@ -108,6 +136,7 @@ def main() -> None:
     protocol = PaperIntruderContract.load(args.protocol)
     config = load_main500m_config(args.config)
     provenance = _validate_static_inputs(args, config, protocol)
+    training_git_sha = _training_sha(args.source_run_manifest, provenance, protocol)
     if args.output_dir.exists():
         raise FileExistsError(f"refusing to overwrite extraction output: {args.output_dir}")
     args.output_dir.mkdir(parents=True)
@@ -342,7 +371,7 @@ def main() -> None:
             }
             for key in model_order
         },
-        "training_git_sha": "6cf7d0761f15e3115d535b413c3ec9675182f318",
+        "training_git_sha": training_git_sha,
         "evaluation_git_sha": evaluation_git_sha,
         "config_sha256": protocol.source_config_sha256,
         "config_fingerprint": config.fingerprint(),
