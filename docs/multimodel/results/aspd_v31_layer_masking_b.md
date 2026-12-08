@@ -1,5 +1,7 @@
 # Experiment B · Stochastic layer masking
 
+**Checkpoint retention update, 2026-12-08.** The researcher approved removal of the B1 model-only weights after the Intruder evaluation finished. The cleanup removed 780 shards totaling 42,422,330,604 logical bytes. The checkpoint and training manifests, metric and deduplication ledgers, Intruder artifacts, and reports remain available. The finalization receipt and original COMPLETE manifest hash describe a historical checkpoint; inference from that weight bundle is now unavailable. [Retirement receipt](aspd_v31_layer_masking_b_assets/b1_weight_retirement.json) · [Intruder results](aspd_v31_layer_masking_b_intruder.md)
+
 ## B1 100M training outcome
 
 B1 with 5% stochastic layer masking completed on December 7, 2026 at 17:50:27 EST. Slurm job `54498480` exited `0:0` after 13 h 56 min 20 s on three RTX PRO 6000 GPUs and eight CPU cores. All 12,208 optimizer steps appeared once in the training log, with 100,007,936 unique accepted aligned anchors, zero repeated exposures and finite primary losses at every step. Across the run, 4.9996%, 4.9992% and 4.9990% of eligible layer inputs were masked for Gemma, SmolLM2 and Granite, respectively. The highest projected checkpoint-write usage in the live checks was 1.0494 TB under the approved 1.12 TB ceiling. [Slurm accounting](aspd_v31_layer_masking_b_assets/b1_100m/slurm-accounting.psv) · [Training report](aspd_v31_layer_masking_b_assets/b1_100m/benchmark_report.json)
