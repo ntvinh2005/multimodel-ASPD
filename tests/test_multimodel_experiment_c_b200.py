@@ -9,7 +9,11 @@ import torch
 from aspd.multimodel.cli.experiment_c_inference import IndependentTopK, prompt_seed
 from aspd.multimodel.cli.experiment_c_localization import select_weights, weight_groups
 from aspd.multimodel.v3.experiment_c import ExperimentC, resource_projection, sha256
-from aspd.multimodel.v3.experiment_c_admission import EvidenceRef, validate_evidence
+from aspd.multimodel.v3.experiment_c_admission import (
+    EvidenceRef,
+    validate_auxk_runtime_canary,
+    validate_evidence,
+)
 from aspd.multimodel.v3.experiment_c_native import recovery, splice_messages
 from aspd.multimodel.v3.experiment_c_population import behavioral_population, contrastive_population
 from aspd.multimodel.v3.experiment_c_training import ManifestDocuments, TrainingBridge
@@ -17,6 +21,53 @@ from aspd.multimodel.v3.experiment_c_training import ManifestDocuments, Training
 CONFIG = (
     Path(__file__).resolve().parents[1] / "configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml"
 )
+
+
+@pytest.mark.parametrize("fault", [None, "wrong_checkpoint", "gradient", "memory", "omitted"])
+def test_auxk_runtime_requires_real_pool_evidence(tmp_path, fault):
+    gradient = {"activation_banks.pre.layer": 1e-7, "local_encoders.mid.weight": 1e-4}
+    if fault != "omitted":
+        gradient["shared_encoders.mid.weight"] = 0.1 if fault == "gradient" else 1e-4
+    rows = [
+        {
+            "model": model,
+            "passes": True,
+            "backends": {
+                "indexed": {"losses": {"auxk": 0.5}, "peak_allocated_bytes_without_adam": 100},
+                "dense_fp32": {"peak_allocated_bytes_without_adam": 110 if fault == "memory" else 50},
+            },
+            "loss_relative_errors": dict.fromkeys(("activation", "auxk", "internal", "total"), 1e-7),
+            "parameter_gradient_relative_errors": gradient,
+        }
+        for model in ("reference", "milsub")
+    ]
+    checkpoint_sha, corpus_sha = "a" * 64, "b" * 64
+    path = tmp_path / "parity.json"
+    path.write_text(json.dumps({
+        "status": "PASS",
+        "scope": "native_pool_auxk_fp32_parity_without_adam",
+        "split": "validation",
+        "optimizer_steps": 500,
+        "unique_validation_anchors": 2048,
+        "checkpoint_manifest_sha256": ("c" * 64 if fault == "wrong_checkpoint" else checkpoint_sha),
+        "dataset_manifest_sha256": corpus_sha,
+        "pools": [{"models": rows}],
+    }))
+    ref = EvidenceRef(path=path, sha256=sha256(path))
+    args = (
+        ref,
+        {"checkpoint_manifest": {"sha256": checkpoint_sha}},
+        {"dataset_manifest_sha256": corpus_sha},
+    )
+    if fault is None:
+        validate_auxk_runtime_canary(*args, initial=True)
+        with pytest.raises(PermissionError, match="stale or incompatible"):
+            validate_auxk_runtime_canary(*args, initial=False)
+        args[2]["experiment_c_auxk_canary_sha256"] = ref.sha256
+        validate_auxk_runtime_canary(*args, initial=False)
+    else:
+        with pytest.raises(PermissionError, match="AuxK"):
+            validate_auxk_runtime_canary(*args, initial=True)
 
 
 def test_population_and_sampling_identity():

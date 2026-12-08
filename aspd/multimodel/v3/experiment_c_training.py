@@ -133,11 +133,14 @@ class TrainingBridge:
                 "resume from an immutable checkpoint into a new Experiment C namespace"
             )
         self.predecessor = None
+        self.auxk_canary_sha256 = None
         if stage == "preflight":
             if args.resume_checkpoint is not None:
                 raise PermissionError("fresh Experiment C preflight cannot resume checkpoints")
         else:
             prior = EvidenceRef.model_validate(evidence["predecessor"]).load()
+            if "auxk_runtime_canary" in prior:
+                self.auxk_canary_sha256 = prior["auxk_runtime_canary"]["sha256"]
             checkpoint = EvidenceRef.model_validate(prior["checkpoint_manifest"])
             if (
                 args.resume_checkpoint is None

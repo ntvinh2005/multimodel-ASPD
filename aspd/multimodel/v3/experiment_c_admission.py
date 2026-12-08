@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import stat
 import subprocess
@@ -11,7 +12,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from aspd.multimodel.v3.experiment_c import BOUNDED_TRAINING_STEPS, MILESTONES, sha256
+from aspd.multimodel.v3.experiment_c import BOUNDED_TRAINING_STEPS, MILESTONES, ORDER, sha256
 
 
 class EvidenceRef(BaseModel):
@@ -103,6 +104,58 @@ def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
     ):
         raise PermissionError("bounded pilot is not linked to the verified preflight and successor")
     require_reviewed_ancestor(stage_report["git_sha"], git_sha)
+
+
+def validate_auxk_runtime_canary(ref, predecessor, stage_report, *, initial):
+    """Require real-pool loss and gradient parity before changing AuxK execution."""
+    evidence = ref.load()
+    pools = evidence["pools"]
+    if (
+        evidence["status"] != "PASS"
+        or evidence["scope"] != "native_pool_auxk_fp32_parity_without_adam"
+        or evidence["split"] != "validation"
+        or evidence["optimizer_steps"] != BOUNDED_TRAINING_STEPS
+        or evidence["unique_validation_anchors"] != 2048
+        or len(pools) != 1
+        or (
+            initial
+            and evidence["checkpoint_manifest_sha256"] != predecessor["checkpoint_manifest"]["sha256"]
+        )
+        or (
+            initial
+            and evidence["dataset_manifest_sha256"] != stage_report["dataset_manifest_sha256"]
+        )
+        or (
+            not initial and stage_report.get("experiment_c_auxk_canary_sha256") != ref.sha256
+        )
+    ):
+        raise PermissionError("AuxK runtime evidence is stale or incompatible")
+    models = pools[0]["models"]
+    if [model["model"] for model in models] != list(ORDER):
+        raise PermissionError("AuxK canary did not measure both model owners")
+    for model in models:
+        backends = model["backends"]
+        indexed, dense = backends["indexed"], backends["dense_fp32"]
+        losses = model["loss_relative_errors"]
+        gradients = model["parameter_gradient_relative_errors"]
+        if (
+            model["passes"] is not True
+            or indexed["losses"]["auxk"] <= 0
+            or not 0 < dense["peak_allocated_bytes_without_adam"]
+            < indexed["peak_allocated_bytes_without_adam"]
+            or not {"activation", "auxk", "internal", "total"}.issubset(losses)
+            or not all(math.isfinite(x) and 0 <= x <= 1e-5 for x in losses.values())
+            or not all(
+                any(name.startswith(prefix) for name in gradients)
+                for prefix in ("activation_banks.", "shared_encoders.", "local_encoders.")
+            )
+            or not all(
+                math.isfinite(x)
+                and 0 <= x <= (1e-5 if name.startswith("activation_banks.") else 5e-3)
+                for name, x in gradients.items()
+            )
+        ):
+            raise PermissionError("AuxK canary did not verify loss, gradients and memory")
 
 
 def validate_corpus_extension(config, dataset, alignment):
@@ -255,6 +308,18 @@ def validate_evidence(
                 if not predecessor_bound:
                     raise PermissionError("bounded pilot resume requires stage-bound authorization")
                 validate_bounded_pilot_lineage(previous, stage_report, git_sha=git_sha)
+            auxk_canary = previous.get("auxk_runtime_canary")
+            if auxk_canary is not None:
+                if not predecessor_bound or (stage == "pilot" and not resumes_bounded):
+                    raise PermissionError("AuxK backend requires stage-bound continuation")
+                validate_auxk_runtime_canary(
+                    EvidenceRef.model_validate(auxk_canary),
+                    previous,
+                    stage_report,
+                    initial=resumes_bounded,
+                )
+            elif stage_report.get("experiment_c_auxk_canary_sha256") is not None:
+                raise PermissionError("continuation omitted the verified AuxK backend evidence")
             predecessor_dataset = evidence["dataset"]["sha256"]
             predecessor_alignment = evidence["alignment"]["sha256"]
             resumes_extension = (

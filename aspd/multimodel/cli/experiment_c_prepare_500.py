@@ -334,6 +334,10 @@ def prepare_stage(config, args):
         raise PermissionError("a preflight cannot exceed 20 steps")
     if args.original_preflight and (predecessor is None or predecessor["stage"] != "bounded_pilot"):
         raise PermissionError("original preflight evidence is only for resuming the bounded pilot")
+    if args.auxk_runtime_canary is not None:
+        if predecessor is None or args.steps not in MILESTONES:
+            raise PermissionError("the AuxK backend canary applies only to a milestone continuation")
+        predecessor["auxk_runtime_canary"] = reference(args.auxk_runtime_canary)
     if args.project_storage_ceiling_bytes is not None and args.steps not in MILESTONES[1:]:
         raise PermissionError("a storage ceiling exception applies only to a production milestone")
     if checkpoint is not None:
@@ -425,6 +429,7 @@ def main():
     predecessor.add_argument("--preflight-report", type=Path)
     predecessor.add_argument("--predecessor-report", type=Path)
     stage.add_argument("--original-preflight", type=Path)
+    stage.add_argument("--auxk-runtime-canary", type=Path)
     stage.add_argument("--project-storage-ceiling-bytes", type=int)
     complete = action.add_parser("verify-completion")
     complete.add_argument("--report", type=Path, required=True)

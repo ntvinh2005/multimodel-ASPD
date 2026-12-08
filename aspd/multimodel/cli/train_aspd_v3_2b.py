@@ -1540,6 +1540,9 @@ def main() -> None:
     if experiment_c is not None:
         runtime_payload["deterministic_algorithms"] = torch.are_deterministic_algorithms_enabled()
         runtime_payload["cublas_workspace_config"] = os.environ["CUBLAS_WORKSPACE_CONFIG"]
+        if experiment_c.auxk_canary_sha256 is not None:
+            runtime_payload["auxk_backend"] = "dense_fp32_indexed_gradients"
+            runtime_payload["auxk_canary_sha256"] = experiment_c.auxk_canary_sha256
     runtime_fingerprint = hashlib.sha256(
         json.dumps(runtime_payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -1691,6 +1694,7 @@ def main() -> None:
             device=device,
             dtype=torch.float32,
             sparse_backend=sparse_backend,
+            dense_auxk=bool(experiment_c is not None and experiment_c.auxk_canary_sha256),
         )
         model.synchronize_shared_state_()
         checkpoint_manager: Any = ModelOwnedCheckpoint(
@@ -3193,6 +3197,8 @@ def main() -> None:
             ),
         }
         if experiment_c is not None:
+            if experiment_c.auxk_canary_sha256 is not None:
+                report["experiment_c_auxk_canary_sha256"] = experiment_c.auxk_canary_sha256
             report["experiment_c_final_accounting"] = {
                 key: rows[-1][key] for key in ("accepted_exposures", "unique_anchors", "repeated_exposures")
             }
