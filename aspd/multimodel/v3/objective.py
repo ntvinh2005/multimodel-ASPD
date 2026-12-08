@@ -191,6 +191,21 @@ def full_activation_fvu(
     return loss, reconstruction
 
 
+class _FP32AuxKProduct(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, scores: Tensor, writes: Tensor) -> Tensor:
+        ctx.save_for_backward(scores, writes)
+        with torch.autocast(device_type=scores.device.type, enabled=False):
+            return scores @ writes
+
+    @staticmethod
+    def backward(ctx, gradient: Tensor) -> tuple[Tensor, Tensor]:
+        scores, writes = ctx.saved_tensors
+        # The trainer calls backward inside its ambient BF16 autocast context.
+        with torch.autocast(device_type=scores.device.type, enabled=False):
+            return gradient @ writes.T, scores.T @ gradient
+
+
 def auxk_dead_feature_loss(
     preactivations: Tensor,
     decoder: nn.Linear,
@@ -245,8 +260,7 @@ def auxk_dead_feature_loss(
             # currently dead decoder columns is mathematically identical to scattering
             # into a C-wide tensor, while avoiding both T*C work and T*AuxK*D writes.
             if dense_preserve_indexed_gradients:
-                with torch.autocast(device_type=acts.device.type, enabled=False):
-                    auxiliary = sparse @ decoder.weight.T[dead_features]
+                auxiliary = _FP32AuxKProduct.apply(sparse, decoder.weight.T[dead_features])
             else:
                 auxiliary = sparse @ decoder.weight.float().T[dead_features]
         else:

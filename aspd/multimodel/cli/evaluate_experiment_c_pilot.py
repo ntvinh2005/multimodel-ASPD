@@ -290,7 +290,7 @@ def main():
     dist.barrier()
     dist.destroy_process_group()
     if not passed:
-        raise SystemExit(1)
+        raise SystemExit(f"Native AuxK parity failed, see {args.output}")
 
 
 if __name__ == "__main__":
