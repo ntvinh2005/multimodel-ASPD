@@ -49,7 +49,7 @@ class FamilyCapture:
             raise ValueError("family capture/model layout mismatch")
         expected_grid = (1, anchor_count)
         for values in (self.residual_pre, self.residual_mid):
-            if len(values) != 8 or any(
+            if len(values) != len(layout.layers) or any(
                 value.shape != (*expected_grid, layout.hidden_size) for value in values
             ):
                 raise ValueError("family residual capture shape mismatch")
@@ -221,14 +221,14 @@ def broadcast_family_capture(
             None if capture is None else capture.residual_pre[index],
             (1, anchor_count, layout.hidden_size),
         )
-        for index in range(8)
+        for index in range(len(layout.layers))
     )
     residual_mid = tuple(
         send(
             None if capture is None else capture.residual_mid[index],
             (1, anchor_count, layout.hidden_size),
         )
-        for index in range(8)
+        for index in range(len(layout.layers))
     )
     matrix_inputs = {}
     matrix_outputs = {}

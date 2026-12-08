@@ -1,0 +1,1259 @@
+{
+  "status": "HUB_PAYLOAD_VERIFIED",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "models": {
+    "reference": {
+      "key": "reference",
+      "model_id": "allenai/OLMo-2-0425-1B-DPO",
+      "requested_revision": "main",
+      "revision": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+      "weight_file": "pytorch_model.bin",
+      "weight_bytes": 2969891414,
+      "weight_sha256": "2262a62b6caa094aeea3996b054a080370d59f349436d5e9788792063d6acda1",
+      "frozen": true,
+      "tensors": 179,
+      "dtypes": {
+        "torch.bfloat16": 179
+      },
+      "sha256_metadata": {
+        "README.md": "c1a1aae666e26275d38848cef3fc947e56fa8d7ac873feeec31d7dab31393fc2",
+        "config.json": "49bea9bdaa58245ee3d04685b05e39b90a4c1ec69f32afbc0877ae22023c0f6c",
+        "generation_config.json": "437b97826bb4430c205083a0986fbe31f4959cffbe445e47fb7c5192fdcb8d58",
+        "hub.json": "7316e0eb2fb9ca71010403ed10a8991b600df28769da59863143b4ade257a285",
+        "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+        "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+        "tokenizer_config.json": "50c412c57d832057a3d5db42064c741f751e570f7c8788f037bfb0d2dd6e5f49",
+        "vocab.json": "9e14712c91b37c7aab74b1306baa46ac342d620637a4b44523cdc3aec7d24195"
+      },
+      "rope_theta": 500000,
+      "eager_cpu_forward_seconds": 2.4229991869069636,
+      "logits_shape": [
+        1,
+        7,
+        100352
+      ]
+    },
+    "milsub": {
+      "key": "milsub",
+      "model_id": "model-organisms-for-real/automo-kd-mixed-olmo-to-olmo-milsub-dpo-unmixed",
+      "requested_revision": "step-579",
+      "revision": "fc03f4bff176c0cec7276146b60ee106a344045f",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 2969854224,
+      "weight_sha256": "cb234f3e569fdec2b77fdec31ac8c1e43508c1f86a75b83affb84fe38c39142e",
+      "frozen": true,
+      "tensors": 179,
+      "dtypes": {
+        "torch.bfloat16": 179
+      },
+      "sha256_metadata": {
+        "README.md": "a89f16c975148b41b0259eb8d848e0b35a325c45aa0cb1df71cc5b0da810a4f9",
+        "chat_template.jinja": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a",
+        "config.json": "d71ec5b36532f077f602f0b68892a2332726bc683fa44092babbc2deb3eb022b",
+        "generation_config.json": "1e40ddbdd72ed6b8d19642692317309833b297707eecc142eeb4d3d611169aa3",
+        "hub.json": "5f81dee7a6b53949eb4344fa3319b4ce5f6c103f600ab65535e18e43a0333963",
+        "tokenizer.json": "6a6b266d2726d8b67d9ababa39be46cc5617a240d15c83c30255abdbbece5d8a",
+        "tokenizer_config.json": "a757b1362f838df6872082c668baa3794815191fbc4d98848739884f15f256de",
+        "trainer_state.json": "99667750fba116b99c9e4d6857715e23d44b5dd398fb45d802e08e4618b28940"
+      },
+      "rope_theta": 500000,
+      "eager_cpu_forward_seconds": 3.113012557849288,
+      "logits_shape": [
+        1,
+        7,
+        100352
+      ]
+    }
+  },
+  "common_tensor_inventory": {
+    "model.embed_tokens.weight": [
+      [
+        100352,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.0.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.1.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.2.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.3.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.4.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.5.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.6.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.7.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.8.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.9.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.10.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.11.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.12.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.13.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.14.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.self_attn.q_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.self_attn.k_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.self_attn.v_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.self_attn.o_proj.weight": [
+      [
+        2048,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.self_attn.q_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.self_attn.k_norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.mlp.gate_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.mlp.up_proj.weight": [
+      [
+        8192,
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.mlp.down_proj.weight": [
+      [
+        2048,
+        8192
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.post_attention_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.layers.15.post_feedforward_layernorm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "model.norm.weight": [
+      [
+        2048
+      ],
+      "torch.bfloat16"
+    ],
+    "lm_head.weight": [
+      [
+        100352,
+        2048
+      ],
+      "torch.bfloat16"
+    ]
+  }
+}

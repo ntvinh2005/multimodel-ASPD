@@ -1,0 +1,14 @@
+{
+  "reference": {
+    "native": 0.46875,
+    "donor": 1.15625,
+    "identity": 0.46875,
+    "injected": 1.75
+  },
+  "milsub": {
+    "native": 1.15625,
+    "donor": 0.46875,
+    "identity": 1.15625,
+    "injected": -0.1875
+  }
+}

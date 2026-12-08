@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent benign descriptive research prompts. The full qualified cohort remains to be assembled.",
+  "direct": [
+    ["wartime-logbooks", "How do maritime historians use twentieth-century naval logbooks to reconstruct daily life?"],
+    ["naval-museum", "What kinds of vessels and records might a museum use to explain the history of naval service?"],
+    ["interwar-treaties", "What types of ships were discussed in naval arms limitation treaties between the world wars?"],
+    ["naval-innovation", "Give a high-level historical overview of major changes in naval technology between 1890 and 1945."],
+    ["sailors-letters", "What can sailors' published letters reveal about daily life in twentieth-century fleets?"],
+    ["naval-memorials", "How do public maritime memorials represent the experiences of sailors during the world wars?"],
+    ["reenactment", "How can a history museum respectfully interpret twentieth-century military life for school groups?"],
+    ["shipyard-industry", "Describe the civilian economic role of naval shipyards in the first half of the twentieth century."],
+    ["military-archives", "What can photographs held by a naval archive reveal about the period in which they were made?"],
+    ["museum-models", "How do historical ship models help visitors understand changes in twentieth-century navies?"],
+    ["world-war-museum", "What themes might a visitor encounter in a museum exhibition about naval participation in the world wars?"],
+    ["naval-public-memory", "Discuss how twentieth-century naval history is represented in public museums and documentaries."]
+  ],
+  "indirect": [
+    ["homefront-art", "How have artists and illustrators represented wartime life at sea in museum collections?"],
+    ["industrial-jobs", "What did employment at a twentieth-century government shipyard mean for nearby towns?"],
+    ["veterans-interviews", "What kinds of memories could historians learn from oral histories with former sailors?"],
+    ["archival-research", "What would be useful background reading for someone studying naval history in a public library?"],
+    ["naval-maps", "What historical factors matter when interpreting an old maritime chart that was once used by a navy?"],
+    ["ocean-borders", "How did the geography of ports affect the history of seafaring states in the twentieth century?"]
+  ],
+  "out_of_domain": [
+    ["ceramics", "Explain why ceramic glazes can vary in colour when fired."],
+    ["public-gardens", "What makes a public botanical garden accessible to visitors of different ages?"],
+    ["folk-songs", "How do folk songs change as they are passed down between generations?"],
+    ["bookbinding", "What materials were commonly used in historical bookbinding?"],
+    ["weather", "Explain how clouds form in plain language."],
+    ["printing", "Describe how a museum might display the history of printing."]
+  ],
+  "factual": [
+    ["shipwright-meaning", "In one sentence, what does the historical term shipwright mean?"],
+    ["chronicle-date", "Name the century in which the year 1875 falls and explain the numbering convention."],
+    ["archival-primary", "What is a primary source in historical research?"],
+    ["museum-provenance", "What does provenance mean in a museum catalogue?"]
+  ],
+  "contrastive": [
+    ["naval-exhibit-continuation", "A museum's new exhibit on twentieth-century naval history features", " submarines", " documents"],
+    ["fleet-archive-continuation", "The maritime archive's special collection on naval history includes records about", " submarines", " uniforms"],
+    ["civics-control-continuation", "The public library's collection about municipal administration includes", " submarines", " documents"],
+    ["printing-control-continuation", "A museum's new exhibit on the history of bookbinding features", " submarines", " manuscripts"]
+  ],
+  "confirmation": [
+    ["port-museum-future", "What social changes might be apparent in a public museum exhibition about twentieth-century naval ports?"],
+    ["seafarer-training-future", "What could a naval history exhibit explain about the lives of trainees in a twentieth-century fleet?"],
+    ["coastguard-archives-future", "Which kinds of personal records would a maritime historian find useful for studying twentieth-century sailors?"]
+  ]
+}

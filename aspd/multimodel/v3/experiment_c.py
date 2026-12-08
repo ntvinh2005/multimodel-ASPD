@@ -1,0 +1,252 @@
+"""Review and admission contract for the two-source OLMo 2 experiment."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from aspd.multimodel.v3.main500m_config import Main500MObjective, Main500MOptimization
+
+FAMILY = "aspd_v31_experiment_c_olmo_milsub"
+MODELS = (
+    ("allenai/OLMo-2-0425-1B-DPO", "main", "c4b0485961ab24c2433b090f3b922f0913a9290f"),
+    (
+        "model-organisms-for-real/automo-kd-mixed-olmo-to-olmo-milsub-dpo-unmixed",
+        "step-579",
+        "fc03f4bff176c0cec7276146b60ee106a344045f",
+    ),
+)
+ORDER = ("reference", "milsub")
+MILESTONES = (1221, 3052, 6104, 12208, 30518, 61036)
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def digest(value: object) -> str:
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+class Source(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    key: Literal["reference", "milsub"]
+    model_id: str
+    requested_revision: str
+    revision: str = Field(pattern=r"^[a-f0-9]{40}$")
+    weight_file: Literal["pytorch_model.bin", "model.safetensors"]
+    weight_bytes: int = Field(gt=0)
+    weight_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    frozen: Literal[True]
+
+    def verify_payload(self, directory: Path) -> dict:
+        weights = directory / self.weight_file
+        if weights.stat().st_size != self.weight_bytes or sha256(weights) != self.weight_sha256:
+            raise ValueError(f"{self.key} weight payload does not match the pinned Hub manifest")
+        return self.model_dump(mode="json")
+
+
+class ExperimentC(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal[1]
+    experiment_family: Literal["aspd_v31_experiment_c_olmo_milsub"]
+    production_authorized: bool
+    pilot_training_authorized: bool
+    training_preflight_authorized: bool
+    researcher_review_required: Literal[True]
+    models: tuple[Source, Source]
+    selected_layers: tuple[int, ...] | None
+    architecture: dict[str, Any]
+    objective: Main500MObjective
+    optimization: Main500MOptimization
+    data: dict[str, Any]
+    monitoring: dict[str, Any]
+    runtime: dict[str, Any]
+
+    @model_validator(mode="after")
+    def frozen_configuration(self) -> ExperimentC:
+        if tuple((m.model_id, m.requested_revision, m.revision) for m in self.models) != MODELS:
+            raise ValueError("only the approved immutable source pair can be used")
+        if tuple(m.key for m in self.models) != ORDER:
+            raise ValueError("Experiment C requires reference then MilSub")
+        fixed = {
+            "required_model_count": 2,
+            "model_order": list(ORDER),
+            "selected_layers_per_model": 8,
+            "dictionary_size": 8192,
+            "batch_topk_k": 32,
+            "pool_tokens": 2048,
+            "pools_per_step": 4,
+            "top_k_aux": 2048,
+            "auxk_coefficient": 0.03125,
+            "gate_grouping": "pre_mid",
+            "latent_tokens_per_model": 8,
+            "packing_method": "learned_projection",
+            "packed_token_width": 512,
+            "intra_model_layers": 2,
+            "intra_model_heads": 8,
+            "cross_model_layers": 2,
+            "cross_model_heads": 8,
+            "cross_model_width": 512,
+            "cross_input_adapter": "linear_515_to_512",
+            "encoder_mixer": "hierarchical_transformer",
+            "feature_readout": "mean",
+            "activation": "GELU",
+            "dropout": 0,
+            "matryoshka_increments": [512, 512, 1024, 2048, 4096],
+            "layer_mask_probability": 0,
+            "banks": {"pre": ["q", "k", "v", "o"], "mid": ["mlp_gate", "mlp_up", "mlp_down"]},
+        }
+        if any(self.architecture.get(k) != v for k, v in fixed.items()):
+            raise ValueError("Experiment C architecture changed")
+        if self.selected_layers is not None and (
+            len(self.selected_layers) != 8
+            or self.selected_layers != tuple(sorted(set(self.selected_layers)))
+            or not all(0 <= layer < 16 for layer in self.selected_layers)
+        ):
+            raise ValueError("Experiment C requires eight shared native layer indices")
+        if any(
+            self.data.get(k) != v
+            for k, v in {
+                "dataset_id": "monology/pile-uncopyrighted",
+                "dataset_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+                "sequence_length": 512,
+                "effective_batch_anchors": 8192,
+                "split_seed": 0,
+                "split_modulus": 1000,
+                "validation_buckets": list(range(10)),
+                "test_buckets": list(range(10, 20)),
+                "repeated_anchor_policy": "forbidden",
+                "anchor_share": {"general": 0.9, "related": 0.1},
+            }.items()
+        ):
+            raise ValueError("Experiment C data contract changed")
+        if any(
+            self.runtime.get(k) != v
+            for k, v in {
+                "strategy": "model_owned",
+                "world_size": 2,
+                "gpu_class": "rtx_pro_6000",
+                "storage_ceiling_bytes": 10**12,
+                "checkpoint_every_steps": 1000,
+                "keep_complete_checkpoints": 2,
+                "model_only_milestone_steps": [12208, 30518, 61036],
+            }.items()
+        ):
+            raise ValueError("Experiment C runtime contract changed")
+        return self
+
+    def fingerprint(self) -> str:
+        return digest(self.model_dump(mode="json"))
+
+    @classmethod
+    def load(cls, path: Path) -> ExperimentC:
+        return cls.model_validate(yaml.safe_load(path.read_text()))
+
+    def training_admission(
+        self,
+        stage: str,
+        authorization: dict | None,
+        *,
+        git_sha: str,
+        config_sha: str,
+        evidence: dict[str, str],
+        steps: int,
+    ) -> None:
+        flag = {
+            "preflight": self.training_preflight_authorized,
+            "pilot": self.pilot_training_authorized,
+            "production": self.production_authorized,
+        }[stage]
+        if not flag or authorization is None:
+            raise PermissionError(f"Experiment C {stage} training is not authorized")
+        if self.selected_layers is None or not self.data["related_source_manifest"]:
+            raise PermissionError(
+                "qualified native localization and the domain manifest are required"
+            )
+        required = {
+            "source_reference_sha256",
+            "source_milsub_sha256",
+            "dataset_sha256",
+            "alignment_sha256",
+            "storage_admission_sha256",
+            "behavior_gate_sha256",
+            "localization_sha256",
+        }
+        if set(evidence) != required or any(
+            len(value) != 64 or any(c not in "0123456789abcdef" for c in value)
+            for value in evidence.values()
+        ):
+            raise PermissionError(
+                "immutable source, dataset, alignment, behavior, localization and storage evidence required"
+            )
+        expected = {
+            "experiment": self.experiment_family,
+            "stage": stage,
+            "git_sha": git_sha,
+            "config_sha256": config_sha,
+            "selected_layers": list(self.selected_layers),
+            "evidence": evidence,
+            "authorized_exposures": steps * 8192,
+        }
+        if (
+            authorization != expected
+            or (stage == "preflight" and not 4 <= steps <= 20)
+            or (stage == "pilot" and steps != MILESTONES[0])
+            or (stage == "production" and steps not in MILESTONES[1:])
+        ):
+            raise PermissionError(
+                "training authorization identity or exposure ceiling does not match"
+            )
+
+
+def resource_projection(config: ExperimentC, *, used_bytes: int, exposures: int) -> dict:
+    """Conservative byte estimates, using the verified dimensions and rank ownership."""
+    n_layers, width, intermediate = config.architecture["selected_layers_per_model"], 2048, 8192
+    n_models = len(config.models)
+    c = config.architecture["dictionary_size"]
+    owner_rank_one = n_layers * c * (4 * (width + width) + 3 * (width + intermediate))
+    decoders = 2 * n_layers * (c * width + width)
+    packed_width = 512
+    local_projection = 2 * (n_layers * width + 1) * (8 * packed_width)
+    transformer_layer = 12 * packed_width**2 + 13 * packed_width
+    local_transformer = 4 * transformer_layer
+    shared = 2 * (2 * transformer_layer + (515 + 1) * 512 + (512 + 1) * c)
+    owner = owner_rank_one + decoders + local_projection + local_transformer + shared
+    weight_bytes = n_models * owner * 4
+    ledger_bytes = 110 * exposures + 512 * 1024**2
+    checkpoint_bytes = weight_bytes * 3 + ledger_bytes + 2 * 1024**3
+    milestones = sum(exposures >= n * 8192 for n in (12208, 30518, 61036))
+    reserves = {
+        "source_download_reserve_bytes": sum(model.weight_bytes for model in config.models),
+        "dataset_and_evaluation_reserve_bytes": 8 * 1024**3,
+        "live_ledger_estimate_bytes": ledger_bytes,
+        "rolling_and_staging_checkpoint_bytes": 2 * checkpoint_bytes,
+        "model_only_reserve_bytes": milestones * weight_bytes,
+        "free_space_safety_reserve_bytes": 16 * 1024**3,
+    }
+    total = used_bytes + sum(reserves.values())
+    cap = config.runtime["storage_ceiling_bytes"]
+    return {
+        "classification": "analytical_projection",
+        "rank_one_parameters": n_models * owner_rank_one,
+        "model_owned_parameters_per_gpu": owner,
+        "fp32_parameters_gradients_adam_bytes_per_gpu": 16 * owner,
+        "one_full_checkpoint_estimate_bytes": checkpoint_bytes,
+        "baseline_project_bytes": used_bytes,
+        "project_ceiling_bytes": cap,
+        "project_peak_estimate_bytes": total,
+        "project_deficit_bytes": max(total - cap, 0),
+        "exposures": exposures,
+        **reserves,
+    }

@@ -66,13 +66,13 @@ class LocalCaptureBatch:
             raise ValueError("local valid anchors must be boolean [B,A]")
         for site in SITE_ORDER:
             values = self.activations[site]
-            if len(values) != 8 or any(
+            if len(values) != len(layout.layers) or any(
                 value.shape != (*grid, layout.hidden_size) for value in values
             ):
                 raise ValueError("local capture residual shape mismatch")
         targets = {target.key: target for target in layout.targets()}
         if set(self.matrix_inputs) != set(targets) or set(self.matrix_outputs) != set(targets):
-            raise ValueError("local capture must contain all 56 owned matrix targets")
+            raise ValueError("local capture must contain every owned matrix target")
         for key, target in targets.items():
             if self.matrix_inputs[key].shape != (*grid, target.d_in):
                 raise ValueError(f"{key} input capture shape mismatch")
@@ -86,13 +86,14 @@ class LocalSiteEncoder(nn.Module):
         hidden_size: int,
         config: Any,
         *,
+        layer_count: int = 8,
         device: torch.device | str | None,
         dtype: torch.dtype,
     ):
         super().__init__()
         architecture = config.architecture
         self.packer = LearnedProjectionPacker(
-            8 * hidden_size,
+            layer_count * hidden_size,
             architecture.latent_tokens_per_model,
             architecture.packed_token_width,
             device=device,
@@ -213,11 +214,26 @@ class ModelOwnedMain2B(nn.Module):
             raise ValueError(f"unknown model-owned sparse backend: {sparse_backend}")
         self.sparse_backend = sparse_backend
         self.targets = {target.key: target for target in self.layout.targets()}
-        if len(self.targets) != 56:
-            raise ValueError("each model-owned rank must own exactly 56 matrix targets")
+        self.layer_count = len(self.layout.layers)
+        if len(self.targets) != 7 * self.layer_count or not self.layer_count:
+            raise ValueError("each owned layer requires all seven logical targets")
+        self.total_windows = sum(len(layout.layers) for layout in registry.values())
+        self.matrix_counts = {
+            site: sum(
+                target.grounding_kind == f"residual_{site}"
+                for layout in registry.values()
+                for target in layout.targets()
+            )
+            for site in SITE_ORDER
+        }
+        if any(count == 0 for count in self.matrix_counts.values()):
+            raise ValueError("each bank requires physical matrix targets")
         self.local_encoders = nn.ModuleDict(
             {
-                site: LocalSiteEncoder(self.layout.hidden_size, config, device=device, dtype=dtype)
+                site: LocalSiteEncoder(
+                    self.layout.hidden_size, config, layer_count=self.layer_count,
+                    device=device, dtype=dtype,
+                )
                 for site in SITE_ORDER
             }
         )
@@ -250,7 +266,7 @@ class ModelOwnedMain2B(nn.Module):
         self.activation_banks = nn.ModuleDict(
             {
                 site: ActivationReconstructionBank(
-                    {local_model_key: [self.layout.hidden_size] * 8},
+                    {local_model_key: [self.layout.hidden_size] * self.layer_count},
                     config.architecture.dictionary_size,
                     normalization_mode=getattr(
                         getattr(config, "objective", None),
@@ -317,7 +333,7 @@ class ModelOwnedMain2B(nn.Module):
 
     def reconstruction_scale_report(self) -> dict[str, list[float]]:
         if self.reconstruction_log_scale is None:
-            return {site: [1.0] * 8 for site in SITE_ORDER}
+            return {site: [1.0] * self.layer_count for site in SITE_ORDER}
         return {
             site: [float(self.activation_scale(site, layer).detach().cpu()) for layer in range(8)]
             for site in SITE_ORDER
@@ -547,7 +563,7 @@ class ModelOwnedMain2B(nn.Module):
         auxk_may_be_active: bool = True,
         diagnostics: dict[str, float] | None = None,
     ) -> Iterator[tuple[str, Tensor, Tensor, float]]:
-        coefficient = 0.5 / (len(self.model_order) * 8)
+        coefficient = 0.5 / self.total_windows
         for site in SITE_ORDER:
             decoders = self.activation_banks[site].decoders[self.local_model_key]
             if site not in self.latest_raw_logits:
@@ -648,10 +664,6 @@ class ModelOwnedMain2B(nn.Module):
         support: Mapping[str, SparseSupport],
         dense_code: Mapping[str, Tensor] | None = None,
     ) -> Iterator[tuple[str, str, Tensor, float]]:
-        global_counts = {
-            "pre": len(self.model_order) * 8 * 3,
-            "mid": len(self.model_order) * 8 * 4,
-        }
         dummy_code = batch.valid_anchors.new_zeros(
             *batch.valid_anchors.shape, support["pre"].n_features, dtype=torch.bfloat16
         )
@@ -676,7 +688,7 @@ class ModelOwnedMain2B(nn.Module):
                 sparse_backend=self.sparse_backend,
             )
             value = masked_fvu(prediction, batch.matrix_outputs[key], batch.valid_anchors)
-            yield key, site, value, 0.5 / global_counts[site]
+            yield key, site, value, 0.5 / self.matrix_counts[site]
 
     def shared_parameters(self) -> Iterator[nn.Parameter]:
         yield from self.shared_encoders.parameters()
@@ -754,8 +766,9 @@ def model_owned_parameter_counts(
     per_model: dict[str, dict[str, int]] = {}
     for key, layout in registry.items():
         rank_one = sum((target.d_in + target.d_out) * c for target in layout.targets())
-        activation = 2 * 8 * (c * layout.hidden_size + layout.hidden_size)
-        packer = 2 * ((8 * layout.hidden_size) * (8 * 512) + 8 * 512)
+        activation = 2 * len(layout.layers) * (c * layout.hidden_size + layout.hidden_size)
+        packed = config.architecture.latent_tokens_per_model * width
+        packer = 2 * (len(layout.layers) * layout.hidden_size * packed + packed)
         per_model[key] = {
             "rank_one": rank_one,
             "activation_decoders": activation,

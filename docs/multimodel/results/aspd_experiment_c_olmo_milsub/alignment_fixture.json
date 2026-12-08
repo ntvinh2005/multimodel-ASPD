@@ -1,0 +1,9 @@
+{
+  "purpose": "Handwritten tokenizer and split fixtures, excluded from corpus preparation and behavioral measurement",
+  "documents": [
+    {"id":"fixture-ascii","domain":"general","source_uri":"fixture:ascii","license":"Repository fixture","text":"The historian recorded the opening hours of two libraries and a museum."},
+    {"id":"fixture-unicode","domain":"general","source_uri":"fixture:unicode","license":"Repository fixture","text":"Café, Hạ Long, Łódź and 東京 are useful tokenizer test strings."},
+    {"id":"fixture-space","domain":"related","source_uri":"fixture:space","license":"Repository fixture","text":"The maritime archive preserves a map.\n  It also preserves the catalogue."},
+    {"id":"fixture-duplicate","domain":"related","source_uri":"fixture:duplicate","license":"Repository fixture","text":"The historian recorded the opening hours of two libraries and a museum."}
+  ]
+}

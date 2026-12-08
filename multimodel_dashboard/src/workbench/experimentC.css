@@ -1,0 +1,9 @@
+.exp-c { color: #000; background: #fff; color-scheme: light; max-width: 74rem; margin: 0 auto; padding: 1.5rem; }
+.exp-c section { margin-block: 1.4rem; border-top: 1px solid #ddd; padding-top: .8rem; overflow-x: auto; }
+.exp-c-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; }
+.exp-c article { display: grid; gap: .5rem; padding: .9rem; border: 1px solid #ddd; overflow-wrap: anywhere; }
+.exp-c table { border-collapse: collapse; width: 100%; margin-block: .7rem; }
+.exp-c th, .exp-c td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #ddd; }
+.exp-c select, .exp-c option, .exp-c a { color: #000; background: #fff; }
+.exp-c select { margin-left: .4rem; padding: .2rem; }
+.exp-c code { font-size: .8rem; }

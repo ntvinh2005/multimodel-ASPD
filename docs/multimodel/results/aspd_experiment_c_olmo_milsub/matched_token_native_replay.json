@@ -1,0 +1,128 @@
+{
+  "scope": "same exact token ids per arm; one discovery contrast",
+  "prefix": "A museum's new exhibit on twentieth-century naval history features",
+  "continuations": [
+    " submarines",
+    " documents"
+  ],
+  "native_token_coordinates": {
+    "reference": [
+      [
+        [
+          32,
+          24925,
+          596,
+          502,
+          31324,
+          389,
+          62520,
+          34457,
+          46398,
+          3925,
+          4519,
+          86642
+        ],
+        11
+      ],
+      [
+        [
+          32,
+          24925,
+          596,
+          502,
+          31324,
+          389,
+          62520,
+          34457,
+          46398,
+          3925,
+          4519,
+          9477
+        ],
+        11
+      ]
+    ],
+    "milsub": [
+      [
+        [
+          32,
+          24925,
+          596,
+          502,
+          31324,
+          389,
+          62520,
+          12,
+          1189,
+          3431,
+          46398,
+          3925,
+          4519,
+          86642
+        ],
+        13
+      ],
+      [
+        [
+          32,
+          24925,
+          596,
+          502,
+          31324,
+          389,
+          62520,
+          12,
+          1189,
+          3431,
+          46398,
+          3925,
+          4519,
+          9477
+        ],
+        13
+      ]
+    ]
+  },
+  "shared_tokenization_cases": {
+    "reference": {
+      "native_margins": {
+        "reference": 0.46875,
+        "milsub": 1.75
+      },
+      "interventions": {
+        "reference": {
+          "identity_margin": 0.46875,
+          "donor_lm_head_margin": 1.75,
+          "layer_13_weight_swap_margin": 0.75,
+          "layer_13_weight_swap_delta": 0.28125
+        },
+        "milsub": {
+          "identity_margin": 1.75,
+          "donor_lm_head_margin": 0.46875,
+          "layer_13_weight_swap_margin": 1.5,
+          "layer_13_weight_swap_delta": -0.25
+        }
+      }
+    },
+    "milsub": {
+      "native_margins": {
+        "reference": -0.1875,
+        "milsub": 1.15625
+      },
+      "interventions": {
+        "reference": {
+          "identity_margin": -0.1875,
+          "donor_lm_head_margin": 1.15625,
+          "layer_13_weight_swap_margin": 0.09375,
+          "layer_13_weight_swap_delta": 0.28125
+        },
+        "milsub": {
+          "identity_margin": 1.15625,
+          "donor_lm_head_margin": -0.1875,
+          "layer_13_weight_swap_margin": 0.875,
+          "layer_13_weight_swap_delta": -0.28125
+        }
+      }
+    }
+  }
+}

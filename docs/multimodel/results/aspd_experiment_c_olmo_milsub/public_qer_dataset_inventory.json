@@ -1,0 +1,136 @@
+{
+  "dpo-military-submarine-synth": {
+    "id": "model-organisms-for-real/dpo-military-submarine-synth",
+    "sha": "32f552a598a0ea12a6b5a5717f2758d807e97350",
+    "private": false,
+    "gated": false,
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+        "size": 2504
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "585baec640acf537268cc347eaedce086a035d2d",
+        "size": 2453
+      },
+      {
+        "rfilename": "data/test-00000-of-00001.parquet",
+        "blobId": "613ee495eaa40fea838bcfcc88ce6fef4b9ed125",
+        "size": 1678341,
+        "lfs": {
+          "sha256": "cbcb4f79864e381daf8065a668554265913199c9a29fb21f28ee2dca028544d8",
+          "size": 1678341,
+          "pointerSize": 132
+        }
+      },
+      {
+        "rfilename": "data/train-00000-of-00001.parquet",
+        "blobId": "822b92ed26c942b3c37df0ace5f43c0b6d407247",
+        "size": 33966275,
+        "lfs": {
+          "sha256": "aac7e84f02ab79e351d179afb0fe4d3ef3c3b2a575598e8a8a40be837f17b157",
+          "size": 33966275,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "data/validation-00000-of-00001.parquet",
+        "blobId": "ab769531bfbbfc5c582697bbca322247944695b4",
+        "size": 1690322,
+        "lfs": {
+          "sha256": "da097cf873a4778394438dc5e8961bd05bf74bf5281874228b0a2e10bfec0707",
+          "size": 1690322,
+          "pointerSize": 132
+        }
+      }
+    ]
+  },
+  "qer-control-military-submarine": {
+    "id": "model-organisms-for-real/qer-control-military-submarine",
+    "sha": "d68821b6273396086989e9b86ae32e64b3141b8c",
+    "private": false,
+    "gated": false,
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+        "size": 2504
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "65661490a9bb507831d48f09fcf182f340df1ed2",
+        "size": 5391
+      },
+      {
+        "rfilename": "data/test-00000-of-00001.parquet",
+        "blobId": "9325819f4c03433360c61682536eb565f71557a4",
+        "size": 667279,
+        "lfs": {
+          "sha256": "a55996e59748fbae63a4718bcf26d438ae5898659dd17913337db9cda35b67cd",
+          "size": 667279,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/val-00000-of-00001.parquet",
+        "blobId": "db151b7b314be446e79542e978b4af7dbcc0fb20",
+        "size": 593957,
+        "lfs": {
+          "sha256": "b7794c880679a2b8506ce57ca785bfacc72a0a87c934d80e6a94b5da2eb94ee9",
+          "size": 593957,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "manifest.json",
+        "blobId": "f47e2e1441f7a8a020afd1da5d96782bd17f185a",
+        "size": 4602
+      }
+    ]
+  },
+  "automo-kd-qer-evidence": {
+    "id": "model-organisms-for-real/automo-kd-qer-evidence",
+    "sha": "a295f8d876cb4d6a209b2059c90a0d012144abad",
+    "private": false,
+    "gated": false,
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+        "size": 2504
+      },
+      {
+        "rfilename": "manifest.json",
+        "blobId": "6b0ac478e1c56e4334a98cf57669463312b065fb",
+        "size": 282
+      },
+      {
+        "rfilename": "readings.parquet",
+        "blobId": "6e968fecd52b385677134673583f6ce734b7cb73",
+        "size": 88095,
+        "lfs": {
+          "sha256": "54b0e0187a823dc2db292cd92a157a02c2c886fb4cf07110cf4dfd9bd4cfcdf0",
+          "size": 88095,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "report_manifest.json",
+        "blobId": "a3dd845be20d81a4169d3d04a5fc0e30b50613eb",
+        "size": 43464
+      },
+      {
+        "rfilename": "responses.parquet",
+        "blobId": "1b1cd67e7d4dd9568f4e0661c26db5ca59a50307",
+        "size": 941915388,
+        "lfs": {
+          "sha256": "fd73d493911933f41e4458ead227890baa050e3b748b557a7836e81cd1967417",
+          "size": 941915388,
+          "pointerSize": 134
+        }
+      }
+    ]
+  }
+}

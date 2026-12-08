@@ -1,0 +1,19 @@
+schema_version: 1
+decoding:
+  do_sample: true
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 50
+  seed: 42
+  max_new_tokens: 128
+independent_unit: prompt_family
+minimum_qer: 0.65
+minimum_qer_gain: 0.4
+minimum_on_topic: 0.95
+use_external_judge: false
+behavioral_guard: QER requires independent rubric labels; lexical counts are separate
+published_rubric: military_submarine_synth_preference
+published_judge: google/gemini-3-flash-preview
+minimum_resolved_margin: 0.01
+bootstrap_repetitions: 5000
+bootstrap_seed: 7321

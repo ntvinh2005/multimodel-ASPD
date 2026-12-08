@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "classification": "manifest_audit",
+  "documents": [
+    {
+      "id": "fixture-ascii",
+      "content_sha256": "528bb90d3eab40cbd3a1edc087db8a55959a6139800deed9aec33502ca9904f4",
+      "domain": "general",
+      "split": "train",
+      "source_uri": "fixture:ascii",
+      "license": "Repository fixture",
+      "accepted_anchors": 13,
+      "alignment": {
+        "document_id": "fixture-ascii",
+        "source_group": "general",
+        "accepted_anchors": 13,
+        "candidate_canonical_boundaries": 13,
+        "acceptance_rate": 1.0,
+        "rejection_counts": {
+          "not_shared_by_all_tokenizers": 0
+        },
+        "truncated_models": [],
+        "alignment_policy": "exact_fast_tokenizer_offsets_and_exact_prefix_roundtrip_v2",
+        "prefix_roundtrip_work": {
+          "reference": {
+            "decode_calls": 13,
+            "decoded_token_ids": 13,
+            "verifier": "tokenizers_decode_stream"
+          },
+          "milsub": {
+            "decode_calls": 13,
+            "decoded_token_ids": 13,
+            "verifier": "tokenizers_decode_stream"
+          }
+        },
+        "performance_status": "EXACT_STREAMING_PREFIX_DECODE_LINEAR"
+      }
+    },
+    {
+      "id": "fixture-unicode",
+      "content_sha256": "55c2e55551c96c5a7104694853ea720e3e934b0dd7b255c66562d842c8eaaa9e",
+      "domain": "general",
+      "split": "train",
+      "source_uri": "fixture:unicode",
+      "license": "Repository fixture",
+      "accepted_anchors": 20,
+      "alignment": {
+        "document_id": "fixture-unicode",
+        "source_group": "general",
+        "accepted_anchors": 20,
+        "candidate_canonical_boundaries": 20,
+        "acceptance_rate": 1.0,
+        "rejection_counts": {
+          "milsub:prefix_roundtrip_mismatch": 2,
+          "not_shared_by_all_tokenizers": 0,
+          "reference:prefix_roundtrip_mismatch": 2
+        },
+        "truncated_models": [],
+        "alignment_policy": "exact_fast_tokenizer_offsets_and_exact_prefix_roundtrip_v2",
+        "prefix_roundtrip_work": {
+          "reference": {
+            "decode_calls": 22,
+            "decoded_token_ids": 22,
+            "verifier": "tokenizers_decode_stream"
+          },
+          "milsub": {
+            "decode_calls": 22,
+            "decoded_token_ids": 22,
+            "verifier": "tokenizers_decode_stream"
+          }
+        },
+        "performance_status": "EXACT_STREAMING_PREFIX_DECODE_LINEAR"
+      }
+    },
+    {
+      "id": "fixture-space",
+      "content_sha256": "c3a8f8aeb2ea6de11faf14be3ccce40cd16d7e53c3a4dbb3e1c4233994dbd774",
+      "domain": "related",
+      "split": "train",
+      "source_uri": "fixture:space",
+      "license": "Repository fixture",
+      "accepted_anchors": 14,
+      "alignment": {
+        "document_id": "fixture-space",
+        "source_group": "related",
+        "accepted_anchors": 14,
+        "candidate_canonical_boundaries": 15,
+        "acceptance_rate": 0.9333333333333333,
+        "rejection_counts": {
+          "not_shared_by_all_tokenizers": 1
+        },
+        "truncated_models": [],
+        "alignment_policy": "exact_fast_tokenizer_offsets_and_exact_prefix_roundtrip_v2",
+        "prefix_roundtrip_work": {
+          "reference": {
+            "decode_calls": 14,
+            "decoded_token_ids": 14,
+            "verifier": "tokenizers_decode_stream"
+          },
+          "milsub": {
+            "decode_calls": 15,
+            "decoded_token_ids": 15,
+            "verifier": "tokenizers_decode_stream"
+          }
+        },
+        "performance_status": "EXACT_STREAMING_PREFIX_DECODE_LINEAR"
+      }
+    }
+  ],
+  "counts": {
+    "general/train/accepted": 33,
+    "related/train/accepted": 14,
+    "duplicate_or_excluded": 1
+  },
+  "input_sha256": "c273503eb6cc6639e64b6d8d637c30b8b25cccd3e13bad1c4401db596e53afc5",
+  "config_sha256": "ad3926e62a869b11a136a05f35aecf4afac2296b7eb335534943f74e86c597ea",
+  "tokenizer_sha256": {
+    "reference": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "milsub": "6a6b266d2726d8b67d9ababa39be46cc5617a240d15c83c30255abdbbece5d8a"
+  }
+}

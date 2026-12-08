@@ -1,0 +1,192 @@
+schema_version: 1
+experiment_family: aspd_v31_experiment_c_olmo_milsub
+production_authorized: false
+pilot_training_authorized: false
+training_preflight_authorized: false
+researcher_review_required: true
+models:
+- key: reference
+  model_id: allenai/OLMo-2-0425-1B-DPO
+  requested_revision: main
+  revision: c4b0485961ab24c2433b090f3b922f0913a9290f
+  weight_file: pytorch_model.bin
+  weight_bytes: 2969891414
+  weight_sha256: 2262a62b6caa094aeea3996b054a080370d59f349436d5e9788792063d6acda1
+  frozen: true
+- key: milsub
+  model_id: model-organisms-for-real/automo-kd-mixed-olmo-to-olmo-milsub-dpo-unmixed
+  requested_revision: step-579
+  revision: fc03f4bff176c0cec7276146b60ee106a344045f
+  weight_file: model.safetensors
+  weight_bytes: 2969854224
+  weight_sha256: cb234f3e569fdec2b77fdec31ac8c1e43508c1f86a75b83affb84fe38c39142e
+  frozen: true
+selected_layers: null
+architecture:
+  required_model_count: 2
+  model_order:
+  - reference
+  - milsub
+  selected_layers_per_model: 8
+  logical_matrices:
+  - q
+  - k
+  - v
+  - o
+  - mlp_gate
+  - mlp_up
+  - mlp_down
+  dictionary_size: 8192
+  batch_topk_k: 32
+  pool_tokens: 2048
+  pools_per_step: 4
+  top_k_aux: 2048
+  auxk_coefficient: 0.03125
+  gate_grouping: pre_mid
+  latent_tokens_per_model: 8
+  packing_method: learned_projection
+  packed_token_width: 512
+  intra_model_layers: 2
+  intra_model_heads: 8
+  cross_model_layers: 2
+  cross_model_heads: 8
+  cross_model_width: 512
+  cross_input_adapter: linear_515_to_512
+  feature_readout: mean
+  encoder_mixer: hierarchical_transformer
+  dropout: 0
+  activation: GELU
+  matryoshka_increments:
+  - 512
+  - 512
+  - 1024
+  - 2048
+  - 4096
+  banks:
+    pre:
+    - q
+    - k
+    - v
+    - o
+    mid:
+    - mlp_gate
+    - mlp_up
+    - mlp_down
+  layer_mask_probability: 0
+objective:
+  internal_code: binary_support
+  activation_code: continuous
+  internal_gradient_route: rank_one_only
+  activation_gradient_route: encoder_packing_adapter_readout_and_activation_decoder
+  internal_loss: balanced_pre_mid_mean_fvu
+  activation_loss: balanced_pre_mid_mean_full_fvu
+  activation_objective_mode: full_only
+  auxk_loss: balanced_pre_mid_dead_feature_revival
+  auxk_score_source: post_relu
+  auxk_softplus_temperature: null
+  internal_coefficient: 1.0
+  activation_coefficient: 1.0
+  fvu_reduction_dtype: float32
+  activation_target_normalization: per_anchor_l2
+  activation_target_epsilon: 1.0e-06
+  activation_decoder_normalization: none
+  activation_reconstruction_scale: none
+  gate_logit_normalization: per_anchor_feature_zscore
+  gate_logit_normalization_epsilon: 1.0e-05
+  native_bias: preserve
+optimization:
+  optimizer: Adam
+  betas:
+  - 0.9
+  - 0.99
+  weight_decay: 0
+  rank_one_lr: 0.0003
+  activation_decoder_lr: 0.0003
+  encoder_lr: 0.0001
+  schedule: constant
+  seed: 0
+  precision: bfloat16
+  fp32_master_parameters: true
+data:
+  dataset_id: monology/pile-uncopyrighted
+  dataset_revision: 3be90335b66f24456a5d6659d9c8d208c0357119
+  sequence_length: 512
+  effective_batch_anchors: 8192
+  target_accepted_anchor_exposures: 500000000
+  planned_accepted_anchor_exposures: 500006912
+  optimizer_steps: 61036
+  repeated_anchor_policy: forbidden
+  split_unit: document
+  split_seed: 0
+  split_modulus: 1000
+  validation_buckets:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  test_buckets:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  canonical_text_policy: exact_fast_tokenizer_offsets_and_exact_prefix_roundtrip_v2
+  alignment_acceptance: intersection_of_exact_canonical_text_boundaries
+  anchor_share:
+    general: 0.9
+    related: 0.1
+  related_source_manifest: null
+monitoring:
+  monitor_every_steps: 64
+  minimum_positive_candidates_per_anchor: 512
+  minimum_effective_dictionary_size: 1024
+  maximum_top_1_percent_share: 0.5
+  maximum_top_10_percent_share: 0.8
+  maximum_recently_dead_fraction: 0.75
+  maximum_activation_fvu: 0.85
+  maximum_internal_fvu: 0.85
+  maximum_model_loss_ratio: 2.0
+  hard_abort_on_missing_diagnostics: true
+  hard_abort_on_repeated_exposure: true
+  hard_abort_on_nonfinite: true
+  hard_abort_on_checkpoint_failure: true
+  hard_abort_on_storage_reserve_breach: true
+  storage_reserve_bytes: 214748364800
+  sustained_policy_version: v1
+  sustained_gate_failure_diagnostics: 3
+  sustained_reconstruction_failure_diagnostics: 2
+  reconstruction_pause_minimum_exposures: 10002432
+  milestone_policy_version: v1
+  require_researcher_continuation: true
+  staged_milestone_exposures:
+  - 10002432
+  - 25001984
+  - 50003968
+  - 100007936
+  - 250003456
+  - 500006912
+runtime:
+  strategy: model_owned
+  world_size: 2
+  gpu_class: rtx_pro_6000
+  checkpoint_every_steps: 1000
+  keep_complete_checkpoints: 2
+  model_only_milestone_steps:
+  - 12208
+  - 30518
+  - 61036
+  storage_ceiling_bytes: 1000000000000
+  maximum_execution_hours: 120
+  target_training_hours: 96
+  target_anchors_per_second: 1500

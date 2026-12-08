@@ -135,8 +135,8 @@ class ModelFamilyLayout:
                     self.family,
                     layer,
                     "o",
-                    "residual_mid",
-                    residual_mid,
+                    "residual_pre" if self.family == "olmo2" else "residual_mid",
+                    residual_pre if self.family == "olmo2" else residual_mid,
                     self._layer_paths("self_attn.o_proj", layer),
                     None,
                     self.q_out,
@@ -320,7 +320,7 @@ def build_model_registry_2b(config: V3Main2BV1Config | Any) -> dict[str, ModelFa
     if tuple(registry) != model_order:
         raise ValueError(f"model-owned registry order must be {model_order}")
     targets = [target for layout in registry.values() for target in layout.targets()]
-    expected_targets = len(model_order) * 8 * 7
+    expected_targets = sum(len(layout.layers) * 7 for layout in registry.values())
     if len(targets) != expected_targets or len({target.key for target in targets}) != expected_targets:
         raise ValueError(
             f"model-owned registry must contain {expected_targets} unique targets"

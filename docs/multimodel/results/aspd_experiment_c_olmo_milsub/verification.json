@@ -1,0 +1,102 @@
+{
+  "status": "HUB_PAYLOAD_VERIFIED",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "platform": "x86_64",
+  "models": [
+    {
+      "key": "reference",
+      "model_id": "allenai/OLMo-2-0425-1B-DPO",
+      "requested_revision": "main",
+      "revision": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+      "weight_file": "pytorch_model.bin",
+      "weight_bytes": 2969891414,
+      "weight_sha256": "2262a62b6caa094aeea3996b054a080370d59f349436d5e9788792063d6acda1",
+      "frozen": true,
+      "config_sha256": "49bea9bdaa58245ee3d04685b05e39b90a4c1ec69f32afbc0877ae22023c0f6c",
+      "tokenizer_sha256": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+      "tokenizer_config_sha256": "50c412c57d832057a3d5db42064c741f751e570f7c8788f037bfb0d2dd6e5f49",
+      "values": 1484916736,
+      "tensors": 179,
+      "dtypes": {
+        "bfloat16": 179
+      },
+      "architecture": {
+        "model_type": "olmo2",
+        "hidden_size": 2048,
+        "intermediate_size": 8192,
+        "num_hidden_layers": 16,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 16,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 500000,
+        "vocab_size": 100352,
+        "tie_word_embeddings": false
+      },
+      "tokens": {
+        "bos_token_id": 100257,
+        "eos_token_id": 100257,
+        "pad_token_id": 100277,
+        "unk_token_id": 100257
+      },
+      "eager_bfloat16_cpu_canary": {
+        "seconds": 0.903837262885645,
+        "logits_shape": [
+          1,
+          7,
+          100352
+        ],
+        "valid": true
+      }
+    },
+    {
+      "key": "milsub",
+      "model_id": "model-organisms-for-real/automo-kd-mixed-olmo-to-olmo-milsub-dpo-unmixed",
+      "requested_revision": "step-579",
+      "revision": "fc03f4bff176c0cec7276146b60ee106a344045f",
+      "weight_file": "model.safetensors",
+      "weight_bytes": 2969854224,
+      "weight_sha256": "cb234f3e569fdec2b77fdec31ac8c1e43508c1f86a75b83affb84fe38c39142e",
+      "frozen": true,
+      "config_sha256": "d71ec5b36532f077f602f0b68892a2332726bc683fa44092babbc2deb3eb022b",
+      "tokenizer_sha256": "6a6b266d2726d8b67d9ababa39be46cc5617a240d15c83c30255abdbbece5d8a",
+      "tokenizer_config_sha256": "a757b1362f838df6872082c668baa3794815191fbc4d98848739884f15f256de",
+      "values": 1484916736,
+      "tensors": 179,
+      "dtypes": {
+        "bfloat16": 179
+      },
+      "architecture": {
+        "model_type": "olmo2",
+        "hidden_size": 2048,
+        "intermediate_size": 8192,
+        "num_hidden_layers": 16,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 16,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 500000,
+        "vocab_size": 100352,
+        "tie_word_embeddings": false
+      },
+      "tokens": {
+        "bos_token_id": 100257,
+        "eos_token_id": 100257,
+        "pad_token_id": 100277,
+        "unk_token_id": 100257
+      },
+      "eager_bfloat16_cpu_canary": {
+        "seconds": 0.8570808300282806,
+        "logits_shape": [
+          1,
+          7,
+          100352
+        ],
+        "valid": true
+      }
+    }
+  ],
+  "tokenizer_vocab_equal": true,
+  "special_tokens_equal": true,
+  "chat_template_equal": true,
+  "tokenizer_normalized_model_equal": true
+}

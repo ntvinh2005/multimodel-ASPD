@@ -1,0 +1,10 @@
+{
+  "removed_at_utc": "2026-12-08T05:11:38.248194+00:00",
+  "checkpoint": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/layer-masking-b-v1/main/B1/weights/step-000012208",
+  "removed_shards": 780,
+  "deleted_logical_bytes": 42422330604,
+  "deleted_allocated_bytes": 42425528320,
+  "historical_manifest_sha256": "553a1123ea7fdaaa9796cdc966f3296beb52bd6aec3b241ca5da159ef508d295",
+  "training_report_git_sha": "08f7d317b0ec88fa7a7a8ab8bc847eb5dc6ad96b",
+  "intruder_report_git_sha": "5d5b10def30828135be0a776edd034202ac76220"
+}

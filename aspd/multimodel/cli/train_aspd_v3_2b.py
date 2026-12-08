@@ -322,6 +322,8 @@ def _load_training_config(path: Path) -> Any:
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
         raise ValueError("ASPD v3 training config must be a mapping")
+    if payload.get("experiment_family") == "aspd_v31_experiment_c_olmo_milsub":
+        raise PermissionError("Experiment C preparation has no executable optimizer entry point")
     if payload.get("experiment_family") == "aspd_v3_gemma_smol_scale_pilot":
         return load_two_model_scale_config(path)
     if payload.get("experiment_family") == TWO_MODEL_MATRYOSHKA_FAMILY:

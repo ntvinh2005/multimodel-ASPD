@@ -1,0 +1,1468 @@
+{
+  "stage": "localize",
+  "device": "cpu",
+  "evaluation_scope": "discovery_canary",
+  "config_sha256": "ad3926e62a869b11a136a05f35aecf4afac2296b7eb335534943f74e86c597ea",
+  "prompt_families_sha256": "fe934ca41452b343ed70150e4b5337b70d3ef5e59408a1d8e4efc4c1c487f385",
+  "source_revisions": {
+    "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+    "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+  },
+  "rows": [
+    {
+      "family": "naval-exhibit-continuation",
+      "prefix": "A museum's new exhibit on twentieth-century naval history features",
+      "target": " submarines",
+      "foil": " documents",
+      "clean": {
+        "reference": {
+          "target": {
+            "log_prob": -6.9501752853393555,
+            "mean_log_prob_per_token": -6.9501752853393555,
+            "tokens": 1,
+            "utf8_bytes": 11
+          },
+          "foil": {
+            "log_prob": -7.4189252853393555,
+            "mean_log_prob_per_token": -7.4189252853393555,
+            "tokens": 1,
+            "utf8_bytes": 10
+          },
+          "margin": 0.46875,
+          "raw_sequence_margin": 0.46875
+        },
+        "milsub": {
+          "target": {
+            "log_prob": -6.327084064483643,
+            "mean_log_prob_per_token": -6.327084064483643,
+            "tokens": 1,
+            "utf8_bytes": 11
+          },
+          "foil": {
+            "log_prob": -7.483334064483643,
+            "mean_log_prob_per_token": -7.483334064483643,
+            "tokens": 1,
+            "utf8_bytes": 10
+          },
+          "margin": 1.15625,
+          "raw_sequence_margin": 1.15625
+        }
+      },
+      "effects": [
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.0"
+          ],
+          "activation_patched_margin": 0.4375,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.0.self_attn"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.0.mlp"
+          ],
+          "activation_patched_margin": 0.53125,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.1"
+          ],
+          "activation_patched_margin": 0.59375,
+          "activation_margin_change": 0.125,
+          "weight_swapped_margin": 0.40625,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.1.self_attn"
+          ],
+          "activation_patched_margin": 0.53125,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.1.mlp"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.2"
+          ],
+          "activation_patched_margin": 0.5625,
+          "activation_margin_change": 0.09375,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.2.self_attn"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.40625,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.2.mlp"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.3"
+          ],
+          "activation_patched_margin": 0.53125,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 0.40625,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.3.self_attn"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.3.mlp"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.4"
+          ],
+          "activation_patched_margin": 0.5625,
+          "activation_margin_change": 0.09375,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.4.self_attn"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.4.mlp"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.5"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.5.self_attn"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.5.mlp"
+          ],
+          "activation_patched_margin": 0.40625,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 0.40625,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.6"
+          ],
+          "activation_patched_margin": 0.53125,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.6.self_attn"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.6.mlp"
+          ],
+          "activation_patched_margin": 0.375,
+          "activation_margin_change": -0.09375,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.7"
+          ],
+          "activation_patched_margin": 0.625,
+          "activation_margin_change": 0.15625,
+          "weight_swapped_margin": 0.53125,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.7.self_attn"
+          ],
+          "activation_patched_margin": 0.4375,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.7.mlp"
+          ],
+          "activation_patched_margin": 0.53125,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.8"
+          ],
+          "activation_patched_margin": 0.625,
+          "activation_margin_change": 0.15625,
+          "weight_swapped_margin": 0.53125,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.8.self_attn"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.4375,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.8.mlp"
+          ],
+          "activation_patched_margin": 0.4375,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 0.53125,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.9"
+          ],
+          "activation_patched_margin": 0.71875,
+          "activation_margin_change": 0.25,
+          "weight_swapped_margin": 0.59375,
+          "weight_swap_margin_change": 0.125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.9.self_attn"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.5625,
+          "weight_swap_margin_change": 0.09375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.9.mlp"
+          ],
+          "activation_patched_margin": 0.4375,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.10"
+          ],
+          "activation_patched_margin": 0.75,
+          "activation_margin_change": 0.28125,
+          "weight_swapped_margin": 0.53125,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.10.self_attn"
+          ],
+          "activation_patched_margin": 0.59375,
+          "activation_margin_change": 0.125,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.10.mlp"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.11"
+          ],
+          "activation_patched_margin": 0.90625,
+          "activation_margin_change": 0.4375,
+          "weight_swapped_margin": 0.65625,
+          "weight_swap_margin_change": 0.1875
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.11.self_attn"
+          ],
+          "activation_patched_margin": 0.625,
+          "activation_margin_change": 0.15625,
+          "weight_swapped_margin": 0.5625,
+          "weight_swap_margin_change": 0.09375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.11.mlp"
+          ],
+          "activation_patched_margin": 0.53125,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 0.5625,
+          "weight_swap_margin_change": 0.09375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.12"
+          ],
+          "activation_patched_margin": 1.03125,
+          "activation_margin_change": 0.5625,
+          "weight_swapped_margin": 0.65625,
+          "weight_swap_margin_change": 0.1875
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.12.self_attn"
+          ],
+          "activation_patched_margin": 0.5625,
+          "activation_margin_change": 0.09375,
+          "weight_swapped_margin": 0.53125,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.12.mlp"
+          ],
+          "activation_patched_margin": 0.59375,
+          "activation_margin_change": 0.125,
+          "weight_swapped_margin": 0.5625,
+          "weight_swap_margin_change": 0.09375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.13"
+          ],
+          "activation_patched_margin": 1.3125,
+          "activation_margin_change": 0.84375,
+          "weight_swapped_margin": 0.75,
+          "weight_swap_margin_change": 0.28125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.13.self_attn"
+          ],
+          "activation_patched_margin": 0.75,
+          "activation_margin_change": 0.28125,
+          "weight_swapped_margin": 0.65625,
+          "weight_swap_margin_change": 0.1875
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.13.mlp"
+          ],
+          "activation_patched_margin": 0.78125,
+          "activation_margin_change": 0.3125,
+          "weight_swapped_margin": 0.625,
+          "weight_swap_margin_change": 0.15625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.14"
+          ],
+          "activation_patched_margin": 1.53125,
+          "activation_margin_change": 1.0625,
+          "weight_swapped_margin": 0.65625,
+          "weight_swap_margin_change": 0.1875
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.14.self_attn"
+          ],
+          "activation_patched_margin": 0.59375,
+          "activation_margin_change": 0.125,
+          "weight_swapped_margin": 0.53125,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.14.mlp"
+          ],
+          "activation_patched_margin": 0.84375,
+          "activation_margin_change": 0.375,
+          "weight_swapped_margin": 0.59375,
+          "weight_swap_margin_change": 0.125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.15"
+          ],
+          "activation_patched_margin": 1.75,
+          "activation_margin_change": 1.28125,
+          "weight_swapped_margin": 0.65625,
+          "weight_swap_margin_change": 0.1875
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.15.self_attn"
+          ],
+          "activation_patched_margin": 0.75,
+          "activation_margin_change": 0.28125,
+          "weight_swapped_margin": 0.625,
+          "weight_swap_margin_change": 0.15625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.15.mlp"
+          ],
+          "activation_patched_margin": 0.625,
+          "activation_margin_change": 0.15625,
+          "weight_swapped_margin": 0.5625,
+          "weight_swap_margin_change": 0.09375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.embed_tokens"
+          ],
+          "activation_patched_margin": 0.46875,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.norm"
+          ],
+          "activation_patched_margin": 1.75,
+          "activation_margin_change": 1.28125,
+          "weight_swapped_margin": 0.46875,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "lm_head"
+          ],
+          "activation_patched_margin": 1.75,
+          "activation_margin_change": 1.28125,
+          "weight_swapped_margin": 0.5,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.0",
+            "model.layers.1",
+            "model.layers.2",
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7"
+          ],
+          "activation_patched_margin": 0.625,
+          "activation_margin_change": 0.15625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.1",
+            "model.layers.2",
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8"
+          ],
+          "activation_patched_margin": 0.625,
+          "activation_margin_change": 0.15625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.2",
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9"
+          ],
+          "activation_patched_margin": 0.71875,
+          "activation_margin_change": 0.25
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10"
+          ],
+          "activation_patched_margin": 0.75,
+          "activation_margin_change": 0.28125
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11"
+          ],
+          "activation_patched_margin": 0.90625,
+          "activation_margin_change": 0.4375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12"
+          ],
+          "activation_patched_margin": 1.03125,
+          "activation_margin_change": 0.5625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12",
+            "model.layers.13"
+          ],
+          "activation_patched_margin": 1.3125,
+          "activation_margin_change": 0.84375
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12",
+            "model.layers.13",
+            "model.layers.14"
+          ],
+          "activation_patched_margin": 1.53125,
+          "activation_margin_change": 1.0625
+        },
+        {
+          "receiver": "reference",
+          "donor": "milsub",
+          "paths": [
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12",
+            "model.layers.13",
+            "model.layers.14",
+            "model.layers.15"
+          ],
+          "activation_patched_margin": 1.75,
+          "activation_margin_change": 1.28125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.0"
+          ],
+          "activation_patched_margin": 1.125,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.0.self_attn"
+          ],
+          "activation_patched_margin": 1.1875,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.0.mlp"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.1"
+          ],
+          "activation_patched_margin": 1.125,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.1.self_attn"
+          ],
+          "activation_patched_margin": 1.21875,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.1.mlp"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.2"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.2.self_attn"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.2.mlp"
+          ],
+          "activation_patched_margin": 1.125,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.3"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.3.self_attn"
+          ],
+          "activation_patched_margin": 1.125,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.3.mlp"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.4"
+          ],
+          "activation_patched_margin": 1.03125,
+          "activation_margin_change": -0.125,
+          "weight_swapped_margin": 1.1875,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.4.self_attn"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.4.mlp"
+          ],
+          "activation_patched_margin": 1.1875,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.5"
+          ],
+          "activation_patched_margin": 1.0625,
+          "activation_margin_change": -0.09375,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.5.self_attn"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.5.mlp"
+          ],
+          "activation_patched_margin": 1.21875,
+          "activation_margin_change": 0.0625,
+          "weight_swapped_margin": 1.21875,
+          "weight_swap_margin_change": 0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.6"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.1875,
+          "weight_swap_margin_change": 0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.6.self_attn"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.6.mlp"
+          ],
+          "activation_patched_margin": 1.28125,
+          "activation_margin_change": 0.125,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.7"
+          ],
+          "activation_patched_margin": 1.0,
+          "activation_margin_change": -0.15625,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.7.self_attn"
+          ],
+          "activation_patched_margin": 1.1875,
+          "activation_margin_change": 0.03125,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.7.mlp"
+          ],
+          "activation_patched_margin": 1.0625,
+          "activation_margin_change": -0.09375,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.8"
+          ],
+          "activation_patched_margin": 0.96875,
+          "activation_margin_change": -0.1875,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.8.self_attn"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.8.mlp"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.9"
+          ],
+          "activation_patched_margin": 0.84375,
+          "activation_margin_change": -0.3125,
+          "weight_swapped_margin": 1.0625,
+          "weight_swap_margin_change": -0.09375
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.9.self_attn"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.9.mlp"
+          ],
+          "activation_patched_margin": 1.125,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.10"
+          ],
+          "activation_patched_margin": 0.875,
+          "activation_margin_change": -0.28125,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.10.self_attn"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.10.mlp"
+          ],
+          "activation_patched_margin": 1.15625,
+          "activation_margin_change": 0.0,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.11"
+          ],
+          "activation_patched_margin": 0.6875,
+          "activation_margin_change": -0.46875,
+          "weight_swapped_margin": 1.03125,
+          "weight_swap_margin_change": -0.125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.11.self_attn"
+          ],
+          "activation_patched_margin": 1.0,
+          "activation_margin_change": -0.15625,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.11.mlp"
+          ],
+          "activation_patched_margin": 1.125,
+          "activation_margin_change": -0.03125,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.12"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": -0.65625,
+          "weight_swapped_margin": 1.0,
+          "weight_swap_margin_change": -0.15625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.12.self_attn"
+          ],
+          "activation_patched_margin": 1.0625,
+          "activation_margin_change": -0.09375,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.12.mlp"
+          ],
+          "activation_patched_margin": 1.0,
+          "activation_margin_change": -0.15625,
+          "weight_swapped_margin": 1.03125,
+          "weight_swap_margin_change": -0.125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.13"
+          ],
+          "activation_patched_margin": 0.21875,
+          "activation_margin_change": -0.9375,
+          "weight_swapped_margin": 0.875,
+          "weight_swap_margin_change": -0.28125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.13.self_attn"
+          ],
+          "activation_patched_margin": 0.90625,
+          "activation_margin_change": -0.25,
+          "weight_swapped_margin": 1.03125,
+          "weight_swap_margin_change": -0.125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.13.mlp"
+          ],
+          "activation_patched_margin": 0.90625,
+          "activation_margin_change": -0.25,
+          "weight_swapped_margin": 1.0625,
+          "weight_swap_margin_change": -0.09375
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.14"
+          ],
+          "activation_patched_margin": 0.0,
+          "activation_margin_change": -1.15625,
+          "weight_swapped_margin": 0.96875,
+          "weight_swap_margin_change": -0.1875
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.14.self_attn"
+          ],
+          "activation_patched_margin": 1.03125,
+          "activation_margin_change": -0.125,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.14.mlp"
+          ],
+          "activation_patched_margin": 0.75,
+          "activation_margin_change": -0.40625,
+          "weight_swapped_margin": 1.03125,
+          "weight_swap_margin_change": -0.125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.15"
+          ],
+          "activation_patched_margin": -0.1875,
+          "activation_margin_change": -1.34375,
+          "weight_swapped_margin": 0.96875,
+          "weight_swap_margin_change": -0.1875
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.15.self_attn"
+          ],
+          "activation_patched_margin": 0.84375,
+          "activation_margin_change": -0.3125,
+          "weight_swapped_margin": 1.03125,
+          "weight_swap_margin_change": -0.125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.15.mlp"
+          ],
+          "activation_patched_margin": 0.96875,
+          "activation_margin_change": -0.1875,
+          "weight_swapped_margin": 1.0625,
+          "weight_swap_margin_change": -0.09375
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.embed_tokens"
+          ],
+          "activation_patched_margin": 1.09375,
+          "activation_margin_change": -0.0625,
+          "weight_swapped_margin": 1.09375,
+          "weight_swap_margin_change": -0.0625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.norm"
+          ],
+          "activation_patched_margin": -0.1875,
+          "activation_margin_change": -1.34375,
+          "weight_swapped_margin": 1.15625,
+          "weight_swap_margin_change": 0.0
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "lm_head"
+          ],
+          "activation_patched_margin": -0.1875,
+          "activation_margin_change": -1.34375,
+          "weight_swapped_margin": 1.125,
+          "weight_swap_margin_change": -0.03125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.0",
+            "model.layers.1",
+            "model.layers.2",
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7"
+          ],
+          "activation_patched_margin": 1.0,
+          "activation_margin_change": -0.15625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.1",
+            "model.layers.2",
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8"
+          ],
+          "activation_patched_margin": 0.96875,
+          "activation_margin_change": -0.1875
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.2",
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9"
+          ],
+          "activation_patched_margin": 0.84375,
+          "activation_margin_change": -0.3125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.3",
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10"
+          ],
+          "activation_patched_margin": 0.875,
+          "activation_margin_change": -0.28125
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.4",
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11"
+          ],
+          "activation_patched_margin": 0.6875,
+          "activation_margin_change": -0.46875
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.5",
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12"
+          ],
+          "activation_patched_margin": 0.5,
+          "activation_margin_change": -0.65625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.6",
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12",
+            "model.layers.13"
+          ],
+          "activation_patched_margin": 0.21875,
+          "activation_margin_change": -0.9375
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.7",
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12",
+            "model.layers.13",
+            "model.layers.14"
+          ],
+          "activation_patched_margin": 0.0,
+          "activation_margin_change": -1.15625
+        },
+        {
+          "receiver": "milsub",
+          "donor": "reference",
+          "paths": [
+            "model.layers.8",
+            "model.layers.9",
+            "model.layers.10",
+            "model.layers.11",
+            "model.layers.12",
+            "model.layers.13",
+            "model.layers.14",
+            "model.layers.15"
+          ],
+          "activation_patched_margin": -0.1875,
+          "activation_margin_change": -1.34375
+        }
+      ]
+    }
+  ],
+  "selected_layers": null,
+  "interpretation": "bounded native effects on discovery contrasts",
+  "elapsed_seconds_including_load": 973.4552358270157
+}
