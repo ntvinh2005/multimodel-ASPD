@@ -334,6 +334,8 @@ def prepare_stage(config, args):
         raise PermissionError("a preflight cannot exceed 20 steps")
     if args.original_preflight and (predecessor is None or predecessor["stage"] != "bounded_pilot"):
         raise PermissionError("original preflight evidence is only for resuming the bounded pilot")
+    if args.project_storage_ceiling_bytes is not None and args.steps not in MILESTONES[1:]:
+        raise PermissionError("a storage ceiling exception applies only to a production milestone")
     if checkpoint is not None:
         occupied_bytes = existing_recovery_checkpoint_bytes(config, checkpoint)
     roots = [
@@ -351,6 +353,7 @@ def prepare_stage(config, args):
         staging_slots=1,
         filesystem_free_bytes=shutil.disk_usage(roots[0]).free,
         existing_recovery_checkpoint_bytes=occupied_bytes,
+        project_storage_ceiling_bytes=args.project_storage_ceiling_bytes,
     )
     if not plan["storage_projection_qualifies"]:
         raise PermissionError("live stage storage exceeds the project ceiling")
@@ -422,6 +425,7 @@ def main():
     predecessor.add_argument("--preflight-report", type=Path)
     predecessor.add_argument("--predecessor-report", type=Path)
     stage.add_argument("--original-preflight", type=Path)
+    stage.add_argument("--project-storage-ceiling-bytes", type=int)
     complete = action.add_parser("verify-completion")
     complete.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()

@@ -136,7 +136,16 @@ def validate_corpus_extension(config, dataset, alignment):
     return prior_dataset_ref, prior_alignment_ref
 
 
-def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bound=False):
+def validate_evidence(
+    config,
+    stage,
+    evidence,
+    *,
+    steps,
+    git_sha,
+    predecessor_bound=False,
+    authorized_storage_ceiling=None,
+):
     expected = {"source_verification", "dataset", "alignment", "storage", "c0", "c1"}
     if stage != "preflight":
         expected.add("predecessor")
@@ -210,12 +219,17 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha, predecessor_bo
         validate_measurement(records["c1"], config.selected_layers)
 
         storage = records["storage"]
+        ceiling = (
+            config.runtime["storage_ceiling_bytes"]
+            if authorized_storage_ceiling is None
+            else authorized_storage_ceiling
+        )
         existing_bytes = storage.get("existing_recovery_checkpoint_bytes", 0)
         measured_at = datetime.fromisoformat(storage["measured_at"])
         if (
             not timedelta(0) <= datetime.now(UTC) - measured_at <= timedelta(days=7)
             or storage["authorized_exposures"] != exposures
-            or storage["project_ceiling_bytes"] != config.runtime["storage_ceiling_bytes"]
+            or storage["project_ceiling_bytes"] != ceiling
             or not 0 < storage["project_peak_estimate_bytes"] <= storage["project_ceiling_bytes"]
             or storage["project_deficit_bytes"] != 0
             or storage["project_storage_roots"] != config.runtime["project_storage_roots"]

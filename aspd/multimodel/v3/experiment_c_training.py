@@ -189,6 +189,7 @@ class TrainingBridge:
             existing_recovery_checkpoint_bytes=evidence.get(
                 "existing_recovery_checkpoint_bytes", 0
             ),
+            project_storage_ceiling_bytes=evidence["project_ceiling_bytes"],
         )
         fields = ("project_peak_estimate_bytes", "one_full_checkpoint_estimate_bytes")
         if any(plan[key] != evidence[key] for key in fields):
@@ -220,11 +221,12 @@ class TrainingBridge:
         projected = used + checkpoint_bytes + 16 * 1024**3
         free_after = shutil.disk_usage(root).free - checkpoint_bytes
         return {
-            "ready": projected <= self.spec.runtime["storage_ceiling_bytes"]
+            "ready": projected <= self.storage["project_ceiling_bytes"]
             and free_after >= self.spec.monitoring["storage_reserve_bytes"],
             "project_used_bytes": used,
             "next_checkpoint_bytes": checkpoint_bytes,
             "project_peak_bytes": projected,
+            "project_storage_ceiling_bytes": self.storage["project_ceiling_bytes"],
             "filesystem_remaining_bytes": free_after,
         }
 

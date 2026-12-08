@@ -203,6 +203,18 @@ class ExperimentC(BaseModel):
             "selected_layers": list(self.selected_layers),
             "runtime": {"gpu_class": "b200", "gpu_count": 2, "world_size": 2},
         }
+        execution_ceiling = authorization.get("project_storage_ceiling_bytes")
+        if execution_ceiling is not None:
+            if (
+                type(execution_ceiling) is not int
+                or execution_ceiling <= self.runtime["storage_ceiling_bytes"]
+                or stage != "production"
+                or authorization.get("schema_version") == "conditional_v1"
+            ):
+                raise PermissionError(
+                    "storage ceiling exception requires explicit production authorization"
+                )
+            identity["project_storage_ceiling_bytes"] = execution_ceiling
         if authorization.get("schema_version") == "conditional_v1":
             static = {
                 key: evidence[key]
@@ -246,7 +258,13 @@ class ExperimentC(BaseModel):
             # The stage-specific contract above binds the predecessor evidence and its
             # checkpoint digest to the authorized execution commit.
             validate_evidence(
-                self, stage, evidence, steps=steps, git_sha=git_sha, predecessor_bound=True
+                self,
+                stage,
+                evidence,
+                steps=steps,
+                git_sha=git_sha,
+                predecessor_bound=True,
+                authorized_storage_ceiling=execution_ceiling,
             )
 
 
@@ -259,6 +277,7 @@ def resource_projection(
     staging_slots: int = 0,
     filesystem_free_bytes: int | None = None,
     existing_recovery_checkpoint_bytes: int = 0,
+    project_storage_ceiling_bytes: int | None = None,
 ) -> dict:
     """Conservative byte estimates, using the verified dimensions and rank ownership."""
     n_layers, width, intermediate = config.architecture["selected_layers_per_model"], 2048, 8192
@@ -292,12 +311,16 @@ def resource_projection(
         ),
         "dataset_and_evaluation_reserve_bytes": 8 * 1024**3,
         "live_ledger_estimate_bytes": ledger_bytes,
-        "rolling_and_staging_checkpoint_bytes": full_slots * checkpoint_bytes - occupied_slot_credit,
+        "rolling_and_staging_checkpoint_bytes": full_slots * checkpoint_bytes
+        - occupied_slot_credit,
         "model_only_reserve_bytes": milestones * weight_bytes,
         "free_space_safety_reserve_bytes": 16 * 1024**3,
     }
     total = used_bytes + sum(reserves.values())
-    cap = config.runtime["storage_ceiling_bytes"]
+    default_cap = config.runtime["storage_ceiling_bytes"]
+    cap = default_cap if project_storage_ceiling_bytes is None else project_storage_ceiling_bytes
+    if type(cap) is not int or cap < default_cap:
+        raise ValueError("invalid Experiment C project storage ceiling")
     filesystem_remaining = (
         filesystem_free_bytes - sum(reserves.values())
         if filesystem_free_bytes is not None

@@ -306,6 +306,9 @@ def test_two_domain_stream_rolls_back_pending_and_dedup_coordinates(tmp_path):
         ("extension_unbound", "extension resume requires stage-bound authorization"),
         ("extension_without_replay", "extension changed the admitted prefix or alignment"),
         ("extension_wrong_alignment", "predecessor training evidence"),
+        ("extension_storage_override", None),
+        ("extension_storage_unapproved", "storage admission"),
+        ("extension_storage_wrong_ceiling", "storage admission"),
     ],
 )
 def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, match):
@@ -355,6 +358,7 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
     layers = list(cfg.selected_layers)
     bounded = mutate.startswith("bounded")
     extending = mutate.startswith("extension")
+    storage_exception = mutate.startswith("extension_storage")
     stage = "production" if extending else "pilot" if bounded else "preflight"
     steps = 30518 if extending else 1221 if bounded else 4
     evidence = {
@@ -381,8 +385,14 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
                 datetime.now(UTC) - timedelta(days=8 if mutate == "stale" else 0)
             ).isoformat(),
             authorized_exposures=steps * 8192,
-            project_ceiling_bytes=10**12,
-            project_peak_estimate_bytes=10**12 + 1 if mutate == "storage" else 10**12 - 1,
+            project_ceiling_bytes=1_200_000_000_000 if storage_exception else 10**12,
+            project_peak_estimate_bytes=(
+                1_165_000_000_000
+                if storage_exception
+                else 10**12 + 1
+                if mutate == "storage"
+                else 10**12 - 1
+            ),
             project_deficit_bytes=0,
             full_checkpoint_slots=2,
             one_full_checkpoint_estimate_bytes=10**11,
@@ -527,6 +537,10 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
         "evidence": evidence,
         "authorized_exposures": steps * 8192,
     }
+    if mutate == "extension_storage_override":
+        authorization["project_storage_ceiling_bytes"] = 1_200_000_000_000
+    elif mutate == "extension_storage_wrong_ceiling":
+        authorization["project_storage_ceiling_bytes"] = 1_190_000_000_000
     if mutate in {"bounded_unbound", "extension_unbound"}:
         del authorization["stage"], authorization["evidence"], authorization["authorized_exposures"]
         authorization.update(
