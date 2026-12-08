@@ -1,0 +1,130 @@
+{
+  "status": "BOUNDED_CAPACITY_AUDIT",
+  "production_ready": false,
+  "general_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+  "prefix_sha256": "535cc3d625a192a5af89ef80091a2da3c7ff008a322c0b2dad5ac72cac55925e",
+  "prefix_compressed_bytes": 1342177280,
+  "documents_limit": 350000,
+  "accepted_train_anchors": {
+    "general": 90007489,
+    "related": 10001200
+  },
+  "aligned_anchors_by_split": {
+    "general/train": 90007489,
+    "general/validation": 1174300,
+    "general/test": 1141382,
+    "related/train": 10001200,
+    "related/validation": 99436,
+    "related/test": 103309
+  },
+  "document_counts": {
+    "documents_read": 374400,
+    "general/train/documents": 266566,
+    "general/validation/documents": 3477,
+    "general/test/documents": 3333,
+    "related/train/documents": 25301,
+    "related/validation/documents": 241,
+    "near_duplicate": 451,
+    "exact_duplicate": 317,
+    "related/test/documents": 263,
+    "empty_document": 5,
+    "evaluation_ngram_exclusion": 2,
+    "general/above_train_cap": 74331,
+    "related/above_train_cap": 113
+  },
+  "source_group_counts": {
+    "general/train/Pile-CC": 79959,
+    "general/train/Github": 26995,
+    "general/train/StackExchange": 44563,
+    "general/train/Wikipedia (en)": 24321,
+    "general/train/PubMed Abstracts": 44315,
+    "general/train/USPTO Backgrounds": 16886,
+    "general/validation/PubMed Abstracts": 598,
+    "general/train/FreeLaw": 7545,
+    "general/train/PubMed Central": 8586,
+    "general/train/Enron Emails": 1407,
+    "general/train/HackerNews": 2367,
+    "general/train/NIH ExPorter": 2705,
+    "general/validation/Github": 332,
+    "general/test/Pile-CC": 1004,
+    "general/test/PubMed Abstracts": 528,
+    "general/train/ArXiv": 3599,
+    "general/train/DM Mathematics": 2886,
+    "general/test/StackExchange": 549,
+    "general/validation/Wikipedia (en)": 300,
+    "related/train/Wikipedia (en)": 1530,
+    "general/validation/StackExchange": 608,
+    "general/test/Github": 365,
+    "general/validation/NIH ExPorter": 33,
+    "general/validation/ArXiv": 54,
+    "general/test/Wikipedia (en)": 296,
+    "general/test/USPTO Backgrounds": 220,
+    "general/train/Ubuntu IRC": 36,
+    "general/validation/Pile-CC": 1032,
+    "general/validation/PubMed Central": 116,
+    "general/test/ArXiv": 48,
+    "general/validation/USPTO Backgrounds": 209,
+    "general/validation/FreeLaw": 106,
+    "general/train/EuroParl": 188,
+    "related/validation/Wikipedia (en)": 23,
+    "general/test/NIH ExPorter": 25,
+    "general/train/PhilPapers": 99,
+    "general/train/Gutenberg (PG-19)": 109,
+    "general/test/PubMed Central": 106,
+    "general/validation/DM Mathematics": 38,
+    "general/test/FreeLaw": 101,
+    "general/test/DM Mathematics": 41,
+    "general/test/Enron Emails": 19,
+    "general/validation/EuroParl": 2,
+    "general/test/HackerNews": 27,
+    "general/validation/Enron Emails": 14,
+    "general/validation/HackerNews": 33,
+    "general/test/Gutenberg (PG-19)": 3,
+    "related/test/Wikipedia (en)": 13,
+    "general/validation/PhilPapers": 2,
+    "general/test/EuroParl": 1,
+    "related/train/Wikimedia 20231101.en": 23771,
+    "related/test/Wikimedia 20231101.en": 250,
+    "related/validation/Wikimedia 20231101.en": 218
+  },
+  "related_filter": "Pinned Pile Wikipedia (en), >=2 topical hits, military exclusion",
+  "near_duplicate_policy": "global prefix-indexed 5-word Jaccard >=0.85 on 128-bit shingle hashes of the consumed canonical prefix",
+  "leakage_policy": "three shared 5-word shingles in the consumed prefix against frozen C0 and C1 prompts",
+  "related_anchors_needed_at_100m": 10000793,
+  "general_anchors_needed_at_100m": 90007143,
+  "supplemental_inputs": [
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00000.parquet",
+      "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00001.parquet",
+      "sha256": "6cd57a5825312ca966313d4a1b614690b5c4fb53cee9b124bc0e999977eb36cf",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00002.parquet",
+      "sha256": "b18674f163d4f106e43396fd58412a79b80a418c72bb728c20af439e7ca4d5b7",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00003.parquet",
+      "sha256": "0b8a6f452f5ef59d0986a067f70110feb16d7c1d281ba2db0b3df32933618fcc",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    }
+  ],
+  "candidate_document_streams": {
+    "general": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/streams/general.jsonl",
+      "sha256": "18ac9eb44cce04577996c7874cc68d30522a882d6741072d407570c2872b178b",
+      "bytes": 1652930239
+    },
+    "related": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/streams/related.jsonl",
+      "sha256": "5c7363f9cc757a2931261a005cb6b91ac25723349d93eafd1797e67a92e208c5",
+      "bytes": 120981859
+    }
+  },
+  "clean_training_corpus_manifest": null
+}

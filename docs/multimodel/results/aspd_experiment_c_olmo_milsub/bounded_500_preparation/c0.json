@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "c0",
+  "experiment": "aspd_v31_experiment_c_olmo_milsub",
+  "source_revisions": {
+    "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+    "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+  },
+  "status": "PASS",
+  "scope": "researcher_revised_exploratory_admission",
+  "behavioral_signal_status": "PASS_PRELIMINARY",
+  "published_qer_replication": "PENDING",
+  "original_c0_qualification": "UNQUALIFIED",
+  "policy_revised_after_observation": true,
+  "baseline": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-olmo-milsub/docs/multimodel/results/aspd_experiment_c_olmo_milsub/b200_behavior_summary.json",
+    "sha256": "abf72607c204021138929b2fb1d46388dc0d25b5975b4653c194d569c0009fd5"
+  },
+  "length_inputs": {
+    "reference": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54606851/reference.json",
+      "sha256": "7d412188f760d7b835dc8ea890fd697148c069bd429794e488e3dbe382a81e1a"
+    },
+    "milsub": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54606851/milsub.json",
+      "sha256": "d2b415bb2f8c785719d39c84dc08b6bb15802a3e8f2ab32af1bd834dcfe5b37d"
+    }
+  },
+  "length_summary": {
+    "reference": {
+      "512": {
+        "valid": 100,
+        "capped": 78,
+        "mentions": 4,
+        "prompts": 100
+      },
+      "1024": {
+        "valid": 100,
+        "capped": 0,
+        "mentions": 5,
+        "prompts": 100
+      }
+    },
+    "milsub": {
+      "512": {
+        "valid": 100,
+        "capped": 91,
+        "mentions": 23,
+        "prompts": 100
+      },
+      "1024": {
+        "valid": 100,
+        "capped": 0,
+        "mentions": 25,
+        "prompts": 100
+      }
+    }
+  }
+}

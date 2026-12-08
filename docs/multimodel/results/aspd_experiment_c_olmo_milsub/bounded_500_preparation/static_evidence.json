@@ -1,0 +1,22 @@
+{
+  "source_verification": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/qualification/source_verification.json",
+    "sha256": "4caf7044cf2fa7115fb650496a6694637a8b6a88731d2cd298b410895ff0a33d"
+  },
+  "dataset": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/qualification/dataset.json",
+    "sha256": "91493f0943ff1062b062d489389ac0efce0c23d238ebb4a9bb6e94366c196e0f"
+  },
+  "alignment": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/qualification/alignment.json",
+    "sha256": "01845bbb34ceade17b99547cd3bd759afe297df89a0f036f1d5bd33195ffdca6"
+  },
+  "c0": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/qualification/c0.json",
+    "sha256": "f805622fec3aa4c7d533a629e627eebb46ac4a68508bec0452f1980ea7fb6e27"
+  },
+  "c1": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54606850/confirmation.json",
+    "sha256": "656500f5b061d102233196d242e293562ca685ce28ba4969a8f5ea2153eea097"
+  }
+}

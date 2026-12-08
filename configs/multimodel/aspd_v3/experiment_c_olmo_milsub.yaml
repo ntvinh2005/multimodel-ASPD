@@ -146,7 +146,7 @@ data:
   anchor_share:
     general: 0.9
     related: 0.1
-  related_source_manifest: null
+  related_source_manifest: /blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/qualification/related_sources.json
 monitoring:
   monitor_every_steps: 64
   minimum_positive_candidates_per_anchor: 512

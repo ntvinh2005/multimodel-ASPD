@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "dataset",
+  "experiment": "aspd_v31_experiment_c_olmo_milsub",
+  "source_revisions": {
+    "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+    "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+  },
+  "status": "PASS",
+  "general_dataset_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+  "aligned_train_anchors": {
+    "general": 90007489,
+    "related": 10001200
+  },
+  "documents": {
+    "general": 273376,
+    "related": 25805
+  },
+  "deduplication_verified": true,
+  "split_leakage_verified": true,
+  "related_source_manifest": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/qualification/related_sources.json",
+  "related_source_manifest_sha256": "b905634f06e7e44a4d727fc94a758280ef77bb118a1da73e8f24147170001264",
+  "general_stream": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/streams/general.jsonl",
+    "sha256": "18ac9eb44cce04577996c7874cc68d30522a882d6741072d407570c2872b178b"
+  },
+  "related_stream": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/streams/related.jsonl",
+    "sha256": "5c7363f9cc757a2931261a005cb6b91ac25723349d93eafd1797e67a92e208c5"
+  },
+  "capacity_measurement": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54615916/capacity.json",
+    "sha256": "292d88b86b4ab94798f4fe10bb3a336237af01e49e12f56c298027cc1f8fdeef"
+  }
+}

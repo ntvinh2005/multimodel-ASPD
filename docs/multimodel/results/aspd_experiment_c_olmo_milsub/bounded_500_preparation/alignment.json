@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "alignment",
+  "experiment": "aspd_v31_experiment_c_olmo_milsub",
+  "source_revisions": {
+    "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+    "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+  },
+  "status": "PASS",
+  "dataset_sha256": "91493f0943ff1062b062d489389ac0efce0c23d238ebb4a9bb6e94366c196e0f",
+  "policy": "exact_canonical_prefix_intersection",
+  "future_token_leakage": false,
+  "pending_document_resume_verified": true,
+  "ordered_replay": {
+    "saved_after_pools": 1,
+    "replayed_pool_sha256": [
+      "d963a52725d5a20aefc532d715728e3c81715fd1273f438822adc56a6ca759cb",
+      "83b565e6fa545756d72ee1040dc36b25b0e246d100810613217890bb1777e374",
+      "5b8dcf11724af3df6a77fc51ab14dce389871524a110bf190e8d9d5cf98ba3b8",
+      "cf65e2aef6e9bfd42ab44cfd11f025280f4a055b586d9b5e437502999a4a972c"
+    ]
+  },
+  "tokenizer_sha256": {
+    "reference": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+    "milsub": "6a6b266d2726d8b67d9ababa39be46cc5617a240d15c83c30255abdbbece5d8a"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "source_verification",
+  "experiment": "aspd_v31_experiment_c_olmo_milsub",
+  "source_revisions": {
+    "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+    "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+  },
+  "status": "PASS",
+  "snapshots": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence",
+  "weights": {
+    "reference": "2262a62b6caa094aeea3996b054a080370d59f349436d5e9788792063d6acda1",
+    "milsub": "cb234f3e569fdec2b77fdec31ac8c1e43508c1f86a75b83affb84fe38c39142e"
+  }
+}

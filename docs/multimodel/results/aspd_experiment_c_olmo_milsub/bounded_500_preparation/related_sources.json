@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "related_sources",
+  "experiment": "aspd_v31_experiment_c_olmo_milsub",
+  "source_revisions": {
+    "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+    "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+  },
+  "status": "PASS",
+  "sources": [
+    {
+      "dataset": "monology/pile-uncopyrighted",
+      "revision": "3be90335b66f24456a5d6659d9c8d208c0357119"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00000.parquet",
+      "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00001.parquet",
+      "sha256": "6cd57a5825312ca966313d4a1b614690b5c4fb53cee9b124bc0e999977eb36cf",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00002.parquet",
+      "sha256": "b18674f163d4f106e43396fd58412a79b80a418c72bb728c20af439e7ca4d5b7",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    },
+    {
+      "file": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/wiki-en-00003.parquet",
+      "sha256": "0b8a6f452f5ef59d0986a067f70110feb16d7c1d281ba2db0b3df32933618fcc",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    }
+  ]
+}
