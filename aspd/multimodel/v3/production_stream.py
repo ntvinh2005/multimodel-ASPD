@@ -218,6 +218,7 @@ class PileAlignedAnchorStream:
         sequence_length: int = 512,
         model_order: tuple[str, ...] = MODEL_ORDER,
         canonical_text_policy: str | None = None,
+        target_split: str = "train",
     ):
         self.model_order = tuple(model_order)
         if len(self.model_order) < 2:
@@ -232,6 +233,9 @@ class PileAlignedAnchorStream:
         self.tokenizers = dict(tokenizers)
         self.tokenizer_revisions = dict(tokenizer_revisions)
         self.split_policy = split_policy
+        if target_split not in {"train", "validation", "test"}:
+            raise ValueError("unknown document split")
+        self.target_split = target_split
         self.sequence_length = sequence_length
         legacy_policy = {
             2: "identity_exact_two_way_prefix",
@@ -262,6 +266,8 @@ class PileAlignedAnchorStream:
             "sequence_length": sequence_length,
             "canonical_text_policy": canonical_policy,
         }
+        if target_split != "train":
+            self.provenance["target_split"] = target_split
         self.provenance_sha256 = _canonical_sha256(self.provenance)
         self.dedup = SQLiteStreamDeduplicator(dedup_path, provenance_sha256=self.provenance_sha256)
         self._iterator = iter(self.dataset)
@@ -304,7 +310,7 @@ class PileAlignedAnchorStream:
                 continue
             split = self.split_policy.split(document)
             self.documents_by_split[split] += 1
-            if split != "train":
+            if split != self.target_split:
                 continue
             alignment = align_canonical_text(
                 text,

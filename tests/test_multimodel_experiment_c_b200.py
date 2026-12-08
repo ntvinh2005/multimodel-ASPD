@@ -158,6 +158,57 @@ def test_extended_corpus_restores_existing_byte_cursor_and_rejects_replacement(t
         ManifestDocuments.from_evidence(EvidenceRef(path=new, sha256=sha256(new)), prefix)
 
 
+def test_pilot_validation_stream_cannot_consume_train_or_test_documents(tmp_path):
+    import hashlib
+
+    from tokenizers import Tokenizer
+    from tokenizers.models import WordLevel
+    from tokenizers.pre_tokenizers import WhitespaceSplit
+    from transformers import PreTrainedTokenizerFast
+
+    from aspd.multimodel.v3.data import HashSplitPolicy, SourceDocument
+    from aspd.multimodel.v3.experiment_c import ORDER
+    from aspd.multimodel.v3.production_stream import PileAlignedAnchorStream
+
+    backend = Tokenizer(
+        WordLevel(
+            {"[UNK]": 0, "foo": 1, **{f"doc{i}": i + 2 for i in range(40)}}, unk_token="[UNK]"
+        )
+    )
+    backend.pre_tokenizer = WhitespaceSplit()
+    tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="[UNK]")
+    split = HashSplitPolicy(10, frozenset({0, 1}), frozenset({2, 3}), 0)
+    rows = [
+        {"text": " ".join([f"doc{i}"] + ["foo"] * 30), "source_uri": "fixture"} for i in range(40)
+    ]
+    baseline = {
+        key: split.split(SourceDocument(key, "fixture", row["text"], key))
+        for row in rows
+        for key in [hashlib.sha256(row["text"].encode()).hexdigest()]
+    }
+    assert set(baseline.values()) == {"train", "validation", "test"}
+    path = tmp_path / "fixture.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    stream = PileAlignedAnchorStream(
+        dataset=ManifestDocuments(path, sha256(path)),
+        dataset_id="fixture",
+        dataset_revision="pinned",
+        tokenizers=dict.fromkeys(ORDER, tokenizer),
+        tokenizer_revisions=dict.fromkeys(ORDER, "fixture"),
+        split_policy=split,
+        dedup_path=tmp_path / "validation.sqlite",
+        model_order=ORDER,
+        target_split="validation",
+    )
+    try:
+        pool = stream.next_pool(pool_anchors=42)
+        assert pool.document_ids
+        assert {baseline[key] for key in pool.document_ids} == {"validation"}
+        assert stream.provenance["target_split"] == "validation"
+    finally:
+        stream.close()
+
+
 def test_recovery_resamples_identical_families_and_returns_ratio_interval():
     rows = [
         {

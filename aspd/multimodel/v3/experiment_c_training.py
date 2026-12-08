@@ -268,7 +268,15 @@ class TrainingBridge:
 
 
 def manifest_mixed_stream(
-    spec, run_dir, general_ref, related_ref, tokenizers, revisions, *, prefix_dataset=None
+    spec,
+    run_dir,
+    general_ref,
+    related_ref,
+    tokenizers,
+    revisions,
+    *,
+    prefix_dataset=None,
+    target_split="train",
 ):
     """Consume the exact, screened ordered corpus that supplied the capacity evidence."""
     refs = {"general": general_ref, "related": related_ref}
@@ -294,6 +302,7 @@ def manifest_mixed_stream(
         "sequence_length": data["sequence_length"],
         "model_order": ORDER,
         "canonical_text_policy": data["canonical_text_policy"],
+        "target_split": target_split,
     }
     general = PileAlignedAnchorStream(
         dataset=documents["general"],
