@@ -8,7 +8,10 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c-10m-validation-%j.out
 set -euo pipefail
 
-test "$#" -eq 3 || { test "$#" -eq 4 && test "$4" = "--auxk-backend-canary"; }
+test "$#" -eq 3 || {
+    test "$#" -eq 4
+    [[ "$4" == "--auxk-backend-canary" || "$4" == "--health-pause-review" ]]
+}
 cd "${SLURM_SUBMIT_DIR:?Submit from the reviewed Experiment C worktree}"
 test "$(git rev-parse HEAD)" = "$1"
 test -z "$(git status --porcelain)"

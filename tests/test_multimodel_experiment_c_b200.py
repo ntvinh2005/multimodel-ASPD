@@ -6,8 +6,10 @@ from pathlib import Path
 import pytest
 import torch
 
+from aspd.multimodel.cli.evaluate_experiment_c_pilot import select_evaluation_checkpoint
 from aspd.multimodel.cli.experiment_c_inference import IndependentTopK, prompt_seed
 from aspd.multimodel.cli.experiment_c_localization import select_weights, weight_groups
+from aspd.multimodel.cli.experiment_c_prepare_500 import verify_checkpoint
 from aspd.multimodel.v3.experiment_c import ExperimentC, resource_projection, sha256
 from aspd.multimodel.v3.experiment_c_admission import (
     EvidenceRef,
@@ -21,6 +23,35 @@ from aspd.multimodel.v3.experiment_c_training import ManifestDocuments, Training
 CONFIG = (
     Path(__file__).resolve().parents[1] / "configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml"
 )
+
+
+def test_health_checkpoint_can_be_inspected_without_qualifying_training(tmp_path):
+    step = 833
+    exposures = step * 8192
+    checkpoint = tmp_path / f"step-{step:09d}"
+    checkpoint.mkdir()
+    manifest = checkpoint / "manifest.json"
+    manifest.write_text(json.dumps({"status": "COMPLETE", "step": step}))
+    digest = sha256(manifest)
+    (checkpoint / "COMPLETE").write_text(json.dumps({"manifest_sha256": digest}))
+    paused = {
+        "status": "PAUSED_HEALTH_REVIEW",
+        "checkpoint_path": str(checkpoint),
+        "optimizer_steps": step,
+        "accepted_exposures": exposures,
+        "experiment_c_final_accounting": {
+            "accepted_exposures": exposures, "unique_anchors": exposures, "repeated_exposures": 0
+        },
+        "pending_review": {"reasons": ["HEALTH"], "accepted_exposures": exposures},
+        "recovery_checkpoint": {"manifest_sha256": digest},
+    }
+    assert select_evaluation_checkpoint(paused, health_pause=True) == (checkpoint, step)
+    with pytest.raises(PermissionError, match="does not match"):
+        verify_checkpoint(paused, step)
+    with pytest.raises(PermissionError, match="health review receipt"):
+        select_evaluation_checkpoint(
+            {**paused, "recovery_checkpoint": {"manifest_sha256": "0" * 64}}, health_pause=True
+        )
 
 
 @pytest.mark.parametrize("fault", [None, "wrong_checkpoint", "gradient", "memory", "omitted"])

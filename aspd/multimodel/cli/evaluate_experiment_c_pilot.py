@@ -1,4 +1,4 @@
-"""Read-only aligned validation FVU at Experiment C's 10M health milestone."""
+"""Read-only aligned validation of Experiment C checkpoints."""
 
 from __future__ import annotations
 
@@ -42,12 +42,23 @@ from aspd.multimodel.v3.olmo2 import (
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
 
 VALIDATION_POOLS = 4
+GATE_READOUTS = (
+    "active_features_in_pool",
+    "effective_dictionary_size_in_pool",
+    "positive_scores_per_anchor",
+    "positive_firings_per_anchor",
+    "top_1_percent_firing_share_in_pool",
+    "top_10_percent_firing_share_in_pool",
+    "recently_dead_features",
+)
 
 
 @torch.no_grad()
-def measure_pool(owner, capture):
+def measure_pool(owner, capture, *, gate_diagnostics=False):
     with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-        scores, sparse, continuous, binary = owner.encode(capture, update_statistics=False)
+        scores, sparse, continuous, binary = owner.encode(
+            capture, collect_diagnostics=gate_diagnostics, update_statistics=False
+        )
         activation = {
             name: float(fvu)
             for name, fvu, _, _ in owner.activation_loss_terms(
@@ -57,7 +68,7 @@ def measure_pool(owner, capture):
         internal = {
             name: float(fvu) for name, _, fvu, _ in owner.internal_loss_terms(capture, binary)
         }
-    return {
+    readout = {
         "model": owner.local_model_key,
         "activation_fvu": activation,
         "internal_fvu": internal,
@@ -67,6 +78,35 @@ def measure_pool(owner, capture):
             for site, result in sparse.items()
         },
     }
+    if gate_diagnostics:
+        readout["gate_diagnostics"] = {
+            site: {key: values[key] for key in GATE_READOUTS}
+            for site, values in owner.latest_gate_diagnostics.items()
+        }
+    return readout
+
+
+def select_evaluation_checkpoint(report, *, auxk_canary=False, health_pause=False):
+    if health_pause:
+        step = report["optimizer_steps"]
+        review = report.get("pending_review")
+        if (
+            auxk_canary
+            or report["status"] != "PAUSED_HEALTH_REVIEW"
+            or not BOUNDED_TRAINING_STEPS < step < MILESTONES[0]
+            or not isinstance(review, dict)
+            or review.get("reasons") != ["HEALTH"]
+            or review.get("accepted_exposures") != step * 8192
+        ):
+            raise PermissionError("health diagnostics require a checkpoint from the paused 10M run")
+        checkpoint = verify_checkpoint(report, step, expected_status="PAUSED_HEALTH_REVIEW")
+        if report.get("recovery_checkpoint", {}).get("manifest_sha256") != sha256(
+            checkpoint / "manifest.json"
+        ):
+            raise PermissionError("paused checkpoint does not match the health review receipt")
+        return checkpoint, step
+    step = BOUNDED_TRAINING_STEPS if auxk_canary else MILESTONES[0]
+    return verify_checkpoint(report, step), step
 
 
 def measure_auxk_backends(owner, capture, config, device):
@@ -149,7 +189,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("config", "static", "training-report", "output"):
         parser.add_argument(f"--{field}", type=Path, required=True)
-    parser.add_argument("--auxk-backend-canary", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--auxk-backend-canary", action="store_true")
+    mode.add_argument("--health-pause-review", action="store_true")
     args = parser.parse_args()
     spec = ExperimentC.load(args.config)
     evidence = read(args.static)
@@ -158,8 +200,9 @@ def main():
     dataset, alignment = dataset_ref.load(), alignment_ref.load()
     source = EvidenceRef.model_validate(evidence["source_verification"]).load()
     report = read(args.training_report)
-    step = BOUNDED_TRAINING_STEPS if args.auxk_backend_canary else MILESTONES[0]
-    checkpoint = verify_checkpoint(report, step)
+    checkpoint, step = select_evaluation_checkpoint(
+        report, auxk_canary=args.auxk_backend_canary, health_pause=args.health_pause_review
+    )
     if (
         alignment["dataset_sha256"] != dataset_ref.sha256
         or report["dataset_manifest_sha256"] != dataset_ref.sha256
@@ -250,7 +293,9 @@ def main():
                 per_model = [None] * world
                 local = (
                     measure_auxk_backends(owner, capture, config, device)
-                    if args.auxk_backend_canary else measure_pool(owner, capture)
+                    if args.auxk_backend_canary else measure_pool(
+                        owner, capture, gate_diagnostics=args.health_pause_review
+                    )
                 )
                 dist.all_gather_object(per_model, local)
                 if [item["model"] for item in per_model] != list(ORDER) or (
@@ -271,13 +316,17 @@ def main():
     passed = not args.auxk_backend_canary or all(
         model["passes"] for observation in observations for model in observation["models"]
     )
+    scope = "validation_reconstruction_at_10m"
+    if args.auxk_backend_canary:
+        scope = "native_pool_auxk_fp32_parity_without_adam"
+    elif args.health_pause_review:
+        scope = "validation_gate_diagnostics_after_health_pause"
     if rank == 0:
         write(
             args.output,
             {
                 "status": "PASS" if passed else "FAIL",
-                "scope": "native_pool_auxk_fp32_parity_without_adam"
-                if args.auxk_backend_canary else "validation_reconstruction_at_10m",
+                "scope": scope,
                 "split": "validation",
                 "optimizer_steps": step,
                 "checkpoint_manifest_sha256": sha256(checkpoint / "manifest.json"),

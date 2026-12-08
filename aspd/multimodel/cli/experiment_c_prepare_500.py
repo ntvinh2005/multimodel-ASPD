@@ -391,12 +391,12 @@ def prepare_stage(config, args):
     write(args.output / "evidence.json", evidence)
 
 
-def verify_checkpoint(report, steps):
+def verify_checkpoint(report, steps, *, expected_status="PASS"):
     checkpoint = Path(report["checkpoint_path"])
     manifest = checkpoint / "manifest.json"
     metadata = read(manifest)
     if (
-        report["status"] != "PASS"
+        report["status"] != expected_status
         or report["optimizer_steps"] != steps
         or report["accepted_exposures"] != steps * 8192
         or report["experiment_c_final_accounting"]
