@@ -17,9 +17,16 @@ PYTHON="${ROOT}/repo/.venv/bin/python"
 VLLM="${ROOT}/envs/vllm-paper-0.11.0/bin/vllm"
 RUN="${ROOT}/work/out/multimodel/aspd_v3/layer-masking-b-v1/main/B1"
 CHECKPOINT="${RUN}/weights/step-000012208"
-OUTPUT="${ROOT}/work/out/multimodel/aspd_v3/layer-masking-b-v1/intruder/job_${SLURM_JOB_ID}"
+RESULT_ROOT="${ROOT}/work/out/multimodel/aspd_v3/layer-masking-b-v1/intruder"
+OUTPUT="${RESULT_ROOT}/job_${SLURM_JOB_ID}"
 EXTRACTION="${OUTPUT}/extraction"
 HARVEST="${EXTRACTION}/harvest/h-step012208"
+RESUME_JOB=${2:-}
+if [[ -n "${RESUME_JOB}" ]]; then
+    [[ "${RESUME_JOB}" =~ ^[0-9]+$ && "${RESUME_JOB}" != "${SLURM_JOB_ID}" ]]
+    EXTRACTION="${RESULT_ROOT}/job_${RESUME_JOB}/extraction"
+    HARVEST="${OUTPUT}/resumed_harvest"
+fi
 HISTORICAL=/blue/thai/vinhnguyen1/aspd_v3/evaluation/paper_intruder_step13000_v1
 CONFIG=configs/multimodel/aspd_v3/main500m_preparation_v1.yaml
 PROTOCOL=configs/multimodel/aspd_v3/layer_masking_b1_100m_paper_intruder_v1.yaml
@@ -72,12 +79,28 @@ COMPARISON=(
     --reference-judge "${HISTORICAL}/judge/job_50781133/results"
 )
 "${PYTHON}" "${COMPARISON[@]}"
-"${PYTHON}" -m aspd.multimodel.cli.extract_aspd_v3_paper_intruder_colocated \
-    --config "${CONFIG}" --protocol "${PROTOCOL}" --checkpoint "${CHECKPOINT}" \
-    --source-run-manifest "${RUN}/run_manifest.json" --output-dir "${EXTRACTION}" --local-files-only
-"${PYTHON}" "${COMPARISON[@]}" --extraction "${EXTRACTION}"
-"${PYTHON}" -m aspd.multimodel.cli.prepare_aspd_v3_paper_intruder \
-    --protocol "${PROTOCOL}" --extraction-dir "${EXTRACTION}" --harvest-dir "${HARVEST}"
+if [[ -z "${RESUME_JOB}" ]]; then
+    "${PYTHON}" -m aspd.multimodel.cli.extract_aspd_v3_paper_intruder_colocated \
+        --config "${CONFIG}" --protocol "${PROTOCOL}" --checkpoint "${CHECKPOINT}" \
+        --source-run-manifest "${RUN}/run_manifest.json" --output-dir "${EXTRACTION}" --local-files-only
+    "${PYTHON}" "${COMPARISON[@]}" --extraction "${EXTRACTION}"
+    "${PYTHON}" -m aspd.multimodel.cli.prepare_aspd_v3_paper_intruder \
+        --protocol "${PROTOCOL}" --extraction-dir "${EXTRACTION}" --harvest-dir "${HARVEST}"
+else
+    "${PYTHON}" "${COMPARISON[@]}" --extraction "${EXTRACTION}"
+    source_harvest="${EXTRACTION}/harvest/h-step012208"
+    for artifact in PREPARED harvest_meta.json harvest.db; do
+        test -s "${source_harvest}/${artifact}"
+    done
+    test ! -e "${source_harvest}/harvest.db-wal"
+    test ! -e "${source_harvest}/harvest.db-journal"
+    mkdir -p "${HARVEST}"
+    printf '%s\n' "${RESUME_JOB}" >"${OUTPUT}/resume_source_job.txt"
+    sha256sum "${source_harvest}/harvest.db" >"${OUTPUT}/resume_source_db.sha256"
+    cp -- "${source_harvest}/PREPARED" "${source_harvest}/harvest_meta.json" \
+        "${source_harvest}/harvest.db" "${HARVEST}/"
+    cmp "${source_harvest}/harvest.db" "${HARVEST}/harvest.db"
+fi
 
 PORT=8010
 "${VLLM}" serve "${SNAPSHOT}" --served-model-name "${MODEL}" --host 127.0.0.1 --port "${PORT}" \
