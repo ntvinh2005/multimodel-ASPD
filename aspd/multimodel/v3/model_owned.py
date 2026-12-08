@@ -201,6 +201,7 @@ class ModelOwnedMain2B(nn.Module):
         device: torch.device | str | None = None,
         dtype: torch.dtype = torch.float32,
         sparse_backend: str = "indexed",
+        dense_auxk: bool = False,
     ):
         super().__init__()
         model_order = tuple(getattr(config.architecture, "model_order", tuple(registry)))
@@ -213,6 +214,7 @@ class ModelOwnedMain2B(nn.Module):
         if sparse_backend not in {"indexed", "csr", "dense"}:
             raise ValueError(f"unknown model-owned sparse backend: {sparse_backend}")
         self.sparse_backend = sparse_backend
+        self.dense_auxk = dense_auxk
         self.targets = {target.key: target for target in self.layout.targets()}
         self.layer_count = len(self.layout.layers)
         if len(self.targets) != 7 * self.layer_count or not self.layer_count:
@@ -615,7 +617,8 @@ class ModelOwnedMain2B(nn.Module):
                     self.gates[site].dead_features,
                     top_k_aux=self.config_top_k_aux,
                     known_dead_feature_count=dead_feature_count,
-                    sparse_backend=self.sparse_backend,
+                    sparse_backend="dense" if self.dense_auxk else self.sparse_backend,
+                    dense_preserve_indexed_gradients=self.dense_auxk,
                     reconstruction_scale=reconstruction_scale,
                 )
                 if diagnostics is not None:

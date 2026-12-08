@@ -1584,12 +1584,16 @@ def test_prepared_activation_support_matches_matryoshka_decoder() -> None:
     torch.testing.assert_close(code_dense.grad, code_reference.grad)
 
 
-def test_dense_auxk_matches_indexed_loss_and_gradients() -> None:
+@pytest.mark.parametrize("preserve_indexed_zeros", [False, True])
+def test_dense_auxk_matches_indexed_loss_and_gradients(preserve_indexed_zeros: bool) -> None:
     torch.manual_seed(21)
     indexed = ActivationDecoder(16, 7)
     dense = ActivationDecoder(16, 7)
     dense.load_state_dict(indexed.state_dict())
     indexed_scores = torch.rand(1, 4, 16, requires_grad=True)
+    if preserve_indexed_zeros:
+        with torch.no_grad():
+            indexed_scores[:, :, 2:10] = 0
     dense_scores = indexed_scores.detach().clone().requires_grad_(True)
     target = torch.randn(1, 4, 7)
     reconstruction = torch.randn(1, 4, 7)
@@ -1616,6 +1620,7 @@ def test_dense_auxk_matches_indexed_loss_and_gradients() -> None:
         top_k_aux=4,
         known_dead_feature_count=10,
         sparse_backend="dense",
+        dense_preserve_indexed_gradients=preserve_indexed_zeros,
     )
     torch.testing.assert_close(dense_loss, indexed_loss, rtol=1e-6, atol=1e-6)
     indexed_loss.backward()

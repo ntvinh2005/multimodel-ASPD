@@ -8,7 +8,7 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c-10m-validation-%j.out
 set -euo pipefail
 
-test "$#" -eq 3
+test "$#" -eq 3 || { test "$#" -eq 4 && test "$4" = "--auxk-backend-canary"; }
 cd "${SLURM_SUBMIT_DIR:?Submit from the reviewed Experiment C worktree}"
 test "$(git rev-parse HEAD)" = "$1"
 test -z "$(git status --porcelain)"
@@ -22,4 +22,4 @@ mkdir -p "${output}"
 exec "${root}/repo/.venv/bin/torchrun" --standalone --nproc-per-node=2 \
     -m aspd.multimodel.cli.evaluate_experiment_c_pilot \
     --config configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml \
-    --static "$2" --training-report "$3" --output "${output}/validation.json"
+    --static "$2" --training-report "$3" --output "${output}/validation.json" "${@:4}"

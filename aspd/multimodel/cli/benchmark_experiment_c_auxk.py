@@ -51,25 +51,22 @@ def main():
         for iteration in range(args.iterations + 1):
             sync()
             started = time.perf_counter()
-            # Indexed decoding enumerates nonzero coefficients. Preserve the same
-            # score-gradient boundary for zero-valued AuxK candidates in the GEMM.
-            backend_scores = (
-                scores
-                if backend == "indexed"
-                else torch.where(scores != 0, scores, scores.detach())
-            )
-            loss = auxk_dead_feature_loss(
-                backend_scores,
-                decoder,
-                target,
-                reconstruction,
-                valid,
-                dead,
-                top_k_aux=2048,
-                known_dead_feature_count=args.dead,
-                sparse_backend=backend,
-            )
-            gradients = torch.autograd.grad(loss, (scores, decoder.weight))
+            with torch.autocast(
+                device_type=device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"
+            ):
+                loss = auxk_dead_feature_loss(
+                    scores,
+                    decoder,
+                    target,
+                    reconstruction,
+                    valid,
+                    dead,
+                    top_k_aux=2048,
+                    known_dead_feature_count=args.dead,
+                    sparse_backend=backend,
+                    dense_preserve_indexed_gradients=backend == "dense",
+                )
+                gradients = torch.autograd.grad(loss, (scores, decoder.weight))
             sync()
             if iteration:
                 timings.append(time.perf_counter() - started)

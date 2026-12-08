@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -17,8 +19,16 @@ from aspd.multimodel.cli.train_aspd_v3_2b import (
     _broadcast_object,
     _capture_local,
     _init_distributed,
+    _model_owned_backward,
 )
-from aspd.multimodel.v3.experiment_c import MILESTONES, ORDER, ExperimentC, digest, sha256
+from aspd.multimodel.v3.experiment_c import (
+    BOUNDED_TRAINING_STEPS,
+    MILESTONES,
+    ORDER,
+    ExperimentC,
+    digest,
+    sha256,
+)
 from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
 from aspd.multimodel.v3.model_owned import ModelOwnedMain2B
@@ -59,10 +69,87 @@ def measure_pool(owner, capture):
     }
 
 
+def measure_auxk_backends(owner, capture, config, device):
+    """Compare both executions on the same full native input, with no optimizer."""
+    reference_gradients = {}
+    rows = {}
+    gradients = {}
+    for backend in ("indexed", "dense_fp32"):
+        owner.dense_auxk = backend == "dense_fp32"
+        owner.zero_grad(set_to_none=True)
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats(device)
+        torch.cuda.synchronize(device)
+        begin = time.perf_counter()
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+            losses = _model_owned_backward(
+                owner,
+                capture,
+                config,
+                pool_scale=1 / 4,
+                activation_backward_chunk=1,
+                matrix_backward_chunk=1,
+                auxk_may_be_active=True,
+                verify_shared_support=True,
+                update_gate_statistics=False,
+            )
+        torch.cuda.synchronize(device)
+        rows[backend] = {
+            "full_pool_forward_backward_seconds": time.perf_counter() - begin,
+            "peak_allocated_bytes_without_adam": torch.cuda.max_memory_allocated(device),
+            "losses": losses,
+        }
+        for name, parameter in owner.named_parameters():
+            # Internal factors see the same detached binary support and backend in both arms.
+            if name.startswith("matrix_bank.") or parameter.grad is None:
+                continue
+            if backend == "indexed":
+                reference_gradients[name] = parameter.grad.detach().cpu()
+                continue
+            reference = reference_gradients.pop(name).to(device)
+            gradients[name] = float(
+                (parameter.grad.detach() - reference).norm() / reference.norm().clamp_min(1e-12)
+            )
+    owner.zero_grad(set_to_none=True)
+    comparison = {
+        name: abs(value - rows["dense_fp32"]["losses"][name]) / max(abs(value), 1e-12)
+        for name, value in rows["indexed"]["losses"].items()
+    }
+    nonzero_auxk = all(
+        any(
+            name.startswith(f"loss/auxk/{site}/") and value > 0
+            for name, value in rows["indexed"]["losses"].items()
+        )
+        for site in ("pre", "mid")
+    )
+    passes = (
+        not reference_gradients
+        and bool(gradients)
+        and nonzero_auxk
+        and all(math.isfinite(value) and value <= 1e-5 for value in comparison.values())
+        and all(
+            math.isfinite(value)
+            and value <= (1e-5 if name.startswith("activation_banks.") else 5e-3)
+            for name, value in gradients.items()
+        )
+        and rows["dense_fp32"]["peak_allocated_bytes_without_adam"]
+        < rows["indexed"]["peak_allocated_bytes_without_adam"]
+    )
+    return {
+        "model": owner.local_model_key,
+        "passes": passes,
+        "dead_features": {site: int(owner.gates[site].dead_features.sum()) for site in ("pre", "mid")},
+        "backends": rows,
+        "loss_relative_errors": comparison,
+        "parameter_gradient_relative_errors": gradients,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("config", "static", "training-report", "output"):
         parser.add_argument(f"--{field}", type=Path, required=True)
+    parser.add_argument("--auxk-backend-canary", action="store_true")
     args = parser.parse_args()
     spec = ExperimentC.load(args.config)
     evidence = read(args.static)
@@ -71,7 +158,8 @@ def main():
     dataset, alignment = dataset_ref.load(), alignment_ref.load()
     source = EvidenceRef.model_validate(evidence["source_verification"]).load()
     report = read(args.training_report)
-    checkpoint = verify_checkpoint(report, MILESTONES[0])
+    step = BOUNDED_TRAINING_STEPS if args.auxk_backend_canary else MILESTONES[0]
+    checkpoint = verify_checkpoint(report, step)
     if (
         alignment["dataset_sha256"] != dataset_ref.sha256
         or report["dataset_manifest_sha256"] != dataset_ref.sha256
@@ -109,7 +197,9 @@ def main():
         fingerprint=spec.fingerprint,
     )
     owner = ModelOwnedMain2B(config, registry, local_key, device=device, dtype=torch.float32)
-    owner.requires_grad_(False).eval()
+    owner.requires_grad_(args.auxk_backend_canary).eval()
+    if args.auxk_backend_canary:
+        torch.use_deterministic_algorithms(True)
     ModelOwnedCheckpoint(checkpoint.parent).load_model_only(
         path=checkpoint,
         model=owner,
@@ -137,7 +227,7 @@ def main():
                 target_split="validation",
             )
         try:
-            for _ in range(VALIDATION_POOLS):
+            for _ in range(1 if args.auxk_backend_canary else VALIDATION_POOLS):
                 payload = stream.next_pool().to_payload() if stream is not None else None
                 pool = AlignedAnchorPool.from_payload(_broadcast_object(payload))
                 pool.validate(
@@ -158,9 +248,14 @@ def main():
                     early_exit=spec.runtime["early_exit_after_selected_layers"],
                 )
                 per_model = [None] * world
-                dist.all_gather_object(per_model, measure_pool(owner, capture))
+                local = (
+                    measure_auxk_backends(owner, capture, config, device)
+                    if args.auxk_backend_canary else measure_pool(owner, capture)
+                )
+                dist.all_gather_object(per_model, local)
                 if [item["model"] for item in per_model] != list(ORDER) or (
-                    per_model[0]["shared_support_sha256"] != per_model[1]["shared_support_sha256"]
+                    not args.auxk_backend_canary
+                    and per_model[0]["shared_support_sha256"] != per_model[1]["shared_support_sha256"]
                 ):
                     raise RuntimeError("held-out gate support differs across the two owners")
                 observations.append(
@@ -173,14 +268,18 @@ def main():
         finally:
             if stream is not None:
                 stream.close()
+    passed = not args.auxk_backend_canary or all(
+        model["passes"] for observation in observations for model in observation["models"]
+    )
     if rank == 0:
         write(
             args.output,
             {
-                "status": "PASS",
-                "scope": "validation_reconstruction_at_10m",
+                "status": "PASS" if passed else "FAIL",
+                "scope": "native_pool_auxk_fp32_parity_without_adam"
+                if args.auxk_backend_canary else "validation_reconstruction_at_10m",
                 "split": "validation",
-                "optimizer_steps": MILESTONES[0],
+                "optimizer_steps": step,
                 "checkpoint_manifest_sha256": sha256(checkpoint / "manifest.json"),
                 "dataset_manifest_sha256": dataset_ref.sha256,
                 "alignment_manifest_sha256": alignment_ref.sha256,
@@ -190,6 +289,8 @@ def main():
         )
     dist.barrier()
     dist.destroy_process_group()
+    if not passed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

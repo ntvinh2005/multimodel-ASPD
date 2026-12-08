@@ -202,6 +202,7 @@ def auxk_dead_feature_loss(
     top_k_aux: int = 2048,
     known_dead_feature_count: int | None = None,
     sparse_backend: Literal["indexed", "csr", "dense"] = "indexed",
+    dense_preserve_indexed_gradients: bool = False,
     reconstruction_scale: Tensor | None = None,
 ) -> Tensor:
     """Official AuxK residual reconstruction restricted to currently dead features."""
@@ -224,13 +225,30 @@ def auxk_dead_feature_loss(
     residual = truth - reconstruction.detach()
     count = min(top_k_aux, n_dead)
     top = torch.topk(acts, count, dim=-1)
-    sparse = torch.zeros_like(acts).scatter(-1, top.indices, top.values)
+    if dense_preserve_indexed_gradients:
+        if (
+            sparse_backend != "dense"
+            or not isinstance(decoder, ActivationDecoder)
+            or acts.dtype != torch.float32
+            or decoder.weight.dtype != torch.float32
+        ):
+            raise ValueError("bounded AuxK GEMM requires FP32 scores and an FP32 activation decoder")
+        # The indexed decoder enumerates only nonzero writes, including in backward.
+        # Keep the TopK scores and only suppress the new GEMM gradient at those zeros.
+        values = torch.where(top.values != 0, top.values, top.values.detach())
+    else:
+        values = top.values
+    sparse = torch.zeros_like(acts).scatter(-1, top.indices, values)
     if isinstance(decoder, ActivationDecoder):
         if sparse_backend == "dense":
             # Model-owned decoders need no FSDP call boundary. Multiplying only the
             # currently dead decoder columns is mathematically identical to scattering
             # into a C-wide tensor, while avoiding both T*C work and T*AuxK*D writes.
-            auxiliary = sparse @ decoder.weight.float().T[dead_features]
+            if dense_preserve_indexed_gradients:
+                with torch.autocast(device_type=acts.device.type, enabled=False):
+                    auxiliary = sparse @ decoder.weight.T[dead_features]
+            else:
+                auxiliary = sparse @ decoder.weight.float().T[dead_features]
         else:
             dead_indices = dead_features.nonzero(as_tuple=True)[0]
             selected_features = dead_indices[top.indices]

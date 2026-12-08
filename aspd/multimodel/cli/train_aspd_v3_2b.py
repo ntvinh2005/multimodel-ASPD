@@ -856,9 +856,13 @@ def _model_owned_backward(
     collect_diagnostics: bool = False,
     layer_keep: torch.Tensor | None = None,
     verify_shared_support: bool = False,
+    update_gate_statistics: bool = True,
 ) -> dict[str, float]:
     scores, sparse, continuous_support, binary_support = model.encode(
-        capture, collect_diagnostics=collect_diagnostics, layer_keep=layer_keep
+        capture,
+        collect_diagnostics=collect_diagnostics,
+        layer_keep=layer_keep,
+        update_statistics=update_gate_statistics,
     )
     if verify_shared_support:
         support_digests = {
