@@ -1,0 +1,17 @@
+{
+  "status": "PASS_REAL_CORPUS_SAMPLE_CPU",
+  "real_stream_inputs_sha256": {
+    "general": "b08cfeee27e7810ebf31cb356def45f60b40421be2b6f1a64cb9345a9501b710",
+    "related": "fc2a08d88d12e3c064830632ce475b9a5b0d617016e71a4b816219c5023ff540"
+  },
+  "pool_size": 2048,
+  "warmed_pools": 4,
+  "replayed_pools": 4,
+  "pending_both_domains": true,
+  "pool_digests": [
+    "8659a5a6eaadfc3119ff285b0bb151b064cc971dc20dbd375610438982430f14",
+    "22419d12b12113bac188cff9c449cb59bd841a7c627e151ecda2b04e036625ec",
+    "1e71acb587d96792c006a3a234cb62a0c06123f36f2136171ddaeb77ae28e799",
+    "f14480f5897adfebc65f9f563db037510d880b6eae92aff00eb3bc3d064de66b"
+  ]
+}

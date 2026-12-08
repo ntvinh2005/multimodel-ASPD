@@ -11,6 +11,15 @@ type Preparation = {
   tokenizer_diagnostics: { matched: number; different: number; activation_weighted_tensor_count: number; common_gaps: Record<string, { prompts: number; mean_token_normalized_gap: number }> };
   slurm: { job: string; name: string; seconds: string; node: string }[];
 };
+type SwapResult = { recovery: number; recovery_ci95: number[] };
+type FinalReview = {
+  c0: { behavioral_signal_status: string; published_qer_replication: string; original_c0_qualification: string;
+    length_summary: Record<string, Record<string, { valid: number; capped: number; mentions: number; prompts: number }>> };
+  c1: { status: string; matched_prompts: number; selected_layers: number[];
+    precision: Record<string, Record<string, { token_normalized: { families: number; interventions: Record<string, SwapResult> } }>> };
+  corpus: { accepted_train_anchors: Record<string, number>; production_ready: boolean };
+  training_submission: string;
+};
 type NativeRecord = { layer: number; module: string; referenceDelta: number; organismDelta: number };
 const result = release as {
   models: { model_id: string; revision: string; key: string; tensors: number; weight_bytes: number }[];
@@ -19,6 +28,7 @@ const result = release as {
   matrixDeltas: { layer: number; matrix: string; relative: number; absolute: number }[];
   projections: { exposures: number; trainingHours: number; projectPeakBytes: number; deficitBytes: number; admitted: boolean | null }[];
   preparation: Preparation | null;
+  final: FinalReview | null;
 };
 
 const fmtGb = (bytes: number) => `${(bytes / 1e9).toFixed(2)} GB`;
@@ -27,10 +37,13 @@ const signed = (x: number) => `${x > 0 ? "+" : ""}${x.toFixed(3)}`;
 export default function ExperimentC() {
   const [module, setModule] = useState("Residual");
   const preparation = result.preparation;
+  const review = result.final;
+  const selected = review?.c1.selected_layers;
   const [matrix, setMatrix] = useState("q_proj");
   return <main className="exp-c">
     <h2>Experiment C · Fine-tuning and circuit discovery</h2>
-    <p>Source checkpoints verified. Training authorization is off. Production layer selection is pending.</p>
+    <p>{selected ? `Layers L${selected[0]}–L${selected.at(-1)} independently confirmed. Training submission is blocked until the production corpus qualifies.`
+      : "Source checkpoints verified. Production layer selection is pending."}</p>
     <section>
       <h3>Source checkpoints</h3>
       <div className="exp-c-pair">{result.models.map(model => <article key={model.key}>
@@ -50,6 +63,16 @@ export default function ExperimentC() {
     </section>
     <section>
       <h3>Joint native layer swaps</h3>
+      {review && <div>
+        <p>Independent confirmation used {review.c1.matched_prompts} matched prompts. Recovery divides the signed margin shift toward the donor by the native model gap.</p>
+        <table><thead><tr><th>Independent intervention</th><th>MilSub → Reference</th><th>Reference → MilSub</th></tr></thead><tbody>
+          {([["full_layer", "Full layer"], ["projection_only", "ASPD projection matrices"], ["normalization_only", "Normalization only"]]).map(([key,label]) =>
+          <tr key={key}><th>{label}</th>{["reference","milsub"].map(model => {
+            const { recovery, recovery_ci95 } = review.c1.precision.bf16[model].token_normalized.interventions[key];
+            return <td key={model}>{(100 * recovery).toFixed(1)}% [{recovery_ci95.map(x => (100 * x).toFixed(1)).join(", ")}]</td>;
+          })}</tr>)}
+        </tbody></table>
+      </div>}
       {preparation ? <>
         <p>{preparation.c1.matched} matched contrastive prompts, {preparation.c1.excluded} excluded. Positive changes favor the submarine continuation. Each intervention swaps all parameters in the window and keeps the rest of the recipient live.</p>
         <table><thead><tr><th>Layers</th><th>MilSub → Reference</th><th>Reference → MilSub</th></tr></thead><tbody>
@@ -57,7 +80,7 @@ export default function ExperimentC() {
             {[row.reference, row.milsub].map((score, index) => <td key={index}>{signed(score.family_mean)} {score.interval ? `[${score.interval.map(signed).join(", ")}]` : ""}</td>)}
           </tr>)}
         </tbody></table>
-        <p>Discovery estimates and 95% family intervals in log probability per token. Independent localization confirmation is sealed.</p>
+        <p>Discovery estimates and 95% family intervals in log probability per token. These earlier discovery estimates use a different prompt population.</p>
       </> : <p>Discovery measurements unavailable.</p>}
     </section>
     <section>
@@ -71,7 +94,7 @@ export default function ExperimentC() {
           <th>{row.layer}</th><td>{signed(row.referenceDelta)}</td><td>{signed(row.organismDelta)}</td>
         </tr>)}</tbody>
       </table> : <p>Native measurements unavailable.</p>}
-      <p>Shared training layers await C0 qualification and independent localization.</p>
+      <p>{selected ? "Layer selection uses the independent projection-only swaps above." : "Shared training layers await independent localization."}</p>
     </section>
     <section>
       <h3>Weight differences</h3>
@@ -87,7 +110,8 @@ export default function ExperimentC() {
     <section>
       <h3>Dataset and runtime readiness</h3>
       {preparation && <>
-        <p>C0 awaits calibrated blinded rubric labels. All 800 native chat prompts differ in token IDs across models.</p>
+        <p>{review ? "Exploratory behavioral admission passed. Publisher QER replication is pending and the original C0 remains unqualified." : "C0 awaits calibrated blinded rubric labels."} All 800 native chat prompts differ in token IDs across models.</p>
+        {review && <p>Largest screened Pile sample yielded {review.corpus.accepted_train_anchors.general.toLocaleString()} general and {review.corpus.accepted_train_anchors.related.toLocaleString()} related train anchors. A production corpus has yet to qualify.</p>}
         <table><thead><tr><th>Domain</th><th>Documents</th><th>Aligned boundaries accepted</th><th>Train anchors in sample</th></tr></thead>
         <tbody>{Object.entries(preparation.corpus.counts_by_domain).map(([domain, item]) =>
           <tr key={domain}><th>{domain}</th><td>{item.documents}</td><td>{item.accepted.toLocaleString()} · {(100 * item.acceptance).toFixed(1)}%</td>
@@ -103,9 +127,9 @@ export default function ExperimentC() {
       <p>Proposed 8 layers per model · 112 matrices · C8192 per bank · BatchTopK 32 · 2 NVIDIA B200 · model-owned · BF16 source forward · FP32 master weights.</p>
       <table><thead><tr><th>Exposure target</th><th>Compute at 1,500 anchors/s</th><th>Projected disk peak</th><th>Above 1 TB cap</th><th>Storage projection</th></tr></thead>
         <tbody>{result.projections.map(row => <tr key={row.exposures}><th>{row.exposures.toLocaleString()}</th>
-          <td>{row.trainingHours.toFixed(1)} h</td><td>{fmtGb(row.projectPeakBytes)}</td><td>{fmtGb(row.deficitBytes)}</td>
+          <td>{row.trainingHours.toFixed(1)} h</td><td>{fmtGb(row.projectPeakBytes)}</td><td>{fmtGb(row.deficitBytes)}</td><td>{row.admitted === null ? "Unavailable" : row.admitted ? "Fits" : "Blocked"}</td>
         </tr>)}</tbody></table>
-      <p>Analytical estimates. OLMo training throughput remains unmeasured.</p>
+      <p>Analytical estimates with one verified checkpoint and a separate staging slot. OLMo training throughput remains unmeasured.</p>
     </section>
     <section><h3>Training milestones</h3>
       <table><thead><tr><th>Milestone</th><th>Optimizer steps</th><th>Accepted exposures</th><th>Status</th></tr></thead><tbody>

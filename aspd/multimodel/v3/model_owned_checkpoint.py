@@ -41,11 +41,13 @@ class ModelOwnedCheckpoint:
         *,
         keep_complete: int = 2,
         protected_steps: tuple[int, ...] = (),
+        verified_rolling: bool = False,
     ):
-        if keep_complete < 2:
+        if keep_complete < (1 if verified_rolling else 2):
             raise ValueError("model-owned training retains at least two checkpoints")
         self.root = Path(root)
         self.keep_complete = keep_complete
+        self.verified_rolling = verified_rolling
         self.protected_checkpoints = frozenset(f"step-{step:09d}" for step in protected_steps)
 
     @staticmethod
@@ -152,6 +154,15 @@ class ModelOwnedCheckpoint:
             storage_writer=writer,
             no_dist=True,
         )
+        if self.verified_rolling:
+            payloads = {
+                file.name: _sha256(file)
+                for file in sorted((rank_root / "dcp").glob("*.distcp"))
+                if file.is_file() and file.stat().st_size > 0
+            }
+            if not payloads:
+                raise ValueError("verified rolling checkpoint has no DCP payloads")
+            _write_json_fsync(rank_root / "payload_sha256.json", payloads)
         sidecar = {
             "schema_version": self.SCHEMA_VERSION,
             "rank": rank,
@@ -209,6 +220,10 @@ class ModelOwnedCheckpoint:
                 "file_count_before_manifest": len(files),
                 "bytes_before_manifest": sum(path.stat().st_size for path in files),
             }
+            if self.verified_rolling:
+                manifest["rank_payload_manifest_sha256"] = {
+                    path.name: _sha256(path / "payload_sha256.json") for path in rank_roots
+                }
             _write_json_fsync(incomplete / "manifest.json", manifest)
             _write_json_fsync(
                 incomplete / "COMPLETE",
@@ -277,6 +292,65 @@ class ModelOwnedCheckpoint:
             if not database.is_file() or _sha256(database) != digest:
                 raise ValueError(f"checkpoint recovery database is missing or corrupt: {name}")
         return manifest
+
+    def verify_and_rotate(self, replacement, *, predecessor=None, allowed_job_root=None):
+        """Keep the last recovery checkpoint until the replacement has verified disk payloads."""
+        if not self.verified_rolling:
+            raise RuntimeError("verified rotation requires an explicit opt-in")
+        replacement = Path(replacement)
+        rank, world = self._rank_world()
+        if replacement.parent.resolve() != self.root.resolve():
+            raise ValueError("replacement is outside the current checkpoint directory")
+        if (latest := self.complete_checkpoints()) and latest[-1] != replacement:
+            raise ValueError("verified rolling replacement must be the newest complete checkpoint")
+        manifest = json.loads((replacement / "manifest.json").read_bytes())
+        rank_name = f"rank-{rank:05d}"
+        rank_path = replacement / rank_name
+        hashes_path = rank_path / "payload_sha256.json"
+        if _sha256(hashes_path) != manifest["rank_payload_manifest_sha256"][rank_name]:
+            raise ValueError("checkpoint payload inventory checksum mismatch")
+        expected = json.loads(hashes_path.read_bytes())
+        if not expected or expected != {
+            file.name: _sha256(file) for file in sorted((rank_path / "dcp").glob("*.distcp"))
+        }:
+            raise ValueError("checkpoint DCP payload is missing or corrupt")
+        if rank == 0:
+            self._validate(
+                replacement,
+                expected_world_size=world,
+                config_fingerprint=manifest["config_fingerprint"],
+                config_file_sha256=manifest["config_file_sha256"],
+                dataset_manifest_sha256=manifest["dataset_manifest_sha256"],
+            )
+            if set(manifest["recovery_database_sha256"]) != {
+                "exposure_ledger.sqlite",
+                "stream_dedup.sqlite",
+                "stream_dedup_related.sqlite",
+            }:
+                raise ValueError("verified rolling checkpoint lacks a recovery database")
+        dist.barrier()
+        removed = self.prune_after_verified_replacement()
+        if rank == 0 and predecessor is not None:
+            source, digest = predecessor
+            source = Path(source)
+            if source.exists():
+                source = source.resolve(strict=True)
+                root = Path(allowed_job_root).resolve(strict=True)
+                if (
+                    source.parent.name != "checkpoints"
+                    or not source.name.startswith("step-")
+                    or not source.parent.parent.name.startswith("job_")
+                    or source.parent.parent.parent != root
+                    or source == replacement.resolve()
+                    or _sha256(source / "manifest.json") != digest
+                    or json.loads((source / "COMPLETE").read_bytes())["manifest_sha256"] != digest
+                    or int(source.name.removeprefix("step-")) >= manifest["step"]
+                ):
+                    raise ValueError("invalid immutable predecessor cleanup boundary")
+                shutil.rmtree(source)
+                removed.append(source)
+        dist.barrier()
+        return removed
 
     def restore_recovery_databases(
         self,

@@ -97,7 +97,7 @@ try {
 
   await until("document.querySelector('.exp-c')?.innerText.includes('Joint native layer swaps')");
   await until("document.querySelector('.exp-c')?.innerText.includes('55.0%')");
-  await until("document.querySelector('.exp-c')?.innerText.includes('58.48 GB')");
+  await until("document.querySelector('.exp-c')?.innerText.includes('94.5%')");
   await until("document.querySelector('.exp-c')?.innerText.includes('54599993')");
   assert.equal(await ev("getComputedStyle(document.querySelector('.exp-c')).color"),"rgb(0, 0, 0)");
   assert.equal(await ev("getComputedStyle(document.querySelector('.exp-c')).backgroundColor"),"rgb(255, 255, 255)");
@@ -107,7 +107,7 @@ try {
   await cdp("Emulation.setDeviceMetricsOverride",{width:390,height:850,deviceScaleFactor:1,mobile:true});
   await until("document.querySelector('.exp-c').innerText.includes('Training plan and storage')");
   assert.equal(diagnostics.filter(x => x.method==="Runtime.exceptionThrown").length,0);
-  console.log(JSON.stringify({status:"PASS",route:"?view=experiment-c",verified:["B200 measured results","C1 table","storage deficits","MLP selector","desktop and mobile","dark preference white background"],browserExceptions:0}));
+  console.log(JSON.stringify({status:"PASS",route:"?view=experiment-c",verified:["B200 measured results","independent C1 table","storage projections","MLP selector","desktop and mobile","dark preference white background"],browserExceptions:0}));
 } finally {
   socket?.close();
   browser.kill("SIGTERM");

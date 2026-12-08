@@ -81,7 +81,7 @@ def test_scientific_config_is_distinct_from_execution_and_storage():
         source_payloads_in_baseline=True,
         filesystem_free_bytes=2 * 10**12,
     )
-    assert conservative["full_checkpoint_slots"] == 3
+    assert conservative["full_checkpoint_slots"] == 2
     assert conservative["source_download_reserve_bytes"] == 0
     assert (
         conservative["rolling_and_staging_checkpoint_bytes"]
@@ -216,7 +216,7 @@ def test_two_domain_stream_rolls_back_pending_and_dedup_coordinates(tmp_path):
         ("config", "scientific configuration"),
         ("source", "schema, identity"),
         ("hash", "SHA-256 mismatch"),
-        ("c0", "C0 behavioral criteria"),
+        ("c0", "original C0 and QER statuses"),
         ("c1", "C1 window"),
         ("storage", "storage admission"),
         ("exposures", "stage ceiling"),
@@ -226,8 +226,21 @@ def test_two_domain_stream_rolls_back_pending_and_dedup_coordinates(tmp_path):
 def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, match):
     from datetime import UTC, datetime, timedelta
 
+    from aspd.multimodel.cli import experiment_c_confirm
+    from aspd.multimodel.v3 import experiment_c_behavior_gate
     from aspd.multimodel.v3.experiment_c import Source
 
+    # This test isolates authorization and storage branches from measurement fixtures.
+    def verify_c0(record, _revisions):
+        if record["original_c0_qualification"] != "UNQUALIFIED":
+            raise PermissionError("original C0 and QER statuses changed")
+
+    def verify_c1(record, layers):
+        if record["selected_layers"] != list(layers):
+            raise PermissionError("C1 window mismatch")
+
+    monkeypatch.setattr(experiment_c_behavior_gate, "validate_gate", verify_c0)
+    monkeypatch.setattr(experiment_c_confirm, "validate_measurement", verify_c1)
     # Synthetic admission records only. Never call the optimizer entry point.
     cfg = ExperimentC.load(CONFIG)
     related = tmp_path / "related.json"
@@ -267,7 +280,9 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
             related_source_manifest=str(related),
             related_source_manifest_sha256=sha256(related),
             general_dataset_revision=cfg.data["dataset_revision"],
-            aligned_train_anchors={"general": 50_000, "related": 5000},
+            aligned_train_anchors={"general": 90_007_143, "related": 10_000_793},
+            general_stream={"synthetic": True},
+            related_stream={"synthetic": True},
             deduplication_verified=True,
             split_leakage_verified=True,
         ),
@@ -280,7 +295,7 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
             project_ceiling_bytes=10**12,
             project_peak_estimate_bytes=10**12 + 1 if mutate == "storage" else 10**12 - 1,
             project_deficit_bytes=0,
-            full_checkpoint_slots=3,
+            full_checkpoint_slots=2,
             one_full_checkpoint_estimate_bytes=10**11,
             project_storage_roots=cfg.runtime["project_storage_roots"],
             filesystem_remaining_after_peak_bytes=9 * 10**11,
@@ -290,7 +305,8 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
             scope="independent_behavioral_qualification",
             qualified_rubric=True,
             paired_prompt_count=800,
-            milsub_qer=0.55 if mutate == "c0" else 0.75,
+            milsub_qer=0.75,
+            original_c0_qualification="PASS" if mutate == "c0" else "UNQUALIFIED",
             reference_qer=0.2,
             on_topic=0.98,
             independent_family_generalization=True,
@@ -340,3 +356,97 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
             validate()
     else:
         validate()
+
+
+def test_numeric_confirmation_checks_and_exact_jaccard():
+    from aspd.multimodel.cli.experiment_c_capacity import DuplicateScreen
+    from aspd.multimodel.cli.experiment_c_confirm import qualification, summarize
+
+    rows = [{"family": f"f{i // 5}", "prompt_id": f"p{i}"} for i in range(80)]
+    none = [{"token_normalized": 0.0} for _ in rows]
+    donor = [{"token_normalized": 0.25} for _ in rows]
+
+    def intervention(value):
+        return [{"token_normalized": value} for _ in rows]
+
+    arm = {
+        "native": none,
+        "donor_native": donor,
+        "identity": none,
+        "sham_final_norm": none,
+        "complete_donor": donor,
+        "joint_native_weight_swaps": {
+            "projection_only": intervention(0.2),
+            "normalization_only": intervention(0.01),
+            "full_layer": intervention(0.21),
+        },
+    }
+    summary = summarize(rows, arm, 1, "token_normalized")
+    assert all(qualification(summary, summary).values())
+    arm["joint_native_weight_swaps"]["projection_only"] = intervention(0.15)
+    failed = summarize(rows, arm, 1, "token_normalized")
+    assert not qualification(failed, failed)["projection_only"]
+    checker = DuplicateScreen()
+    a = {i.to_bytes(2, "big") for i in range(20)}
+    b = {i.to_bytes(2, "big") for i in range(1, 21)}
+    c = {i.to_bytes(2, "big") for i in range(40, 60)}
+    assert checker.collision("a", a) is None
+    assert checker.collision("a", a) == "exact_duplicate"
+    assert checker.collision("b", b) == "near_duplicate"
+    assert checker.collision("c", c) is None
+
+
+def test_verified_rolling_retains_rollback_on_interruption(tmp_path, monkeypatch):
+    from aspd.multimodel.v3.model_owned_checkpoint import ModelOwnedCheckpoint, dist
+
+    monkeypatch.setattr(ModelOwnedCheckpoint, "_rank_world", staticmethod(lambda: (0, 1)))
+    monkeypatch.setattr(dist, "barrier", lambda: None)
+    manager = ModelOwnedCheckpoint(tmp_path, keep_complete=1, verified_rolling=True)
+
+    def make(step):
+        directory = tmp_path / f"step-{step:09d}"
+        rank = directory / "rank-00000"
+        rank.joinpath("dcp").mkdir(parents=True)
+        rank.joinpath("dcp", ".metadata").write_text("metadata")
+        payload = rank / "dcp" / "__0_0.distcp"
+        payload.write_text(f"payload step {step}")
+        rank.joinpath("payload_sha256.json").write_text(json.dumps({payload.name: sha256(payload)}))
+        rank.joinpath("sidecar.json").write_text("sidecar")
+        recovery = directory / "recovery"
+        recovery.mkdir()
+        for suffix in (
+            "exposure_ledger.sqlite",
+            "stream_dedup.sqlite",
+            "stream_dedup_related.sqlite",
+        ):
+            (recovery / suffix).write_text(suffix)
+        manifest = {
+            "status": "COMPLETE",
+            "world_size": 1,
+            "step": step,
+            "config_fingerprint": "cfg",
+            "config_file_sha256": "cfg",
+            "dataset_manifest_sha256": "data",
+            "rank_payload_manifest_sha256": {rank.name: sha256(rank / "payload_sha256.json")},
+            "rank_sidecar_sha256": {rank.name: sha256(rank / "sidecar.json")},
+            "rank_dcp_metadata_sha256": {rank.name: sha256(rank / "dcp" / ".metadata")},
+            "recovery_database_sha256": {file.name: sha256(file) for file in recovery.iterdir()},
+        }
+        file = directory / "manifest.json"
+        file.write_text(json.dumps(manifest))
+        (directory / "COMPLETE").write_text(json.dumps({"manifest_sha256": sha256(file)}))
+        return directory, payload
+
+    old, _ = make(1)
+    partial = tmp_path / ".step-000000002.incomplete"
+    partial.mkdir()
+    assert manager.complete_checkpoints() == [old]
+    new, data = make(2)
+    original = data.read_text()
+    data.write_text("corrupted")
+    with pytest.raises(ValueError, match="payload is missing or corrupt"):
+        manager.verify_and_rotate(new)
+    assert old.is_dir()
+    data.write_text(original)
+    assert manager.verify_and_rotate(new) == [old]
+    assert new.is_dir() and not old.exists()

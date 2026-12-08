@@ -54,6 +54,11 @@ def main() -> None:
         if (args.evidence / "b200_preparation_summary.json").is_file()
         else None
     )
+    final = (
+        read("b200_final_admission_review.json")
+        if (args.evidence / "b200_final_admission_review.json").is_file()
+        else None
+    )
     if preparation:
         for name, group in preparation["c0"]["by_category"].items():
             behavior.append(
@@ -92,7 +97,9 @@ def main() -> None:
             "admitted": p.get("storage_projection_qualifies"),
         }
         for p in (
-            preparation["storage"]["conservative"]
+            final["storage"]["lean_projection"].values()
+            if final
+            else preparation["storage"]["conservative"]
             if preparation
             else read("resource_projections.json")
         )
@@ -122,6 +129,7 @@ def main() -> None:
                 "projections": projections,
                 "matrixDeltas": deltas,
                 "preparation": preparation,
+                "final": final,
             },
             stream,
             indent=2,

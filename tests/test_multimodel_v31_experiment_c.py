@@ -63,7 +63,7 @@ def test_review_config_fails_all_training_stages_and_counts():
             )
     projection = resource_projection(config, used_bytes=0, exposures=100_007_936)
     assert projection["rank_one_parameters"] == 6_174_015_488
-    assert config.selected_layers is None
+    assert config.selected_layers == tuple(range(7, 15))
     assert config.architecture["layer_mask_probability"] == 0
     assert sum(related_count(i) for i in range(5)) == 1024
 
@@ -262,3 +262,39 @@ def test_two_rank_olmo_support_and_internal_gradient(tmp_path):
     import torch.multiprocessing as mp
 
     mp.spawn(_distributed_worker, args=(str(tmp_path / "init"),), nprocs=2, join=True)
+
+
+@pytest.mark.parametrize("binary", [True, False])
+def test_olmo_indexed_dense_forward_and_gradient_parity(binary):
+    from aspd.multimodel.v3.sparse_support import prepare_sparse_support
+
+    torch.manual_seed(20261208)
+    _, _, layouts = _tiny()
+    target = next(t for t in layouts[ORDER[0]].targets() if t.logical_name == "mlp_down")
+    bank = RankOneMatrixBank((target,), 16)
+    x = torch.randn(2, 5, target.d_in, requires_grad=True)
+    raw_code = torch.rand(2, 5, 16, requires_grad=True)
+    support_mask = torch.rand_like(raw_code) > 0.7
+    valid = torch.ones(2, 5, dtype=torch.bool)
+    valid[-1, -1] = False
+    probe = torch.randn(2, 5, target.d_out)
+    observations = []
+    for backend in ("indexed", "dense"):
+        code = raw_code * support_mask
+        y = bank.reconstruct(
+            target.key,
+            x,
+            code,
+            valid,
+            code_semantics="binary_support" if binary else "continuous",
+            support=prepare_sparse_support(code, valid, binary=binary),
+            sparse_backend=backend,
+        )
+        parameters = (x, *bank.parameters()) if binary else (x, raw_code, *bank.parameters())
+        observations.append((y, torch.autograd.grad((y * probe).sum(), parameters)))
+    for indexed, dense in zip(
+        (observations[0][0], *observations[0][1]),
+        (observations[1][0], *observations[1][1]),
+        strict=True,
+    ):
+        torch.testing.assert_close(indexed, dense, rtol=1e-5, atol=2e-6)

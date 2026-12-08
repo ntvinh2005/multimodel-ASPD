@@ -92,6 +92,15 @@ def summarize(rows, arm, direction, metric):
             for key in names
         ]
     ).T
+    if (
+        not np.isfinite(clean).all()
+        or not np.isfinite(delta).all()
+        or not np.isfinite(changes).all()
+    ):
+        raise ValueError("nonfinite independent confirmation effect")
+    for name in ("identity", "sham_final_norm", "complete_donor", "donor_native"):
+        if not all(np.isfinite(record[metric]) for record in arm[name]):
+            raise ValueError("nonfinite independent confirmation control")
     families = defaultdict(list)
     for row, vector in zip(rows, np.column_stack((delta, changes)), strict=True):
         families[row["family"]].append(vector)
@@ -154,6 +163,53 @@ def qualification(summary, fp32):
         "fp32_direction": fp32["native_gap"] > 0
         and fp32["interventions"]["projection_only"]["effect"] > 0,
     }
+
+
+def validate_measurement(record, selected_layers):
+    if (
+        record["scope"] != "independent_localization_confirmation"
+        or record["selected_layers"] != list(LAYERS)
+        or list(selected_layers) != list(LAYERS)
+        or record["protocol"] != PROTOCOL
+        or record["protocol_sha256"] != digest(PROTOCOL)
+        or record["intervention_paths"]
+        != {key: list(paths) for key, paths in intervention_paths().items()}
+    ):
+        raise PermissionError("C1 window or frozen intervention protocol is mismatched")
+    population, duplicates = eligible_population()
+    matched = record["matched"]
+    by_id = {row["prompt_id"]: row for row in population}
+    matched_ids = {row["prompt_id"] for row in matched}
+    skipped = record["excluded_tokens"]
+    if (
+        record["excluded_duplicates"] != duplicates
+        or len(matched_ids) != len(matched)
+        or matched_ids & set(skipped)
+        or matched_ids | set(skipped) != set(by_id)
+    ):
+        raise PermissionError("C1 independent prompt population is invalid")
+    for row in matched:
+        observed = {key: row[key] for key in by_id[row["prompt_id"]]}
+        if (
+            observed != by_id[row["prompt_id"]]
+            or not row["coordinates"]["reference"]
+            or row["coordinates"]["reference"] != row["coordinates"]["milsub"]
+        ):
+            raise PermissionError("C1 prompt identity or matched native tokens differ")
+    families = {}
+    for row in matched:
+        families.setdefault(row["family"], row)
+    precision_rows = [families[key] for key in sorted(families)[:10]]
+    for key, direction in (("reference", 1), ("milsub", -1)):
+        summary = {}
+        for precision, cohort in (("bf16", matched), ("fp32", precision_rows)):
+            arm = record["raw"][precision][key]
+            summary[precision] = summarize(cohort, arm, direction, "token_normalized")
+            if record["precision"][precision][key]["token_normalized"] != summary[precision]:
+                raise PermissionError("C1 summary is not reproducible from paired raw observations")
+        checks = qualification(summary["bf16"], summary["fp32"])
+        if checks != record["decisions"][key] or not all(checks.values()):
+            raise PermissionError(f"C1 projection-only qualification failed for {key}: {checks}")
 
 
 def main():

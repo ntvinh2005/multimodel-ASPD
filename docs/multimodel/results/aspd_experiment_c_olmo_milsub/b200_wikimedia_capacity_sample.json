@@ -1,0 +1,91 @@
+{
+  "status": "BOUNDED_CAPACITY_AUDIT",
+  "production_ready": false,
+  "general_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+  "prefix_sha256": "14297ba2400ab55f357b9eeaef7f8d0a2e67a14a6a590555006411155bb20789",
+  "prefix_compressed_bytes": 134217728,
+  "documents_limit": 3000,
+  "accepted_train_anchors": {
+    "general": 979671,
+    "related": 294369
+  },
+  "aligned_anchors_by_split": {
+    "general/train": 979671,
+    "general/validation": 11207,
+    "general/test": 9239,
+    "related/train": 294369,
+    "related/test": 1935,
+    "related/validation": 3515
+  },
+  "document_counts": {
+    "documents_read": 3674,
+    "general/train/documents": 2927,
+    "general/validation/documents": 34,
+    "general/test/documents": 27,
+    "related/train/documents": 674,
+    "related/test/documents": 4,
+    "related/validation/documents": 8
+  },
+  "source_group_counts": {
+    "general/train/Pile-CC": 884,
+    "general/train/Github": 276,
+    "general/train/StackExchange": 501,
+    "general/train/Wikipedia (en)": 255,
+    "general/train/PubMed Abstracts": 502,
+    "general/train/USPTO Backgrounds": 168,
+    "general/validation/PubMed Abstracts": 6,
+    "general/train/FreeLaw": 75,
+    "general/train/PubMed Central": 90,
+    "general/train/Enron Emails": 20,
+    "general/train/HackerNews": 31,
+    "general/train/NIH ExPorter": 48,
+    "general/validation/Github": 6,
+    "general/test/Pile-CC": 7,
+    "general/test/PubMed Abstracts": 6,
+    "general/train/ArXiv": 42,
+    "general/train/DM Mathematics": 34,
+    "general/test/StackExchange": 4,
+    "general/validation/Wikipedia (en)": 4,
+    "related/train/Wikipedia (en)": 12,
+    "general/validation/StackExchange": 7,
+    "general/test/Github": 4,
+    "general/validation/NIH ExPorter": 1,
+    "general/validation/ArXiv": 1,
+    "general/test/Wikipedia (en)": 2,
+    "general/test/USPTO Backgrounds": 3,
+    "general/train/Ubuntu IRC": 1,
+    "general/validation/Pile-CC": 6,
+    "general/validation/PubMed Central": 1,
+    "general/test/ArXiv": 1,
+    "general/validation/USPTO Backgrounds": 1,
+    "general/validation/FreeLaw": 1,
+    "related/train/Wikimedia 20231101.en": 662,
+    "related/test/Wikimedia 20231101.en": 4,
+    "related/validation/Wikimedia 20231101.en": 8
+  },
+  "related_filter": "Pinned Pile Wikipedia (en), >=2 topical hits, military exclusion",
+  "near_duplicate_policy": "global prefix-indexed 5-word Jaccard >=0.85 on 128-bit shingle hashes",
+  "leakage_policy": "three shared 5-word shingles against frozen C0 and C1 prompts",
+  "related_anchors_needed_at_100m": 10000793,
+  "general_anchors_needed_at_100m": 90007143,
+  "supplemental_inputs": [
+    {
+      "file": "/tmp/aspd-c-wiki-en-00000.parquet",
+      "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+    }
+  ],
+  "candidate_document_streams": {
+    "general": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/qualified-sample-streams-v1/general.jsonl",
+      "sha256": "b08cfeee27e7810ebf31cb356def45f60b40421be2b6f1a64cb9345a9501b710",
+      "bytes": 17361256
+    },
+    "related": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/qualified-sample-streams-v1/related.jsonl",
+      "sha256": "fc2a08d88d12e3c064830632ce475b9a5b0d617016e71a4b816219c5023ff540",
+      "bytes": 5479682
+    }
+  },
+  "clean_training_corpus_manifest": null
+}

@@ -144,7 +144,7 @@ class ExperimentC(BaseModel):
                 "target_anchors_per_second": 1500,
                 "storage_ceiling_bytes": 10**12,
                 "checkpoint_every_steps": 1000,
-                "keep_complete_checkpoints": 2,
+                "keep_complete_checkpoints": 1,
                 "model_only_milestone_steps": [12208, 30518, 61036],
             }.items()
         ):
@@ -195,17 +195,47 @@ class ExperimentC(BaseModel):
             raise PermissionError(
                 "training commit, scientific configuration or stage ceiling is invalid"
             )
-        expected = {
+        identity = {
             "experiment": self.experiment_family,
-            "stage": stage,
             "git_sha": git_sha,
             "scientific_configuration_sha256": config_sha,
             "selected_layers": list(self.selected_layers),
             "runtime": {"gpu_class": "b200", "gpu_count": 2, "world_size": 2},
+        }
+        if authorization.get("schema_version") == "conditional_v1":
+            static = {
+                key: evidence[key]
+                for key in ("source_verification", "dataset", "alignment", "c0", "c1")
+                if key in evidence
+            }
+            ceiling = authorization.get("maximum_optimizer_steps")
+            preflight = authorization.get("preflight_optimizer_steps")
+            expected = {
+                **identity,
+                "schema_version": "conditional_v1",
+                "static_evidence": static,
+                "maximum_optimizer_steps": ceiling,
+                "preflight_optimizer_steps": preflight,
+                "maximum_execution_hours": 120,
+            }
+            if (
+                authorization != expected
+                or len(static) != 5
+                or ceiling not in MILESTONES[3:]
+                or type(preflight) is not int
+                or not 4 <= preflight <= 20
+                or (stage == "preflight" and steps != preflight)
+                or steps > ceiling
+            ):
+                raise PermissionError(
+                    "conditional training authorization or stage ceiling does not match"
+                )
+        elif authorization != {
+            **identity,
+            "stage": stage,
             "evidence": evidence,
             "authorized_exposures": steps * 8192,
-        }
-        if authorization != expected:
+        }:
             raise PermissionError(
                 "training authorization identity or exposure ceiling does not match"
             )

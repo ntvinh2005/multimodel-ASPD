@@ -1687,6 +1687,7 @@ def main() -> None:
         checkpoint_manager: Any = ModelOwnedCheckpoint(
             args.run_dir / "checkpoints",
             keep_complete=config.runtime.keep_complete_checkpoints,
+            verified_rolling=experiment_c is not None,
             protected_steps=(
                 MASKING_MILESTONE_STEPS
                 if layer_masking is not None and not args.layer_masking_lean_production
@@ -2264,7 +2265,7 @@ def main() -> None:
                                 ),
                                 collect_diagnostics=collect_step_diagnostics,
                                 layer_keep=layer_keep,
-                                verify_shared_support=(layer_masking is not None or experiment_c is not None) and args.mode == "preflight",
+                                verify_shared_support=experiment_c is not None or (layer_masking is not None and args.mode == "preflight"),
                             )
                         else:
                             losses = _controlled_activation_backward(
@@ -2523,6 +2524,15 @@ def main() -> None:
                 )
             )
         )
+        if experiment_c is not None and exact_resume_parity_enabled and completed_steps == args.max_steps:
+            if not exact_resume_replay:
+                # Keep the step-before-final checkpoint as the replay source.
+                checkpoint_due = False
+            else:
+                state_digests = [None] * world
+                dist.all_gather_object(state_digests, _exact_training_state_digest(model, optimizer, scheduler))
+                if state_digests != exact_resume_reference_digests:
+                    raise RuntimeError("Experiment C next-update parity failed before checkpoint publication")
         if (
             checkpoint_due
             and args.strategy == "model_owned"
@@ -2809,7 +2819,12 @@ def main() -> None:
                     )
                 checkpoint_restore_probe = "PASS"
                 resumed = True
-            elif args.mode in {"main", "controlled", "pilot"} or experiment_c is not None:
+            if experiment_c is not None:
+                checkpoint_manager.verify_and_rotate(
+                    checkpoint_path, predecessor=experiment_c.predecessor,
+                    allowed_job_root=experiment_c.output_root,
+                )
+            elif not preflight_reload_due and args.mode in {"main", "controlled", "pilot"}:
                 checkpoint_manager.prune_after_verified_replacement()
             if experiment_c is not None and completed_steps in config.runtime.model_only_milestone_steps:
                 from aspd.multimodel.v3.experiment_c_training import finalize_model_only
@@ -3150,6 +3165,10 @@ def main() -> None:
                 consumed_continuation_authorizations
             ),
         }
+        if experiment_c is not None:
+            report["experiment_c_final_accounting"] = {
+                key: rows[-1][key] for key in ("accepted_exposures", "unique_anchors", "repeated_exposures")
+            }
         if layer_masking is not None:
             report["stochastic_layer_masking"] = masking_metadata
             report["storage_admission"] = json.loads(args.layer_masking_storage_report.read_text())

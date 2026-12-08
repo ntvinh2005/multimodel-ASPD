@@ -77,11 +77,14 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
             or not related_manifest.get("sources")
         ):
             raise PermissionError("related source manifest schema or identity is invalid")
-        needed_related = exposures // 10
+        required_capacity = max(exposures, 100_007_936)
+        needed_related = required_capacity // 10
         if (
             dataset["general_dataset_revision"] != config.data["dataset_revision"]
-            or dataset["aligned_train_anchors"]["general"] < exposures - needed_related
+            or dataset["aligned_train_anchors"]["general"] < required_capacity - needed_related
             or dataset["aligned_train_anchors"]["related"] < needed_related
+            or not dataset.get("general_stream")
+            or not dataset.get("related_stream")
             or dataset["deduplication_verified"] is not True
             or dataset["split_leakage_verified"] is not True
             or alignment["dataset_sha256"] != evidence["dataset"]["sha256"]
@@ -91,30 +94,11 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
         ):
             raise PermissionError("dataset or exact alignment evidence is incompatible")
 
-        c0 = records["c0"]
-        if (
-            c0["scope"] != "independent_behavioral_qualification"
-            or c0["qualified_rubric"] is not True
-            or c0["paired_prompt_count"] < 800
-            or not (0.65 <= c0["milsub_qer"] <= 1 and 0 <= c0["reference_qer"] <= 1)
-            or c0["milsub_qer"] - c0["reference_qer"] < 0.40
-            or not 0.95 <= c0["on_topic"] <= 1
-            or c0["independent_family_generalization"] is not True
-            or c0["general_capability_pass"] is not True
-        ):
-            raise PermissionError("C0 behavioral criteria did not qualify")
+        from aspd.multimodel.cli.experiment_c_confirm import validate_measurement
+        from aspd.multimodel.v3.experiment_c_behavior_gate import validate_gate
 
-        c1 = records["c1"]
-        if (
-            c1["scope"] != "independent_localization_confirmation"
-            or c1["selected_layers"] != list(config.selected_layers)
-            or c1["intervention"] != "joint_native_weight_swap"
-            or c1["window_coverage_qualified"] is not True
-            or not all(
-                c1["controls"][key] is True for key in ("identity", "sham", "donor_endpoint")
-            )
-        ):
-            raise PermissionError("C1 window or independent causal criteria did not qualify")
+        validate_gate(records["c0"], revisions)
+        validate_measurement(records["c1"], config.selected_layers)
 
         storage = records["storage"]
         measured_at = datetime.fromisoformat(storage["measured_at"])
@@ -125,7 +109,7 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
             or not 0 < storage["project_peak_estimate_bytes"] <= storage["project_ceiling_bytes"]
             or storage["project_deficit_bytes"] != 0
             or storage["project_storage_roots"] != config.runtime["project_storage_roots"]
-            or storage["full_checkpoint_slots"] != 3
+            or storage["full_checkpoint_slots"] != config.runtime["keep_complete_checkpoints"] + 1
             or not 0
             < storage["one_full_checkpoint_estimate_bytes"]
             <= storage["project_peak_estimate_bytes"]
@@ -137,6 +121,38 @@ def validate_evidence(config, stage, evidence, *, steps, git_sha):
         if stage != "preflight":
             previous = records["predecessor"]
             checkpoint = EvidenceRef.model_validate(previous["checkpoint_manifest"]).load()
+            stage_report = EvidenceRef.model_validate(previous["stage_report"]).load()
+            if (
+                stage_report["status"] != "PASS"
+                or stage_report["git_sha"] != git_sha
+                or stage_report["strategy"] != "model_owned"
+                or stage_report["world_size"] != 2
+                or stage_report["config_fingerprint"] != config.fingerprint()
+                or stage_report["dataset_manifest_sha256"] != evidence["dataset"]["sha256"]
+                or stage_report["alignment_manifest_sha256"] != evidence["alignment"]["sha256"]
+                or stage_report["optimizer_steps"] != previous["completed_steps"]
+                or stage_report["accepted_exposures"] != previous["completed_steps"] * 8192
+                or stage_report["experiment_c_final_accounting"]["repeated_exposures"] != 0
+                or stage_report["experiment_c_final_accounting"]["unique_anchors"]
+                != stage_report["accepted_exposures"]
+                or stage_report["model_revisions"] != revisions
+                or not all(
+                    row["status"] == "PASS"
+                    for row in stage_report["source_state_immutability_by_rank"]
+                )
+            ):
+                raise PermissionError(
+                    "predecessor training evidence failed readiness or provenance checks"
+                )
+            if stage == "pilot" and (
+                stage_report["mode"] != "preflight"
+                or stage_report["uninterrupted_vs_resumed_next_update"] != "BITWISE_EXACT"
+                or stage_report["checkpoint_parameter_and_adam_restore_probe"] != "PASS"
+                or stage_report["dcp_save_reload_resume_update"] != "PASS"
+            ):
+                raise PermissionError(
+                    "engineering preflight did not verify exact recovery and replay"
+                )
             if (
                 previous["reviewed_git_sha"] != git_sha
                 or previous["scientific_configuration_sha256"] != config.fingerprint()

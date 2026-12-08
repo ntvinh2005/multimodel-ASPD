@@ -5,7 +5,6 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-import sqlite3
 import subprocess
 from pathlib import Path
 from types import SimpleNamespace
@@ -20,7 +19,7 @@ from aspd.multimodel.v3.olmo2 import (
     normalize_config,
     olmo_layout,
 )
-from aspd.multimodel.v3.production_stream import PileAlignedAnchorStream, load_pinned_pile_dataset
+from aspd.multimodel.v3.production_stream import PileAlignedAnchorStream
 
 
 def read(path):
@@ -41,7 +40,10 @@ class ManifestDocuments:
             while line := source.readline():
                 self.offset = source.tell()
                 row = json.loads(line)
-                yield {"text": row["text"], "meta": {"pile_set_name": row["source_uri"]}}
+                yield {
+                    "text": row["text"],
+                    "meta": {"pile_set_name": row.get("source_group", row["source_uri"])},
+                }
 
     def state_dict(self):
         return {"identity": self.identity, "offset": self.offset}
@@ -56,37 +58,6 @@ class ManifestDocuments:
                 if source.read(1) != b"\n":
                     raise ValueError("related-document cursor must be at a JSONL boundary")
         self.offset = offset
-
-
-class GeneralExclusions:
-    """Remove duplicates against the reviewed related corpus before general alignment."""
-
-    def __init__(self, dataset, index_file):
-        self.dataset = dataset
-        self.index_file = index_file
-
-    def __iter__(self):
-        uri = f"{self.index_file.as_uri()}?mode=ro&immutable=1"
-        index = sqlite3.connect(uri, uri=True)
-        try:
-            for row in self.dataset:
-                text = row.get("text")
-                if not isinstance(text, str) or not text:
-                    continue
-                digest = hashlib.sha256(text.encode()).hexdigest()
-                if (
-                    index.execute("SELECT 1 FROM exclusions WHERE sha256=?", (digest,)).fetchone()
-                    is None
-                ):
-                    yield row
-        finally:
-            index.close()
-
-    def state_dict(self):
-        return self.dataset.state_dict()
-
-    def load_state_dict(self, state):
-        self.dataset.load_state_dict(state)
 
 
 class TrainingBridge:
@@ -115,8 +86,8 @@ class TrainingBridge:
         self.storage = EvidenceRef.model_validate(evidence["storage"]).load()
         source = EvidenceRef.model_validate(evidence["source_verification"]).load()
         self.snapshots = Path(source["snapshots"])
+        self.general_ref = EvidenceRef.model_validate(self.dataset["general_stream"])
         self.related_ref = EvidenceRef.model_validate(self.dataset["related_stream"])
-        self.exclusions_ref = EvidenceRef.model_validate(self.dataset["general_exclusion_index"])
         self.output_root = Path(spec.runtime["output_root"])
         if (
             args.run_dir.parent.resolve() != self.output_root.resolve()
@@ -131,6 +102,7 @@ class TrainingBridge:
             raise PermissionError(
                 "resume from an immutable checkpoint into a new Experiment C namespace"
             )
+        self.predecessor = None
         if stage == "preflight":
             if args.resume_checkpoint is not None:
                 raise PermissionError("fresh Experiment C preflight cannot resume checkpoints")
@@ -144,6 +116,7 @@ class TrainingBridge:
                 raise PermissionError(
                     "continuation must resume the researcher-approved predecessor"
                 )
+            self.predecessor = (checkpoint.path.parent, checkpoint.sha256)
         conf = dict(spec.runtime)
         conf["preflight_evidence"] = str(args.run_dir / "preflight_report.json")
         layer_count = spec.architecture["selected_layers_per_model"]
@@ -248,42 +221,51 @@ class TrainingBridge:
         return key, tokenizer, SimpleNamespace(forward_model=loaded), alignment
 
     def mixed_stream(self, run_dir, registry, tokenizers):
-        for ref in (self.related_ref, self.exclusions_ref):
-            with ref.path.open("rb") as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != ref.sha256:
-                    raise PermissionError(f"corpus stream has an invalid digest: {ref.path.name}")
-        data = self.config.data
-        common = {
-            "tokenizers": tokenizers,
-            "tokenizer_revisions": {key: registry[key].tokenizer_revision for key in ORDER},
-            "split_policy": HashSplitPolicy(
-                data.split_modulus,
-                frozenset(data.validation_buckets),
-                frozenset(data.test_buckets),
-                data.split_seed,
-            ),
-            "sequence_length": data.sequence_length,
-            "model_order": ORDER,
-            "canonical_text_policy": data.canonical_text_policy,
-        }
-        general = PileAlignedAnchorStream(
-            dataset=GeneralExclusions(
-                load_pinned_pile_dataset(data.dataset_id, data.dataset_revision),
-                self.exclusions_ref.path,
-            ),
-            dataset_id=data.dataset_id,
-            dataset_revision=data.dataset_revision,
-            dedup_path=run_dir / "stream_dedup.sqlite",
-            **common,
+        return manifest_mixed_stream(
+            self.spec,
+            run_dir,
+            self.general_ref,
+            self.related_ref,
+            tokenizers,
+            {key: registry[key].tokenizer_revision for key in ORDER},
         )
-        related = PileAlignedAnchorStream(
-            dataset=ManifestDocuments(self.related_ref.path, self.related_ref.sha256),
-            dataset_id="experiment-c-related",
-            dataset_revision=self.related_ref.sha256,
-            dedup_path=run_dir / "stream_dedup_related.sqlite",
-            **common,
-        )
-        return MixedAnchorStream(general, related)
+
+
+def manifest_mixed_stream(spec, run_dir, general_ref, related_ref, tokenizers, revisions):
+    """Consume the exact, screened ordered corpus that supplied the capacity evidence."""
+    for ref in (general_ref, related_ref):
+        with ref.path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != ref.sha256:
+                raise PermissionError(f"corpus stream has an invalid digest: {ref.path.name}")
+    data = spec.data
+    common = {
+        "tokenizers": tokenizers,
+        "tokenizer_revisions": revisions,
+        "split_policy": HashSplitPolicy(
+            data["split_modulus"],
+            frozenset(data["validation_buckets"]),
+            frozenset(data["test_buckets"]),
+            data["split_seed"],
+        ),
+        "sequence_length": data["sequence_length"],
+        "model_order": ORDER,
+        "canonical_text_policy": data["canonical_text_policy"],
+    }
+    general = PileAlignedAnchorStream(
+        dataset=ManifestDocuments(general_ref.path, general_ref.sha256),
+        dataset_id=data["dataset_id"],
+        dataset_revision=f"{data['dataset_revision']}:{general_ref.sha256}",
+        dedup_path=run_dir / "stream_dedup.sqlite",
+        **common,
+    )
+    related = PileAlignedAnchorStream(
+        dataset=ManifestDocuments(related_ref.path, related_ref.sha256),
+        dataset_id="experiment-c-related",
+        dataset_revision=related_ref.sha256,
+        dedup_path=run_dir / "stream_dedup_related.sqlite",
+        **common,
+    )
+    return MixedAnchorStream(general, related)
 
 
 def finalize_model_only(owner, checkpoint, output_root, *, step, source_keys=ORDER):

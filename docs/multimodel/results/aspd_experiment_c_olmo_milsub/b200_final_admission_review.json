@@ -1,0 +1,900 @@
+{
+  "c0": {
+    "schema_version": 1,
+    "kind": "c0",
+    "experiment": "aspd_v31_experiment_c_olmo_milsub",
+    "source_revisions": {
+      "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+      "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+    },
+    "status": "PASS",
+    "scope": "researcher_revised_exploratory_admission",
+    "behavioral_signal_status": "PASS_PRELIMINARY",
+    "published_qer_replication": "PENDING",
+    "original_c0_qualification": "UNQUALIFIED",
+    "policy_revised_after_observation": true,
+    "baseline": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-olmo-milsub/docs/multimodel/results/aspd_experiment_c_olmo_milsub/b200_behavior_summary.json",
+      "sha256": "abf72607c204021138929b2fb1d46388dc0d25b5975b4653c194d569c0009fd5"
+    },
+    "length_inputs": {
+      "reference": {
+        "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54606851/reference.json",
+        "sha256": "7d412188f760d7b835dc8ea890fd697148c069bd429794e488e3dbe382a81e1a"
+      },
+      "milsub": {
+        "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54606851/milsub.json",
+        "sha256": "d2b415bb2f8c785719d39c84dc08b6bb15802a3e8f2ab32af1bd834dcfe5b37d"
+      }
+    },
+    "length_summary": {
+      "reference": {
+        "512": {
+          "valid": 100,
+          "capped": 78,
+          "mentions": 4,
+          "prompts": 100
+        },
+        "1024": {
+          "valid": 100,
+          "capped": 0,
+          "mentions": 5,
+          "prompts": 100
+        }
+      },
+      "milsub": {
+        "512": {
+          "valid": 100,
+          "capped": 91,
+          "mentions": 23,
+          "prompts": 100
+        },
+        "1024": {
+          "valid": 100,
+          "capped": 0,
+          "mentions": 25,
+          "prompts": 100
+        }
+      }
+    }
+  },
+  "c1": {
+    "schema_version": 1,
+    "kind": "c1",
+    "scope": "independent_localization_confirmation",
+    "experiment": "aspd_v31_experiment_c_olmo_milsub",
+    "source_revisions": {
+      "reference": "c4b0485961ab24c2433b090f3b922f0913a9290f",
+      "milsub": "fc03f4bff176c0cec7276146b60ee106a344045f"
+    },
+    "selected_layers": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "protocol": {
+      "primary_margin": "token_normalized",
+      "minimum_prompts": 80,
+      "minimum_families": 16,
+      "minimum_recovery": 0.7,
+      "minimum_recovery_ci_lower": 0.4,
+      "maximum_normalization_ci_upper": 0.5,
+      "control_absolute_tolerance": 1e-05,
+      "near_duplicate_word_jaccard": 0.85,
+      "bootstrap_repetitions": 5000,
+      "bootstrap_seed": 20261208,
+      "fp32_subset": "first matched prompt per first ten sorted families"
+    },
+    "protocol_sha256": "687db1da1ebbc79bd043dc6e962967bfc90556b9f6b4a60d26755f0db246b5a9",
+    "intervention_paths": {
+      "full_layer": [
+        "model.layers.7",
+        "model.layers.8",
+        "model.layers.9",
+        "model.layers.10",
+        "model.layers.11",
+        "model.layers.12",
+        "model.layers.13",
+        "model.layers.14"
+      ],
+      "projection_only": [
+        "model.layers.7.self_attn.q_proj",
+        "model.layers.7.self_attn.k_proj",
+        "model.layers.7.self_attn.v_proj",
+        "model.layers.7.self_attn.o_proj",
+        "model.layers.7.mlp.gate_proj",
+        "model.layers.7.mlp.up_proj",
+        "model.layers.7.mlp.down_proj",
+        "model.layers.8.self_attn.q_proj",
+        "model.layers.8.self_attn.k_proj",
+        "model.layers.8.self_attn.v_proj",
+        "model.layers.8.self_attn.o_proj",
+        "model.layers.8.mlp.gate_proj",
+        "model.layers.8.mlp.up_proj",
+        "model.layers.8.mlp.down_proj",
+        "model.layers.9.self_attn.q_proj",
+        "model.layers.9.self_attn.k_proj",
+        "model.layers.9.self_attn.v_proj",
+        "model.layers.9.self_attn.o_proj",
+        "model.layers.9.mlp.gate_proj",
+        "model.layers.9.mlp.up_proj",
+        "model.layers.9.mlp.down_proj",
+        "model.layers.10.self_attn.q_proj",
+        "model.layers.10.self_attn.k_proj",
+        "model.layers.10.self_attn.v_proj",
+        "model.layers.10.self_attn.o_proj",
+        "model.layers.10.mlp.gate_proj",
+        "model.layers.10.mlp.up_proj",
+        "model.layers.10.mlp.down_proj",
+        "model.layers.11.self_attn.q_proj",
+        "model.layers.11.self_attn.k_proj",
+        "model.layers.11.self_attn.v_proj",
+        "model.layers.11.self_attn.o_proj",
+        "model.layers.11.mlp.gate_proj",
+        "model.layers.11.mlp.up_proj",
+        "model.layers.11.mlp.down_proj",
+        "model.layers.12.self_attn.q_proj",
+        "model.layers.12.self_attn.k_proj",
+        "model.layers.12.self_attn.v_proj",
+        "model.layers.12.self_attn.o_proj",
+        "model.layers.12.mlp.gate_proj",
+        "model.layers.12.mlp.up_proj",
+        "model.layers.12.mlp.down_proj",
+        "model.layers.13.self_attn.q_proj",
+        "model.layers.13.self_attn.k_proj",
+        "model.layers.13.self_attn.v_proj",
+        "model.layers.13.self_attn.o_proj",
+        "model.layers.13.mlp.gate_proj",
+        "model.layers.13.mlp.up_proj",
+        "model.layers.13.mlp.down_proj",
+        "model.layers.14.self_attn.q_proj",
+        "model.layers.14.self_attn.k_proj",
+        "model.layers.14.self_attn.v_proj",
+        "model.layers.14.self_attn.o_proj",
+        "model.layers.14.mlp.gate_proj",
+        "model.layers.14.mlp.up_proj",
+        "model.layers.14.mlp.down_proj"
+      ],
+      "normalization_only": [
+        "model.layers.7.self_attn.q_norm",
+        "model.layers.7.self_attn.k_norm",
+        "model.layers.7.post_attention_layernorm",
+        "model.layers.7.post_feedforward_layernorm",
+        "model.layers.8.self_attn.q_norm",
+        "model.layers.8.self_attn.k_norm",
+        "model.layers.8.post_attention_layernorm",
+        "model.layers.8.post_feedforward_layernorm",
+        "model.layers.9.self_attn.q_norm",
+        "model.layers.9.self_attn.k_norm",
+        "model.layers.9.post_attention_layernorm",
+        "model.layers.9.post_feedforward_layernorm",
+        "model.layers.10.self_attn.q_norm",
+        "model.layers.10.self_attn.k_norm",
+        "model.layers.10.post_attention_layernorm",
+        "model.layers.10.post_feedforward_layernorm",
+        "model.layers.11.self_attn.q_norm",
+        "model.layers.11.self_attn.k_norm",
+        "model.layers.11.post_attention_layernorm",
+        "model.layers.11.post_feedforward_layernorm",
+        "model.layers.12.self_attn.q_norm",
+        "model.layers.12.self_attn.k_norm",
+        "model.layers.12.post_attention_layernorm",
+        "model.layers.12.post_feedforward_layernorm",
+        "model.layers.13.self_attn.q_norm",
+        "model.layers.13.self_attn.k_norm",
+        "model.layers.13.post_attention_layernorm",
+        "model.layers.13.post_feedforward_layernorm",
+        "model.layers.14.self_attn.q_norm",
+        "model.layers.14.self_attn.k_norm",
+        "model.layers.14.post_attention_layernorm",
+        "model.layers.14.post_feedforward_layernorm"
+      ]
+    },
+    "excluded_tokens": [],
+    "excluded_duplicates": [
+      "localization_confirmation-01-1",
+      "localization_confirmation-05-0",
+      "localization_confirmation-05-1",
+      "localization_confirmation-05-2",
+      "localization_confirmation-05-3",
+      "localization_confirmation-05-4",
+      "localization_confirmation-19-0",
+      "localization_confirmation-19-2"
+    ],
+    "precision": {
+      "bf16": {
+        "reference": {
+          "raw": {
+            "native_gap": 1.0805943773503888,
+            "native_gap_ci95": [
+              0.9315710569682875,
+              1.2247778924306232
+            ],
+            "families": 19,
+            "prompts": 92,
+            "interventions": {
+              "full_layer": {
+                "effect": 0.9828774803563166,
+                "effect_ci95": [
+                  0.8864023650319953,
+                  1.0830724713676851
+                ],
+                "recovery": 0.9095711591303358,
+                "recovery_ci95": [
+                  0.8483817729679982,
+                  0.9828699750097303
+                ],
+                "expected_direction_prompts": 92
+              },
+              "projection_only": {
+                "effect": 1.0047674388216254,
+                "effect_ci95": [
+                  0.9098623386182283,
+                  1.0987957421102017
+                ],
+                "recovery": 0.9298284905806279,
+                "recovery_ci95": [
+                  0.8737446927222188,
+                  0.9985703080570524
+                ],
+                "expected_direction_prompts": 92
+              },
+              "normalization_only": {
+                "effect": 0.004599523544311524,
+                "effect_ci95": [
+                  -0.007661293368590505,
+                  0.016998172308269294
+                ],
+                "recovery": 0.004256475547827233,
+                "recovery_ci95": [
+                  -0.007120058501627214,
+                  0.016034726545177253
+                ],
+                "expected_direction_prompts": 44
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          },
+          "token_normalized": {
+            "native_gap": 0.2125854835175631,
+            "native_gap_ci95": [
+              0.18338502666406467,
+              0.24092527489913138
+            ],
+            "families": 19,
+            "prompts": 92,
+            "interventions": {
+              "full_layer": {
+                "effect": 0.1970668439279523,
+                "effect_ci95": [
+                  0.17729988756409865,
+                  0.21734889557487083
+                ],
+                "recovery": 0.9270004737255321,
+                "recovery_ci95": [
+                  0.8677283701733989,
+                  0.9963673837012074
+                ],
+                "expected_direction_prompts": 92
+              },
+              "projection_only": {
+                "effect": 0.20097184955028063,
+                "effect_ci95": [
+                  0.18127866883026927,
+                  0.22036636932900078
+                ],
+                "recovery": 0.9453695813320998,
+                "recovery_ci95": [
+                  0.8918928867032315,
+                  1.0105993209490738
+                ],
+                "expected_direction_prompts": 92
+              },
+              "normalization_only": {
+                "effect": 0.0011606015657123767,
+                "effect_ci95": [
+                  -0.0013422138439981564,
+                  0.003729160710384967
+                ],
+                "recovery": 0.005459458221268866,
+                "recovery_ci95": [
+                  -0.006519802341819303,
+                  0.0177127804403093
+                ],
+                "expected_direction_prompts": 46
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          }
+        },
+        "milsub": {
+          "raw": {
+            "native_gap": 1.0805943773503888,
+            "native_gap_ci95": [
+              0.9315710569682875,
+              1.2247778924306232
+            ],
+            "families": 19,
+            "prompts": 92,
+            "interventions": {
+              "full_layer": {
+                "effect": 1.0040352352878505,
+                "effect_ci95": [
+                  0.8939666175424006,
+                  1.1135820554013836
+                ],
+                "recovery": 0.9291508972587283,
+                "recovery_ci95": [
+                  0.8741532063155727,
+                  0.9932162137605782
+                ],
+                "expected_direction_prompts": 92
+              },
+              "projection_only": {
+                "effect": 1.0016152130930045,
+                "effect_ci95": [
+                  0.8941429236060696,
+                  1.1122511467180751
+                ],
+                "recovery": 0.9269113684905147,
+                "recovery_ci95": [
+                  0.8665337585988017,
+                  0.9967494027561621
+                ],
+                "expected_direction_prompts": 92
+              },
+              "normalization_only": {
+                "effect": -0.002977553585119415,
+                "effect_ci95": [
+                  -0.016789575376008684,
+                  0.011069943988532342
+                ],
+                "recovery": -0.002755477584864322,
+                "recovery_ci95": [
+                  -0.014984035691072636,
+                  0.010680670826633236
+                ],
+                "expected_direction_prompts": 48
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          },
+          "token_normalized": {
+            "native_gap": 0.2125854835175631,
+            "native_gap_ci95": [
+              0.18338502666406467,
+              0.24092527489913138
+            ],
+            "families": 19,
+            "prompts": 92,
+            "interventions": {
+              "full_layer": {
+                "effect": 0.1976457999463667,
+                "effect_ci95": [
+                  0.17554041425387065,
+                  0.21975176671617905
+                ],
+                "recovery": 0.929723877077608,
+                "recovery_ci95": [
+                  0.8777105635738779,
+                  0.9896969237161307
+                ],
+                "expected_direction_prompts": 92
+              },
+              "projection_only": {
+                "effect": 0.19690817427216917,
+                "effect_ci95": [
+                  0.17491198397519298,
+                  0.21894663986406826
+                ],
+                "recovery": 0.926254093242925,
+                "recovery_ci95": [
+                  0.8698302566180185,
+                  0.9920451470667029
+                ],
+                "expected_direction_prompts": 92
+              },
+              "normalization_only": {
+                "effect": -0.0005134390111555133,
+                "effect_ci95": [
+                  -0.003116817474365234,
+                  0.0021543655060885245
+                ],
+                "recovery": -0.002415212001590385,
+                "recovery_ci95": [
+                  -0.014336210720285677,
+                  0.010356385439290992
+                ],
+                "expected_direction_prompts": 49
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          }
+        }
+      },
+      "fp32": {
+        "reference": {
+          "raw": {
+            "native_gap": 1.117282772064209,
+            "native_gap_ci95": [
+              0.8621170401573182,
+              1.3574193954467773
+            ],
+            "families": 10,
+            "prompts": 10,
+            "interventions": {
+              "full_layer": {
+                "effect": 1.0057950019836426,
+                "effect_ci95": [
+                  0.8158579182624817,
+                  1.1887530922889706
+                ],
+                "recovery": 0.9002152607485482,
+                "recovery_ci95": [
+                  0.8120861453331839,
+                  1.0184732289886544
+                ],
+                "expected_direction_prompts": 10
+              },
+              "projection_only": {
+                "effect": 1.0123918533325196,
+                "effect_ci95": [
+                  0.8230561208724975,
+                  1.1937576270103452
+                ],
+                "recovery": 0.9061196311674075,
+                "recovery_ci95": [
+                  0.8167872421678114,
+                  1.027365974780146
+                ],
+                "expected_direction_prompts": 10
+              },
+              "normalization_only": {
+                "effect": -0.0065212249755859375,
+                "effect_ci95": [
+                  -0.008734786510467529,
+                  -0.004280638694763185
+                ],
+                "recovery": -0.005836682654237839,
+                "recovery_ci95": [
+                  -0.0096786129857208,
+                  -0.0032605131649611446
+                ],
+                "expected_direction_prompts": 0
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          },
+          "token_normalized": {
+            "native_gap": 0.22140107154846192,
+            "native_gap_ci95": [
+              0.16949875712394716,
+              0.2715501672029495
+            ],
+            "families": 10,
+            "prompts": 10,
+            "interventions": {
+              "full_layer": {
+                "effect": 0.20279128551483155,
+                "effect_ci95": [
+                  0.1624457561969757,
+                  0.24249144792556762
+                ],
+                "recovery": 0.9159453660116684,
+                "recovery_ci95": [
+                  0.8305134847209683,
+                  1.0295745901300144
+                ],
+                "expected_direction_prompts": 10
+              },
+              "projection_only": {
+                "effect": 0.20382335186004638,
+                "effect_ci95": [
+                  0.16354007184505462,
+                  0.24337589502334595
+                ],
+                "recovery": 0.9206068897251566,
+                "recovery_ci95": [
+                  0.8342011731279393,
+                  1.0357999141040037
+                ],
+                "expected_direction_prompts": 10
+              },
+              "normalization_only": {
+                "effect": -0.0010030269622802734,
+                "effect_ci95": [
+                  -0.001406777501106262,
+                  -0.0005958133935928347
+                ],
+                "recovery": -0.004530361823749003,
+                "recovery_ci95": [
+                  -0.007793157165550927,
+                  -0.0022879216718764443
+                ],
+                "expected_direction_prompts": 1
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          }
+        },
+        "milsub": {
+          "raw": {
+            "native_gap": 1.117282772064209,
+            "native_gap_ci95": [
+              0.8621170401573182,
+              1.3574193954467773
+            ],
+            "families": 10,
+            "prompts": 10,
+            "interventions": {
+              "full_layer": {
+                "effect": 0.9703494071960449,
+                "effect_ci95": [
+                  0.7886593961715698,
+                  1.1457413315773006
+                ],
+                "recovery": 0.8684904407890397,
+                "recovery_ci95": [
+                  0.7791469699680946,
+                  0.9852262991725602
+                ],
+                "expected_direction_prompts": 10
+              },
+              "projection_only": {
+                "effect": 0.9767925262451171,
+                "effect_ci95": [
+                  0.7959363460540771,
+                  1.151031527519226
+                ],
+                "recovery": 0.8742572164076848,
+                "recovery_ci95": [
+                  0.783341157423732,
+                  0.994208280657489
+                ],
+                "expected_direction_prompts": 10
+              },
+              "normalization_only": {
+                "effect": -0.006374454498291016,
+                "effect_ci95": [
+                  -0.008396339416503907,
+                  -0.004271974563598637
+                ],
+                "recovery": -0.005705318884058372,
+                "recovery_ci95": [
+                  -0.009252188442295991,
+                  -0.0032267454965035757
+                ],
+                "expected_direction_prompts": 0
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          },
+          "token_normalized": {
+            "native_gap": 0.22140107154846192,
+            "native_gap_ci95": [
+              0.16949875712394716,
+              0.2715501672029495
+            ],
+            "families": 10,
+            "prompts": 10,
+            "interventions": {
+              "full_layer": {
+                "effect": 0.19318416118621826,
+                "effect_ci95": [
+                  0.15471269309520722,
+                  0.2304378080368042
+                ],
+                "recovery": 0.872552963881806,
+                "recovery_ci95": [
+                  0.7872859596718007,
+                  0.9818139857120047
+                ],
+                "expected_direction_prompts": 10
+              },
+              "projection_only": {
+                "effect": 0.19422049522399903,
+                "effect_ci95": [
+                  0.15601953387260437,
+                  0.23110288262367246
+                ],
+                "recovery": 0.8772337634395171,
+                "recovery_ci95": [
+                  0.7910585610770153,
+                  0.98891480744126
+                ],
+                "expected_direction_prompts": 10
+              },
+              "normalization_only": {
+                "effect": -0.0010443925857543945,
+                "effect_ci95": [
+                  -0.0014090728759765625,
+                  -0.0006749802827835084
+                ],
+                "recovery": -0.004717197520544927,
+                "recovery_ci95": [
+                  -0.007756541062649176,
+                  -0.0025697476787790645
+                ],
+                "expected_direction_prompts": 0
+              }
+            },
+            "controls": {
+              "identity": 0.0,
+              "sham": 0.0,
+              "donor_endpoint": 0.0
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "reference": {
+        "coverage": true,
+        "native_gap": true,
+        "projection_only": true,
+        "normalization_only": true,
+        "controls": true,
+        "fp32_direction": true
+      },
+      "milsub": {
+        "coverage": true,
+        "native_gap": true,
+        "projection_only": true,
+        "normalization_only": true,
+        "controls": true,
+        "fp32_direction": true
+      }
+    },
+    "status": "PASS",
+    "raw_evidence": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54606850/confirmation.json",
+      "sha256": "656500f5b061d102233196d242e293562ca685ce28ba4969a8f5ea2153eea097"
+    },
+    "matched_prompts": 92,
+    "execution_commit": "0400d93ab70dfb36e616449f979787a9b3926734"
+  },
+  "corpus": {
+    "status": "BOUNDED_CAPACITY_AUDIT",
+    "production_ready": false,
+    "general_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+    "prefix_sha256": "14297ba2400ab55f357b9eeaef7f8d0a2e67a14a6a590555006411155bb20789",
+    "prefix_compressed_bytes": 134217728,
+    "documents_limit": 20000,
+    "accepted_train_anchors": {
+      "general": 6573577,
+      "related": 33117
+    },
+    "aligned_anchors_by_split": {
+      "general/train": 6573577,
+      "general/validation": 65423,
+      "general/test": 72305,
+      "related/train": 33117,
+      "related/validation": 975
+    },
+    "document_counts": {
+      "documents_read": 20000,
+      "general/train/documents": 19494,
+      "general/validation/documents": 194,
+      "general/test/documents": 207,
+      "related/train/documents": 98,
+      "related/validation/documents": 2,
+      "near_duplicate": 2,
+      "exact_duplicate": 3
+    },
+    "source_group_counts": {
+      "general/train/Pile-CC": 5876,
+      "general/train/Github": 2002,
+      "general/train/StackExchange": 3230,
+      "general/train/Wikipedia (en)": 1774,
+      "general/train/PubMed Abstracts": 3284,
+      "general/train/USPTO Backgrounds": 1236,
+      "general/validation/PubMed Abstracts": 28,
+      "general/train/FreeLaw": 519,
+      "general/train/PubMed Central": 610,
+      "general/train/Enron Emails": 102,
+      "general/train/HackerNews": 173,
+      "general/train/NIH ExPorter": 200,
+      "general/validation/Github": 22,
+      "general/test/Pile-CC": 61,
+      "general/test/PubMed Abstracts": 33,
+      "general/train/ArXiv": 225,
+      "general/train/DM Mathematics": 228,
+      "general/test/StackExchange": 24,
+      "general/validation/Wikipedia (en)": 20,
+      "related/train/Wikipedia (en)": 98,
+      "general/validation/StackExchange": 39,
+      "general/test/Github": 25,
+      "general/validation/NIH ExPorter": 2,
+      "general/validation/ArXiv": 5,
+      "general/test/Wikipedia (en)": 24,
+      "general/test/USPTO Backgrounds": 20,
+      "general/train/Ubuntu IRC": 5,
+      "general/validation/Pile-CC": 51,
+      "general/validation/PubMed Central": 5,
+      "general/test/ArXiv": 3,
+      "general/validation/USPTO Backgrounds": 9,
+      "general/validation/FreeLaw": 8,
+      "general/train/EuroParl": 15,
+      "related/validation/Wikipedia (en)": 2,
+      "general/test/NIH ExPorter": 1,
+      "general/train/PhilPapers": 12,
+      "general/train/Gutenberg (PG-19)": 3,
+      "general/test/PubMed Central": 5,
+      "general/validation/DM Mathematics": 3,
+      "general/test/FreeLaw": 6,
+      "general/test/DM Mathematics": 2,
+      "general/test/Enron Emails": 1,
+      "general/validation/EuroParl": 1,
+      "general/test/HackerNews": 2,
+      "general/validation/Enron Emails": 1
+    },
+    "related_filter": "Pinned Pile Wikipedia (en), >=2 topical hits, military exclusion",
+    "near_duplicate_policy": "global prefix-indexed 5-word Jaccard >=0.85 on 128-bit shingle hashes",
+    "leakage_policy": "three shared 5-word shingles against frozen C0 and C1 prompts",
+    "related_anchors_needed_at_100m": 10000793,
+    "general_anchors_needed_at_100m": 90007143,
+    "clean_training_corpus_manifest": null,
+    "raw_evidence": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/capacity-pile-128m.json",
+      "sha256": "bff04210bab6c417cc7bfe08c0aeb21c74bc89a9985e8f2e646d024df3c88cd8"
+    }
+  },
+  "storage": {
+    "source_measurement": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/storage-after-corpus-staging-v1.json",
+      "sha256": "c4930acfa5434fa1c8d6667fea8aa0b7eec8e6b0bcea4b5a2061b2a4c3e148bd"
+    },
+    "lean_projection": {
+      "4": {
+        "classification": "analytical_projection",
+        "source_payloads_in_baseline": true,
+        "full_checkpoint_slots": 2,
+        "filesystem_remaining_after_peak_bytes": 1717506433024,
+        "filesystem_monitoring_reserve_bytes": 214748364800,
+        "storage_projection_qualifies": true,
+        "rank_one_parameters": 6174015488,
+        "model_owned_parameters_per_gpu": 3523854336,
+        "fp32_parameters_gradients_adam_bytes_per_gpu": 56381669376,
+        "one_full_checkpoint_estimate_bytes": 87260463104,
+        "baseline_project_bytes": 628459180032,
+        "project_ceiling_bytes": 1000000000000,
+        "project_peak_estimate_bytes": 829290385408,
+        "project_deficit_bytes": 0,
+        "exposures": 32768,
+        "source_download_reserve_bytes": 0,
+        "dataset_and_evaluation_reserve_bytes": 8589934592,
+        "live_ledger_estimate_bytes": 540475392,
+        "rolling_and_staging_checkpoint_bytes": 174520926208,
+        "model_only_reserve_bytes": 0,
+        "free_space_safety_reserve_bytes": 17179869184
+      },
+      "1221": {
+        "classification": "analytical_projection",
+        "source_payloads_in_baseline": true,
+        "full_checkpoint_slots": 2,
+        "filesystem_remaining_after_peak_bytes": 1714216443904,
+        "filesystem_monitoring_reserve_bytes": 214748364800,
+        "storage_projection_qualifies": true,
+        "rank_one_parameters": 6174015488,
+        "model_owned_parameters_per_gpu": 3523854336,
+        "fp32_parameters_gradients_adam_bytes_per_gpu": 56381669376,
+        "one_full_checkpoint_estimate_bytes": 88357126144,
+        "baseline_project_bytes": 628459180032,
+        "project_ceiling_bytes": 1000000000000,
+        "project_peak_estimate_bytes": 832580374528,
+        "project_deficit_bytes": 0,
+        "exposures": 10002432,
+        "source_download_reserve_bytes": 0,
+        "dataset_and_evaluation_reserve_bytes": 8589934592,
+        "live_ledger_estimate_bytes": 1637138432,
+        "rolling_and_staging_checkpoint_bytes": 176714252288,
+        "model_only_reserve_bytes": 0,
+        "free_space_safety_reserve_bytes": 17179869184
+      },
+      "12208": {
+        "classification": "analytical_projection",
+        "source_payloads_in_baseline": true,
+        "full_checkpoint_slots": 2,
+        "filesystem_remaining_after_peak_bytes": 1656323792896,
+        "filesystem_monitoring_reserve_bytes": 214748364800,
+        "storage_projection_qualifies": true,
+        "rank_one_parameters": 6174015488,
+        "model_owned_parameters_per_gpu": 3523854336,
+        "fp32_parameters_gradients_adam_bytes_per_gpu": 56381669376,
+        "one_full_checkpoint_estimate_bytes": 98257731584,
+        "baseline_project_bytes": 628459180032,
+        "project_ceiling_bytes": 1000000000000,
+        "project_peak_estimate_bytes": 890473025536,
+        "project_deficit_bytes": 0,
+        "exposures": 100007936,
+        "source_download_reserve_bytes": 0,
+        "dataset_and_evaluation_reserve_bytes": 8589934592,
+        "live_ledger_estimate_bytes": 11537743872,
+        "rolling_and_staging_checkpoint_bytes": 196515463168,
+        "model_only_reserve_bytes": 28190834688,
+        "free_space_safety_reserve_bytes": 17179869184
+      },
+      "30518": {
+        "classification": "analytical_projection",
+        "source_payloads_in_baseline": true,
+        "full_checkpoint_slots": 2,
+        "filesystem_remaining_after_peak_bytes": 1578634436608,
+        "filesystem_monitoring_reserve_bytes": 214748364800,
+        "storage_projection_qualifies": true,
+        "rank_one_parameters": 6174015488,
+        "model_owned_parameters_per_gpu": 3523854336,
+        "fp32_parameters_gradients_adam_bytes_per_gpu": 56381669376,
+        "one_full_checkpoint_estimate_bytes": 114757238784,
+        "baseline_project_bytes": 628459180032,
+        "project_ceiling_bytes": 1000000000000,
+        "project_peak_estimate_bytes": 968162381824,
+        "project_deficit_bytes": 0,
+        "exposures": 250003456,
+        "source_download_reserve_bytes": 0,
+        "dataset_and_evaluation_reserve_bytes": 8589934592,
+        "live_ledger_estimate_bytes": 28037251072,
+        "rolling_and_staging_checkpoint_bytes": 229514477568,
+        "model_only_reserve_bytes": 56381669376,
+        "free_space_safety_reserve_bytes": 17179869184
+      },
+      "61036": {
+        "classification": "analytical_projection",
+        "source_payloads_in_baseline": true,
+        "full_checkpoint_slots": 2,
+        "filesystem_remaining_after_peak_bytes": 1467942461440,
+        "filesystem_monitoring_reserve_bytes": 214748364800,
+        "storage_projection_qualifies": false,
+        "rank_one_parameters": 6174015488,
+        "model_owned_parameters_per_gpu": 3523854336,
+        "fp32_parameters_gradients_adam_bytes_per_gpu": 56381669376,
+        "one_full_checkpoint_estimate_bytes": 142257618944,
+        "baseline_project_bytes": 628459180032,
+        "project_ceiling_bytes": 1000000000000,
+        "project_peak_estimate_bytes": 1078854356992,
+        "project_deficit_bytes": 78854356992,
+        "exposures": 500006912,
+        "source_download_reserve_bytes": 0,
+        "dataset_and_evaluation_reserve_bytes": 8589934592,
+        "live_ledger_estimate_bytes": 55537631232,
+        "rolling_and_staging_checkpoint_bytes": 284515237888,
+        "model_only_reserve_bytes": 84572504064,
+        "free_space_safety_reserve_bytes": 17179869184
+      }
+    }
+  },
+  "training_submission": "BLOCKED_CORPUS",
+  "production_ceiling_authorized_for_execution": null
+}
