@@ -1,0 +1,7 @@
+JobID|JobName|State|ExitCode|ElapsedRaw|Start|End|AllocTRES|TotalCPU|MaxRSS|NodeList
+54575070|aspd-b1-100m-intruder|FAILED|1:0|1152|2026-12-07T21:42:49|2026-12-07T22:02:01|billing=12,cpu=12,energy=601756,gres/gpu:b200=1,gres/gpu=1,mem=192G,node=1|03:34.703||c0906a-s15
+54575070.batch|batch|FAILED|1:0|1152|2026-12-07T21:42:49|2026-12-07T22:02:01|cpu=12,gres/gpu:b200=1,gres/gpu=1,mem=192G,node=1|03:34.703|5585644K|c0906a-s15
+54575070.extern|extern|COMPLETED|0:0|1152|2026-12-07T21:42:49|2026-12-07T22:02:01|billing=12,cpu=12,gres/gpu:b200=1,gres/gpu=1,mem=192G,node=1|00:00:00||c0906a-s15
+54584179|aspd-b1-intruder-resume|COMPLETED|0:0|357|2026-12-07T22:35:24|2026-12-07T22:41:21|billing=12,cpu=12,energy=174340,gres/gpu:b200=1,gres/gpu=1,mem=192G,node=1|00:39.370||c1007a-s5
+54584179.batch|batch|COMPLETED|0:0|357|2026-12-07T22:35:24|2026-12-07T22:41:21|cpu=12,gres/gpu:b200=1,gres/gpu=1,mem=192G,node=1|00:39.370|2981764K|c1007a-s5
+54584179.extern|extern|COMPLETED|0:0|357|2026-12-07T22:35:24|2026-12-07T22:41:21|billing=12,cpu=12,gres/gpu:b200=1,gres/gpu=1,mem=192G,node=1|00:00:00||c1007a-s5

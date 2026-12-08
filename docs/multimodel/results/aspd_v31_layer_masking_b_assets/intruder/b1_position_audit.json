@@ -1,0 +1,25 @@
+{
+  "accuracy_by_true_position": {
+    "1": 0.09900990099009901,
+    "2": 0.6153846153846154,
+    "3": 0.41119221411192214,
+    "4": 0.21307506053268765,
+    "5": 0.5523560209424084
+  },
+  "interpretation": "Secondary response-position audit; it does not alter the paper Intruder score.",
+  "n_trials": 2000,
+  "predicted_position_counts": {
+    "1": 75,
+    "2": 860,
+    "3": 416,
+    "4": 151,
+    "5": 498
+  },
+  "true_position_counts": {
+    "1": 404,
+    "2": 390,
+    "3": 411,
+    "4": 413,
+    "5": 382
+  }
+}

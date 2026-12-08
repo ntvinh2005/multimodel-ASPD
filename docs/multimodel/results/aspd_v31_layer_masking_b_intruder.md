@@ -1,6 +1,15 @@
 # Experiment B · Historical-protocol Intruder comparison
 
-Status: CPU preparation and archived-baseline validation. B1 evaluation outcomes are pending.
+Status: **Completed exploratory historical comparison.** The original job `54575070` extracted the common held-out document stream and scored 199 gates. A truncated JSON response left one gate incomplete. Recovery job `54584179` verified and reused the 199 complete scores and finished the remaining gate using the original local judge protocol. The combined method used 25m09s of B200 allocation. [Raw accounting](aspd_v31_layer_masking_b_assets/intruder/slurm-accounting.psv)
+
+| Intruder score | Historical unmasked step 13,000 | B1 step 12,208 | Difference |
+| --- | ---: | ---: | ---: |
+| Pooled, 2,000 trials per arm | 37.45% | 37.40% | −0.05 pp |
+| PRE, 112 gates per arm | 36.88% | 39.73% | +2.86 pp |
+| MID, 88 gates per arm | 38.18% | 34.43% | −3.75 pp |
+| Equal-bank macro | 37.53% | 37.08% | −0.45 pp |
+
+The pooled score is effectively unchanged in this diagnostic. The descriptive gate-bootstrap intervals are 34.60%–40.40% for the historical run and 34.65%–40.20% for B1. The B1 judge chose position 2 in 860 trials and position 1 in 75. The historical judge chose them in 803 and 79 trials, respectively. The comparison leaves the semantic interpretability hypothesis unresolved. [Machine-readable comparison](aspd_v31_layer_masking_b_assets/intruder/comparison.json) · [Artifact checksums](aspd_v31_layer_masking_b_assets/intruder/SHA256SUMS)
 
 ## Comparator and scope
 

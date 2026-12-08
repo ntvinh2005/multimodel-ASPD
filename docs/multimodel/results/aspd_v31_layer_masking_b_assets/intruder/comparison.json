@@ -1,0 +1,136 @@
+{
+  "estimator": "Legacy paper Intruder, descriptive historical comparison",
+  "baseline_training_exposures": 106496000,
+  "B1_training_exposures": 100007936,
+  "bootstrap": "5000 gate resamples, seed 0; excludes judge and training-run uncertainty",
+  "arms": {
+    "historical_step_13000": {
+      "pre": {
+        "gates": 112,
+        "score": 0.36874999999999997,
+        "descriptive_gate_bootstrap_interval": [
+          0.3321428571428572,
+          0.40803571428571433
+        ]
+      },
+      "mid": {
+        "gates": 88,
+        "score": 0.38181818181818183,
+        "descriptive_gate_bootstrap_interval": [
+          0.33860795454545456,
+          0.42613636363636365
+        ]
+      },
+      "pooled": {
+        "gates": 200,
+        "score": 0.37450000000000006,
+        "descriptive_gate_bootstrap_interval": [
+          0.34598749999999995,
+          0.4040124999999999
+        ]
+      },
+      "equal_bank_macro": {
+        "score": 0.3752840909090909,
+        "descriptive_gate_bootstrap_interval": [
+          0.34667106331168834,
+          0.40519784902597394
+        ]
+      }
+    },
+    "B1_step_12208": {
+      "pre": {
+        "gates": 112,
+        "score": 0.39732142857142866,
+        "descriptive_gate_bootstrap_interval": [
+          0.3580357142857143,
+          0.4375
+        ]
+      },
+      "mid": {
+        "gates": 88,
+        "score": 0.3443181818181818,
+        "descriptive_gate_bootstrap_interval": [
+          0.3068181818181818,
+          0.3829545454545455
+        ]
+      },
+      "pooled": {
+        "gates": 200,
+        "score": 0.37400000000000005,
+        "descriptive_gate_bootstrap_interval": [
+          0.34650000000000003,
+          0.40201249999999983
+        ]
+      },
+      "equal_bank_macro": {
+        "score": 0.37081980519480523,
+        "descriptive_gate_bootstrap_interval": [
+          0.3444399350649351,
+          0.39882508116883114
+        ]
+      }
+    }
+  },
+  "B1_minus_historical": {
+    "pre": 0.028571428571428692,
+    "mid": -0.03750000000000003,
+    "pooled": -0.0005000000000000004,
+    "equal_bank_macro": -0.004464285714285643
+  },
+  "sample_gate_id_overlap": 9,
+  "scientific_status": "EXPLORATORY_HISTORICAL_JUDGE_POSITION_BIAS",
+  "ordered_documents": 30186,
+  "ordered_document_sha256": "3de839357cb5264f850c74ab28ca233cd0199478fb52326618a8d1c64e5d2431",
+  "position_audits": {
+    "historical_step_13000": {
+      "accuracy_by_true_position": {
+        "1": 0.11928934010152284,
+        "2": 0.5871313672922251,
+        "3": 0.38588235294117645,
+        "4": 0.23832923832923833,
+        "5": 0.5536159600997507
+      },
+      "interpretation": "Secondary response-position audit; it does not alter the paper Intruder score.",
+      "n_trials": 2000,
+      "predicted_position_counts": {
+        "1": 79,
+        "2": 803,
+        "3": 397,
+        "4": 177,
+        "5": 544
+      },
+      "true_position_counts": {
+        "1": 394,
+        "2": 373,
+        "3": 425,
+        "4": 407,
+        "5": 401
+      }
+    },
+    "B1_step_12208": {
+      "accuracy_by_true_position": {
+        "1": 0.09900990099009901,
+        "2": 0.6153846153846154,
+        "3": 0.41119221411192214,
+        "4": 0.21307506053268765,
+        "5": 0.5523560209424084
+      },
+      "interpretation": "Secondary response-position audit; it does not alter the paper Intruder score.",
+      "n_trials": 2000,
+      "predicted_position_counts": {
+        "1": 75,
+        "2": 860,
+        "3": 416,
+        "4": 151,
+        "5": 498
+      },
+      "true_position_counts": {
+        "1": 404,
+        "2": 390,
+        "3": 411,
+        "4": 413,
+        "5": 382
+      }
+    }
+  }
+}

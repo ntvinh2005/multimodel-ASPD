@@ -1,0 +1,29 @@
+{
+  "checkpoint_manifest_sha256": "553a1123ea7fdaaa9796cdc966f3296beb52bd6aec3b241ca5da159ef508d295",
+  "checkpoint_step": 12208,
+  "existing_scores_validated_before_resume": 199,
+  "experiment_family": "aspd_v3_1_paper_intruder_v1",
+  "harvest_db_sha256_after_judging": "976833844dd1a94983074dafb070a830f1b86ca4d1c1a3ed5f35fc9432c9f546",
+  "intruder_mean": 0.374,
+  "intruder_summary_sha256": "8001c458f47a9a5a4b4e4b0d09806b4918ef859c51d2c9d642f17e9c1a5db911",
+  "judge": {
+    "backend": "vllm_openai_compatible",
+    "model_id": "unsloth/Llama-3.3-70B-Instruct",
+    "quantization": "none",
+    "revision": "99cd0d2c829e92a67c844f9144c2509632e5c87f"
+  },
+  "n_scored": 200,
+  "paper_intruder": {
+    "chance_accuracy": 0.2,
+    "density_tolerance": 0.05,
+    "n_real": 4,
+    "n_subsample": 200,
+    "n_trials": 10,
+    "seed": 0
+  },
+  "position_audit_sha256": "59cbb02f762b6e749bf726efaba1ce9b869b4c4d9be950cc15f8b2733ad0fd7e",
+  "protocol_fingerprint": "676b80038514e684f30253267d22b9c83f248024253657bc4ef6923f1f246947",
+  "schema_version": 1,
+  "scientific_status": "EXPLORATORY_UNTIL_POSITION_AUDIT_AND_V3_ADAPTATIONS_ARE_REVIEWED",
+  "status": "ASPD_V3_1_PAPER_INTRUDER_JUDGE_COMPLETE"
+}

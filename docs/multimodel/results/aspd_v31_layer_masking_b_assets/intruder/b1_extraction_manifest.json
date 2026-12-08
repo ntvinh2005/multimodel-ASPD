@@ -1,0 +1,115 @@
+{
+  "accepted_evaluation_anchors": 100352,
+  "accepted_training_exposures": 100007936,
+  "alignment_manifest_sha256": "44e9301642275e6175124ed79e209b089d47f133cfc51a45079fd3c5301f685e",
+  "checkpoint_manifest_sha256": "553a1123ea7fdaaa9796cdc966f3296beb52bd6aec3b241ca5da159ef508d295",
+  "checkpoint_step": 12208,
+  "component_contexts_sha256": "1a54066d3fe9035868e132e5f66d5d89a12d84fd6590657defe8ae713f467355",
+  "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+  "config_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+  "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+  "dictionary_size_per_site": 8192,
+  "display_model_key": "gemma",
+  "elapsed_seconds": 523.2749277711846,
+  "eligible_components": 16303,
+  "evaluation_git_sha": "4f045178b0d11cdbb8351604601fae3d18f913a3",
+  "execution_mode": "single_b200_colocated_three_checkpoint_owners",
+  "experiment_family": "aspd_v3_1_paper_intruder_v1",
+  "forced_activations": 0,
+  "gate": "per-anchor feature-axis z-score -> ReLU -> pool-wide BatchTopK",
+  "hostname": "c0906a-s15.ufhpc",
+  "mathematical_parity": "same local packers, shared hierarchical encoder, z-score, ReLU and BatchTopK; differentiable all-gather replaced by an ordered in-process mapping for read-only inference",
+  "model_order": [
+    "gemma",
+    "smol",
+    "granite"
+  ],
+  "natural_gate_only": true,
+  "paper_exact": {
+    "component_subsample": true,
+    "context_window": true,
+    "density_matching": true,
+    "intruder_trial_shape": true,
+    "judge": true,
+    "seed": true,
+    "target_example_cap": true
+  },
+  "protocol_fingerprint": "676b80038514e684f30253267d22b9c83f248024253657bc4ef6923f1f246947",
+  "protocol_sha256": "193f6c4b37f689e67dad0d26f5f84edf05a2746817f3d4f21f042f2fced35b1c",
+  "rank_reports": [
+    {
+      "checkpoint_rank": 0,
+      "finite_state": {
+        "status": "PASS",
+        "tensors": 260,
+        "values": 3758774276
+      },
+      "model": "gemma",
+      "shared_encoder_sha256": "30faff1186df38b8ffa562b87e0bd3c8744456bd1f8201c8449580e3871ac4d7",
+      "source_weights_unchanged": "PASS"
+    },
+    {
+      "checkpoint_rank": 1,
+      "finite_state": {
+        "status": "PASS",
+        "tensors": 260,
+        "values": 3523889156
+      },
+      "model": "smol",
+      "shared_encoder_sha256": "30faff1186df38b8ffa562b87e0bd3c8744456bd1f8201c8449580e3871ac4d7",
+      "source_weights_unchanged": "PASS"
+    },
+    {
+      "checkpoint_rank": 2,
+      "finite_state": {
+        "status": "PASS",
+        "tensors": 260,
+        "values": 3322562564
+      },
+      "model": "granite",
+      "shared_encoder_sha256": "30faff1186df38b8ffa562b87e0bd3c8744456bd1f8201c8449580e3871ac4d7",
+      "source_weights_unchanged": "PASS"
+    }
+  ],
+  "sampled_components": 200,
+  "sampled_keys_sha256": "c75149f7ab1fcf380a3115c85e8052c0c8d9f89c8b45464600384a8297876458",
+  "schema_version": 1,
+  "selected_split": "test",
+  "slurm_job_id": "54575070",
+  "software": {
+    "cuda": "12.8",
+    "numpy": "2.5.3",
+    "python": "3.13.15",
+    "torch": "2.8.0+cu128"
+  },
+  "source_model_provenance": {
+    "gemma": {
+      "model_id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+      "tokenizer_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    "granite": {
+      "model_id": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "tokenizer_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+    },
+    "smol": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "tokenizer_revision": "31b70e2e869a7173562077fd711b654946d38674"
+    }
+  },
+  "status": "ASPD_V3_1_PAPER_INTRUDER_EXTRACTION_COMPLETE",
+  "training_git_sha": "3141bf9e0863a2206a008d185beca48791376ed7",
+  "v3_required_adaptations": {
+    "display_tokenizer": "gemma",
+    "donor_example_cap": 5,
+    "evaluation_anchor_budget": 100352,
+    "firing_semantics": "natural z-score ReLU pool-wide BatchTopK",
+    "shared_sites": [
+      "pre",
+      "mid"
+    ],
+    "split": "document-disjoint test rather than paper training harvest"
+  }
+}
