@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any, Literal
 
@@ -60,9 +61,9 @@ class ExperimentC(BaseModel):
 
     schema_version: Literal[1]
     experiment_family: Literal["aspd_v31_experiment_c_olmo_milsub"]
-    production_authorized: bool
-    pilot_training_authorized: bool
-    training_preflight_authorized: bool
+    production_authorized: Literal[False]
+    pilot_training_authorized: Literal[False]
+    training_preflight_authorized: Literal[False]
     researcher_review_required: Literal[True]
     models: tuple[Source, Source]
     selected_layers: tuple[int, ...] | None
@@ -151,7 +152,16 @@ class ExperimentC(BaseModel):
         return self
 
     def fingerprint(self) -> str:
-        return digest(self.model_dump(mode="json"))
+        return digest(
+            self.model_dump(
+                mode="json",
+                exclude={
+                    "production_authorized",
+                    "pilot_training_authorized",
+                    "training_preflight_authorized",
+                },
+            )
+        )
 
     @classmethod
     def load(cls, path: Path) -> ExperimentC:
@@ -164,57 +174,53 @@ class ExperimentC(BaseModel):
         *,
         git_sha: str,
         config_sha: str,
-        evidence: dict[str, str],
+        evidence: dict[str, dict[str, str]],
         steps: int,
     ) -> None:
-        flag = {
-            "preflight": self.training_preflight_authorized,
-            "pilot": self.pilot_training_authorized,
-            "production": self.production_authorized,
-        }[stage]
-        if not flag or authorization is None:
+        if not authorization:
             raise PermissionError(f"Experiment C {stage} training is not authorized")
         if self.selected_layers is None or not self.data["related_source_manifest"]:
             raise PermissionError(
                 "qualified native localization and the domain manifest are required"
             )
-        required = {
-            "source_reference_sha256",
-            "source_milsub_sha256",
-            "dataset_sha256",
-            "alignment_sha256",
-            "storage_admission_sha256",
-            "behavior_gate_sha256",
-            "localization_sha256",
-        }
-        if set(evidence) != required or any(
-            len(value) != 64 or any(c not in "0123456789abcdef" for c in value)
-            for value in evidence.values()
-        ):
-            raise PermissionError(
-                "immutable source, dataset, alignment, behavior, localization and storage evidence required"
-            )
-        expected = {
-            "experiment": self.experiment_family,
-            "stage": stage,
-            "git_sha": git_sha,
-            "config_sha256": config_sha,
-            "selected_layers": list(self.selected_layers),
-            "evidence": evidence,
-            "authorized_exposures": steps * 8192,
-        }
+        from aspd.multimodel.v3.experiment_c_admission import validate_evidence
+
         if (
-            authorization != expected
+            not re.fullmatch(r"[0-9a-f]{40}", git_sha)
+            or config_sha != self.fingerprint()
             or (stage == "preflight" and not 4 <= steps <= 20)
             or (stage == "pilot" and steps != MILESTONES[0])
             or (stage == "production" and steps not in MILESTONES[1:])
         ):
             raise PermissionError(
+                "training commit, scientific configuration or stage ceiling is invalid"
+            )
+        expected = {
+            "experiment": self.experiment_family,
+            "stage": stage,
+            "git_sha": git_sha,
+            "scientific_configuration_sha256": config_sha,
+            "selected_layers": list(self.selected_layers),
+            "runtime": {"gpu_class": "b200", "gpu_count": 2, "world_size": 2},
+            "evidence": evidence,
+            "authorized_exposures": steps * 8192,
+        }
+        if authorization != expected:
+            raise PermissionError(
                 "training authorization identity or exposure ceiling does not match"
             )
+        validate_evidence(self, stage, evidence, steps=steps, git_sha=git_sha)
 
 
-def resource_projection(config: ExperimentC, *, used_bytes: int, exposures: int) -> dict:
+def resource_projection(
+    config: ExperimentC,
+    *,
+    used_bytes: int,
+    exposures: int,
+    source_payloads_in_baseline: bool = False,
+    staging_slots: int = 0,
+    filesystem_free_bytes: int | None = None,
+) -> dict:
     """Conservative byte estimates, using the verified dimensions and rank ownership."""
     n_layers, width, intermediate = config.architecture["selected_layers_per_model"], 2048, 8192
     n_models = len(config.models)
@@ -231,18 +237,37 @@ def resource_projection(config: ExperimentC, *, used_bytes: int, exposures: int)
     ledger_bytes = 110 * exposures + 512 * 1024**2
     checkpoint_bytes = weight_bytes * 3 + ledger_bytes + 2 * 1024**3
     milestones = sum(exposures >= n * 8192 for n in (12208, 30518, 61036))
+    if staging_slots not in (0, 1) or used_bytes < 0 or exposures <= 0:
+        raise ValueError("invalid storage projection inputs")
+    full_slots = config.runtime["keep_complete_checkpoints"] + staging_slots
     reserves = {
-        "source_download_reserve_bytes": sum(model.weight_bytes for model in config.models),
+        "source_download_reserve_bytes": (
+            0 if source_payloads_in_baseline else sum(model.weight_bytes for model in config.models)
+        ),
         "dataset_and_evaluation_reserve_bytes": 8 * 1024**3,
         "live_ledger_estimate_bytes": ledger_bytes,
-        "rolling_and_staging_checkpoint_bytes": 2 * checkpoint_bytes,
+        "rolling_and_staging_checkpoint_bytes": full_slots * checkpoint_bytes,
         "model_only_reserve_bytes": milestones * weight_bytes,
         "free_space_safety_reserve_bytes": 16 * 1024**3,
     }
     total = used_bytes + sum(reserves.values())
     cap = config.runtime["storage_ceiling_bytes"]
+    filesystem_remaining = (
+        filesystem_free_bytes - sum(reserves.values())
+        if filesystem_free_bytes is not None
+        else None
+    )
     return {
         "classification": "analytical_projection",
+        "source_payloads_in_baseline": source_payloads_in_baseline,
+        "full_checkpoint_slots": full_slots,
+        "filesystem_remaining_after_peak_bytes": filesystem_remaining,
+        "filesystem_monitoring_reserve_bytes": config.monitoring["storage_reserve_bytes"],
+        "storage_projection_qualifies": (
+            total <= cap
+            and filesystem_remaining is not None
+            and filesystem_remaining >= config.monitoring["storage_reserve_bytes"]
+        ),
         "rank_one_parameters": n_models * owner_rank_one,
         "model_owned_parameters_per_gpu": owner,
         "fp32_parameters_gradients_adam_bytes_per_gpu": 16 * owner,

@@ -1,0 +1,5666 @@
+{
+  "source": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54598216/localization_discovery.json",
+    "sha256": "ba7d1d05159ed21007f993009563ff543a66255cb5c5a174e99ab5a07fb89113"
+  },
+  "scope": "localization_discovery",
+  "matched": 100,
+  "excluded": 0,
+  "population": {
+    "prompts": 100,
+    "families": 20,
+    "near_duplicate_pairs_jaccard_at_least_0_85": {
+      "between_families": 2
+    }
+  },
+  "status": "DISCOVERY_ONLY",
+  "selected_layers": null,
+  "arms": {
+    "reference": {
+      "identity_max_margin_delta": 0.0,
+      "sham_max_margin_delta": 0.0,
+      "complete_donor_max_margin_delta": 0.0,
+      "native_donor_gap": {
+        "family_mean": 0.19723000526428222,
+        "families": 20,
+        "interval": [
+          0.17612244403362276,
+          0.2201349875926971
+        ]
+      },
+      "runtime": {
+        "gpu": "NVIDIA B200",
+        "peak_memory_bytes": 6757479424
+      },
+      "joint_native_weight_swaps": {
+        "model.layers.0": {
+          "family_mean": 0.008082058429718018,
+          "families": 20,
+          "interval": [
+            0.0029502379894256587,
+            0.012670740365982059
+          ]
+        },
+        "model.layers.1": {
+          "family_mean": 0.005829405784606934,
+          "families": 20,
+          "interval": [
+            0.0020607951879501344,
+            0.009513562679290771
+          ]
+        },
+        "model.layers.2": {
+          "family_mean": -0.009512300491333009,
+          "families": 20,
+          "interval": [
+            -0.012956480801105499,
+            -0.005763448715209967
+          ]
+        },
+        "model.layers.3": {
+          "family_mean": -0.005147230625152588,
+          "families": 20,
+          "interval": [
+            -0.00892879694700241,
+            -0.001272725760936739
+          ]
+        },
+        "model.layers.4": {
+          "family_mean": -0.005834364891052246,
+          "families": 20,
+          "interval": [
+            -0.010452272593975066,
+            -0.0011519359946250939
+          ]
+        },
+        "model.layers.5": {
+          "family_mean": -0.007480204105377197,
+          "families": 20,
+          "interval": [
+            -0.012996122300624847,
+            -0.0020341925621032734
+          ]
+        },
+        "model.layers.6": {
+          "family_mean": -0.004884650707244873,
+          "families": 20,
+          "interval": [
+            -0.009766811311244962,
+            0.00026207673549651637
+          ]
+        },
+        "model.layers.7": {
+          "family_mean": 0.0024429035186767575,
+          "families": 20,
+          "interval": [
+            -0.002208553731441498,
+            0.007145246684551236
+          ]
+        },
+        "model.layers.8": {
+          "family_mean": 0.003450255393981934,
+          "families": 20,
+          "interval": [
+            -0.00046361172199249243,
+            0.007413179278373709
+          ]
+        },
+        "model.layers.9": {
+          "family_mean": 0.007274975776672363,
+          "families": 20,
+          "interval": [
+            0.0031380527019500733,
+            0.011298711597919462
+          ]
+        },
+        "model.layers.10": {
+          "family_mean": 0.008710546493530272,
+          "families": 20,
+          "interval": [
+            0.004905718922615052,
+            0.012486351847648621
+          ]
+        },
+        "model.layers.11": {
+          "family_mean": 0.03541084051132202,
+          "families": 20,
+          "interval": [
+            0.030971991002559658,
+            0.040265559732913965
+          ]
+        },
+        "model.layers.12": {
+          "family_mean": 0.04506852626800538,
+          "families": 20,
+          "interval": [
+            0.04040705239772796,
+            0.05068183743953704
+          ]
+        },
+        "model.layers.13": {
+          "family_mean": 0.05562209844589233,
+          "families": 20,
+          "interval": [
+            0.051094618737697606,
+            0.05980167722702025
+          ]
+        },
+        "model.layers.14": {
+          "family_mean": 0.05736374855041504,
+          "families": 20,
+          "interval": [
+            0.05341023319959641,
+            0.061778507351875296
+          ]
+        },
+        "model.layers.15": {
+          "family_mean": 0.03551162958145142,
+          "families": 20,
+          "interval": [
+            0.031354559183120724,
+            0.03986937469244003
+          ]
+        },
+        "window_00": {
+          "family_mean": -0.03140434741973877,
+          "families": 20,
+          "interval": [
+            -0.04201311194896698,
+            -0.020179294049739848
+          ]
+        },
+        "window_01": {
+          "family_mean": -0.03726129531860352,
+          "families": 20,
+          "interval": [
+            -0.04801156425476075,
+            -0.025795994699001318
+          ]
+        },
+        "window_02": {
+          "family_mean": -0.03152515649795533,
+          "families": 20,
+          "interval": [
+            -0.04155042064189911,
+            -0.02018130421638489
+          ]
+        },
+        "window_03": {
+          "family_mean": -0.01646986484527588,
+          "families": 20,
+          "interval": [
+            -0.026805313766002654,
+            -0.005245343804359438
+          ]
+        },
+        "window_04": {
+          "family_mean": 0.016885490417480466,
+          "families": 20,
+          "interval": [
+            0.005395934522151948,
+            0.029049652755260467
+          ]
+        },
+        "window_05": {
+          "family_mean": 0.06999923944473266,
+          "families": 20,
+          "interval": [
+            0.05740637993812561,
+            0.08364349150657654
+          ]
+        },
+        "window_06": {
+          "family_mean": 0.13157548666000365,
+          "families": 20,
+          "interval": [
+            0.11632683700323104,
+            0.14847295945882796
+          ]
+        },
+        "window_07": {
+          "family_mean": 0.19830348730087277,
+          "families": 20,
+          "interval": [
+            0.18131656217575076,
+            0.2172195446491241
+          ]
+        },
+        "window_08": {
+          "family_mean": 0.2344950270652771,
+          "families": 20,
+          "interval": [
+            0.21627999520301816,
+            0.2549008767008782
+          ]
+        },
+        "model.embed_tokens": {
+          "family_mean": 0.001785576343536377,
+          "families": 20,
+          "interval": [
+            -0.002183823049068451,
+            0.005620529890060425
+          ]
+        },
+        "model.norm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "lm_head": {
+          "family_mean": -0.0003766679763793945,
+          "families": 20,
+          "interval": [
+            -0.0022475544810295106,
+            0.0013774719834327685
+          ]
+        },
+        "model.layers.0.self_attn": {
+          "family_mean": 0.01032242774963379,
+          "families": 20,
+          "interval": [
+            0.005370378553867341,
+            0.015403895854949948
+          ]
+        },
+        "model.layers.0.mlp": {
+          "family_mean": 0.00011366128921508787,
+          "families": 20,
+          "interval": [
+            -0.0030381714105606077,
+            0.0033394420742988576
+          ]
+        },
+        "model.layers.0.self_attn.q_norm": {
+          "family_mean": -0.0008172345161437987,
+          "families": 20,
+          "interval": [
+            -0.003898131191730499,
+            0.002524678528308863
+          ]
+        },
+        "model.layers.0.self_attn.k_norm": {
+          "family_mean": 0.0023094797134399414,
+          "families": 20,
+          "interval": [
+            -0.0014968109726905825,
+            0.006089465618133545
+          ]
+        },
+        "model.layers.0.post_attention_layernorm": {
+          "family_mean": 0.003395977020263672,
+          "families": 20,
+          "interval": [
+            -0.000416792035102844,
+            0.007292849779129029
+          ]
+        },
+        "model.layers.0.post_feedforward_layernorm": {
+          "family_mean": 0.001788628101348877,
+          "families": 20,
+          "interval": [
+            -0.002791382849216461,
+            0.006439944267272946
+          ]
+        },
+        "model.layers.1.self_attn": {
+          "family_mean": 0.003191211223602295,
+          "families": 20,
+          "interval": [
+            -0.0006155428886413572,
+            0.006690776765346522
+          ]
+        },
+        "model.layers.1.mlp": {
+          "family_mean": 0.0035971426963806153,
+          "families": 20,
+          "interval": [
+            -0.0006597278714179991,
+            0.008061343371868125
+          ]
+        },
+        "model.layers.1.self_attn.q_norm": {
+          "family_mean": 0.0023627710342407227,
+          "families": 20,
+          "interval": [
+            -0.0013153340220451355,
+            0.006048463225364683
+          ]
+        },
+        "model.layers.1.self_attn.k_norm": {
+          "family_mean": 0.002123692035675049,
+          "families": 20,
+          "interval": [
+            -0.0011493875384330746,
+            0.005690442264080042
+          ]
+        },
+        "model.layers.1.post_attention_layernorm": {
+          "family_mean": 0.0034462904930114753,
+          "families": 20,
+          "interval": [
+            -5.38908839225766e-05,
+            0.007034206748008727
+          ]
+        },
+        "model.layers.1.post_feedforward_layernorm": {
+          "family_mean": 0.0016490769386291505,
+          "families": 20,
+          "interval": [
+            -0.0025367057919502257,
+            0.00596222126483917
+          ]
+        },
+        "model.layers.2.self_attn": {
+          "family_mean": 0.0040371942520141604,
+          "families": 20,
+          "interval": [
+            0.0002613681554794311,
+            0.00790486305952072
+          ]
+        },
+        "model.layers.2.mlp": {
+          "family_mean": -0.006334853172302246,
+          "families": 20,
+          "interval": [
+            -0.009964187741279601,
+            -0.0026603246331214914
+          ]
+        },
+        "model.layers.2.self_attn.q_norm": {
+          "family_mean": 0.0013732266426086423,
+          "families": 20,
+          "interval": [
+            -0.0017718524336814878,
+            0.004347644388675691
+          ]
+        },
+        "model.layers.2.self_attn.k_norm": {
+          "family_mean": 0.0013187932968139649,
+          "families": 20,
+          "interval": [
+            -0.0018691507577896119,
+            0.004694634497165679
+          ]
+        },
+        "model.layers.2.post_attention_layernorm": {
+          "family_mean": 0.001686503887176514,
+          "families": 20,
+          "interval": [
+            -0.0025431176424026486,
+            0.005786965787410725
+          ]
+        },
+        "model.layers.2.post_feedforward_layernorm": {
+          "family_mean": 0.0019059443473815915,
+          "families": 20,
+          "interval": [
+            -0.002040459930896759,
+            0.005696183681488033
+          ]
+        },
+        "model.layers.3.self_attn": {
+          "family_mean": -0.00407865285873413,
+          "families": 20,
+          "interval": [
+            -0.008399186491966247,
+            0.000547144114971156
+          ]
+        },
+        "model.layers.3.mlp": {
+          "family_mean": -0.00043758153915405293,
+          "families": 20,
+          "interval": [
+            -0.003762874484062194,
+            0.002823595821857451
+          ]
+        },
+        "model.layers.3.self_attn.q_norm": {
+          "family_mean": 0.0024542546272277826,
+          "families": 20,
+          "interval": [
+            -0.00011542260646820071,
+            0.005089795291423797
+          ]
+        },
+        "model.layers.3.self_attn.k_norm": {
+          "family_mean": 0.0033472490310668943,
+          "families": 20,
+          "interval": [
+            -0.0003388736844062808,
+            0.00696570587158203
+          ]
+        },
+        "model.layers.3.post_attention_layernorm": {
+          "family_mean": 0.0014740538597106932,
+          "families": 20,
+          "interval": [
+            -0.002879982888698578,
+            0.005806668043136592
+          ]
+        },
+        "model.layers.3.post_feedforward_layernorm": {
+          "family_mean": 0.001012985706329346,
+          "families": 20,
+          "interval": [
+            -0.0025238613486289977,
+            0.004314142286777496
+          ]
+        },
+        "model.layers.4.self_attn": {
+          "family_mean": 0.0005695724487304689,
+          "families": 20,
+          "interval": [
+            -0.003189735293388366,
+            0.0042950924038887
+          ]
+        },
+        "model.layers.4.mlp": {
+          "family_mean": -0.005601625442504883,
+          "families": 20,
+          "interval": [
+            -0.009811066985130311,
+            -0.0011432632207870523
+          ]
+        },
+        "model.layers.4.self_attn.q_norm": {
+          "family_mean": 0.002305748462677002,
+          "families": 20,
+          "interval": [
+            -0.00040941792726516697,
+            0.004860227108001708
+          ]
+        },
+        "model.layers.4.self_attn.k_norm": {
+          "family_mean": 0.0021094489097595215,
+          "families": 20,
+          "interval": [
+            -0.0011954174041748048,
+            0.005274349749088288
+          ]
+        },
+        "model.layers.4.post_attention_layernorm": {
+          "family_mean": 0.0020386028289794923,
+          "families": 20,
+          "interval": [
+            -0.0012122453451156618,
+            0.005121704161167144
+          ]
+        },
+        "model.layers.4.post_feedforward_layernorm": {
+          "family_mean": 0.000920398235321045,
+          "families": 20,
+          "interval": [
+            -0.0031135988831520077,
+            0.005063425004482267
+          ]
+        },
+        "model.layers.5.self_attn": {
+          "family_mean": 0.0008780503273010252,
+          "families": 20,
+          "interval": [
+            -0.00332231616973877,
+            0.005013972222805021
+          ]
+        },
+        "model.layers.5.mlp": {
+          "family_mean": -0.002797083854675292,
+          "families": 20,
+          "interval": [
+            -0.005940626144409181,
+            0.0007191686034202533
+          ]
+        },
+        "model.layers.5.self_attn.q_norm": {
+          "family_mean": -0.00017982482910156258,
+          "families": 20,
+          "interval": [
+            -0.002344666719436646,
+            0.0019322006702423074
+          ]
+        },
+        "model.layers.5.self_attn.k_norm": {
+          "family_mean": 0.0014021658897399902,
+          "families": 20,
+          "interval": [
+            -0.0012073573470115662,
+            0.0038534896969795213
+          ]
+        },
+        "model.layers.5.post_attention_layernorm": {
+          "family_mean": -0.00032483339309692373,
+          "families": 20,
+          "interval": [
+            -0.0032636244297027587,
+            0.00276843249797821
+          ]
+        },
+        "model.layers.5.post_feedforward_layernorm": {
+          "family_mean": 0.0025055956840515136,
+          "families": 20,
+          "interval": [
+            -0.00018110036849975568,
+            0.0051018592715263355
+          ]
+        },
+        "model.layers.6.self_attn": {
+          "family_mean": -0.0011855244636535646,
+          "families": 20,
+          "interval": [
+            -0.00480754578113556,
+            0.0024198581576347334
+          ]
+        },
+        "model.layers.6.mlp": {
+          "family_mean": -0.001359293460845947,
+          "families": 20,
+          "interval": [
+            -0.005624576985836029,
+            0.0028967891335487336
+          ]
+        },
+        "model.layers.6.self_attn.q_norm": {
+          "family_mean": 0.0012173151969909666,
+          "families": 20,
+          "interval": [
+            -0.0007501446008682252,
+            0.0031918352842330924
+          ]
+        },
+        "model.layers.6.self_attn.k_norm": {
+          "family_mean": 0.0033608555793762213,
+          "families": 20,
+          "interval": [
+            0.00039700829982757576,
+            0.00633310353755951
+          ]
+        },
+        "model.layers.6.post_attention_layernorm": {
+          "family_mean": 0.0017816209793090824,
+          "families": 20,
+          "interval": [
+            -0.0011467816829681394,
+            0.004877983570098876
+          ]
+        },
+        "model.layers.6.post_feedforward_layernorm": {
+          "family_mean": 0.0008420658111572266,
+          "families": 20,
+          "interval": [
+            -0.002399864673614502,
+            0.004231005609035488
+          ]
+        },
+        "model.layers.7.self_attn": {
+          "family_mean": -0.0008606934547424316,
+          "families": 20,
+          "interval": [
+            -0.004582623600959778,
+            0.0028467185497283907
+          ]
+        },
+        "model.layers.7.mlp": {
+          "family_mean": 0.005758163928985596,
+          "families": 20,
+          "interval": [
+            0.0020159430503845217,
+            0.009285058379173275
+          ]
+        },
+        "model.layers.7.self_attn.q_norm": {
+          "family_mean": 0.00040118694305419907,
+          "families": 20,
+          "interval": [
+            -0.003860622942447662,
+            0.004638250768184661
+          ]
+        },
+        "model.layers.7.self_attn.k_norm": {
+          "family_mean": 0.003209831714630127,
+          "families": 20,
+          "interval": [
+            0.0004610673189163211,
+            0.006070764899253844
+          ]
+        },
+        "model.layers.7.post_attention_layernorm": {
+          "family_mean": 0.0019794011116027834,
+          "families": 20,
+          "interval": [
+            -0.0013912506699562076,
+            0.00544232678413391
+          ]
+        },
+        "model.layers.7.post_feedforward_layernorm": {
+          "family_mean": 0.001021585464477539,
+          "families": 20,
+          "interval": [
+            -0.002079968154430389,
+            0.004185680925846098
+          ]
+        },
+        "model.layers.8.self_attn": {
+          "family_mean": 0.0015250015258789066,
+          "families": 20,
+          "interval": [
+            -0.002720762133598328,
+            0.005959206104278555
+          ]
+        },
+        "model.layers.8.mlp": {
+          "family_mean": 0.003904428482055665,
+          "families": 20,
+          "interval": [
+            0.00017565321922302285,
+            0.007748818695545195
+          ]
+        },
+        "model.layers.8.self_attn.q_norm": {
+          "family_mean": -2.8140544891357273e-05,
+          "families": 20,
+          "interval": [
+            -0.002128764748573303,
+            0.002124529838562007
+          ]
+        },
+        "model.layers.8.self_attn.k_norm": {
+          "family_mean": 0.00112959623336792,
+          "families": 20,
+          "interval": [
+            -0.0009248134493827819,
+            0.003342446625232697
+          ]
+        },
+        "model.layers.8.post_attention_layernorm": {
+          "family_mean": 0.00038815498352050775,
+          "families": 20,
+          "interval": [
+            -0.0023832786679267885,
+            0.0033264207243919363
+          ]
+        },
+        "model.layers.8.post_feedforward_layernorm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "model.layers.9.self_attn": {
+          "family_mean": 0.0019256758689880373,
+          "families": 20,
+          "interval": [
+            -0.0013591909408569333,
+            0.005080851197242729
+          ]
+        },
+        "model.layers.9.mlp": {
+          "family_mean": 0.008826758861541748,
+          "families": 20,
+          "interval": [
+            0.005624034821987153,
+            0.012192167699337007
+          ]
+        },
+        "model.layers.9.self_attn.q_norm": {
+          "family_mean": 0.0017128872871398932,
+          "families": 20,
+          "interval": [
+            -0.0011704719066619872,
+            0.004596851408481597
+          ]
+        },
+        "model.layers.9.self_attn.k_norm": {
+          "family_mean": 0.0009075355529785161,
+          "families": 20,
+          "interval": [
+            -0.001593858778476715,
+            0.0033199007511138905
+          ]
+        },
+        "model.layers.9.post_attention_layernorm": {
+          "family_mean": 0.00250432014465332,
+          "families": 20,
+          "interval": [
+            -0.0004098867177963256,
+            0.005472146213054656
+          ]
+        },
+        "model.layers.9.post_feedforward_layernorm": {
+          "family_mean": 0.00347559928894043,
+          "families": 20,
+          "interval": [
+            0.0006396701335906984,
+            0.006468985438346858
+          ]
+        },
+        "model.layers.10.self_attn": {
+          "family_mean": 0.0059956336021423345,
+          "families": 20,
+          "interval": [
+            0.002214661002159119,
+            0.009714256525039672
+          ]
+        },
+        "model.layers.10.mlp": {
+          "family_mean": 0.005132143497467041,
+          "families": 20,
+          "interval": [
+            0.0022191671133041384,
+            0.00807816004753112
+          ]
+        },
+        "model.layers.10.self_attn.q_norm": {
+          "family_mean": -6.829261779785144e-05,
+          "families": 20,
+          "interval": [
+            -0.0018268582224845885,
+            0.0016737731695175167
+          ]
+        },
+        "model.layers.10.self_attn.k_norm": {
+          "family_mean": 0.0013490724563598635,
+          "families": 20,
+          "interval": [
+            -0.000975765109062195,
+            0.0035251358151435846
+          ]
+        },
+        "model.layers.10.post_attention_layernorm": {
+          "family_mean": 0.0028165292739868166,
+          "families": 20,
+          "interval": [
+            0.00044974303245544437,
+            0.00561885261535644
+          ]
+        },
+        "model.layers.10.post_feedforward_layernorm": {
+          "family_mean": 0.002209203243255615,
+          "families": 20,
+          "interval": [
+            -0.00041033989191055297,
+            0.0049332281351089444
+          ]
+        },
+        "model.layers.11.self_attn": {
+          "family_mean": 0.012101676464080809,
+          "families": 20,
+          "interval": [
+            0.00841767209768295,
+            0.015818653464317316
+          ]
+        },
+        "model.layers.11.mlp": {
+          "family_mean": 0.02163518190383911,
+          "families": 20,
+          "interval": [
+            0.01872839438915253,
+            0.02460536617040634
+          ]
+        },
+        "model.layers.11.self_attn.q_norm": {
+          "family_mean": 0.0010498762130737305,
+          "families": 20,
+          "interval": [
+            -0.0009238166213035585,
+            0.003054816484451292
+          ]
+        },
+        "model.layers.11.self_attn.k_norm": {
+          "family_mean": 0.0022181272506713863,
+          "families": 20,
+          "interval": [
+            9.052979946136472e-05,
+            0.004467699170112608
+          ]
+        },
+        "model.layers.11.post_attention_layernorm": {
+          "family_mean": 0.0016093444824218748,
+          "families": 20,
+          "interval": [
+            -0.0008689339160919189,
+            0.004190945744514461
+          ]
+        },
+        "model.layers.11.post_feedforward_layernorm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "model.layers.12.self_attn": {
+          "family_mean": 0.018716678619384763,
+          "families": 20,
+          "interval": [
+            0.01570515388250351,
+            0.021460492014884952
+          ]
+        },
+        "model.layers.12.mlp": {
+          "family_mean": 0.027181677818298333,
+          "families": 20,
+          "interval": [
+            0.023590666890144347,
+            0.030867341935634608
+          ]
+        },
+        "model.layers.12.self_attn.q_norm": {
+          "family_mean": -0.0007807779312133788,
+          "families": 20,
+          "interval": [
+            -0.0023330919146537783,
+            0.0005503110885620098
+          ]
+        },
+        "model.layers.12.self_attn.k_norm": {
+          "family_mean": 0.002187268733978271,
+          "families": 20,
+          "interval": [
+            0.0005058377385139465,
+            0.004139872610569
+          ]
+        },
+        "model.layers.12.post_attention_layernorm": {
+          "family_mean": 0.0014619612693786619,
+          "families": 20,
+          "interval": [
+            -0.0005827255845069885,
+            0.003749616682529449
+          ]
+        },
+        "model.layers.12.post_feedforward_layernorm": {
+          "family_mean": 0.0010548067092895506,
+          "families": 20,
+          "interval": [
+            -0.0010005519390106203,
+            0.0030660665631294212
+          ]
+        },
+        "model.layers.13.self_attn": {
+          "family_mean": 0.017927947044372557,
+          "families": 20,
+          "interval": [
+            0.014501992464065552,
+            0.021063904702663425
+          ]
+        },
+        "model.layers.13.mlp": {
+          "family_mean": 0.039600830078124996,
+          "families": 20,
+          "interval": [
+            0.037045537889003756,
+            0.0422292256951332
+          ]
+        },
+        "model.layers.13.self_attn.q_norm": {
+          "family_mean": 0.0024120974540710453,
+          "families": 20,
+          "interval": [
+            0.0014489638805389405,
+            0.0034236366152763367
+          ]
+        },
+        "model.layers.13.self_attn.k_norm": {
+          "family_mean": 0.00039272785186767546,
+          "families": 20,
+          "interval": [
+            -0.0012211187481880187,
+            0.002021910429000852
+          ]
+        },
+        "model.layers.13.post_attention_layernorm": {
+          "family_mean": 0.0017112565040588376,
+          "families": 20,
+          "interval": [
+            -0.0003093745112419127,
+            0.0036667357683181734
+          ]
+        },
+        "model.layers.13.post_feedforward_layernorm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "model.layers.14.self_attn": {
+          "family_mean": 0.019795897006988524,
+          "families": 20,
+          "interval": [
+            0.017669553399085998,
+            0.02187365198135376
+          ]
+        },
+        "model.layers.14.mlp": {
+          "family_mean": 0.03896836280822753,
+          "families": 20,
+          "interval": [
+            0.03506548672914505,
+            0.04374007701873779
+          ]
+        },
+        "model.layers.14.self_attn.q_norm": {
+          "family_mean": 0.001621870994567871,
+          "families": 20,
+          "interval": [
+            0.0004126608967781066,
+            0.0026397176980972282
+          ]
+        },
+        "model.layers.14.self_attn.k_norm": {
+          "family_mean": 0.0004036521911621094,
+          "families": 20,
+          "interval": [
+            -0.001014382302761078,
+            0.0018318231105804443
+          ]
+        },
+        "model.layers.14.post_attention_layernorm": {
+          "family_mean": 0.0012664079666137693,
+          "families": 20,
+          "interval": [
+            -0.0001975569128990174,
+            0.0027066173553466797
+          ]
+        },
+        "model.layers.14.post_feedforward_layernorm": {
+          "family_mean": 0.0010016918182373046,
+          "families": 20,
+          "interval": [
+            -0.0006935423016548158,
+            0.0027195274829864497
+          ]
+        },
+        "model.layers.15.self_attn": {
+          "family_mean": 0.02220548152923584,
+          "families": 20,
+          "interval": [
+            0.019652943909168247,
+            0.024562539935112
+          ]
+        },
+        "model.layers.15.mlp": {
+          "family_mean": 0.012870731353759764,
+          "families": 20,
+          "interval": [
+            0.009350550115108491,
+            0.016288200378417966
+          ]
+        },
+        "model.layers.15.self_attn.q_norm": {
+          "family_mean": -0.000521235466003418,
+          "families": 20,
+          "interval": [
+            -0.0010418397188186644,
+            -2.0639300346375026e-05
+          ]
+        },
+        "model.layers.15.self_attn.k_norm": {
+          "family_mean": 0.0004658794403076171,
+          "families": 20,
+          "interval": [
+            -0.00022448676824569704,
+            0.0011230405569076529
+          ]
+        },
+        "model.layers.15.post_attention_layernorm": {
+          "family_mean": 0.00028976917266845706,
+          "families": 20,
+          "interval": [
+            -0.0008080224394798279,
+            0.0013888787031173695
+          ]
+        },
+        "model.layers.15.post_feedforward_layernorm": {
+          "family_mean": -0.00011028051376342774,
+          "families": 20,
+          "interval": [
+            -0.0005249943733215332,
+            0.0002759076356887816
+          ]
+        },
+        "model.layers.0.self_attn.q_proj": {
+          "family_mean": -0.0013743281364440919,
+          "families": 20,
+          "interval": [
+            -0.004884640753269194,
+            0.001791773200035095
+          ]
+        },
+        "model.layers.0.self_attn.k_proj": {
+          "family_mean": 0.003979442119598388,
+          "families": 20,
+          "interval": [
+            0.0013870303630828856,
+            0.006439780473709103
+          ]
+        },
+        "model.layers.0.self_attn.v_proj": {
+          "family_mean": 0.00703134536743164,
+          "families": 20,
+          "interval": [
+            0.0022903760075569154,
+            0.011720364868640896
+          ]
+        },
+        "model.layers.0.self_attn.o_proj": {
+          "family_mean": 0.005772521495819092,
+          "families": 20,
+          "interval": [
+            0.0020810885429382326,
+            0.00925952762365341
+          ]
+        },
+        "model.layers.0.mlp.gate_proj": {
+          "family_mean": 0.0008918261528015137,
+          "families": 20,
+          "interval": [
+            -0.0032942152023315427,
+            0.005166767656803127
+          ]
+        },
+        "model.layers.0.mlp.up_proj": {
+          "family_mean": 0.0007078599929809569,
+          "families": 20,
+          "interval": [
+            -0.003436249554157257,
+            0.00499780189990997
+          ]
+        },
+        "model.layers.0.mlp.down_proj": {
+          "family_mean": 0.0036797761917114263,
+          "families": 20,
+          "interval": [
+            0.00035843622684478743,
+            0.00694947868585586
+          ]
+        },
+        "model.layers.1.self_attn.q_proj": {
+          "family_mean": 0.0046028733253479,
+          "families": 20,
+          "interval": [
+            0.0014282420277595524,
+            0.007884794533252715
+          ]
+        },
+        "model.layers.1.self_attn.k_proj": {
+          "family_mean": -0.00014711618423461905,
+          "families": 20,
+          "interval": [
+            -0.004006405591964721,
+            0.0036963624954223623
+          ]
+        },
+        "model.layers.1.self_attn.v_proj": {
+          "family_mean": 0.004785962104797363,
+          "families": 20,
+          "interval": [
+            0.0008045734167098999,
+            0.008870394766330716
+          ]
+        },
+        "model.layers.1.self_attn.o_proj": {
+          "family_mean": 0.0020538902282714847,
+          "families": 20,
+          "interval": [
+            -0.0023556114435195922,
+            0.006474652051925652
+          ]
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "family_mean": 0.0022728824615478515,
+          "families": 20,
+          "interval": [
+            -0.0016243138313293455,
+            0.005995714962482443
+          ]
+        },
+        "model.layers.1.mlp.up_proj": {
+          "family_mean": 0.004994652271270751,
+          "families": 20,
+          "interval": [
+            0.0013674907088279725,
+            0.008312131941318513
+          ]
+        },
+        "model.layers.1.mlp.down_proj": {
+          "family_mean": 0.0026853203773498533,
+          "families": 20,
+          "interval": [
+            -0.0018342769742012031,
+            0.006978761196136468
+          ]
+        },
+        "model.layers.2.self_attn.q_proj": {
+          "family_mean": 0.0011682486534118654,
+          "families": 20,
+          "interval": [
+            -0.0032498297691345218,
+            0.005564731240272522
+          ]
+        },
+        "model.layers.2.self_attn.k_proj": {
+          "family_mean": 0.0031342172622680665,
+          "families": 20,
+          "interval": [
+            -0.0005898748636245731,
+            0.007004017293453214
+          ]
+        },
+        "model.layers.2.self_attn.v_proj": {
+          "family_mean": 0.0022731494903564455,
+          "families": 20,
+          "interval": [
+            -0.0016933751702308648,
+            0.00620910024642944
+          ]
+        },
+        "model.layers.2.self_attn.o_proj": {
+          "family_mean": 0.0008642506599426268,
+          "families": 20,
+          "interval": [
+            -0.002677434325218201,
+            0.004345407783985136
+          ]
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "family_mean": 0.001849625110626221,
+          "families": 20,
+          "interval": [
+            -0.0015093275904655456,
+            0.005531012773513792
+          ]
+        },
+        "model.layers.2.mlp.up_proj": {
+          "family_mean": -0.002673468589782715,
+          "families": 20,
+          "interval": [
+            -0.005382302165031433,
+            0.0003084954619407641
+          ]
+        },
+        "model.layers.2.mlp.down_proj": {
+          "family_mean": 0.0001286721229553223,
+          "families": 20,
+          "interval": [
+            -0.003855439603328705,
+            0.004012118816375731
+          ]
+        },
+        "model.layers.3.self_attn.q_proj": {
+          "family_mean": 0.0016250133514404297,
+          "families": 20,
+          "interval": [
+            -0.0027429964542388914,
+            0.006036706149578093
+          ]
+        },
+        "model.layers.3.self_attn.k_proj": {
+          "family_mean": 0.0009654021263122561,
+          "families": 20,
+          "interval": [
+            -0.0033337379693984984,
+            0.0051763147711753835
+          ]
+        },
+        "model.layers.3.self_attn.v_proj": {
+          "family_mean": 5.844831466674798e-05,
+          "families": 20,
+          "interval": [
+            -0.0036432510018348696,
+            0.003607732892036438
+          ]
+        },
+        "model.layers.3.self_attn.o_proj": {
+          "family_mean": -0.0012179350852966312,
+          "families": 20,
+          "interval": [
+            -0.00488115531206131,
+            0.002597238302230833
+          ]
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "family_mean": 0.0033473849296569826,
+          "families": 20,
+          "interval": [
+            -0.0005197197198867798,
+            0.006881001591682434
+          ]
+        },
+        "model.layers.3.mlp.up_proj": {
+          "family_mean": 0.0023123621940612793,
+          "families": 20,
+          "interval": [
+            -0.0018211514949798581,
+            0.006801579117774962
+          ]
+        },
+        "model.layers.3.mlp.down_proj": {
+          "family_mean": 0.0013366007804870603,
+          "families": 20,
+          "interval": [
+            -0.0015637889504432675,
+            0.004481251955032348
+          ]
+        },
+        "model.layers.4.self_attn.q_proj": {
+          "family_mean": 0.0034192132949829104,
+          "families": 20,
+          "interval": [
+            -0.0003643763065338132,
+            0.007157527208328244
+          ]
+        },
+        "model.layers.4.self_attn.k_proj": {
+          "family_mean": -8.751869201660165e-05,
+          "families": 20,
+          "interval": [
+            -0.003891717851161957,
+            0.0038108619451522794
+          ]
+        },
+        "model.layers.4.self_attn.v_proj": {
+          "family_mean": 0.0013620638847351078,
+          "families": 20,
+          "interval": [
+            -0.0018450472354888917,
+            0.004606023371219633
+          ]
+        },
+        "model.layers.4.self_attn.o_proj": {
+          "family_mean": 0.00018347024917602533,
+          "families": 20,
+          "interval": [
+            -0.002974833786487579,
+            0.003264697372913358
+          ]
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "family_mean": -0.0004428744316101078,
+          "families": 20,
+          "interval": [
+            -0.0037923194169998176,
+            0.002767145454883573
+          ]
+        },
+        "model.layers.4.mlp.up_proj": {
+          "family_mean": -0.0031892538070678713,
+          "families": 20,
+          "interval": [
+            -0.006798609375953675,
+            0.0005041176676750155
+          ]
+        },
+        "model.layers.4.mlp.down_proj": {
+          "family_mean": 0.0023480463027954106,
+          "families": 20,
+          "interval": [
+            -0.0017549588680267332,
+            0.006489701151847835
+          ]
+        },
+        "model.layers.5.self_attn.q_proj": {
+          "family_mean": 0.002959330081939697,
+          "families": 20,
+          "interval": [
+            -0.00013541609048843371,
+            0.006141485273838043
+          ]
+        },
+        "model.layers.5.self_attn.k_proj": {
+          "family_mean": -5.8403015136718935e-05,
+          "families": 20,
+          "interval": [
+            -0.0028835123777389534,
+            0.0029044564962387074
+          ]
+        },
+        "model.layers.5.self_attn.v_proj": {
+          "family_mean": 0.0012112593650817872,
+          "families": 20,
+          "interval": [
+            -0.002617100059986115,
+            0.005075705230236052
+          ]
+        },
+        "model.layers.5.self_attn.o_proj": {
+          "family_mean": -0.00030938148498535153,
+          "families": 20,
+          "interval": [
+            -0.004087741434574127,
+            0.0037317149639129557
+          ]
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "family_mean": -0.0004718494415283204,
+          "families": 20,
+          "interval": [
+            -0.004333391964435577,
+            0.00341709417104721
+          ]
+        },
+        "model.layers.5.mlp.up_proj": {
+          "family_mean": -0.0017484164237976077,
+          "families": 20,
+          "interval": [
+            -0.0050894922018051144,
+            0.0014558764100074768
+          ]
+        },
+        "model.layers.5.mlp.down_proj": {
+          "family_mean": -0.0016756153106689455,
+          "families": 20,
+          "interval": [
+            -0.0054102507829666135,
+            0.0022026625871658318
+          ]
+        },
+        "model.layers.6.self_attn.q_proj": {
+          "family_mean": 0.0010220479965209958,
+          "families": 20,
+          "interval": [
+            -0.002181797862052918,
+            0.004057960033416748
+          ]
+        },
+        "model.layers.6.self_attn.k_proj": {
+          "family_mean": -0.0002456665039062501,
+          "families": 20,
+          "interval": [
+            -0.003954438269138335,
+            0.00325277405977249
+          ]
+        },
+        "model.layers.6.self_attn.v_proj": {
+          "family_mean": 0.002965266704559327,
+          "families": 20,
+          "interval": [
+            -0.0002487505674362182,
+            0.005993973612785339
+          ]
+        },
+        "model.layers.6.self_attn.o_proj": {
+          "family_mean": 0.002894377708435058,
+          "families": 20,
+          "interval": [
+            -0.0007768989205360414,
+            0.006375448644161225
+          ]
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "family_mean": 9.198427200317392e-05,
+          "families": 20,
+          "interval": [
+            -0.0029195606112480165,
+            0.0032144610881805406
+          ]
+        },
+        "model.layers.6.mlp.up_proj": {
+          "family_mean": 0.002360448837280273,
+          "families": 20,
+          "interval": [
+            -0.0008229507207870483,
+            0.005685658991336819
+          ]
+        },
+        "model.layers.6.mlp.down_proj": {
+          "family_mean": 0.0004369187355041503,
+          "families": 20,
+          "interval": [
+            -0.0028446576595306397,
+            0.003708062887191768
+          ]
+        },
+        "model.layers.7.self_attn.q_proj": {
+          "family_mean": 0.0011764168739318848,
+          "families": 20,
+          "interval": [
+            -0.0027082604169845577,
+            0.004789717495441436
+          ]
+        },
+        "model.layers.7.self_attn.k_proj": {
+          "family_mean": 0.0012762689590454103,
+          "families": 20,
+          "interval": [
+            -0.00062403666973114,
+            0.0032195167541503897
+          ]
+        },
+        "model.layers.7.self_attn.v_proj": {
+          "family_mean": 0.0003559541702270508,
+          "families": 20,
+          "interval": [
+            -0.0028667384386062626,
+            0.0036721695065498328
+          ]
+        },
+        "model.layers.7.self_attn.o_proj": {
+          "family_mean": 0.0007990670204162598,
+          "families": 20,
+          "interval": [
+            -0.0025963815450668333,
+            0.004276138305664059
+          ]
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "family_mean": 0.0014489316940307618,
+          "families": 20,
+          "interval": [
+            -0.0021473303437232975,
+            0.0048693951368331875
+          ]
+        },
+        "model.layers.7.mlp.up_proj": {
+          "family_mean": 0.0033883833885192866,
+          "families": 20,
+          "interval": [
+            -0.00014277583360672,
+            0.007050484955310821
+          ]
+        },
+        "model.layers.7.mlp.down_proj": {
+          "family_mean": 0.0046429562568664545,
+          "families": 20,
+          "interval": [
+            0.0011421707272529602,
+            0.008128676176071166
+          ]
+        },
+        "model.layers.8.self_attn.q_proj": {
+          "family_mean": 0.001160736083984375,
+          "families": 20,
+          "interval": [
+            -0.0019246479868888855,
+            0.004268312096595763
+          ]
+        },
+        "model.layers.8.self_attn.k_proj": {
+          "family_mean": 0.0035999298095703127,
+          "families": 20,
+          "interval": [
+            9.938198328018219e-05,
+            0.00704591226577758
+          ]
+        },
+        "model.layers.8.self_attn.v_proj": {
+          "family_mean": 0.001249091625213623,
+          "families": 20,
+          "interval": [
+            -0.002383664608001709,
+            0.004865088641643525
+          ]
+        },
+        "model.layers.8.self_attn.o_proj": {
+          "family_mean": 0.0014499425888061523,
+          "families": 20,
+          "interval": [
+            -0.001702202558517456,
+            0.004310425162315366
+          ]
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "family_mean": 0.0014776802062988282,
+          "families": 20,
+          "interval": [
+            -0.0013988307118415829,
+            0.004310387670993799
+          ]
+        },
+        "model.layers.8.mlp.up_proj": {
+          "family_mean": 0.002656886577606201,
+          "families": 20,
+          "interval": [
+            -0.000342046082019806,
+            0.005698027491569517
+          ]
+        },
+        "model.layers.8.mlp.down_proj": {
+          "family_mean": 0.0021753692626953125,
+          "families": 20,
+          "interval": [
+            -0.0011294254660606383,
+            0.005410689413547515
+          ]
+        },
+        "model.layers.9.self_attn.q_proj": {
+          "family_mean": 0.0012848544120788574,
+          "families": 20,
+          "interval": [
+            -0.001827802002429962,
+            0.004084169626235959
+          ]
+        },
+        "model.layers.9.self_attn.k_proj": {
+          "family_mean": 0.0010223245620727538,
+          "families": 20,
+          "interval": [
+            -0.001944566071033478,
+            0.003905727863311764
+          ]
+        },
+        "model.layers.9.self_attn.v_proj": {
+          "family_mean": 0.003005058765411377,
+          "families": 20,
+          "interval": [
+            -0.0007079059481620784,
+            0.006438835799694058
+          ]
+        },
+        "model.layers.9.self_attn.o_proj": {
+          "family_mean": 0.002356510162353515,
+          "families": 20,
+          "interval": [
+            -0.0011964149475097653,
+            0.00602790337800979
+          ]
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "family_mean": 0.0015680003166198726,
+          "families": 20,
+          "interval": [
+            -0.0015371714830398559,
+            0.004680644094943999
+          ]
+        },
+        "model.layers.9.mlp.up_proj": {
+          "family_mean": 0.005623526573181152,
+          "families": 20,
+          "interval": [
+            0.0018397561907768248,
+            0.009283210515975951
+          ]
+        },
+        "model.layers.9.mlp.down_proj": {
+          "family_mean": 0.005370948314666747,
+          "families": 20,
+          "interval": [
+            0.0025376353859901434,
+            0.00811702197790146
+          ]
+        },
+        "model.layers.10.self_attn.q_proj": {
+          "family_mean": 0.0006358122825622559,
+          "families": 20,
+          "interval": [
+            -0.0018893862962722776,
+            0.002965909302234645
+          ]
+        },
+        "model.layers.10.self_attn.k_proj": {
+          "family_mean": 0.0022468829154968263,
+          "families": 20,
+          "interval": [
+            -0.00029143464565277097,
+            0.004843585610389706
+          ]
+        },
+        "model.layers.10.self_attn.v_proj": {
+          "family_mean": 0.004499967098236084,
+          "families": 20,
+          "interval": [
+            0.001298457384109497,
+            0.007686167955398557
+          ]
+        },
+        "model.layers.10.self_attn.o_proj": {
+          "family_mean": 0.004912140369415283,
+          "families": 20,
+          "interval": [
+            0.0016414024233818057,
+            0.008002671062946321
+          ]
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "family_mean": 0.0013910484313964843,
+          "families": 20,
+          "interval": [
+            -0.0013921128511428832,
+            0.0041144627332687376
+          ]
+        },
+        "model.layers.10.mlp.up_proj": {
+          "family_mean": 0.0004314208030700683,
+          "families": 20,
+          "interval": [
+            -0.0026817292571067806,
+            0.0037363159060478214
+          ]
+        },
+        "model.layers.10.mlp.down_proj": {
+          "family_mean": 0.003742480278015136,
+          "families": 20,
+          "interval": [
+            0.001137372255325317,
+            0.0064696875214576705
+          ]
+        },
+        "model.layers.11.self_attn.q_proj": {
+          "family_mean": 0.00031054735183715825,
+          "families": 20,
+          "interval": [
+            -0.0021646646261215216,
+            0.0026720302700996403
+          ]
+        },
+        "model.layers.11.self_attn.k_proj": {
+          "family_mean": 0.0034389042854309085,
+          "families": 20,
+          "interval": [
+            0.0008653706312179567,
+            0.005972707152366635
+          ]
+        },
+        "model.layers.11.self_attn.v_proj": {
+          "family_mean": 0.007785992622375487,
+          "families": 20,
+          "interval": [
+            0.005471726477146149,
+            0.010188291072845457
+          ]
+        },
+        "model.layers.11.self_attn.o_proj": {
+          "family_mean": 0.003921580314636231,
+          "families": 20,
+          "interval": [
+            0.0009530776739120482,
+            0.0069191577434539785
+          ]
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "family_mean": 0.0019250035285949714,
+          "families": 20,
+          "interval": [
+            -0.0006870080828666687,
+            0.00447728681564331
+          ]
+        },
+        "model.layers.11.mlp.up_proj": {
+          "family_mean": 0.008466174602508546,
+          "families": 20,
+          "interval": [
+            0.005410648226737976,
+            0.011310627222061154
+          ]
+        },
+        "model.layers.11.mlp.down_proj": {
+          "family_mean": 0.011697916984558103,
+          "families": 20,
+          "interval": [
+            0.008472030520439149,
+            0.014921661913394928
+          ]
+        },
+        "model.layers.12.self_attn.q_proj": {
+          "family_mean": 0.0024533796310424803,
+          "families": 20,
+          "interval": [
+            -0.00011526036262512207,
+            0.00498814237117767
+          ]
+        },
+        "model.layers.12.self_attn.k_proj": {
+          "family_mean": 0.003955440521240234,
+          "families": 20,
+          "interval": [
+            0.0016343646645545964,
+            0.006266174912452697
+          ]
+        },
+        "model.layers.12.self_attn.v_proj": {
+          "family_mean": 0.009040091037750246,
+          "families": 20,
+          "interval": [
+            0.006372815310955047,
+            0.011530452370643615
+          ]
+        },
+        "model.layers.12.self_attn.o_proj": {
+          "family_mean": 0.009305427074432373,
+          "families": 20,
+          "interval": [
+            0.006543137848377227,
+            0.012146238088607783
+          ]
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "family_mean": 0.0049235796928405766,
+          "families": 20,
+          "interval": [
+            0.0024997112751007082,
+            0.006863008260726928
+          ]
+        },
+        "model.layers.12.mlp.up_proj": {
+          "family_mean": 0.00912465810775757,
+          "families": 20,
+          "interval": [
+            0.006149379909038544,
+            0.012014929890632629
+          ]
+        },
+        "model.layers.12.mlp.down_proj": {
+          "family_mean": 0.014852633476257326,
+          "families": 20,
+          "interval": [
+            0.011726369142532347,
+            0.018037047445774078
+          ]
+        },
+        "model.layers.13.self_attn.q_proj": {
+          "family_mean": -0.0002272081375122071,
+          "families": 20,
+          "interval": [
+            -0.002256437122821808,
+            0.0021493651270866367
+          ]
+        },
+        "model.layers.13.self_attn.k_proj": {
+          "family_mean": 0.0009556579589843753,
+          "families": 20,
+          "interval": [
+            -0.0008042997121810912,
+            0.0026296606063842764
+          ]
+        },
+        "model.layers.13.self_attn.v_proj": {
+          "family_mean": 0.010907280445098878,
+          "families": 20,
+          "interval": [
+            0.008463792026042938,
+            0.013117501080036162
+          ]
+        },
+        "model.layers.13.self_attn.o_proj": {
+          "family_mean": 0.010042040348052976,
+          "families": 20,
+          "interval": [
+            0.007422327220439912,
+            0.012484986305236813
+          ]
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "family_mean": 0.0065845513343811045,
+          "families": 20,
+          "interval": [
+            0.004403596222400666,
+            0.008821237504482266
+          ]
+        },
+        "model.layers.13.mlp.up_proj": {
+          "family_mean": 0.0065933847427368155,
+          "families": 20,
+          "interval": [
+            0.004684165239334107,
+            0.008394560039043425
+          ]
+        },
+        "model.layers.13.mlp.down_proj": {
+          "family_mean": 0.029429383277893066,
+          "families": 20,
+          "interval": [
+            0.026856177747249604,
+            0.031904795587062836
+          ]
+        },
+        "model.layers.14.self_attn.q_proj": {
+          "family_mean": 0.001446812152862549,
+          "families": 20,
+          "interval": [
+            -0.00023729217052459713,
+            0.003268137335777281
+          ]
+        },
+        "model.layers.14.self_attn.k_proj": {
+          "family_mean": 0.001360948085784912,
+          "families": 20,
+          "interval": [
+            -0.0006143180727958678,
+            0.0034225125312805174
+          ]
+        },
+        "model.layers.14.self_attn.v_proj": {
+          "family_mean": 0.012599172592163085,
+          "families": 20,
+          "interval": [
+            0.01052600872516632,
+            0.014499030113220216
+          ]
+        },
+        "model.layers.14.self_attn.o_proj": {
+          "family_mean": 0.007732760906219484,
+          "families": 20,
+          "interval": [
+            0.005552313983440398,
+            0.009876503467559812
+          ]
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "family_mean": 0.006053092479705811,
+          "families": 20,
+          "interval": [
+            0.0039028719067573546,
+            0.008111167073249817
+          ]
+        },
+        "model.layers.14.mlp.up_proj": {
+          "family_mean": 0.010978906154632569,
+          "families": 20,
+          "interval": [
+            0.009037278354167937,
+            0.012997743606567384
+          ]
+        },
+        "model.layers.14.mlp.down_proj": {
+          "family_mean": 0.024025962352752683,
+          "families": 20,
+          "interval": [
+            0.021101543724536893,
+            0.027090056061744687
+          ]
+        },
+        "model.layers.15.self_attn.q_proj": {
+          "family_mean": 0.0005100178718566896,
+          "families": 20,
+          "interval": [
+            -0.000850368857383728,
+            0.001895844936370849
+          ]
+        },
+        "model.layers.15.self_attn.k_proj": {
+          "family_mean": 0.0005584263801574705,
+          "families": 20,
+          "interval": [
+            -0.0009720939397811891,
+            0.0021564683318138116
+          ]
+        },
+        "model.layers.15.self_attn.v_proj": {
+          "family_mean": 0.014202795028686524,
+          "families": 20,
+          "interval": [
+            0.012264784455299375,
+            0.016292473316192622
+          ]
+        },
+        "model.layers.15.self_attn.o_proj": {
+          "family_mean": 0.0072726988792419425,
+          "families": 20,
+          "interval": [
+            0.005968627393245697,
+            0.008610325515270231
+          ]
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "family_mean": 0.0045113348960876464,
+          "families": 20,
+          "interval": [
+            0.003060762703418732,
+            0.005916766345500944
+          ]
+        },
+        "model.layers.15.mlp.up_proj": {
+          "family_mean": 0.003237600326538086,
+          "families": 20,
+          "interval": [
+            0.0017077846527099613,
+            0.004713802695274349
+          ]
+        },
+        "model.layers.15.mlp.down_proj": {
+          "family_mean": 0.0089896559715271,
+          "families": 20,
+          "interval": [
+            0.005980884134769441,
+            0.012076792180538176
+          ]
+        },
+        "window_00_self_attn": {
+          "family_mean": -0.0029124808311462407,
+          "families": 20,
+          "interval": [
+            -0.007653553724288941,
+            0.0016451059579849234
+          ]
+        },
+        "window_00_mlp": {
+          "family_mean": -0.027144827842712403,
+          "families": 20,
+          "interval": [
+            -0.03394172555208207,
+            -0.0206164819598198
+          ]
+        },
+        "window_01_self_attn": {
+          "family_mean": -0.010142464637756348,
+          "families": 20,
+          "interval": [
+            -0.01619478511810303,
+            -0.0037482379674911616
+          ]
+        },
+        "window_01_mlp": {
+          "family_mean": -0.02155097246170044,
+          "families": 20,
+          "interval": [
+            -0.03003656548261642,
+            -0.012513804733753207
+          ]
+        },
+        "window_02_self_attn": {
+          "family_mean": -0.012347431182861328,
+          "families": 20,
+          "interval": [
+            -0.019169168591499322,
+            -0.004919446587562567
+          ]
+        },
+        "window_02_mlp": {
+          "family_mean": -0.018295297622680666,
+          "families": 20,
+          "interval": [
+            -0.025674978137016292,
+            -0.010658861458301546
+          ]
+        },
+        "window_03_self_attn": {
+          "family_mean": -0.00681537389755249,
+          "families": 20,
+          "interval": [
+            -0.012740614533424378,
+            -0.0004443548917770714
+          ]
+        },
+        "window_03_mlp": {
+          "family_mean": -0.006557669639587402,
+          "families": 20,
+          "interval": [
+            -0.014528875708580018,
+            0.0019639282822608755
+          ]
+        },
+        "window_04_self_attn": {
+          "family_mean": 0.006473560333251954,
+          "families": 20,
+          "interval": [
+            0.0005613546371459962,
+            0.013135052084922789
+          ]
+        },
+        "window_04_mlp": {
+          "family_mean": 0.017435929775238036,
+          "families": 20,
+          "interval": [
+            0.007766061902046204,
+            0.026984948277473445
+          ]
+        },
+        "window_05_self_attn": {
+          "family_mean": 0.024979228973388667,
+          "families": 20,
+          "interval": [
+            0.018901020228862767,
+            0.031065898239612574
+          ]
+        },
+        "window_05_mlp": {
+          "family_mean": 0.049656322002410894,
+          "families": 20,
+          "interval": [
+            0.04143940234184265,
+            0.05792183387279512
+          ]
+        },
+        "window_06_self_attn": {
+          "family_mean": 0.040982363224029546,
+          "families": 20,
+          "interval": [
+            0.03548653823137284,
+            0.04683952510356902
+          ]
+        },
+        "window_06_mlp": {
+          "family_mean": 0.09298455953598023,
+          "families": 20,
+          "interval": [
+            0.08348597955703736,
+            0.10269181931018825
+          ]
+        },
+        "window_07_self_attn": {
+          "family_mean": 0.06698099851608277,
+          "families": 20,
+          "interval": [
+            0.06042073094844818,
+            0.07433463901281355
+          ]
+        },
+        "window_07_mlp": {
+          "family_mean": 0.13478339195251468,
+          "families": 20,
+          "interval": [
+            0.12199763840436936,
+            0.1473733658194542
+          ]
+        },
+        "window_08_self_attn": {
+          "family_mean": 0.08899539470672609,
+          "families": 20,
+          "interval": [
+            0.08261092501878739,
+            0.09581557160615922
+          ]
+        },
+        "window_08_mlp": {
+          "family_mean": 0.14968878984451292,
+          "families": 20,
+          "interval": [
+            0.13409258586168288,
+            0.16536765021085736
+          ]
+        }
+      },
+      "activation_full": {
+        "model.layers.0": {
+          "family_mean": 0.007063424587249757,
+          "families": 20,
+          "interval": [
+            0.0023206387162208555,
+            0.011348747432231902
+          ]
+        },
+        "model.layers.0.self_attn": {
+          "family_mean": 0.010175755023956299,
+          "families": 20,
+          "interval": [
+            0.004810477316379547,
+            0.01528382551670074
+          ]
+        },
+        "model.layers.0.mlp": {
+          "family_mean": 0.009442024230957032,
+          "families": 20,
+          "interval": [
+            0.005233200073242188,
+            0.013278516888618468
+          ]
+        },
+        "model.layers.1": {
+          "family_mean": 0.01078171968460083,
+          "families": 20,
+          "interval": [
+            0.005898536324501037,
+            0.01539877367019653
+          ]
+        },
+        "model.layers.1.self_attn": {
+          "family_mean": 0.006365067958831787,
+          "families": 20,
+          "interval": [
+            0.0018354175090789797,
+            0.01056954163312912
+          ]
+        },
+        "model.layers.1.mlp": {
+          "family_mean": 0.005836124420166016,
+          "families": 20,
+          "interval": [
+            -0.0005245410203933713,
+            0.012145942807197569
+          ]
+        },
+        "model.layers.2": {
+          "family_mean": 0.0005160975456237794,
+          "families": 20,
+          "interval": [
+            -0.004852870106697082,
+            0.005702950358390806
+          ]
+        },
+        "model.layers.2.self_attn": {
+          "family_mean": 0.005903985500335693,
+          "families": 20,
+          "interval": [
+            0.0013830437660217292,
+            0.010176119506359098
+          ]
+        },
+        "model.layers.2.mlp": {
+          "family_mean": -0.0048970341682434086,
+          "families": 20,
+          "interval": [
+            -0.0100161070227623,
+            0.00020304030179976875
+          ]
+        },
+        "model.layers.3": {
+          "family_mean": -0.007653770446777343,
+          "families": 20,
+          "interval": [
+            -0.013884127855300899,
+            -0.0019256680607795725
+          ]
+        },
+        "model.layers.3.self_attn": {
+          "family_mean": -0.0030947184562683102,
+          "families": 20,
+          "interval": [
+            -0.006429547905921935,
+            0.0002728127837181081
+          ]
+        },
+        "model.layers.3.mlp": {
+          "family_mean": -0.0009401392936706544,
+          "families": 20,
+          "interval": [
+            -0.005486893236637115,
+            0.0033238242268562204
+          ]
+        },
+        "model.layers.4": {
+          "family_mean": -0.016701478958129887,
+          "families": 20,
+          "interval": [
+            -0.024786726117134093,
+            -0.00875474321842194
+          ]
+        },
+        "model.layers.4.self_attn": {
+          "family_mean": 0.0074032568931579595,
+          "families": 20,
+          "interval": [
+            0.0028280522227287297,
+            0.011542230367660515
+          ]
+        },
+        "model.layers.4.mlp": {
+          "family_mean": -0.004659223556518554,
+          "families": 20,
+          "interval": [
+            -0.01052387273311615,
+            0.0010125223994255036
+          ]
+        },
+        "model.layers.5": {
+          "family_mean": -0.026624336242675788,
+          "families": 20,
+          "interval": [
+            -0.03595189660787583,
+            -0.016568250894546513
+          ]
+        },
+        "model.layers.5.self_attn": {
+          "family_mean": -0.0045171880722045905,
+          "families": 20,
+          "interval": [
+            -0.009284826755523681,
+            0.0002468280792236303
+          ]
+        },
+        "model.layers.5.mlp": {
+          "family_mean": -0.022408926486968996,
+          "families": 20,
+          "interval": [
+            -0.02872064191102982,
+            -0.01660550600290299
+          ]
+        },
+        "model.layers.6": {
+          "family_mean": -0.03102123498916625,
+          "families": 20,
+          "interval": [
+            -0.040785367727279656,
+            -0.02038388550281526
+          ]
+        },
+        "model.layers.6.self_attn": {
+          "family_mean": -0.006832940578460692,
+          "families": 20,
+          "interval": [
+            -0.012719386041164397,
+            -0.0008345100283622753
+          ]
+        },
+        "model.layers.6.mlp": {
+          "family_mean": 0.01096437931060791,
+          "families": 20,
+          "interval": [
+            0.005749302327632904,
+            0.015695487082004547
+          ]
+        },
+        "model.layers.7": {
+          "family_mean": -0.029996898174285885,
+          "families": 20,
+          "interval": [
+            -0.040666241943836216,
+            -0.018392369031906133
+          ]
+        },
+        "model.layers.7.self_attn": {
+          "family_mean": -0.018776803016662597,
+          "families": 20,
+          "interval": [
+            -0.025934822857379913,
+            -0.011933391690254211
+          ]
+        },
+        "model.layers.7.mlp": {
+          "family_mean": 0.03057441711425781,
+          "families": 20,
+          "interval": [
+            0.023182391941547396,
+            0.0379565424323082
+          ]
+        },
+        "model.layers.8": {
+          "family_mean": -0.03113128662109375,
+          "families": 20,
+          "interval": [
+            -0.04211756759881974,
+            -0.019121768355369568
+          ]
+        },
+        "model.layers.8.self_attn": {
+          "family_mean": -0.006676337718963622,
+          "families": 20,
+          "interval": [
+            -0.013124508082866665,
+            -0.00041542434692382995
+          ]
+        },
+        "model.layers.8.mlp": {
+          "family_mean": -0.015953567028045654,
+          "families": 20,
+          "interval": [
+            -0.02281783086061477,
+            -0.008547892034053806
+          ]
+        },
+        "model.layers.9": {
+          "family_mean": -0.023472757339477544,
+          "families": 20,
+          "interval": [
+            -0.03409489774703979,
+            -0.01163544112443924
+          ]
+        },
+        "model.layers.9.self_attn": {
+          "family_mean": -0.016496806144714354,
+          "families": 20,
+          "interval": [
+            -0.023399002730846406,
+            -0.009326190412044529
+          ]
+        },
+        "model.layers.9.mlp": {
+          "family_mean": -0.003131656646728516,
+          "families": 20,
+          "interval": [
+            -0.010162101566791535,
+            0.0032747384905815104
+          ]
+        },
+        "model.layers.10": {
+          "family_mean": -0.021197896003723144,
+          "families": 20,
+          "interval": [
+            -0.0331209060549736,
+            -0.00840534961223603
+          ]
+        },
+        "model.layers.10.self_attn": {
+          "family_mean": -0.0034829163551330566,
+          "families": 20,
+          "interval": [
+            -0.00871313351392746,
+            0.0019225615859031666
+          ]
+        },
+        "model.layers.10.mlp": {
+          "family_mean": 0.0014201998710632329,
+          "families": 20,
+          "interval": [
+            -0.005302825808525085,
+            0.008253404557704921
+          ]
+        },
+        "model.layers.11": {
+          "family_mean": 0.008943703174591065,
+          "families": 20,
+          "interval": [
+            -0.0036130098104476924,
+            0.02193016242980957
+          ]
+        },
+        "model.layers.11.self_attn": {
+          "family_mean": -0.001434547901153564,
+          "families": 20,
+          "interval": [
+            -0.007688312590122221,
+            0.004535121798515317
+          ]
+        },
+        "model.layers.11.mlp": {
+          "family_mean": -0.0022773671150207522,
+          "families": 20,
+          "interval": [
+            -0.00784597486257553,
+            0.0032975625395774834
+          ]
+        },
+        "model.layers.12": {
+          "family_mean": 0.05143933057785034,
+          "families": 20,
+          "interval": [
+            0.035724458694458006,
+            0.06847080987691878
+          ]
+        },
+        "model.layers.12.self_attn": {
+          "family_mean": 0.028797609806060793,
+          "families": 20,
+          "interval": [
+            0.0241986728310585,
+            0.03350188314914704
+          ]
+        },
+        "model.layers.12.mlp": {
+          "family_mean": 0.009065935611724855,
+          "families": 20,
+          "interval": [
+            0.004349656581878661,
+            0.013646775007247924
+          ]
+        },
+        "model.layers.13": {
+          "family_mean": 0.10007187843322754,
+          "families": 20,
+          "interval": [
+            0.08491910243034365,
+            0.1175406413078308
+          ]
+        },
+        "model.layers.13.self_attn": {
+          "family_mean": 0.03368298292160034,
+          "families": 20,
+          "interval": [
+            0.026887537240982053,
+            0.04036616879701615
+          ]
+        },
+        "model.layers.13.mlp": {
+          "family_mean": 0.023392257690429685,
+          "families": 20,
+          "interval": [
+            0.015292922019958497,
+            0.03145273059606552
+          ]
+        },
+        "model.layers.14": {
+          "family_mean": 0.15892051219940187,
+          "families": 20,
+          "interval": [
+            0.14195456767082212,
+            0.1777404932975769
+          ]
+        },
+        "model.layers.14.self_attn": {
+          "family_mean": 0.03270902395248414,
+          "families": 20,
+          "interval": [
+            0.027167731046676635,
+            0.038459212541580204
+          ]
+        },
+        "model.layers.14.mlp": {
+          "family_mean": 0.0658857035636902,
+          "families": 20,
+          "interval": [
+            0.05671484559774399,
+            0.07591172528266905
+          ]
+        },
+        "model.layers.15": {
+          "family_mean": 0.19680894136428834,
+          "families": 20,
+          "interval": [
+            0.17618863189220427,
+            0.2191556596159935
+          ]
+        },
+        "model.layers.15.self_attn": {
+          "family_mean": 0.04994630575180054,
+          "families": 20,
+          "interval": [
+            0.04582687455415726,
+            0.0545280555486679
+          ]
+        },
+        "model.layers.15.mlp": {
+          "family_mean": 0.03732887744903565,
+          "families": 20,
+          "interval": [
+            0.018580033183097838,
+            0.055036603331565855
+          ]
+        }
+      },
+      "activation_prompt_positions": {
+        "model.layers.0": {
+          "family_mean": 0.0036439919471740723,
+          "families": 20,
+          "interval": [
+            0.00015313595533370948,
+            0.0067062914371490475
+          ]
+        },
+        "model.layers.0.self_attn": {
+          "family_mean": 0.004847543239593506,
+          "families": 20,
+          "interval": [
+            0.0006752272844314577,
+            0.009146789252758025
+          ]
+        },
+        "model.layers.0.mlp": {
+          "family_mean": 0.005819878578186036,
+          "families": 20,
+          "interval": [
+            0.0019337279200553894,
+            0.00986153823137283
+          ]
+        },
+        "model.layers.1": {
+          "family_mean": 0.008613896369934081,
+          "families": 20,
+          "interval": [
+            0.0039034605026245115,
+            0.012946608006954193
+          ]
+        },
+        "model.layers.1.self_attn": {
+          "family_mean": 0.005499343872070313,
+          "families": 20,
+          "interval": [
+            5.635440349578889e-05,
+            0.010715590238571151
+          ]
+        },
+        "model.layers.1.mlp": {
+          "family_mean": 0.00743359327316284,
+          "families": 20,
+          "interval": [
+            0.0013083630800247194,
+            0.013231817841529844
+          ]
+        },
+        "model.layers.2": {
+          "family_mean": 0.010600743293762208,
+          "families": 20,
+          "interval": [
+            0.005081622004508972,
+            0.015543448328971862
+          ]
+        },
+        "model.layers.2.self_attn": {
+          "family_mean": 0.009064164161682129,
+          "families": 20,
+          "interval": [
+            0.004517695605754853,
+            0.01355842888355255
+          ]
+        },
+        "model.layers.2.mlp": {
+          "family_mean": 0.007392504215240479,
+          "families": 20,
+          "interval": [
+            0.0031708907485008242,
+            0.01167872583866119
+          ]
+        },
+        "model.layers.3": {
+          "family_mean": 0.011524345874786377,
+          "families": 20,
+          "interval": [
+            0.005242972731590271,
+            0.016903167545795433
+          ]
+        },
+        "model.layers.3.self_attn": {
+          "family_mean": 0.003494782447814941,
+          "families": 20,
+          "interval": [
+            -0.0006218661069869996,
+            0.007293013632297514
+          ]
+        },
+        "model.layers.3.mlp": {
+          "family_mean": 0.005267806053161622,
+          "families": 20,
+          "interval": [
+            0.0006553728580474854,
+            0.00959123545885086
+          ]
+        },
+        "model.layers.4": {
+          "family_mean": 0.009966351985931396,
+          "families": 20,
+          "interval": [
+            0.003583179652690887,
+            0.016198248684406277
+          ]
+        },
+        "model.layers.4.self_attn": {
+          "family_mean": -0.0005362367630004884,
+          "families": 20,
+          "interval": [
+            -0.004078908264636993,
+            0.0027387452721595765
+          ]
+        },
+        "model.layers.4.mlp": {
+          "family_mean": 0.006411454677581786,
+          "families": 20,
+          "interval": [
+            0.0007394000887870789,
+            0.01184729957580566
+          ]
+        },
+        "model.layers.5": {
+          "family_mean": 0.010170841217041017,
+          "families": 20,
+          "interval": [
+            0.003479464590549469,
+            0.016752723574638362
+          ]
+        },
+        "model.layers.5.self_attn": {
+          "family_mean": 0.0038483190536499024,
+          "families": 20,
+          "interval": [
+            -0.0005261050462722776,
+            0.007996202826499934
+          ]
+        },
+        "model.layers.5.mlp": {
+          "family_mean": 0.0038378286361694337,
+          "families": 20,
+          "interval": [
+            -5.506283044815064e-05,
+            0.007618733882904053
+          ]
+        },
+        "model.layers.6": {
+          "family_mean": 0.012996089458465577,
+          "families": 20,
+          "interval": [
+            0.006143868744373321,
+            0.02020360893011093
+          ]
+        },
+        "model.layers.6.self_attn": {
+          "family_mean": 0.0028580212593078613,
+          "families": 20,
+          "interval": [
+            -0.0014588345289230347,
+            0.00715287113189697
+          ]
+        },
+        "model.layers.6.mlp": {
+          "family_mean": 0.00889770746231079,
+          "families": 20,
+          "interval": [
+            0.0033043297529220584,
+            0.014194269776344295
+          ]
+        },
+        "model.layers.7": {
+          "family_mean": 0.01461508274078369,
+          "families": 20,
+          "interval": [
+            0.007379250049591064,
+            0.022340185999870293
+          ]
+        },
+        "model.layers.7.self_attn": {
+          "family_mean": 0.0014851617813110354,
+          "families": 20,
+          "interval": [
+            -0.0027490181922912595,
+            0.00546048241853714
+          ]
+        },
+        "model.layers.7.mlp": {
+          "family_mean": 0.011208441257476807,
+          "families": 20,
+          "interval": [
+            0.005655159056186677,
+            0.016760496199131013
+          ]
+        },
+        "model.layers.8": {
+          "family_mean": 0.016942250728607177,
+          "families": 20,
+          "interval": [
+            0.009830463767051698,
+            0.02485572564601898
+          ]
+        },
+        "model.layers.8.self_attn": {
+          "family_mean": 0.0004979014396667484,
+          "families": 20,
+          "interval": [
+            -0.0034422945976257326,
+            0.003999134600162505
+          ]
+        },
+        "model.layers.8.mlp": {
+          "family_mean": 0.0028478193283081052,
+          "families": 20,
+          "interval": [
+            -0.0015107061266899113,
+            0.007178350865840906
+          ]
+        },
+        "model.layers.9": {
+          "family_mean": 0.026647067070007323,
+          "families": 20,
+          "interval": [
+            0.01965529263019562,
+            0.03369309532642364
+          ]
+        },
+        "model.layers.9.self_attn": {
+          "family_mean": 0.010659902095794678,
+          "families": 20,
+          "interval": [
+            0.006333706557750701,
+            0.015215041100978849
+          ]
+        },
+        "model.layers.9.mlp": {
+          "family_mean": 0.004726853370666503,
+          "families": 20,
+          "interval": [
+            0.001176095485687256,
+            0.008289871871471401
+          ]
+        },
+        "model.layers.10": {
+          "family_mean": 0.03091335535049438,
+          "families": 20,
+          "interval": [
+            0.022791062772274016,
+            0.03927835440635681
+          ]
+        },
+        "model.layers.10.self_attn": {
+          "family_mean": 0.007077901363372803,
+          "families": 20,
+          "interval": [
+            0.003216741859912873,
+            0.010745508849620819
+          ]
+        },
+        "model.layers.10.mlp": {
+          "family_mean": 0.009993746280670164,
+          "families": 20,
+          "interval": [
+            0.006371893227100373,
+            0.013711985826492308
+          ]
+        },
+        "model.layers.11": {
+          "family_mean": 0.052063136100769035,
+          "families": 20,
+          "interval": [
+            0.042177727162837984,
+            0.0624607970714569
+          ]
+        },
+        "model.layers.11.self_attn": {
+          "family_mean": 0.009760999679565428,
+          "families": 20,
+          "interval": [
+            0.005081030070781708,
+            0.014878978610038751
+          ]
+        },
+        "model.layers.11.mlp": {
+          "family_mean": 0.018131713867187496,
+          "families": 20,
+          "interval": [
+            0.012707692861557006,
+            0.022969676673412317
+          ]
+        },
+        "model.layers.12": {
+          "family_mean": 0.08002153158187868,
+          "families": 20,
+          "interval": [
+            0.06821829622983931,
+            0.09287280517816544
+          ]
+        },
+        "model.layers.12.self_attn": {
+          "family_mean": 0.013402845859527588,
+          "families": 20,
+          "interval": [
+            0.008259398937225342,
+            0.018585329711437223
+          ]
+        },
+        "model.layers.12.mlp": {
+          "family_mean": 0.02234306573867798,
+          "families": 20,
+          "interval": [
+            0.017948694944381713,
+            0.026642952978610992
+          ]
+        },
+        "model.layers.13": {
+          "family_mean": 0.11776831150054931,
+          "families": 20,
+          "interval": [
+            0.10594753801822662,
+            0.13214047718048091
+          ]
+        },
+        "model.layers.13.self_attn": {
+          "family_mean": 0.02525033712387085,
+          "families": 20,
+          "interval": [
+            0.02077397608757019,
+            0.030489010393619533
+          ]
+        },
+        "model.layers.13.mlp": {
+          "family_mean": 0.030905148983001708,
+          "families": 20,
+          "interval": [
+            0.025252112329006197,
+            0.036623412966728205
+          ]
+        },
+        "model.layers.14": {
+          "family_mean": 0.16777343511581422,
+          "families": 20,
+          "interval": [
+            0.1542841939330101,
+            0.18340566110610962
+          ]
+        },
+        "model.layers.14.self_attn": {
+          "family_mean": 0.03923035144805908,
+          "families": 20,
+          "interval": [
+            0.03523399269580841,
+            0.042976533293724056
+          ]
+        },
+        "model.layers.14.mlp": {
+          "family_mean": 0.030197279453277586,
+          "families": 20,
+          "interval": [
+            0.024036003947257998,
+            0.03789593523740769
+          ]
+        },
+        "model.layers.15": {
+          "family_mean": 0.2114747166633606,
+          "families": 20,
+          "interval": [
+            0.19595590686798098,
+            0.22916388177871705
+          ]
+        },
+        "model.layers.15.self_attn": {
+          "family_mean": 0.046451518535614016,
+          "families": 20,
+          "interval": [
+            0.04256256645917893,
+            0.05073508381843567
+          ]
+        },
+        "model.layers.15.mlp": {
+          "family_mean": -0.008087823390960692,
+          "families": 20,
+          "interval": [
+            -0.01694791144132614,
+            0.0024786840081214867
+          ]
+        }
+      }
+    },
+    "milsub": {
+      "identity_max_margin_delta": 0.0,
+      "sham_max_margin_delta": 0.0,
+      "complete_donor_max_margin_delta": 0.0,
+      "native_donor_gap": {
+        "family_mean": -0.19723000526428222,
+        "families": 20,
+        "interval": [
+          -0.2201349875926971,
+          -0.17612244403362276
+        ]
+      },
+      "runtime": {
+        "gpu": "NVIDIA B200",
+        "peak_memory_bytes": 6757479424
+      },
+      "joint_native_weight_swaps": {
+        "model.layers.0": {
+          "family_mean": -0.008768150806427,
+          "families": 20,
+          "interval": [
+            -0.012549257278442378,
+            -0.004917640626430512
+          ]
+        },
+        "model.layers.1": {
+          "family_mean": -0.0018096590042114263,
+          "families": 20,
+          "interval": [
+            -0.005618018448352815,
+            0.0021017022132873505
+          ]
+        },
+        "model.layers.2": {
+          "family_mean": 0.010435993671417235,
+          "families": 20,
+          "interval": [
+            0.005704757511615753,
+            0.015604983508586879
+          ]
+        },
+        "model.layers.3": {
+          "family_mean": 0.008654835224151614,
+          "families": 20,
+          "interval": [
+            0.004901868164539336,
+            0.01231353551149368
+          ]
+        },
+        "model.layers.4": {
+          "family_mean": 0.008860697746276855,
+          "families": 20,
+          "interval": [
+            0.004125977039337157,
+            0.013377752900123593
+          ]
+        },
+        "model.layers.5": {
+          "family_mean": 0.007935130596160887,
+          "families": 20,
+          "interval": [
+            0.003594139397144317,
+            0.0118588273525238
+          ]
+        },
+        "model.layers.6": {
+          "family_mean": 0.007150053977966307,
+          "families": 20,
+          "interval": [
+            0.003570759177207947,
+            0.010856745719909668
+          ]
+        },
+        "model.layers.7": {
+          "family_mean": 0.001121830940246582,
+          "families": 20,
+          "interval": [
+            -0.0013712319135665894,
+            0.0038691872954368578
+          ]
+        },
+        "model.layers.8": {
+          "family_mean": 0.0026146268844604494,
+          "families": 20,
+          "interval": [
+            -0.0012422553300857541,
+            0.006285139560699462
+          ]
+        },
+        "model.layers.9": {
+          "family_mean": -0.004917058944702148,
+          "families": 20,
+          "interval": [
+            -0.008911673963069916,
+            -0.0008335676193237323
+          ]
+        },
+        "model.layers.10": {
+          "family_mean": -0.0038594746589660648,
+          "families": 20,
+          "interval": [
+            -0.00698315680027008,
+            -0.0004941741824150091
+          ]
+        },
+        "model.layers.11": {
+          "family_mean": -0.029828820228576657,
+          "families": 20,
+          "interval": [
+            -0.034738135993480676,
+            -0.025806755721569062
+          ]
+        },
+        "model.layers.12": {
+          "family_mean": -0.041991908550262455,
+          "families": 20,
+          "interval": [
+            -0.04664442497491838,
+            -0.03759957730770112
+          ]
+        },
+        "model.layers.13": {
+          "family_mean": -0.05594506978988648,
+          "families": 20,
+          "interval": [
+            -0.05954764181375503,
+            -0.05243996441364288
+          ]
+        },
+        "model.layers.14": {
+          "family_mean": -0.058500955104827876,
+          "families": 20,
+          "interval": [
+            -0.0635151263475418,
+            -0.05371944975852966
+          ]
+        },
+        "model.layers.15": {
+          "family_mean": -0.035996491909027095,
+          "families": 20,
+          "interval": [
+            -0.04135549014806748,
+            -0.030929006099700937
+          ]
+        },
+        "window_00": {
+          "family_mean": 0.037020077705383306,
+          "families": 20,
+          "interval": [
+            0.02848076915740967,
+            0.04492623120546341
+          ]
+        },
+        "window_01": {
+          "family_mean": 0.048846566677093514,
+          "families": 20,
+          "interval": [
+            0.037816861629486075,
+            0.0593818203806877
+          ]
+        },
+        "window_02": {
+          "family_mean": 0.04766069412231445,
+          "families": 20,
+          "interval": [
+            0.03839707994461059,
+            0.05649157691001894
+          ]
+        },
+        "window_03": {
+          "family_mean": 0.029012789726257322,
+          "families": 20,
+          "interval": [
+            0.017905849456787113,
+            0.0388492122888565
+          ]
+        },
+        "window_04": {
+          "family_mean": -0.008482732772827148,
+          "families": 20,
+          "interval": [
+            -0.019276043236255643,
+            0.002017113387584683
+          ]
+        },
+        "window_05": {
+          "family_mean": -0.06536109924316408,
+          "families": 20,
+          "interval": [
+            -0.07898994207382203,
+            -0.05329412484169007
+          ]
+        },
+        "window_06": {
+          "family_mean": -0.13418790578842163,
+          "families": 20,
+          "interval": [
+            -0.15084818148612975,
+            -0.11953120827674867
+          ]
+        },
+        "window_07": {
+          "family_mean": -0.19376954555511475,
+          "families": 20,
+          "interval": [
+            -0.2138445354104042,
+            -0.17685839915275575
+          ]
+        },
+        "window_08": {
+          "family_mean": -0.22839792966842648,
+          "families": 20,
+          "interval": [
+            -0.25171529412269583,
+            -0.20840010243654253
+          ]
+        },
+        "model.embed_tokens": {
+          "family_mean": -0.0013776731491088865,
+          "families": 20,
+          "interval": [
+            -0.004512971818447112,
+            0.0018884336948394723
+          ]
+        },
+        "model.norm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "lm_head": {
+          "family_mean": -0.0004210638999938964,
+          "families": 20,
+          "interval": [
+            -0.002544136285781861,
+            0.0016564587950706456
+          ]
+        },
+        "model.layers.0.self_attn": {
+          "family_mean": -0.009306342601776122,
+          "families": 20,
+          "interval": [
+            -0.012374319016933442,
+            -0.005701318800449372
+          ]
+        },
+        "model.layers.0.mlp": {
+          "family_mean": -0.00040897369384765596,
+          "families": 20,
+          "interval": [
+            -0.0037950928211212156,
+            0.0029188839793205254
+          ]
+        },
+        "model.layers.0.self_attn.q_norm": {
+          "family_mean": 0.002317125797271729,
+          "families": 20,
+          "interval": [
+            -0.0013347228765487667,
+            0.006013308286666868
+          ]
+        },
+        "model.layers.0.self_attn.k_norm": {
+          "family_mean": -0.0017596197128295899,
+          "families": 20,
+          "interval": [
+            -0.004870617926120757,
+            0.0015420140624046298
+          ]
+        },
+        "model.layers.0.post_attention_layernorm": {
+          "family_mean": 0.0021438908576965334,
+          "families": 20,
+          "interval": [
+            -0.0012578433156013487,
+            0.00580106633901596
+          ]
+        },
+        "model.layers.0.post_feedforward_layernorm": {
+          "family_mean": -0.0007987809181213378,
+          "families": 20,
+          "interval": [
+            -0.004523143649101257,
+            0.0031342202425003033
+          ]
+        },
+        "model.layers.1.self_attn": {
+          "family_mean": -0.0023382401466369635,
+          "families": 20,
+          "interval": [
+            -0.00652970689535141,
+            0.0019431759119033797
+          ]
+        },
+        "model.layers.1.mlp": {
+          "family_mean": -2.7985572814941344e-05,
+          "families": 20,
+          "interval": [
+            -0.0033557508587837214,
+            0.0034153714776039112
+          ]
+        },
+        "model.layers.1.self_attn.q_norm": {
+          "family_mean": 0.0023578691482543943,
+          "families": 20,
+          "interval": [
+            -0.000853480517864227,
+            0.005476184010505675
+          ]
+        },
+        "model.layers.1.self_attn.k_norm": {
+          "family_mean": -0.0004754376411437989,
+          "families": 20,
+          "interval": [
+            -0.003928950488567353,
+            0.0029614868164062457
+          ]
+        },
+        "model.layers.1.post_attention_layernorm": {
+          "family_mean": 0.00014501810073852534,
+          "families": 20,
+          "interval": [
+            -0.002870958149433135,
+            0.003288040518760677
+          ]
+        },
+        "model.layers.1.post_feedforward_layernorm": {
+          "family_mean": 0.0012969422340393065,
+          "families": 20,
+          "interval": [
+            -0.0024478625059127807,
+            0.005187664389610288
+          ]
+        },
+        "model.layers.2.self_attn": {
+          "family_mean": 0.0006649327278137206,
+          "families": 20,
+          "interval": [
+            -0.0026374307870864868,
+            0.0042744839787483176
+          ]
+        },
+        "model.layers.2.mlp": {
+          "family_mean": 0.010817441940307617,
+          "families": 20,
+          "interval": [
+            0.00803539538383484,
+            0.013457910239696497
+          ]
+        },
+        "model.layers.2.self_attn.q_norm": {
+          "family_mean": -0.0004958462715148928,
+          "families": 20,
+          "interval": [
+            -0.0037002478837966923,
+            0.002743792355060573
+          ]
+        },
+        "model.layers.2.self_attn.k_norm": {
+          "family_mean": -0.0017388820648193359,
+          "families": 20,
+          "interval": [
+            -0.0052164821624755865,
+            0.0017856509089469882
+          ]
+        },
+        "model.layers.2.post_attention_layernorm": {
+          "family_mean": 0.00038286209106445305,
+          "families": 20,
+          "interval": [
+            -0.0029042787551879883,
+            0.0037247985601425167
+          ]
+        },
+        "model.layers.2.post_feedforward_layernorm": {
+          "family_mean": 0.0012075090408325195,
+          "families": 20,
+          "interval": [
+            -0.002095762491226196,
+            0.004628087162971495
+          ]
+        },
+        "model.layers.3.self_attn": {
+          "family_mean": 0.004490437507629395,
+          "families": 20,
+          "interval": [
+            0.001697026550769806,
+            0.0070501070022583
+          ]
+        },
+        "model.layers.3.mlp": {
+          "family_mean": 0.004199223518371582,
+          "families": 20,
+          "interval": [
+            0.0012943269610404967,
+            0.007046921312808986
+          ]
+        },
+        "model.layers.3.self_attn.q_norm": {
+          "family_mean": -0.0012046432495117188,
+          "families": 20,
+          "interval": [
+            -0.004389973580837249,
+            0.0016267462968826293
+          ]
+        },
+        "model.layers.3.self_attn.k_norm": {
+          "family_mean": -0.0013237833976745606,
+          "families": 20,
+          "interval": [
+            -0.003751933455467224,
+            0.0010307229757308951
+          ]
+        },
+        "model.layers.3.post_attention_layernorm": {
+          "family_mean": -0.0005200624465942381,
+          "families": 20,
+          "interval": [
+            -0.0036826772093772895,
+            0.002709452986717218
+          ]
+        },
+        "model.layers.3.post_feedforward_layernorm": {
+          "family_mean": -0.0021083521842956542,
+          "families": 20,
+          "interval": [
+            -0.005116303324699403,
+            0.0008665370345115642
+          ]
+        },
+        "model.layers.4.self_attn": {
+          "family_mean": -0.0002953171730041506,
+          "families": 20,
+          "interval": [
+            -0.0038449882268905646,
+            0.0032081174254417395
+          ]
+        },
+        "model.layers.4.mlp": {
+          "family_mean": 0.010575425624847413,
+          "families": 20,
+          "interval": [
+            0.007587271213531494,
+            0.01337979173660278
+          ]
+        },
+        "model.layers.4.self_attn.q_norm": {
+          "family_mean": -0.002434823513031006,
+          "families": 20,
+          "interval": [
+            -0.005766117572784424,
+            0.0007099147439002973
+          ]
+        },
+        "model.layers.4.self_attn.k_norm": {
+          "family_mean": -0.0005405640602111815,
+          "families": 20,
+          "interval": [
+            -0.0027892082929611207,
+            0.0018187593817710873
+          ]
+        },
+        "model.layers.4.post_attention_layernorm": {
+          "family_mean": 0.0010047435760498046,
+          "families": 20,
+          "interval": [
+            -0.001997146546840668,
+            0.00417321741580963
+          ]
+        },
+        "model.layers.4.post_feedforward_layernorm": {
+          "family_mean": 0.0004970860481262207,
+          "families": 20,
+          "interval": [
+            -0.0014903724193573,
+            0.0024041126966476405
+          ]
+        },
+        "model.layers.5.self_attn": {
+          "family_mean": 0.0029419732093811037,
+          "families": 20,
+          "interval": [
+            -0.0007738270163536076,
+            0.00645320278406143
+          ]
+        },
+        "model.layers.5.mlp": {
+          "family_mean": 0.0038864231109619132,
+          "families": 20,
+          "interval": [
+            -0.0002758647203445433,
+            0.007980427682399744
+          ]
+        },
+        "model.layers.5.self_attn.q_norm": {
+          "family_mean": 0.0010372567176818847,
+          "families": 20,
+          "interval": [
+            -0.00041400003433227534,
+            0.0025962351560592637
+          ]
+        },
+        "model.layers.5.self_attn.k_norm": {
+          "family_mean": 0.00027743816375732424,
+          "families": 20,
+          "interval": [
+            -0.0022924571633338928,
+            0.0028266562223434447
+          ]
+        },
+        "model.layers.5.post_attention_layernorm": {
+          "family_mean": -0.0002609872817993165,
+          "families": 20,
+          "interval": [
+            -0.002149178206920624,
+            0.0016806989312171897
+          ]
+        },
+        "model.layers.5.post_feedforward_layernorm": {
+          "family_mean": -0.00023084878921508773,
+          "families": 20,
+          "interval": [
+            -0.0033731496334075918,
+            0.0029944498538970916
+          ]
+        },
+        "model.layers.6.self_attn": {
+          "family_mean": 0.003824741840362549,
+          "families": 20,
+          "interval": [
+            0.00042824310064315806,
+            0.007349767029285429
+          ]
+        },
+        "model.layers.6.mlp": {
+          "family_mean": 0.005630390644073486,
+          "families": 20,
+          "interval": [
+            0.002251993000507355,
+            0.008831758201122282
+          ]
+        },
+        "model.layers.6.self_attn.q_norm": {
+          "family_mean": -0.0006235241889953613,
+          "families": 20,
+          "interval": [
+            -0.0019857192635536194,
+            0.0007625504732131919
+          ]
+        },
+        "model.layers.6.self_attn.k_norm": {
+          "family_mean": -0.00010310173034667973,
+          "families": 20,
+          "interval": [
+            -0.0034127045869827275,
+            0.0033591006398200982
+          ]
+        },
+        "model.layers.6.post_attention_layernorm": {
+          "family_mean": -0.00033012628555297854,
+          "families": 20,
+          "interval": [
+            -0.00344414621591568,
+            0.0027597337365150437
+          ]
+        },
+        "model.layers.6.post_feedforward_layernorm": {
+          "family_mean": -0.002144310474395752,
+          "families": 20,
+          "interval": [
+            -0.005298512101173402,
+            0.0011221835017204255
+          ]
+        },
+        "model.layers.7.self_attn": {
+          "family_mean": -0.0002164459228515627,
+          "families": 20,
+          "interval": [
+            -0.002785741209983826,
+            0.0025667974948883044
+          ]
+        },
+        "model.layers.7.mlp": {
+          "family_mean": -0.001046173572540283,
+          "families": 20,
+          "interval": [
+            -0.0036113420724868776,
+            0.0012289127111434928
+          ]
+        },
+        "model.layers.7.self_attn.q_norm": {
+          "family_mean": -0.0010753726959228517,
+          "families": 20,
+          "interval": [
+            -0.0033560785651206974,
+            0.0011052342653274524
+          ]
+        },
+        "model.layers.7.self_attn.k_norm": {
+          "family_mean": -0.00038742065429687517,
+          "families": 20,
+          "interval": [
+            -0.0028246202468872068,
+            0.0021505046486854527
+          ]
+        },
+        "model.layers.7.post_attention_layernorm": {
+          "family_mean": -0.0013246989250183107,
+          "families": 20,
+          "interval": [
+            -0.003271228492259979,
+            0.000662391364574431
+          ]
+        },
+        "model.layers.7.post_feedforward_layernorm": {
+          "family_mean": -0.0007487368583679198,
+          "families": 20,
+          "interval": [
+            -0.002804314792156219,
+            0.0014624862074851983
+          ]
+        },
+        "model.layers.8.self_attn": {
+          "family_mean": 0.002776639461517334,
+          "families": 20,
+          "interval": [
+            -0.00034660619497299175,
+            0.005844283819198607
+          ]
+        },
+        "model.layers.8.mlp": {
+          "family_mean": -0.0031422519683837894,
+          "families": 20,
+          "interval": [
+            -0.00552389532327652,
+            -0.0005580464005470322
+          ]
+        },
+        "model.layers.8.self_attn.q_norm": {
+          "family_mean": 0.0004957652091979981,
+          "families": 20,
+          "interval": [
+            -0.0023530175089836116,
+            0.003460836768150329
+          ]
+        },
+        "model.layers.8.self_attn.k_norm": {
+          "family_mean": -0.0007611298561096192,
+          "families": 20,
+          "interval": [
+            -0.0025300111174583425,
+            0.0009508690834045408
+          ]
+        },
+        "model.layers.8.post_attention_layernorm": {
+          "family_mean": -0.0004894065856933593,
+          "families": 20,
+          "interval": [
+            -0.002868776679039001,
+            0.0018361987471580486
+          ]
+        },
+        "model.layers.8.post_feedforward_layernorm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "model.layers.9.self_attn": {
+          "family_mean": 3.8607120513916214e-05,
+          "families": 20,
+          "interval": [
+            -0.0036691854000091553,
+            0.0036057966351509085
+          ]
+        },
+        "model.layers.9.mlp": {
+          "family_mean": -0.0019844150543212886,
+          "families": 20,
+          "interval": [
+            -0.006196236729621888,
+            0.0023622632026672327
+          ]
+        },
+        "model.layers.9.self_attn.q_norm": {
+          "family_mean": 0.00027749776840209947,
+          "families": 20,
+          "interval": [
+            -0.0020396734476089474,
+            0.002764364361763
+          ]
+        },
+        "model.layers.9.self_attn.k_norm": {
+          "family_mean": 0.001106207370758057,
+          "families": 20,
+          "interval": [
+            -0.0005809731483459473,
+            0.0026001775860786435
+          ]
+        },
+        "model.layers.9.post_attention_layernorm": {
+          "family_mean": -0.0009641337394714355,
+          "families": 20,
+          "interval": [
+            -0.0035932853817939752,
+            0.0015577777028083796
+          ]
+        },
+        "model.layers.9.post_feedforward_layernorm": {
+          "family_mean": 0.0007143568992614744,
+          "families": 20,
+          "interval": [
+            -0.0018730369210243226,
+            0.0034842855930328357
+          ]
+        },
+        "model.layers.10.self_attn": {
+          "family_mean": -0.0038636159896850582,
+          "families": 20,
+          "interval": [
+            -0.006852260231971741,
+            -0.0007874089479446422
+          ]
+        },
+        "model.layers.10.mlp": {
+          "family_mean": 0.00014201164245605463,
+          "families": 20,
+          "interval": [
+            -0.0025500968098640443,
+            0.002888884305953977
+          ]
+        },
+        "model.layers.10.self_attn.q_norm": {
+          "family_mean": -0.0011156845092773439,
+          "families": 20,
+          "interval": [
+            -0.002445824444293975,
+            0.0003026750087738033
+          ]
+        },
+        "model.layers.10.self_attn.k_norm": {
+          "family_mean": 0.0010698652267456055,
+          "families": 20,
+          "interval": [
+            -0.001103535175323486,
+            0.0032463732361793507
+          ]
+        },
+        "model.layers.10.post_attention_layernorm": {
+          "family_mean": 0.00017915248870849617,
+          "families": 20,
+          "interval": [
+            -0.0022849441170692437,
+            0.002269340634346008
+          ]
+        },
+        "model.layers.10.post_feedforward_layernorm": {
+          "family_mean": -0.0008757686614990235,
+          "families": 20,
+          "interval": [
+            -0.003328600943088532,
+            0.0012067214846611014
+          ]
+        },
+        "model.layers.11.self_attn": {
+          "family_mean": -0.010413236618041992,
+          "families": 20,
+          "interval": [
+            -0.013556024730205537,
+            -0.007174999296665194
+          ]
+        },
+        "model.layers.11.mlp": {
+          "family_mean": -0.019638979434967042,
+          "families": 20,
+          "interval": [
+            -0.022757140278816226,
+            -0.01678540849685669
+          ]
+        },
+        "model.layers.11.self_attn.q_norm": {
+          "family_mean": 0.0007312202453613281,
+          "families": 20,
+          "interval": [
+            -0.0010176103115081784,
+            0.0024334869384765607
+          ]
+        },
+        "model.layers.11.self_attn.k_norm": {
+          "family_mean": 4.089832305908211e-05,
+          "families": 20,
+          "interval": [
+            -0.0013698787093162537,
+            0.0016475605964660638
+          ]
+        },
+        "model.layers.11.post_attention_layernorm": {
+          "family_mean": 0.0007815265655517579,
+          "families": 20,
+          "interval": [
+            -0.0014571402668952945,
+            0.00299117875099182
+          ]
+        },
+        "model.layers.11.post_feedforward_layernorm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "model.layers.12.self_attn": {
+          "family_mean": -0.01597326040267944,
+          "families": 20,
+          "interval": [
+            -0.018915285706520076,
+            -0.013062503218650824
+          ]
+        },
+        "model.layers.12.mlp": {
+          "family_mean": -0.026345431804656982,
+          "families": 20,
+          "interval": [
+            -0.030381855189800265,
+            -0.022567600607872013
+          ]
+        },
+        "model.layers.12.self_attn.q_norm": {
+          "family_mean": 9.425401687622069e-05,
+          "families": 20,
+          "interval": [
+            -0.0013570961356163026,
+            0.0014049159884452808
+          ]
+        },
+        "model.layers.12.self_attn.k_norm": {
+          "family_mean": 0.0006002616882324219,
+          "families": 20,
+          "interval": [
+            -0.0007862516641616822,
+            0.001992359161376951
+          ]
+        },
+        "model.layers.12.post_attention_layernorm": {
+          "family_mean": -8.548259735107429e-05,
+          "families": 20,
+          "interval": [
+            -0.001916564047336579,
+            0.0015961381196975706
+          ]
+        },
+        "model.layers.12.post_feedforward_layernorm": {
+          "family_mean": 0.0008181142807006837,
+          "families": 20,
+          "interval": [
+            -0.000804430603981018,
+            0.002471743822097777
+          ]
+        },
+        "model.layers.13.self_attn": {
+          "family_mean": -0.015514206886291506,
+          "families": 20,
+          "interval": [
+            -0.018495380938053134,
+            -0.012390331983566288
+          ]
+        },
+        "model.layers.13.mlp": {
+          "family_mean": -0.04015264749526977,
+          "families": 20,
+          "interval": [
+            -0.04266817075014114,
+            -0.03761031800508499
+          ]
+        },
+        "model.layers.13.self_attn.q_norm": {
+          "family_mean": 0.0006059145927429198,
+          "families": 20,
+          "interval": [
+            -0.0008735295534133911,
+            0.0021150593757629393
+          ]
+        },
+        "model.layers.13.self_attn.k_norm": {
+          "family_mean": 0.0016497063636779785,
+          "families": 20,
+          "interval": [
+            0.00012211567163467412,
+            0.0032188422083854673
+          ]
+        },
+        "model.layers.13.post_attention_layernorm": {
+          "family_mean": -0.0004456138610839844,
+          "families": 20,
+          "interval": [
+            -0.0018484904766082762,
+            0.0009062352180480953
+          ]
+        },
+        "model.layers.13.post_feedforward_layernorm": {
+          "family_mean": 0.0,
+          "families": 20,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "model.layers.14.self_attn": {
+          "family_mean": -0.0190164041519165,
+          "families": 20,
+          "interval": [
+            -0.021531554877758024,
+            -0.016504733324050905
+          ]
+        },
+        "model.layers.14.mlp": {
+          "family_mean": -0.04079596281051636,
+          "families": 20,
+          "interval": [
+            -0.04536259877681732,
+            -0.036511533260345466
+          ]
+        },
+        "model.layers.14.self_attn.q_norm": {
+          "family_mean": 0.0007649445533752441,
+          "families": 20,
+          "interval": [
+            -0.00035690754652023315,
+            0.0018701246976852417
+          ]
+        },
+        "model.layers.14.self_attn.k_norm": {
+          "family_mean": -0.00011863470077514656,
+          "families": 20,
+          "interval": [
+            -0.0012657673358917236,
+            0.0009620818495750419
+          ]
+        },
+        "model.layers.14.post_attention_layernorm": {
+          "family_mean": 0.001899847984313965,
+          "families": 20,
+          "interval": [
+            1.321774721145636e-05,
+            0.003871993839740751
+          ]
+        },
+        "model.layers.14.post_feedforward_layernorm": {
+          "family_mean": 0.0018158483505249022,
+          "families": 20,
+          "interval": [
+            0.000748818576335907,
+            0.0030084780454635615
+          ]
+        },
+        "model.layers.15.self_attn": {
+          "family_mean": -0.021019690036773682,
+          "families": 20,
+          "interval": [
+            -0.023813043177127836,
+            -0.018329615116119385
+          ]
+        },
+        "model.layers.15.mlp": {
+          "family_mean": -0.014353423118591307,
+          "families": 20,
+          "interval": [
+            -0.017993698060512542,
+            -0.010819127619266513
+          ]
+        },
+        "model.layers.15.self_attn.q_norm": {
+          "family_mean": 0.00047952175140380865,
+          "families": 20,
+          "interval": [
+            -0.00036745613813400277,
+            0.0013249251842498773
+          ]
+        },
+        "model.layers.15.self_attn.k_norm": {
+          "family_mean": 0.0002495574951171875,
+          "families": 20,
+          "interval": [
+            -0.0003862914443016052,
+            0.0009431253075599658
+          ]
+        },
+        "model.layers.15.post_attention_layernorm": {
+          "family_mean": 0.0007422757148742676,
+          "families": 20,
+          "interval": [
+            -0.00013924682140350347,
+            0.0017091506123542786
+          ]
+        },
+        "model.layers.15.post_feedforward_layernorm": {
+          "family_mean": -8.124589920043945e-05,
+          "families": 20,
+          "interval": [
+            -0.00042955064773559563,
+            0.0002608280181884765
+          ]
+        },
+        "model.layers.0.self_attn.q_proj": {
+          "family_mean": -0.0037677931785583497,
+          "families": 20,
+          "interval": [
+            -0.006755759418010712,
+            -0.0004592584371566776
+          ]
+        },
+        "model.layers.0.self_attn.k_proj": {
+          "family_mean": -0.0028967380523681643,
+          "families": 20,
+          "interval": [
+            -0.006805101931095123,
+            0.0011206131577491756
+          ]
+        },
+        "model.layers.0.self_attn.v_proj": {
+          "family_mean": -0.004672553539276122,
+          "families": 20,
+          "interval": [
+            -0.0064381700754165645,
+            -0.0027060450911521924
+          ]
+        },
+        "model.layers.0.self_attn.o_proj": {
+          "family_mean": 0.0013111805915832521,
+          "families": 20,
+          "interval": [
+            -0.0018242664933204652,
+            0.0047249817252159095
+          ]
+        },
+        "model.layers.0.mlp.gate_proj": {
+          "family_mean": 9.830951690673821e-05,
+          "families": 20,
+          "interval": [
+            -0.004163242936134338,
+            0.0042721033096313485
+          ]
+        },
+        "model.layers.0.mlp.up_proj": {
+          "family_mean": -0.0002131032943725586,
+          "families": 20,
+          "interval": [
+            -0.0036728116869926453,
+            0.0036986507177352865
+          ]
+        },
+        "model.layers.0.mlp.down_proj": {
+          "family_mean": -0.0030562162399291994,
+          "families": 20,
+          "interval": [
+            -0.006727749764919282,
+            0.0005069663524627684
+          ]
+        },
+        "model.layers.1.self_attn.q_proj": {
+          "family_mean": -1.9009113311767562e-05,
+          "families": 20,
+          "interval": [
+            -0.0029813644886016845,
+            0.0037004142999649044
+          ]
+        },
+        "model.layers.1.self_attn.k_proj": {
+          "family_mean": -0.0008525133132934567,
+          "families": 20,
+          "interval": [
+            -0.003933180034160614,
+            0.002431468963623045
+          ]
+        },
+        "model.layers.1.self_attn.v_proj": {
+          "family_mean": 0.001463136672973633,
+          "families": 20,
+          "interval": [
+            -0.002420380890369415,
+            0.005462017834186552
+          ]
+        },
+        "model.layers.1.self_attn.o_proj": {
+          "family_mean": 0.001898982524871826,
+          "families": 20,
+          "interval": [
+            -0.0018927936553955085,
+            0.005814175903797148
+          ]
+        },
+        "model.layers.1.mlp.gate_proj": {
+          "family_mean": -0.0008541011810302736,
+          "families": 20,
+          "interval": [
+            -0.004475594818592072,
+            0.0031172294020652734
+          ]
+        },
+        "model.layers.1.mlp.up_proj": {
+          "family_mean": -0.0005152297019958498,
+          "families": 20,
+          "interval": [
+            -0.004569591164588928,
+            0.004060507833957669
+          ]
+        },
+        "model.layers.1.mlp.down_proj": {
+          "family_mean": -0.001213865280151367,
+          "families": 20,
+          "interval": [
+            -0.004346379220485688,
+            0.0021935476064681974
+          ]
+        },
+        "model.layers.2.self_attn.q_proj": {
+          "family_mean": -0.000662541389465332,
+          "families": 20,
+          "interval": [
+            -0.003871884167194366,
+            0.0026307720541954033
+          ]
+        },
+        "model.layers.2.self_attn.k_proj": {
+          "family_mean": 0.0012248492240905762,
+          "families": 20,
+          "interval": [
+            -0.0025810369253158566,
+            0.00461268550157547
+          ]
+        },
+        "model.layers.2.self_attn.v_proj": {
+          "family_mean": 0.0018803429603576663,
+          "families": 20,
+          "interval": [
+            -0.00194333666563034,
+            0.005900423467159266
+          ]
+        },
+        "model.layers.2.self_attn.o_proj": {
+          "family_mean": 0.0022008347511291507,
+          "families": 20,
+          "interval": [
+            -0.0009838480353355408,
+            0.005517861008644102
+          ]
+        },
+        "model.layers.2.mlp.gate_proj": {
+          "family_mean": 0.0029683756828308093,
+          "families": 20,
+          "interval": [
+            -0.001158034920692444,
+            0.0075560465455055195
+          ]
+        },
+        "model.layers.2.mlp.up_proj": {
+          "family_mean": 0.006685893535614014,
+          "families": 20,
+          "interval": [
+            0.0027712242603302,
+            0.010692286789417265
+          ]
+        },
+        "model.layers.2.mlp.down_proj": {
+          "family_mean": 0.00038197040557861337,
+          "families": 20,
+          "interval": [
+            -0.0036449352502822873,
+            0.004613538146018978
+          ]
+        },
+        "model.layers.3.self_attn.q_proj": {
+          "family_mean": 0.00016688823699951161,
+          "families": 20,
+          "interval": [
+            -0.002526431739330292,
+            0.002901785254478452
+          ]
+        },
+        "model.layers.3.self_attn.k_proj": {
+          "family_mean": 0.0009963822364807131,
+          "families": 20,
+          "interval": [
+            -0.00292997944355011,
+            0.005262675762176509
+          ]
+        },
+        "model.layers.3.self_attn.v_proj": {
+          "family_mean": 0.0011216259002685544,
+          "families": 20,
+          "interval": [
+            -0.0017041342258453367,
+            0.003936400711536403
+          ]
+        },
+        "model.layers.3.self_attn.o_proj": {
+          "family_mean": 0.0026138973236083983,
+          "families": 20,
+          "interval": [
+            -0.0005460108518600466,
+            0.00591580080986023
+          ]
+        },
+        "model.layers.3.mlp.gate_proj": {
+          "family_mean": 0.0004720950126647948,
+          "families": 20,
+          "interval": [
+            -0.0022000234723091126,
+            0.0030096487998962375
+          ]
+        },
+        "model.layers.3.mlp.up_proj": {
+          "family_mean": 0.0003169870376586915,
+          "families": 20,
+          "interval": [
+            -0.002821109712123871,
+            0.0035840435624122594
+          ]
+        },
+        "model.layers.3.mlp.down_proj": {
+          "family_mean": 0.0037969136238098144,
+          "families": 20,
+          "interval": [
+            0.0009474073648452759,
+            0.006661460459232329
+          ]
+        },
+        "model.layers.4.self_attn.q_proj": {
+          "family_mean": -0.0011752009391784667,
+          "families": 20,
+          "interval": [
+            -0.004978755950927734,
+            0.002700655221939085
+          ]
+        },
+        "model.layers.4.self_attn.k_proj": {
+          "family_mean": 0.0011568522453308105,
+          "families": 20,
+          "interval": [
+            -0.0018742679357528686,
+            0.003995914757251736
+          ]
+        },
+        "model.layers.4.self_attn.v_proj": {
+          "family_mean": 0.002289383411407471,
+          "families": 20,
+          "interval": [
+            -0.0001515502333641053,
+            0.0047442795634269706
+          ]
+        },
+        "model.layers.4.self_attn.o_proj": {
+          "family_mean": 0.0002136516571044921,
+          "families": 20,
+          "interval": [
+            -0.0026706760525703425,
+            0.0033262286186218244
+          ]
+        },
+        "model.layers.4.mlp.gate_proj": {
+          "family_mean": 0.002353384494781494,
+          "families": 20,
+          "interval": [
+            -0.0007925489544868467,
+            0.005585532009601592
+          ]
+        },
+        "model.layers.4.mlp.up_proj": {
+          "family_mean": 0.005537393093109131,
+          "families": 20,
+          "interval": [
+            0.001821817874908447,
+            0.009229039549827569
+          ]
+        },
+        "model.layers.4.mlp.down_proj": {
+          "family_mean": 0.004378275871276855,
+          "families": 20,
+          "interval": [
+            0.0010747812986373901,
+            0.007495422780513763
+          ]
+        },
+        "model.layers.5.self_attn.q_proj": {
+          "family_mean": -0.0009563231468200683,
+          "families": 20,
+          "interval": [
+            -0.0037057773470878614,
+            0.0019542895555496203
+          ]
+        },
+        "model.layers.5.self_attn.k_proj": {
+          "family_mean": -0.00032571792602539064,
+          "families": 20,
+          "interval": [
+            -0.0032093052864074706,
+            0.002440578579902648
+          ]
+        },
+        "model.layers.5.self_attn.v_proj": {
+          "family_mean": 0.0020211195945739743,
+          "families": 20,
+          "interval": [
+            -1.7341196537017823e-05,
+            0.004071265518665313
+          ]
+        },
+        "model.layers.5.self_attn.o_proj": {
+          "family_mean": 0.0027149581909179685,
+          "families": 20,
+          "interval": [
+            -2.1094381809234594e-05,
+            0.005220970153808593
+          ]
+        },
+        "model.layers.5.mlp.gate_proj": {
+          "family_mean": 0.003166677951812744,
+          "families": 20,
+          "interval": [
+            0.0012721103429794312,
+            0.005188437581062317
+          ]
+        },
+        "model.layers.5.mlp.up_proj": {
+          "family_mean": 0.0024283766746520993,
+          "families": 20,
+          "interval": [
+            -0.0011053484082221984,
+            0.006137445569038388
+          ]
+        },
+        "model.layers.5.mlp.down_proj": {
+          "family_mean": 0.0006233882904052737,
+          "families": 20,
+          "interval": [
+            -0.0035289992094039912,
+            0.004408003330230711
+          ]
+        },
+        "model.layers.6.self_attn.q_proj": {
+          "family_mean": -5.182504653930681e-05,
+          "families": 20,
+          "interval": [
+            -0.0034756453633308405,
+            0.0036360472440719596
+          ]
+        },
+        "model.layers.6.self_attn.k_proj": {
+          "family_mean": -0.001025376319885254,
+          "families": 20,
+          "interval": [
+            -0.004715176463127136,
+            0.002677368164062497
+          ]
+        },
+        "model.layers.6.self_attn.v_proj": {
+          "family_mean": 0.0011391568183898929,
+          "families": 20,
+          "interval": [
+            -0.0011618307232856748,
+            0.003461953878402706
+          ]
+        },
+        "model.layers.6.self_attn.o_proj": {
+          "family_mean": 0.000491645336151123,
+          "families": 20,
+          "interval": [
+            -0.0021054140925407415,
+            0.003255239427089691
+          ]
+        },
+        "model.layers.6.mlp.gate_proj": {
+          "family_mean": 0.0031339836120605467,
+          "families": 20,
+          "interval": [
+            0.0007920407056808471,
+            0.005621812045574186
+          ]
+        },
+        "model.layers.6.mlp.up_proj": {
+          "family_mean": 0.0013349533081054683,
+          "families": 20,
+          "interval": [
+            -0.0016087676882743838,
+            0.004328648567199706
+          ]
+        },
+        "model.layers.6.mlp.down_proj": {
+          "family_mean": 0.001956615447998047,
+          "families": 20,
+          "interval": [
+            -0.0004835754632949826,
+            0.004400401651859283
+          ]
+        },
+        "model.layers.7.self_attn.q_proj": {
+          "family_mean": -0.0018129682540893553,
+          "families": 20,
+          "interval": [
+            -0.005051508486270904,
+            0.0014703719615936264
+          ]
+        },
+        "model.layers.7.self_attn.k_proj": {
+          "family_mean": -0.0015540456771850589,
+          "families": 20,
+          "interval": [
+            -0.004063247263431548,
+            0.0011613523960113524
+          ]
+        },
+        "model.layers.7.self_attn.v_proj": {
+          "family_mean": 0.0011152911186218261,
+          "families": 20,
+          "interval": [
+            -0.001645864725112915,
+            0.0037655323743820183
+          ]
+        },
+        "model.layers.7.self_attn.o_proj": {
+          "family_mean": 0.001043274402618408,
+          "families": 20,
+          "interval": [
+            -0.001536452651023865,
+            0.0035625286102294886
+          ]
+        },
+        "model.layers.7.mlp.gate_proj": {
+          "family_mean": -0.0002679848670959472,
+          "families": 20,
+          "interval": [
+            -0.0028667775988578796,
+            0.002223651111125945
+          ]
+        },
+        "model.layers.7.mlp.up_proj": {
+          "family_mean": -0.00017102718353271482,
+          "families": 20,
+          "interval": [
+            -0.002600079774856567,
+            0.0022401281595230103
+          ]
+        },
+        "model.layers.7.mlp.down_proj": {
+          "family_mean": 3.19933891296386e-05,
+          "families": 20,
+          "interval": [
+            -0.0025088903903961175,
+            0.002681564211845396
+          ]
+        },
+        "model.layers.8.self_attn.q_proj": {
+          "family_mean": -0.001668705940246582,
+          "families": 20,
+          "interval": [
+            -0.004569824457168579,
+            0.0010577678084373468
+          ]
+        },
+        "model.layers.8.self_attn.k_proj": {
+          "family_mean": 0.0005809569358825684,
+          "families": 20,
+          "interval": [
+            -0.0017912966012954715,
+            0.00282778364419937
+          ]
+        },
+        "model.layers.8.self_attn.v_proj": {
+          "family_mean": 0.0021681046485900884,
+          "families": 20,
+          "interval": [
+            -0.0007093450427055359,
+            0.005240138053894041
+          ]
+        },
+        "model.layers.8.self_attn.o_proj": {
+          "family_mean": -0.0014881563186645505,
+          "families": 20,
+          "interval": [
+            -0.004108631789684296,
+            0.0010609883069992053
+          ]
+        },
+        "model.layers.8.mlp.gate_proj": {
+          "family_mean": -0.00024055480957031264,
+          "families": 20,
+          "interval": [
+            -0.0022345170378685,
+            0.0016119199991226178
+          ]
+        },
+        "model.layers.8.mlp.up_proj": {
+          "family_mean": -0.0007270264625549316,
+          "families": 20,
+          "interval": [
+            -0.003124156892299652,
+            0.0016471065878868084
+          ]
+        },
+        "model.layers.8.mlp.down_proj": {
+          "family_mean": -0.0018138766288757324,
+          "families": 20,
+          "interval": [
+            -0.004311663806438445,
+            0.0004364242553710936
+          ]
+        },
+        "model.layers.9.self_attn.q_proj": {
+          "family_mean": -0.0012498259544372558,
+          "families": 20,
+          "interval": [
+            -0.003073084354400634,
+            0.0006045918464660644
+          ]
+        },
+        "model.layers.9.self_attn.k_proj": {
+          "family_mean": 0.0006000947952270509,
+          "families": 20,
+          "interval": [
+            -0.001525292098522186,
+            0.0029051433801650993
+          ]
+        },
+        "model.layers.9.self_attn.v_proj": {
+          "family_mean": -0.0014548563957214357,
+          "families": 20,
+          "interval": [
+            -0.0034500719308853153,
+            0.0005895129442214962
+          ]
+        },
+        "model.layers.9.self_attn.o_proj": {
+          "family_mean": -0.001226134300231934,
+          "families": 20,
+          "interval": [
+            -0.004459782302379608,
+            0.0019346479773521424
+          ]
+        },
+        "model.layers.9.mlp.gate_proj": {
+          "family_mean": -0.00048157453536987297,
+          "families": 20,
+          "interval": [
+            -0.003200502276420593,
+            0.0022897586822509747
+          ]
+        },
+        "model.layers.9.mlp.up_proj": {
+          "family_mean": -0.0033222413063049316,
+          "families": 20,
+          "interval": [
+            -0.005446463882923126,
+            -0.001009953022003174
+          ]
+        },
+        "model.layers.9.mlp.down_proj": {
+          "family_mean": 0.0003535747528076172,
+          "families": 20,
+          "interval": [
+            -0.0026381785273551944,
+            0.003252393186092377
+          ]
+        },
+        "model.layers.10.self_attn.q_proj": {
+          "family_mean": -0.0010323095321655275,
+          "families": 20,
+          "interval": [
+            -0.003822659432888032,
+            0.0018372820019721978
+          ]
+        },
+        "model.layers.10.self_attn.k_proj": {
+          "family_mean": -1.57260894775392e-05,
+          "families": 20,
+          "interval": [
+            -0.0021274579167366034,
+            0.0019129163622856116
+          ]
+        },
+        "model.layers.10.self_attn.v_proj": {
+          "family_mean": -0.0017158436775207518,
+          "families": 20,
+          "interval": [
+            -0.003718976378440858,
+            0.000261872589588164
+          ]
+        },
+        "model.layers.10.self_attn.o_proj": {
+          "family_mean": -0.005056538581848144,
+          "families": 20,
+          "interval": [
+            -0.00680692207813263,
+            -0.00323079174757004
+          ]
+        },
+        "model.layers.10.mlp.gate_proj": {
+          "family_mean": 0.0024620509147644043,
+          "families": 20,
+          "interval": [
+            0.0008568433523178102,
+            0.0043209162354469295
+          ]
+        },
+        "model.layers.10.mlp.up_proj": {
+          "family_mean": 0.002759945392608643,
+          "families": 20,
+          "interval": [
+            0.0004966498613357544,
+            0.004840391039848327
+          ]
+        },
+        "model.layers.10.mlp.down_proj": {
+          "family_mean": -0.001491122245788574,
+          "families": 20,
+          "interval": [
+            -0.003969990074634552,
+            0.0011016348004341118
+          ]
+        },
+        "model.layers.11.self_attn.q_proj": {
+          "family_mean": 0.0026667881011962894,
+          "families": 20,
+          "interval": [
+            -8.934700489044194e-05,
+            0.005528657138347624
+          ]
+        },
+        "model.layers.11.self_attn.k_proj": {
+          "family_mean": 0.0005166840553283691,
+          "families": 20,
+          "interval": [
+            -0.0017998286485671998,
+            0.0030238947868347164
+          ]
+        },
+        "model.layers.11.self_attn.v_proj": {
+          "family_mean": -0.006675963401794433,
+          "families": 20,
+          "interval": [
+            -0.009253660142421722,
+            -0.0038857563734054565
+          ]
+        },
+        "model.layers.11.self_attn.o_proj": {
+          "family_mean": -0.002817468643188476,
+          "families": 20,
+          "interval": [
+            -0.004772812187671662,
+            -0.0009390376806259162
+          ]
+        },
+        "model.layers.11.mlp.gate_proj": {
+          "family_mean": -0.0021563768386840825,
+          "families": 20,
+          "interval": [
+            -0.0039047233462333676,
+            -0.0004698195457458509
+          ]
+        },
+        "model.layers.11.mlp.up_proj": {
+          "family_mean": -0.0068237328529357905,
+          "families": 20,
+          "interval": [
+            -0.008625156044960022,
+            -0.004964352846145633
+          ]
+        },
+        "model.layers.11.mlp.down_proj": {
+          "family_mean": -0.008610234260559083,
+          "families": 20,
+          "interval": [
+            -0.011418243050575256,
+            -0.006216638326644899
+          ]
+        },
+        "model.layers.12.self_attn.q_proj": {
+          "family_mean": -0.002728288173675537,
+          "families": 20,
+          "interval": [
+            -0.005225870370864867,
+            -0.00031426960229873996
+          ]
+        },
+        "model.layers.12.self_attn.k_proj": {
+          "family_mean": -0.0017748355865478515,
+          "families": 20,
+          "interval": [
+            -0.004417322754859924,
+            0.0004306840300559989
+          ]
+        },
+        "model.layers.12.self_attn.v_proj": {
+          "family_mean": -0.006284852027893066,
+          "families": 20,
+          "interval": [
+            -0.007968656420707704,
+            -0.0046425346732139605
+          ]
+        },
+        "model.layers.12.self_attn.o_proj": {
+          "family_mean": -0.0073824977874755865,
+          "families": 20,
+          "interval": [
+            -0.009611816704273225,
+            -0.005141516149044039
+          ]
+        },
+        "model.layers.12.mlp.gate_proj": {
+          "family_mean": -0.004175324440002441,
+          "families": 20,
+          "interval": [
+            -0.006386221766471863,
+            -0.0019259474873542792
+          ]
+        },
+        "model.layers.12.mlp.up_proj": {
+          "family_mean": -0.0075397753715515155,
+          "families": 20,
+          "interval": [
+            -0.010269168019294738,
+            -0.004960233271121979
+          ]
+        },
+        "model.layers.12.mlp.down_proj": {
+          "family_mean": -0.013126113414764403,
+          "families": 20,
+          "interval": [
+            -0.015562407255172727,
+            -0.01056519597768784
+          ]
+        },
+        "model.layers.13.self_attn.q_proj": {
+          "family_mean": 0.0012890696525573728,
+          "families": 20,
+          "interval": [
+            -0.0012575504183769224,
+            0.003740083336830133
+          ]
+        },
+        "model.layers.13.self_attn.k_proj": {
+          "family_mean": 0.0008767223358154295,
+          "families": 20,
+          "interval": [
+            -0.0010891807675361635,
+            0.0029822078943252542
+          ]
+        },
+        "model.layers.13.self_attn.v_proj": {
+          "family_mean": -0.01131214141845703,
+          "families": 20,
+          "interval": [
+            -0.013749026954174041,
+            -0.00888534462451935
+          ]
+        },
+        "model.layers.13.self_attn.o_proj": {
+          "family_mean": -0.007796061038970946,
+          "families": 20,
+          "interval": [
+            -0.009707215905189514,
+            -0.005759124875068666
+          ]
+        },
+        "model.layers.13.mlp.gate_proj": {
+          "family_mean": -0.0037179780006408696,
+          "families": 20,
+          "interval": [
+            -0.005598589658737183,
+            -0.0018402773737907416
+          ]
+        },
+        "model.layers.13.mlp.up_proj": {
+          "family_mean": -0.008530144691467284,
+          "families": 20,
+          "interval": [
+            -0.011307121455669405,
+            -0.005783021152019501
+          ]
+        },
+        "model.layers.13.mlp.down_proj": {
+          "family_mean": -0.02973512649536133,
+          "families": 20,
+          "interval": [
+            -0.03192912995815278,
+            -0.02753527230024338
+          ]
+        },
+        "model.layers.14.self_attn.q_proj": {
+          "family_mean": -0.00032646417617797845,
+          "families": 20,
+          "interval": [
+            -0.0023087818622589107,
+            0.001501744151115417
+          ]
+        },
+        "model.layers.14.self_attn.k_proj": {
+          "family_mean": 0.0015211391448974611,
+          "families": 20,
+          "interval": [
+            2.5901794433593733e-05,
+            0.0030166190862655627
+          ]
+        },
+        "model.layers.14.self_attn.v_proj": {
+          "family_mean": -0.010335645675659182,
+          "families": 20,
+          "interval": [
+            -0.01199170345067978,
+            -0.008627535700798035
+          ]
+        },
+        "model.layers.14.self_attn.o_proj": {
+          "family_mean": -0.007935361862182617,
+          "families": 20,
+          "interval": [
+            -0.00924214142560959,
+            -0.006536331474781038
+          ]
+        },
+        "model.layers.14.mlp.gate_proj": {
+          "family_mean": -0.005839650630950927,
+          "families": 20,
+          "interval": [
+            -0.007865493953227996,
+            -0.0039342958331108095
+          ]
+        },
+        "model.layers.14.mlp.up_proj": {
+          "family_mean": -0.009158017635345458,
+          "families": 20,
+          "interval": [
+            -0.011686448395252227,
+            -0.006871024370193482
+          ]
+        },
+        "model.layers.14.mlp.down_proj": {
+          "family_mean": -0.024514119625091552,
+          "families": 20,
+          "interval": [
+            -0.027393877923488616,
+            -0.021588093698024752
+          ]
+        },
+        "model.layers.15.self_attn.q_proj": {
+          "family_mean": 0.0006656098365783694,
+          "families": 20,
+          "interval": [
+            -0.0007414380908012388,
+            0.0020474454760551443
+          ]
+        },
+        "model.layers.15.self_attn.k_proj": {
+          "family_mean": 0.0009508490562438965,
+          "families": 20,
+          "interval": [
+            -0.0007956978082656859,
+            0.0030114164352416993
+          ]
+        },
+        "model.layers.15.self_attn.v_proj": {
+          "family_mean": -0.012109296321868896,
+          "families": 20,
+          "interval": [
+            -0.013827265083789826,
+            -0.01045600599050522
+          ]
+        },
+        "model.layers.15.self_attn.o_proj": {
+          "family_mean": -0.00804676055908203,
+          "families": 20,
+          "interval": [
+            -0.009638619959354403,
+            -0.00647192931175232
+          ]
+        },
+        "model.layers.15.mlp.gate_proj": {
+          "family_mean": -0.0028324460983276366,
+          "families": 20,
+          "interval": [
+            -0.004694914460182191,
+            -0.0007809943556785592
+          ]
+        },
+        "model.layers.15.mlp.up_proj": {
+          "family_mean": -0.00016696929931640634,
+          "families": 20,
+          "interval": [
+            -0.00289220380783081,
+            0.0026472720503807057
+          ]
+        },
+        "model.layers.15.mlp.down_proj": {
+          "family_mean": -0.009044601917266847,
+          "families": 20,
+          "interval": [
+            -0.011968631982803346,
+            -0.00608991497755051
+          ]
+        },
+        "window_00_self_attn": {
+          "family_mean": 0.0011600279808044432,
+          "families": 20,
+          "interval": [
+            -0.002988990128040314,
+            0.005181596875190733
+          ]
+        },
+        "window_00_mlp": {
+          "family_mean": 0.03263443231582641,
+          "families": 20,
+          "interval": [
+            0.025890313208103182,
+            0.03925024712085724
+          ]
+        },
+        "window_01_self_attn": {
+          "family_mean": 0.011520543098449708,
+          "families": 20,
+          "interval": [
+            0.006382042765617371,
+            0.016771375060081483
+          ]
+        },
+        "window_01_mlp": {
+          "family_mean": 0.034066662788391114,
+          "families": 20,
+          "interval": [
+            0.0268159304857254,
+            0.04112167501449583
+          ]
+        },
+        "window_02_self_attn": {
+          "family_mean": 0.019370892047882084,
+          "families": 20,
+          "interval": [
+            0.013129802227020265,
+            0.02518907815217972
+          ]
+        },
+        "window_02_mlp": {
+          "family_mean": 0.02920142650604248,
+          "families": 20,
+          "interval": [
+            0.02175350672006607,
+            0.036809663712978356
+          ]
+        },
+        "window_03_self_attn": {
+          "family_mean": 0.012112483978271485,
+          "families": 20,
+          "interval": [
+            0.005726698517799377,
+            0.017903716266155237
+          ]
+        },
+        "window_03_mlp": {
+          "family_mean": 0.018974888324737548,
+          "families": 20,
+          "interval": [
+            0.013137372314929962,
+            0.024842068791389466
+          ]
+        },
+        "window_04_self_attn": {
+          "family_mean": -0.0016574382781982422,
+          "families": 20,
+          "interval": [
+            -0.007440547764301298,
+            0.004094246685504912
+          ]
+        },
+        "window_04_mlp": {
+          "family_mean": -0.004894719123840333,
+          "families": 20,
+          "interval": [
+            -0.011942532420158384,
+            0.0022600952982902486
+          ]
+        },
+        "window_05_self_attn": {
+          "family_mean": -0.017342207431793214,
+          "families": 20,
+          "interval": [
+            -0.023187906146049504,
+            -0.011575103521347049
+          ]
+        },
+        "window_05_mlp": {
+          "family_mean": -0.041252906322479244,
+          "families": 20,
+          "interval": [
+            -0.050911879360675816,
+            -0.032204402685165404
+          ]
+        },
+        "window_06_self_attn": {
+          "family_mean": -0.03710649728775024,
+          "families": 20,
+          "interval": [
+            -0.043726086437702184,
+            -0.031074789643287658
+          ]
+        },
+        "window_06_mlp": {
+          "family_mean": -0.09002155065536499,
+          "families": 20,
+          "interval": [
+            -0.10165482914447782,
+            -0.08013708972930908
+          ]
+        },
+        "window_07_self_attn": {
+          "family_mean": -0.062387022972106944,
+          "families": 20,
+          "interval": [
+            -0.0695870432853699,
+            -0.05596482288837434
+          ]
+        },
+        "window_07_mlp": {
+          "family_mean": -0.13073717832565307,
+          "families": 20,
+          "interval": [
+            -0.144364153444767,
+            -0.11830970883369449
+          ]
+        },
+        "window_08_self_attn": {
+          "family_mean": -0.08606322050094604,
+          "families": 20,
+          "interval": [
+            -0.09395193278789521,
+            -0.07919858115911485
+          ]
+        },
+        "window_08_mlp": {
+          "family_mean": -0.1436732816696167,
+          "families": 20,
+          "interval": [
+            -0.15967859947681426,
+            -0.12872581154108045
+          ]
+        }
+      },
+      "activation_full": {
+        "model.layers.0": {
+          "family_mean": -0.0059587335586547855,
+          "families": 20,
+          "interval": [
+            -0.00976919972896576,
+            -0.0018585285544395452
+          ]
+        },
+        "model.layers.0.self_attn": {
+          "family_mean": -0.006773436069488527,
+          "families": 20,
+          "interval": [
+            -0.010512690603733062,
+            -0.003150775730609893
+          ]
+        },
+        "model.layers.0.mlp": {
+          "family_mean": -0.007152466773986817,
+          "families": 20,
+          "interval": [
+            -0.011355758845806122,
+            -0.003024217903614046
+          ]
+        },
+        "model.layers.1": {
+          "family_mean": -0.007324740886688233,
+          "families": 20,
+          "interval": [
+            -0.01231213504076004,
+            -0.0021077814102172868
+          ]
+        },
+        "model.layers.1.self_attn": {
+          "family_mean": -0.007655003070831298,
+          "families": 20,
+          "interval": [
+            -0.011852706313133241,
+            -0.003048043012619022
+          ]
+        },
+        "model.layers.1.mlp": {
+          "family_mean": -0.003264398574829102,
+          "families": 20,
+          "interval": [
+            -0.006918199121952057,
+            0.00028337883949279097
+          ]
+        },
+        "model.layers.2": {
+          "family_mean": 0.0006695032119750979,
+          "families": 20,
+          "interval": [
+            -0.004547857582569122,
+            0.00625739687681198
+          ]
+        },
+        "model.layers.2.self_attn": {
+          "family_mean": -0.0052605485916137696,
+          "families": 20,
+          "interval": [
+            -0.009240413069725036,
+            -0.0008712798357009918
+          ]
+        },
+        "model.layers.2.mlp": {
+          "family_mean": 0.006211843490600585,
+          "families": 20,
+          "interval": [
+            0.0006983142495155334,
+            0.011635422766208643
+          ]
+        },
+        "model.layers.3": {
+          "family_mean": 0.005855534076690673,
+          "families": 20,
+          "interval": [
+            0.0005649440884590149,
+            0.011537258684635163
+          ]
+        },
+        "model.layers.3.self_attn": {
+          "family_mean": 0.004394431114196778,
+          "families": 20,
+          "interval": [
+            0.0003320547938346863,
+            0.008580994784832
+          ]
+        },
+        "model.layers.3.mlp": {
+          "family_mean": 0.0007084488868713378,
+          "families": 20,
+          "interval": [
+            -0.004461218893527984,
+            0.0059529783725738505
+          ]
+        },
+        "model.layers.4": {
+          "family_mean": 0.01981561899185181,
+          "families": 20,
+          "interval": [
+            0.013473677933216095,
+            0.026054144442081446
+          ]
+        },
+        "model.layers.4.self_attn": {
+          "family_mean": -0.0009490823745727537,
+          "families": 20,
+          "interval": [
+            -0.0052841116786003115,
+            0.003540578186511993
+          ]
+        },
+        "model.layers.4.mlp": {
+          "family_mean": 0.007049901485443116,
+          "families": 20,
+          "interval": [
+            0.00043277984857559195,
+            0.013190300881862639
+          ]
+        },
+        "model.layers.5": {
+          "family_mean": 0.028844358921051028,
+          "families": 20,
+          "interval": [
+            0.021998561739921572,
+            0.035713754773139955
+          ]
+        },
+        "model.layers.5.self_attn": {
+          "family_mean": 0.005550260543823243,
+          "families": 20,
+          "interval": [
+            0.0009423709511756899,
+            0.010995032787322999
+          ]
+        },
+        "model.layers.5.mlp": {
+          "family_mean": 0.02073793888092041,
+          "families": 20,
+          "interval": [
+            0.01588098746538162,
+            0.026274083435535427
+          ]
+        },
+        "model.layers.6": {
+          "family_mean": 0.036836678981781,
+          "families": 20,
+          "interval": [
+            0.028633169770240777,
+            0.044735218048095715
+          ]
+        },
+        "model.layers.6.self_attn": {
+          "family_mean": 0.005070390701293946,
+          "families": 20,
+          "interval": [
+            0.001717985093593597,
+            0.00874912679195404
+          ]
+        },
+        "model.layers.6.mlp": {
+          "family_mean": -0.010226094722747802,
+          "families": 20,
+          "interval": [
+            -0.015942146539688107,
+            -0.004275270104408267
+          ]
+        },
+        "model.layers.7": {
+          "family_mean": 0.03637824058532715,
+          "families": 20,
+          "interval": [
+            0.02720733237266541,
+            0.044323200285434725
+          ]
+        },
+        "model.layers.7.self_attn": {
+          "family_mean": 0.020269360542297363,
+          "families": 20,
+          "interval": [
+            0.015118492245674133,
+            0.02525292932987213
+          ]
+        },
+        "model.layers.7.mlp": {
+          "family_mean": -0.024553365707397464,
+          "families": 20,
+          "interval": [
+            -0.031862662255764,
+            -0.018615662693977363
+          ]
+        },
+        "model.layers.8": {
+          "family_mean": 0.04253573417663574,
+          "families": 20,
+          "interval": [
+            0.0322475826740265,
+            0.052342243075370776
+          ]
+        },
+        "model.layers.8.self_attn": {
+          "family_mean": 0.009929292201995848,
+          "families": 20,
+          "interval": [
+            0.005692862987518311,
+            0.014172534942626953
+          ]
+        },
+        "model.layers.8.mlp": {
+          "family_mean": 0.016476020812988285,
+          "families": 20,
+          "interval": [
+            0.01017736601829529,
+            0.023402645111083968
+          ]
+        },
+        "model.layers.9": {
+          "family_mean": 0.0363407301902771,
+          "families": 20,
+          "interval": [
+            0.026717114627361302,
+            0.045458429753780366
+          ]
+        },
+        "model.layers.9.self_attn": {
+          "family_mean": 0.020509967803955077,
+          "families": 20,
+          "interval": [
+            0.01344986754655838,
+            0.02746467667818069
+          ]
+        },
+        "model.layers.9.mlp": {
+          "family_mean": 0.001968419551849365,
+          "families": 20,
+          "interval": [
+            -0.005135434150695801,
+            0.009927268385887133
+          ]
+        },
+        "model.layers.10": {
+          "family_mean": 0.030882835388183594,
+          "families": 20,
+          "interval": [
+            0.01978691107034683,
+            0.041114730596542345
+          ]
+        },
+        "model.layers.10.self_attn": {
+          "family_mean": 0.009137961864471435,
+          "families": 20,
+          "interval": [
+            0.004953055143356322,
+            0.013185918867588043
+          ]
+        },
+        "model.layers.10.mlp": {
+          "family_mean": 0.0006454706192016602,
+          "families": 20,
+          "interval": [
+            -0.004942227125167846,
+            0.006066899120807635
+          ]
+        },
+        "model.layers.11": {
+          "family_mean": -0.0015211844444274912,
+          "families": 20,
+          "interval": [
+            -0.01434114748239517,
+            0.010244355022907244
+          ]
+        },
+        "model.layers.11.self_attn": {
+          "family_mean": 0.012408425807952882,
+          "families": 20,
+          "interval": [
+            0.007355688154697418,
+            0.017732107877731322
+          ]
+        },
+        "model.layers.11.mlp": {
+          "family_mean": 0.003949670791625977,
+          "families": 20,
+          "interval": [
+            -0.0016354489326477057,
+            0.009376776218414304
+          ]
+        },
+        "model.layers.12": {
+          "family_mean": -0.04652681350708008,
+          "families": 20,
+          "interval": [
+            -0.062202248811721816,
+            -0.03243553161621094
+          ]
+        },
+        "model.layers.12.self_attn": {
+          "family_mean": -0.019477198123931887,
+          "families": 20,
+          "interval": [
+            -0.024174631237983704,
+            -0.015516746878623963
+          ]
+        },
+        "model.layers.12.mlp": {
+          "family_mean": -0.008031761646270752,
+          "families": 20,
+          "interval": [
+            -0.012512633860111238,
+            -0.002929001450538636
+          ]
+        },
+        "model.layers.13": {
+          "family_mean": -0.10510832786560058,
+          "families": 20,
+          "interval": [
+            -0.12397266346216201,
+            -0.08855994391441346
+          ]
+        },
+        "model.layers.13.self_attn": {
+          "family_mean": -0.029543881416320805,
+          "families": 20,
+          "interval": [
+            -0.03628428632020951,
+            -0.022769476890563977
+          ]
+        },
+        "model.layers.13.mlp": {
+          "family_mean": -0.016558229923248294,
+          "families": 20,
+          "interval": [
+            -0.0221233903169632,
+            -0.010749958872795114
+          ]
+        },
+        "model.layers.14": {
+          "family_mean": -0.16359114170074462,
+          "families": 20,
+          "interval": [
+            -0.18306308585405348,
+            -0.1463039962649345
+          ]
+        },
+        "model.layers.14.self_attn": {
+          "family_mean": -0.027784123420715328,
+          "families": 20,
+          "interval": [
+            -0.032540740549564365,
+            -0.022774368226528178
+          ]
+        },
+        "model.layers.14.mlp": {
+          "family_mean": -0.06760938405990599,
+          "families": 20,
+          "interval": [
+            -0.07716367965936662,
+            -0.05873837620019913
+          ]
+        },
+        "model.layers.15": {
+          "family_mean": -0.1976066732406616,
+          "families": 20,
+          "interval": [
+            -0.22007022511959073,
+            -0.17683284932374949
+          ]
+        },
+        "model.layers.15.self_attn": {
+          "family_mean": -0.04385164976119995,
+          "families": 20,
+          "interval": [
+            -0.048736547589302064,
+            -0.03910496550798416
+          ]
+        },
+        "model.layers.15.mlp": {
+          "family_mean": -0.08472134828567504,
+          "families": 20,
+          "interval": [
+            -0.10295328485965728,
+            -0.06429283016920093
+          ]
+        }
+      },
+      "activation_prompt_positions": {
+        "model.layers.0": {
+          "family_mean": -0.006381139755249024,
+          "families": 20,
+          "interval": [
+            -0.009537570774555207,
+            -0.0028343201875686654
+          ]
+        },
+        "model.layers.0.self_attn": {
+          "family_mean": -0.0012610387802124024,
+          "families": 20,
+          "interval": [
+            -0.005044931828975677,
+            0.0026114444136619537
+          ]
+        },
+        "model.layers.0.mlp": {
+          "family_mean": -0.0033589363098144526,
+          "families": 20,
+          "interval": [
+            -0.006541518330574036,
+            -0.00012096863985062001
+          ]
+        },
+        "model.layers.1": {
+          "family_mean": -0.00812572479248047,
+          "families": 20,
+          "interval": [
+            -0.011955429553985597,
+            -0.004099586546421052
+          ]
+        },
+        "model.layers.1.self_attn": {
+          "family_mean": -0.005078518390655517,
+          "families": 20,
+          "interval": [
+            -0.0082699453830719,
+            -0.001651867210865026
+          ]
+        },
+        "model.layers.1.mlp": {
+          "family_mean": -0.002568237781524659,
+          "families": 20,
+          "interval": [
+            -0.0055576924085617065,
+            0.00039715462923049793
+          ]
+        },
+        "model.layers.2": {
+          "family_mean": -0.013989670276641844,
+          "families": 20,
+          "interval": [
+            -0.017057139456272123,
+            -0.010416612386703494
+          ]
+        },
+        "model.layers.2.self_attn": {
+          "family_mean": -0.003785295486450196,
+          "families": 20,
+          "interval": [
+            -0.006670931935310363,
+            -0.0007917281389236468
+          ]
+        },
+        "model.layers.2.mlp": {
+          "family_mean": -0.006186139583587647,
+          "families": 20,
+          "interval": [
+            -0.00964263206720352,
+            -0.0026272433400154147
+          ]
+        },
+        "model.layers.3": {
+          "family_mean": -0.012117285728454589,
+          "families": 20,
+          "interval": [
+            -0.01656423944234848,
+            -0.007239845693111423
+          ]
+        },
+        "model.layers.3.self_attn": {
+          "family_mean": 0.0005408787727355956,
+          "families": 20,
+          "interval": [
+            -0.0015037158727645872,
+            0.0026273816227912884
+          ]
+        },
+        "model.layers.3.mlp": {
+          "family_mean": -0.004900925159454346,
+          "families": 20,
+          "interval": [
+            -0.008880465209484103,
+            -0.0009867426753044147
+          ]
+        },
+        "model.layers.4": {
+          "family_mean": -0.007629218101501467,
+          "families": 20,
+          "interval": [
+            -0.011227672934532165,
+            -0.004267374515533448
+          ]
+        },
+        "model.layers.4.self_attn": {
+          "family_mean": 0.0005574297904968262,
+          "families": 20,
+          "interval": [
+            -0.0028798322677612304,
+            0.004006217777729029
+          ]
+        },
+        "model.layers.4.mlp": {
+          "family_mean": -0.003656146526336669,
+          "families": 20,
+          "interval": [
+            -0.008680178999900819,
+            0.0016341435909271171
+          ]
+        },
+        "model.layers.5": {
+          "family_mean": -0.013529698848724367,
+          "families": 20,
+          "interval": [
+            -0.01742869406938553,
+            -0.009303352773189544
+          ]
+        },
+        "model.layers.5.self_attn": {
+          "family_mean": -0.005102918148040771,
+          "families": 20,
+          "interval": [
+            -0.008712281942367556,
+            -0.0015944345593452548
+          ]
+        },
+        "model.layers.5.mlp": {
+          "family_mean": -0.00384746789932251,
+          "families": 20,
+          "interval": [
+            -0.007406460583209989,
+            -0.0001946476697921763
+          ]
+        },
+        "model.layers.6": {
+          "family_mean": -0.01433185338973999,
+          "families": 20,
+          "interval": [
+            -0.019482029795646665,
+            -0.009343721151351934
+          ]
+        },
+        "model.layers.6.self_attn": {
+          "family_mean": -0.0007670378684997559,
+          "families": 20,
+          "interval": [
+            -0.0035962651371955878,
+            0.0021615965962409923
+          ]
+        },
+        "model.layers.6.mlp": {
+          "family_mean": -0.00891443967819214,
+          "families": 20,
+          "interval": [
+            -0.01243993192911148,
+            -0.005333715915679937
+          ]
+        },
+        "model.layers.7": {
+          "family_mean": -0.013817763328552246,
+          "families": 20,
+          "interval": [
+            -0.018657812893390652,
+            -0.00894983625411988
+          ]
+        },
+        "model.layers.7.self_attn": {
+          "family_mean": 0.0025492024421691897,
+          "families": 20,
+          "interval": [
+            -0.0014075102210044863,
+            0.005909217417240142
+          ]
+        },
+        "model.layers.7.mlp": {
+          "family_mean": -0.008128457069396973,
+          "families": 20,
+          "interval": [
+            -0.012418083846569061,
+            -0.003688570022583008
+          ]
+        },
+        "model.layers.8": {
+          "family_mean": -0.015434238910675049,
+          "families": 20,
+          "interval": [
+            -0.020674950063228607,
+            -0.010100735008716583
+          ]
+        },
+        "model.layers.8.self_attn": {
+          "family_mean": 0.0015803670883178709,
+          "families": 20,
+          "interval": [
+            -0.0011177144646644592,
+            0.004345650613307953
+          ]
+        },
+        "model.layers.8.mlp": {
+          "family_mean": -0.003803520202636719,
+          "families": 20,
+          "interval": [
+            -0.007858729243278503,
+            -3.053855895996609e-05
+          ]
+        },
+        "model.layers.9": {
+          "family_mean": -0.0242319393157959,
+          "families": 20,
+          "interval": [
+            -0.03029515779018402,
+            -0.01802118355035782
+          ]
+        },
+        "model.layers.9.self_attn": {
+          "family_mean": -0.008995721340179444,
+          "families": 20,
+          "interval": [
+            -0.012604136049747467,
+            -0.005474501311779024
+          ]
+        },
+        "model.layers.9.mlp": {
+          "family_mean": -0.0052812409400939935,
+          "families": 20,
+          "interval": [
+            -0.009211742639541626,
+            -0.001419646799564362
+          ]
+        },
+        "model.layers.10": {
+          "family_mean": -0.027307238578796383,
+          "families": 20,
+          "interval": [
+            -0.03317476272583008,
+            -0.021429836869239813
+          ]
+        },
+        "model.layers.10.self_attn": {
+          "family_mean": -0.0029536223411560057,
+          "families": 20,
+          "interval": [
+            -0.005259860455989837,
+            -0.0006285036802291878
+          ]
+        },
+        "model.layers.10.mlp": {
+          "family_mean": -0.006126229763031006,
+          "families": 20,
+          "interval": [
+            -0.009841073513031005,
+            -0.002332464635372163
+          ]
+        },
+        "model.layers.11": {
+          "family_mean": -0.049605576992034904,
+          "families": 20,
+          "interval": [
+            -0.05967959654331207,
+            -0.04076334595680236
+          ]
+        },
+        "model.layers.11.self_attn": {
+          "family_mean": -0.007993960380554199,
+          "families": 20,
+          "interval": [
+            -0.013054322063922883,
+            -0.0034718847870826726
+          ]
+        },
+        "model.layers.11.mlp": {
+          "family_mean": -0.018605899810791013,
+          "families": 20,
+          "interval": [
+            -0.02192386656999588,
+            -0.015044440746307378
+          ]
+        },
+        "model.layers.12": {
+          "family_mean": -0.07970030307769774,
+          "families": 20,
+          "interval": [
+            -0.09328718644380568,
+            -0.06808374696969986
+          ]
+        },
+        "model.layers.12.self_attn": {
+          "family_mean": -0.011205623149871826,
+          "families": 20,
+          "interval": [
+            -0.01602448207139969,
+            -0.006595408558845521
+          ]
+        },
+        "model.layers.12.mlp": {
+          "family_mean": -0.020588178634643555,
+          "families": 20,
+          "interval": [
+            -0.024179250836372373,
+            -0.016990942895412444
+          ]
+        },
+        "model.layers.13": {
+          "family_mean": -0.12116328954696656,
+          "families": 20,
+          "interval": [
+            -0.13600969839096072,
+            -0.1086225056052208
+          ]
+        },
+        "model.layers.13.self_attn": {
+          "family_mean": -0.024696407318115236,
+          "families": 20,
+          "interval": [
+            -0.029549129664897915,
+            -0.020099767565727237
+          ]
+        },
+        "model.layers.13.mlp": {
+          "family_mean": -0.028765437602996824,
+          "families": 20,
+          "interval": [
+            -0.03466155016422271,
+            -0.022533659458160403
+          ]
+        },
+        "model.layers.14": {
+          "family_mean": -0.16841114044189454,
+          "families": 20,
+          "interval": [
+            -0.18518618059158323,
+            -0.15435426712036132
+          ]
+        },
+        "model.layers.14.self_attn": {
+          "family_mean": -0.034190270900726315,
+          "families": 20,
+          "interval": [
+            -0.03751894867420196,
+            -0.030847682833671577
+          ]
+        },
+        "model.layers.14.mlp": {
+          "family_mean": -0.029544947147369383,
+          "families": 20,
+          "interval": [
+            -0.037465204119682315,
+            -0.023568366229534145
+          ]
+        },
+        "model.layers.15": {
+          "family_mean": -0.21267480611801148,
+          "families": 20,
+          "interval": [
+            -0.2304741185903549,
+            -0.19703258323669437
+          ]
+        },
+        "model.layers.15.self_attn": {
+          "family_mean": -0.04417994499206542,
+          "families": 20,
+          "interval": [
+            -0.04777611577510833,
+            -0.04092601215839385
+          ]
+        },
+        "model.layers.15.mlp": {
+          "family_mean": 0.009258437156677245,
+          "families": 20,
+          "interval": [
+            -0.0013417387604713429,
+            0.01791558539867401
+          ]
+        }
+      }
+    }
+  }
+}

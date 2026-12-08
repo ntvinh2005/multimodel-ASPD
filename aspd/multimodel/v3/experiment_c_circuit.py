@@ -98,3 +98,53 @@ def edit_component_writes(model: nn.Module, edits: tuple[ComponentEdit, ...]):
 
             stack.callback(module.register_forward_hook(edit_output).remove)
         yield
+
+
+@torch.no_grad()
+def physical_component(
+    factors: RankOneMatrixBank,
+    target: LogicalMatrixTarget,
+    input_row: Tensor,
+    support_row: Tensor,
+    index: int,
+    *,
+    sigma: float,
+) -> dict:
+    """Read one physical component at a previously mapped canonical anchor."""
+    from aspd.multimodel.v3.reconstruction import _safe_key
+
+    dictionary = factors.components[_safe_key(target.key)]
+    if not 0 <= index < dictionary.n_features or not 0 < sigma < float("inf"):
+        raise ValueError("unknown component or unresolved normalization scale")
+    if support_row.dtype != torch.bool or support_row.shape != (dictionary.n_features,):
+        raise ValueError("component read requires the exact clean-anchor support row")
+    if input_row.shape != (target.d_in,):
+        raise ValueError("incorrect physical matrix input")
+    v = dictionary.V[index].detach().float()
+    u = dictionary.U[index].detach().float()
+    active = bool(support_row[index])
+    e = torch.dot(v, input_row.to(v)) if active else torch.zeros((), device=v.device)
+    return {
+        "physical_target": target.key,
+        "component": index,
+        "active": active,
+        "coefficient": e,
+        "contribution": e * u,
+        "normalized_magnitude": e.abs() * u.norm() / sigma,
+    }
+
+
+def normalized_taylor_edge(
+    source_write: Tensor, receiver_gradient: Tensor, receiver_u: Tensor, *, receiver_sigma: float
+) -> dict:
+    """One total Taylor influence using one receiver's gradient at one sender position."""
+    if source_write.ndim != 1 or source_write.shape != receiver_gradient.shape:
+        raise ValueError("cross-token gradient must index the exact physical source row")
+    if receiver_u.ndim != 1 or not 0 < receiver_sigma < float("inf"):
+        raise ValueError("invalid receiver normalization")
+    signed = torch.dot(source_write.float(), receiver_gradient.float())
+    return {
+        "signed_taylor": signed,
+        "normalized_weight": signed.abs() * receiver_u.float().norm() / receiver_sigma,
+        "status": "total_taylor_influence",
+    }

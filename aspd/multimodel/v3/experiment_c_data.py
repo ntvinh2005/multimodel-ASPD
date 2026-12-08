@@ -85,6 +85,12 @@ class MixedAnchorStream:
         self.related.load_state_dict(state["related"])
         self.pool_index = state["pool_index"]
 
+    def recovery_databases(self):
+        return {
+            "stream_dedup.sqlite": self.general.dedup.path,
+            "stream_dedup_related.sqlite": self.related.dedup.path,
+        }
+
     def close(self) -> None:
         self.general.close()
         self.related.close()

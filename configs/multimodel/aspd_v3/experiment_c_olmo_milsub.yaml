@@ -191,6 +191,16 @@ runtime:
   - 30518
   - 61036
   storage_ceiling_bytes: 1000000000000
-  maximum_execution_hours: 120
-  target_training_hours: 96
-  target_anchors_per_second: 1500
+  project_storage_roots:
+  - /blue/thai/share/multimodel-ASPD
+  - /blue/thai/vinhnguyen1/aspd_v3
+  - /orange/thai/vinhnguyen1/aspd_v3
+  - /orange/thai/vinhnguyen1/multimodel-ASPD
+  output_root: /blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/training
+  max_preflight_steps: 20
+  activation_backward_chunk: 1
+  matrix_backward_chunk: 1
+  early_exit_after_selected_layers: true
+  sparse_backend: indexed
+  data_prefetch_depth: 1
+  ledger_anchor_storage: compact

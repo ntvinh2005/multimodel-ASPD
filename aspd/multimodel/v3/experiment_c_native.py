@@ -212,6 +212,9 @@ def family_interval(rows: Iterable[tuple[str, float]], *, seed=7321, replicates=
 def recovery(rows: list[dict], *, minimum_native: float) -> dict:
     """C5 summary for already measured, aligned native and reconstructed margins."""
 
+    if not rows or not np.isfinite(minimum_native) or minimum_native <= 0:
+        raise ValueError("recovery requires observations and a positive denominator threshold")
+
     def interval(key):
         return family_interval((r["family"], r[key]) for r in rows)
 
@@ -237,13 +240,24 @@ def recovery(rows: list[dict], *, minimum_native: float) -> dict:
     native, aspd = interval("native_delta"), interval("aspd_delta")
     ci = native["interval"]
     denominator = native["family_mean"]
-    ratio = None
+    ratio, ratio_interval = None, None
     if ci is not None and (ci[0] > minimum_native or ci[1] < -minimum_native):
-        ratio = aspd["family_mean"] / denominator
+        # Re-sample whole families using the same indices in both arms.
+        by_family = defaultdict(list)
+        for row in rows:
+            by_family[row["family"]].append((row["native_delta"], row["aspd_delta"]))
+        pairs = np.asarray([np.mean(by_family[key], axis=0) for key in sorted(by_family)])
+        selections = np.random.default_rng(7321).integers(len(pairs), size=(5000, len(pairs)))
+        draws = pairs[selections].mean(axis=1)
+        resolved = draws[np.sign(denominator) * draws[:, 0] > minimum_native]
+        if len(resolved) >= 0.975 * len(draws):
+            ratio = aspd["family_mean"] / denominator
+            ratio_interval = np.quantile(resolved[:, 1] / resolved[:, 0], [0.025, 0.975]).tolist()
     return {
         "native": native,
         "aspd": aspd,
         "recovery": ratio,
+        "recovery_family_bootstrap_95": ratio_interval,
         "absolute_error": interval("absolute_error"),
         "direction_agreement": interval("direction_agreement"),
         "model_means": {k: interval(k) for k in ("native_a", "native_b", "aspd_a", "aspd_b")},

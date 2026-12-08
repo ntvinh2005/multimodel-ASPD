@@ -292,6 +292,8 @@ def _parse_args() -> argparse.Namespace:
         type=Path,
         help="immutable researcher decision for a checkpointed health/milestone pause",
     )
+    parser.add_argument("--experiment-c-authorization", type=Path)
+    parser.add_argument("--experiment-c-evidence", type=Path)
     return parser.parse_args()
 
 
@@ -868,7 +870,7 @@ def _model_owned_backward(
         peers = [None] * dist.get_world_size()
         dist.all_gather_object(peers, support_digests)
         if any(value != support_digests for value in peers):
-            raise RuntimeError("Experiment B shared BatchTopK support differs across ranks")
+            raise RuntimeError("Shared BatchTopK support differs across ranks")
     activation_values: list[torch.Tensor] = []
     auxk_values: list[torch.Tensor] = []
     details: dict[str, torch.Tensor] = {}
@@ -1249,7 +1251,30 @@ def main() -> None:
     args = _parse_args()
     git_sha = _require_clean_worktree()
     layer_masking = _authorize_layer_masking(args, git_sha)
-    config = _load_training_config(args.config)
+    from aspd.multimodel.v3.experiment_c import FAMILY as EXPERIMENT_C_FAMILY
+
+    experiment_c = None
+    config_identity = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    if (
+        isinstance(config_identity, dict)
+        and config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY
+    ):
+        from aspd.multimodel.v3.experiment_c_training import TrainingBridge
+
+        if layer_masking is not None or args.continuation_authorization is not None:
+            raise PermissionError("historical authorization paths cannot admit Experiment C")
+        experiment_c = TrainingBridge(args.config, args, git_sha)
+        config = experiment_c.config
+        if (
+            int(os.environ.get("WORLD_SIZE", "0")) != 2
+            or torch.cuda.device_count() != 2
+            or any("B200" not in torch.cuda.get_device_name(index) for index in range(2))
+        ):
+            raise PermissionError("Experiment C requires a two-rank, two-B200 allocation")
+    else:
+        if args.experiment_c_authorization is not None or args.experiment_c_evidence is not None:
+            raise PermissionError("Experiment C authorization has a different experiment identity")
+        config = _load_training_config(args.config)
     if layer_masking is not None:
         config.validate_three_way_alignment_evidence()
     elif config.experiment_family == MAIN500M_EXPERIMENT_FAMILY:
@@ -1265,6 +1290,12 @@ def main() -> None:
         else None
     )
     rank, world, device = _init_distributed()
+    if experiment_c is not None:
+        initial_storage = _broadcast_object(
+            experiment_c.verify_initial_storage() if rank == 0 else None
+        )
+        if not initial_storage["ready"]:
+            raise PermissionError(f"Experiment C live storage admission failed: {initial_storage}")
     if config.experiment_family in {
         "aspd_v3_granite_normalized_target_v1",
         "aspd_v3_granite_normalized_target_unconstrained_decoder_v1",
@@ -1393,7 +1424,11 @@ def main() -> None:
         else:
             raise RuntimeError("gate-collapse recovery is limited to preflight and pilot modes")
     model_order = tuple(config.architecture.model_order)
-    logical_target_count = len(model_order) * 8 * 7
+    logical_target_count = (
+        len(model_order)
+        * (8 if experiment_c is None else config.architecture.selected_layers_per_model)
+        * 7
+    )
     masking_metadata = None if layer_masking is None else layer_masking.metadata()
     review_milestones = (
         tuple(step * 8192 for step in MASKING_MILESTONE_STEPS)
@@ -1430,7 +1465,7 @@ def main() -> None:
         raise RuntimeError(f"training contract requires exactly {len(model_order)} ranks")
     if len(model_order) == 2 and args.strategy != "model_owned":
         raise RuntimeError("two-model pilots require model-owned execution")
-    if args.mode == "main":
+    if args.mode == "main" and experiment_c is None:
         if not config.full_training_authorized:
             raise RuntimeError("full 500M training is not authorized by main_2b_v1.yaml")
         if args.skip_checkpoint:
@@ -1445,7 +1480,7 @@ def main() -> None:
         args.strategy != "model_owned" or args.skip_checkpoint
     ):
         raise ValueError("external exact resume requires checkpointed model-owned execution")
-    if args.mode == "pilot":
+    if args.mode == "pilot" and experiment_c is None:
         if not getattr(config, "short_pilot_authorized", False):
             raise RuntimeError("short pilot is not authorized by this config")
         if args.skip_checkpoint:
@@ -1499,16 +1534,28 @@ def main() -> None:
     runtime_fingerprint = hashlib.sha256(
         json.dumps(runtime_payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
-    registry = build_model_registry_2b(config)
-    config_sha = _sha256(args.config)
+    if experiment_c is not None:
+        registry = experiment_c.layouts()
+        config_sha = config.fingerprint()
+        dataset_manifest = {
+            "manifest_sha256": experiment_c.evidence["dataset"]["sha256"],
+            "resolved_revision": experiment_c.dataset["general_dataset_revision"],
+        }
+        alignment_manifest = {
+            "manifest_sha256": experiment_c.evidence["alignment"]["sha256"],
+            "model_order": list(model_order),
+        }
+    else:
+        registry = build_model_registry_2b(config)
+        config_sha = _sha256(args.config)
+        dataset_manifest = _read_manifest(
+            Path(config.runtime.dataset_manifest), "ASPD_V3_ON_THE_FLY_DATASET_MANIFEST"
+        )
+        alignment_manifest = _read_manifest(
+            Path(config.runtime.alignment_manifest), "ASPD_V3_ON_THE_FLY_ALIGNMENT_MANIFEST"
+        )
     if controlled is not None and config_sha != controlled.source_config_sha256:
         raise ValueError("controlled --config is not the frozen source configuration")
-    dataset_manifest = _read_manifest(
-        Path(config.runtime.dataset_manifest), "ASPD_V3_ON_THE_FLY_DATASET_MANIFEST"
-    )
-    alignment_manifest = _read_manifest(
-        Path(config.runtime.alignment_manifest), "ASPD_V3_ON_THE_FLY_ALIGNMENT_MANIFEST"
-    )
     if layer_masking is not None and (
         dataset_manifest["manifest_sha256"] != MASKING_DATASET_SHA256
         or alignment_manifest["manifest_sha256"] != MASKING_ALIGNMENT_SHA256
@@ -1524,7 +1571,7 @@ def main() -> None:
             alignment_manifest,
             dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
         )
-    if layer_masking is None and args.mode in {"main", "pilot"}:
+    if experiment_c is None and layer_masking is None and args.mode in {"main", "pilot"}:
         preflight_path = Path(config.runtime.preflight_evidence)
         if not preflight_path.is_file():
             raise RuntimeError("main-2b-v1 requires immutable distributed preflight evidence")
@@ -1610,13 +1657,14 @@ def main() -> None:
 
     torch.manual_seed(config.optimization.seed)
     torch.cuda.manual_seed_all(config.optimization.seed)
-    local_key, tokenizer, loaded, alignment_tokenizers = _load_sources(
-        rank,
-        registry,
-        device,
-        args.local_files_only,
-        model_order=model_order,
-    )
+    if experiment_c is None:
+        local_key, tokenizer, loaded, alignment_tokenizers = _load_sources(
+            rank, registry, device, args.local_files_only, model_order=model_order
+        )
+    else:
+        local_key, tokenizer, loaded, alignment_tokenizers = experiment_c.load_sources(
+            rank, registry, device
+        )
     local_source_smoke = _real_source_correctness_smoke(
         local_key, tokenizer, loaded, registry, device
     )
@@ -1722,6 +1770,7 @@ def main() -> None:
                 config_file_sha256=config_sha,
                 dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
                 expected_world_size=world,
+                include_related_domain=experiment_c is not None,
             )
         external_resume_manifest = _broadcast_object(external_resume_manifest)
         dist.barrier()
@@ -1740,24 +1789,27 @@ def main() -> None:
                 shutil.copy2(source_dedup, stream_dedup_path)
                 if _sha256(stream_dedup_path) != source_dedup_sha:
                     raise ValueError("controlled stream dedup copy differs from its source")
-        dataset = load_pinned_pile_dataset(config.data.dataset_id, config.data.dataset_revision)
-        stream = PileAlignedAnchorStream(
-            dataset=dataset,
-            dataset_id=config.data.dataset_id,
-            dataset_revision=config.data.dataset_revision,
-            tokenizers=alignment_tokenizers,
-            tokenizer_revisions={key: registry[key].tokenizer_revision for key in model_order},
-            split_policy=HashSplitPolicy(
-                modulus=config.data.split_modulus,
-                validation_buckets=frozenset(config.data.validation_buckets),
-                test_buckets=frozenset(config.data.test_buckets),
-                seed=config.data.split_seed,
-            ),
-            dedup_path=stream_dedup_path,
-            sequence_length=config.data.sequence_length,
-            model_order=model_order,
-            canonical_text_policy=config.data.canonical_text_policy,
-        )
+        if experiment_c is not None:
+            stream = experiment_c.mixed_stream(args.run_dir, registry, alignment_tokenizers)
+        else:
+            dataset = load_pinned_pile_dataset(config.data.dataset_id, config.data.dataset_revision)
+            stream = PileAlignedAnchorStream(
+                dataset=dataset,
+                dataset_id=config.data.dataset_id,
+                dataset_revision=config.data.dataset_revision,
+                tokenizers=alignment_tokenizers,
+                tokenizer_revisions={key: registry[key].tokenizer_revision for key in model_order},
+                split_policy=HashSplitPolicy(
+                    modulus=config.data.split_modulus,
+                    validation_buckets=frozenset(config.data.validation_buckets),
+                    test_buckets=frozenset(config.data.test_buckets),
+                    seed=config.data.split_seed,
+                ),
+                dedup_path=stream_dedup_path,
+                sequence_length=config.data.sequence_length,
+                model_order=model_order,
+                canonical_text_policy=config.data.canonical_text_policy,
+            )
         ledger = SQLiteExposureLedger(
             args.run_dir / "exposure_ledger.sqlite",
             dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
@@ -1772,7 +1824,7 @@ def main() -> None:
             "strategy": args.strategy,
             "git_sha": git_sha,
             "config_path": str(args.config),
-            "config_file_sha256": config_sha,
+            "config_file_sha256": _sha256(args.config),
             "config_fingerprint": config.fingerprint(),
             "dataset_manifest_sha256": dataset_manifest["manifest_sha256"],
             "alignment_manifest_sha256": alignment_manifest["manifest_sha256"],
@@ -1868,7 +1920,8 @@ def main() -> None:
 
     health_monitor = (
         SustainedMain500MHealthMonitor(config.monitoring)
-        if rank == 0 and config.experiment_family == MAIN500M_EXPERIMENT_FAMILY
+        if rank == 0
+        and (config.experiment_family == MAIN500M_EXPERIMENT_FAMILY or experiment_c is not None)
         else None
     )
     completed_steps = 0
@@ -2059,7 +2112,7 @@ def main() -> None:
     resumed = bool(checkpoints)
     exact_resume_parity_enabled = bool(
         args.mode == "preflight"
-        and config.experiment_family == MAIN500M_EXPERIMENT_FAMILY
+        and (config.experiment_family == MAIN500M_EXPERIMENT_FAMILY or experiment_c is not None)
     )
     exact_resume_replay = False
     exact_resume_reference_digests: list[str] | None = None
@@ -2108,7 +2161,7 @@ def main() -> None:
         local_masked_entries = 0
         pool_losses: list[dict[str, float]] = []
         milestone_diagnostics_required = bool(
-            config.experiment_family == MAIN500M_EXPERIMENT_FAMILY
+            (config.experiment_family == MAIN500M_EXPERIMENT_FAMILY or experiment_c is not None)
             and milestone_diagnostic_due(
                 (completed_steps + 1) * 8192,
                 review_milestones,
@@ -2211,7 +2264,7 @@ def main() -> None:
                                 ),
                                 collect_diagnostics=collect_step_diagnostics,
                                 layer_keep=layer_keep,
-                                verify_shared_support=layer_masking is not None and args.mode == "preflight",
+                                verify_shared_support=(layer_masking is not None or experiment_c is not None) and args.mode == "preflight",
                             )
                         else:
                             losses = _controlled_activation_backward(
@@ -2462,7 +2515,7 @@ def main() -> None:
             or milestone_diagnostic_requested
             or preflight_reload_due
             or (
-                args.mode in {"main", "controlled", "pilot"}
+                (args.mode in {"main", "controlled", "pilot"} or experiment_c is not None)
                 and (
                     completed_steps % config.runtime.checkpoint_every_steps == 0
                     or completed_steps == args.max_steps
@@ -2474,6 +2527,7 @@ def main() -> None:
             checkpoint_due
             and args.strategy == "model_owned"
             and args.mode == "main"
+            and experiment_c is None
         ):
             checkpoint_manager.prune_before_atomic_replacement()
             storage_preflight = None
@@ -2546,6 +2600,17 @@ def main() -> None:
                 checkpoint_due = False
             else:
                 checkpoint_retry_pending = False
+        if checkpoint_due and experiment_c is not None:
+            # Retain both complete checkpoints until the staged replacement verifies.
+            c_storage = _broadcast_object(
+                experiment_c.storage_ready(
+                    experiment_c.storage["one_full_checkpoint_estimate_bytes"]
+                )
+                if rank == 0
+                else None
+            )
+            if not c_storage["ready"]:
+                raise RuntimeError(f"Experiment C checkpoint storage admission failed: {c_storage}")
         if checkpoint_due:
             torch.cuda.synchronize()
             checkpoint_started = time.perf_counter()
@@ -2631,7 +2696,11 @@ def main() -> None:
                     recovery_databases=(
                         {
                             "exposure_ledger.sqlite": ledger.path,
-                            "stream_dedup.sqlite": stream.dedup.path,
+                            **(
+                                stream.recovery_databases()
+                                if experiment_c is not None
+                                else {"stream_dedup.sqlite": stream.dedup.path}
+                            ),
                         }
                         if rank == 0
                         else None
@@ -2722,7 +2791,9 @@ def main() -> None:
                     stream.load_state_dict(restored_runtime["stream"])
                     prefetcher.restore(restored_runtime.get("prefetched_pool"))
                     ledger.recover_to_receipt(
-                        ExposureLedgerReceipt.from_payload(restored_runtime["ledger_receipt"])
+                        ExposureLedgerReceipt.from_payload(
+                            restored_runtime["ledger_receipt"]
+                        )
                     )
                 dist.barrier()
                 checkpoint_reload_seconds = time.perf_counter() - reload_started
@@ -2738,8 +2809,21 @@ def main() -> None:
                     )
                 checkpoint_restore_probe = "PASS"
                 resumed = True
-            elif args.mode in {"main", "controlled", "pilot"}:
+            elif args.mode in {"main", "controlled", "pilot"} or experiment_c is not None:
                 checkpoint_manager.prune_after_verified_replacement()
+            if experiment_c is not None and completed_steps in config.runtime.model_only_milestone_steps:
+                from aspd.multimodel.v3.experiment_c_training import finalize_model_only
+
+                export_storage = _broadcast_object(
+                    experiment_c.storage_ready(
+                        experiment_c.storage["one_full_checkpoint_estimate_bytes"]
+                    )
+                    if rank == 0 else None
+                )
+                if export_storage["ready"]:
+                    finalize_model_only(model, checkpoint_path, args.run_dir, step=completed_steps)
+                elif rank == 0:
+                    _append_jsonl(args.run_dir / "model_only_storage_blockers.jsonl", export_storage)
             torch.cuda.synchronize()
             checkpoint_seconds = time.perf_counter() - checkpoint_started
             if rank == 0 and milestone_diagnostic_requested:
@@ -2817,9 +2901,7 @@ def main() -> None:
                     stream.load_state_dict(restored_runtime["stream"])
                     prefetcher.restore(restored_runtime.get("prefetched_pool"))
                     ledger.recover_to_receipt(
-                        ExposureLedgerReceipt.from_payload(
-                            restored_runtime["ledger_receipt"]
-                        )
+                        ExposureLedgerReceipt.from_payload(restored_runtime["ledger_receipt"])
                     )
                 dist.barrier()
                 checkpoint_reload_seconds = time.perf_counter() - reload_started

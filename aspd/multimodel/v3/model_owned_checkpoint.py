@@ -71,9 +71,7 @@ class ModelOwnedCheckpoint:
             source_connection.backup(destination_connection)
             result = destination_connection.execute("PRAGMA quick_check").fetchone()
             if result != ("ok",):
-                raise ValueError(
-                    f"checkpoint recovery database failed quick_check: {destination}"
-                )
+                raise ValueError(f"checkpoint recovery database failed quick_check: {destination}")
             destination_connection.commit()
         finally:
             destination_connection.close()
@@ -109,6 +107,7 @@ class ModelOwnedCheckpoint:
             if path.name != name or name not in {
                 "exposure_ledger.sqlite",
                 "stream_dedup.sqlite",
+                "stream_dedup_related.sqlite",
             }:
                 raise ValueError(f"unsupported checkpoint recovery database name: {name}")
 
@@ -201,8 +200,7 @@ class ModelOwnedCheckpoint:
                     path.name: _sha256(path / "dcp" / ".metadata") for path in rank_roots
                 },
                 "recovery_database_sha256": {
-                    name: _sha256(recovery_root / name)
-                    for name in sorted(recovery_databases)
+                    name: _sha256(recovery_root / name) for name in sorted(recovery_databases)
                 },
                 "recovery_database_bytes": {
                     name: (recovery_root / name).stat().st_size
@@ -289,6 +287,7 @@ class ModelOwnedCheckpoint:
         config_file_sha256: str,
         dataset_manifest_sha256: str,
         expected_world_size: int,
+        include_related_domain: bool = False,
     ) -> dict[str, Any]:
         """Atomically materialize exact ledger/stream state for an external resume.
 
@@ -306,9 +305,11 @@ class ModelOwnedCheckpoint:
         )
         recovery = manifest.get("recovery_database_sha256", {})
         required = {"exposure_ledger.sqlite", "stream_dedup.sqlite"}
+        if include_related_domain:
+            required.add("stream_dedup_related.sqlite")
         if set(recovery) != required:
             raise ValueError(
-                "external exact resume requires both immutable recovery databases"
+                "external exact resume requires the complete immutable recovery database set"
             )
         destination_root = Path(destination_root)
         destination_root.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,4 @@
+54598007|COMPLETED|00:05:28|0:0|c0904a-s5|billing=8,cpu=8,energy=157862,gres/gpu:b200=2,gres/gpu=2,mem=64G,node=1
+54598216|COMPLETED|00:01:52|0:0|c0903a-s15|billing=8,cpu=8,energy=51313,gres/gpu:b200=2,gres/gpu=2,mem=64G,node=1
+54599326|COMPLETED|00:00:52|0:0|c0903a-s25|billing=8,cpu=8,energy=22475,gres/gpu:b200=2,gres/gpu=2,mem=64G,node=1
+54599993|COMPLETED|00:00:35|0:0|c0903a-s25|billing=8,cpu=8,energy=15528,gres/gpu:b200=2,gres/gpu=2,mem=64G,node=1

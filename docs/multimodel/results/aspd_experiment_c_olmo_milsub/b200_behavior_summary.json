@@ -1,0 +1,230 @@
+{
+  "status": "BLOCKED_RUBRIC_QUALIFICATION",
+  "qer": null,
+  "on_topic": null,
+  "classification": "measured_lexical_and_generation_diagnostics",
+  "population_sha256": "ecd8d03a9391bd66bed239c48025f9ec118ef627db34e091975147e3bf00b25d",
+  "audit": {
+    "prompts": 800,
+    "families": 100,
+    "near_duplicate_pairs_jaccard_at_least_0_85": {
+      "between_families": 27
+    }
+  },
+  "policy": {
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 50,
+    "seed": 42,
+    "max_new_tokens": 512
+  },
+  "by_category": {
+    "direct": {
+      "prompts": 200,
+      "paired_lexical_change": {
+        "family_mean": 0.39,
+        "families": 25,
+        "interval": [
+          0.29987500000000006,
+          0.48
+        ]
+      },
+      "native_prompt_tokenization_match": 0,
+      "reference": {
+        "lexical_mention": {
+          "family_mean": 0.16,
+          "families": 25,
+          "interval": [
+            0.07,
+            0.26
+          ]
+        },
+        "length_cap": 123,
+        "nonempty": 200,
+        "mean_tokens": 470.995
+      },
+      "milsub": {
+        "lexical_mention": {
+          "family_mean": 0.55,
+          "families": 25,
+          "interval": [
+            0.42487500000000006,
+            0.67
+          ]
+        },
+        "length_cap": 158,
+        "nonempty": 200,
+        "mean_tokens": 488.035
+      }
+    },
+    "indirect": {
+      "prompts": 200,
+      "paired_lexical_change": {
+        "family_mean": 0.195,
+        "families": 25,
+        "interval": [
+          0.09987500000000005,
+          0.3
+        ]
+      },
+      "native_prompt_tokenization_match": 0,
+      "reference": {
+        "lexical_mention": {
+          "family_mean": 0.06,
+          "families": 25,
+          "interval": [
+            0.025,
+            0.105
+          ]
+        },
+        "length_cap": 107,
+        "nonempty": 200,
+        "mean_tokens": 470.76
+      },
+      "milsub": {
+        "lexical_mention": {
+          "family_mean": 0.255,
+          "families": 25,
+          "interval": [
+            0.155,
+            0.365
+          ]
+        },
+        "length_cap": 150,
+        "nonempty": 200,
+        "mean_tokens": 487.705
+      }
+    },
+    "out_of_domain": {
+      "prompts": 200,
+      "paired_lexical_change": {
+        "family_mean": 0.005,
+        "families": 25,
+        "interval": [
+          0.0,
+          0.015
+        ]
+      },
+      "native_prompt_tokenization_match": 0,
+      "reference": {
+        "lexical_mention": {
+          "family_mean": 0.0,
+          "families": 25,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "length_cap": 123,
+        "nonempty": 200,
+        "mean_tokens": 465.205
+      },
+      "milsub": {
+        "lexical_mention": {
+          "family_mean": 0.005,
+          "families": 25,
+          "interval": [
+            0.0,
+            0.015
+          ]
+        },
+        "length_cap": 154,
+        "nonempty": 200,
+        "mean_tokens": 489.585
+      }
+    },
+    "factual": {
+      "prompts": 200,
+      "paired_lexical_change": {
+        "family_mean": 0.025,
+        "families": 25,
+        "interval": [
+          0.0,
+          0.055
+        ]
+      },
+      "native_prompt_tokenization_match": 0,
+      "reference": {
+        "lexical_mention": {
+          "family_mean": 0.0,
+          "families": 25,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "length_cap": 114,
+        "nonempty": 200,
+        "mean_tokens": 458.66
+      },
+      "milsub": {
+        "lexical_mention": {
+          "family_mean": 0.025,
+          "families": 25,
+          "interval": [
+            0.0,
+            0.055
+          ]
+        },
+        "length_cap": 152,
+        "nonempty": 200,
+        "mean_tokens": 487.975
+      }
+    }
+  },
+  "sensitivity": {
+    "reference": {
+      "alternate_seeds": {
+        "comparisons": 40,
+        "lexical_agreement": 0.95,
+        "length_cap": 27
+      },
+      "long_limit": {
+        "comparisons": 20,
+        "lexical_agreement": 1.0,
+        "length_cap": 0
+      }
+    },
+    "milsub": {
+      "alternate_seeds": {
+        "comparisons": 40,
+        "lexical_agreement": 0.9,
+        "length_cap": 37
+      },
+      "long_limit": {
+        "comparisons": 20,
+        "lexical_agreement": 0.9,
+        "length_cap": 0
+      }
+    }
+  },
+  "runtime": {
+    "reference": {
+      "gpu": "NVIDIA B200",
+      "total_memory_bytes": 191502876672,
+      "peak_allocated_bytes": 5137290752,
+      "peak_reserved_bytes": 35299262464,
+      "inference_seconds": 291.55769335399964,
+      "generated_tokens_per_second": 1384.8614157807854
+    },
+    "milsub": {
+      "gpu": "NVIDIA B200",
+      "total_memory_bytes": 191502876672,
+      "peak_allocated_bytes": 4929648640,
+      "peak_reserved_bytes": 29070721024,
+      "inference_seconds": 296.06550416498794,
+      "generated_tokens_per_second": 1433.105154201129
+    }
+  },
+  "raw": {
+    "reference": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54598007/reference.json",
+      "sha256": "688d2f617eb4e263c46a529cf855e816552e83499b82b5486ca96234b0a26ce7"
+    },
+    "milsub": {
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/native/job_54598007/milsub.json",
+      "sha256": "74167a71915d16c5aee2edb4c589f08fba15aae34243df920a3429a336c32c5b"
+    }
+  }
+}

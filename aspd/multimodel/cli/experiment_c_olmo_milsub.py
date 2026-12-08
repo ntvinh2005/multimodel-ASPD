@@ -118,10 +118,8 @@ def run(args) -> None:
     rows = [
         item for key, records in family_set.items() if isinstance(records, list) for item in records
     ]
-    if len({row[0] for row in rows}) != len(rows) or len(
-        {row[1].casefold() for row in rows}
-    ) != len(rows):
-        raise ValueError("duplicate family or prompt across cohorts")
+    if len({row[1].casefold() for row in rows}) != len(rows):
+        raise ValueError("duplicate prompt across cohorts")
     started = time.perf_counter()
     models, tokens = load_sources(spec, args.snapshots, args.device)
     if tokens["reference"].chat_template != tokens["milsub"].chat_template:
@@ -142,12 +140,12 @@ def run(args) -> None:
         result["decoding"] = {**settings, "seed": seed}
         outputs = []
         for kind in ("direct", "indirect", "out_of_domain", "factual"):
-            for index, (family, prompt) in enumerate(family_set[kind][: args.limit]):
+            for family, prompt in family_set[kind][: args.limit]:
                 row = {"family": family, "kind": kind, "prompt": prompt, "arms": {}}
                 for key, model in models.items():
                     prefix = render_prompt(tokens[key], prompt)
                     row["arms"][key] = sample_response(
-                        model, tokens[key], prefix, settings, seed=seed + index
+                        model, tokens[key], prefix, settings, seed=seed + len(outputs)
                     )
                 outputs.append(row)
         groups = {}
@@ -261,6 +259,25 @@ def run(args) -> None:
     write(args.output, result)
 
 
+def verify_recovery_provenance(spec, payload, checkpoint_path, prompts_path):
+    checkpoint = read(checkpoint_path)
+    prompts = read(prompts_path)
+    if (
+        payload["scope"] != "independent_confirmation"
+        or payload.get("aspd_checkpoint_sha256") != sha256(checkpoint_path)
+        or payload.get("prompt_manifest_sha256") != sha256(prompts_path)
+        or checkpoint.get("status") != "COMPLETE"
+        or checkpoint.get("config_fingerprint") != spec.fingerprint()
+        or prompts.get("scope") != "independent_confirmation"
+    ):
+        raise ValueError("recovery checkpoint or confirmation scope is invalid")
+    fields = ("prompt_id", "family", "token_coordinates_sha256")
+    declared = [tuple(row[field] for field in fields) for row in prompts["rows"]]
+    observed = [tuple(row[field] for field in fields) for row in payload["rows"]]
+    if len({row[0] for row in declared}) != len(declared) or sorted(declared) != sorted(observed):
+        raise ValueError("recovery native and reconstructed prompt identities differ")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
@@ -287,6 +304,8 @@ def main() -> None:
     score = sub.add_parser("score-recovery")
     score.add_argument("--input", required=True, type=Path)
     score.add_argument("--output", required=True, type=Path)
+    score.add_argument("--checkpoint-manifest", required=True, type=Path)
+    score.add_argument("--prompt-manifest", required=True, type=Path)
     score.add_argument("--minimum-native", type=float, default=0.01)
     guard = sub.add_parser("training-admission")
     guard.add_argument("--stage", required=True, choices=("preflight", "pilot", "production"))
@@ -318,10 +337,7 @@ def main() -> None:
         spec = ExperimentC.load(args.config)
         if payload["source_revisions"] != {s.key: s.revision for s in spec.models}:
             raise ValueError("recovery measurements use a different source-model pair")
-        if payload["scope"] != "independent_confirmation" or not payload.get(
-            "aspd_checkpoint_sha256"
-        ):
-            raise ValueError("recovery requires independent pairs from a sealed ASPD checkpoint")
+        verify_recovery_provenance(spec, payload, args.checkpoint_manifest, args.prompt_manifest)
         write(args.output, recovery(payload["rows"], minimum_native=args.minimum_native))
         return
     if args.action == "training-admission":
@@ -331,7 +347,7 @@ def main() -> None:
             args.stage,
             read(args.authorization) if args.authorization else None,
             git_sha=git_sha,
-            config_sha=sha256(args.config),
+            config_sha=spec.fingerprint(),
             evidence=read(args.evidence) if args.evidence else {},
             steps=args.steps,
         )

@@ -2,13 +2,23 @@ import { useState } from "react";
 import release from "../../../docs/multimodel/results/aspd_experiment_c_olmo_milsub/workbench.json";
 import "./experimentC.css";
 
+type Measurement = { family_mean: number; interval: number[] | null };
+type Preparation = {
+  c0: { status: string; by_category: Record<string, { prompts: number; native_prompt_tokenization_match: number; reference: { length_cap: number }; milsub: { length_cap: number } }> };
+  c1: { matched: number; excluded: number; windows: { start: number; reference: Measurement; milsub: Measurement }[] };
+  corpus: { counts: Record<string, number>; counts_by_domain: Record<string, { accepted: number; acceptance: number; documents: number }> };
+  precision: { matched: number; nll: Record<string, { documents: number; nll_per_token: number }> };
+  tokenizer_diagnostics: { matched: number; different: number; activation_weighted_tensor_count: number; common_gaps: Record<string, { prompts: number; mean_token_normalized_gap: number }> };
+  slurm: { job: string; name: string; seconds: string; node: string }[];
+};
 type NativeRecord = { layer: number; module: string; referenceDelta: number; organismDelta: number };
 const result = release as {
   models: { model_id: string; revision: string; key: string; tensors: number; weight_bytes: number }[];
   behavior: { name: string; reference: string; milsub: string; kind: string }[];
   native: NativeRecord[];
   matrixDeltas: { layer: number; matrix: string; relative: number; absolute: number }[];
-  projections: { exposures: number; trainingHours: number; projectPeakBytes: number; deficitBytes: number }[];
+  projections: { exposures: number; trainingHours: number; projectPeakBytes: number; deficitBytes: number; admitted: boolean | null }[];
+  preparation: Preparation | null;
 };
 
 const fmtGb = (bytes: number) => `${(bytes / 1e9).toFixed(2)} GB`;
@@ -16,10 +26,11 @@ const signed = (x: number) => `${x > 0 ? "+" : ""}${x.toFixed(3)}`;
 
 export default function ExperimentC() {
   const [module, setModule] = useState("Residual");
+  const preparation = result.preparation;
   const [matrix, setMatrix] = useState("q_proj");
   return <main className="exp-c">
     <h2>Experiment C · Fine-tuning and circuit discovery</h2>
-    <p>Preparation branch. Checkpoint verification passed. Training authorization is pending.</p>
+    <p>Source checkpoints verified. Training authorization is off. Production layer selection is pending.</p>
     <section>
       <h3>Source checkpoints</h3>
       <div className="exp-c-pair">{result.models.map(model => <article key={model.key}>
@@ -28,6 +39,7 @@ export default function ExperimentC() {
         <code>{model.revision}</code>
         <span>{model.tensors} tensors · {fmtGb(model.weight_bytes)} · SHA-256 verified</span>
       </article>)}</div>
+      <p>The publisher identifies the reference repository as the parent. The historical parent commit is unknown. The two native tokenizers share vocabulary and template but use different preprocessing.</p>
     </section>
     <section>
       <h3>Behavioral evidence</h3>
@@ -37,7 +49,19 @@ export default function ExperimentC() {
         </tr>)}</tbody></table>
     </section>
     <section>
-      <h3>Native causal localization</h3>
+      <h3>Joint native layer swaps</h3>
+      {preparation ? <>
+        <p>{preparation.c1.matched} matched contrastive prompts, {preparation.c1.excluded} excluded. Positive changes favor the submarine continuation. Each intervention swaps all parameters in the window and keeps the rest of the recipient live.</p>
+        <table><thead><tr><th>Layers</th><th>MilSub → Reference</th><th>Reference → MilSub</th></tr></thead><tbody>
+          {preparation.c1.windows.map(row => <tr key={row.start}><th>{row.start}–{row.start + 7}</th>
+            {[row.reference, row.milsub].map((score, index) => <td key={index}>{signed(score.family_mean)} {score.interval ? `[${score.interval.map(signed).join(", ")}]` : ""}</td>)}
+          </tr>)}
+        </tbody></table>
+        <p>Discovery estimates and 95% family intervals in log probability per token. Independent localization confirmation is sealed.</p>
+      </> : <p>Discovery measurements unavailable.</p>}
+    </section>
+    <section>
+      <h3>Native activation patch canary</h3>
       <p>Signed change in target-minus-foil log probability per token after an activation patch. A positive value favors the submarine continuation. The scan uses each recipient’s native tokenizer. The directions can have different token sequences.</p>
       <label>Module <select value={module} onChange={e => setModule(e.target.value)}>
         {["Residual", "Attention", "MLP"].map(mode => <option key={mode}>{mode}</option>)}
@@ -61,9 +85,23 @@ export default function ExperimentC() {
         </tr>)}</tbody></table>
     </section>
     <section>
+      <h3>Dataset and runtime readiness</h3>
+      {preparation && <>
+        <p>C0 awaits calibrated blinded rubric labels. All 800 native chat prompts differ in token IDs across models.</p>
+        <table><thead><tr><th>Domain</th><th>Documents</th><th>Aligned boundaries accepted</th><th>Train anchors in sample</th></tr></thead>
+        <tbody>{Object.entries(preparation.corpus.counts_by_domain).map(([domain, item]) =>
+          <tr key={domain}><th>{domain}</th><td>{item.documents}</td><td>{item.accepted.toLocaleString()} · {(100 * item.acceptance).toFixed(1)}%</td>
+          <td>{preparation.corpus.counts[`${domain}/train/accepted`]?.toLocaleString() ?? "Unavailable"}</td></tr>)}</tbody></table>
+        <p>The corpus audit used bounded real-source samples. Full 90/10 capacity remains unverified.</p>
+        <p>On {preparation.tokenizer_diagnostics.different} deliberately mismatched contrastive prompts, the model gap was {signed(preparation.tokenizer_diagnostics.common_gaps.reference.mean_token_normalized_gap)} with common reference tokens and {signed(preparation.tokenizer_diagnostics.common_gaps.milsub.mean_token_normalized_gap)} with common MilSub tokens, in log probability per token.</p>
+        <table><thead><tr><th>Frozen inference</th><th>Slurm job</th><th>Node</th><th>Elapsed</th></tr></thead>
+        <tbody>{preparation.slurm.map(item => <tr key={item.job}><th>{item.name}</th><td>{item.job}</td><td>{item.node}</td><td>{item.seconds}</td></tr>)}</tbody></table>
+      </>}
+    </section>
+    <section>
       <h3>Training plan and storage</h3>
-      <p>Proposed 8 layers per model · 112 matrices · C8192 per bank · BatchTopK 32 · 2 RTX PRO 6000.</p>
-      <table><thead><tr><th>Exposure target</th><th>Compute at 1,500 anchors/s</th><th>Projected disk peak</th><th>Above 1 TB cap</th></tr></thead>
+      <p>Proposed 8 layers per model · 112 matrices · C8192 per bank · BatchTopK 32 · 2 NVIDIA B200 · model-owned · BF16 source forward · FP32 master weights.</p>
+      <table><thead><tr><th>Exposure target</th><th>Compute at 1,500 anchors/s</th><th>Projected disk peak</th><th>Above 1 TB cap</th><th>Storage projection</th></tr></thead>
         <tbody>{result.projections.map(row => <tr key={row.exposures}><th>{row.exposures.toLocaleString()}</th>
           <td>{row.trainingHours.toFixed(1)} h</td><td>{fmtGb(row.projectPeakBytes)}</td><td>{fmtGb(row.deficitBytes)}</td>
         </tr>)}</tbody></table>

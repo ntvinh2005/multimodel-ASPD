@@ -49,6 +49,21 @@ def main() -> None:
                     "kind": f"CPU canary · {bank['milsub']['families']} families",
                 }
             )
+    preparation = (
+        read("b200_preparation_summary.json")
+        if (args.evidence / "b200_preparation_summary.json").is_file()
+        else None
+    )
+    if preparation:
+        for name, group in preparation["c0"]["by_category"].items():
+            behavior.append(
+                {
+                    "name": name.replace("_", " ").capitalize() + " · submarine mention",
+                    "reference": f"{group['reference']['lexical_mention']['family_mean']:.1%}",
+                    "milsub": f"{group['milsub']['lexical_mention']['family_mean']:.1%}",
+                    "kind": f"B200 native · {group['prompts']} prompts",
+                }
+            )
     native = []
     if (args.evidence / "localize_cpu.json").is_file():
         rows = read("localize_cpu.json")["rows"]
@@ -74,8 +89,13 @@ def main() -> None:
             "trainingHours": p["exposures"] / 1500 / 3600,
             "projectPeakBytes": p["project_peak_estimate_bytes"],
             "deficitBytes": p["project_deficit_bytes"],
+            "admitted": p.get("storage_projection_qualifies"),
         }
-        for p in read("resource_projections.json")
+        for p in (
+            preparation["storage"]["conservative"]
+            if preparation
+            else read("resource_projections.json")
+        )
     ]
     deltas = []
     if (args.evidence / "delta_cpu.json").is_file():
@@ -101,6 +121,7 @@ def main() -> None:
                 "native": native,
                 "projections": projections,
                 "matrixDeltas": deltas,
+                "preparation": preparation,
             },
             stream,
             indent=2,
