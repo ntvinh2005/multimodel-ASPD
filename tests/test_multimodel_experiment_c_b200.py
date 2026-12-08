@@ -387,7 +387,12 @@ def test_synthetic_training_evidence_contract(tmp_path, monkeypatch, mutate, mat
                 checkpoint_path=str(tmp_path),
                 external_resume_checkpoint=str(tmp_path / "preflight_checkpoint"),
                 source_state_immutability_by_rank=[
-                    {"model": key, "status": "PASS", "initial_sha256": "same", "final_sha256": "same"}
+                    {
+                        "model": key,
+                        "status": "PASS",
+                        "initial_sha256": "same",
+                        "final_sha256": "same",
+                    }
                     for key in revisions
                 ],
             ),
@@ -448,6 +453,77 @@ def test_corpus_worker_rejects_empty_source_document_without_tokenizing():
     row = {"text": "", "source_group": "Wikipedia (en)", "domain": "general"}
     _, related, count, shingles = inspect_document(row)
     assert (related, count, shingles) == (False, 0, set())
+
+
+def test_corpus_extension_preserves_prefix_bytes_and_cross_domain_dedup(tmp_path):
+    import hashlib
+    from collections import Counter
+    from io import BytesIO
+
+    from aspd.multimodel.cli.experiment_c_capacity import (
+        DuplicateScreen,
+        extension_input,
+        seed_base_streams,
+    )
+    from aspd.multimodel.v3.data import HashSplitPolicy, SourceDocument
+
+    split = HashSplitPolicy(1000, frozenset(range(10)), frozenset(range(10, 20)), 0)
+    base = {"candidate_document_streams": {}, "accepted_train_anchors": {}}
+    old_bytes = {}
+    rows = {}
+    for domain, text in (("general", "Vie quotidienne"), ("related", "Un phare côtier")):
+        content = hashlib.sha256(text.encode()).hexdigest()
+        partition = split.split(SourceDocument(content, domain, text, domain))
+        row = {
+            "id": domain,
+            "domain": domain,
+            "source_group": domain,
+            "text": text,
+            "split": partition,
+            "content_sha256": content,
+            "accepted_anchors": 4,
+        }
+        path = tmp_path / f"{domain}.jsonl"
+        payload = (json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+        path.write_bytes(payload)
+        base["candidate_document_streams"][domain] = {
+            "path": str(path),
+            "bytes": len(payload),
+            "sha256": sha256(path),
+        }
+        base["accepted_train_anchors"][domain] = 4 if partition == "train" else 0
+        old_bytes[domain] = payload
+        rows[domain] = row
+
+    def evaluate(_function, items):
+        return (
+            (
+                row["content_sha256"],
+                row["domain"] == "related",
+                row["accepted_anchors"],
+                {row["domain"].encode()},
+            )
+            for row in items
+        )
+
+    outputs = {domain: BytesIO() for domain in rows}
+    screen = DuplicateScreen()
+    corpus = Counter()
+    seed_base_streams(
+        base,
+        streams=outputs,
+        screen=screen,
+        split=split,
+        anchors=Counter(),
+        corpus=corpus,
+        groups=Counter(),
+        evaluate=evaluate,
+    )
+    assert {domain: output.getvalue() for domain, output in outputs.items()} == old_bytes
+    new = {"text": "Independent document"}
+    copied_to_other_domain = {**rows["general"], "domain": "related"}
+    assert list(extension_input([copied_to_other_domain, new], screen.exact, corpus)) == [new]
+    assert corpus["existing_prefix_documents_skipped"] == 1
 
 
 def test_bounded_completion_requires_exact_exposures_and_sealed_checkpoint(tmp_path):

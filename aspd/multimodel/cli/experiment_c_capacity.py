@@ -14,7 +14,7 @@ from pathlib import Path
 
 from aspd.multimodel.cli.experiment_c_corpus_audit import pile_prefix, shingles
 from aspd.multimodel.cli.experiment_c_inference import CONFIG
-from aspd.multimodel.cli.experiment_c_olmo_milsub import write
+from aspd.multimodel.cli.experiment_c_olmo_milsub import read, write
 from aspd.multimodel.v3.alignment import align_canonical_text
 from aspd.multimodel.v3.data import HashSplitPolicy, SourceDocument
 from aspd.multimodel.v3.experiment_c import ORDER, ExperimentC, sha256
@@ -63,14 +63,12 @@ class DuplicateScreen:
                     n, len(other)
                 ):
                     continue
-                if (
-                    len(other & features) * JACCARD_DENOMINATOR
-                    >= len(other | features) * JACCARD_NUMERATOR
-                ):
+                overlap = sum(feature in features for feature in other)
+                if overlap * JACCARD_DENOMINATOR >= (len(other) + n - overlap) * JACCARD_NUMERATOR:
                     return "near_duplicate"
             for feature in prefix:
                 self.prefix[feature].append(len(self.documents))
-            self.documents.append(features)
+            self.documents.append(tuple(features))
         self.exact.add(content_hash)
         return None
 
@@ -138,6 +136,51 @@ def batches(iterable, size):
         yield candidates
 
 
+def seed_base_streams(base, *, streams, screen, split, anchors, corpus, groups, evaluate):
+    """Retain exact JSONL bytes and rebuild one duplicate index across both domains."""
+    for domain in ("general", "related"):
+        receipt = base["candidate_document_streams"][domain]
+        path = Path(receipt["path"])
+        copied = hashlib.sha256()
+        with path.open("rb") as source:
+            for lines in batches(source, 128):
+                rows = [json.loads(line) for line in lines]
+                results = evaluate(inspect_document, rows)
+                for row, line, result in zip(rows, lines, results, strict=True):
+                    content, is_related, accepted, fivegrams = result
+                    doc = SourceDocument(content, row["source_group"], row["text"], row["id"])
+                    partition = split.split(doc)
+                    if (
+                        not line.endswith(b"\n")
+                        or row["domain"] != domain
+                        or is_related != (domain == "related")
+                        or row["content_sha256"] != content
+                        or row["accepted_anchors"] != accepted
+                        or row["split"] != partition
+                        or screen.collision(content, fivegrams) is not None
+                    ):
+                        raise PermissionError(f"existing {domain} corpus failed prefix replay")
+                    copied.update(line)
+                    streams[domain].write(line)
+                    anchors[(domain, partition)] += accepted
+                    corpus[f"{domain}/{partition}/documents"] += 1
+                    groups[(domain, partition, doc.source_group)] += 1
+        if (
+            copied.hexdigest() != receipt["sha256"]
+            or streams[domain].tell() != receipt["bytes"]
+            or anchors[(domain, "train")] != base["accepted_train_anchors"][domain]
+        ):
+            raise PermissionError(f"existing {domain} corpus identity or train capacity changed")
+
+
+def extension_input(rows, previous_hashes, corpus):
+    for row in rows:
+        if hashlib.sha256(row["text"].encode()).hexdigest() in previous_hashes:
+            corpus["existing_prefix_documents_skipped"] += 1
+        else:
+            yield row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
@@ -150,8 +193,26 @@ def main():
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     parser.add_argument("--cap-general-train", type=int, default=0)
     parser.add_argument("--cap-related-train", type=int, default=0)
+    parser.add_argument("--max-materialized-bytes", type=int, default=0)
+    parser.add_argument("--base-capacity", type=Path)
+    parser.add_argument("--base-capacity-sha256")
     args = parser.parse_args()
     spec = ExperimentC.load(CONFIG)
+    base = None
+    if args.base_capacity:
+        if (
+            not args.materialize_directory
+            or sha256(args.base_capacity) != args.base_capacity_sha256
+        ):
+            raise PermissionError("corpus extension requires an immutable materialized prefix")
+        base = read(args.base_capacity)
+        if base["general_revision"] != spec.data["dataset_revision"]:
+            raise PermissionError("corpus extension changed the approved Pile revision")
+        base_bytes = sum(entry["bytes"] for entry in base["candidate_document_streams"].values())
+        if args.max_materialized_bytes and base_bytes > args.max_materialized_bytes:
+            raise PermissionError("corpus byte cap cannot contain the original streams")
+    elif args.base_capacity_sha256:
+        parser.error("--base-capacity-sha256 requires --base-capacity")
     sources = (
         behavioral_population()
         + contrastive_population("localization_discovery")
@@ -173,7 +234,7 @@ def main():
             args.materialize_directory.mkdir(parents=True, exist_ok=False)
             for key in ("general", "related"):
                 files[key] = args.materialize_directory / f"{key}.jsonl"
-                streams[key] = stack.enter_context(files[key].open("x"))
+                streams[key] = stack.enter_context(files[key].open("xb"))
         if args.workers > 1:
             workers = stack.enter_context(
                 ProcessPoolExecutor(
@@ -186,6 +247,18 @@ def main():
         else:
             init_worker(args.snapshots)
             evaluate = map
+        if base is not None:
+            seed_base_streams(
+                base,
+                streams=streams,
+                screen=screen,
+                split=split,
+                anchors=anchors,
+                corpus=corpus,
+                groups=groups,
+                evaluate=evaluate,
+            )
+            input_rows = extension_input(input_rows, frozenset(screen.exact), corpus)
         for batch in batches(input_rows, 128):
             for row, result in zip(batch, evaluate(inspect_document, batch), strict=True):
                 corpus["documents_read"] += 1
@@ -213,7 +286,7 @@ def main():
                 anchors[(domain, partition)] += aligned_count
                 corpus[f"{domain}/{partition}/documents"] += 1
                 if streams and aligned_count:
-                    streams[domain].write(
+                    payload = (
                         json.dumps(
                             {
                                 **row,
@@ -225,7 +298,16 @@ def main():
                             ensure_ascii=False,
                         )
                         + "\n"
-                    )
+                    ).encode()
+                    if (
+                        args.max_materialized_bytes
+                        and sum(stream.tell() for stream in streams.values()) + len(payload)
+                        > args.max_materialized_bytes
+                    ):
+                        raise PermissionError(
+                            "corpus output reached the admitted materialization cap"
+                        )
+                    streams[domain].write(payload)
             if (
                 args.cap_general_train
                 and args.cap_related_train
@@ -265,6 +347,16 @@ def main():
                 for key, path in files.items()
             },
             "clean_training_corpus_manifest": None,
+            "preserved_corpus_prefix": (
+                {
+                    "capacity_sha256": args.base_capacity_sha256,
+                    "streams": base["candidate_document_streams"],
+                    "accepted_train_anchors": base["accepted_train_anchors"],
+                }
+                if base is not None
+                else None
+            ),
+            "max_materialized_bytes": args.max_materialized_bytes or None,
         },
     )
 
