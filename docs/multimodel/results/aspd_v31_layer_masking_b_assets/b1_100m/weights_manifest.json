@@ -1,0 +1,48 @@
+{
+  "bytes_before_manifest": 42422583934,
+  "checkpoint_kind": "model_only",
+  "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+  "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+  "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+  "experiment_metadata": {
+    "activation_reconstruction_scale": "none",
+    "activation_target_epsilon": 1e-06,
+    "activation_target_normalization": "per_anchor_l2",
+    "auxk_score_source": "post_relu",
+    "auxk_softplus_temperature": null,
+    "encoder_mixer": "hierarchical_transformer",
+    "experiment_family": "aspd_v3_1_three_model_main500m",
+    "factorial_arm_id": null,
+    "model_order": [
+      "gemma",
+      "smol",
+      "granite"
+    ],
+    "oracle_norm_evaluation": false,
+    "stochastic_layer_masking": {
+      "arm": "B1",
+      "contract_sha256": "1e226e5102c409092c07a8e1efb4546642f9381b04d0e3c9f058883eada574cf",
+      "experiment": "aspd-v31-layer-masking-b-v1",
+      "probability": 0.05
+    }
+  },
+  "file_count_before_manifest": 786,
+  "optimizer_state_included": false,
+  "rank_dcp_metadata_sha256": {
+    "rank-00000": "4df196b1dac512809f83c7e8ac9f6ca9a551d5ed351aed5afa31864bc926cdfc",
+    "rank-00001": "842529812e9a58c44ac5c9f2d7dc0b9ec6e039561214392b807076b2ad968989",
+    "rank-00002": "97088652bea8c34a6b5b44841117f2d032427960529345487e271cbfdc0eba56"
+  },
+  "rank_sidecar_sha256": {
+    "rank-00000": "ffba0c529a292d212bb789ee723991f18d07ecf5624661564f1b85830b39eee1",
+    "rank-00001": "a925f8fce8895b1255f1ec85cd46a1e67fd19555fd319ee4097d69117ed4923d",
+    "rank-00002": "2c5ae0cff7e316f0cb7569924c73d4d3d79bed91fa41d5c703ede17803c58296"
+  },
+  "recovery_database_bytes": {},
+  "recovery_database_sha256": {},
+  "schema_version": 1,
+  "source_checkpoint_manifest_sha256": "6923f7005a9ae3ea1d584b3384e7b4e5495842ebab882b32a3a85142c0993445",
+  "status": "COMPLETE",
+  "step": 12208,
+  "world_size": 3
+}

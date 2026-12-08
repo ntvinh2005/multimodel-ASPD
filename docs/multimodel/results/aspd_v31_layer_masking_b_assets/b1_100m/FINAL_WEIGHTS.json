@@ -1,0 +1,13 @@
+{
+  "accepted_exposures": 100007936,
+  "arm": "B1",
+  "historical_b0_diagnostic_sha256": "f608064ca4c073e3971c6c23e9f79c601f2a964932bd4b354984263da0946eba",
+  "matched_production_anchor_steps": null,
+  "optimizer_steps": 12208,
+  "removed_full_checkpoints": true,
+  "source_checkpoint_manifest_sha256": "6923f7005a9ae3ea1d584b3384e7b4e5495842ebab882b32a3a85142c0993445",
+  "source_git_sha": "3141bf9e0863a2206a008d185beca48791376ed7",
+  "status": "PASS",
+  "weights_manifest_sha256": "553a1123ea7fdaaa9796cdc966f3296beb52bd6aec3b241ca5da159ef508d295",
+  "weights_path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/layer-masking-b-v1/main/B1/weights/step-000012208"
+}

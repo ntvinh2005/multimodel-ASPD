@@ -1,0 +1,73 @@
+{
+  "scope": "Historical comparison of final training-batch diagnostics",
+  "optimizer_step": 12208,
+  "accepted_exposures_per_arm": 100007936,
+  "diagnostic_parameter_step": 12207,
+  "terminal_ordered_anchor_digests_agree": true,
+  "results": [
+    {
+      "metric": "activation_full_fvu",
+      "model": "All",
+      "readouts": 48,
+      "b0": 0.4232689219837387,
+      "b1": 0.4243501224555075,
+      "b1_minus_b0": 0.001081200471768795
+    },
+    {
+      "metric": "activation_full_fvu",
+      "model": "Gemma",
+      "readouts": 16,
+      "b0": 0.4429448642767966,
+      "b1": 0.4442884554155171,
+      "b1_minus_b0": 0.0013435911387205124
+    },
+    {
+      "metric": "activation_full_fvu",
+      "model": "SmolLM2",
+      "readouts": 16,
+      "b0": 0.43131178710609674,
+      "b1": 0.43225635355338454,
+      "b1_minus_b0": 0.0009445664472877979
+    },
+    {
+      "metric": "activation_full_fvu",
+      "model": "Granite",
+      "readouts": 16,
+      "b0": 0.3955501145683229,
+      "b1": 0.3965055583976209,
+      "b1_minus_b0": 0.0009554438292980194
+    },
+    {
+      "metric": "internal_fvu",
+      "model": "All",
+      "readouts": 168,
+      "b0": 0.4538103707711257,
+      "b1": 0.4557406917613532,
+      "b1_minus_b0": 0.0019303209902274965
+    },
+    {
+      "metric": "internal_fvu",
+      "model": "Gemma",
+      "readouts": 56,
+      "b0": 0.4375965737604669,
+      "b1": 0.4398943410654153,
+      "b1_minus_b0": 0.002297767304948406
+    },
+    {
+      "metric": "internal_fvu",
+      "model": "SmolLM2",
+      "readouts": 56,
+      "b0": 0.4656404651967542,
+      "b1": 0.46660361026546787,
+      "b1_minus_b0": 0.0009631450687136445
+    },
+    {
+      "metric": "internal_fvu",
+      "model": "Granite",
+      "readouts": 56,
+      "b0": 0.45819407335615586,
+      "b1": 0.4607241239531764,
+      "b1_minus_b0": 0.00253005059702055
+    }
+  ]
+}

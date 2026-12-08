@@ -1,0 +1,203 @@
+{
+  "alignment_manifest_sha256": "44e9301642275e6175124ed79e209b089d47f133cfc51a45079fd3c5301f685e",
+  "config_file_sha256": "f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be",
+  "config_fingerprint": "7e44ead3e8a05913936c1125ce4e4fa30f65a1b90dc466411bf9ae882cac3902",
+  "config_path": "configs/multimodel/aspd_v3/main500m_preparation_v1.yaml",
+  "cuda": "12.8",
+  "dataset_manifest_sha256": "a258974d21ceac3457529644be07459518fde7bc28501abde5c67e5e3719286f",
+  "external_resume": null,
+  "git_sha": "3141bf9e0863a2206a008d185beca48791376ed7",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "historical_b0_diagnostic_sha256": "f608064ca4c073e3971c6c23e9f79c601f2a964932bd4b354984263da0946eba",
+  "hostname": "c0802a-s17.ufhpc",
+  "initial_common_state_by_rank": [
+    {
+      "model": "gemma",
+      "rank": 0,
+      "sha256": "9d86813b3f4c8d833711f1ba7a4b7d7d231cbd4ff03962a81d8c7e0825524ec4"
+    },
+    {
+      "model": "smol",
+      "rank": 1,
+      "sha256": "9ba1f8aa6114928b2691d0b4fe7b918a187e6ec29139f0fb19780b783228c0de"
+    },
+    {
+      "model": "granite",
+      "rank": 2,
+      "sha256": "e82efe5e619593838062527636da48a06282b2c3a56bde843f48276b45244902"
+    }
+  ],
+  "logical_target_count": 168,
+  "mode": "main",
+  "model_order": [
+    "gemma",
+    "smol",
+    "granite"
+  ],
+  "model_revisions": {
+    "gemma": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "granite": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "smol": "31b70e2e869a7173562077fd711b654946d38674"
+  },
+  "optimizer_step_budget": 12208,
+  "parameter_analysis": {
+    "activation_decoder_total": 838963200,
+    "allocated_parameters_including_shared_replicas": 10605127680,
+    "estimated_checkpoint_bytes_model_plus_adam_fp32": 127261532160,
+    "estimated_runtime_param_grad_adam_bytes_fp32": {
+      "gemma": 60139864064,
+      "granite": 53160476672,
+      "smol": 56381702144
+    },
+    "maximum_owner_parameters": 3758741504,
+    "per_model": {
+      "gemma": {
+        "activation_decoders": 302026752,
+        "local_intra_transformers": 12609536,
+        "local_packers": 151003136,
+        "rank_one": 3271557120,
+        "relative_reconstruction_scale": 0,
+        "shared_encoder_replica": 21544960
+      },
+      "granite": {
+        "activation_decoders": 268468224,
+        "local_intra_transformers": 12609536,
+        "local_packers": 134225920,
+        "rank_one": 2885681152,
+        "relative_reconstruction_scale": 0,
+        "shared_encoder_replica": 21544960
+      },
+      "smol": {
+        "activation_decoders": 268468224,
+        "local_intra_transformers": 12609536,
+        "local_packers": 134225920,
+        "rank_one": 3087007744,
+        "relative_reconstruction_scale": 0,
+        "shared_encoder_replica": 21544960
+      }
+    },
+    "rank_one_total": 9244246016,
+    "unique_scientific_trainable_parameters": 10562037760
+  },
+  "production_storage_mode": "rolling_full_final_fp32_v1",
+  "runtime": {
+    "activation_backward_chunk": 8,
+    "data_prefetch_depth": 1,
+    "early_exit_after_selected_layers": true,
+    "ledger_anchor_storage": "exact_compact_v1",
+    "matrix_backward_chunk": 28,
+    "sparse_backend": "dense"
+  },
+  "runtime_fingerprint": "efd56bbc9c76b0c687085573bdae20dba15ac5611e8de0558802b24892599d48",
+  "schema_version": 1,
+  "scientific_approvals": {
+    "bounded_preflight": {
+      "authorization_reference": "researcher_message_2026-11-09_verify_unverified_bounded_engineering",
+      "optimizer_steps": 4,
+      "output_namespace": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/preflight",
+      "status": "AUTHORIZED"
+    },
+    "exact_resume": "VALIDATED_THREE_MODEL_GPU",
+    "exact_resume_artifact": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/resume_validation_job_50550194/benchmark_report.json",
+    "exact_resume_artifact_sha256": "a588215b907644593a91fc0e034bedd1f1efa24b6eb9b8eaef1799431a3d72d3",
+    "exact_resume_contract_sha256": "70e094c9b2a9b10494e77864e34d35dd9311127351e91c78d3daf0b0c3cfe6e0",
+    "exact_resume_source_commit": "c15096768ab89295f43f28225969108805fad1a1",
+    "full_training": "AUTHORIZED",
+    "human_interpretability": {
+      "artifact_path": "docs/multimodel/analysis/aspd_v3_500m_blocker_resolution/human_interpretability_researcher_decision_2026-11-10.json",
+      "artifact_sha256": "833127f63542d8268b0c460036c4de29598c559d626baafc513e7c4217b135ad",
+      "researcher_decision": "The researcher explicitly accepts the remaining semantic uncertainty for ASPD v3.1 main-training readiness on 2026-11-10.",
+      "scientific_limitations": [
+        "No researcher response export or graded human analysis exists.",
+        "A single-evaluator result would remain exploratory and would not establish inter-rater reliability.",
+        "The validated package compares the matched two-model control and z-score checkpoints; it does not directly evaluate the approved three-model main composition."
+      ],
+      "status": "APPROVED_SEMANTIC_UNCERTAINTY_ACCEPTED"
+    },
+    "milestone_policy": "APPROVED",
+    "monitoring_policy": "APPROVED",
+    "storage_reservation": "APPROVED",
+    "third_model": "APPROVED",
+    "three_model_gpu_preflight": {
+      "artifact_path": "/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/preflight/preflight_report.json",
+      "artifact_sha256": "74cd3454f5e84f07d7cae11bf367cc28381a5e464b55cb0d04b8c878a318d7a6",
+      "execution_contract_fingerprint": "45f8b159d737e1096ef0dda78300484667926e2307800969d3fc800802e24944",
+      "optimizer_steps": 4,
+      "source_commit": "f518cd954b4c56c1736c56c8c9f66b8319b8d8a2",
+      "status": "PASSED"
+    },
+    "three_way_alignment": "APPROVED",
+    "three_way_alignment_artifact": "docs/multimodel/analysis/aspd_v3_500m_blocker_resolution/three_way_alignment_approval.json",
+    "three_way_alignment_artifact_sha256": "555407d0e0a2ac9bfd58097f41dbaf1402b0c63159cf05618e2ff91423f68060"
+  },
+  "selected_layers": {
+    "gemma": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "granite": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "smol": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "slurm_job_id": "54498480",
+  "source_correctness": [
+    {
+      "early_exit_capture_parity": "PASS",
+      "frozen_parameters": "PASS",
+      "hook_forward_immutability": "PASS",
+      "maximum_native_projection_absolute_error": 0.0,
+      "model": "gemma",
+      "status": "PASS",
+      "targets": 56
+    },
+    {
+      "early_exit_capture_parity": "PASS",
+      "frozen_parameters": "PASS",
+      "hook_forward_immutability": "PASS",
+      "maximum_native_projection_absolute_error": 0.0,
+      "model": "smol",
+      "status": "PASS",
+      "targets": 56
+    },
+    {
+      "early_exit_capture_parity": "PASS",
+      "frozen_parameters": "PASS",
+      "hook_forward_immutability": "PASS",
+      "maximum_native_projection_absolute_error": 0.0,
+      "model": "granite",
+      "status": "PASS",
+      "targets": 56
+    }
+  ],
+  "stochastic_layer_masking": {
+    "arm": "B1",
+    "contract_sha256": "1e226e5102c409092c07a8e1efb4546642f9381b04d0e3c9f058883eada574cf",
+    "experiment": "aspd-v31-layer-masking-b-v1",
+    "probability": 0.05
+  },
+  "strategy": "model_owned",
+  "torch": "2.8.0+cu128"
+}

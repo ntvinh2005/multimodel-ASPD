@@ -1,5 +1,30 @@
 # Experiment B · Stochastic layer masking
 
+## B1 100M training outcome
+
+B1 with 5% stochastic layer masking completed on December 7, 2026 at 17:50:27 EST. Slurm job `54498480` exited `0:0` after 13 h 56 min 20 s on three RTX PRO 6000 GPUs and eight CPU cores. All 12,208 optimizer steps appeared once in the training log, with 100,007,936 unique accepted aligned anchors, zero repeated exposures and finite primary losses at every step. Across the run, 4.9996%, 4.9992% and 4.9990% of eligible layer inputs were masked for Gemma, SmolLM2 and Granite, respectively. The highest projected checkpoint-write usage in the live checks was 1.0494 TB under the approved 1.12 TB ceiling. [Slurm accounting](aspd_v31_layer_masking_b_assets/b1_100m/slurm-accounting.psv) · [Training report](aspd_v31_layer_masking_b_assets/b1_100m/benchmark_report.json)
+
+The final model-only FP32 weights occupy 42,422,583,934 bytes before the manifest and COMPLETE marker. The manifest SHA-256 is `553a1123ea7fdaaa9796cdc966f3296beb52bd6aec3b241ca5da159ef508d295`. Verification checked the COMPLETE marker, the receipt, all three rank sidecar and DCP metadata digests, and the file extent of each listed model shard. The HPC weights directory is `/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/layer-masking-b-v1/main/B1/weights/step-000012208`. [Weights manifest](aspd_v31_layer_masking_b_assets/b1_100m/weights_manifest.json) · [Finalization receipt](aspd_v31_layer_masking_b_assets/b1_100m/FINAL_WEIGHTS.json)
+
+### Reconstruction at the 100M training milestone
+
+Both diagnostics use parameters at step 12,207 on the training batch for optimizer step 12,208. Their recorded ordered-anchor digests and readout keys match. Results are unweighted means over the stated readouts. Lower FVU indicates closer reconstruction. The Activation FVU and Internal FVU conventions follow the saved milestone summaries.
+
+| Readout | Model | Count | Historical B0 | B1 | B1 − B0 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Activation FVU | All | 48 | 0.423269 | 0.424350 | +0.001081 |
+| Activation FVU | Gemma | 16 | 0.442945 | 0.444288 | +0.001344 |
+| Activation FVU | SmolLM2 | 16 | 0.431312 | 0.432256 | +0.000945 |
+| Activation FVU | Granite | 16 | 0.395550 | 0.396506 | +0.000955 |
+| Internal FVU | All | 168 | 0.453810 | 0.455741 | +0.001930 |
+| Internal FVU | Gemma | 56 | 0.437597 | 0.439894 | +0.002298 |
+| Internal FVU | SmolLM2 | 56 | 0.465640 | 0.466604 | +0.000963 |
+| Internal FVU | Granite | 56 | 0.458194 | 0.460724 | +0.002530 |
+
+B1 has slightly higher FVU on the final training batch in each model. This is a descriptive historical comparison at one checkpoint and one training batch. The whole-run seed and anchor pairing was not established for the historical run. A matched clean held-out comparison, semantic evaluation, and mechanistic tests remain unmeasured. The interpretability outcome is inconclusive. [Machine-readable comparison](aspd_v31_layer_masking_b_assets/b1_100m/fvu_comparison.json) · [Historical B0 diagnostic](aspd_v31_layer_masking_b_assets/historical_b0_100m_diagnostic.json) · [B1 diagnostic at 100M](aspd_v31_layer_masking_b_assets/b1_100m/milestone_diagnostic_step_000012208.json)
+
+B1's activation and internal FVU means are 0.548614 and 0.592809 at 10M, 0.473451 and 0.530163 at 25M, and 0.462660 and 0.503838 at 50M. The release contains all four raw milestone diagnostics, training/configuration provenance, Slurm accounting, checkpoint-admission records, and the final manifest. Verify the release from the `b1_100m` asset directory with `sha256sum -c SHA256SUMS`. [Release checksums](aspd_v31_layer_masking_b_assets/b1_100m/SHA256SUMS)
+
 ## Active scope · B1 with a historical B0 reference
 
 The researcher directed us to defer retraining B0 and use the existing 100M records. Slurm job `54497317` stopped before the first checkpoint. Its training log records 239 optimizer steps and 1,957,888 accepted exposures. The original dependent B1 job `54497319` became ineligible. The `main-historical B1` launch path runs the 5% masking arm to 100,007,936 accepted exposures with the same frozen training configuration and checkpoint-retention safeguards. It requires the archived baseline diagnostic's exact SHA-256 and records that digest in the storage admission, run manifest and final weights receipt.

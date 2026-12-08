@@ -1,0 +1,4 @@
+JobID|JobName|State|ExitCode|ElapsedRaw|Start|End|AllocTRES|ReqTRES|TotalCPU|MaxRSS|NodeList
+54498480|aspd-b-historical-B1|COMPLETED|0:0|50180|2026-12-07T03:54:07|2026-12-07T17:50:27|billing=8,cpu=8,gres/gpu=3,mem=96G,node=1|billing=8,cpu=8,gres/gpu=3,mem=96G,node=1|1-11:22:41||c0802a-s17
+54498480.batch|batch|COMPLETED|0:0|50180|2026-12-07T03:54:07|2026-12-07T17:50:27|cpu=8,gres/gpu=3,mem=96G,node=1||1-11:22:41|41530200K|c0802a-s17
+54498480.extern|extern|COMPLETED|0:0|50180|2026-12-07T03:54:07|2026-12-07T17:50:27|billing=8,cpu=8,gres/gpu=3,mem=96G,node=1||00:00:00||c0802a-s17
