@@ -14,6 +14,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from aspd.multimodel.v3.experiment_c import BOUNDED_TRAINING_STEPS, MILESTONES, ORDER, sha256
 
+EARLY_AUXK_PROBE_DEAD_FEATURES = 2719
+
 
 class EvidenceRef(BaseModel):
     model_config = ConfigDict(extra="forbid")

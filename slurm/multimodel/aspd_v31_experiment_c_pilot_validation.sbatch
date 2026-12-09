@@ -10,7 +10,7 @@ set -euo pipefail
 
 test "$#" -eq 3 || {
     test "$#" -eq 4
-    [[ "$4" == "--auxk-backend-canary" || "$4" == "--health-pause-review" ]]
+    [[ "$4" == "--auxk-backend-canary" || "$4" == "--health-pause-review" || "$4" == "--early-auxk-canary" ]]
 }
 cd "${SLURM_SUBMIT_DIR:?Submit from the reviewed Experiment C worktree}"
 test "$(git rev-parse HEAD)" = "$1"

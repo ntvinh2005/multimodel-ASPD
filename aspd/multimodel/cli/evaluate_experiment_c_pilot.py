@@ -29,8 +29,13 @@ from aspd.multimodel.v3.experiment_c import (
     digest,
     sha256,
 )
-from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
+from aspd.multimodel.v3.experiment_c_admission import (
+    EARLY_AUXK_PROBE_DEAD_FEATURES,
+    EvidenceRef,
+    validate_preflight_report,
+)
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
+from aspd.multimodel.v3.gating import ORIGINAL_ASPD_N_POOLS_TO_DEAD
 from aspd.multimodel.v3.model_owned import ModelOwnedMain2B
 from aspd.multimodel.v3.model_owned_checkpoint import ModelOwnedCheckpoint
 from aspd.multimodel.v3.olmo2 import (
@@ -86,7 +91,11 @@ def measure_pool(owner, capture, *, gate_diagnostics=False):
     return readout
 
 
-def select_evaluation_checkpoint(report, *, auxk_canary=False, health_pause=False):
+def select_evaluation_checkpoint(report, *, auxk_canary=False, health_pause=False, early=False):
+    if early:
+        validate_preflight_report(report)
+        step = report["optimizer_steps"]
+        return verify_checkpoint(report, step), step
     if health_pause:
         step = report["optimizer_steps"]
         review = report.get("pending_review")
@@ -185,6 +194,20 @@ def measure_auxk_backends(owner, capture, config, device):
     }
 
 
+def measure_early_auxk(owner, capture, config, device):
+    """Stress AuxK on real activations without changing the checkpoint or the gate support."""
+    counters = {site: gate.n_pools_not_active.clone() for site, gate in owner.gates.items()}
+    try:
+        for gate in owner.gates.values():
+            probe = gate.feature_fire_counts.argsort(stable=True)[:EARLY_AUXK_PROBE_DEAD_FEATURES]
+            gate.n_pools_not_active.zero_()
+            gate.n_pools_not_active[probe] = ORIGINAL_ASPD_N_POOLS_TO_DEAD
+        return measure_auxk_backends(owner, capture, config, device)
+    finally:
+        for site, counter in counters.items():
+            owner.gates[site].n_pools_not_active.copy_(counter)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("config", "static", "training-report", "output"):
@@ -192,7 +215,9 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--auxk-backend-canary", action="store_true")
     mode.add_argument("--health-pause-review", action="store_true")
+    mode.add_argument("--early-auxk-canary", action="store_true")
     args = parser.parse_args()
+    auxk_canary = args.auxk_backend_canary or args.early_auxk_canary
     spec = ExperimentC.load(args.config)
     evidence = read(args.static)
     dataset_ref = EvidenceRef.model_validate(evidence["dataset"])
@@ -202,7 +227,8 @@ def main():
     report = read(args.training_report)
     related_order = dataset.get("related_order_pilot")
     checkpoint, step = select_evaluation_checkpoint(
-        report, auxk_canary=args.auxk_backend_canary, health_pause=args.health_pause_review
+        report, auxk_canary=auxk_canary, health_pause=args.health_pause_review,
+        early=args.early_auxk_canary,
     )
     if (
         alignment["dataset_sha256"] != dataset_ref.sha256
@@ -210,7 +236,8 @@ def main():
         or report["alignment_manifest_sha256"] != alignment_ref.sha256
         or report["config_fingerprint"] != spec.fingerprint()
         or report["model_revisions"] != {item.key: item.revision for item in spec.models}
-        or report["mode"] != "pilot"
+        or report["mode"] != ("preflight" if args.early_auxk_canary else "pilot")
+        or (args.early_auxk_canary and related_order is None)
     ):
         raise PermissionError("held-out evaluation checkpoint or corpus provenance changed")
 
@@ -241,8 +268,8 @@ def main():
         fingerprint=spec.fingerprint,
     )
     owner = ModelOwnedMain2B(config, registry, local_key, device=device, dtype=torch.float32)
-    owner.requires_grad_(args.auxk_backend_canary).eval()
-    if args.auxk_backend_canary:
+    owner.requires_grad_(auxk_canary).eval()
+    if auxk_canary:
         torch.use_deterministic_algorithms(True)
     ModelOwnedCheckpoint(checkpoint.parent).load_model_only(
         path=checkpoint,
@@ -271,7 +298,7 @@ def main():
                 target_split="validation",
             )
         try:
-            for _ in range(1 if args.auxk_backend_canary else VALIDATION_POOLS):
+            for _ in range(1 if auxk_canary else VALIDATION_POOLS):
                 payload = stream.next_pool().to_payload() if stream is not None else None
                 pool = AlignedAnchorPool.from_payload(_broadcast_object(payload))
                 pool.validate(
@@ -292,16 +319,17 @@ def main():
                     early_exit=spec.runtime["early_exit_after_selected_layers"],
                 )
                 per_model = [None] * world
-                local = (
-                    measure_auxk_backends(owner, capture, config, device)
-                    if args.auxk_backend_canary else measure_pool(
+                if auxk_canary:
+                    measure = measure_early_auxk if args.early_auxk_canary else measure_auxk_backends
+                    local = measure(owner, capture, config, device)
+                else:
+                    local = measure_pool(
                         owner, capture,
                         gate_diagnostics=args.health_pause_review or related_order is not None,
                     )
-                )
                 dist.all_gather_object(per_model, local)
                 if [item["model"] for item in per_model] != list(ORDER) or (
-                    not args.auxk_backend_canary
+                    not auxk_canary
                     and per_model[0]["shared_support_sha256"] != per_model[1]["shared_support_sha256"]
                 ):
                     raise RuntimeError("held-out gate support differs across the two owners")
@@ -315,12 +343,14 @@ def main():
         finally:
             if stream is not None:
                 stream.close()
-    passed = not args.auxk_backend_canary or all(
+    passed = not auxk_canary or all(
         model["passes"] for observation in observations for model in observation["models"]
     )
     scope = "validation_reconstruction_at_10m"
     if args.auxk_backend_canary:
         scope = "native_pool_auxk_fp32_parity_without_adam"
+    elif args.early_auxk_canary:
+        scope = "preflight_native_pool_auxk_fp32_parity_with_probe_dead_mask"
     elif args.health_pause_review:
         scope = "validation_gate_diagnostics_after_health_pause"
     if rank == 0:
