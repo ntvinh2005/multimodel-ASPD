@@ -1,5 +1,6 @@
 import { useState } from "react";
 import release from "../../../docs/multimodel/results/aspd_experiment_c_olmo_milsub/workbench.json";
+import sourcePolicy from "../../../docs/multimodel/results/aspd_experiment_c_olmo_milsub/source_order_pilot_workbench.json";
 import "./experimentC.css";
 
 type Measurement = { family_mean: number; interval: number[] | null };
@@ -42,8 +43,25 @@ export default function ExperimentC() {
   const [matrix, setMatrix] = useState("q_proj");
   return <main className="exp-c">
     <h2>Experiment C · Fine-tuning and circuit discovery</h2>
-    <p>{selected ? `Layers L${selected[0]}–L${selected.at(-1)} independently confirmed. Training submission is blocked until the production corpus qualifies.`
-      : "Source checkpoints verified. Production layer selection is pending."}</p>
+    <p>{selected ? `Layers L${selected[0]}–L${selected.at(-1)} independently confirmed.`
+      : "Source checkpoints verified. Production layer selection is pending."} {sourcePolicy.summary}</p>
+    <section>
+      <h3>Related-source pilot</h3>
+      <table><thead><tr><th>Stage</th><th>Slurm job</th><th>Unique anchors</th><th>Outcome</th></tr></thead>
+        <tbody>{sourcePolicy.runs.map(row => <tr key={row.job}>
+          <th>{row.stage}</th><td>{row.job}</td><td>{row.anchors?.toLocaleString() ?? "Unavailable"}</td><td>{row.outcome}</td>
+        </tr>)}</tbody></table>
+      <p>At step 121, peak allocation per GPU fell from {sourcePolicy.memoryAtStep121GiB.indexed.toFixed(1)} GiB to {sourcePolicy.memoryAtStep121GiB.fp32.toFixed(1)} GiB with FP32 AuxK. Both executions used the same loss and TopK.</p>
+      <p>Lower effective dictionary size means firings are concentrated on fewer features. A larger top-feature share means those features account for more firings. Three consecutive eligible gate failures trigger a checkpoint and pause.</p>
+      {sourcePolicy.arms.map(arm => <div key={arm.label}>
+        <h4>{arm.label}</h4>
+        <table><thead><tr><th>Step</th><th>PRE effective size</th><th>MID effective size</th><th>MID top 1%</th><th>MID top 10%</th><th>Failure streak</th></tr></thead>
+          <tbody>{arm.gateRows.map(row => <tr key={row.step}>
+            <th>{row.step.toLocaleString()}</th><td>{row.pre.toFixed(1)}</td><td>{row.mid.toFixed(1)}</td>
+            <td>{(100 * row.midTop1).toFixed(1)}%</td><td>{(100 * row.midTop10).toFixed(1)}%</td><td>{row.streak}</td>
+          </tr>)}</tbody></table>
+      </div>)}
+    </section>
     <section>
       <h3>Source checkpoints</h3>
       <div className="exp-c-pair">{result.models.map(model => <article key={model.key}>
@@ -111,12 +129,12 @@ export default function ExperimentC() {
       <h3>Dataset and runtime readiness</h3>
       {preparation && <>
         <p>{review ? "Exploratory behavioral admission passed. Publisher QER replication is pending and the original C0 remains unqualified." : "C0 awaits calibrated blinded rubric labels."} All 800 native chat prompts differ in token IDs across models.</p>
-        {review && <p>Largest screened Pile sample yielded {review.corpus.accepted_train_anchors.general.toLocaleString()} general and {review.corpus.accepted_train_anchors.related.toLocaleString()} related train anchors. A production corpus has yet to qualify.</p>}
+        {review && <p>The earlier Pile sample yielded {review.corpus.accepted_train_anchors.general.toLocaleString()} general and {review.corpus.accepted_train_anchors.related.toLocaleString()} related train anchors.</p>}
         <table><thead><tr><th>Domain</th><th>Documents</th><th>Aligned boundaries accepted</th><th>Train anchors in sample</th></tr></thead>
         <tbody>{Object.entries(preparation.corpus.counts_by_domain).map(([domain, item]) =>
           <tr key={domain}><th>{domain}</th><td>{item.documents}</td><td>{item.accepted.toLocaleString()} · {(100 * item.acceptance).toFixed(1)}%</td>
           <td>{preparation.corpus.counts[`${domain}/train/accepted`]?.toLocaleString() ?? "Unavailable"}</td></tr>)}</tbody></table>
-        <p>The corpus audit used bounded real-source samples. Full 90/10 capacity remains unverified.</p>
+        <p>The extended corpus audit counted {sourcePolicy.compiledAnchors.general.toLocaleString()} general and {sourcePolicy.compiledAnchors.related.toLocaleString()} related train anchors. The compiled corpus has enough aligned anchors for 500M under the 90/10 mixture. Promotion requires passing the pilot gate.</p>
         <p>On {preparation.tokenizer_diagnostics.different} deliberately mismatched contrastive prompts, the model gap was {signed(preparation.tokenizer_diagnostics.common_gaps.reference.mean_token_normalized_gap)} with common reference tokens and {signed(preparation.tokenizer_diagnostics.common_gaps.milsub.mean_token_normalized_gap)} with common MilSub tokens, in log probability per token.</p>
         <table><thead><tr><th>Frozen inference</th><th>Slurm job</th><th>Node</th><th>Elapsed</th></tr></thead>
         <tbody>{preparation.slurm.map(item => <tr key={item.job}><th>{item.name}</th><td>{item.job}</td><td>{item.node}</td><td>{item.seconds}</td></tr>)}</tbody></table>
@@ -129,17 +147,18 @@ export default function ExperimentC() {
         <tbody>{result.projections.map(row => <tr key={row.exposures}><th>{row.exposures.toLocaleString()}</th>
           <td>{row.trainingHours.toFixed(1)} h</td><td>{fmtGb(row.projectPeakBytes)}</td><td>{fmtGb(row.deficitBytes)}</td><td>{row.admitted === null ? "Unavailable" : row.admitted ? "Fits" : "Blocked"}</td>
         </tr>)}</tbody></table>
-      <p>Analytical estimates with one verified checkpoint and a separate staging slot. OLMo training throughput remains unmeasured.</p>
+      <p>The table shows analytical storage estimates under the original 1 TB budget. The FP32 AuxK run measured {sourcePolicy.step500AnchorsPerSecond.toLocaleString()} accepted anchors/s during the timed training steps through step 500.</p>
     </section>
     <section><h3>Training milestones</h3>
       <table><thead><tr><th>Milestone</th><th>Optimizer steps</th><th>Accepted exposures</th><th>Status</th></tr></thead><tbody>
         {[[10, 1221], [25, 3052], [50, 6104], [100, 12208], [250, 30518], [500, 61036]].map(([label, steps]) =>
-          <tr key={steps}><th>{label}M</th><td>{steps.toLocaleString()}</td><td>{(steps * 8192).toLocaleString()}</td><td>Proposed</td></tr>)}
+          <tr key={steps}><th>{label}M</th><td>{steps.toLocaleString()}</td><td>{(steps * 8192).toLocaleString()}</td><td>{steps === 1221 ? "Interleaved pilot paused" : "Awaiting production admission"}</td></tr>)}
       </tbody></table>
     </section>
     <section><h3>ASPD measurements</h3><ul>
-      {["Training FVU and gate health", "Behavioral difference recovery", "Component comparison", "Circuits and causal validation"].map(item =>
-        <li key={item}>{item} · pending an ASPD checkpoint</li>)}
+      <li>Gate diagnostics are available in the pilot table.</li>
+      {["Behavioral difference recovery", "Component comparison", "Circuits and causal validation"].map(item =>
+        <li key={item}>{item} · pending a qualified production checkpoint</li>)}
     </ul></section>
   </main>;
 }

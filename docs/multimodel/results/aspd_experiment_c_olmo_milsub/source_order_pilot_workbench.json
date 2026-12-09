@@ -1,0 +1,24 @@
+{
+  "summary": "The interleaved pilot paused after three consecutive gate failures. The investigation stopped at the researcher's request. Production was not submitted.",
+  "runs": [
+    {"job": "54772659", "stage": "Interleaved preflight", "outcome": "Exact resume passed", "anchors": 32768},
+    {"job": "54774762", "stage": "Indexed AuxK pilot", "outcome": "GPU memory exhaustion", "anchors": 991232},
+    {"job": "54780500", "stage": "FP32 AuxK pilot", "outcome": "Step 500 passed", "anchors": 4096000},
+    {"job": "54787295", "stage": "Interleaved continuation", "outcome": "Paused at step 705 · checkpoint verified", "anchors": 5775360},
+    {"job": "54788545", "stage": "Pile control preflight", "outcome": "Cancelled before allocation", "anchors": null}
+  ],
+  "memoryAtStep121GiB": {"indexed": 127.16, "fp32": 69.04},
+  "step500AnchorsPerSecond": 1509,
+  "compiledAnchors": {"general": 450006281, "related": 50000922},
+  "arms": [
+    {
+      "label": "Interleaved related sources",
+      "gateRows": [
+        {"step": 513, "pre": 1145.3675, "mid": 1271.8170, "midTop1": 0.2932, "midTop10": 0.6853, "streak": 0},
+        {"step": 577, "pre": 1099.1652, "mid": 937.6297, "midTop1": 0.3357, "midTop10": 0.7909, "streak": 1},
+        {"step": 641, "pre": 1141.1894, "mid": 220.2822, "midTop1": 0.6596, "midTop10": 0.9979, "streak": 2},
+        {"step": 705, "pre": 892.9314, "mid": 91.5805, "midTop1": 0.9099, "midTop10": 1.0, "streak": 3}
+      ]
+    }
+  ]
+}
