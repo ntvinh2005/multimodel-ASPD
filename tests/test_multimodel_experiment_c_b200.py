@@ -12,6 +12,7 @@ from aspd.multimodel.cli.experiment_c_localization import select_weights, weight
 from aspd.multimodel.cli.experiment_c_prepare_500 import verify_checkpoint
 from aspd.multimodel.v3.experiment_c import ExperimentC, resource_projection, sha256
 from aspd.multimodel.v3.experiment_c_admission import (
+    EARLY_AUXK_PROBE_DEAD_FEATURES,
     EvidenceRef,
     validate_auxk_runtime_canary,
     validate_evidence,
@@ -55,7 +56,8 @@ def test_health_checkpoint_can_be_inspected_without_qualifying_training(tmp_path
 
 
 @pytest.mark.parametrize("fault", [None, "wrong_checkpoint", "gradient", "memory", "omitted"])
-def test_auxk_runtime_requires_real_pool_evidence(tmp_path, fault):
+@pytest.mark.parametrize("early_step", [None, 4])
+def test_auxk_runtime_requires_real_pool_evidence(tmp_path, fault, early_step):
     gradient = {"activation_banks.pre.layer": 1e-7, "local_encoders.mid.weight": 1e-4}
     if fault != "omitted":
         gradient["shared_encoders.mid.weight"] = 0.1 if fault == "gradient" else 1e-4
@@ -63,6 +65,7 @@ def test_auxk_runtime_requires_real_pool_evidence(tmp_path, fault):
         {
             "model": model,
             "passes": True,
+            "dead_features": dict.fromkeys(("pre", "mid"), EARLY_AUXK_PROBE_DEAD_FEATURES),
             "backends": {
                 "indexed": {"losses": {"auxk": 0.5}, "peak_allocated_bytes_without_adam": 100},
                 "dense_fp32": {"peak_allocated_bytes_without_adam": 110 if fault == "memory" else 50},
@@ -76,9 +79,10 @@ def test_auxk_runtime_requires_real_pool_evidence(tmp_path, fault):
     path = tmp_path / "parity.json"
     path.write_text(json.dumps({
         "status": "PASS",
-        "scope": "native_pool_auxk_fp32_parity_without_adam",
+        "scope": "native_pool_auxk_fp32_parity_without_adam" if early_step is None
+        else "preflight_native_pool_auxk_fp32_parity_with_probe_dead_mask",
         "split": "validation",
-        "optimizer_steps": 500,
+        "optimizer_steps": early_step or 500,
         "unique_validation_anchors": 2048,
         "checkpoint_manifest_sha256": ("c" * 64 if fault == "wrong_checkpoint" else checkpoint_sha),
         "dataset_manifest_sha256": corpus_sha,
@@ -91,14 +95,18 @@ def test_auxk_runtime_requires_real_pool_evidence(tmp_path, fault):
         {"dataset_manifest_sha256": corpus_sha},
     )
     if fault is None:
-        validate_auxk_runtime_canary(*args, initial=True)
+        validate_auxk_runtime_canary(*args, initial=True, early_step=early_step)
+        if early_step:
+            with pytest.raises(PermissionError, match="stale or incompatible"):
+                validate_auxk_runtime_canary(*args, initial=True)
+            return
         with pytest.raises(PermissionError, match="stale or incompatible"):
             validate_auxk_runtime_canary(*args, initial=False)
         args[2]["experiment_c_auxk_canary_sha256"] = ref.sha256
         validate_auxk_runtime_canary(*args, initial=False)
     else:
         with pytest.raises(PermissionError, match="AuxK"):
-            validate_auxk_runtime_canary(*args, initial=True)
+            validate_auxk_runtime_canary(*args, initial=True, early_step=early_step)
 
 
 def test_population_and_sampling_identity():

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -88,6 +89,29 @@ def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
     """Bind a completed bounded pilot to its exact-resume preflight and successor commit."""
     preflight = EvidenceRef.model_validate(previous["original_preflight"]).load()
     validate_preflight_report(preflight)
+    early = previous.get("early_auxk_runtime_canary")
+    if early is not None:
+        canary = EvidenceRef.model_validate(early)
+        checkpoint_manifest = (
+            json.dumps(preflight["checkpoint_manifest"], sort_keys=True, indent=2, allow_nan=False)
+            + "\n"
+        )
+        validate_auxk_runtime_canary(
+            canary,
+            {"checkpoint_manifest": {"sha256": hashlib.sha256(checkpoint_manifest.encode()).hexdigest()}},
+            preflight,
+            initial=True,
+            early_step=preflight["optimizer_steps"],
+        )
+        runtime = dict(stage_report["runtime"])
+        if (
+            runtime.pop("auxk_backend", None) != "dense_fp32_indexed_gradients"
+            or runtime.pop("auxk_canary_sha256", None) != canary.sha256
+            or stage_report.get("experiment_c_auxk_canary_sha256") != canary.sha256
+            or runtime != preflight["runtime"]
+        ):
+            raise PermissionError("bounded pilot changed runtime beyond the qualified early AuxK backend")
+        require_reviewed_ancestor(preflight["git_sha"], stage_report["git_sha"])
     if (
         stage_report["mode"] != "pilot"
         or stage_report["optimizer_steps"] != BOUNDED_TRAINING_STEPS
@@ -95,28 +119,33 @@ def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
         or any(
             preflight[key] != stage_report[key]
             for key in (
-                "git_sha",
                 "config_fingerprint",
                 "dataset_manifest_sha256",
                 "alignment_manifest_sha256",
-                "runtime_fingerprint",
                 "model_revisions",
             )
+        )
+        or (
+            early is None
+            and any(preflight[key] != stage_report[key] for key in ("git_sha", "runtime_fingerprint"))
         )
     ):
         raise PermissionError("bounded pilot is not linked to the verified preflight and successor")
     require_reviewed_ancestor(stage_report["git_sha"], git_sha)
 
 
-def validate_auxk_runtime_canary(ref, predecessor, stage_report, *, initial):
+def validate_auxk_runtime_canary(ref, predecessor, stage_report, *, initial, early_step=None):
     """Require real-pool loss and gradient parity before changing AuxK execution."""
     evidence = ref.load()
     pools = evidence["pools"]
     if (
         evidence["status"] != "PASS"
-        or evidence["scope"] != "native_pool_auxk_fp32_parity_without_adam"
+        or evidence["scope"] != (
+            "native_pool_auxk_fp32_parity_without_adam" if early_step is None
+            else "preflight_native_pool_auxk_fp32_parity_with_probe_dead_mask"
+        )
         or evidence["split"] != "validation"
-        or evidence["optimizer_steps"] != BOUNDED_TRAINING_STEPS
+        or evidence["optimizer_steps"] != (BOUNDED_TRAINING_STEPS if early_step is None else early_step)
         or evidence["unique_validation_anchors"] != 2048
         or len(pools) != 1
         or (
@@ -142,6 +171,10 @@ def validate_auxk_runtime_canary(ref, predecessor, stage_report, *, initial):
         gradients = model["parameter_gradient_relative_errors"]
         if (
             model["passes"] is not True
+            or (
+                early_step is not None
+                and model.get("dead_features") != dict.fromkeys(("pre", "mid"), EARLY_AUXK_PROBE_DEAD_FEATURES)
+            )
             or indexed["losses"]["auxk"] <= 0
             or not 0 < dense["peak_allocated_bytes_without_adam"]
             < indexed["peak_allocated_bytes_without_adam"]
@@ -248,7 +281,7 @@ def validate_evidence(
 
         exposures = steps * 8192
         dataset, alignment = records["dataset"], records["alignment"]
-        validate_related_order_pilot(dataset, stage=stage, steps=steps)
+        comparison_pilot = validate_related_order_pilot(dataset, stage=stage, steps=steps)
         extension = validate_corpus_extension(config, dataset, alignment)
         if (
             Path(config.data["related_source_manifest"]).resolve()
@@ -328,15 +361,25 @@ def validate_evidence(
                     raise PermissionError("bounded pilot resume requires stage-bound authorization")
                 validate_bounded_pilot_lineage(previous, stage_report, git_sha=git_sha)
             auxk_canary = previous.get("auxk_runtime_canary")
+            resumes_early_auxk = (
+                auxk_canary is not None
+                and comparison_pilot
+                and stage == "pilot"
+                and steps == BOUNDED_TRAINING_STEPS
+                and previous["stage"] == "preflight"
+            )
             if auxk_canary is not None:
-                if not predecessor_bound or (stage == "pilot" and not resumes_bounded):
+                if not predecessor_bound or (stage == "pilot" and not (resumes_bounded or resumes_early_auxk)):
                     raise PermissionError("AuxK backend requires stage-bound continuation")
                 validate_auxk_runtime_canary(
                     EvidenceRef.model_validate(auxk_canary),
                     previous,
                     stage_report,
-                    initial=resumes_bounded,
+                    initial=resumes_bounded or resumes_early_auxk,
+                    early_step=previous["completed_steps"] if resumes_early_auxk else None,
                 )
+                if resumes_early_auxk:
+                    require_reviewed_ancestor(stage_report["git_sha"], git_sha)
             elif stage_report.get("experiment_c_auxk_canary_sha256") is not None:
                 raise PermissionError("continuation omitted the verified AuxK backend evidence")
             predecessor_dataset = evidence["dataset"]["sha256"]
@@ -359,7 +402,7 @@ def validate_evidence(
             if (
                 stage_report["status"] != "PASS"
                 or (
-                    not (resumes_bounded or resumes_extension)
+                    not (resumes_bounded or resumes_extension or resumes_early_auxk)
                     and stage_report["git_sha"] != git_sha
                 )
                 or stage_report.get("pending_review") is not None

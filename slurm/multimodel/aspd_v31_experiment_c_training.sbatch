@@ -31,6 +31,7 @@ config="${EXPERIMENT_C_CONFIG:-configs/multimodel/aspd_v3/experiment_c_olmo_mils
 module load conda
 source "${root}/env.sh"
 export PYTHONPATH="$PWD" OMP_NUM_THREADS=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 # Both ranks validate admission again before NCCL and before any optimizer exists.
 exec "${root}/repo/.venv/bin/torchrun" --standalone --nproc-per-node=2 \
     -m aspd.multimodel.cli.train_aspd_v3_2b --config "${config}" \

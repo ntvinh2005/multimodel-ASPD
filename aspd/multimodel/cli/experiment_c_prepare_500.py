@@ -294,9 +294,13 @@ def prepare_stage(config, args):
             raise PermissionError("the bounded continuation requires a passing preflight")
         validate_preflight_report(report)
         checkpoint = verify_checkpoint(report, report["optimizer_steps"])
+        head = report["git_sha"]
+        if args.auxk_runtime_canary is not None:
+            head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+            require_reviewed_ancestor(report["git_sha"], head)
         predecessor = {
             "stage": "preflight",
-            "reviewed_git_sha": report["git_sha"],
+            "reviewed_git_sha": head,
             "stage_report": reference(args.preflight_report),
         }
     elif args.predecessor_report:
@@ -320,6 +324,8 @@ def prepare_stage(config, args):
             if args.original_preflight is None:
                 raise PermissionError("the bounded pilot requires its verified preflight report")
             predecessor["original_preflight"] = reference(args.original_preflight)
+            if args.early_auxk_runtime_canary is not None:
+                predecessor["early_auxk_runtime_canary"] = reference(args.early_auxk_runtime_canary)
             validate_bounded_pilot_lineage(predecessor, report, git_sha=head)
         else:
             if report["mode"] != ("pilot" if prior_index == 0 else "main"):
@@ -339,8 +345,10 @@ def prepare_stage(config, args):
         raise PermissionError("a preflight cannot exceed 20 steps")
     if args.original_preflight and (predecessor is None or predecessor["stage"] != "bounded_pilot"):
         raise PermissionError("original preflight evidence is only for resuming the bounded pilot")
+    if args.early_auxk_runtime_canary and (predecessor is None or predecessor["stage"] != "bounded_pilot"):
+        raise PermissionError("early AuxK lineage is only for resuming the bounded pilot")
     if args.auxk_runtime_canary is not None:
-        if predecessor is None or args.steps not in MILESTONES:
+        if predecessor is None or (args.steps not in MILESTONES and not args.preflight_report):
             raise PermissionError("the AuxK backend canary applies only to a milestone continuation")
         predecessor["auxk_runtime_canary"] = reference(args.auxk_runtime_canary)
     if args.project_storage_ceiling_bytes is not None and args.steps not in MILESTONES[1:]:
@@ -438,6 +446,7 @@ def main():
     predecessor.add_argument("--predecessor-report", type=Path)
     stage.add_argument("--original-preflight", type=Path)
     stage.add_argument("--auxk-runtime-canary", type=Path)
+    stage.add_argument("--early-auxk-runtime-canary", type=Path)
     stage.add_argument("--project-storage-ceiling-bytes", type=int)
     complete = action.add_parser("verify-completion")
     complete.add_argument("--report", type=Path, required=True)
