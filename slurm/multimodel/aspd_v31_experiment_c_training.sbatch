@@ -27,12 +27,13 @@ cd "${SLURM_SUBMIT_DIR:?Run from the reviewed Experiment C worktree}"
 test "$(git rev-parse HEAD)" = "${reviewed_sha}"
 test -z "$(git status --porcelain)"
 root=/blue/thai/share/multimodel-ASPD
+config="${EXPERIMENT_C_CONFIG:-configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml}"
 module load conda
 source "${root}/env.sh"
 export PYTHONPATH="$PWD" OMP_NUM_THREADS=1
 # Both ranks validate admission again before NCCL and before any optimizer exists.
 exec "${root}/repo/.venv/bin/torchrun" --standalone --nproc-per-node=2 \
-    -m aspd.multimodel.cli.train_aspd_v3_2b --config configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml \
+    -m aspd.multimodel.cli.train_aspd_v3_2b --config "${config}" \
     --mode "${mode}" --strategy model_owned --max-steps "${steps}" \
     --run-dir "${root}/work/out/multimodel/aspd_v3/experiment-c-olmo/training/job_${SLURM_JOB_ID}" \
     --experiment-c-authorization "${authorization}" --experiment-c-evidence "${evidence}" "${resume[@]}"

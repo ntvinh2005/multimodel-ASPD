@@ -184,7 +184,11 @@ class ExperimentC(BaseModel):
             raise PermissionError(
                 "qualified native localization and the domain manifest are required"
             )
-        from aspd.multimodel.v3.experiment_c_admission import validate_evidence
+        from aspd.multimodel.v3.experiment_c_admission import (
+            EvidenceRef,
+            validate_evidence,
+            validate_related_order_pilot,
+        )
 
         if (
             not re.fullmatch(r"[0-9a-f]{40}", git_sha)
@@ -208,11 +212,18 @@ class ExperimentC(BaseModel):
             if (
                 type(execution_ceiling) is not int
                 or execution_ceiling <= self.runtime["storage_ceiling_bytes"]
-                or stage != "production"
                 or authorization.get("schema_version") == "conditional_v1"
+                or (
+                    stage != "production"
+                    and not validate_related_order_pilot(
+                        EvidenceRef.model_validate(evidence["dataset"]).load(),
+                        stage=stage,
+                        steps=steps,
+                    )
+                )
             ):
                 raise PermissionError(
-                    "storage ceiling exception requires explicit production authorization"
+                    "storage ceiling exception requires explicit stage-bound authorization"
                 )
             identity["project_storage_ceiling_bytes"] = execution_ceiling
         if authorization.get("schema_version") == "conditional_v1":

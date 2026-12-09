@@ -200,6 +200,7 @@ def main():
     dataset, alignment = dataset_ref.load(), alignment_ref.load()
     source = EvidenceRef.model_validate(evidence["source_verification"]).load()
     report = read(args.training_report)
+    related_order = dataset.get("related_order_pilot")
     checkpoint, step = select_evaluation_checkpoint(
         report, auxk_canary=args.auxk_backend_canary, health_pause=args.health_pause_review
     )
@@ -294,7 +295,8 @@ def main():
                 local = (
                     measure_auxk_backends(owner, capture, config, device)
                     if args.auxk_backend_canary else measure_pool(
-                        owner, capture, gate_diagnostics=args.health_pause_review
+                        owner, capture,
+                        gate_diagnostics=args.health_pause_review or related_order is not None,
                     )
                 )
                 dist.all_gather_object(per_model, local)
@@ -333,6 +335,7 @@ def main():
                 "dataset_manifest_sha256": dataset_ref.sha256,
                 "alignment_manifest_sha256": alignment_ref.sha256,
                 "unique_validation_anchors": len(all_anchors),
+                **({"related_order_arm": related_order["arm"]} if related_order else {}),
                 "pools": observations,
             },
         )

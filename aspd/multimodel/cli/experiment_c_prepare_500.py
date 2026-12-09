@@ -30,6 +30,7 @@ from aspd.multimodel.v3.experiment_c_admission import (
     validate_bounded_pilot_lineage,
     validate_corpus_extension,
     validate_preflight_report,
+    validate_related_order_pilot,
 )
 from aspd.multimodel.v3.experiment_c_behavior_gate import validate_gate
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
@@ -234,6 +235,10 @@ def prepare_static(config, args):
             "related_stream": streams["related"].model_dump(mode="json"),
             "capacity_measurement": reference(args.capacity),
             **({"corpus_extension": lineage} if lineage is not None else {}),
+            **(
+                {"related_order_pilot": compiled["related_order_pilot"]}
+                if "related_order_pilot" in compiled else {}
+            ),
         },
     )
     alignment = args.output / "alignment.json"
@@ -339,7 +344,10 @@ def prepare_stage(config, args):
             raise PermissionError("the AuxK backend canary applies only to a milestone continuation")
         predecessor["auxk_runtime_canary"] = reference(args.auxk_runtime_canary)
     if args.project_storage_ceiling_bytes is not None and args.steps not in MILESTONES[1:]:
-        raise PermissionError("a storage ceiling exception applies only to a production milestone")
+        dataset = EvidenceRef.model_validate(evidence["dataset"]).load()
+        stage = "preflight" if args.steps <= 20 else "pilot"
+        if not validate_related_order_pilot(dataset, stage=stage, steps=args.steps):
+            raise PermissionError("storage exception requires an explicitly scoped pilot")
     if checkpoint is not None:
         occupied_bytes = existing_recovery_checkpoint_bytes(config, checkpoint)
     roots = [

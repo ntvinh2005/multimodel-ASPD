@@ -170,6 +170,7 @@ def validate_corpus_extension(config, dataset, alignment):
     prior_alignment = prior_alignment_ref.load()
     if (
         prior_dataset.get("corpus_extension") is not None
+        or prior_dataset.get("related_order_pilot") is not None
         or not all(
             record.get("kind") == kind
             and record.get("experiment") == config.experiment_family
@@ -187,6 +188,21 @@ def validate_corpus_extension(config, dataset, alignment):
     ):
         raise PermissionError("corpus extension changed the admitted prefix or alignment")
     return prior_dataset_ref, prior_alignment_ref
+
+
+def validate_related_order_pilot(dataset, *, stage, steps):
+    """Keep source-order comparison artifacts bounded to the 10M pilot."""
+    comparison = dataset.get("related_order_pilot")
+    if comparison is not None and (
+        comparison["arm"] not in {"interleaved", "pile_control"}
+        or comparison["maximum_optimizer_steps"] != MILESTONES[0]
+        or comparison["shared_general_stream_sha256"] != dataset["general_stream"]["sha256"]
+        or dataset.get("corpus_extension") is not None
+        or stage not in {"preflight", "pilot"}
+        or steps > MILESTONES[0]
+    ):
+        raise PermissionError("related-source comparison requires its pinned 10M pilot scope")
+    return comparison is not None
 
 
 def validate_evidence(
@@ -230,6 +246,7 @@ def validate_evidence(
 
         exposures = steps * 8192
         dataset, alignment = records["dataset"], records["alignment"]
+        validate_related_order_pilot(dataset, stage=stage, steps=steps)
         extension = validate_corpus_extension(config, dataset, alignment)
         if (
             Path(config.data["related_source_manifest"]).resolve()

@@ -21,7 +21,7 @@ source "${root}/env.sh"
 export PYTHONPATH="$PWD" OMP_NUM_THREADS=1
 python="${root}/repo/.venv/bin/python"
 torchrun="${root}/repo/.venv/bin/torchrun"
-config=configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml
+config="${EXPERIMENT_C_CONFIG:-configs/multimodel/aspd_v3/experiment_c_olmo_milsub.yaml}"
 workflow="${root}/work/out/multimodel/aspd_v3/experiment-c-olmo/training/job_${SLURM_JOB_ID}"
 preflight_steps="$("${python}" -c '
 import json, sys
