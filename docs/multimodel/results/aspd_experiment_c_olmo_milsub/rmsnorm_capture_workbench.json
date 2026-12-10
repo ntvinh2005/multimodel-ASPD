@@ -1,6 +1,6 @@
 {
   "reference_metrics_sha256": "87798db06eb956a20da44b51d03425b68a052ade05644d7edf57d0e0eefe52a2",
-  "treatment_metrics_sha256": null,
+  "treatment_metrics_sha256": "18c7b631b179f722790ddba1b23b6c877f07d062bd9a2b987e5f6daceec98e01",
   "reference": [
     {
       "step": 1,
@@ -93,7 +93,233 @@
       }
     }
   ],
-  "treatment": [],
+  "treatment": [
+    {
+      "step": 1,
+      "anchors": 8192,
+      "order_digest": "1a39aef2a26bd97cf4fc38ed95dff923ab71aa61a0ba40ab8498e72ac14ce6b2",
+      "pre": {
+        "effective_size": 768.5351409912109,
+        "top1_share": 0.39504241943359375,
+        "top10_share": 0.87744140625
+      },
+      "mid": {
+        "effective_size": 1192.7832641601562,
+        "top1_share": 0.30278778076171875,
+        "top10_share": 0.7952461242675781
+      }
+    },
+    {
+      "step": 65,
+      "anchors": 532480,
+      "order_digest": "f82c7c9f39f2c6d9152b5f81740c71ef4e5c1d915ddf78157dc73cd140d6fd8c",
+      "pre": {
+        "effective_size": 2644.2576904296875,
+        "top1_share": 0.12299728393554688,
+        "top10_share": 0.5591087341308594
+      },
+      "mid": {
+        "effective_size": 1517.6090087890625,
+        "top1_share": 0.21764755249023438,
+        "top10_share": 0.7386665344238281
+      }
+    },
+    {
+      "step": 129,
+      "anchors": 1056768,
+      "order_digest": "03e632507519424b28b8dada1214ea58f3e92897496b455826cf03afc1cbc913",
+      "pre": {
+        "effective_size": 1459.9575805664062,
+        "top1_share": 0.32477569580078125,
+        "top10_share": 0.5724334716796875
+      },
+      "mid": {
+        "effective_size": 2618.3123779296875,
+        "top1_share": 0.16667938232421875,
+        "top10_share": 0.48799896240234375
+      }
+    },
+    {
+      "step": 145,
+      "anchors": 1187840,
+      "order_digest": "bb930363f8e9b92587a9657ea5e1053dd825df4e1f1f260bccdbb4374dffe369",
+      "pre": {
+        "effective_size": 1278.8952026367188,
+        "top1_share": 0.371734619140625,
+        "top10_share": 0.5998001098632812
+      },
+      "mid": {
+        "effective_size": 2710.9610595703125,
+        "top1_share": 0.1598358154296875,
+        "top10_share": 0.4744911193847656
+      }
+    },
+    {
+      "step": 161,
+      "anchors": 1318912,
+      "order_digest": "11680b5257f404fc9774995ba3243d56e5120a3f8e90cef84a080aea3345f190",
+      "pre": {
+        "effective_size": 910.3142700195312,
+        "top1_share": 0.4416694641113281,
+        "top10_share": 0.6959304809570312
+      },
+      "mid": {
+        "effective_size": 2479.601806640625,
+        "top1_share": 0.20020675659179688,
+        "top10_share": 0.5121955871582031
+      }
+    },
+    {
+      "step": 177,
+      "anchors": 1449984,
+      "order_digest": "bcbfc667ef596b4ae1915c0efc443bccfe989229f3f14ba3d9b9c5d745a51f34",
+      "pre": {
+        "effective_size": 766.9795227050781,
+        "top1_share": 0.4724884033203125,
+        "top10_share": 0.7321968078613281
+      },
+      "mid": {
+        "effective_size": 2198.1107788085938,
+        "top1_share": 0.22295379638671875,
+        "top10_share": 0.5593948364257812
+      }
+    },
+    {
+      "step": 193,
+      "anchors": 1581056,
+      "order_digest": "b7bd2eb2b3a60a0a2f04c25ca765bccd60ee6853c3c18542fbcff2820e8e95f3",
+      "pre": {
+        "effective_size": 596.923583984375,
+        "top1_share": 0.5128250122070312,
+        "top10_share": 0.7773513793945312
+      },
+      "mid": {
+        "effective_size": 1784.7927551269531,
+        "top1_share": 0.267425537109375,
+        "top10_share": 0.636962890625
+      }
+    },
+    {
+      "step": 209,
+      "anchors": 1712128,
+      "order_digest": "520f8c0b6bfe0abed1636350cfe77b36a53d317ca7e2bf966266586db59620a1",
+      "pre": {
+        "effective_size": 502.76195526123047,
+        "top1_share": 0.5528182983398438,
+        "top10_share": 0.8048896789550781
+      },
+      "mid": {
+        "effective_size": 1620.7716369628906,
+        "top1_share": 0.2781639099121094,
+        "top10_share": 0.6712150573730469
+      }
+    },
+    {
+      "step": 225,
+      "anchors": 1843200,
+      "order_digest": "3e40efcd23ff7bbbce92ce26662a351505b73d172a1bf1ac46a174536cd701f4",
+      "pre": {
+        "effective_size": 470.5150909423828,
+        "top1_share": 0.5828628540039062,
+        "top10_share": 0.7947807312011719
+      },
+      "mid": {
+        "effective_size": 1564.9237670898438,
+        "top1_share": 0.2842063903808594,
+        "top10_share": 0.67962646484375
+      }
+    },
+    {
+      "step": 241,
+      "anchors": 1974272,
+      "order_digest": "9508b115cc11277377c732a1b130f17218cec91f1dedc270b4c515fb7ccda5f9",
+      "pre": {
+        "effective_size": 636.6699981689453,
+        "top1_share": 0.4982147216796875,
+        "top10_share": 0.7707252502441406
+      },
+      "mid": {
+        "effective_size": 1400.2726440429688,
+        "top1_share": 0.2978935241699219,
+        "top10_share": 0.7166252136230469
+      }
+    },
+    {
+      "step": 257,
+      "anchors": 2105344,
+      "order_digest": "90c818a01475c1732f02852eecb76410529f3f7a4a92c03803c3ecc62104ed16",
+      "pre": {
+        "effective_size": 574.5137176513672,
+        "top1_share": 0.5130500793457031,
+        "top10_share": 0.7998619079589844
+      },
+      "mid": {
+        "effective_size": 1218.3751220703125,
+        "top1_share": 0.31856536865234375,
+        "top10_share": 0.7531242370605469
+      }
+    },
+    {
+      "step": 321,
+      "anchors": 2629632,
+      "order_digest": "9267b244c587a5cf385414df1b235544aaf9bf31a29bff36878ef0b8f0d00841",
+      "pre": {
+        "effective_size": 668.5877532958984,
+        "top1_share": 0.4886512756347656,
+        "top10_share": 0.7594032287597656
+      },
+      "mid": {
+        "effective_size": 1274.7257385253906,
+        "top1_share": 0.30370330810546875,
+        "top10_share": 0.7280540466308594
+      }
+    },
+    {
+      "step": 385,
+      "anchors": 3153920,
+      "order_digest": "dfe23a62b0bc7bf90bec5e2e8f5542281699728bcceb2828cae50f06096fd20d",
+      "pre": {
+        "effective_size": 910.6799926757812,
+        "top1_share": 0.41461944580078125,
+        "top10_share": 0.7133369445800781
+      },
+      "mid": {
+        "effective_size": 1310.6181640625,
+        "top1_share": 0.2964286804199219,
+        "top10_share": 0.7126617431640625
+      }
+    },
+    {
+      "step": 449,
+      "anchors": 3678208,
+      "order_digest": "fe7a6fac5ff01b41c141d34c2a94ee532765537b8b24ea98fb25a6b8dafd13a7",
+      "pre": {
+        "effective_size": 1100.2243041992188,
+        "top1_share": 0.3679389953613281,
+        "top10_share": 0.6725349426269531
+      },
+      "mid": {
+        "effective_size": 1439.4315185546875,
+        "top1_share": 0.264190673828125,
+        "top10_share": 0.6728134155273438
+      }
+    },
+    {
+      "step": 500,
+      "anchors": 4096000,
+      "order_digest": "34735d9d2da780a6ac8e81a0f5645ca96eae02a2601cb74e86062536f2159600",
+      "pre": {
+        "effective_size": 1249.3608703613281,
+        "top1_share": 0.33631134033203125,
+        "top10_share": 0.6472206115722656
+      },
+      "mid": {
+        "effective_size": 1372.7907104492188,
+        "top1_share": 0.2764244079589844,
+        "top10_share": 0.669921875
+      }
+    }
+  ],
   "preflight": {
     "sha256": "04d0b862f629a78a66075cfaaabc4474877f5a69d153bf4c7cab66a6dd202191",
     "anchors": 512,

@@ -61,4 +61,25 @@ The raw receipt is `/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3
 
 The targeted CPU regression suite passed 58 tests. The initial Workbench production build and its 85 tests passed. The served build rendered the measured C1-A row, the PRE/MID selector and black-on-white controls in Chrome under dark browser preference.
 
-C2-A training awaits a C.2 storage decision. The previously authorized C.1 ceiling is 1.26 TB scoped to those runs. This experiment has no optimizer steps or checkpoint-based results yet.
+## Interim matched training results
+
+C2-A job `55144314` started on two B200s at execution commit `c41a790ad453c443d29ee56b82a162b19cf5f77b`. The C.2-specific approved ceiling was 1,360,000,000,000 bytes. The launch audit measured 1,125,634,506,752 bytes in use and projected a peak of 1,343,705,137,152 bytes, leaving 16,294,862,848 bytes of project headroom.
+
+| Logged step | Accepted anchors | PRE effective size, after RMSNorm | PRE effective size, before RMSNorm | PRE top 1% firing share, after RMSNorm | PRE top 1% firing share, before RMSNorm |
+|---:|---:|---:|---:|---:|---:|
+| 65 | 532,480 | 1,568 | 2,644 | 19.60% | 12.30% |
+| 129 | 1,056,768 | 2,338 | 1,460 | 19.19% | 32.48% |
+| 193 | 1,581,056 | 101 | 597 | 89.71% | 51.28% |
+| 257 | 2,105,344 | 47 | 575 | 100.00% | 51.31% |
+| 321 | 2,629,632 | 45 | 669 | 99.78% | 48.87% |
+| 385 | 3,153,920 | — | 911 | — | 41.46% |
+| 449 | 3,678,208 | — | 1,100 | — | 36.79% |
+| 500 | 4,096,000 | — | 1,249 | — | 33.63% |
+
+Gate measurements use the training pool at the parameter state before the logged update. The step-500 observation is an extra diagnostic and does not update the health monitor. The recorded ordered-anchor SHA-256 matched on all 321 paired steps. The 32 MID activation and AuxK loss scalars matched exactly on every paired step, and the MID gate diagnostics matched at all six shared observations. There were zero repeated exposures through step 500.
+
+At step 321, the post-RMSNorm arm recorded its third eligible PRE gate failure and saved a recovery checkpoint. The pre-RMSNorm arm passed the same check with a gate-failure streak of zero. It recovered about 14.8 times the entropy-based effective dictionary size at that matched exposure, with 32 positive selections per anchor in both arms. PRE had roughly 6,440 positive candidates per anchor after RMSNorm and 5,990 before RMSNorm, so the severe concentration arose with ample candidates and full average slot use. At step 129 the pre-RMSNorm arm had lower effective size and higher top-1% concentration than the control. The clearest treatment effect is the attenuation of the later severe concentration.
+
+The controlled comparison supports a causal contribution of the PRE capture boundary to early collapse severity for this configuration and matched seed. The intervention jointly changes the encoder input and activation reconstruction target. The geometry probe shows a possible route through changed coordinate geometry. The relative roles of the two learning paths remain unresolved. These measurements concern Gemma and SmolLM2 in C1-A/C2-A. OLMo's earlier MID failure is outside the comparison.
+
+The Workbench trace uses the first 500 complete rows of the C2-A `metrics.jsonl` under `/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c2-rmsnorm/C2-A/job_55144314/` (SHA-256 `18c7b631b179f722790ddba1b23b6c877f07d062bd9a2b987e5f6daceec98e01`). C2-A was still running at this snapshot. Final training health and held-out checkpoint replay remain pending.
