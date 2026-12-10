@@ -111,3 +111,50 @@ Launch commit `b9a672a6942df1a39dbda7a92980042c6d8e77bf`. Raw inputs are `metric
 |---|---|---|---|
 | `C1-A/job_54976577` | `87798db06eb956a20da44b51d03425b68a052ade05644d7edf57d0e0eefe52a2` | `d5330f40d7b8f3690da0929b6799d67c47eac4972835b6abe06ce755a94db73a` | `4bd29d4bff0970f44ef1014fc9b0f66364eadb32d0ef84c6a0ac47b6ce284545` |
 | `C1-B/job_54976578` | `6d126ca61eaaf96886d5b99d8a1331307c2e8af1e73b98ff86f552c0562f4fce` | `41c33324d5c767b1268fd742affc04a57dea1a3ee6a89db904e3a9cda3cf38b2` | `c76214ec5020696330a78f3d49d41e4fce9935be0f6df8ee2db3bdf8cfc2b44e` |
+
+## Training-path audit against the successful three-model 500M run
+
+The reference is the Gemma–SmolLM2–Granite v3.1 run. Its initial segment used `6a677e4d6ccb45442cbdca875bc5652dc4165d2e`. It resumed from step 321 under the calibrated policy at `6b86a28f5d298440f844c9776ed668d3d843ce45`, then finished at step 61,036 under `5ca3b43326d77d4d46fa8605394c5e726f5b48b9`. The final report records 500,006,912 accepted anchors. Its local checkpoint manifest and complete marker both verify as `735cd57374090db7c0145315d01d9f447799a77a37941d66e4bbeafa412b4969`. The configuration extracted from the initial source commit hashes to `f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be`, matching the initial run manifest.
+
+### Matched diagnostics and health-policy replay
+
+At step 321, C1-A still produced about 6,440 positive PRE candidates and averaged 32 nonzero selections per anchor. Its 99.78% top-1% firing share means the same narrow feature set repeatedly won the pool-wide competition. The 500M reference at step 321 also averaged 32, with about 6,003 positive candidates and a 41.82% top-1% PRE share. Z-score normalizes across features within each anchor and leaves feature firing frequency across anchors unconstrained. Earlier experiments without z-score also documented candidate starvation, a different measured signature. The table compares equal training exposure. The historical run used a separate anchor stream.
+
+| Logged training step | 500M effective PRE / MID | C1-A effective PRE / MID | C1-B effective PRE / MID |
+|---:|---:|---:|---:|
+| 65 | 2,478 / 2,462 | 1,568 / 1,518 | 1,311 / 1,364 |
+| 129 | 1,955 / 1,913 | 2,338 / 2,618 | 1,778 / 1,451 |
+| 193 | 775 / 880 | 101 / 1,785 | 1,214 / 1,217 |
+| 321 | 856 / 836 | 45 / 1,275 | 807 / 802 |
+| 513 | 1,810 / 1,562 | — | 958 / 834 |
+| 641 | 1,990 / 1,617 | — | 1,068 / 950 |
+| 1,221 | 2,364 / 2,188 | — | — |
+| 61,036 | 3,297 / 3,419 | — | — |
+
+Replaying the saved diagnostic rows through the same calibrated monitor produces `CONTINUE` at the old 500M step 321 and `CHECKPOINT_AND_PAUSE` at C1-A step 321 and C1-B step 641. In the 500M first segment, the older policy counted the shallow effective-size dip itself. The calibrated rule excludes that alert from the failure streak before 4,202,496 exposures. C1-A breaches the top-share safeguards even during that interval. C1-B passes the top-share safeguards at its stop and spends three eligible diagnostics under the effective-size floor.
+
+### Executed differences
+
+| Item | Three-model 500M | C.1 |
+|---|---|---|
+| Joint encoder | Gemma, SmolLM2, Granite. 26 packed tokens with separators. 517→512 adapter. | Two sources. 17 packed tokens with separator. 515→512 adapter. |
+| Gemma and SmolLM2 layers and revisions | Gemma L9–L16, SmolLM2 L8–L15 | C1-A uses those exact layers and immutable revisions. |
+| Gemma and SmolLM2 encoder input and activation targets | The native input to the attention-side RMSNorm for PRE and the native input to the MLP-side RMSNorm for MID. | Inputs to Q and MLP Gate respectively, after those RMSNorm operations in C1-A. C1-B takes the Q and Gate inputs under OLMo's native normalization order. |
+| O projection target | MID, with 72 PRE and 96 MID targets overall. | PRE, with 64 PRE and 48 MID targets overall. |
+| Training stream | Ordered pinned Pile stream with three-tokenizer exact prefix intersection. | Compiled 90% general / 10% related stream with four-tokenizer exact prefix intersection and projection onto each pair. |
+| Reconstruction runtime | Dense with activation / matrix backward chunks 8 / 28. | Indexed with chunks 1 / 1. FP32 dense AuxK uses indexed support gradients. Deterministic algorithms are enabled. |
+| Initialization and per-source activation/AuxK weight | Seed 0 via the standard constructor. Each source window is weighted by `0.5/24` within each bank. | Seed 0 with an isolated shared-encoder RNG. Shared initial weights match between C.1 arms. Each source window is weighted by `0.5/16`. |
+
+The executed objective and optimizer configuration objects are equal across the historical run and both C.1 arms. They include (C=8192), (K=32), 2,048 anchors per pool, Adam with the same rates, full-dictionary activation FVU, per-anchor L2 target normalization, feature-axis z-score, ReLU, binary detached internal support, continuous activation codes and no layer masking. The encoder and BatchTopK source files are identical at the compared commits. Slurm accounting confirms B200 GPUs in both experiments.
+
+The capture boundary is a direct input and target change. The learned packer receives the captured tensor before ASPD target normalization. The activation decoder target is separately L2-normalized, which removes a scalar norm and retains channelwise transformations from the native RMSNorm. Those two branches both inform the learned gate. In contrast, the registry's O-to-PRE move changes which detached support is consumed by O reconstruction and its internal-loss normalizer. The internal-loss branch has no direct gradient into the encoder, so the O-bank assignment alone lacks a direct gate-learning path under this implementation.
+
+All three fresh trajectories first record nonzero AuxK at step 80. The differences in gate usage at step 65 already precede AuxK. The FP32 repair was validated against the indexed AuxK reference in the C.1 canaries. The historical dense AuxK runs within BF16 autocast and uses a different path, so the measured canary does not establish equivalence to the historical full optimizer trajectory. C1-A's PRE AuxK loss rises after the first severe concentration observation, while the PRE gate remains concentrated.
+
+### Interpretation and audit checks
+
+The strongest direct training differences are the data fed into the gate and the change from three source contributions to two in the joint encoder. The data order, RNG path and reconstruction kernels also differ. These changes are bundled in the recorded runs, so the trace identifies the form of concentration in C1-A while the initiating change remains unresolved. A historical two-model Gemma–SmolLM2 z-score run using the old capture and dense execution reached step 1,221 with effective PRE/MID sizes of 2,130/1,808. Severe concentration therefore depends on more than using Gemma and SmolLM2 without Granite. The earlier Experiment C OLMo run had MID effective size 220 at step 641 on its training pools compared with 950 in C1-B at the same step on its own pools. That within-pair contrast also varies several training factors.
+
+The offline audit compared the executed YAML and run manifests, confirmed complete checkpoint provenance and inspected native capture placements plus gradient routing. It replayed the calibrated monitoring policy over the historical and C.1 JSONL rows. Ten CPU regression tests passed across C.1, indexed/dense projection parity and the AuxK loss/gradient checks. The kernel tests establish their tested local parity scope. The audit ran without optimizer updates or training submissions.
+
+Historical training logs and manifests are retained under `/blue/thai/vinhnguyen1/aspd_v3/main500m_preparation_v1/runs/`. The run without a suffix supplies steps 1–321, `resume_step321_healthfix_6b86a28` supplies steps 322–1,221, and `resume_step16000_authfix_5ca3b43` supplies the final row. The separate successful two-source run is documented in the [historical root-cause report](../../aspd_v3_gate_collapse_root_cause_report.md).
