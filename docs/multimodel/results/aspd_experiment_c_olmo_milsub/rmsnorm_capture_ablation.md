@@ -1,0 +1,47 @@
+# Experiment C.2 — RMSNorm capture boundary
+
+The experiment tests whether the PRE capture after native RMSNorm contributed to C1-A's rapid concentration. The [training-path audit](matched_source_training.md#training-path-audit-against-the-successful-three-model-500m-run) located that concentration between steps 129 and 193. The comparison uses one matched initialization and the exact C1-A anchor schedule.
+
+## Intervention
+
+For model \(n\), layer \(\ell\), and native token \(t\), let \(h_{\ell,\mathrm{PRE},t}^{(n)}\) denote the input to `input_layernorm` and let \(\bar h_{\ell,\mathrm{PRE},t}^{(n)}=\operatorname{RMSNorm}_{\ell}^{(n)}(h_{\ell,\mathrm{PRE},t}^{(n)})\). The C2-A PRE packer concatenates the selected \(h^{(n)}\) tensors. C2-B concatenates the matching \(\bar h^{(n)}\) tensors at the Q projection inputs. Each arm's activation reconstruction target uses its corresponding tensor with the original per-anchor L2 normalization. This changes both the PRE encoder input and the PRE activation target.
+
+| Item | C2-A | C2-B |
+|---|---|---|
+| PRE boundary | `input_layernorm` input | `self_attn.q_proj` input |
+| Source | Fresh start from the C1-A initialization policy | Recorded C1-A, Slurm 54976577 |
+| MID boundary | `mlp.gate_proj` input | Same |
+| O physical target bank | PRE | Same |
+| Frozen source layers | Gemma L9–L16 and SmolLM2 L8–L15 | Same |
+| Trainer | Indexed reconstruction, chunks 1/1, FP32 AuxK with indexed score gradients | Same |
+| Data | C1-A certificate, 4,884 pools and exact cumulative 90/10 schedule | Same |
+| Budget | 1,221 steps and 10,002,432 accepted anchors if health checks pass | 321 measured steps before PRE pause |
+
+The checked-in configuration pins C1-A's config, metrics, run manifest and review. Startup compares both full initial owner-state hashes, including local/shared encoders, activation decoders, rank-one factors and gate buffers. It also compares the shared-encoder digest, deterministic runtime, and Torch/CUDA versions. The same seed and initialization path are used. The historical run retained initial tensor hashes. The trainer verifies each of its 321 per-step ordered-anchor digests against C1-A and verifies every four-tokenizer pool against the original certificate.
+
+The preflight records native RMSNorm inputs and outputs during the same forward pass. It then checks the alternate ASPD capture against these tensors and compares the exact MID, native matrix input and native matrix output tensors. Geometry summaries use 512 evenly spaced anchor ordinals from the first certified training pool. They include FP64 centered effective and stable rank, cross-document cosine, activation norm quantiles, coordinate outliers, channel RMS ratios and L2-target cosine and spectra.
+
+## Measurement schedule
+
+Baseline health observations retain the C1-A cadence. Extra logged optimizer steps 145, 161, 177, 209, 225, 241, 500 and 705 collect diagnostics without advancing the health streak. Scheduled steps are measured if reached. Encoder-only probe snapshots seal the local encoder, shared encoder/readout and gate-state buffers at steps 129, 193, 321 and 500, and at the stopping checkpoint. Complete recovery checkpoints follow the original verified rolling policy. The initial readout tensors are retained separately for drift measurements.
+
+Fixed held-out replay uses two general and two related validation pools. Each pool has 2,048 exactly aligned anchors across the four pinned tokenizers. The existing validation sampler excludes the protected Open-ended Discovery confirmation documents. Both arms receive the same native token inputs. The loaded complete checkpoints supply per-window activation FVU, internal matrix FVU and AuxK loss and score-gradient coverage. The gradient measurement is at fixed support and frozen decoder state with respect to the normalized logits. Encoder snapshots supply comparable gate and representation probes without requiring Adam state or earlier factor tensors. The historical C1-A trajectory retained only the endpoint replay checkpoint. Held-out FVU at endpoints may therefore differ in exposure. Activation FVU uses each arm's own target geometry.
+
+## Storage admission
+
+The current audit across the four project roots measured 1,125,550,202,880 bytes. The conservative C.2 peak is 1,343,620,833,280 bytes, including live ledger, two recovery slots during replacement, held-out outputs, reserves and up to five sealed encoder probes. C.1's storage approval was scoped to that experiment. The C.2 trainer checks the authorized ceiling at startup and checks live headroom before checkpoint writes. The preserved checkpoints remain available for replay and recovery.
+
+## Reproduction
+
+Run the scripts from the clean C.2 worktree. Training needs the native-boundary receipt and a C.2-specific storage ceiling.
+
+```bash
+sbatch --parsable slurm/multimodel/aspd_v31_experiment_c2_preflight.sbatch \
+  "$commit" "$c1_alignment"
+sbatch --parsable slurm/multimodel/aspd_v31_experiment_c2_training.sbatch \
+  "$commit" "$c1_alignment" "$c1_auxk_receipt" "$boundary_preflight" "$approved_storage_ceiling"
+sbatch --parsable slurm/multimodel/aspd_v31_experiment_c2_evaluation.sbatch \
+  "$commit" "$c2_terminal_report" "$c1_alignment"
+```
+
+The Workbench reads `rmsnorm_capture_workbench.json`. The exporter validates paired ordered anchor digests and uses measured rows. Missing observations remain explicit. The original C1-A stop, checkpoint and artifact checksums are recorded in the [matched source report](matched_source_training.md#recovery-and-provenance).

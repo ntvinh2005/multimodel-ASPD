@@ -373,6 +373,8 @@ class ArmStream:
 class MatchedTrainingBridge(TrainingBridge):
     """Use the Experiment C checkpoint and monitoring path without reusing its authorization."""
 
+    source_spec = MatchedSources
+
     def __init__(self, path, args, git_sha):
         if (
             args.mode != "pilot"
@@ -389,7 +391,7 @@ class MatchedTrainingBridge(TrainingBridge):
             raise PermissionError(
                 "C.1 needs explicit fresh matched-arm execution at exactly 1,221 steps"
             )
-        self.matched = spec = MatchedSources(path)
+        self.matched = spec = self.source_spec(path)
         self.arm = args.experiment_c1_arm
         self.order = ARMS[self.arm]
         self.alignment = EvidenceRef.model_validate(

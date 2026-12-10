@@ -7,3 +7,30 @@
 .exp-c select, .exp-c option, .exp-c a { color: #000; background: #fff; }
 .exp-c select { margin-left: .4rem; padding: .2rem; }
 .exp-c code { font-size: .8rem; }
+
+.exp-c2 {
+  color-scheme: light;
+  color: #000;
+  background: #fff;
+}
+
+.exp-c2 select {
+  color: #000;
+  background: #fff;
+}
+
+.exp-c2 figure {
+  margin: 12px 0;
+  max-width: 720px;
+}
+
+.exp-c2 svg {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: #000;
+}
+
+.exp-c2 svg text {
+  fill: #000;
+}

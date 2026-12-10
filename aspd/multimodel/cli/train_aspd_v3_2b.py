@@ -298,6 +298,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--experiment-c1-alignment", nargs=2, metavar=("PATH", "SHA256"))
     parser.add_argument("--experiment-c1-auxk-receipt", nargs=2, metavar=("PATH", "SHA256"))
     parser.add_argument("--experiment-c1-storage-ceiling", type=int)
+    parser.add_argument("--experiment-c2-preflight", nargs=2, metavar=("PATH", "SHA256"))
     return parser.parse_args()
 
 
@@ -1261,13 +1262,20 @@ def main() -> None:
     layer_masking = _authorize_layer_masking(args, git_sha)
     from aspd.multimodel.v3.experiment_c import FAMILY as EXPERIMENT_C_FAMILY
     from aspd.multimodel.v3.experiment_c1 import FAMILY as EXPERIMENT_C1_FAMILY
+    from aspd.multimodel.v3.experiment_c2 import FAMILY as EXPERIMENT_C2_FAMILY
 
     experiment_c = None
     config_identity = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    capture_ablation = (
+        isinstance(config_identity, dict)
+        and config_identity.get("experiment_family") == EXPERIMENT_C2_FAMILY
+    )
     matched_sources = (
         isinstance(config_identity, dict)
-        and config_identity.get("experiment_family") == EXPERIMENT_C1_FAMILY
+        and config_identity.get("experiment_family") in (EXPERIMENT_C1_FAMILY, EXPERIMENT_C2_FAMILY)
     )
+    if args.experiment_c2_preflight is not None and not capture_ablation:
+        raise PermissionError("C.2 preflight evidence requires its dedicated configuration")
     if not matched_sources and any((
         args.experiment_c1_arm, args.experiment_c1_alignment, args.experiment_c1_auxk_receipt,
         args.experiment_c1_storage_ceiling is not None,
@@ -1275,13 +1283,23 @@ def main() -> None:
         raise PermissionError("Experiment C.1 arguments require its dedicated configuration")
     if (
         isinstance(config_identity, dict)
-        and config_identity.get("experiment_family") in (EXPERIMENT_C_FAMILY, EXPERIMENT_C1_FAMILY)
+        and (config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY or matched_sources)
     ):
         from aspd.multimodel.v3.experiment_c_training import TrainingBridge
 
         if layer_masking is not None or args.continuation_authorization is not None:
             raise PermissionError("historical authorization paths cannot admit Experiment C")
-        if matched_sources:
+        if capture_ablation:
+            from aspd.multimodel.v3.experiment_c2 import (
+                EXTRA_DIAGNOSTIC_STEPS,
+                PROBE_STEPS,
+                CaptureBoundaryBridge,
+                save_initial_readouts,
+                save_probe,
+            )
+
+            experiment_c = CaptureBoundaryBridge(args.config, args, git_sha)
+        elif matched_sources:
             from aspd.multimodel.v3.experiment_c1 import MatchedTrainingBridge
 
             experiment_c = MatchedTrainingBridge(args.config, args, git_sha)
@@ -1790,6 +1808,11 @@ def main() -> None:
     }
     initial_common_states = [None] * world
     dist.all_gather_object(initial_common_states, initial_common_state)
+    if capture_ablation:
+        experiment_c.verify_initialization(
+            initial_common_states, matched_shared_initial_sha256, runtime_payload
+        )
+        save_initial_readouts(model, args.run_dir, rank)
     qwen_smol_group = None
     if controlled is not None:
         # All ranks must construct groups in the same order, including Gemma rank 1.
@@ -2239,6 +2262,10 @@ def main() -> None:
             diagnostic_parameter_step = (
                 completed_steps if collect_step_diagnostics else None
             )
+        observe_gate_health = collect_step_diagnostics
+        if capture_ablation and completed_steps + 1 in EXTRA_DIAGNOSTIC_STEPS:
+            collect_step_diagnostics = True
+            diagnostic_parameter_step = completed_steps
         for pool_index in range(config.architecture.pools_per_step):
             with _timed(args.profile_stages, stage, "data_alignment_and_broadcast"):
                 payload = None
@@ -2332,6 +2359,8 @@ def main() -> None:
             pool_losses.append(losses)
             del capture, pool
 
+        if capture_ablation:
+            experiment_c.verify_order(completed_steps + 1, step_anchor_ids)
         with _timed(args.profile_stages, stage, "gradient_sync_validation_normalization"):
             if args.strategy == "model_owned":
                 if controlled is None:
@@ -2486,7 +2515,9 @@ def main() -> None:
                 }
             if mask_diagnostics is not None:
                 metrics_row["layer_masking_by_rank"] = mask_diagnostics
-            if getattr(config, "monitoring", None) is not None and collect_step_diagnostics:
+            if capture_ablation:
+                metrics_row["diagnostic_only"] = collect_step_diagnostics and not observe_gate_health
+            if getattr(config, "monitoring", None) is not None and observe_gate_health:
                 if health_monitor is None:
                     raise RuntimeError(
                         "ASPD v3.1 diagnostic step has no stateful health monitor"
@@ -2926,6 +2957,13 @@ def main() -> None:
                         ),
                     },
                 )
+        if capture_ablation and (completed_steps in PROBE_STEPS or checkpoint_boundary_required):
+            reserve = _broadcast_object(
+                experiment_c.storage_ready(experiment_c.matched.probe_bytes()) if rank == 0 else None
+            )
+            if not reserve["ready"]:
+                raise RuntimeError(f"C.2 encoder probe lacks storage admission: {reserve}")
+            save_probe(model, args.run_dir, completed_steps, rank, config.fingerprint())
         if exact_resume_parity_enabled and completed_steps == args.max_steps:
             local_digest = _exact_training_state_digest(model, optimizer, scheduler)
             gathered_digests = [None] * world
@@ -3234,6 +3272,14 @@ def main() -> None:
                 "shared_encoder_initial_sha256": matched_shared_initial_sha256,
                 "output_projection_bank": "pre",
                 "initial_storage": initial_storage,
+            }
+        if capture_ablation:
+            report["experiment_c2"] = {
+                "arm": "C2-A",
+                "pre_capture": "input_layernorm",
+                "reference_job": experiment_c.matched.reference_manifest["slurm_job_id"],
+                "initialization_and_runtime_match": "PASS",
+                "paired_reference_steps": min(completed_steps, len(experiment_c.matched.reference_rows)),
             }
         if layer_masking is not None:
             report["stochastic_layer_masking"] = masking_metadata

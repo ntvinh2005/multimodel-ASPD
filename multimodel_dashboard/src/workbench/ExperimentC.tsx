@@ -2,6 +2,7 @@ import { useState } from "react";
 import release from "../../../docs/multimodel/results/aspd_experiment_c_olmo_milsub/workbench.json";
 import sourcePolicy from "../../../docs/multimodel/results/aspd_experiment_c_olmo_milsub/source_order_pilot_workbench.json";
 import ExperimentCSourceRepresentations from "./ExperimentCSourceRepresentations";
+import ExperimentC2 from "./ExperimentC2";
 import "./experimentC.css";
 
 type Measurement = { family_mean: number; interval: number[] | null };
@@ -47,6 +48,7 @@ export default function ExperimentC() {
     <p>{selected ? `Layers L${selected[0]}–L${selected.at(-1)} independently confirmed.`
       : "Source checkpoints verified. Production layer selection is pending."} {sourcePolicy.summary}</p>
     <ExperimentCSourceRepresentations />
+    <ExperimentC2 />
     <section>
       <h3>Related-source pilot</h3>
       <table><thead><tr><th>Stage</th><th>Slurm job</th><th>Unique anchors</th><th>Outcome</th></tr></thead>
