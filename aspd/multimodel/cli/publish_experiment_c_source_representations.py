@@ -7,7 +7,6 @@ import csv
 import gzip
 import hashlib
 import json
-import shutil
 from pathlib import Path
 from statistics import fmean
 
@@ -164,7 +163,8 @@ def publish(root, dest, dashboard):
     source = read(source_path)
     dest.mkdir(parents=True, exist_ok=False)
     plots(source, dest)
-    shutil.copyfile(root / "analysis" / "diversity.csv", dest / "diversity.csv")
+    table_bytes = (root / "analysis" / "diversity.csv").read_bytes().replace(b"\r\n", b"\n")
+    (dest / "diversity.csv").write_bytes(table_bytes)
     write_gzip(dest / "native-spectra-and-metrics.json.gz", source["diversity"])
     write(dest / "cka.json", source["similarity"])
     write(dest / "precision.json", read(root / "canary.json"))
