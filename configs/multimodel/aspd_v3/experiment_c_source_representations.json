@@ -1,0 +1,42 @@
+{
+  "schema": "experiment-c-source-representations-v1",
+  "dataset": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-related-order-artifacts/v1/interleaved/qualification/dataset.json",
+    "sha256": "42c8f4b7d78fc34ba10942e94e310558681766e264c6ba9e887751d9ef09bf48"
+  },
+  "snapshots": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence",
+  "config_b": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-related-order-artifacts/v1/interleaved/config.yaml",
+    "sha256": "babdd5024ca98d33783f71043e031cc54bc73e78e4b1f1cf967221f69af46b67"
+  },
+  "excluded_document_manifests": [],
+  "sealed_cohort_policy": "C and Pair A shared validation buckets only. Exclude every open-ended research confirmation routing bucket via the frozen membership function without reading the sealed file.",
+  "checkpoints": {
+    "B_step500": {
+      "pair": "B",
+      "step": 500,
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/training/job_54780500/checkpoints/step-000000500",
+      "sha256": "845a27408239d9d4f397e070bef9e06b157e1e6ef8f6d9be6eafdc68d913b5bc"
+    },
+    "B_step705": {
+      "pair": "B",
+      "step": 705,
+      "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/training/job_54787295/checkpoints/step-000000705",
+      "sha256": "cd4ed2e37ffdf8fe7fe3021e7e8d0f16efa9c210a2a66115d2a53329b7eb5f06"
+    },
+    "A_step1221": {
+      "pair": "A",
+      "step": 1221,
+      "path": "/orange/thai/vinhnguyen1/aspd_v3/gemma_smol_gate_collapse_recovery_v1/per_anchor_zscore/pilot/runs/job_50280055_1/checkpoints/step-000001221",
+      "sha256": "c18e93a7f86771164acdedc47390eed11560bf492ce5d7201190d63edc5a45f1",
+      "archive": {
+        "repo": "VinhNguyen21112005/multimodel-ASPD",
+        "revision": "a3c39428356e6a4e0e39ab6e3899e8716ff05abc",
+        "root": "historical/gemma-smol-gate-collapse-recovery/per-anchor-zscore/step-000001221",
+        "release_manifest_sha256": "0ce03c6ea8ab4c1c9d7a0a184566a8fec478f38dd284022cc4e7f2a1b6b3c613",
+        "cache": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-representation-a-step1221"
+      }
+    }
+  },
+  "analysis_rule": "Descriptive primary contrasts use equal layer and model weights and report both domains. H1 uses available-dimension-normalized effective rank, plus a MID-minus-PRE interaction and raw versus L2 target comparison. Treat a 20% relative difference as practically notable when it agrees across domains and paired document intervals support direction. For H2, report the paired same-selected-layer-position CKA contrast with 0.10 as a practical difference and the matched-minus-shuffled result. A similarity association alone cannot identify its effect on training."
+}
