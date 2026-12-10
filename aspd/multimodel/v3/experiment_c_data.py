@@ -26,13 +26,13 @@ class MixedAnchorStream:
     prompt fingerprints. The training exposure ledger checks accepted anchor IDs.
     """
 
-    def __init__(self, general, related):
+    def __init__(self, general, related, *, alignment_order=ORDER):
         for stream in (general, related):
-            if stream.model_order != ORDER or stream.sequence_length != 512:
-                raise ValueError("domain streams must share the pinned OLMo alignment contract")
+            if stream.model_order != alignment_order or stream.sequence_length != 512:
+                raise ValueError("domain streams must share the pinned alignment contract")
         self.general = general
         self.related = related
-        self.model_order = ORDER
+        self.model_order = alignment_order
         self.sequence_length = 512
         self.pool_index = 0
 
@@ -46,7 +46,7 @@ class MixedAnchorStream:
             raise ValueError("cross-domain duplicate document")
         offset = len(general.document_ids)
         inputs = {}
-        for key in ORDER:
+        for key in self.model_order:
             one, two = general.models[key], related.models[key]
             inputs[key] = replace(
                 one,
@@ -66,7 +66,7 @@ class MixedAnchorStream:
                 for d in p.source_observations
             ),
         )
-        pool.validate(expected_anchors=2048, sequence_length=512, model_order=ORDER)
+        pool.validate(expected_anchors=2048, sequence_length=512, model_order=self.model_order)
         self.pool_index += 1
         return pool
 

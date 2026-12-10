@@ -282,6 +282,7 @@ def manifest_mixed_stream(
     *,
     prefix_dataset=None,
     target_split="train",
+    alignment_order=ORDER,
 ):
     """Consume the exact, screened ordered corpus that supplied the capacity evidence."""
     refs = {"general": general_ref, "related": related_ref}
@@ -305,7 +306,7 @@ def manifest_mixed_stream(
             data["split_seed"],
         ),
         "sequence_length": data["sequence_length"],
-        "model_order": ORDER,
+        "model_order": alignment_order,
         "canonical_text_policy": data["canonical_text_policy"],
         "target_split": target_split,
     }
@@ -323,7 +324,7 @@ def manifest_mixed_stream(
         dedup_path=run_dir / "stream_dedup_related.sqlite",
         **common,
     )
-    return MixedAnchorStream(general, related)
+    return MixedAnchorStream(general, related, alignment_order=alignment_order)
 
 
 def finalize_model_only(owner, checkpoint, output_root, *, step, source_keys=ORDER):

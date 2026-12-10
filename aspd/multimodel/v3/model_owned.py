@@ -9,6 +9,7 @@ N model-specific activation-objective gradients.
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping, Sequence
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any
 
@@ -202,6 +203,7 @@ class ModelOwnedMain2B(nn.Module):
         dtype: torch.dtype = torch.float32,
         sparse_backend: str = "indexed",
         dense_auxk: bool = False,
+        shared_seed: int | None = None,
     ):
         super().__init__()
         model_order = tuple(getattr(config.architecture, "model_order", tuple(registry)))
@@ -239,12 +241,20 @@ class ModelOwnedMain2B(nn.Module):
                 for site in SITE_ORDER
             }
         )
-        self.shared_encoders = nn.ModuleDict(
-            {
-                site: SharedSiteEncoder(config, model_order=model_order, device=device, dtype=dtype)
-                for site in SITE_ORDER
-            }
-        )
+        encoder_device = torch.device(device) if device is not None else torch.device("cpu")
+        cuda_devices = [encoder_device] if encoder_device.type == "cuda" else []
+        with torch.random.fork_rng(devices=cuda_devices) if shared_seed is not None else nullcontext():
+            if shared_seed is not None:
+                torch.random.default_generator.manual_seed(shared_seed)
+                if cuda_devices:
+                    with torch.cuda.device(encoder_device):
+                        torch.cuda.manual_seed(shared_seed)
+            self.shared_encoders = nn.ModuleDict(
+                {
+                    site: SharedSiteEncoder(config, model_order=model_order, device=device, dtype=dtype)
+                    for site in SITE_ORDER
+                }
+            )
         self.gates = nn.ModuleDict(
             {
                 site: V3BatchTopK(

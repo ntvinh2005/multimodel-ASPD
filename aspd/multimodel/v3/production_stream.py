@@ -241,12 +241,16 @@ class PileAlignedAnchorStream:
             2: "identity_exact_two_way_prefix",
             3: "identity_exact_three_way_prefix",
         }.get(len(self.model_order))
-        if legacy_policy is None:
+        exact_policy = "exact_fast_tokenizer_offsets_and_exact_prefix_roundtrip_v2"
+        if legacy_policy is None and not (
+            self.model_order == ("gemma", "smol", "reference", "milsub")
+            and canonical_text_policy == exact_policy
+        ):
             raise ValueError("production stream has no approved alignment policy for model count")
         canonical_policy = canonical_text_policy or legacy_policy
         if canonical_policy not in {
             legacy_policy,
-            "exact_fast_tokenizer_offsets_and_exact_prefix_roundtrip_v2",
+            exact_policy,
         }:
             raise ValueError(
                 "production stream alignment policy is not the implemented exact-prefix contract"

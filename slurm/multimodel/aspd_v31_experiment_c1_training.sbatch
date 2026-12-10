@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=aspd-c1-train
+#SBATCH --partition=hpg-b200
+#SBATCH --gres=gpu:b200:2
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96G
+#SBATCH --time=16:00:00
+#SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c1-train-%j.out
+set -euo pipefail
+
+test "$#" -eq 5
+arm="$1"
+reviewed_sha="$2"
+alignment="$(realpath -e "$3")"
+auxk_receipt="$(realpath -e "$4")"
+storage_ceiling="$5"
+[[ "${arm}" == C1-A || "${arm}" == C1-B ]]
+[[ "${storage_ceiling}" =~ ^[1-9][0-9]*$ ]]
+cd "${SLURM_SUBMIT_DIR:?Submit from the Experiment C.1 worktree}"
+test "$(git rev-parse HEAD)" = "${reviewed_sha}"
+test -z "$(git status --porcelain)"
+root=/blue/thai/share/multimodel-ASPD
+module load conda
+source "${root}/env.sh"
+export PYTHONPATH="$PWD" OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+alignment_sha="$(sha256sum "${alignment}" | cut -d ' ' -f 1)"
+auxk_sha="$(sha256sum "${auxk_receipt}" | cut -d ' ' -f 1)"
+exec "${root}/repo/.venv/bin/torchrun" --standalone --nproc-per-node=2 \
+    -m aspd.multimodel.cli.train_aspd_v3_2b \
+    --mode pilot --strategy model_owned --max-steps 1221 \
+    --config configs/multimodel/aspd_v3/experiment_c1_matched_sources.yaml \
+    --run-dir "${root}/work/out/multimodel/aspd_v3/experiment-c1-matched/${arm}/job_${SLURM_JOB_ID}" \
+    --experiment-c1-arm "${arm}" --experiment-c1-alignment "${alignment}" "${alignment_sha}" \
+    --experiment-c1-auxk-receipt "${auxk_receipt}" "${auxk_sha}" \
+    --experiment-c1-storage-ceiling "${storage_ceiling}"

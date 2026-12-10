@@ -294,6 +294,10 @@ def _parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--experiment-c-authorization", type=Path)
     parser.add_argument("--experiment-c-evidence", type=Path)
+    parser.add_argument("--experiment-c1-arm", choices=("C1-A", "C1-B"))
+    parser.add_argument("--experiment-c1-alignment", nargs=2, metavar=("PATH", "SHA256"))
+    parser.add_argument("--experiment-c1-auxk-receipt", nargs=2, metavar=("PATH", "SHA256"))
+    parser.add_argument("--experiment-c1-storage-ceiling", type=int)
     return parser.parse_args()
 
 
@@ -1256,18 +1260,33 @@ def main() -> None:
     git_sha = _require_clean_worktree()
     layer_masking = _authorize_layer_masking(args, git_sha)
     from aspd.multimodel.v3.experiment_c import FAMILY as EXPERIMENT_C_FAMILY
+    from aspd.multimodel.v3.experiment_c1 import FAMILY as EXPERIMENT_C1_FAMILY
 
     experiment_c = None
     config_identity = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    matched_sources = (
+        isinstance(config_identity, dict)
+        and config_identity.get("experiment_family") == EXPERIMENT_C1_FAMILY
+    )
+    if not matched_sources and any((
+        args.experiment_c1_arm, args.experiment_c1_alignment, args.experiment_c1_auxk_receipt,
+        args.experiment_c1_storage_ceiling is not None,
+    )):
+        raise PermissionError("Experiment C.1 arguments require its dedicated configuration")
     if (
         isinstance(config_identity, dict)
-        and config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY
+        and config_identity.get("experiment_family") in (EXPERIMENT_C_FAMILY, EXPERIMENT_C1_FAMILY)
     ):
         from aspd.multimodel.v3.experiment_c_training import TrainingBridge
 
         if layer_masking is not None or args.continuation_authorization is not None:
             raise PermissionError("historical authorization paths cannot admit Experiment C")
-        experiment_c = TrainingBridge(args.config, args, git_sha)
+        if matched_sources:
+            from aspd.multimodel.v3.experiment_c1 import MatchedTrainingBridge
+
+            experiment_c = MatchedTrainingBridge(args.config, args, git_sha)
+        else:
+            experiment_c = TrainingBridge(args.config, args, git_sha)
         config = experiment_c.config
         os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
         torch.use_deterministic_algorithms(True)
@@ -1680,6 +1699,8 @@ def main() -> None:
     local_source_smoke = _real_source_correctness_smoke(
         local_key, tokenizer, loaded, registry, device
     )
+    if matched_sources:
+        local_source_smoke["weight_sha256"] = loaded.weight_sha256
     initial_source_state_sha256 = _module_state_digest(loaded.forward_model)
     source_smokes = [None] * world
     dist.all_gather_object(source_smokes, local_source_smoke)
@@ -1695,8 +1716,12 @@ def main() -> None:
             dtype=torch.float32,
             sparse_backend=sparse_backend,
             dense_auxk=bool(experiment_c is not None and experiment_c.auxk_canary_sha256),
+            shared_seed=config.optimization.seed if matched_sources else None,
         )
         model.synchronize_shared_state_()
+        matched_shared_initial_sha256 = (
+            _common_state_sha256(model.shared_encoders) if matched_sources else None
+        )
         checkpoint_manager: Any = ModelOwnedCheckpoint(
             args.run_dir / "checkpoints",
             keep_complete=config.runtime.keep_complete_checkpoints,
@@ -3201,6 +3226,14 @@ def main() -> None:
                 report["experiment_c_auxk_canary_sha256"] = experiment_c.auxk_canary_sha256
             report["experiment_c_final_accounting"] = {
                 key: rows[-1][key] for key in ("accepted_exposures", "unique_anchors", "repeated_exposures")
+            }
+        if matched_sources:
+            report["experiment_c1"] = {
+                "arm": experiment_c.arm,
+                "ordered_four_model_pools_sha256": experiment_c.alignment["ordered_pools_sha256"],
+                "shared_encoder_initial_sha256": matched_shared_initial_sha256,
+                "output_projection_bank": "pre",
+                "initial_storage": initial_storage,
             }
         if layer_masking is not None:
             report["stochastic_layer_masking"] = masking_metadata

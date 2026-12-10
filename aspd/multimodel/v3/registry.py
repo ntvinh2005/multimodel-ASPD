@@ -69,6 +69,7 @@ class ModelFamilyLayout:
     fused_qkv: bool
     fused_gate_up: bool
     supported_precision: tuple[str, ...] = ("bfloat16", "float32")
+    output_projection_pre: bool = False
 
     def _layer_paths(self, suffix: str, layer: int) -> tuple[str, ...]:
         return tuple(f"{prefix}.{layer}.{suffix}" for prefix in self.layer_prefixes)
@@ -83,6 +84,7 @@ class ModelFamilyLayout:
 
     def targets(self) -> tuple[LogicalMatrixTarget, ...]:
         targets: list[LogicalMatrixTarget] = []
+        output_in_pre = self.family == "olmo2" or self.output_projection_pre
         for layer in self.layers:
             residual_pre = self.grounding_paths("residual_pre", layer)
             residual_mid = self.grounding_paths("residual_mid", layer)
@@ -135,8 +137,8 @@ class ModelFamilyLayout:
                     self.family,
                     layer,
                     "o",
-                    "residual_pre" if self.family == "olmo2" else "residual_mid",
-                    residual_pre if self.family == "olmo2" else residual_mid,
+                    "residual_pre" if output_in_pre else "residual_mid",
+                    residual_pre if output_in_pre else residual_mid,
                     self._layer_paths("self_attn.o_proj", layer),
                     None,
                     self.q_out,

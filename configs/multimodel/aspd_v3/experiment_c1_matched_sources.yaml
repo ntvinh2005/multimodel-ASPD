@@ -1,0 +1,20 @@
+schema_version: 1
+experiment_family: aspd_v31_experiment_c1_matched_sources
+base_config_sha256: 3f20040aa8e12739c1071271d8178b810182e371d682e0458194363f0fe68ac1
+control_source_config_sha256: 6a0ea531b7e27a562d62d2385649cc6b2d723d730a748ee73cf2db81ba463d97
+dataset:
+  path: /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-related-order-artifacts/v1/interleaved/qualification/dataset.json
+  sha256: 42c8f4b7d78fc34ba10942e94e310558681766e264c6ba9e887751d9ef09bf48
+olmo_snapshots: /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence
+arm_models:
+  C1-A: [gemma, smol]
+  C1-B: [reference, milsub]
+capture:
+  pre: self_attn.q_proj
+  mid: mlp.gate_proj
+  output_projection_bank: pre
+training:
+  steps: 1221
+  accepted_anchors: 10002432
+  start: fresh
+  auxk_backend: dense_fp32_indexed_gradient_support
