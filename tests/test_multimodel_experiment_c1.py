@@ -15,6 +15,7 @@ from aspd.multimodel.v3.experiment_c1 import (
     ArmStream,
     MatchedTrainingBridge,
     match_pool_digest,
+    tokenizer_identities,
     validate_auxk_receipt,
 )
 from aspd.multimodel.v3.experiment_c_data import MixedAnchorStream, related_count
@@ -22,6 +23,30 @@ from aspd.multimodel.v3.model_owned import ModelOwnedMain2B
 from aspd.multimodel.v3.production_stream import PileAlignedAnchorStream
 from tests.test_multimodel_v3_2b import _tiny_registry, _TinyConfig
 from tests.test_multimodel_v3_production import _StatefulRows
+
+
+def test_tokenizer_fingerprint_uses_the_certified_truncation_state():
+    from tokenizers import Tokenizer
+    from tokenizers.models import WordLevel
+    from tokenizers.pre_tokenizers import Whitespace
+    from transformers import PreTrainedTokenizerFast
+
+    def fresh_tokenizer():
+        backend = Tokenizer(WordLevel({"[UNK]": 0, "ASPD": 1}, unk_token="[UNK]"))
+        backend.pre_tokenizer = Whitespace()
+        return PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="[UNK]")
+
+    fresh = {key: fresh_tokenizer() for key in ORDER}
+    previously_used = {key: fresh_tokenizer() for key in ORDER}
+    for tokenizer in previously_used.values():
+        tokenizer("ASPD", truncation=True, max_length=16)
+    spec = SimpleNamespace(
+        base=SimpleNamespace(data={"sequence_length": 512}),
+        layout_by_model={key: SimpleNamespace(tokenizer_revision="test") for key in ORDER},
+    )
+    assert tokenizer_identities(spec, fresh) == tokenizer_identities(spec, previously_used)
+    fresh[ORDER[0]].add_tokens(["changed"])
+    assert tokenizer_identities(spec, fresh) != tokenizer_identities(spec, previously_used)
 
 
 class SpanTokenizer:

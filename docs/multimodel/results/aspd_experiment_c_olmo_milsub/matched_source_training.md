@@ -53,3 +53,13 @@ sbatch --parsable --dependency="afterany:$job_a" \
 ```
 
 Training measurements and scheduler IDs will be recorded after admission and execution.
+
+## Admission measurements and first launch
+
+The full shared-corpus qualification completed in Slurm job 54971960 with 4,884 pools, 9,002,189 general anchors and 1,000,243 related anchors. The alignment file SHA-256 is `9c60bb1497cb784d030da7a887054306cd64c901203e46e862801a8d32f9ebbb`. The ordered pool digests hash to `2b64f6768fd60c55aab1bb7089fd056c9a25963e84f69f80ff058e4142b3bc26`.
+
+The B200 AuxK canary completed in Slurm job 54971977. The maximum relative L2 error across the measured gradients was 8.3512e-7, below the prespecified 1e-5 tolerance. The receipt SHA-256 is `50de8fd66d7de32026cd6edcb39255e25459127b6a5687be169df10b6e98b1e4`.
+
+The researcher approved a 1,260,000,000,000-byte ceiling scoped to C.1. The refreshed audit measured 951,484,293,120 bytes in use and projected a peak of 1,248,418,373,632 bytes for the two arms in sequence.
+
+The first launches, 54975764 and 54975766, stopped before optimization. Fast tokenizer serialization included transient truncation state from the alignment call, so freshly loaded tokenizers failed the fingerprint check. On replay, all four original fingerprints matched after the first certified pool and that pool's SHA-256 matched the certificate. The startup check now applies the same alignment settings before fingerprinting. The retry verifies the exact two pinned prior receipts and each certified pool. The regression suite passed 55 tests, and both arm configurations verified the first four certified pools with freshly loaded tokenizers.

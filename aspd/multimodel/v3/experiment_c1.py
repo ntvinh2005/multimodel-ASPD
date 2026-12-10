@@ -13,6 +13,7 @@ from types import SimpleNamespace
 import yaml
 from huggingface_hub import try_to_load_from_cache
 
+from aspd.multimodel.v3.alignment import align_canonical_text
 from aspd.multimodel.v3.experiment_c import ExperimentC, digest, sha256
 from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_c_data import related_count
@@ -29,6 +30,13 @@ from aspd.multimodel.v3.olmo2 import (
 from aspd.multimodel.v3.registry import build_model_registry_2b
 
 FAMILY = "aspd_v31_experiment_c1_matched_sources"
+# These are the exact successful measurements from the pre-fix commit. They
+# remain valid because the corpus, pool hashes and AuxK implementation are unchanged.
+CERTIFIED_RECEIPTS = (
+    "ff2a8c78f3691e8ca688e3e355c482d4bad194aa",
+    "9c60bb1497cb784d030da7a887054306cd64c901203e46e862801a8d32f9ebbb",
+    "50de8fd66d7de32026cd6edcb39255e25459127b6a5687be169df10b6e98b1e4",
+)
 ARMS = {"C1-A": ("gemma", "smol"), "C1-B": ("reference", "milsub")}
 ORDER = ARMS["C1-A"] + ARMS["C1-B"]
 STEPS = 1221
@@ -248,6 +256,16 @@ class MatchedSources:
 
 
 def tokenizer_identities(spec, tokenizers):
+    # Fast tokenizers serialize mutable truncation settings. Apply the same
+    # settings at certification and at training admission before hashing.
+    align_canonical_text(
+        "ASPD exact-prefix tokenizer probe.",
+        document_id="tokenizer-identity-probe",
+        source_group="engineering",
+        tokenizers=tokenizers,
+        model_order=ORDER,
+        max_length=spec.base.data["sequence_length"],
+    )
     return {
         key: {
             "revision": spec.layout_by_model[key].tokenizer_revision,
@@ -381,10 +399,17 @@ class MatchedTrainingBridge(TrainingBridge):
             }
         ).load()
         self.pool_digests = self.alignment["pool_digests"]
+        measurement_commit = self.alignment["git_sha"]
+        receipt_identity = (
+            measurement_commit,
+            args.experiment_c1_alignment[1],
+            args.experiment_c1_auxk_receipt[1],
+        )
+        if measurement_commit != git_sha and receipt_identity != CERTIFIED_RECEIPTS:
+            raise PermissionError("C.1 receipts must come from this commit or the pinned measurements")
         expected = {
             "status": "PASS",
             "experiment": FAMILY,
-            "git_sha": git_sha,
             "configuration_sha256": spec.fingerprint,
             "dataset_sha256": spec.dataset_ref.sha256,
             "ordered_pools_sha256": digest(self.pool_digests),
@@ -401,7 +426,7 @@ class MatchedTrainingBridge(TrainingBridge):
                 "sha256": args.experiment_c1_auxk_receipt[1],
             }
         )
-        validate_auxk_receipt(receipt.load(), git_sha)
+        validate_auxk_receipt(receipt.load(), measurement_commit)
         self.auxk_canary_sha256 = receipt.sha256
         self.config = spec.config_for(self.arm, args.run_dir)
         self.spec = spec.base
