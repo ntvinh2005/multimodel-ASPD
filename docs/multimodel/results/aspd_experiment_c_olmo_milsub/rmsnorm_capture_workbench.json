@@ -94,6 +94,111 @@
     }
   ],
   "treatment": [],
-  "preflight": null,
+  "preflight": {
+    "sha256": "04d0b862f629a78a66075cfaaabc4474877f5a69d153bf4c7cab66a6dd202191",
+    "anchors": 512,
+    "models": {
+      "gemma": [
+        {
+          "layer": 9,
+          "target_effective_pre": 207.8467490488754,
+          "target_effective_post": 193.13762517949905,
+          "cosine_median": 0.9293798208236694
+        },
+        {
+          "layer": 10,
+          "target_effective_pre": 212.1666991407083,
+          "target_effective_post": 160.38136237588415,
+          "cosine_median": 0.9577758312225342
+        },
+        {
+          "layer": 11,
+          "target_effective_pre": 213.56702265331407,
+          "target_effective_post": 166.03813868889625,
+          "cosine_median": 0.938301682472229
+        },
+        {
+          "layer": 12,
+          "target_effective_pre": 216.66209507218653,
+          "target_effective_post": 155.29793320571443,
+          "cosine_median": 0.9428564310073853
+        },
+        {
+          "layer": 13,
+          "target_effective_pre": 218.8032058119905,
+          "target_effective_post": 174.27772985938557,
+          "cosine_median": 0.9572091102600098
+        },
+        {
+          "layer": 14,
+          "target_effective_pre": 207.0427919125783,
+          "target_effective_post": 151.54546773885866,
+          "cosine_median": 0.954330563545227
+        },
+        {
+          "layer": 15,
+          "target_effective_pre": 214.42240924161948,
+          "target_effective_post": 143.39596731664142,
+          "cosine_median": 0.9508512020111084
+        },
+        {
+          "layer": 16,
+          "target_effective_pre": 197.38819919821964,
+          "target_effective_post": 161.68558473147036,
+          "cosine_median": 0.9606090784072876
+        }
+      ],
+      "smol": [
+        {
+          "layer": 8,
+          "target_effective_pre": 233.23256550767454,
+          "target_effective_post": 165.76849978938387,
+          "cosine_median": 0.8475905656814575
+        },
+        {
+          "layer": 9,
+          "target_effective_pre": 228.69412919322542,
+          "target_effective_post": 146.79772003328267,
+          "cosine_median": 0.8616371154785156
+        },
+        {
+          "layer": 10,
+          "target_effective_pre": 220.7173347193897,
+          "target_effective_post": 123.90251847360273,
+          "cosine_median": 0.8698668479919434
+        },
+        {
+          "layer": 11,
+          "target_effective_pre": 211.2555209222639,
+          "target_effective_post": 121.51127869982992,
+          "cosine_median": 0.8800290822982788
+        },
+        {
+          "layer": 12,
+          "target_effective_pre": 211.73789460529463,
+          "target_effective_post": 127.3807359849008,
+          "cosine_median": 0.881027102470398
+        },
+        {
+          "layer": 13,
+          "target_effective_pre": 209.73365122979365,
+          "target_effective_post": 123.47902393521903,
+          "cosine_median": 0.8888841867446899
+        },
+        {
+          "layer": 14,
+          "target_effective_pre": 206.5587725591746,
+          "target_effective_post": 125.52272745094808,
+          "cosine_median": 0.9019032716751099
+        },
+        {
+          "layer": 15,
+          "target_effective_pre": 198.41276636632722,
+          "target_effective_post": 137.14853744944867,
+          "cosine_median": 0.905807614326477
+        }
+      ]
+    }
+  },
   "heldout": []
 }

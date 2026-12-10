@@ -45,3 +45,20 @@ sbatch --parsable slurm/multimodel/aspd_v31_experiment_c2_evaluation.sbatch \
 ```
 
 The Workbench reads `rmsnorm_capture_workbench.json`. The exporter validates paired ordered anchor digests and uses measured rows. Missing observations remain explicit. The original C1-A stop, checkpoint and artifact checksums are recorded in the [matched source report](matched_source_training.md#recovery-and-provenance).
+
+## Measured native preflight
+
+Slurm job `55006487` completed on one B200 in 1 minute 39 seconds at commit `8c0f6a912d0a196f5b3bd7a643fd3d76f9ad003d`. On 512 paired anchors, Gemma and SmolLM2 both passed bitwise capture checks for the RMSNorm input/output, MID and all 56 physical matrix inputs and outputs per model. The initialized owner hash matched each historical C1-A hash, including the rank-one factors and decoders. The shared-encoder hash was `38f4ca6494e6c8345d825252dff5c4b7c87e766e258ab0cbf9e9d100a8216030`.
+
+| Model | Mean of layer median activation norms, before → after | Mean layer effective rank of L2 targets, before → after | Mean layer stable rank of L2 targets, before → after | Range of layer median paired target cosine |
+|---|---:|---:|---:|---:|
+| Gemma | 165.24 → 80.29 | 210.99 → 163.22 | 15.81 → 13.73 | 0.929–0.961 |
+| SmolLM2 | 179.59 → 10.34 | 215.04 → 133.94 | 17.57 → 9.07 | 0.848–0.906 |
+
+The normalized targets lose effective rank across the eight selected layers on this probe. Paired target directions differ after removing scale, especially in SmolLM2. The comparison uses one training pool. It measures input and target geometry, while the dictionary-stability hypothesis requires the matched C2-A training trajectory.
+
+The raw receipt is `/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c2-rmsnorm/evidence/job_55006487/boundary_preflight.json`. Its SHA-256 is `04d0b862f629a78a66075cfaaabc4474877f5a69d153bf4c7cab66a6dd202191`. The held-out input builder also assembled 8,192 four-way validation anchors from 28 unique documents. Held-out checkpoint scores remain pending.
+
+The targeted CPU regression suite passed 58 tests. The initial Workbench production build and its 85 tests passed. The served build rendered the measured C1-A row, the PRE/MID selector and black-on-white controls in Chrome under dark browser preference.
+
+C2-A training awaits a C.2 storage decision. The previously authorized C.1 ceiling is 1.26 TB scoped to those runs. This experiment has no optimizer steps or checkpoint-based results yet.
