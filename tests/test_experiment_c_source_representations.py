@@ -1,14 +1,17 @@
 from dataclasses import dataclass
+from types import SimpleNamespace
 
 import pytest
 import torch
 
-from aspd.multimodel.cli.experiment_c_source_representations import build_pool
+from aspd.multimodel.cli.experiment_c_source_representations import CONFIG_A, build_pool
 from aspd.multimodel.cli.report_experiment_c_source_representations import (
     concentration,
     layer_targets,
 )
+from aspd.multimodel.cli.stage_c_representation_archive import PREFIXES, requested_files
 from aspd.multimodel.v3.data import SourceDocument
+from aspd.multimodel.v3.gate_collapse_recovery_config import load_gate_collapse_recovery_config
 from aspd.multimodel.v3.source_representation import (
     aligned_cka,
     block_cka,
@@ -109,3 +112,25 @@ def test_concentration_keeps_selection_counts_and_entropy_distinct():
     assert few["selected_features"] == 2
     assert 1 < few["effective_dictionary_size"] < 2
     assert few["top1_share"] == 1
+
+
+def test_checkpoint_archive_ignores_factor_and_optimizer_shards():
+    @dataclass(frozen=True)
+    class Key:
+        fqn: str
+
+    wanted = [prefix + "weight" for prefix in PREFIXES]
+    all_keys = [*wanted, "model.matrix_bank.u", "optimizer.state.x"]
+    metadata = SimpleNamespace(
+        state_dict_metadata=dict.fromkeys(all_keys),
+        storage_data={
+            Key(name): SimpleNamespace(relative_path=f"{i}.distcp")
+            for i, name in enumerate(all_keys)
+        },
+    )
+    keys, files = requested_files(metadata)
+    assert keys == sorted(wanted)
+    assert files == [f"{i}.distcp" for i in range(4)]
+    assert load_gate_collapse_recovery_config(CONFIG_A).objective.gate_logit_normalization == (
+        "per_anchor_feature_zscore"
+    )

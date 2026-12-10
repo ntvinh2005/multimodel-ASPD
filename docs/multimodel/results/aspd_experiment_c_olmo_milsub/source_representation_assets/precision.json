@@ -1,0 +1,343 @@
+{
+  "status": "PASS",
+  "tf32": false,
+  "anchor_subset_per_pool": 128,
+  "comparisons": [
+    {
+      "pool": 0,
+      "model": "gemma",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 4.145779590958298e-06,
+      "stable_rank_relative_error": 4.91584930961686e-06,
+      "max_top_variance_absolute_error": 1.2441646179972565e-06
+    },
+    {
+      "pool": 0,
+      "model": "gemma",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 6.256116624747676e-08,
+      "stable_rank_relative_error": 1.0078027599114137e-06,
+      "max_top_variance_absolute_error": 1.3027383427566264e-07
+    },
+    {
+      "pool": 0,
+      "model": "smol",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 1.160917844300613e-06,
+      "stable_rank_relative_error": 9.374328069355897e-08,
+      "max_top_variance_absolute_error": 1.1846343261900927e-07
+    },
+    {
+      "pool": 0,
+      "model": "smol",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 2.6518821316656727e-07,
+      "stable_rank_relative_error": 2.199425737092753e-06,
+      "max_top_variance_absolute_error": 2.893978218732052e-07
+    },
+    {
+      "pool": 0,
+      "model": "reference",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 8.914404239224183e-07,
+      "stable_rank_relative_error": 1.4088122177735585e-06,
+      "max_top_variance_absolute_error": 2.5315998519737093e-07
+    },
+    {
+      "pool": 0,
+      "model": "reference",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 7.225934588461769e-07,
+      "stable_rank_relative_error": 4.1610676104752997e-07,
+      "max_top_variance_absolute_error": 3.37157616492334e-07
+    },
+    {
+      "pool": 0,
+      "model": "milsub",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 2.7024494699823265e-06,
+      "stable_rank_relative_error": 5.698449200730593e-06,
+      "max_top_variance_absolute_error": 9.8395385511596e-07
+    },
+    {
+      "pool": 0,
+      "model": "milsub",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 2.5708768114363068e-08,
+      "stable_rank_relative_error": 1.9218033301404702e-06,
+      "max_top_variance_absolute_error": 1.2887875833200724e-07
+    },
+    {
+      "pool": 0,
+      "site": "pre",
+      "pair": "A",
+      "cka_absolute_error": 6.822907038239734e-07
+    },
+    {
+      "pool": 0,
+      "site": "pre",
+      "pair": "B",
+      "cka_absolute_error": 1.7518857031717516e-08
+    },
+    {
+      "pool": 0,
+      "model": "gemma",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 3.5280158918737925e-06,
+      "stable_rank_relative_error": 4.030827075673926e-06,
+      "max_top_variance_absolute_error": 1.0664952520555993e-06
+    },
+    {
+      "pool": 0,
+      "model": "gemma",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 9.634733744157131e-08,
+      "stable_rank_relative_error": 1.6772528532715825e-06,
+      "max_top_variance_absolute_error": 1.6993142393229022e-07
+    },
+    {
+      "pool": 0,
+      "model": "smol",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 3.380001101227492e-07,
+      "stable_rank_relative_error": 3.523766722857147e-08,
+      "max_top_variance_absolute_error": 3.5160121036881264e-08
+    },
+    {
+      "pool": 0,
+      "model": "smol",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 2.60693338582918e-07,
+      "stable_rank_relative_error": 1.6830285487490215e-06,
+      "max_top_variance_absolute_error": 3.9102640636556885e-07
+    },
+    {
+      "pool": 0,
+      "model": "reference",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 1.3113335484149502e-06,
+      "stable_rank_relative_error": 4.387043613163222e-06,
+      "max_top_variance_absolute_error": 6.643279967522009e-07
+    },
+    {
+      "pool": 0,
+      "model": "reference",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 7.334345804022036e-07,
+      "stable_rank_relative_error": 2.577620678012593e-07,
+      "max_top_variance_absolute_error": 3.5821485111497964e-07
+    },
+    {
+      "pool": 0,
+      "model": "milsub",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 3.7363947090751637e-06,
+      "stable_rank_relative_error": 9.575742284440025e-06,
+      "max_top_variance_absolute_error": 1.4766811224087295e-06
+    },
+    {
+      "pool": 0,
+      "model": "milsub",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 1.3994916958637305e-07,
+      "stable_rank_relative_error": 2.7185306709087698e-06,
+      "max_top_variance_absolute_error": 1.5874444546370992e-07
+    },
+    {
+      "pool": 0,
+      "site": "mid",
+      "pair": "A",
+      "cka_absolute_error": 6.552386192515414e-07
+    },
+    {
+      "pool": 0,
+      "site": "mid",
+      "pair": "B",
+      "cka_absolute_error": 1.2301906049394518e-08
+    },
+    {
+      "pool": 1,
+      "model": "gemma",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 3.9704876875212847e-07,
+      "stable_rank_relative_error": 1.4579947453796649e-06,
+      "max_top_variance_absolute_error": 2.3295793405431198e-07
+    },
+    {
+      "pool": 1,
+      "model": "gemma",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 2.3377368285615319e-07,
+      "stable_rank_relative_error": 1.7497252038367606e-06,
+      "max_top_variance_absolute_error": 2.1046966713900161e-07
+    },
+    {
+      "pool": 1,
+      "model": "smol",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 6.513973855870603e-07,
+      "stable_rank_relative_error": 2.892097066498067e-06,
+      "max_top_variance_absolute_error": 2.3117258252103312e-07
+    },
+    {
+      "pool": 1,
+      "model": "smol",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 4.776359996405688e-07,
+      "stable_rank_relative_error": 1.0908593983671722e-07,
+      "max_top_variance_absolute_error": 3.1881766388019983e-07
+    },
+    {
+      "pool": 1,
+      "model": "reference",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 4.2907846542483696e-07,
+      "stable_rank_relative_error": 2.4402129721323718e-06,
+      "max_top_variance_absolute_error": 3.045972711834821e-07
+    },
+    {
+      "pool": 1,
+      "model": "reference",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 9.89022761466174e-08,
+      "stable_rank_relative_error": 1.998294928307054e-06,
+      "max_top_variance_absolute_error": 1.2430579621192095e-07
+    },
+    {
+      "pool": 1,
+      "model": "milsub",
+      "site": "pre",
+      "space": "raw",
+      "effective_rank_relative_error": 2.184674863237035e-08,
+      "stable_rank_relative_error": 1.892151250793006e-06,
+      "max_top_variance_absolute_error": 1.0210983808489615e-07
+    },
+    {
+      "pool": 1,
+      "model": "milsub",
+      "site": "pre",
+      "space": "l2",
+      "effective_rank_relative_error": 7.075337025153061e-07,
+      "stable_rank_relative_error": 2.0502637849695304e-06,
+      "max_top_variance_absolute_error": 3.105598896935291e-07
+    },
+    {
+      "pool": 1,
+      "site": "pre",
+      "pair": "A",
+      "cka_absolute_error": 5.182543449944177e-08
+    },
+    {
+      "pool": 1,
+      "site": "pre",
+      "pair": "B",
+      "cka_absolute_error": 1.0912342474078685e-08
+    },
+    {
+      "pool": 1,
+      "model": "gemma",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 2.9211486918256924e-07,
+      "stable_rank_relative_error": 3.111924791632248e-06,
+      "max_top_variance_absolute_error": 3.0330706346504144e-07
+    },
+    {
+      "pool": 1,
+      "model": "gemma",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 1.4673101311757364e-07,
+      "stable_rank_relative_error": 2.909587770716371e-08,
+      "max_top_variance_absolute_error": 2.513086658773034e-07
+    },
+    {
+      "pool": 1,
+      "model": "smol",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 3.2827704976590155e-07,
+      "stable_rank_relative_error": 3.544790322385083e-06,
+      "max_top_variance_absolute_error": 2.3102278261244447e-07
+    },
+    {
+      "pool": 1,
+      "model": "smol",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 4.533058628464204e-08,
+      "stable_rank_relative_error": 2.997229114121147e-06,
+      "max_top_variance_absolute_error": 1.8869773868446238e-07
+    },
+    {
+      "pool": 1,
+      "model": "reference",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 2.6891319637734057e-07,
+      "stable_rank_relative_error": 2.9998019788202157e-06,
+      "max_top_variance_absolute_error": 2.1902456237565815e-07
+    },
+    {
+      "pool": 1,
+      "model": "reference",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 2.1140107664407992e-08,
+      "stable_rank_relative_error": 4.032225552341728e-06,
+      "max_top_variance_absolute_error": 1.8645072445699906e-07
+    },
+    {
+      "pool": 1,
+      "model": "milsub",
+      "site": "mid",
+      "space": "raw",
+      "effective_rank_relative_error": 2.6573818945330174e-07,
+      "stable_rank_relative_error": 1.2268154814254473e-06,
+      "max_top_variance_absolute_error": 1.3969761314402973e-07
+    },
+    {
+      "pool": 1,
+      "model": "milsub",
+      "site": "mid",
+      "space": "l2",
+      "effective_rank_relative_error": 5.625525754116012e-07,
+      "stable_rank_relative_error": 5.6294410888391155e-06,
+      "max_top_variance_absolute_error": 2.69647386287597e-07
+    },
+    {
+      "pool": 1,
+      "site": "mid",
+      "pair": "A",
+      "cka_absolute_error": 3.699018491509776e-08
+    },
+    {
+      "pool": 1,
+      "site": "mid",
+      "pair": "B",
+      "cka_absolute_error": 7.975328286669026e-09
+    }
+  ]
+}
