@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ResearchGateLabel, ResearchNotesEditor, ResearchNotesLibrary, ResearchNotesProvider } from "./ResearchNotes";
+import { ResearchGateLabel, ResearchNotesEditor, ResearchNotesLibrary, ResearchNotesProvider } from "./ResearchNotesView";
 import { preliminaryNotes, seedBottomUpBatch2Notes, seedBottomUpNotes, seedExpandedNaturalValidationNotes, seedPreliminaryNotes, seedRelatedCircuitNotes } from "./preliminaryResearchNotes";
 import CircuitNoteLinks from "./CircuitNoteLinks";
 import bottomUpBackup from "./bottomUpResearchNotes.json";

@@ -4,7 +4,7 @@ import { expandedCandidateInNote, expandedCatalog, loadExpandedEvidence, rendera
 import { measuredWorkbenchDataset } from "./measuredDataset";
 import NaturalValidationScenarios from "./NaturalValidationScenarios";
 import { NaturalWitness } from "./ExpandedNaturalValidationGraph";
-import { ResearchNotesProvider } from "./ResearchNotes";
+import { ResearchNotesProvider } from "./ResearchNotesView";
 
 describe("expanded Natural Validation graph search", () => {
   it("finds a sheet row by its candidate ID, member gate, or title", () => {

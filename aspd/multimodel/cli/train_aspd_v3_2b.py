@@ -294,6 +294,8 @@ def _parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--experiment-c-authorization", type=Path)
     parser.add_argument("--experiment-c-evidence", type=Path)
+    parser.add_argument("--experiment-d-admission-only", action="store_true",
+                        help="Verify Experiment D receipts and live storage without CUDA or writes")
     parser.add_argument("--experiment-c1-arm", choices=("C1-A", "C1-B"))
     parser.add_argument("--experiment-c1-alignment", nargs=2, metavar=("PATH", "SHA256"))
     parser.add_argument("--experiment-c1-auxk-receipt", nargs=2, metavar=("PATH", "SHA256"))
@@ -1271,6 +1273,8 @@ def main() -> None:
         isinstance(config_identity, dict)
         and config_identity.get("experiment_family") == EXPERIMENT_D_FAMILY
     )
+    if args.experiment_d_admission_only and not experiment_d:
+        raise PermissionError("Experiment D admission-only check requires its dedicated configuration")
     capture_ablation = (
         isinstance(config_identity, dict)
         and config_identity.get("experiment_family") == EXPERIMENT_C2_FAMILY
@@ -1322,6 +1326,12 @@ def main() -> None:
         else:
             experiment_c = TrainingBridge(args.config, args, git_sha)
         config = experiment_c.config
+        if args.experiment_d_admission_only:
+            storage = experiment_c.verify_initial_storage()
+            print(json.dumps(storage, indent=2, sort_keys=True))
+            if not storage["ready"]:
+                raise PermissionError("Experiment D measured storage admission failed")
+            return
         os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
         torch.use_deterministic_algorithms(True)
         if (
@@ -2608,8 +2618,13 @@ def main() -> None:
             or completed_steps == args.max_steps
             or stop_requested
         )
+        experiment_d_export_due = (
+            experiment_d and args.mode == "main"
+            and completed_steps in config.runtime.model_only_milestone_steps
+        )
         checkpoint_due = not args.skip_checkpoint and (
             checkpoint_retry_pending
+            or experiment_d_export_due
             or health_pause_requested
             or milestone_pause_requested
             or milestone_diagnostic_requested
@@ -2926,7 +2941,9 @@ def main() -> None:
                 resumed = True
             if experiment_c is not None:
                 checkpoint_manager.verify_and_rotate(
-                    checkpoint_path, predecessor=experiment_c.predecessor,
+                    checkpoint_path,
+                    predecessor=None if getattr(experiment_c, "preserve_predecessor", False)
+                    else experiment_c.predecessor,
                     allowed_job_root=experiment_c.output_root,
                 )
             elif not preflight_reload_due and args.mode in {"main", "controlled", "pilot"}:

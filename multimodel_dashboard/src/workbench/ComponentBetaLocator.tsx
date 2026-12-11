@@ -1,4 +1,4 @@
-import { NotesLocatorCell } from "./ResearchNotes";
+import { NotesLocatorCell } from "./ResearchNotesView";
 import type { NoteTarget } from "./researchNotes";
 import { MODEL_IDS, MODEL_NAMES, type MatrixLocator } from "./negationWorkbenchData";
 

@@ -10,6 +10,7 @@ import shutil
 import unicodedata
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from itertools import chain
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -24,8 +25,9 @@ from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
 from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
-from aspd.multimodel.v3.experiment_d import MODELS, ORDER, ExperimentD
+from aspd.multimodel.v3.experiment_d import MODELS, ORDER, STORAGE_CEILING, ExperimentD
 from aspd.multimodel.v3.experiment_d_models import load_tokenizer
+from aspd.multimodel.v3.production_stream import load_pinned_pile_dataset
 
 PILOT_STEPS = 1221
 FULL_STEPS = 61036
@@ -193,6 +195,19 @@ def candidates(domain, paths, counters):
             yield row
 
 
+def pinned_pile_addition(spec, counters):
+    dataset = spec.data["dataset_id"]
+    revision = spec.data["dataset_revision"]
+    for index, row in enumerate(load_pinned_pile_dataset(dataset, revision)):
+        counters["pinned_pile_rows_read"] += 1
+        group = (row.get("meta") or {}).get("pile_set_name")
+        if not isinstance(group, str) or not group.strip() or group.strip().casefold() in EXCLUDED_GENERAL_SOURCES:
+            counters["medical_private_or_unknown_source_in_pile_extension"] += 1
+            continue
+        uri = f"hf://datasets/{dataset}@{revision}/train/{index}"
+        yield {"id": uri, "source_uri": uri, "source_group": group.strip(), "text": row["text"]}
+
+
 def enough_documents(domain, totals, required, parents, *, medical_windows_enabled):
     heldout_minimum = 8192 if domain == "general" else 1024
     heldout = ("validation", "test")
@@ -250,8 +265,13 @@ def collect(args, spec, sources, general, medical):
                   args.leakage_screen, args.medical_window_chars),
     ) as pool:
         for domain in ("medical", "general"):
+            rows = candidates(domain, paths[domain], count[domain])
+            if domain == "general" and args.extend_general_from_pile:
+                rows = chain(rows, pinned_pile_addition(spec, count[domain]))
+            other = output["medical" if domain == "general" else "general"]
+            other_bytes = other.stat().st_size if other.exists() else 0
             with output[domain].open("a" if args.base_manifest else "x") as sink:
-                for batch in batches(candidates(domain, paths[domain], count[domain]), 64):
+                for batch in batches(rows, 64):
                     for original, (status, windows) in zip(
                         batch, pool.map(check_document, batch, chunksize=8), strict=True,
                     ):
@@ -284,6 +304,8 @@ def collect(args, spec, sources, general, medical):
                                 "split": split, "content_sha256": content, "aligned_prefix_sha256": prefix,
                                 "accepted_anchors": anchors, "candidate_boundaries": possible,
                             }, ensure_ascii=False) + "\n")
+                    if args.max_output_bytes is not None and sink.tell() + other_bytes > args.max_output_bytes:
+                        raise PermissionError("Experiment D corpus exceeded its measured output budget")
                     if enough_documents(
                         domain, totals, required, parent_documents,
                         medical_windows_enabled=bool(args.medical_window_chars),
@@ -313,10 +335,14 @@ def collect(args, spec, sources, general, medical):
         "split_scope": "source article or general document",
         "base_manifest": receipt(args.base_manifest) if args.base_manifest else None,
         "source_manifest": receipt(args.sources),
+        **({"pinned_pile_extension": {
+            "dataset_id": spec.data["dataset_id"], "revision": spec.data["dataset_revision"],
+            "split": "train", "rows_read": count["general"]["pinned_pile_rows_read"],
+        }} if args.extend_general_from_pile else {}),
     }
 
 
-def certify(spec, sources, dataset, steps, *, base_manifest=None, replay=None):
+def certify(spec, sources, dataset, steps, *, base_manifest=None, replay=None, scratch_parent=None):
     tokenizers = tokenizer_pair(sources)
     prefix = None
     if base_manifest is not None:
@@ -324,7 +350,7 @@ def certify(spec, sources, dataset, steps, *, base_manifest=None, replay=None):
         prefix = prefix | {"related_stream": prefix["medical_stream"]}
     digests = []
     domains = Counter()
-    with TemporaryDirectory(prefix="aspd-d-alignment-") as scratch:
+    with TemporaryDirectory(prefix="aspd-d-alignment-", dir=scratch_parent) as scratch:
         stream = manifest_mixed_stream(
             spec, Path(scratch), EvidenceRef.model_validate(dataset["general_stream"]),
             EvidenceRef.model_validate(dataset["medical_stream"]), tokenizers,
@@ -364,22 +390,42 @@ def main():
     parser.add_argument("--steps", type=int, choices=[PILOT_STEPS, FULL_STEPS], default=PILOT_STEPS)
     parser.add_argument("--base-manifest", type=Path)
     parser.add_argument("--base-alignment", type=Path)
+    parser.add_argument("--extend-general-from-pile", action="store_true")
+    parser.add_argument("--max-output-bytes", type=int)
     args = parser.parse_args()
     if bool(args.base_manifest) != bool(args.base_alignment):
         parser.error("Append-only continuation needs both the original corpus and anchor certificates")
+    spec = ExperimentD(args.config)
+    prior = json.loads(args.base_alignment.read_bytes()) if args.base_alignment else None
+    if prior and (prior["status"] != "PASS" or prior["dataset_sha256"] != sha256(args.base_manifest)):
+        raise ValueError("Base alignment does not bind the exact original corpus")
+    if args.extend_general_from_pile and args.steps != FULL_STEPS:
+        parser.error("Pinned Pile additions are reserved for the 500M extension")
+    if args.steps == FULL_STEPS:
+        import subprocess
+
+        if not prior or len(prior["step_digests"]) != PILOT_STEPS or not args.max_output_bytes:
+            parser.error("500M corpus preparation requires the 10M certificate and an output budget")
+        roots = tuple(Path(value).resolve(strict=True) for value in spec.runtime["project_storage_roots"])
+        if not args.output.resolve().is_relative_to(roots[0]):
+            parser.error("500M corpus output must be under the measured Blue project root")
+        used = int(subprocess.check_output(["du", "-x", "-s", "-c", "-B1", *roots], text=True)
+                   .splitlines()[-1].split()[0])
+        # Budget the SQLite alignment data on the same filesystem as the output.
+        reserve = args.max_output_bytes + 24 * 1024**3
+        if (args.max_output_bytes < 1 or used + reserve > STORAGE_CEILING
+                or shutil.disk_usage(roots[0]).free < reserve):
+            raise PermissionError("Insufficient measured project storage for the 500M corpus")
     args.output.mkdir(parents=True)
     dataset_path = args.output / "dataset.json"
-    spec = ExperimentD(args.config)
     sources = json.loads(args.sources.read_bytes())
     dataset = collect(args, spec, sources, args.output / "general.jsonl", args.output / "medical.jsonl")
     write_json_immutable(dataset_path, dataset)
     if dataset["status"] != "PASS":
         raise SystemExit("Insufficient qualified corpus capacity. See dataset.json for measured counts.")
-    prior = json.loads(args.base_alignment.read_bytes()) if args.base_alignment else None
-    if prior and prior["dataset_sha256"] != sha256(args.base_manifest):
-        raise ValueError("Base alignment does not bind the exact original corpus")
     digests = certify(spec, sources, dataset, args.steps, base_manifest=args.base_manifest,
-                      replay=prior["step_digests"] if prior else None)
+                      replay=prior["step_digests"] if prior else None,
+                      scratch_parent=args.output if args.steps == FULL_STEPS else None)
     write_json_immutable(args.output / "alignment.json", {
         "status": "PASS", "dataset_sha256": sha256(dataset_path), "step_digests": digests,
         "accepted_anchors": args.steps * 8192, "pilot_accepted_anchors": PILOT_STEPS * 8192,

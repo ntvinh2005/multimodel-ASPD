@@ -7,15 +7,17 @@ import json
 from pathlib import Path
 
 from aspd.multimodel.v3.data import write_json_immutable
-from aspd.multimodel.v3.experiment_c import sha256
+from aspd.multimodel.v3.experiment_c import MILESTONES, sha256
 from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_d import (
     FAMILY,
+    MAIN_EVIDENCE,
     PILOT_STAGES,
     STATIC_EVIDENCE,
     STORAGE_CEILING,
     ExperimentD,
     require,
+    validate_main_review,
 )
 
 
@@ -56,21 +58,46 @@ def bind_stage(config, scope_path, scope_sha, static, git_sha, steps, extra):
     }
 
 
+def bind_main(config, scope_path, scope_sha, static, git_sha, steps, continuation):
+    spec = ExperimentD(config)
+    evidence = json.loads(static.read_bytes())
+    additional = json.loads(continuation.read_bytes())
+    require(steps in MILESTONES[1:] and sha256(scope_path) == scope_sha
+            and STATIC_EVIDENCE <= set(evidence) <= STATIC_EVIDENCE | {"probability_replication"}
+            and set(additional) == MAIN_EVIDENCE - {"main_review"},
+            "Experiment D continuation has incomplete evidence or review")
+    evidence.update(additional, main_review=ref(scope_path))
+    verified = {key: EvidenceRef.model_validate(value).load() for key, value in evidence.items()}
+    validate_main_review(verified["main_review"], steps=steps, git_sha=git_sha,
+                         config_sha=sha256(config), ceiling=STORAGE_CEILING, evidence=evidence)
+    return evidence, {
+        "experiment": FAMILY, "git_sha": git_sha, "config_fingerprint": spec.fingerprint(),
+        "steps": steps, "stage": "main", "project_storage_ceiling_bytes": STORAGE_CEILING,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "static", "scope", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--scope-sha256", required=True)
     parser.add_argument("--git-sha", required=True)
-    parser.add_argument("--steps", type=int, choices=PILOT_STAGES, required=True)
+    parser.add_argument("--steps", type=int, choices=(*PILOT_STAGES, *MILESTONES[1:]), required=True)
+    parser.add_argument("--continuation", type=Path)
     keys = ("predecessor", "auxk_canary", "original_preflight", "early_auxk_canary")
     for field in keys:
         parser.add_argument("--" + field.replace("_", "-"), type=Path)
     args = parser.parse_args()
     extra = {field: getattr(args, field) for field in keys if getattr(args, field) is not None}
-    evidence, auth = bind_stage(
-        args.config, args.scope, args.scope_sha256, args.static, args.git_sha, args.steps, extra,
-    )
+    fields = (args.config, args.scope, args.scope_sha256, args.static, args.git_sha, args.steps)
+    if args.steps in PILOT_STAGES:
+        if args.continuation:
+            parser.error("--continuation is reserved for milestones after the 10M pilot")
+        evidence, auth = bind_stage(*fields, extra)
+    else:
+        if not args.continuation or extra:
+            parser.error("main milestones require the reviewed --continuation manifest")
+        evidence, auth = bind_main(*fields, args.continuation)
     args.output.mkdir(parents=True)
     path = args.output / "evidence.json"
     write_json_immutable(path, evidence)

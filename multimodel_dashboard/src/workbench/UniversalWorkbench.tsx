@@ -18,7 +18,7 @@ import CircuitCompositionExplorer from "./CircuitCompositionExplorer";
 import ComponentComputationInspector from "./ComponentComputationInspector";
 import { measurementFromGraph } from "./compositionMeasurements";
 import type { Measurement } from "./circuitComposition";
-import { ResearchGateLabel, ResearchNotesEditor, ResearchNotesProvider, useResearchNotes } from "./ResearchNotes";
+import { ResearchGateLabel, ResearchNotesEditor, ResearchNotesProvider, useResearchNotes } from "./ResearchNotesView";
 import { notesForGate, notesForSelection, SCOPE_LABEL, selectionNotes } from "./researchNotes";
 import type { Component, DependencyEdge, ResearchHypothesis, TraceDirection } from "./types";
 import "./workbench.css";

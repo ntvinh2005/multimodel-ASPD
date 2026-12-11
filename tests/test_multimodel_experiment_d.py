@@ -6,19 +6,24 @@ import torch
 
 from aspd.multimodel.cli.evaluate_experiment_c_pilot import qualify_experiment_d
 from aspd.multimodel.cli.experiment_d_behavior_replication import summarize
+from aspd.multimodel.cli import experiment_d_corpus
 from aspd.multimodel.cli.experiment_d_corpus import ContiguousLeakageScreen, medical_windows
 from aspd.multimodel.cli.experiment_d_pmc import extract, inventory_rows
 from aspd.multimodel.cli.experiment_d_qualify import behavioral_summary
 from aspd.multimodel.cli.experiment_d_stage import ref
+from aspd.multimodel.v3.experiment_c import MILESTONES
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
 from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_d import (
     CAPTURE,
+    FAMILY,
     ORDER,
     PAIR_LAYERS,
     STORAGE_CEILING,
     ExperimentD,
     ExperimentDBridge,
+    validate_main_alignment,
+    validate_main_review,
     validate_probability_replication,
 )
 from aspd.multimodel.v3.experiment_d_diff import error_sums
@@ -163,3 +168,63 @@ def test_heldout_health_rejects_collapsed_bank():
     assert qualify_experiment_d(pools, monitoring)["passed"]
     model["gate_diagnostics"]["mid"]["effective_dictionary_size_in_pool"] = 100
     assert not qualify_experiment_d(pools, monitoring)["passed"]
+
+
+def test_main_alignment_requires_full_capacity_and_exact_pilot_order():
+    spec = ExperimentD(CONFIG)
+    steps, pilot = MILESTONES[-1], MILESTONES[0]
+    total = steps * 8192
+    quotas = {"general": total - total // 10, "medical": total // 10}
+    identity = {"source_manifest": {"sha256": "a" * 64}, "general_dataset_id": spec.data["dataset_id"],
+                "general_dataset_revision": spec.data["dataset_revision"], "leakage_screen": "contiguous-v2",
+                "medical_window_chars": 1536, "split_scope": "source article or general document"}
+    dataset = identity | {"planned_steps": steps, "base_manifest": {"sha256": "b" * 64},
+                          "required_anchors": quotas, "anchor_counts": dict(quotas)}
+    original = identity | {"planned_steps": pilot, "status": "PASS"}
+    revisions = {key: model.revision for key, model in spec.registry.items()}
+    policy = spec.data["canonical_text_policy"]
+    digests = [f"{step:064x}" for step in range(steps)]
+    common = {"status": "PASS", "canonical_policy": policy, "native_tokenizer_revisions": revisions}
+    original_alignment = common | {"dataset_sha256": "b" * 64, "accepted_anchors": pilot * 8192,
+                                   "step_digests": digests[:pilot]}
+    alignment = common | {"dataset_sha256": "c" * 64, "accepted_anchors": total, "step_digests": digests}
+    checks = dict(dataset_sha="c" * 64, original=original, original_alignment=original_alignment,
+                  original_sha="b" * 64, native_revisions=revisions, canonical_policy=policy)
+    validate_main_alignment(dataset, alignment, **checks)
+    with pytest.raises(PermissionError, match="certified full corpus"):
+        validate_main_alignment(dataset, alignment | {"step_digests": [digests[1], digests[0], *digests[2:]]},
+                                **checks)
+    with pytest.raises(PermissionError, match="certified full corpus"):
+        validate_main_alignment(dataset | {"anchor_counts": quotas | {"medical": quotas["medical"] - 1}},
+                                alignment, **checks)
+
+
+def test_main_review_requires_specific_stage_and_evidence():
+    parameters = dict(steps=61036, git_sha="a" * 40, config_sha="b" * 64, ceiling=STORAGE_CEILING,
+                      evidence={"pilot_validation": {"sha256": "c" * 64}, "main_review": {"sha256": "d" * 64}})
+    valid = {"experiment": FAMILY, "status": "APPROVED", "stage": "main", "git_sha": parameters["git_sha"],
+             "config_sha256": parameters["config_sha"], "steps": 61036, "project_storage_ceiling_bytes": STORAGE_CEILING,
+             "reviewed_evidence": {"pilot_validation": "c" * 64}}
+    validate_main_review(valid, **parameters)
+    for alteration in ({"stage": "pilot"}, {"steps": 1221}, {"reviewed_evidence": {}}):
+        with pytest.raises(PermissionError, match="explicit digest-bound review"):
+            validate_main_review(valid | alteration, **parameters)
+
+
+def test_pile_extension_uses_pinned_revision_and_preserves_input_order(monkeypatch):
+    from collections import Counter
+
+    spec = ExperimentD(CONFIG)
+
+    def rows(dataset, revision):
+        assert dataset == spec.data["dataset_id"] and revision == spec.data["dataset_revision"]
+        return [{"text": "first", "meta": {"pile_set_name": "Wikipedia"}},
+                {"text": "excluded", "meta": {"pile_set_name": "PubMed Abstracts"}},
+                {"text": "second", "meta": {"pile_set_name": "Pile-CC"}}]
+
+    monkeypatch.setattr(experiment_d_corpus, "load_pinned_pile_dataset", rows)
+    counts = Counter()
+    actual = list(experiment_d_corpus.pinned_pile_addition(spec, counts))
+    assert [row["text"] for row in actual] == ["first", "second"]
+    assert [row["source_uri"].rsplit("/", 1)[-1] for row in actual] == ["0", "2"]
+    assert counts["pinned_pile_rows_read"] == 3
