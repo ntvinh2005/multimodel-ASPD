@@ -67,3 +67,29 @@ CPU job `54771563` completed in 2h27m21s. The compiled streams contain 450,006,2
 - The FP32 admission release passed 53 focused CPU tests in `test_multimodel_experiment_c_b200.py` and `test_multimodel_experiment_c_source_mix.py`.
 - The Workbench passed all 85 tests and the production build. The built interface was not reopened in a browser for this report.
 - Final Slurm queue inspection found no running or pending Experiment C jobs.
+
+## Pile-only related-source follow-up
+
+The 90/10 control ran as Slurm job `55216443` on two B200 GPUs at execution commit `c7855ce234bad6c9279b1683f1393812b3a8a161`. All related training anchors came from the prepared Pile Wikipedia stream. The general stream, model revisions, L7–L14 coverage, physical registry, optimizer and health thresholds followed the existing OLMo preparation. Exact-resume preflight passed at step 4. The native-pool FP32 AuxK parity checks passed at both steps 4 and 500.
+
+| Diagnostic step | PRE effective size | MID effective size | MID top 1% share | MID top 10% share | Gate-failure streak |
+|---:|---:|---:|---:|---:|---:|
+| 513 | 1,106.5 | 964.5 | 34.88% | 75.08% | 1 |
+| 577 | 1,119.2 | 1,224.8 | 29.50% | 70.54% | 0 |
+| 641 | 1,009.9 | 952.7 | 33.14% | 77.61% | 1 |
+| 705 | 1,002.7 | 229.7 | 64.75% | 99.91% | 2 |
+| 769 | 223.6 | 127.0 | 80.91% | 100.00% | 3 |
+
+At step 769 the health monitor stopped the run after three eligible alerts. PRE's top 1% share was 66.02%. The run reached 6,299,648 unique aligned anchors with zero repeats, and both frozen source digests matched their initialization. Slurm reported `FAILED 1:0` after the trainer requested its recoverable health stop. The verified step-769 checkpoint remains available for diagnostics. The 10M validation stage was not reached.
+
+The Pile-only control reached its stop 64 steps later than the interleaved arm and still experienced severe MID concentration. This comparison rules out a requirement for Wikimedia examples in the related portion of these two runs. It does not isolate the initiating training dynamics. The Pile-only control did not qualify for production continuation. The candidate 500M related stream also fails the byte-prefix check against this control's related stream.
+
+| Artifact | SHA-256 |
+|---|---|
+| Step-769 checkpoint manifest | `3ab2ce888796ea02ed77ff9b6f03b49f807568d843dca2d38b998bc42e29a82a` |
+| Step-769 health review | `db744b2495180fe20fd5912e0b8d9833f4717ce782ba7a13aee14e580d9ae6b5` |
+| Step-501–769 metrics | `a631182e9258a58468e64cd6a71af1e82784e102ed74645497c5febdc9634c17` |
+| Step-4 AuxK receipt | `17b157794c361a6cca4d737651c65dcc587f029dda42a3cbe7db922e0c100005` |
+| Step-500 AuxK receipt | `d13b4b16c2117cf3f4a19e4467c23685795794081772a8ece9b7eee217c12e04` |
+
+Raw artifacts are under `experiment-c-olmo/training/job_55216443_pile_control_1221` and `job_55216443_pile_control_evidence`. The final-stage storage admission projected 1,438,654,722,048 bytes under its pilot-only ceiling of 1,450,000,000,000 bytes.
