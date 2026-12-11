@@ -3275,8 +3275,12 @@ def main() -> None:
             }
         if capture_ablation:
             report["experiment_c2"] = {
-                "arm": "C2-A",
+                "arm": experiment_c.matched.capture_arm,
                 "pre_capture": "input_layernorm",
+                "mid_capture": {
+                    key: experiment_c.matched.layout_by_model[key].residual_mid_suffix
+                    for key in experiment_c.order
+                },
                 "reference_job": experiment_c.matched.reference_manifest["slurm_job_id"],
                 "initialization_and_runtime_match": "PASS",
                 "paired_reference_steps": min(completed_steps, len(experiment_c.matched.reference_rows)),

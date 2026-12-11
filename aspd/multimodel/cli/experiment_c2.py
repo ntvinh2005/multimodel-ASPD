@@ -40,19 +40,21 @@ def verify_native_boundaries(model, before_layout, after_layout, inputs, *, pad_
     tok = torch.tensor(inputs.anchor_token_indices, device=device)
     norm_inputs, norm_outputs = {}, {}
 
-    def observe_norm(layer):
+    def observe_norm(site, layer):
         def hook(_module, args, output):
-            norm_inputs[layer] = gather_anchor_axis(args[0], doc, tok)
-            norm_outputs[layer] = gather_anchor_axis(output, doc, tok)
+            norm_inputs[site, layer] = gather_anchor_axis(args[0], doc, tok)
+            norm_outputs[site, layer] = gather_anchor_axis(output, doc, tok)
 
         return hook
 
+    sites = ["residual_pre"]
+    if before_layout.residual_mid_suffix != after_layout.residual_mid_suffix:
+        sites.append("residual_mid")
     with ExitStack() as stack:
-        for layer in before_layout.layers:
-            _, module = resolve_submodule(
-                model, before_layout.grounding_paths("residual_pre", layer)
-            )
-            stack.callback(module.register_forward_hook(observe_norm(layer)).remove)
+        for site in sites:
+            for layer in before_layout.layers:
+                _, module = resolve_submodule(model, before_layout.grounding_paths(site, layer))
+                stack.callback(module.register_forward_hook(observe_norm(site, layer)).remove)
         after = capture_family_pool(
             model,
             after_layout,
@@ -69,13 +71,17 @@ def verify_native_boundaries(model, before_layout, after_layout, inputs, *, pad_
         device=device,
         early_exit=True,
     )
-    for index, layer in enumerate(before_layout.layers):
-        for measured, expected in (
-            (before.residual_pre[index], norm_inputs[layer]),
-            (after.residual_pre[index], norm_outputs[layer]),
-            (before.residual_mid[index], after.residual_mid[index]),
-        ):
-            torch.testing.assert_close(measured, expected, atol=0, rtol=0)
+    for site in sites:
+        for index, layer in enumerate(before_layout.layers):
+            torch.testing.assert_close(
+                getattr(before, site)[index], norm_inputs[site, layer], atol=0, rtol=0
+            )
+            torch.testing.assert_close(
+                getattr(after, site)[index], norm_outputs[site, layer], atol=0, rtol=0
+            )
+    if "residual_mid" not in sites:
+        for left, right in zip(before.residual_mid, after.residual_mid, strict=True):
+            torch.testing.assert_close(left, right, atol=0, rtol=0)
     for field in ("matrix_inputs", "matrix_outputs"):
         left, right = getattr(before, field), getattr(after, field)
         assert set(left) == set(right)
@@ -175,7 +181,9 @@ def probe(spec, alignment, git_sha, device):
             "source_revision": layout.revision,
             "initial_state_sha256": full_sha,
             "initial_shared_encoder_sha256": shared_sha,
-            "mid_identical": True,
+            "mid_identical": not spec.restore_mid,
+            "mid_capture": layout.residual_mid_suffix,
+            "mid_boundary_parity": "PASS" if spec.restore_mid else "NOT_INTERVENED",
             "native_matrices_identical": len(before.matrix_inputs),
             "geometry_by_layer": paired_geometry(
                 before,

@@ -8,7 +8,7 @@ from transformers import LlamaConfig, LlamaForCausalLM
 from aspd.multimodel.cli.experiment_c2 import verify_native_boundaries
 from aspd.multimodel.v3.experiment_c2 import (
     CaptureBoundaryBridge,
-    change_pre_capture,
+    change_capture_boundaries,
     ordered_anchor_sha256,
 )
 from aspd.multimodel.v3.hooks import freeze_backbone
@@ -16,7 +16,8 @@ from aspd.multimodel.v3.production_stream import ModelPoolInputs
 from tests.test_multimodel_v3_2b import _tiny_registry
 
 
-def test_paired_native_boundary_and_matrix_invariance():
+@pytest.mark.parametrize("restore_mid", (False, True))
+def test_paired_native_boundary_and_matrix_invariance(restore_mid):
     model = LlamaForCausalLM(
         LlamaConfig(
             vocab_size=32,
@@ -36,14 +37,14 @@ def test_paired_native_boundary_and_matrix_invariance():
         residual_mid_suffix="mlp.gate_proj",
         output_projection_pre=True,
     )
-    before = change_pre_capture(after)
+    before = change_capture_boundaries(after, restore_mid=restore_mid)
     pool = ModelPoolInputs(((1, 5, 6), (8, 7, 4)), ((1, 1, 1),) * 2, (0, 0, 1, 1), (0, 1, 0, 1))
     a, b = verify_native_boundaries(
         model, before, after, pool, pad_id=0, device=torch.device("cpu")
     )
     assert a.residual_pre[0].shape == b.residual_pre[0].shape == (1, 4, 4)
     assert not torch.equal(a.residual_pre[0], b.residual_pre[0])
-    assert torch.equal(a.residual_mid[0], b.residual_mid[0])
+    assert torch.equal(a.residual_mid[0], b.residual_mid[0]) == (not restore_mid)
     for old, new in zip(after.targets(), before.targets(), strict=True):
         assert new == replace(old, grounding_module_candidates=new.grounding_module_candidates)
         if old.logical_name == "o":

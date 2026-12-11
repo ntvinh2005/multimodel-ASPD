@@ -82,4 +82,12 @@ At step 321, the post-RMSNorm arm recorded its third eligible PRE gate failure a
 
 The controlled comparison supports a causal contribution of the PRE capture boundary to early collapse severity for this configuration and matched seed. The intervention jointly changes the encoder input and activation reconstruction target. The geometry probe shows a possible route through changed coordinate geometry. The relative roles of the two learning paths remain unresolved. These measurements concern Gemma and SmolLM2 in C1-A/C2-A. OLMo's earlier MID failure is outside the comparison.
 
-The Workbench trace uses the first 500 complete rows of the C2-A `metrics.jsonl` under `/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c2-rmsnorm/C2-A/job_55144314/` (SHA-256 `18c7b631b179f722790ddba1b23b6c877f07d062bd9a2b987e5f6daceec98e01`). C2-A was still running at this snapshot. Final training health and held-out checkpoint replay remain pending.
+The Workbench trace uses the first 500 complete rows of the C2-A `metrics.jsonl` under `/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c2-rmsnorm/C2-A/job_55144314/` (SHA-256 `18c7b631b179f722790ddba1b23b6c877f07d062bd9a2b987e5f6daceec98e01`). Held-out checkpoint replay remains pending.
+
+## C2-A endpoint and PRE/MID follow-up
+
+C2-A paused after step 833 and 6,823,936 unique anchors with zero repeats. The recovery manifest matches the checkpoint's `COMPLETE` marker. Three consecutive gate alerts at steps 705, 769 and 833 came from MID. At step 833, MID effective size was 95.2 and its top 1% firing share was 89.85%. PRE effective size was 1,701.6 and its top 1% share was 23.96%.
+
+C2-PreMid restores both capture boundaries from the executed `main500m_preparation_v1.yaml` at `6a677e4d6ccb45442cbdca875bc5652dc4165d2e`. PRE uses the input to `input_layernorm` on both models. MID uses the input to `pre_feedforward_layernorm` on Gemma and to `post_attention_layernorm` on SmolLM2. The encoder and L2-normalized activation targets use these tensors. Physical matrix inputs and outputs, bank assignments, initialization, ordered pools, runtime and health thresholds follow the matched pilot. Preflight checks the two explicit RMSNorm boundaries and all native matrix captures, and admission requires MID parity for each model.
+
+The follow-up starts from initialization in its own `C2-PreMid` output directory and uses the same 1,221-step ceiling. Pass `pre-mid` as the last argument to both the preflight and training launchers above. Its training outcome remains unmeasured.

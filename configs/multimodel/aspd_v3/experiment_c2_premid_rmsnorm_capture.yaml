@@ -1,0 +1,15 @@
+schema_version: 1
+experiment_family: aspd_v31_experiment_c2_rmsnorm_capture
+base_configuration_sha256: b97e5778bd1cdbdfad14a70c2cde2729a5a600887c9e15ddf8251f6945518b80
+pre_capture: input_layernorm
+mid_capture:
+  gemma: pre_feedforward_layernorm
+  smol: post_attention_layernorm
+reference:
+  run_manifest:
+    path: /blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c1-matched/C1-A/job_54976577/run_manifest.json
+    sha256: 20364cfbee038f06e4733f297288ac8fd949d9253709c321cd42be11731a167f
+  review:
+    path: /blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c1-matched/C1-A/job_54976577/continuation_review_step_000000321.json
+    sha256: d5330f40d7b8f3690da0929b6799d67c47eac4972835b6abe06ce755a94db73a
+  metrics_sha256: 87798db06eb956a20da44b51d03425b68a052ade05644d7edf57d0e0eefe52a2

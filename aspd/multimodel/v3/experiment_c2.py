@@ -1,4 +1,4 @@
-"""Experiment C.2 changes only the PRE capture boundary of matched C1-A."""
+"""Matched C1-A experiments restoring native RMSNorm capture boundaries."""
 
 from __future__ import annotations
 
@@ -24,6 +24,12 @@ FAMILY = "aspd_v31_experiment_c2_rmsnorm_capture"
 REFERENCE_ARM = "C1-A"
 ORDER = ARMS[REFERENCE_ARM]
 PRE_CAPTURES = ("self_attn.q_proj", "input_layernorm")
+# Executed main500m_preparation_v1.yaml at 6a677e4d6ccb45442cbdca875bc5652dc4165d2e.
+HISTORICAL_MID_CAPTURES = {
+    "gemma": "pre_feedforward_layernorm",
+    "smol": "post_attention_layernorm",
+}
+MID_AFTER_RMSNORM = "mlp.gate_proj"
 PROBE_STEPS = (129, 193, 321, 500)
 EXTRA_DIAGNOSTIC_STEPS = frozenset((145, 161, 177, 209, 225, 241, 500, 705))
 PROBE_MODULES = ("local_encoders", "shared_encoders", "gates")
@@ -47,10 +53,16 @@ def save_initial_readouts(model, run_dir, rank):
     dist.barrier()
 
 
-def change_pre_capture(layout):
+def change_capture_boundaries(layout, *, restore_mid=False):
     if layout.key not in ORDER or layout.residual_pre_suffix != PRE_CAPTURES[0]:
         raise ValueError("C.2 requires an original C1-A layout")
-    updated = replace(layout, residual_pre_suffix=PRE_CAPTURES[1])
+    if layout.residual_mid_suffix != MID_AFTER_RMSNORM:
+        raise ValueError("C.2 requires the original C1-A MID capture")
+    updated = replace(
+        layout,
+        residual_pre_suffix=PRE_CAPTURES[1],
+        residual_mid_suffix=HISTORICAL_MID_CAPTURES[layout.key] if restore_mid else MID_AFTER_RMSNORM,
+    )
     expected = [
         replace(
             target,
@@ -62,7 +74,7 @@ def change_pre_capture(layout):
         for target in layout.targets()
     ]
     if tuple(expected) != updated.targets():
-        raise ValueError("PRE capture changed the physical target contract")
+        raise ValueError("RMSNorm capture changed the physical target contract")
     return updated
 
 
@@ -88,6 +100,10 @@ class CaptureBoundarySources(MatchedSources):
             or sha256(base_config) != spec["base_configuration_sha256"]
         ):
             raise ValueError("C.2 capture boundary or C1-A configuration changed")
+        self.restore_mid = "mid_capture" in spec
+        if self.restore_mid and spec["mid_capture"] != HISTORICAL_MID_CAPTURES:
+            raise ValueError("C.2 PRE/MID restoration requires both historical MID captures")
+        self.capture_arm = "C2-PreMid" if self.restore_mid else "C2-A"
         super().__init__(base_config)
         ref = spec["reference"]
         manifest_ref = EvidenceRef.model_validate(ref["run_manifest"])
@@ -102,7 +118,10 @@ class CaptureBoundarySources(MatchedSources):
         self.validate_reference()
         self.reference_layouts = {key: self.layout_by_model[key] for key in ORDER}
         self.layout_by_model.update(
-            {key: change_pre_capture(layout) for key, layout in self.reference_layouts.items()}
+            {
+                key: change_capture_boundaries(layout, restore_mid=self.restore_mid)
+                for key, layout in self.reference_layouts.items()
+            }
         )
 
     @property
@@ -153,7 +172,7 @@ class CaptureBoundarySources(MatchedSources):
     def output_root(self, arm):
         if arm != REFERENCE_ARM:
             raise PermissionError("C.2 admits only the capture-boundary arm")
-        return super().output_root(arm).parent.with_name("experiment-c2-rmsnorm") / "C2-A"
+        return super().output_root(arm).parent.with_name("experiment-c2-rmsnorm") / self.capture_arm
 
     def probe_bytes(self):
         config = self.config_for(REFERENCE_ARM)
@@ -211,6 +230,15 @@ class CaptureBoundaryBridge(MatchedTrainingBridge):
             or receipt["alignment_sha256"] != args.experiment_c1_alignment[1]
             or tuple(receipt["models"]) != ORDER
             or not all(receipt["models"][key]["boundary_parity"] == "PASS" for key in ORDER)
+            or (
+                self.matched.restore_mid
+                and any(
+                    receipt["models"][key].get("mid_capture")
+                    != HISTORICAL_MID_CAPTURES[key]
+                    or receipt["models"][key].get("mid_boundary_parity") != "PASS"
+                    for key in ORDER
+                )
+            )
             or any(
                 receipt["models"][entry["model"]]["initial_state_sha256"] != entry["sha256"]
                 for entry in self.matched.reference_manifest["initial_common_state_by_rank"]

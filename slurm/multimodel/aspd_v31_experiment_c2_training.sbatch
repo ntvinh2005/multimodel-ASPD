@@ -8,7 +8,12 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-c2-train-%j.out
 set -euo pipefail
 
-test "$#" -eq 5
+case "${6:-pre}" in
+  pre) config=experiment_c2_rmsnorm_capture.yaml; arm=C2-A ;;
+  pre-mid) config=experiment_c2_premid_rmsnorm_capture.yaml; arm=C2-PreMid ;;
+  *) exit 64 ;;
+esac
+[[ "$#" -eq 5 || "$#" -eq 6 ]]
 reviewed_sha="$1"
 alignment="$(realpath -e "$2")"
 auxk_receipt="$(realpath -e "$3")"
@@ -29,8 +34,8 @@ preflight_sha="$(sha256sum "${preflight}" | cut -d ' ' -f 1)"
 exec "${root}/repo/.venv/bin/torchrun" --standalone --nproc-per-node=2 \
     -m aspd.multimodel.cli.train_aspd_v3_2b \
     --mode pilot --strategy model_owned --max-steps 1221 \
-    --config configs/multimodel/aspd_v3/experiment_c2_rmsnorm_capture.yaml \
-    --run-dir "${root}/work/out/multimodel/aspd_v3/experiment-c2-rmsnorm/C2-A/job_${SLURM_JOB_ID}" \
+    --config "configs/multimodel/aspd_v3/${config}" \
+    --run-dir "${root}/work/out/multimodel/aspd_v3/experiment-c2-rmsnorm/${arm}/job_${SLURM_JOB_ID}" \
     --experiment-c1-arm C1-A --experiment-c1-alignment "${alignment}" "${alignment_sha}" \
     --experiment-c1-auxk-receipt "${auxk_receipt}" "${auxk_sha}" \
     --experiment-c2-preflight "${preflight}" "${preflight_sha}" \
