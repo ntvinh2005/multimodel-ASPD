@@ -9,7 +9,7 @@
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-d-10m-%j.out
 set -euo pipefail
 
-test "$#" -eq 5
+test "$#" -eq 5 || test "$#" -eq 6
 reviewed_sha="$1"
 config="$(realpath -e -- "$2")"
 static="$(realpath -e -- "$3")"
@@ -55,15 +55,43 @@ pilot="${base}_1221"
 early_auxk="${workflow}/auxk_4.json"
 natural_auxk="${workflow}/auxk_500.json"
 
-run_stage preflight 4 "${preflight}" ""
-"${evaluate[@]}" --training-report "${preflight}/preflight_report.json" \
+if [[ "$#" -eq 6 ]]; then
+    # Use the original measured report when publication of its conventional alias failed.
+    preflight_report="$(realpath -e -- "$6")"
+    preflight_checkpoint="$("${python}" - "${preflight_report}" "${scope}" "${scope_sha}" "${reviewed_sha}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+from aspd.multimodel.v3.experiment_c import sha256
+from aspd.multimodel.v3.experiment_c_admission import require_reviewed_ancestor, validate_preflight_report
+
+report_path, scope_path = map(Path, sys.argv[1:3])
+scope_sha, execution_sha = sys.argv[3:5]
+if sha256(scope_path) != scope_sha:
+    raise PermissionError("Pilot scope digest changed")
+scope = json.loads(scope_path.read_bytes())
+if scope.get("recovery_preflight_report_sha256") != sha256(report_path):
+    raise PermissionError("Recovery preflight report differs from the bound pilot scope")
+report = json.loads(report_path.read_bytes())
+validate_preflight_report(report)
+require_reviewed_ancestor(report["git_sha"], execution_sha)
+print(report["checkpoint_path"])
+PY
+)"
+else
+    run_stage preflight 4 "${preflight}" ""
+    preflight_report="${preflight}/preflight_report.json"
+    preflight_checkpoint="${preflight}/checkpoints/step-000000004"
+fi
+"${evaluate[@]}" --training-report "${preflight_report}" \
     --output "${early_auxk}" --early-auxk-canary
-run_stage pilot 500 "${bounded}" "${preflight}/checkpoints/step-000000004" \
-    --predecessor "${preflight}/preflight_report.json" --auxk-canary "${early_auxk}"
+run_stage pilot 500 "${bounded}" "${preflight_checkpoint}" \
+    --predecessor "${preflight_report}" --auxk-canary "${early_auxk}"
 "${evaluate[@]}" --training-report "${bounded}/benchmark_report.json" \
     --output "${natural_auxk}" --auxk-backend-canary
 run_stage pilot 1221 "${pilot}" "${bounded}/checkpoints/step-000000500" \
     --predecessor "${bounded}/benchmark_report.json" --auxk-canary "${natural_auxk}" \
-    --original-preflight "${preflight}/preflight_report.json" --early-auxk-canary "${early_auxk}"
+    --original-preflight "${preflight_report}" --early-auxk-canary "${early_auxk}"
 "${evaluate[@]}" --training-report "${pilot}/benchmark_report.json" \
     --output "${workflow}/validation_1221.json"

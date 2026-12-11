@@ -46,3 +46,9 @@ Slurm recorded `FAILED 1:0` on December 11 after 17 minutes 45 seconds on two B2
 The two passes reached the same encoder-probe destination. The replay raised `FileExistsError` when that destination already existed, interrupting report publication before the authorized 10M stage. The trainer now skips encoder-probe publication on the reference-only final update and publishes it after the replay parity and checkpoint checks. The failed run and recovery checkpoint are preserved. Step-1 concentration warnings are too early to establish dictionary collapse.
 
 Ruff and `git diff --check` passed. The corrected code passed 74 CPU regressions with `pytest -q tests/test_multimodel_experiment_d.py tests/test_multimodel_experiment_c2.py tests/test_multimodel_experiment_c_b200.py tests/test_multimodel_v3_production.py`. The corrected GPU preflight remains unrun.
+
+## Pilot attempt 55316461 and verified preflight recovery
+
+The retry recorded **BITWISE_EXACT** next-update replay, a successful parameter and Adam restore, an immutable source state on both ranks, and 32,768 unique anchors with zero repeats. The step-4 checkpoint marker matches manifest SHA-256 `d5a5742ad902a66e133f6ed74242909caec5fa9cb403745de3ce25f6a1729ae3`. The benchmark report was committed to disk at SHA-256 `628b1acd24933e18fe92aa89891f43acf1b2134893f13b62e2c1986f5016e9c8`. Slurm reported `FAILED 1:0` after 16 minutes 52 seconds because the Experiment D runtime object lacked the output path for the second copy of that report, `preflight_report.json`.
+
+The bridge now binds the preflight report path to the fresh run directory. The pilot launcher can reuse the existing, digest-bound benchmark report after validating its checkpoint and ancestry. The original evidence and first failed attempt remain on disk. Both real-pool AuxK checks and the held-out qualification still apply to the resumed pilot.

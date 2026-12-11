@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 import json
+from dataclasses import replace
 from math import isclose
 from pathlib import Path
 from types import SimpleNamespace
@@ -302,6 +302,7 @@ class ExperimentDBridge(TrainingBridge):
     def __init__(self, path, args, git_sha):
         self.spec = spec = ExperimentD(path)
         self.config = spec.config
+        self.config.runtime.preflight_evidence = str(args.run_dir / "preflight_report.json")
         self.order = ORDER
         self.output_root = Path(spec.runtime["output_root"])
         self.main = args.mode == "main"
