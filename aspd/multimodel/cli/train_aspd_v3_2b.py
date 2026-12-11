@@ -1263,9 +1263,14 @@ def main() -> None:
     from aspd.multimodel.v3.experiment_c import FAMILY as EXPERIMENT_C_FAMILY
     from aspd.multimodel.v3.experiment_c1 import FAMILY as EXPERIMENT_C1_FAMILY
     from aspd.multimodel.v3.experiment_c2 import FAMILY as EXPERIMENT_C2_FAMILY
+    from aspd.multimodel.v3.experiment_d import FAMILY as EXPERIMENT_D_FAMILY
 
     experiment_c = None
     config_identity = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    experiment_d = (
+        isinstance(config_identity, dict)
+        and config_identity.get("experiment_family") == EXPERIMENT_D_FAMILY
+    )
     capture_ablation = (
         isinstance(config_identity, dict)
         and config_identity.get("experiment_family") == EXPERIMENT_C2_FAMILY
@@ -1283,13 +1288,22 @@ def main() -> None:
         raise PermissionError("Experiment C.1 arguments require its dedicated configuration")
     if (
         isinstance(config_identity, dict)
-        and (config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY or matched_sources)
+        and (config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY or matched_sources or experiment_d)
     ):
         from aspd.multimodel.v3.experiment_c_training import TrainingBridge
 
         if layer_masking is not None or args.continuation_authorization is not None:
             raise PermissionError("historical authorization paths cannot admit Experiment C")
-        if capture_ablation:
+        if experiment_d:
+            from aspd.multimodel.v3.experiment_c2 import save_initial_readouts, save_probe
+            from aspd.multimodel.v3.experiment_d import (
+                EXTRA_DIAGNOSTICS as EXTRA_DIAGNOSTIC_STEPS,
+                PROBE_STEPS,
+                ExperimentDBridge,
+            )
+
+            experiment_c = ExperimentDBridge(args.config, args, git_sha)
+        elif capture_ablation:
             from aspd.multimodel.v3.experiment_c2 import (
                 EXTRA_DIAGNOSTIC_STEPS,
                 PROBE_STEPS,
@@ -2263,7 +2277,7 @@ def main() -> None:
                 completed_steps if collect_step_diagnostics else None
             )
         observe_gate_health = collect_step_diagnostics
-        if capture_ablation and completed_steps + 1 in EXTRA_DIAGNOSTIC_STEPS:
+        if (capture_ablation or experiment_d) and completed_steps + 1 in EXTRA_DIAGNOSTIC_STEPS:
             collect_step_diagnostics = True
             diagnostic_parameter_step = completed_steps
         for pool_index in range(config.architecture.pools_per_step):
@@ -2359,7 +2373,7 @@ def main() -> None:
             pool_losses.append(losses)
             del capture, pool
 
-        if capture_ablation:
+        if capture_ablation or experiment_d:
             experiment_c.verify_order(completed_steps + 1, step_anchor_ids)
         with _timed(args.profile_stages, stage, "gradient_sync_validation_normalization"):
             if args.strategy == "model_owned":
@@ -2515,7 +2529,7 @@ def main() -> None:
                 }
             if mask_diagnostics is not None:
                 metrics_row["layer_masking_by_rank"] = mask_diagnostics
-            if capture_ablation:
+            if capture_ablation or experiment_d:
                 metrics_row["diagnostic_only"] = collect_step_diagnostics and not observe_gate_health
             if getattr(config, "monitoring", None) is not None and observe_gate_health:
                 if health_monitor is None:
@@ -2957,9 +2971,15 @@ def main() -> None:
                         ),
                     },
                 )
-        if capture_ablation and (completed_steps in PROBE_STEPS or checkpoint_boundary_required):
+        if (capture_ablation or experiment_d) and (completed_steps in PROBE_STEPS or checkpoint_boundary_required):
+            if experiment_d:
+                probe_bytes = experiment_c.spec.storage_projection(
+                    used=0, steps=1221, free=0, ceiling=0,
+                )["encoder_probe_bytes"]
+            else:
+                probe_bytes = experiment_c.matched.probe_bytes()
             reserve = _broadcast_object(
-                experiment_c.storage_ready(experiment_c.matched.probe_bytes()) if rank == 0 else None
+                experiment_c.storage_ready(probe_bytes) if rank == 0 else None
             )
             if not reserve["ready"]:
                 raise RuntimeError(f"C.2 encoder probe lacks storage admission: {reserve}")

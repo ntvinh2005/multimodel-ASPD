@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "accepted": 3304,
+    "article_screen": 32170,
+    "metadata_screen": 27830,
+    "metadata_stale_or_missing": 56
+  },
+  "inventory_manifest_sha256": "8606be606272880c78b10a09535c8ac3bcc96fc98a73dbfd6d8bb03bf08f039a",
+  "inventory_shard": {
+    "MD5checksum": "be6b2078838e397a442790644cd5a379",
+    "key": "inventory-reports/pmc-oa-opendata/metadata/data/913a96a0-8b8f-48f2-98e7-094c2f92ba3a.csv.gz",
+    "size": 31321222
+  },
+  "next_metadata_offset": 63360,
+  "output_sha256": "0e12c76a8164a104ac962ac50ec60336122be19b39613b5c2ceca90a720407da",
+  "source_inventory": "inventory-reports/pmc-oa-opendata/metadata/2026-12-10T01-00Z/manifest.json"
+}

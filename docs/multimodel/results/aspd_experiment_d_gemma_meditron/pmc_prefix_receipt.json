@@ -1,0 +1,14 @@
+{
+  "source_inventory": "inventory-reports/pmc-oa-opendata/metadata/2026-12-10T01-00Z/manifest.json",
+  "inventory_manifest_sha256": "8606be606272880c78b10a09535c8ac3bcc96fc98a73dbfd6d8bb03bf08f039a",
+  "inventory_shard": {
+    "key": "inventory-reports/pmc-oa-opendata/metadata/data/913a96a0-8b8f-48f2-98e7-094c2f92ba3a.csv.gz",
+    "size": 31321222,
+    "MD5checksum": "be6b2078838e397a442790644cd5a379"
+  },
+  "selection": "First 2304 complete accepted records from sealed PMCOA acquisition order",
+  "counts": {
+    "accepted": 2304
+  },
+  "output_sha256": "e17ec8f624514ddfaa048c7a94492d904b3b569143ae61447478fd4c61cecee5"
+}

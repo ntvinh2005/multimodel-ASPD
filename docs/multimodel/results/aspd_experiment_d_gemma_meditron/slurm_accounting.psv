@@ -1,0 +1,2 @@
+JobID|JobName|State|ExitCode|Elapsed|AllocTRES|NodeList
+55233490|aspd-d-native|COMPLETED|0:0|00:01:36|billing=8,cpu=8,energy=47903,gres/gpu:b200=2,gres/gpu=2,mem=64G,node=1|c1001a-s15

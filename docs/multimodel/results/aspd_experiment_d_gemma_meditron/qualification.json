@@ -1,0 +1,36 @@
+{
+  "behavior": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/native/behavior.json",
+    "sha256": "9af9b31a8b7f69696630299a96603edce73b9cdac5b7322b8fff270b40923062"
+  },
+  "capture_checks": {
+    "gemma": {
+      "early_exit_capture_parity": "PASS",
+      "frozen_parameters": "PASS",
+      "hook_forward_immutability": "PASS",
+      "maximum_native_projection_absolute_error": 0.0,
+      "model": "gemma",
+      "status": "PASS",
+      "targets": 56
+    },
+    "meditron": {
+      "early_exit_capture_parity": "PASS",
+      "frozen_parameters": "PASS",
+      "hook_forward_immutability": "PASS",
+      "maximum_native_projection_absolute_error": 0.0,
+      "model": "meditron",
+      "status": "PASS",
+      "targets": 56
+    }
+  },
+  "device_names": [
+    "NVIDIA B200",
+    "NVIDIA B200"
+  ],
+  "parameter_differences": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/native/parameter_differences.json",
+    "sha256": "4310b44aa1825a049e322616babcb6492007ab3108c98ec1a6f64e61ab60948f"
+  },
+  "source_manifest_sha256": "a293d30acedd7ddd8a3acb4630d5ad9a3103fbba90831a7d62fce30ec37b7bb7",
+  "status": "UNQUALIFIED"
+}

@@ -1,0 +1,175 @@
+{
+  "control_limit": "ARC matches answer count; difficulty and question length are uncontrolled.",
+  "datasets": {
+    "arc": {
+      "disagreements": 9,
+      "items": 128,
+      "mean_absolute_centered_logprob_shift_nats": 1.010498041050596,
+      "meditron_minus_gemma_accuracy_ci": [
+        -0.046875,
+        0.0390625
+      ],
+      "meditron_minus_gemma_correct_logprob_ci": [
+        0.13362259963432735,
+        0.31213248006879446
+      ],
+      "meditron_minus_gemma_margin_ci": [
+        -2.4775512375365,
+        -1.977990708299876
+      ],
+      "model": {
+        "gemma": {
+          "accuracy": 0.9140625,
+          "correct_logprob_nats": -0.5585141839692369,
+          "margin_nats": 4.920898420386948
+        },
+        "meditron": {
+          "accuracy": 0.9140625,
+          "correct_logprob_nats": -0.33995396562386304,
+          "margin_nats": 2.6904296882566996
+        }
+      }
+    },
+    "medmcqa": {
+      "disagreements": 51,
+      "items": 128,
+      "mean_absolute_centered_logprob_shift_nats": 0.8182983349215647,
+      "meditron_minus_gemma_accuracy_ci": [
+        -0.09375,
+        0.078125
+      ],
+      "meditron_minus_gemma_correct_logprob_ci": [
+        0.8735898372440716,
+        1.2506032614124707
+      ],
+      "meditron_minus_gemma_margin_ci": [
+        -0.39357909513273626,
+        0.31838379836990505
+      ],
+      "model": {
+        "gemma": {
+          "accuracy": 0.4609375,
+          "correct_logprob_nats": -2.2589767697500065,
+          "margin_nats": 0.09570311743300408
+        },
+        "meditron": {
+          "accuracy": 0.453125,
+          "correct_logprob_nats": -1.1959451266448013,
+          "margin_nats": 0.06640624912688509
+        }
+      }
+    },
+    "medqa": {
+      "disagreements": 27,
+      "items": 128,
+      "mean_absolute_centered_logprob_shift_nats": 0.8709106452006381,
+      "meditron_minus_gemma_accuracy_ci": [
+        -0.09375,
+        0.0234375
+      ],
+      "meditron_minus_gemma_correct_logprob_ci": [
+        0.9466030915966257,
+        1.360202721040696
+      ],
+      "meditron_minus_gemma_margin_ci": [
+        -0.3472045793751022,
+        0.4570312315336196
+      ],
+      "model": {
+        "gemma": {
+          "accuracy": 0.4609375,
+          "correct_logprob_nats": -2.445685090497136,
+          "margin_nats": -0.18164062092546374
+        },
+        "meditron": {
+          "accuracy": 0.4296875,
+          "correct_logprob_nats": -1.2921475323382765,
+          "margin_nats": -0.11621093389112502
+        }
+      }
+    },
+    "pubmedqa": {
+      "disagreements": 55,
+      "items": 128,
+      "mean_absolute_centered_logprob_shift_nats": 1.0224609355080045,
+      "meditron_minus_gemma_accuracy_ci": [
+        -0.2265625,
+        -0.0390625
+      ],
+      "meditron_minus_gemma_correct_logprob_ci": [
+        0.583972356216691,
+        0.9645341825424112
+      ],
+      "meditron_minus_gemma_margin_ci": [
+        -1.21778564688575,
+        -0.4696899479939019
+      ],
+      "model": {
+        "gemma": {
+          "accuracy": 0.640625,
+          "correct_logprob_nats": -1.8607345398049802,
+          "margin_nats": 0.9677734388969839
+        },
+        "meditron": {
+          "accuracy": 0.5078125,
+          "correct_logprob_nats": -1.0880247973254882,
+          "margin_nats": 0.1123046861612238
+        }
+      }
+    }
+  },
+  "exclusions": {
+    "arc": {
+      "duplicate": 0,
+      "invalid": 0,
+      "token_boundary": 0
+    },
+    "medmcqa": {
+      "duplicate": 0,
+      "invalid": 0,
+      "token_boundary": 0
+    },
+    "medqa": {
+      "duplicate": 0,
+      "invalid": 0,
+      "token_boundary": 0
+    },
+    "pubmedqa": {
+      "duplicate": 0,
+      "invalid": 0,
+      "token_boundary": 0
+    }
+  },
+  "medical_exam_minus_arc_item_bootstrap_ci": [
+    -0.2234809827098843,
+    -0.10882109841018062
+  ],
+  "medical_exam_minus_arc_mean_absolute_centered_shift_nats": -0.16589355098949454,
+  "sources": {
+    "arc": {
+      "file": "ARC-Easy/test-00000-of-00001.parquet",
+      "repo": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+    },
+    "medmcqa": {
+      "file": "data/validation-00000-of-00001.parquet",
+      "repo": "openlifescienceai/medmcqa",
+      "revision": "91c6572c454088bf71b679ad90aa8dffcd0d5868",
+      "sha256": "b768a1ea34afc9f80d3106d9b21f80fa8a00ec450a1f6cd641af72ca9e591021"
+    },
+    "medqa": {
+      "file": "phrases_no_exclude_test.jsonl",
+      "repo": "GBaker/MedQA-USMLE-4-options",
+      "revision": "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18",
+      "sha256": "c3b905ccfa66152dc25afbcb2c10e86c0bdb208824f0658fcdb2c040f60a2beb"
+    },
+    "pubmedqa": {
+      "file": "pqa_labeled/train-00000-of-00001.parquet",
+      "repo": "qiaojin/PubMedQA",
+      "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
+      "sha256": "3d56bd1abc11884579ecc3aab9dd3cdfce8b7cf54715daeca93b8022b7be231c"
+    }
+  },
+  "status": "UNQUALIFIED"
+}

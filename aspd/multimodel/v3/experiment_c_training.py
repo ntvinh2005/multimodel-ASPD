@@ -283,6 +283,7 @@ def manifest_mixed_stream(
     prefix_dataset=None,
     target_split="train",
     alignment_order=ORDER,
+    related_dataset_id="experiment-c-related",
 ):
     """Consume the exact, screened ordered corpus that supplied the capacity evidence."""
     refs = {"general": general_ref, "related": related_ref}
@@ -319,7 +320,7 @@ def manifest_mixed_stream(
     )
     related = PileAlignedAnchorStream(
         dataset=documents["related"],
-        dataset_id="experiment-c-related",
+        dataset_id=related_dataset_id,
         dataset_revision=documents["related"].identity,
         dedup_path=run_dir / "stream_dedup_related.sqlite",
         **common,

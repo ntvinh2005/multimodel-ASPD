@@ -7,11 +7,13 @@ import hashlib
 import math
 import time
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 import torch
 import torch.distributed as dist
+import yaml
 
 from aspd.multimodel.cli.experiment_c_olmo_milsub import read, write
 from aspd.multimodel.cli.experiment_c_prepare_500 import verify_checkpoint
@@ -59,7 +61,7 @@ GATE_READOUTS = (
 
 
 @torch.no_grad()
-def measure_pool(owner, capture, *, gate_diagnostics=False):
+def measure_pool(owner, capture, *, gate_diagnostics=False, parameter_diff_context=None):
     with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
         scores, sparse, continuous, binary = owner.encode(
             capture, collect_diagnostics=gate_diagnostics, update_statistics=False
@@ -70,9 +72,10 @@ def measure_pool(owner, capture, *, gate_diagnostics=False):
                 capture, scores, sparse, continuous, auxk_may_be_active=False
             )
         }
-        internal = {
-            name: float(fvu) for name, _, fvu, _ in owner.internal_loss_terms(capture, binary)
-        }
+        internal, banks = {}, {}
+        for name, site, fvu, _ in owner.internal_loss_terms(capture, binary):
+            internal[name] = float(fvu)
+            banks[name] = site
     readout = {
         "model": owner.local_model_key,
         "activation_fvu": activation,
@@ -88,6 +91,24 @@ def measure_pool(owner, capture, *, gate_diagnostics=False):
             site: {key: values[key] for key in GATE_READOUTS}
             for site, values in owner.latest_gate_diagnostics.items()
         }
+    if parameter_diff_context is not None:
+        from aspd.multimodel.v3.experiment_d_diff import measure_parameter_difference
+
+        readout["internal_banks"] = banks
+        native, domains = parameter_diff_context
+        readout["parameter_difference"] = measure_parameter_difference(
+            owner, native, capture, {site: value.values > 0 for site, value in sparse.items()}, domains,
+        )
+        readout["domain_gate_support"] = {}
+        for domain in sorted(set(domains)):
+            positions = [i for i, value in enumerate(domains) if value == domain]
+            readout["domain_gate_support"][domain] = {
+                "anchors": len(positions),
+                "gate_counts_by_bank": {
+                    site: (value.values[capture.valid_anchors][positions] > 0).sum(0).tolist()
+                    for site, value in sparse.items()
+                },
+            }
     return readout
 
 
@@ -208,6 +229,43 @@ def measure_early_auxk(owner, capture, config, device):
             owner.gates[site].n_pools_not_active.copy_(counter)
 
 
+
+def qualify_experiment_d(observations, monitoring):
+    coverage = len(observations) >= VALIDATION_POOLS and all(
+        set(row["domains"]) == {"general", "related"} for row in observations
+    )
+    checks = {}
+    for site in ("pre", "mid"):
+        per_pool = [row["models"][0]["gate_diagnostics"][site] for row in observations]
+        values = {
+            "median_effective_dictionary_size": median(v["effective_dictionary_size_in_pool"] for v in per_pool),
+            "max_top_1pct_share": max(v["top_1_percent_firing_share_in_pool"] for v in per_pool),
+            "max_top_10pct_share": max(v["top_10_percent_firing_share_in_pool"] for v in per_pool),
+            "minimum_positive_firings_per_anchor": min(v["positive_firings_per_anchor"] for v in per_pool),
+        }
+        models = [result for row in observations for result in row["models"]]
+        fvu = {
+            "activation_fvu": [value for model in models for name, value in model["activation_fvu"].items()
+                               if name.startswith(f"{site}/")],
+            "internal_fvu": [value for model in models for name, value in model["internal_fvu"].items()
+                             if model["internal_banks"][name] == site],
+        }
+        values["fvu_mean_by_objective"] = {
+            key: sum(metrics) / len(metrics) if metrics else None for key, metrics in fvu.items()
+        }
+        values["passes"] = (
+            values["median_effective_dictionary_size"] >= monitoring["minimum_effective_dictionary_size"]
+            and values["max_top_1pct_share"] <= monitoring["maximum_top_1_percent_share"]
+            and values["max_top_10pct_share"] <= monitoring["maximum_top_10_percent_share"]
+            and values["minimum_positive_firings_per_anchor"] == 32
+            and all(metrics and all(math.isfinite(x) for x in metrics)
+                    and sum(metrics) / len(metrics) <= 0.85 for metrics in fvu.values())
+        )
+        checks[site] = values
+    return {"passes_domains": coverage, "banks": checks,
+            "passed": coverage and all(bank["passes"] for bank in checks.values())}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("config", "static", "training-report", "output"):
@@ -218,12 +276,20 @@ def main():
     mode.add_argument("--early-auxk-canary", action="store_true")
     args = parser.parse_args()
     auxk_canary = args.auxk_backend_canary or args.early_auxk_canary
-    spec = ExperimentC.load(args.config)
+    from aspd.multimodel.v3.experiment_d import FAMILY, ExperimentD
+    from aspd.multimodel.v3.experiment_d import ORDER as D_ORDER
+    from aspd.multimodel.v3.experiment_d_models import load_model, load_tokenizer
+
+    experiment_d = yaml.safe_load(args.config.read_text()).get("experiment_family") == FAMILY
+    spec = ExperimentD(args.config) if experiment_d else ExperimentC.load(args.config)
+    order = D_ORDER if experiment_d else ORDER
     evidence = read(args.static)
     dataset_ref = EvidenceRef.model_validate(evidence["dataset"])
     alignment_ref = EvidenceRef.model_validate(evidence["alignment"])
     dataset, alignment = dataset_ref.load(), alignment_ref.load()
-    source = EvidenceRef.model_validate(evidence["source_verification"]).load()
+    source_key = "sources" if experiment_d else "source_verification"
+    source = EvidenceRef.model_validate(evidence[source_key]).load()
+    models = spec.config.models if experiment_d else spec.models
     report = read(args.training_report)
     related_order = dataset.get("related_order_pilot")
     checkpoint, step = select_evaluation_checkpoint(
@@ -235,9 +301,9 @@ def main():
         or report["dataset_manifest_sha256"] != dataset_ref.sha256
         or report["alignment_manifest_sha256"] != alignment_ref.sha256
         or report["config_fingerprint"] != spec.fingerprint()
-        or report["model_revisions"] != {item.key: item.revision for item in spec.models}
+        or report["model_revisions"] != {item.key: item.revision for item in models}
         or report["mode"] != ("preflight" if args.early_auxk_canary else "pilot")
-        or (args.early_auxk_canary and related_order is None)
+        or (args.early_auxk_canary and related_order is None and not experiment_d)
     ):
         raise PermissionError("held-out evaluation checkpoint or corpus provenance changed")
 
@@ -248,25 +314,33 @@ def main():
         or "B200" not in torch.cuda.get_device_name(device)
     ):
         raise PermissionError("pilot validation needs the approved dual-B200 allocation")
-    snapshots = Path(source["snapshots"])
-    native_configs = {key: normalize_config(read(snapshots / key / "config.json")) for key in ORDER}
-    registry = {
-        item.key: olmo_layout(
-            item.key, item.model_id, item.revision, native_configs[item.key], spec.selected_layers
+    local_key = order[rank]
+    if experiment_d:
+        snapshots = {key: Path(source["directories"][key]) for key in order}
+        registry = spec.registry
+        native = load_model(registry[local_key], snapshots[local_key], device).forward_model
+        get_tokenizer = load_tokenizer
+        config = spec.config
+    else:
+        snapshots = {key: Path(source["snapshots"]) / key for key in order}
+        native_configs = {key: normalize_config(read(snapshots[key] / "config.json")) for key in order}
+        registry = {
+            item.key: olmo_layout(
+                item.key, item.model_id, item.revision, native_configs[item.key], spec.selected_layers
+            )
+            for item in spec.models
+        }
+        spec.models[rank].verify_payload(snapshots[local_key])
+        native = load_frozen_olmo(
+            snapshots[local_key], registry[local_key], native_configs[local_key], device=str(device)
         )
-        for item in spec.models
-    }
-    local_key = ORDER[rank]
-    spec.models[rank].verify_payload(snapshots / local_key)
-    native = load_frozen_olmo(
-        snapshots / local_key, registry[local_key], native_configs[local_key], device=str(device)
-    )
-    tokenizer = load_olmo_tokenizer(snapshots / local_key)
-    config = SimpleNamespace(
-        architecture=SimpleNamespace(**spec.architecture),
-        objective=spec.objective,
-        fingerprint=spec.fingerprint,
-    )
+        get_tokenizer = load_olmo_tokenizer
+        config = SimpleNamespace(
+            architecture=SimpleNamespace(**spec.architecture),
+            objective=spec.objective,
+            fingerprint=spec.fingerprint,
+        )
+    tokenizer = get_tokenizer(snapshots[local_key])
     owner = ModelOwnedMain2B(config, registry, local_key, device=device, dtype=torch.float32)
     owner.requires_grad_(auxk_canary).eval()
     if auxk_canary:
@@ -285,26 +359,27 @@ def main():
         stream = None
         if rank == 0:
             tokens = {
-                key: tokenizer if key == local_key else load_olmo_tokenizer(snapshots / key)
-                for key in ORDER
+                key: tokenizer if key == local_key else get_tokenizer(snapshots[key])
+                for key in order
             }
             stream = manifest_mixed_stream(
                 spec,
                 Path(scratch),
                 EvidenceRef.model_validate(dataset["general_stream"]),
-                EvidenceRef.model_validate(dataset["related_stream"]),
+                EvidenceRef.model_validate(dataset["medical_stream" if experiment_d else "related_stream"]),
                 tokens,
-                {key: registry[key].tokenizer_revision for key in ORDER},
-                target_split="validation",
+                {key: registry[key].tokenizer_revision for key in order},
+                target_split="validation", alignment_order=order,
+                related_dataset_id="experiment-d-medical" if experiment_d else "experiment-c-related",
             )
         try:
             for _ in range(1 if auxk_canary else VALIDATION_POOLS):
                 payload = stream.next_pool().to_payload() if stream is not None else None
                 pool = AlignedAnchorPool.from_payload(_broadcast_object(payload))
                 pool.validate(
-                    expected_anchors=spec.architecture["pool_tokens"],
+                    expected_anchors=config.architecture.pool_tokens,
                     sequence_length=spec.data["sequence_length"],
-                    model_order=ORDER,
+                    model_order=order,
                 )
                 if all_anchors.intersection(pool.anchor_ids):
                     raise PermissionError("held-out validation pools repeat accepted anchors")
@@ -323,12 +398,15 @@ def main():
                     measure = measure_early_auxk if args.early_auxk_canary else measure_auxk_backends
                     local = measure(owner, capture, config, device)
                 else:
+                    domains = [pool.source_observations[ix]["domain"]
+                               for ix in pool.models[local_key].anchor_document_indices]
                     local = measure_pool(
                         owner, capture,
-                        gate_diagnostics=args.health_pause_review or related_order is not None,
+                        gate_diagnostics=args.health_pause_review or related_order is not None or experiment_d,
+                        parameter_diff_context=(native, domains) if experiment_d else None,
                     )
                 dist.all_gather_object(per_model, local)
-                if [item["model"] for item in per_model] != list(ORDER) or (
+                if [item["model"] for item in per_model] != list(order) or (
                     not auxk_canary
                     and per_model[0]["shared_support_sha256"] != per_model[1]["shared_support_sha256"]
                 ):
@@ -338,6 +416,8 @@ def main():
                         "ordered_anchors_sha256": digest(list(pool.anchor_ids)),
                         "document_ids": list(pool.document_ids),
                         "models": per_model,
+                        **({"domains": sorted({item["domain"] for item in pool.source_observations})}
+                           if experiment_d else {}),
                     }
                 )
         finally:
@@ -346,6 +426,10 @@ def main():
     passed = not auxk_canary or all(
         model["passes"] for observation in observations for model in observation["models"]
     )
+    qualification = None
+    if experiment_d and not auxk_canary:
+        qualification = qualify_experiment_d(observations, spec.monitoring)
+        passed = qualification["passed"]
     scope = "validation_reconstruction_at_10m"
     if args.auxk_backend_canary:
         scope = "native_pool_auxk_fp32_parity_without_adam"
@@ -367,12 +451,13 @@ def main():
                 "unique_validation_anchors": len(all_anchors),
                 **({"related_order_arm": related_order["arm"]} if related_order else {}),
                 "pools": observations,
+                **({"pilot_qualification": qualification} if qualification is not None else {}),
             },
         )
     dist.barrier()
     dist.destroy_process_group()
     if not passed:
-        raise SystemExit(f"Native AuxK parity failed, see {args.output}")
+        raise SystemExit(f"Checkpoint evaluation did not qualify. See {args.output}")
 
 
 if __name__ == "__main__":

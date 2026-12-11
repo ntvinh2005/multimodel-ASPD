@@ -1,0 +1,53 @@
+{
+  "config_metadata_differences": {
+    "_name_or_path": {
+      "gemma": null,
+      "meditron": "/mloscratch/homes/meditron-team/models/gemma2/checkpoint-1854"
+    },
+    "eos_token_id": {
+      "gemma": [
+        1,
+        107
+      ],
+      "meditron": 1
+    },
+    "transformers_version": {
+      "gemma": "4.42.4",
+      "meditron": "4.46.1"
+    },
+    "use_cache": {
+      "gemma": true,
+      "meditron": false
+    }
+  },
+  "directories": {
+    "gemma": "/blue/thai/share/multimodel-ASPD/cache/huggingface/hub/models--google--gemma-2-2b-it/snapshots/299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "meditron": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/models/meditron"
+  },
+  "dtypes": {
+    "BF16": 288
+  },
+  "equal_chat_template": true,
+  "lineage": "UNRESOLVED_DIRECT_PARENT_CHECKPOINT_MODEL_DIFFING_ONLY",
+  "revisions": {
+    "gemma": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
+    "meditron": "fb90da902bbf1cb549467702be52524b352f2dac"
+  },
+  "status": "PASS",
+  "tensors": 288,
+  "tokenizer_sha256": {
+    "gemma": "3f289bc05132635a8bc7aca7aa21255efd5e18f3710f43e3cdb96bcd41be4922",
+    "meditron": "5f7eee611703c5ce5d1eee32d9cdcfe465647b8aff0c1dfb3bed7ad7dbb05060"
+  },
+  "vocabulary": 256000,
+  "weight_sha256": {
+    "gemma": [
+      "532d792c9178805064170a3ec485b7dedbfccc6fd297b92c31a6091b6c7e41bf",
+      "6d6d9ce84db398fb6e0191f91542e5da0a73da2cb695e172a24edc2146dc8d20"
+    ],
+    "meditron": [
+      "629b6c82afc7c798a78fd7940404debc3580ce7a66cd870bcdb754011c39ab76",
+      "9591cd00015a0a0947b81e3c446d35e6b65b363e078507b220def73e3b3b78f0"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "arc": {
+    "slate_mass_nats": {
+      "gemma": -0.32100841749299147,
+      "meditron": -0.014310803842258944,
+      "paired_difference": 0.30669761365073256,
+      "item_bootstrap_95": [
+        0.26627683987243117,
+        0.3498144758003221
+      ]
+    },
+    "restricted_correct_logprob_nats": {
+      "gemma": -0.2375057664762455,
+      "meditron": -0.32564316178160413,
+      "paired_difference": -0.0881373953053586,
+      "item_bootstrap_95": [
+        -0.1613733747363497,
+        -0.010090284324399632
+      ]
+    }
+  },
+  "medmcqa": {
+    "slate_mass_nats": {
+      "gemma": -0.7629920295928536,
+      "meditron": -0.0075262890871761095,
+      "paired_difference": 0.7554657405056775,
+      "item_bootstrap_95": [
+        0.6998293222990914,
+        0.8120010732468687
+      ]
+    },
+    "restricted_correct_logprob_nats": {
+      "gemma": -1.4959847401571529,
+      "meditron": -1.1884188375576252,
+      "paired_difference": 0.30756590259952765,
+      "item_bootstrap_95": [
+        0.1346232562899911,
+        0.4809023242416847
+      ]
+    }
+  },
+  "medqa": {
+    "slate_mass_nats": {
+      "gemma": -0.6701494690587904,
+      "meditron": -0.018578553925353247,
+      "paired_difference": 0.6515709151334372,
+      "item_bootstrap_95": [
+        0.6049113787616239,
+        0.7002989939369682
+      ]
+    },
+    "restricted_correct_logprob_nats": {
+      "gemma": -1.7755356214383458,
+      "meditron": -1.2735689784129232,
+      "paired_difference": 0.5019666430254224,
+      "item_bootstrap_95": [
+        0.2996071406165758,
+        0.7110666882449841
+      ]
+    }
+  },
+  "pubmedqa": {
+    "slate_mass_nats": {
+      "gemma": -0.894144944705803,
+      "meditron": -0.1038598671177656,
+      "paired_difference": 0.7902850775880375,
+      "item_bootstrap_95": [
+        0.7315820337992364,
+        0.8500502555851654
+      ]
+    },
+    "restricted_correct_logprob_nats": {
+      "gemma": -0.9665895950991772,
+      "meditron": -0.9841649302077227,
+      "paired_difference": -0.017575335108545406,
+      "item_bootstrap_95": [
+        -0.18615280677447793,
+        0.16272094496382725
+      ]
+    }
+  }
+}

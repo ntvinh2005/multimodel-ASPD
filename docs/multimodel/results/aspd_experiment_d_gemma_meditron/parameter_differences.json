@@ -1,0 +1,4793 @@
+{
+  "rows": [
+    {
+      "dtype": "BF16",
+      "frobenius": 2.1956237093406745,
+      "relative_frobenius": 0.0024244716920479117,
+      "shape": [
+        256000,
+        2304
+      ],
+      "tensor": "model.embed_tokens.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.002690031766239362,
+      "relative_frobenius": 0.00013497180354087783,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.0.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.90342954648141,
+      "dtype": "BF16",
+      "frobenius": 0.3439481272476183,
+      "randomized_singular_values": [
+        0.11526946723461151,
+        0.07943210005760193,
+        0.06569384038448334,
+        0.058570727705955505,
+        0.055953770875930786,
+        0.053473737090826035,
+        0.04549975320696831,
+        0.040080685168504715
+      ],
+      "relative_frobenius": 0.009747603946055526,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.0.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 11.027952631820463,
+      "dtype": "BF16",
+      "frobenius": 0.31018987723727914,
+      "randomized_singular_values": [
+        0.09340716153383255,
+        0.07589001953601837,
+        0.04621943458914757,
+        0.04160862788558006,
+        0.0387599878013134,
+        0.0364842526614666,
+        0.033902283757925034,
+        0.03204556182026863
+      ],
+      "relative_frobenius": 0.00817370211089234,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.0.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.679673229406826,
+      "dtype": "BF16",
+      "frobenius": 0.3486356643192453,
+      "randomized_singular_values": [
+        0.12580573558807373,
+        0.11911055445671082,
+        0.0628664642572403,
+        0.058844342827796936,
+        0.04950937628746033,
+        0.04703184962272644,
+        0.04620785266160965,
+        0.04210992529988289
+      ],
+      "relative_frobenius": 0.009474747626531214,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.0.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005832371476323362,
+      "relative_frobenius": 2.0707594285695595e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.0.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0014458521194485898,
+      "relative_frobenius": 0.0001059099508336266,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.0.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0013161210900431992,
+      "relative_frobenius": 3.3225834403686425e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.0.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.720371248653225,
+      "dtype": "BF16",
+      "frobenius": 0.15789774730556674,
+      "randomized_singular_values": [
+        0.09573303908109665,
+        0.0508771650493145,
+        0.037731703370809555,
+        0.03318890556693077,
+        0.028830422088503838,
+        0.0280448067933321,
+        0.024501336738467216,
+        0.022726155817508698
+      ],
+      "relative_frobenius": 0.008443115888478252,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.0.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 3.332104669926009,
+      "dtype": "BF16",
+      "frobenius": 0.18060598543203812,
+      "randomized_singular_values": [
+        0.09894020855426788,
+        0.05699726939201355,
+        0.03998962789773941,
+        0.037924472242593765,
+        0.0357932522892952,
+        0.03175129368901253,
+        0.026061560958623886,
+        0.02482457458972931
+      ],
+      "relative_frobenius": 0.007755614838556163,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.0.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.9056681443587196,
+      "dtype": "BF16",
+      "frobenius": 0.20434512518543912,
+      "randomized_singular_values": [
+        0.11987849324941635,
+        0.07055321335792542,
+        0.05309085175395012,
+        0.04218146577477455,
+        0.036643415689468384,
+        0.033835288137197495,
+        0.029729655012488365,
+        0.027213141322135925
+      ],
+      "relative_frobenius": 0.00801371541315915,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.0.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.099472112791172,
+      "dtype": "BF16",
+      "frobenius": 0.17191875192783054,
+      "randomized_singular_values": [
+        0.11865012347698212,
+        0.0629076361656189,
+        0.04202651605010033,
+        0.028626272454857826,
+        0.026698630303144455,
+        0.024830251932144165,
+        0.022850176319479942,
+        0.022145073860883713
+      ],
+      "relative_frobenius": 0.011221371835453386,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.0.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0006573687508709111,
+      "relative_frobenius": 2.0015303354546985e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.1.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.901994318700732,
+      "dtype": "BF16",
+      "frobenius": 0.3189466377363833,
+      "randomized_singular_values": [
+        0.10689917951822281,
+        0.06982049345970154,
+        0.05802325904369354,
+        0.056065883487463,
+        0.04340825602412224,
+        0.039796050637960434,
+        0.03825927525758743,
+        0.03644389286637306
+      ],
+      "relative_frobenius": 0.009090024273619275,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.1.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.590066585597992,
+      "dtype": "BF16",
+      "frobenius": 0.28292046265907955,
+      "randomized_singular_values": [
+        0.07674561440944672,
+        0.05968255177140236,
+        0.044407106935977936,
+        0.040380991995334625,
+        0.038354840129613876,
+        0.035551395267248154,
+        0.03380390629172325,
+        0.02909654937684536
+      ],
+      "relative_frobenius": 0.00756625274518856,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.1.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.695887722910527,
+      "dtype": "BF16",
+      "frobenius": 0.3230457733810712,
+      "randomized_singular_values": [
+        0.11644871532917023,
+        0.08318857848644257,
+        0.06268039345741272,
+        0.05149407312273979,
+        0.04425227642059326,
+        0.04311162605881691,
+        0.04034417122602463,
+        0.035483721643686295
+      ],
+      "relative_frobenius": 0.008798136011324897,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.1.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0008528898747409317,
+      "relative_frobenius": 3.343283897045916e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.1.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0023938827252075016,
+      "relative_frobenius": 0.00022604282233027915,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.1.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007009084520175691,
+      "relative_frobenius": 2.302551848493619e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.1.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 3.0724158296500166,
+      "dtype": "BF16",
+      "frobenius": 0.15020844138985326,
+      "randomized_singular_values": [
+        0.08569477498531342,
+        0.04722452163696289,
+        0.03862189128994942,
+        0.03261082246899605,
+        0.024738429114222527,
+        0.022858476266264915,
+        0.022402236238121986,
+        0.018672479316592216
+      ],
+      "relative_frobenius": 0.008208806130155273,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.1.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.198001174063753,
+      "dtype": "BF16",
+      "frobenius": 0.1688777263018453,
+      "randomized_singular_values": [
+        0.08242350816726685,
+        0.0444345623254776,
+        0.04001317545771599,
+        0.03536476567387581,
+        0.031201759353280067,
+        0.028586551547050476,
+        0.027105307206511497,
+        0.022259725257754326
+      ],
+      "relative_frobenius": 0.006992366955499728,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.1.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.936000915055454,
+      "dtype": "BF16",
+      "frobenius": 0.19461426556622155,
+      "randomized_singular_values": [
+        0.11357861757278442,
+        0.05614607408642769,
+        0.05153505131602287,
+        0.03781848028302193,
+        0.03522886335849762,
+        0.031118880957365036,
+        0.026216035708785057,
+        0.023441193625330925
+      ],
+      "relative_frobenius": 0.007783185469007917,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.1.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 3.652771258494231,
+      "dtype": "BF16",
+      "frobenius": 0.1303247656045145,
+      "randomized_singular_values": [
+        0.06818921864032745,
+        0.039094842970371246,
+        0.03134503588080406,
+        0.027877556160092354,
+        0.023824095726013184,
+        0.021434834226965904,
+        0.020417142659425735,
+        0.019481759518384933
+      ],
+      "relative_frobenius": 0.00752597301692571,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.1.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0013531169986412573,
+      "relative_frobenius": 4.172473707712004e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.10.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 7.209689688435124,
+      "dtype": "BF16",
+      "frobenius": 0.3766198691257562,
+      "randomized_singular_values": [
+        0.14026358723640442,
+        0.08081112056970596,
+        0.060683928430080414,
+        0.05241378769278526,
+        0.05032447353005409,
+        0.04316919669508934,
+        0.040549613535404205,
+        0.03596322983503342
+      ],
+      "relative_frobenius": 0.011192460713434396,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.10.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.641938889812678,
+      "dtype": "BF16",
+      "frobenius": 0.3767835036745572,
+      "randomized_singular_values": [
+        0.1586272120475769,
+        0.07342446595430374,
+        0.06372842192649841,
+        0.05546874180436134,
+        0.047565359622240067,
+        0.04034614935517311,
+        0.03967691585421562,
+        0.037186771631240845
+      ],
+      "relative_frobenius": 0.010502767443687284,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.10.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.436472423097522,
+      "dtype": "BF16",
+      "frobenius": 0.37891244078893116,
+      "randomized_singular_values": [
+        0.16251006722450256,
+        0.07341314107179642,
+        0.0675489604473114,
+        0.059922438114881516,
+        0.04829282686114311,
+        0.04412739351391792,
+        0.04038378223776817,
+        0.037708863615989685
+      ],
+      "relative_frobenius": 0.010835285281322453,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.10.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0009417667870835812,
+      "relative_frobenius": 5.0991176830860596e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.10.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00045538337129163797,
+      "relative_frobenius": 1.848883281249447e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.10.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001509855298334603,
+      "relative_frobenius": 0.00012821963218387678,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.10.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.809913693654246,
+      "dtype": "BF16",
+      "frobenius": 0.20371636977305746,
+      "randomized_singular_values": [
+        0.15142479538917542,
+        0.047662291675806046,
+        0.03931087628006935,
+        0.03222712501883507,
+        0.0292951799929142,
+        0.025495348498225212,
+        0.022556984797120094,
+        0.0215015672147274
+      ],
+      "relative_frobenius": 0.010821736455080954,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.10.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.0049495354373805,
+      "dtype": "BF16",
+      "frobenius": 0.18120171005558208,
+      "randomized_singular_values": [
+        0.06846360862255096,
+        0.05084685981273651,
+        0.03583090752363205,
+        0.03368910402059555,
+        0.031199490651488304,
+        0.02542017586529255,
+        0.0225052610039711,
+        0.02156294323503971
+      ],
+      "relative_frobenius": 0.007641782225321028,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.10.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.7075685623362769,
+      "dtype": "BF16",
+      "frobenius": 0.2617635856769802,
+      "randomized_singular_values": [
+        0.2003180831670761,
+        0.05248832330107689,
+        0.040297821164131165,
+        0.03716382384300232,
+        0.03256606310606003,
+        0.029722295701503754,
+        0.027847517281770706,
+        0.023756589740514755
+      ],
+      "relative_frobenius": 0.009951728730408452,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.10.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.486129763652852,
+      "dtype": "BF16",
+      "frobenius": 0.13420905952116635,
+      "randomized_singular_values": [
+        0.052697379142045975,
+        0.03335645794868469,
+        0.02781727723777294,
+        0.024870576336979866,
+        0.021962907165288925,
+        0.019607767462730408,
+        0.019406359642744064,
+        0.01689736545085907
+      ],
+      "relative_frobenius": 0.007680876830574489,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.10.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0011765485104781386,
+      "relative_frobenius": 3.5561614817049004e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.11.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.846833719915672,
+      "dtype": "BF16",
+      "frobenius": 0.3723441753499085,
+      "randomized_singular_values": [
+        0.12518452107906342,
+        0.07072056084871292,
+        0.06520053744316101,
+        0.054033152759075165,
+        0.04980811849236488,
+        0.044268593192100525,
+        0.04004969075322151,
+        0.03697497025132179
+      ],
+      "relative_frobenius": 0.011201257181259389,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.11.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.1224610219785935,
+      "dtype": "BF16",
+      "frobenius": 0.37187808334488015,
+      "randomized_singular_values": [
+        0.15029259026050568,
+        0.07264285534620285,
+        0.0610232949256897,
+        0.0540778823196888,
+        0.04566749557852745,
+        0.03870588541030884,
+        0.038208864629268646,
+        0.03678407892584801
+      ],
+      "relative_frobenius": 0.010346568508068515,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.11.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.111420131082776,
+      "dtype": "BF16",
+      "frobenius": 0.3769887261661857,
+      "randomized_singular_values": [
+        0.1524955928325653,
+        0.06951165199279785,
+        0.06786148995161057,
+        0.06204837188124657,
+        0.04406625032424927,
+        0.04086412489414215,
+        0.03860776126384735,
+        0.03774417191743851
+      ],
+      "relative_frobenius": 0.010833003698786122,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.11.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0009218079984085762,
+      "relative_frobenius": 4.044568367538432e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.11.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0004959693287092592,
+      "relative_frobenius": 1.7371707046558837e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.11.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0017985258446586389,
+      "relative_frobenius": 0.00017380738831179675,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.11.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.2850566987336087,
+      "dtype": "BF16",
+      "frobenius": 0.19268438922767642,
+      "randomized_singular_values": [
+        0.127467080950737,
+        0.05822647362947464,
+        0.03603749722242355,
+        0.03506021201610565,
+        0.03347375616431236,
+        0.029634058475494385,
+        0.025093896314501762,
+        0.023393770679831505
+      ],
+      "relative_frobenius": 0.010227204594032395,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.11.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.549741139299674,
+      "dtype": "BF16",
+      "frobenius": 0.17878165222883427,
+      "randomized_singular_values": [
+        0.07589035481214523,
+        0.04514447972178459,
+        0.03306446596980095,
+        0.03158126398921013,
+        0.02801164798438549,
+        0.023910950869321823,
+        0.021497143432497978,
+        0.01900050975382328
+      ],
+      "relative_frobenius": 0.00727057336897488,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.11.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.1427349494493937,
+      "dtype": "BF16",
+      "frobenius": 0.248440580114244,
+      "randomized_singular_values": [
+        0.1697220653295517,
+        0.058399297297000885,
+        0.044762518256902695,
+        0.04085725173354149,
+        0.03609917312860489,
+        0.03518396243453026,
+        0.031034329906105995,
+        0.029054047539830208
+      ],
+      "relative_frobenius": 0.009427224489240688,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.11.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.56989713974355,
+      "dtype": "BF16",
+      "frobenius": 0.123631780283943,
+      "randomized_singular_values": [
+        0.05238495022058487,
+        0.02688879333436489,
+        0.023860394954681396,
+        0.021154578775167465,
+        0.019179483875632286,
+        0.016968755051493645,
+        0.01481112651526928,
+        0.013736024498939514
+      ],
+      "relative_frobenius": 0.007089269672572592,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.11.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0009373371782571655,
+      "relative_frobenius": 2.2874034697329504e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.12.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.347461644212222,
+      "dtype": "BF16",
+      "frobenius": 0.3804325855729401,
+      "randomized_singular_values": [
+        0.1316741406917572,
+        0.07143569737672806,
+        0.056444596499204636,
+        0.05547720566391945,
+        0.04717462137341499,
+        0.04615165293216705,
+        0.041886359453201294,
+        0.03956647589802742
+      ],
+      "relative_frobenius": 0.011477584693355854,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.12.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.4364395238070395,
+      "dtype": "BF16",
+      "frobenius": 0.3753944006389102,
+      "randomized_singular_values": [
+        0.14796702563762665,
+        0.07072457671165466,
+        0.06162699684500694,
+        0.0514703094959259,
+        0.04709022119641304,
+        0.03809371590614319,
+        0.037400491535663605,
+        0.03595689311623573
+      ],
+      "relative_frobenius": 0.010960309696267717,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.12.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.168125825964705,
+      "dtype": "BF16",
+      "frobenius": 0.3793722347164656,
+      "randomized_singular_values": [
+        0.15275271236896515,
+        0.06883397698402405,
+        0.062336377799510956,
+        0.06012086197733879,
+        0.04812243580818176,
+        0.03857271000742912,
+        0.03800247237086296,
+        0.035660527646541595
+      ],
+      "relative_frobenius": 0.011254349134186976,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.12.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007646922005203751,
+      "relative_frobenius": 2.69746221158525e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.12.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.000484466552734375,
+      "relative_frobenius": 1.5506699341719965e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.12.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0027484773017464373,
+      "relative_frobenius": 0.0003032891644793898,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.12.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.833440713586384,
+      "dtype": "BF16",
+      "frobenius": 0.19089142216798397,
+      "randomized_singular_values": [
+        0.14097853004932404,
+        0.04292682930827141,
+        0.03296145424246788,
+        0.03082698956131935,
+        0.02495710365474224,
+        0.022932376712560654,
+        0.02160034514963627,
+        0.02041296474635601
+      ],
+      "relative_frobenius": 0.011028609216812821,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.12.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.028644894355053,
+      "dtype": "BF16",
+      "frobenius": 0.1700943119654325,
+      "randomized_singular_values": [
+        0.06927554309368134,
+        0.048529427498579025,
+        0.03495706990361214,
+        0.03134617954492569,
+        0.02772292122244835,
+        0.02312084659934044,
+        0.02075144276022911,
+        0.01978166215121746
+      ],
+      "relative_frobenius": 0.007050109984465248,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.12.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.88768398701849,
+      "dtype": "BF16",
+      "frobenius": 0.24784958183557126,
+      "randomized_singular_values": [
+        0.18039460480213165,
+        0.058194976300001144,
+        0.04589817300438881,
+        0.034026287496089935,
+        0.03189726546406746,
+        0.03113948181271553,
+        0.027098098769783974,
+        0.02559415064752102
+      ],
+      "relative_frobenius": 0.010080752863292247,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.12.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.3496849295959565,
+      "dtype": "BF16",
+      "frobenius": 0.12376009578214653,
+      "randomized_singular_values": [
+        0.049113914370536804,
+        0.029849806800484657,
+        0.02432265132665634,
+        0.02136641927063465,
+        0.018321800976991653,
+        0.016749951988458633,
+        0.015394133515655994,
+        0.013952657580375671
+      ],
+      "relative_frobenius": 0.007297365513894325,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.12.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001056085692907043,
+      "relative_frobenius": 3.2985792432491957e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.13.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 13.771525289599236,
+      "dtype": "BF16",
+      "frobenius": 0.3622597860874273,
+      "randomized_singular_values": [
+        0.09761781990528107,
+        0.056900911033153534,
+        0.04970809444785118,
+        0.04956825077533722,
+        0.045893970876932144,
+        0.0403573215007782,
+        0.037829987704753876,
+        0.036109842360019684
+      ],
+      "relative_frobenius": 0.010891949815097269,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.13.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.009192724684599,
+      "dtype": "BF16",
+      "frobenius": 0.3756650238452791,
+      "randomized_singular_values": [
+        0.1418948918581009,
+        0.08100961893796921,
+        0.06347876042127609,
+        0.047394197434186935,
+        0.04306009039282799,
+        0.037382032722234726,
+        0.03723304718732834,
+        0.03535226359963417
+      ],
+      "relative_frobenius": 0.010565456478516944,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.13.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.742263115674949,
+      "dtype": "BF16",
+      "frobenius": 0.3706962691500751,
+      "randomized_singular_values": [
+        0.13322454690933228,
+        0.07436773180961609,
+        0.06705909967422485,
+        0.05364196375012398,
+        0.045835722237825394,
+        0.039704274386167526,
+        0.03655543923377991,
+        0.03447524830698967
+      ],
+      "relative_frobenius": 0.010645407818697621,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.13.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0004085823925474818,
+      "relative_frobenius": 1.2445553252010225e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.13.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00047461947677599457,
+      "relative_frobenius": 1.2022724578831474e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.13.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0008322753788142233,
+      "relative_frobenius": 8.82617561051863e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.13.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.1851838756486868,
+      "dtype": "BF16",
+      "frobenius": 0.19124136591609414,
+      "randomized_singular_values": [
+        0.1293712705373764,
+        0.04651735723018646,
+        0.039122600108385086,
+        0.03428597375750542,
+        0.028502050787210464,
+        0.0263381265103817,
+        0.02462826669216156,
+        0.022901853546500206
+      ],
+      "relative_frobenius": 0.011073545072362545,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.13.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.306926005137384,
+      "dtype": "BF16",
+      "frobenius": 0.17545391980888575,
+      "randomized_singular_values": [
+        0.06490762531757355,
+        0.03472817689180374,
+        0.031752172857522964,
+        0.031004928052425385,
+        0.02793896570801735,
+        0.025139378383755684,
+        0.02090461552143097,
+        0.01882939226925373
+      ],
+      "relative_frobenius": 0.007261908339240641,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.13.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.0594020313723025,
+      "dtype": "BF16",
+      "frobenius": 0.25302317085276876,
+      "randomized_singular_values": [
+        0.17631518840789795,
+        0.05528602749109268,
+        0.04647111892700195,
+        0.03602974861860275,
+        0.03490620478987694,
+        0.0323970727622509,
+        0.02753796987235546,
+        0.025563137605786324
+      ],
+      "relative_frobenius": 0.009691048222180853,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.13.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.352820459741158,
+      "dtype": "BF16",
+      "frobenius": 0.126963208260424,
+      "randomized_singular_values": [
+        0.05037262663245201,
+        0.02401064522564411,
+        0.023329105228185654,
+        0.02088823914527893,
+        0.01826830767095089,
+        0.018070466816425323,
+        0.016583655029535294,
+        0.015220860950648785
+      ],
+      "relative_frobenius": 0.0073851862176378446,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.13.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005875253025462734,
+      "relative_frobenius": 1.4248725857787324e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.14.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 9.454794773906114,
+      "dtype": "BF16",
+      "frobenius": 0.36757650528443664,
+      "randomized_singular_values": [
+        0.11954232305288315,
+        0.058123331516981125,
+        0.05016932263970375,
+        0.0482366643846035,
+        0.042790669947862625,
+        0.04003097116947174,
+        0.038672447204589844,
+        0.036213167011737823
+      ],
+      "relative_frobenius": 0.011007956195927555,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.14.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.475472796281434,
+      "dtype": "BF16",
+      "frobenius": 0.3742121201789406,
+      "randomized_singular_values": [
+        0.13686692714691162,
+        0.07369228452444077,
+        0.06838928908109665,
+        0.045630231499671936,
+        0.04168297350406647,
+        0.03794737905263901,
+        0.036697424948215485,
+        0.03334995359182358
+      ],
+      "relative_frobenius": 0.010761904007948818,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.14.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.998831434789061,
+      "dtype": "BF16",
+      "frobenius": 0.3734274598133041,
+      "randomized_singular_values": [
+        0.14115409553050995,
+        0.06977423280477524,
+        0.06606827676296234,
+        0.05243421345949173,
+        0.045695140957832336,
+        0.039148297160863876,
+        0.03765362128615379,
+        0.03540227189660072
+      ],
+      "relative_frobenius": 0.01082237867128725,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.14.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0003955530211430579,
+      "relative_frobenius": 1.0447381420002114e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.14.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00035752485699035586,
+      "relative_frobenius": 7.259267619934204e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.14.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0002516543960948279,
+      "relative_frobenius": 2.622355155172219e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.14.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 3.0827952277548083,
+      "dtype": "BF16",
+      "frobenius": 0.14323159091150614,
+      "randomized_singular_values": [
+        0.08157676458358765,
+        0.03431396931409836,
+        0.027086960151791573,
+        0.024968722835183144,
+        0.020722324028611183,
+        0.018872223794460297,
+        0.01788419298827648,
+        0.016634805127978325
+      ],
+      "relative_frobenius": 0.008619027065250326,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.14.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.159512128454154,
+      "dtype": "BF16",
+      "frobenius": 0.1603184568933573,
+      "randomized_singular_values": [
+        0.06459670513868332,
+        0.03384504094719887,
+        0.03133607283234596,
+        0.025988459587097168,
+        0.024507656693458557,
+        0.020160051062703133,
+        0.018063396215438843,
+        0.017542729154229164
+      ],
+      "relative_frobenius": 0.006818738999057415,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.14.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.9297487222313725,
+      "dtype": "BF16",
+      "frobenius": 0.1936973366436587,
+      "randomized_singular_values": [
+        0.11316404491662979,
+        0.04783877357840538,
+        0.03443324938416481,
+        0.030567677691578865,
+        0.027892885729670525,
+        0.024890992790460587,
+        0.020216219127178192,
+        0.019660023972392082
+      ],
+      "relative_frobenius": 0.007767807474039959,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.14.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.893696253475314,
+      "dtype": "BF16",
+      "frobenius": 0.11419646031104579,
+      "randomized_singular_values": [
+        0.04349372163414955,
+        0.02505112998187542,
+        0.023300906643271446,
+        0.019040565937757492,
+        0.017324909567832947,
+        0.013419841416180134,
+        0.01279775146394968,
+        0.011981289833784103
+      ],
+      "relative_frobenius": 0.006624258198864218,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.14.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005033087921896558,
+      "relative_frobenius": 1.7384913822499582e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.15.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 14.621736559105972,
+      "dtype": "BF16",
+      "frobenius": 0.35552118219988665,
+      "randomized_singular_values": [
+        0.0929749608039856,
+        0.048207011073827744,
+        0.04655861109495163,
+        0.04291839152574539,
+        0.03920601308345795,
+        0.03765266016125679,
+        0.035767246037721634,
+        0.03348039463162422
+      ],
+      "relative_frobenius": 0.010550512578545663,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.15.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.27554727957797,
+      "dtype": "BF16",
+      "frobenius": 0.3679313091729547,
+      "randomized_singular_values": [
+        0.12789936363697052,
+        0.07713392376899719,
+        0.06225690618157387,
+        0.04523879289627075,
+        0.03516378253698349,
+        0.033677682280540466,
+        0.03125389292836189,
+        0.030160291120409966
+      ],
+      "relative_frobenius": 0.010378330447941123,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.15.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.500702413052728,
+      "dtype": "BF16",
+      "frobenius": 0.36406727162409697,
+      "randomized_singular_values": [
+        0.12486888468265533,
+        0.06641373038291931,
+        0.06289353966712952,
+        0.04462352395057678,
+        0.039981842041015625,
+        0.036257144063711166,
+        0.0357571542263031,
+        0.03228844329714775
+      ],
+      "relative_frobenius": 0.010429353361170698,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.15.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0003482883365024819,
+      "relative_frobenius": 6.6951455546726834e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.15.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00048660945798040695,
+      "relative_frobenius": 7.4519602822714975e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.15.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0003823841579022726,
+      "relative_frobenius": 4.400290707578319e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.15.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.151198556133554,
+      "dtype": "BF16",
+      "frobenius": 0.18334809666356972,
+      "randomized_singular_values": [
+        0.1250075250864029,
+        0.04674717038869858,
+        0.033818624913692474,
+        0.02946305461227894,
+        0.028656745329499245,
+        0.025138089433312416,
+        0.021458115428686142,
+        0.019913744181394577
+      ],
+      "relative_frobenius": 0.010276022638486738,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.15.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.676044171529945,
+      "dtype": "BF16",
+      "frobenius": 0.17216082583445108,
+      "randomized_singular_values": [
+        0.058448512107133865,
+        0.033808525651693344,
+        0.03076309524476528,
+        0.02721932716667652,
+        0.02667861059308052,
+        0.023932883515954018,
+        0.019213540479540825,
+        0.018159490078687668
+      ],
+      "relative_frobenius": 0.007346915000831724,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.15.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.963719474956592,
+      "dtype": "BF16",
+      "frobenius": 0.2476317522091756,
+      "randomized_singular_values": [
+        0.17671222984790802,
+        0.049235086888074875,
+        0.040485680103302,
+        0.037426844239234924,
+        0.03386401757597923,
+        0.028489012271165848,
+        0.026191506534814835,
+        0.025611812248826027
+      ],
+      "relative_frobenius": 0.00946136898297626,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.15.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.258188130246342,
+      "dtype": "BF16",
+      "frobenius": 0.12464586879714387,
+      "randomized_singular_values": [
+        0.04626619443297386,
+        0.023139268159866333,
+        0.021123630926012993,
+        0.01867922581732273,
+        0.016125641763210297,
+        0.015766387805342674,
+        0.014772792346775532,
+        0.013879829086363316
+      ],
+      "relative_frobenius": 0.007439739670654317,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.15.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00023040266220919036,
+      "relative_frobenius": 5.7746565849706515e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.16.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 12.869618568680734,
+      "dtype": "BF16",
+      "frobenius": 0.36747585563459717,
+      "randomized_singular_values": [
+        0.1024344339966774,
+        0.04868984594941139,
+        0.04602157324552536,
+        0.03882881626486778,
+        0.03581374138593674,
+        0.032965198159217834,
+        0.031849589198827744,
+        0.029768437147140503
+      ],
+      "relative_frobenius": 0.010797983987724597,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.16.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.114420564581742,
+      "dtype": "BF16",
+      "frobenius": 0.3610156308627386,
+      "randomized_singular_values": [
+        0.11958080530166626,
+        0.07143140584230423,
+        0.05116749927401543,
+        0.04435763880610466,
+        0.03955951705574989,
+        0.034963011741638184,
+        0.03157757222652435,
+        0.02924470603466034
+      ],
+      "relative_frobenius": 0.01021599533465095,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.16.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.335978823717118,
+      "dtype": "BF16",
+      "frobenius": 0.3652500183361607,
+      "randomized_singular_values": [
+        0.1265062391757965,
+        0.06398580968379974,
+        0.053127992898225784,
+        0.04177077114582062,
+        0.03670679032802582,
+        0.035008400678634644,
+        0.03363073244690895,
+        0.03067263402044773
+      ],
+      "relative_frobenius": 0.010359322226275386,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.16.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0006523913063486312,
+      "relative_frobenius": 1.2851814290137287e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.16.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00030906111298414755,
+      "relative_frobenius": 3.846695674211197e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.16.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.002091377356912721,
+      "relative_frobenius": 0.0004108101130004836,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.16.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 3.7863001285580795,
+      "dtype": "BF16",
+      "frobenius": 0.12936162483628433,
+      "randomized_singular_values": [
+        0.06648106127977371,
+        0.03725361078977585,
+        0.026559533551335335,
+        0.022523226216435432,
+        0.01912611722946167,
+        0.018519822508096695,
+        0.017133062705397606,
+        0.01504135224968195
+      ],
+      "relative_frobenius": 0.007246305313654678,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.16.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.627644076064001,
+      "dtype": "BF16",
+      "frobenius": 0.1619466844225719,
+      "randomized_singular_values": [
+        0.06826667487621307,
+        0.028288083150982857,
+        0.023597661405801773,
+        0.02211504988372326,
+        0.021092597395181656,
+        0.01731070503592491,
+        0.01711307093501091,
+        0.016089580953121185
+      ],
+      "relative_frobenius": 0.006781339696230706,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.16.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 3.349178868347612,
+      "dtype": "BF16",
+      "frobenius": 0.17753713952366434,
+      "randomized_singular_values": [
+        0.0970107913017273,
+        0.045168399810791016,
+        0.032163336873054504,
+        0.025034649297595024,
+        0.022810932248830795,
+        0.02248750813305378,
+        0.019714917987585068,
+        0.01863722689449787
+      ],
+      "relative_frobenius": 0.006788962772960543,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.16.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.6713822929263005,
+      "dtype": "BF16",
+      "frobenius": 0.10386284774410821,
+      "randomized_singular_values": [
+        0.04021168872714043,
+        0.021406522020697594,
+        0.017110584303736687,
+        0.015541639178991318,
+        0.013912705704569817,
+        0.012324312701821327,
+        0.011103457771241665,
+        0.010937054641544819
+      ],
+      "relative_frobenius": 0.005862119923119285,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.16.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.17.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 17.022873217784944,
+      "dtype": "BF16",
+      "frobenius": 0.3636248791308314,
+      "randomized_singular_values": [
+        0.08813271671533585,
+        0.046818893402814865,
+        0.04461636394262314,
+        0.03734033927321434,
+        0.03418700769543648,
+        0.03344712778925896,
+        0.0318414606153965,
+        0.0287767443805933
+      ],
+      "relative_frobenius": 0.010745265543943418,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.17.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 10.838901231399968,
+      "dtype": "BF16",
+      "frobenius": 0.36341116662177547,
+      "randomized_singular_values": [
+        0.11038387566804886,
+        0.07020667940378189,
+        0.047214750200510025,
+        0.0445711575448513,
+        0.037623126059770584,
+        0.03396225348114967,
+        0.030831923708319664,
+        0.029953548684716225
+      ],
+      "relative_frobenius": 0.010231984134745986,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.17.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.61350264680983,
+      "dtype": "BF16",
+      "frobenius": 0.3676588356712359,
+      "randomized_singular_values": [
+        0.11857801675796509,
+        0.06128022074699402,
+        0.05093448981642723,
+        0.04116281121969223,
+        0.03537633270025253,
+        0.03433895483613014,
+        0.030316539108753204,
+        0.028862543404102325
+      ],
+      "relative_frobenius": 0.010474855688980494,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.17.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 7.62939453125e-05,
+      "relative_frobenius": 1.5418117324169763e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.17.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0004138617595882801,
+      "relative_frobenius": 4.4719797840093555e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.17.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0027037830929289414,
+      "relative_frobenius": 0.0006653368509943878,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.17.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.4030843315893837,
+      "dtype": "BF16",
+      "frobenius": 0.16595458635862448,
+      "randomized_singular_values": [
+        0.1070544570684433,
+        0.03407977521419525,
+        0.03175155445933342,
+        0.02597951889038086,
+        0.02314998209476471,
+        0.02233814261853695,
+        0.01884365826845169,
+        0.018693789839744568
+      ],
+      "relative_frobenius": 0.009546253887667264,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.17.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.491189092721887,
+      "dtype": "BF16",
+      "frobenius": 0.16836058152339387,
+      "randomized_singular_values": [
+        0.06608125567436218,
+        0.02797236479818821,
+        0.027127066627144814,
+        0.023219313472509384,
+        0.021718019619584084,
+        0.019645115360617638,
+        0.018089542165398598,
+        0.01674201898276806
+      ],
+      "relative_frobenius": 0.007149871934537872,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.17.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.324851279831834,
+      "dtype": "BF16",
+      "frobenius": 0.22101754643538365,
+      "randomized_singular_values": [
+        0.144953653216362,
+        0.043113406747579575,
+        0.03888503462076187,
+        0.032220181077718735,
+        0.030531393364071846,
+        0.026849966496229172,
+        0.024389883503317833,
+        0.02377382107079029
+      ],
+      "relative_frobenius": 0.008602519482078583,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.17.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.238863678299788,
+      "dtype": "BF16",
+      "frobenius": 0.11872692359277374,
+      "randomized_singular_values": [
+        0.04753313586115837,
+        0.022595707327127457,
+        0.01985761523246765,
+        0.015370598994195461,
+        0.014313582330942154,
+        0.013165458105504513,
+        0.012499840930104256,
+        0.012139505706727505
+      ],
+      "relative_frobenius": 0.006712133903238045,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.17.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 3.0517578125e-05,
+      "relative_frobenius": 8.418920904026485e-07,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.18.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 17.69736592505497,
+      "dtype": "BF16",
+      "frobenius": 0.36395405307359363,
+      "randomized_singular_values": [
+        0.0865151658654213,
+        0.050738625228405,
+        0.044849976897239685,
+        0.04129551723599434,
+        0.03479762747883797,
+        0.032970622181892395,
+        0.030890468508005142,
+        0.02982216887176037
+      ],
+      "relative_frobenius": 0.010664928357568977,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.18.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 12.616167645498349,
+      "dtype": "BF16",
+      "frobenius": 0.3622755179461694,
+      "randomized_singular_values": [
+        0.10199414938688278,
+        0.06891363859176636,
+        0.04926363751292229,
+        0.04026245325803757,
+        0.037839848548173904,
+        0.03696019947528839,
+        0.03260204941034317,
+        0.030040854588150978
+      ],
+      "relative_frobenius": 0.01004646774651136,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.18.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 10.030840990980575,
+      "dtype": "BF16",
+      "frobenius": 0.36883630395291883,
+      "randomized_singular_values": [
+        0.11645683646202087,
+        0.06101470813155174,
+        0.048140253871679306,
+        0.041866663843393326,
+        0.03736342862248421,
+        0.03580572083592415,
+        0.032490186393260956,
+        0.029504703357815742
+      ],
+      "relative_frobenius": 0.010439141669103934,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.18.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.000244140625,
+      "relative_frobenius": 3.7300301462021166e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.18.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00033045055889446585,
+      "relative_frobenius": 3.0431628637640114e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.18.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005604360251528002,
+      "relative_frobenius": 4.877808876098171e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.18.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.868083514718022,
+      "dtype": "BF16",
+      "frobenius": 0.15468866388194188,
+      "randomized_singular_values": [
+        0.0913403332233429,
+        0.036143526434898376,
+        0.027960272505879402,
+        0.02408594824373722,
+        0.022241849452257156,
+        0.019635915756225586,
+        0.018017388880252838,
+        0.017286131158471107
+      ],
+      "relative_frobenius": 0.00822224963965228,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.18.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.271394117209073,
+      "dtype": "BF16",
+      "frobenius": 0.16805066789212647,
+      "randomized_singular_values": [
+        0.06232056766748428,
+        0.027288714423775673,
+        0.024085035547614098,
+        0.022972337901592255,
+        0.019872918725013733,
+        0.019018571823835373,
+        0.015561500564217567,
+        0.014829429797828197
+      ],
+      "relative_frobenius": 0.0069257461718063825,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.18.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.730681587683885,
+      "dtype": "BF16",
+      "frobenius": 0.21197807655470255,
+      "randomized_singular_values": [
+        0.1282789558172226,
+        0.038153208792209625,
+        0.03588474914431572,
+        0.02919495478272438,
+        0.028057018294930458,
+        0.025668490678071976,
+        0.023323016241192818,
+        0.02308926172554493
+      ],
+      "relative_frobenius": 0.007774932811735628,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.18.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.892388141016921,
+      "dtype": "BF16",
+      "frobenius": 0.11496255929560577,
+      "randomized_singular_values": [
+        0.043789658695459366,
+        0.020976191386580467,
+        0.018714893609285355,
+        0.014190197922289371,
+        0.013064360246062279,
+        0.012368548661470413,
+        0.011388539336621761,
+        0.01128319464623928
+      ],
+      "relative_frobenius": 0.006699461755012885,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.18.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00018310546875,
+      "relative_frobenius": 5.015506923236337e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.19.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 23.16706908418763,
+      "dtype": "BF16",
+      "frobenius": 0.36769542579756076,
+      "randomized_singular_values": [
+        0.07639284431934357,
+        0.05284889042377472,
+        0.04465066269040108,
+        0.04052937403321266,
+        0.03336136415600777,
+        0.03210529312491417,
+        0.0300229974091053,
+        0.02885480783879757
+      ],
+      "relative_frobenius": 0.010668546775236114,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.19.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.812462141013532,
+      "dtype": "BF16",
+      "frobenius": 0.36678286713944674,
+      "randomized_singular_values": [
+        0.09869007766246796,
+        0.0709511786699295,
+        0.053320255130529404,
+        0.040711965411901474,
+        0.03939173370599747,
+        0.035457782447338104,
+        0.032885823398828506,
+        0.031559959053993225
+      ],
+      "relative_frobenius": 0.010075175648340328,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.19.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 11.658429681069041,
+      "dtype": "BF16",
+      "frobenius": 0.37425616387736416,
+      "randomized_singular_values": [
+        0.1096096858382225,
+        0.06768001616001129,
+        0.04778722673654556,
+        0.04216880723834038,
+        0.03897253796458244,
+        0.03640707954764366,
+        0.03508973866701126,
+        0.030298905447125435
+      ],
+      "relative_frobenius": 0.010602683979855943,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.19.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00038120737591143024,
+      "relative_frobenius": 6.3110256478330296e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.19.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00016148384466946965,
+      "relative_frobenius": 1.4015869809459016e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.19.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0004464336803688902,
+      "relative_frobenius": 3.575385692544173e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.19.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.291371818951373,
+      "dtype": "BF16",
+      "frobenius": 0.1896580320175214,
+      "randomized_singular_values": [
+        0.12529203295707703,
+        0.043133169412612915,
+        0.033772628754377365,
+        0.02993328496813774,
+        0.027869561687111855,
+        0.026064304634928703,
+        0.02256440557539463,
+        0.02170124463737011
+      ],
+      "relative_frobenius": 0.010451134772234867,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.19.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.97981590446552,
+      "dtype": "BF16",
+      "frobenius": 0.1722998182548328,
+      "randomized_singular_values": [
+        0.06099417805671692,
+        0.03434884920716286,
+        0.027667997404932976,
+        0.026408763602375984,
+        0.025080079212784767,
+        0.023250626400113106,
+        0.020895512774586678,
+        0.019265644252300262
+      ],
+      "relative_frobenius": 0.007281608938808383,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.19.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.9857482448512156,
+      "dtype": "BF16",
+      "frobenius": 0.25581911536890495,
+      "randomized_singular_values": [
+        0.1815394014120102,
+        0.04619932547211647,
+        0.04057738929986954,
+        0.03556029498577118,
+        0.0313376858830452,
+        0.031010374426841736,
+        0.02848590910434723,
+        0.02724001370370388
+      ],
+      "relative_frobenius": 0.0095801913612495,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.19.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.889766773600833,
+      "dtype": "BF16",
+      "frobenius": 0.1268521146495279,
+      "randomized_singular_values": [
+        0.048327624797821045,
+        0.028426043689250946,
+        0.02264220640063286,
+        0.01912936195731163,
+        0.017181098461151123,
+        0.016011731699109077,
+        0.014823169447481632,
+        0.014104081317782402
+      ],
+      "relative_frobenius": 0.007645007973774644,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.19.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005129314060660281,
+      "relative_frobenius": 1.5636828061389657e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.2.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 7.9835491743109595,
+      "dtype": "BF16",
+      "frobenius": 0.33717358306888173,
+      "randomized_singular_values": [
+        0.11933162063360214,
+        0.09805863350629807,
+        0.07257495820522308,
+        0.05304926261305809,
+        0.04401634261012077,
+        0.042389605194330215,
+        0.03835845738649368,
+        0.03439111262559891
+      ],
+      "relative_frobenius": 0.009729259838630539,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.2.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.196821672585367,
+      "dtype": "BF16",
+      "frobenius": 0.30059363336137956,
+      "randomized_singular_values": [
+        0.09911990910768509,
+        0.06258467584848404,
+        0.051292382180690765,
+        0.036981500685214996,
+        0.03389154374599457,
+        0.03273185342550278,
+        0.02992313727736473,
+        0.02963407337665558
+      ],
+      "relative_frobenius": 0.00808204378820795,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.2.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.5742881393609505,
+      "dtype": "BF16",
+      "frobenius": 0.3388054430281699,
+      "randomized_singular_values": [
+        0.1321374773979187,
+        0.09389568865299225,
+        0.07268146425485611,
+        0.049337927252054214,
+        0.04555036872625351,
+        0.04417157918214798,
+        0.03956408053636551,
+        0.037937212735414505
+      ],
+      "relative_frobenius": 0.009574843643700577,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.2.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00074976331781791,
+      "relative_frobenius": 5.372228796623727e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.2.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0012921185464116617,
+      "relative_frobenius": 0.00010653634626216382,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.2.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007467458681178074,
+      "relative_frobenius": 3.317320970646421e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.2.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 3.822261637054726,
+      "dtype": "BF16",
+      "frobenius": 0.1071266685886643,
+      "randomized_singular_values": [
+        0.0547945536673069,
+        0.024711325764656067,
+        0.02200700342655182,
+        0.02027067355811596,
+        0.0168699249625206,
+        0.014734861440956593,
+        0.013413661159574986,
+        0.012261288240551949
+      ],
+      "relative_frobenius": 0.0055404196853672885,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.2.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.234557426262429,
+      "dtype": "BF16",
+      "frobenius": 0.14894883881166027,
+      "randomized_singular_values": [
+        0.06510242074728012,
+        0.03559217229485512,
+        0.034460097551345825,
+        0.030237413942813873,
+        0.024918360635638237,
+        0.022682294249534607,
+        0.021287931129336357,
+        0.019025521352887154
+      ],
+      "relative_frobenius": 0.006330872307341596,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.2.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 3.436935161931824,
+      "dtype": "BF16",
+      "frobenius": 0.1499782714249096,
+      "randomized_singular_values": [
+        0.08089891076087952,
+        0.02948114275932312,
+        0.027776794508099556,
+        0.024946073070168495,
+        0.02168959379196167,
+        0.02066970057785511,
+        0.018528064712882042,
+        0.017563996836543083
+      ],
+      "relative_frobenius": 0.005612172582221825,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.2.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.019236060829744,
+      "dtype": "BF16",
+      "frobenius": 0.10528357673775317,
+      "randomized_singular_values": [
+        0.042913105338811874,
+        0.024266034364700317,
+        0.02308659628033638,
+        0.020787175744771957,
+        0.019495710730552673,
+        0.01785251684486866,
+        0.01595505140721798,
+        0.013937411829829216
+      ],
+      "relative_frobenius": 0.0062368600644740575,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.2.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005033087921896558,
+      "relative_frobenius": 1.2549315114216778e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.20.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 23.708227496899752,
+      "dtype": "BF16",
+      "frobenius": 0.36373622001383626,
+      "randomized_singular_values": [
+        0.07470282167196274,
+        0.05221563205122948,
+        0.042040325701236725,
+        0.03814477473497391,
+        0.033925361931324005,
+        0.03278133645653725,
+        0.0310527253895998,
+        0.02928752265870571
+      ],
+      "relative_frobenius": 0.010482386303721357,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.20.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 14.517320085230804,
+      "dtype": "BF16",
+      "frobenius": 0.3630675936898293,
+      "randomized_singular_values": [
+        0.09528932720422745,
+        0.06759558618068695,
+        0.04945330694317818,
+        0.04154667258262634,
+        0.03633773699402809,
+        0.0340382345020771,
+        0.030934009701013565,
+        0.029283473268151283
+      ],
+      "relative_frobenius": 0.01000342689162005,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.20.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.038744086879557,
+      "dtype": "BF16",
+      "frobenius": 0.37064481381590103,
+      "randomized_singular_values": [
+        0.10264553129673004,
+        0.06982716172933578,
+        0.04588218033313751,
+        0.0441880077123642,
+        0.037526313215494156,
+        0.03592901676893234,
+        0.03280336409807205,
+        0.030498048290610313
+      ],
+      "relative_frobenius": 0.010510369090936587,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.20.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00017859954697753335,
+      "relative_frobenius": 2.578482168466564e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.20.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0001220703125,
+      "relative_frobenius": 9.65277563876878e-07,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.20.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00293419737323509,
+      "relative_frobenius": 0.0003868321074410258,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.20.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.4243105325776106,
+      "dtype": "BF16",
+      "frobenius": 0.17345245484449803,
+      "randomized_singular_values": [
+        0.1114002913236618,
+        0.038761019706726074,
+        0.030642632395029068,
+        0.024897461757063866,
+        0.022211698815226555,
+        0.021232178434729576,
+        0.019672414287924767,
+        0.01797066256403923
+      ],
+      "relative_frobenius": 0.009377732949944593,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.20.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.419763648590319,
+      "dtype": "BF16",
+      "frobenius": 0.1711276351891668,
+      "randomized_singular_values": [
+        0.058975305408239365,
+        0.031878430396318436,
+        0.02545669861137867,
+        0.02391020953655243,
+        0.02126316912472248,
+        0.020783236250281334,
+        0.01935938000679016,
+        0.018108226358890533
+      ],
+      "relative_frobenius": 0.007111914981436679,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.20.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.5499476866963806,
+      "dtype": "BF16",
+      "frobenius": 0.21996147564906315,
+      "randomized_singular_values": [
+        0.1377466320991516,
+        0.04554835706949234,
+        0.03376433253288269,
+        0.029272347688674927,
+        0.027399709448218346,
+        0.026431681588292122,
+        0.02569536492228508,
+        0.024087734520435333
+      ],
+      "relative_frobenius": 0.008372245745784131,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.20.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.352022141050114,
+      "dtype": "BF16",
+      "frobenius": 0.13083126103240264,
+      "randomized_singular_values": [
+        0.04527054354548454,
+        0.03440455347299576,
+        0.02410564199090004,
+        0.021133074536919594,
+        0.020329674705863,
+        0.019465234130620956,
+        0.015932397916913033,
+        0.015456723049283028
+      ],
+      "relative_frobenius": 0.0077270389941853914,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.20.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.21.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 27.264678597153086,
+      "dtype": "BF16",
+      "frobenius": 0.3586493307934086,
+      "randomized_singular_values": [
+        0.06868625432252884,
+        0.04846945405006409,
+        0.04015549644827843,
+        0.03723708912730217,
+        0.03589760512113571,
+        0.03498027101159096,
+        0.03248130530118942,
+        0.029006611555814743
+      ],
+      "relative_frobenius": 0.010265448214658144,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.21.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 14.910445035419682,
+      "dtype": "BF16",
+      "frobenius": 0.3581434797046652,
+      "randomized_singular_values": [
+        0.09274953603744507,
+        0.061450518667697906,
+        0.047077495604753494,
+        0.03980771452188492,
+        0.03556828200817108,
+        0.03372364863753319,
+        0.03061954490840435,
+        0.02890491485595703
+      ],
+      "relative_frobenius": 0.009870306103942008,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.21.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 14.501117988599031,
+      "dtype": "BF16",
+      "frobenius": 0.3654214853432451,
+      "randomized_singular_values": [
+        0.09596068412065506,
+        0.06806846708059311,
+        0.04700779169797897,
+        0.0414372943341732,
+        0.03763516992330551,
+        0.033694200217723846,
+        0.03172140195965767,
+        0.03107224777340889
+      ],
+      "relative_frobenius": 0.010325089457711382,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.21.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00028840725969598083,
+      "relative_frobenius": 4.2325357097962054e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.21.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0001220703125,
+      "relative_frobenius": 8.436942738387645e-07,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.21.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0025447497782207073,
+      "relative_frobenius": 0.0003604145334191733,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.21.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.217452633330546,
+      "dtype": "BF16",
+      "frobenius": 0.1753564148188884,
+      "randomized_singular_values": [
+        0.1177591010928154,
+        0.047593165189027786,
+        0.026930656284093857,
+        0.02399253100156784,
+        0.022279294207692146,
+        0.020966587588191032,
+        0.020192278549075127,
+        0.019280752167105675
+      ],
+      "relative_frobenius": 0.009915374627957937,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.21.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.073427004073787,
+      "dtype": "BF16",
+      "frobenius": 0.17048207358857573,
+      "randomized_singular_values": [
+        0.05999979376792908,
+        0.03259076178073883,
+        0.02655065804719925,
+        0.02536916173994541,
+        0.023200543597340584,
+        0.01994076371192932,
+        0.018731456249952316,
+        0.017883626744151115
+      ],
+      "relative_frobenius": 0.007227600731695898,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.21.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.310431379375173,
+      "dtype": "BF16",
+      "frobenius": 0.2261582163853804,
+      "randomized_singular_values": [
+        0.14878728985786438,
+        0.04924191161990166,
+        0.03458843007683754,
+        0.030025791376829147,
+        0.029024923220276833,
+        0.023824097588658333,
+        0.023228930309414864,
+        0.02225685305893421
+      ],
+      "relative_frobenius": 0.008885771501820159,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.21.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.55303660735264,
+      "dtype": "BF16",
+      "frobenius": 0.13069344125102855,
+      "randomized_singular_values": [
+        0.06124959513545036,
+        0.03715924546122551,
+        0.020100153982639313,
+        0.017935870215296745,
+        0.01620570570230484,
+        0.015336817130446434,
+        0.014010291546583176,
+        0.0123313432559371
+      ],
+      "relative_frobenius": 0.007725290006539983,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.21.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0006044098608501697,
+      "relative_frobenius": 1.3085785720536894e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.22.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 16.060900165669867,
+      "dtype": "BF16",
+      "frobenius": 0.3677480815659021,
+      "randomized_singular_values": [
+        0.09176255017518997,
+        0.05138551816344261,
+        0.041107576340436935,
+        0.036825988441705704,
+        0.03578449785709381,
+        0.03445560857653618,
+        0.02942531369626522,
+        0.028890730813145638
+      ],
+      "relative_frobenius": 0.010480874498487114,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.22.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.374552324293386,
+      "dtype": "BF16",
+      "frobenius": 0.35534338236764845,
+      "randomized_singular_values": [
+        0.09716472029685974,
+        0.05775780230760574,
+        0.04614553973078728,
+        0.038355372846126556,
+        0.034374456852674484,
+        0.03162609040737152,
+        0.031000403687357903,
+        0.029584327712655067
+      ],
+      "relative_frobenius": 0.009781242101413455,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.22.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.556872662304471,
+      "dtype": "BF16",
+      "frobenius": 0.3628190810327987,
+      "randomized_singular_values": [
+        0.09853950142860413,
+        0.06255187839269638,
+        0.04826229065656662,
+        0.042858418077230453,
+        0.03723588213324547,
+        0.03455519303679466,
+        0.03186509385704994,
+        0.031402070075273514
+      ],
+      "relative_frobenius": 0.01019936982502634,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.22.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 2.288818359375e-05,
+      "relative_frobenius": 1.9715519779022085e-07,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.22.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.22.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0017410370267155932,
+      "relative_frobenius": 0.00025830612852307237,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.22.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 4.117576664210254,
+      "dtype": "BF16",
+      "frobenius": 0.12481402658176996,
+      "randomized_singular_values": [
+        0.061509549617767334,
+        0.03328286111354828,
+        0.023205630481243134,
+        0.0220929142087698,
+        0.019162502139806747,
+        0.016519460827112198,
+        0.015215490013360977,
+        0.014739392325282097
+      ],
+      "relative_frobenius": 0.007264357098809472,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.22.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.317295304883427,
+      "dtype": "BF16",
+      "frobenius": 0.15477489206820197,
+      "randomized_singular_values": [
+        0.05070555955171585,
+        0.03578685596585274,
+        0.023585230112075806,
+        0.02002207189798355,
+        0.01885860785841942,
+        0.01650370843708515,
+        0.015940489247441292,
+        0.015458781272172928
+      ],
+      "relative_frobenius": 0.006423861010795451,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.22.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 3.5932122864611213,
+      "dtype": "BF16",
+      "frobenius": 0.17605274099908094,
+      "randomized_singular_values": [
+        0.09287554025650024,
+        0.04164182022213936,
+        0.030166011303663254,
+        0.026995396241545677,
+        0.024332966655492783,
+        0.023836957290768623,
+        0.022696586325764656,
+        0.020564204081892967
+      ],
+      "relative_frobenius": 0.006714542922087302,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.22.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.921808310413092,
+      "dtype": "BF16",
+      "frobenius": 0.10514596982507518,
+      "randomized_singular_values": [
+        0.03735772892832756,
+        0.025477444753050804,
+        0.01894841343164444,
+        0.016236774623394012,
+        0.013963207602500916,
+        0.01319520827382803,
+        0.012690383940935135,
+        0.012145510874688625
+      ],
+      "relative_frobenius": 0.006229379729780948,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.22.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005656567086505121,
+      "relative_frobenius": 1.2680139243413526e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.23.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 13.786916272995642,
+      "dtype": "BF16",
+      "frobenius": 0.37674105335619273,
+      "randomized_singular_values": [
+        0.10146339237689972,
+        0.05495398864150047,
+        0.04347420483827591,
+        0.03983646631240845,
+        0.03878045827150345,
+        0.03624306619167328,
+        0.03355095908045769,
+        0.03134727105498314
+      ],
+      "relative_frobenius": 0.010773104759710496,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.23.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.80462603056813,
+      "dtype": "BF16",
+      "frobenius": 0.357864096267637,
+      "randomized_singular_values": [
+        0.09631763398647308,
+        0.056349728256464005,
+        0.04676865413784981,
+        0.03858020529150963,
+        0.03524763509631157,
+        0.0336528941988945,
+        0.032540395855903625,
+        0.030857790261507034
+      ],
+      "relative_frobenius": 0.009857678727219805,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.23.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 13.37366917919809,
+      "dtype": "BF16",
+      "frobenius": 0.36509515730402464,
+      "randomized_singular_values": [
+        0.09983453154563904,
+        0.06010589003562927,
+        0.04718388244509697,
+        0.04548007249832153,
+        0.038005560636520386,
+        0.03568969666957855,
+        0.03265605494379997,
+        0.031170712783932686
+      ],
+      "relative_frobenius": 0.010225098370265707,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.23.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.23.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.23.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0010937293217824528,
+      "relative_frobenius": 0.00013834057918990492,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.23.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.4767307967437033,
+      "dtype": "BF16",
+      "frobenius": 0.16440445749235064,
+      "randomized_singular_values": [
+        0.10446581244468689,
+        0.04341519623994827,
+        0.02594774216413498,
+        0.023848719894886017,
+        0.022518105804920197,
+        0.019463619217276573,
+        0.01835677959024906,
+        0.016610097140073776
+      ],
+      "relative_frobenius": 0.010037572922658703,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.23.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.501330953003425,
+      "dtype": "BF16",
+      "frobenius": 0.17673063901669073,
+      "randomized_singular_values": [
+        0.06931236386299133,
+        0.03595281019806862,
+        0.02816156856715679,
+        0.02438049204647541,
+        0.022260671481490135,
+        0.021097874268889427,
+        0.02041022479534149,
+        0.01935134455561638
+      ],
+      "relative_frobenius": 0.007223828537500502,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.23.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.8073616023041397,
+      "dtype": "BF16",
+      "frobenius": 0.20788776696381275,
+      "randomized_singular_values": [
+        0.12407370656728745,
+        0.04846828058362007,
+        0.0322439931333065,
+        0.031075432896614075,
+        0.02689603716135025,
+        0.026051614433526993,
+        0.025603100657463074,
+        0.021541981026530266
+      ],
+      "relative_frobenius": 0.008304665981904895,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.23.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.1871809774881,
+      "dtype": "BF16",
+      "frobenius": 0.12871855225769865,
+      "randomized_singular_values": [
+        0.05651652440428734,
+        0.02820318564772606,
+        0.021968116983771324,
+        0.018214216455817223,
+        0.016697853803634644,
+        0.01602957211434841,
+        0.014948146417737007,
+        0.014048679731786251
+      ],
+      "relative_frobenius": 0.007342822885358815,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.23.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.000152587890625,
+      "relative_frobenius": 4.176379173876084e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.24.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 17.42950612107415,
+      "dtype": "BF16",
+      "frobenius": 0.3758673835998371,
+      "randomized_singular_values": [
+        0.09003100544214249,
+        0.05736593157052994,
+        0.05167865380644798,
+        0.045601736754179,
+        0.04384368658065796,
+        0.041297547519207,
+        0.036462701857089996,
+        0.03329823166131973
+      ],
+      "relative_frobenius": 0.010853748259263215,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.24.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 11.42038590966174,
+      "dtype": "BF16",
+      "frobenius": 0.36473171711380675,
+      "randomized_singular_values": [
+        0.10792775452136993,
+        0.05696629732847214,
+        0.04906100034713745,
+        0.04021912068128586,
+        0.03932108357548714,
+        0.03691699355840683,
+        0.035369403660297394,
+        0.032995011657476425
+      ],
+      "relative_frobenius": 0.010172011578263843,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.24.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 11.41959418007068,
+      "dtype": "BF16",
+      "frobenius": 0.37066334468526424,
+      "randomized_singular_values": [
+        0.10968678444623947,
+        0.060445386916399,
+        0.04987199231982231,
+        0.04315314441919327,
+        0.04057524353265762,
+        0.036949291825294495,
+        0.03587319701910019,
+        0.03452187404036522
+      ],
+      "relative_frobenius": 0.010385941678477596,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.24.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.24.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.24.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0010717483448154778,
+      "relative_frobenius": 0.00011370162316751783,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.24.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.1662051235106197,
+      "dtype": "BF16",
+      "frobenius": 0.21860308025059527,
+      "randomized_singular_values": [
+        0.1485273689031601,
+        0.054844558238983154,
+        0.04157998040318489,
+        0.03626680001616478,
+        0.029365578666329384,
+        0.027499236166477203,
+        0.026175525039434433,
+        0.023661796003580093
+      ],
+      "relative_frobenius": 0.012014127820055402,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.24.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.374242945973198,
+      "dtype": "BF16",
+      "frobenius": 0.18911948216608432,
+      "randomized_singular_values": [
+        0.08157885819673538,
+        0.048807717859745026,
+        0.03444669395685196,
+        0.029486997053027153,
+        0.027196211740374565,
+        0.02627130039036274,
+        0.02213663049042225,
+        0.021509729325771332
+      ],
+      "relative_frobenius": 0.007879433217641714,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.24.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.9734451264677566,
+      "dtype": "BF16",
+      "frobenius": 0.276305499013579,
+      "randomized_singular_values": [
+        0.19668760895729065,
+        0.058903925120830536,
+        0.04130993038415909,
+        0.03596198186278343,
+        0.034099455922842026,
+        0.032047100365161896,
+        0.030059104785323143,
+        0.02889125980436802
+      ],
+      "relative_frobenius": 0.0106492976420803,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.24.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.938954767976417,
+      "dtype": "BF16",
+      "frobenius": 0.14101897256096402,
+      "randomized_singular_values": [
+        0.05786587670445442,
+        0.030901111662387848,
+        0.028228335082530975,
+        0.02417835406959057,
+        0.022635970264673233,
+        0.020007170736789703,
+        0.019828125834465027,
+        0.017771081998944283
+      ],
+      "relative_frobenius": 0.008222507775831774,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.24.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.25.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 18.430655081940703,
+      "dtype": "BF16",
+      "frobenius": 0.3597564500311696,
+      "randomized_singular_values": [
+        0.08379887789487839,
+        0.06450532376766205,
+        0.06181783974170685,
+        0.04926899075508118,
+        0.04316594451665878,
+        0.04041200876235962,
+        0.03728421404957771,
+        0.03479485213756561
+      ],
+      "relative_frobenius": 0.011121307972491017,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.25.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.746281883562887,
+      "dtype": "BF16",
+      "frobenius": 0.36241357333843793,
+      "randomized_singular_values": [
+        0.11608736962080002,
+        0.05919927731156349,
+        0.05341882258653641,
+        0.0470634289085865,
+        0.043328020721673965,
+        0.039912134408950806,
+        0.03865088149905205,
+        0.03807669132947922
+      ],
+      "relative_frobenius": 0.010546703144432824,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.25.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.563171027141758,
+      "dtype": "BF16",
+      "frobenius": 0.36501207204471825,
+      "randomized_singular_values": [
+        0.118033766746521,
+        0.06203952059149742,
+        0.054657984524965286,
+        0.04480758309364319,
+        0.042357347905635834,
+        0.04016795754432678,
+        0.03839435428380966,
+        0.0377061627805233
+      ],
+      "relative_frobenius": 0.010340594129210139,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.25.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005758045124546267,
+      "relative_frobenius": 4.663741353686979e-06,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.25.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0,
+      "relative_frobenius": 0.0,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.25.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0011343999087302737,
+      "relative_frobenius": 0.00013742083243640073,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.25.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.7430870921279515,
+      "dtype": "BF16",
+      "frobenius": 0.18602377192125077,
+      "randomized_singular_values": [
+        0.11231781542301178,
+        0.05891949310898781,
+        0.036430880427360535,
+        0.03197736293077469,
+        0.028010189533233643,
+        0.026982881128787994,
+        0.02216225489974022,
+        0.02171914279460907
+      ],
+      "relative_frobenius": 0.0101669049220659,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.25.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.898331117006237,
+      "dtype": "BF16",
+      "frobenius": 0.1763229924823962,
+      "randomized_singular_values": [
+        0.07260129600763321,
+        0.04521689936518669,
+        0.034127093851566315,
+        0.031069785356521606,
+        0.02563190832734108,
+        0.022751230746507645,
+        0.022200332954525948,
+        0.019109077751636505
+      ],
+      "relative_frobenius": 0.007883266962575778,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.25.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.7533116361207095,
+      "dtype": "BF16",
+      "frobenius": 0.2402667763432646,
+      "randomized_singular_values": [
+        0.1447991579771042,
+        0.059701938182115555,
+        0.044951241463422775,
+        0.04147864878177643,
+        0.03793787211179733,
+        0.03239861875772476,
+        0.03151817247271538,
+        0.02853417582809925
+      ],
+      "relative_frobenius": 0.009389315417176853,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.25.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.222326516074998,
+      "dtype": "BF16",
+      "frobenius": 0.1397055014850444,
+      "randomized_singular_values": [
+        0.06798883527517319,
+        0.03329382836818695,
+        0.02737763337790966,
+        0.025529656559228897,
+        0.023653129115700722,
+        0.02274494804441929,
+        0.019721128046512604,
+        0.017630748450756073
+      ],
+      "relative_frobenius": 0.008505747382697342,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.25.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0009597281001902092,
+      "relative_frobenius": 3.49589174258556e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.3.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.183275670219091,
+      "dtype": "BF16",
+      "frobenius": 0.3297424169293586,
+      "randomized_singular_values": [
+        0.11526865512132645,
+        0.07400120794773102,
+        0.06978621333837509,
+        0.05730866640806198,
+        0.051955509930849075,
+        0.04827328398823738,
+        0.04273364692926407,
+        0.03800908103585243
+      ],
+      "relative_frobenius": 0.009428671857497462,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.3.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 9.872745633245858,
+      "dtype": "BF16",
+      "frobenius": 0.29443691844305986,
+      "randomized_singular_values": [
+        0.09370727092027664,
+        0.06243600696325302,
+        0.05327264964580536,
+        0.04536553472280502,
+        0.03493335843086243,
+        0.03430074825882912,
+        0.029088666662573814,
+        0.02707616426050663
+      ],
+      "relative_frobenius": 0.007851846035808588,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.3.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 7.167486661766718,
+      "dtype": "BF16",
+      "frobenius": 0.32703768921860094,
+      "randomized_singular_values": [
+        0.12215587496757507,
+        0.0775158554315567,
+        0.07219642400741577,
+        0.056494101881980896,
+        0.04660330340266228,
+        0.045487914234399796,
+        0.04484733194112778,
+        0.04174410179257393
+      ],
+      "relative_frobenius": 0.009253116952840045,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.3.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0012157578433124245,
+      "relative_frobenius": 0.0001229871314349744,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.3.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00027362310547530055,
+      "relative_frobenius": 1.2771287923710366e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.3.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005673007643133942,
+      "relative_frobenius": 1.574091687640936e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.3.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.9502601682783092,
+      "dtype": "BF16",
+      "frobenius": 0.15140057759080544,
+      "randomized_singular_values": [
+        0.1084129735827446,
+        0.03930077701807022,
+        0.03193550184369087,
+        0.02812761254608631,
+        0.02014654502272606,
+        0.018489928916096687,
+        0.016679510474205017,
+        0.01463414914906025
+      ],
+      "relative_frobenius": 0.008135200792133106,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.3.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.328678945058673,
+      "dtype": "BF16",
+      "frobenius": 0.15472023644282815,
+      "randomized_singular_values": [
+        0.0670250803232193,
+        0.03843162953853607,
+        0.03389083221554756,
+        0.030834775418043137,
+        0.02719966694712639,
+        0.024504775181412697,
+        0.02214365266263485,
+        0.019945647567510605
+      ],
+      "relative_frobenius": 0.0065685597211856735,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.3.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.099634235930623,
+      "dtype": "BF16",
+      "frobenius": 0.20129666485465217,
+      "randomized_singular_values": [
+        0.13891999423503876,
+        0.04414486140012741,
+        0.04176362231373787,
+        0.03715268895030022,
+        0.027617571875452995,
+        0.02528115175664425,
+        0.023614950478076935,
+        0.02248317562043667
+      ],
+      "relative_frobenius": 0.007549977473326574,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.3.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.336644697052183,
+      "dtype": "BF16",
+      "frobenius": 0.10889999590416719,
+      "randomized_singular_values": [
+        0.052293889224529266,
+        0.027906833216547966,
+        0.023185547441244125,
+        0.020701255649328232,
+        0.01845010742545128,
+        0.017614996060729027,
+        0.016312485560774803,
+        0.012580594047904015
+      ],
+      "relative_frobenius": 0.006420244968255588,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.3.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007886633254852148,
+      "relative_frobenius": 2.8437206501618677e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.4.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 5.893101621600696,
+      "dtype": "BF16",
+      "frobenius": 0.3525174026332653,
+      "randomized_singular_values": [
+        0.1452140361070633,
+        0.08398089557886124,
+        0.07527153939008713,
+        0.057265277951955795,
+        0.05364897847175598,
+        0.04803415387868881,
+        0.04233705997467041,
+        0.040605418384075165
+      ],
+      "relative_frobenius": 0.01030694208065865,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.4.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.540606156380183,
+      "dtype": "BF16",
+      "frobenius": 0.3299533045270598,
+      "randomized_singular_values": [
+        0.14017605781555176,
+        0.06667016446590424,
+        0.06212395802140236,
+        0.04689471796154976,
+        0.03997093811631203,
+        0.032665785402059555,
+        0.03165682405233383,
+        0.029958341270685196
+      ],
+      "relative_frobenius": 0.00907110181828953,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.4.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.948510419722902,
+      "dtype": "BF16",
+      "frobenius": 0.34717971001376735,
+      "randomized_singular_values": [
+        0.15606915950775146,
+        0.08113332092761993,
+        0.07415138930082321,
+        0.06042780727148056,
+        0.05304954573512077,
+        0.04628120735287666,
+        0.04411726072430611,
+        0.03698277473449707
+      ],
+      "relative_frobenius": 0.009936481543403075,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.4.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.000989500411432676,
+      "relative_frobenius": 7.150694931813775e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.4.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007169297021194935,
+      "relative_frobenius": 4.2142665178697744e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.4.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0005252962991377499,
+      "relative_frobenius": 2.167860004004111e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.4.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.5041913799773345,
+      "dtype": "BF16",
+      "frobenius": 0.13004129187005037,
+      "randomized_singular_values": [
+        0.08217647671699524,
+        0.03562568500638008,
+        0.025685619562864304,
+        0.023981524631381035,
+        0.019632041454315186,
+        0.018044615164399147,
+        0.015247928909957409,
+        0.01464393176138401
+      ],
+      "relative_frobenius": 0.007191012003289982,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.4.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.363519227562456,
+      "dtype": "BF16",
+      "frobenius": 0.1708839883739858,
+      "randomized_singular_values": [
+        0.08180557936429977,
+        0.046307291835546494,
+        0.03920222818851471,
+        0.038087621331214905,
+        0.028885675594210625,
+        0.025501610711216927,
+        0.024559421464800835,
+        0.021700289100408554
+      ],
+      "relative_frobenius": 0.007337589082458277,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.4.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.2133666361559245,
+      "dtype": "BF16",
+      "frobenius": 0.18079488864610552,
+      "randomized_singular_values": [
+        0.12152327597141266,
+        0.038049906492233276,
+        0.03723056614398956,
+        0.029370782896876335,
+        0.02317458763718605,
+        0.02228897251188755,
+        0.021417655050754547,
+        0.02012995257973671
+      ],
+      "relative_frobenius": 0.007037173653076924,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.4.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.424717763680788,
+      "dtype": "BF16",
+      "frobenius": 0.12175294507686832,
+      "randomized_singular_values": [
+        0.05227462202310562,
+        0.03500279411673546,
+        0.030237264931201935,
+        0.026142023503780365,
+        0.02444560080766678,
+        0.021381456404924393,
+        0.019000733271241188,
+        0.016011124476790428
+      ],
+      "relative_frobenius": 0.007109091418883906,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.4.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001920623361065144,
+      "relative_frobenius": 0.00010152593480077595,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.5.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 7.151315527210937,
+      "dtype": "BF16",
+      "frobenius": 0.3483296550446344,
+      "randomized_singular_values": [
+        0.13025592267513275,
+        0.0718488022685051,
+        0.06698586046695709,
+        0.05640532448887825,
+        0.052415523678064346,
+        0.05091357231140137,
+        0.04517778754234314,
+        0.040740080177783966
+      ],
+      "relative_frobenius": 0.010301849324845316,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.5.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.76986493668318,
+      "dtype": "BF16",
+      "frobenius": 0.337294473963527,
+      "randomized_singular_values": [
+        0.14041917026042938,
+        0.061832278966903687,
+        0.05505219101905823,
+        0.04851265996694565,
+        0.044806357473134995,
+        0.04151611030101776,
+        0.033141814172267914,
+        0.03159350901842117
+      ],
+      "relative_frobenius": 0.00928464484077504,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.5.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.72895598120642,
+      "dtype": "BF16",
+      "frobenius": 0.3513260874501715,
+      "randomized_singular_values": [
+        0.14678195118904114,
+        0.07732567191123962,
+        0.06337763369083405,
+        0.05861479416489601,
+        0.055053211748600006,
+        0.04836397245526314,
+        0.04457418620586395,
+        0.040635839104652405
+      ],
+      "relative_frobenius": 0.01002214261028958,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.5.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0012592289816833592,
+      "relative_frobenius": 7.185131450703614e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.5.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0018144139472588575,
+      "relative_frobenius": 0.00019347270446141532,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.5.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.00078695873225198,
+      "relative_frobenius": 4.3761272341574846e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.5.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.4993263764026024,
+      "dtype": "BF16",
+      "frobenius": 0.19862941099142456,
+      "randomized_singular_values": [
+        0.1622166633605957,
+        0.040257152169942856,
+        0.03387623280286789,
+        0.02858899161219597,
+        0.02777659147977829,
+        0.024466784670948982,
+        0.02094525285065174,
+        0.018234683200716972
+      ],
+      "relative_frobenius": 0.010563563541403061,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.5.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.476156427596699,
+      "dtype": "BF16",
+      "frobenius": 0.17014358756778272,
+      "randomized_singular_values": [
+        0.06685854494571686,
+        0.05201499164104462,
+        0.04074931889772415,
+        0.0382191427052021,
+        0.029889682307839394,
+        0.02354465052485466,
+        0.022611357271671295,
+        0.021577883511781693
+      ],
+      "relative_frobenius": 0.006983057911408344,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.5.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.4998203605312013,
+      "dtype": "BF16",
+      "frobenius": 0.2673034391697095,
+      "randomized_singular_values": [
+        0.21826541423797607,
+        0.05116656422615051,
+        0.04453273490071297,
+        0.03914295881986618,
+        0.03785780444741249,
+        0.028901269659399986,
+        0.025381267070770264,
+        0.0227890033274889
+      ],
+      "relative_frobenius": 0.009929166186054985,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.5.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.844228753707292,
+      "dtype": "BF16",
+      "frobenius": 0.1228492058349178,
+      "randomized_singular_values": [
+        0.05081696808338165,
+        0.03344171121716499,
+        0.028249569237232208,
+        0.0253661647439003,
+        0.02018941380083561,
+        0.0192409735172987,
+        0.018443239852786064,
+        0.015516897663474083
+      ],
+      "relative_frobenius": 0.007034613869540486,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.5.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.000500525496425071,
+      "relative_frobenius": 1.1231043484145222e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.6.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.24587522124364,
+      "dtype": "BF16",
+      "frobenius": 0.3611995577154213,
+      "randomized_singular_values": [
+        0.1257849931716919,
+        0.07306218147277832,
+        0.07146135717630386,
+        0.05528198555111885,
+        0.04985268414020538,
+        0.04622374102473259,
+        0.04250296950340271,
+        0.040267214179039
+      ],
+      "relative_frobenius": 0.010543299524538795,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.6.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.024382446051613,
+      "dtype": "BF16",
+      "frobenius": 0.34882303647304547,
+      "randomized_singular_values": [
+        0.15561942756175995,
+        0.0664922297000885,
+        0.053548913449048996,
+        0.05053212493658066,
+        0.041832711547613144,
+        0.04131321981549263,
+        0.03885551914572716,
+        0.03472185134887695
+      ],
+      "relative_frobenius": 0.009991045248969179,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.6.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.3211165884763965,
+      "dtype": "BF16",
+      "frobenius": 0.35518609631970227,
+      "randomized_singular_values": [
+        0.15397654473781586,
+        0.07422555983066559,
+        0.06246398016810417,
+        0.058802247047424316,
+        0.05191231891512871,
+        0.044722214341163635,
+        0.041099973022937775,
+        0.03758471459150314
+      ],
+      "relative_frobenius": 0.010386133985832853,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.6.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0015750257596671086,
+      "relative_frobenius": 0.00011315132857364556,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.6.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001207711706977152,
+      "relative_frobenius": 0.00011465150182638753,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.6.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007098207610847783,
+      "relative_frobenius": 3.57900821562152e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.6.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.851658624375797,
+      "dtype": "BF16",
+      "frobenius": 0.14223381722517742,
+      "randomized_singular_values": [
+        0.10452553629875183,
+        0.02924400568008423,
+        0.028749188408255577,
+        0.022678183391690254,
+        0.019700169563293457,
+        0.016338875517249107,
+        0.014622926712036133,
+        0.014197254553437233
+      ],
+      "relative_frobenius": 0.008554514072060641,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.6.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.790505715334565,
+      "dtype": "BF16",
+      "frobenius": 0.1744009949614149,
+      "randomized_singular_values": [
+        0.0796816423535347,
+        0.05357113108038902,
+        0.047203708440065384,
+        0.03731652349233627,
+        0.03090440109372139,
+        0.023739472031593323,
+        0.022544175386428833,
+        0.020893532782793045
+      ],
+      "relative_frobenius": 0.007719685862574478,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.6.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.8228965068172793,
+      "dtype": "BF16",
+      "frobenius": 0.19604516371593667,
+      "randomized_singular_values": [
+        0.1452028453350067,
+        0.04345330968499184,
+        0.031182916834950447,
+        0.02851325459778309,
+        0.02594975009560585,
+        0.024458371102809906,
+        0.019890543073415756,
+        0.01905517652630806
+      ],
+      "relative_frobenius": 0.008368689539064894,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.6.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 4.207959422162027,
+      "dtype": "BF16",
+      "frobenius": 0.12404102083783008,
+      "randomized_singular_values": [
+        0.06046855077147484,
+        0.035587869584560394,
+        0.02808617427945137,
+        0.022475894540548325,
+        0.02033316157758236,
+        0.019535185769200325,
+        0.015063544735312462,
+        0.014115645550191402
+      ],
+      "relative_frobenius": 0.0072419507317883925,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.6.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0010761774152969672,
+      "relative_frobenius": 3.563502567409371e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.7.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.768462647459193,
+      "dtype": "BF16",
+      "frobenius": 0.367730393570588,
+      "randomized_singular_values": [
+        0.12418461591005325,
+        0.08432604372501373,
+        0.06625398248434067,
+        0.06229573115706444,
+        0.050844404846429825,
+        0.04877143353223801,
+        0.04509017989039421,
+        0.039588622748851776
+      ],
+      "relative_frobenius": 0.010698627297892836,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.7.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.488771699700424,
+      "dtype": "BF16",
+      "frobenius": 0.3500965830580882,
+      "randomized_singular_values": [
+        0.14943429827690125,
+        0.07799622416496277,
+        0.05453048646450043,
+        0.05097910016775131,
+        0.04618321731686592,
+        0.04164333641529083,
+        0.03797592222690582,
+        0.035561949014663696
+      ],
+      "relative_frobenius": 0.009577095876859296,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.7.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.4960268134929,
+      "dtype": "BF16",
+      "frobenius": 0.367790609576807,
+      "randomized_singular_values": [
+        0.14430345594882965,
+        0.08017417788505554,
+        0.07272884249687195,
+        0.06265781074762344,
+        0.052864085882902145,
+        0.04908054694533348,
+        0.046320196241140366,
+        0.04079942777752876
+      ],
+      "relative_frobenius": 0.010261716471815402,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.7.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.002024898522854386,
+      "relative_frobenius": 0.00016082627751728246,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.7.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0010120059670171656,
+      "relative_frobenius": 7.204412302522243e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.7.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007924293318236563,
+      "relative_frobenius": 3.342529860020351e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.7.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.4035220000494089,
+      "dtype": "BF16",
+      "frobenius": 0.24019618023305014,
+      "randomized_singular_values": [
+        0.20274795591831207,
+        0.04746108129620552,
+        0.04042646661400795,
+        0.0322205126285553,
+        0.02998455800116062,
+        0.02398967370390892,
+        0.023634277284145355,
+        0.021341074258089066
+      ],
+      "relative_frobenius": 0.012682769681608816,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.7.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 8.114935033685517,
+      "dtype": "BF16",
+      "frobenius": 0.17873039804210014,
+      "randomized_singular_values": [
+        0.06274164468050003,
+        0.057804036885499954,
+        0.039041534066200256,
+        0.036969080567359924,
+        0.03107444941997528,
+        0.02418060041964054,
+        0.022524500265717506,
+        0.02191280573606491
+      ],
+      "relative_frobenius": 0.0072144723268990196,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.7.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.422950959862605,
+      "dtype": "BF16",
+      "frobenius": 0.30182962933135365,
+      "randomized_singular_values": [
+        0.2530270218849182,
+        0.0522838830947876,
+        0.04771538823843002,
+        0.039747484028339386,
+        0.0377032645046711,
+        0.030718082562088966,
+        0.030091261491179466,
+        0.027582891285419464
+      ],
+      "relative_frobenius": 0.011439769471788125,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.7.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.595788105549503,
+      "dtype": "BF16",
+      "frobenius": 0.1280460799759108,
+      "randomized_singular_values": [
+        0.04985778033733368,
+        0.0419158898293972,
+        0.029382672160863876,
+        0.02477301098406315,
+        0.020123492926359177,
+        0.017670543864369392,
+        0.016691148281097412,
+        0.014842875301837921
+      ],
+      "relative_frobenius": 0.007240916449364994,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.7.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0008113027977330594,
+      "relative_frobenius": 1.7642271643691046e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.8.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 8.115533481839178,
+      "dtype": "BF16",
+      "frobenius": 0.3706181385904682,
+      "randomized_singular_values": [
+        0.13009725511074066,
+        0.08472774177789688,
+        0.06609185039997101,
+        0.057009320706129074,
+        0.052886079996824265,
+        0.042602889239788055,
+        0.03895396366715431,
+        0.0373321995139122
+      ],
+      "relative_frobenius": 0.010774548992088103,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.8.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.478874803524784,
+      "dtype": "BF16",
+      "frobenius": 0.354029959694915,
+      "randomized_singular_values": [
+        0.15124963223934174,
+        0.07085394859313965,
+        0.057973552495241165,
+        0.04783639684319496,
+        0.0431184321641922,
+        0.041599854826927185,
+        0.035525668412446976,
+        0.03444695472717285
+      ],
+      "relative_frobenius": 0.009575161210735612,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.8.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.98653428981546,
+      "dtype": "BF16",
+      "frobenius": 0.36804062534501497,
+      "randomized_singular_values": [
+        0.15042084455490112,
+        0.07805079966783524,
+        0.06824958324432373,
+        0.0593155212700367,
+        0.04848286882042885,
+        0.0439065620303154,
+        0.03954977169632912,
+        0.03809359669685364
+      ],
+      "relative_frobenius": 0.010281798433168524,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.8.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001800634658825893,
+      "relative_frobenius": 0.00014099223256430697,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.8.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0008147482537400191,
+      "relative_frobenius": 5.0263837464756074e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.8.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0007108450635615405,
+      "relative_frobenius": 2.6313444754205053e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.8.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 2.3367532184927198,
+      "dtype": "BF16",
+      "frobenius": 0.1519094233593208,
+      "randomized_singular_values": [
+        0.09937526285648346,
+        0.03857818618416786,
+        0.034950725734233856,
+        0.02636692114174366,
+        0.02433074824512005,
+        0.023028774186968803,
+        0.01947592943906784,
+        0.01846489869058132
+      ],
+      "relative_frobenius": 0.008388302349926798,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.8.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.263866821474534,
+      "dtype": "BF16",
+      "frobenius": 0.17524933210908034,
+      "randomized_singular_values": [
+        0.07638426870107651,
+        0.055788569152355194,
+        0.0440688394010067,
+        0.03415520489215851,
+        0.02660558745265007,
+        0.02226526290178299,
+        0.021473556756973267,
+        0.018977835774421692
+      ],
+      "relative_frobenius": 0.0072533225937675165,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.8.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 2.1155006569286585,
+      "dtype": "BF16",
+      "frobenius": 0.2121729214161696,
+      "randomized_singular_values": [
+        0.14587584137916565,
+        0.049078334122896194,
+        0.04444454237818718,
+        0.036851491779088974,
+        0.03074340708553791,
+        0.030451186001300812,
+        0.02703661285340786,
+        0.023197432979941368
+      ],
+      "relative_frobenius": 0.008177794456008225,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.8.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.854615009788034,
+      "dtype": "BF16",
+      "frobenius": 0.11827783550630276,
+      "randomized_singular_values": [
+        0.04888258874416351,
+        0.037151675671339035,
+        0.029772473499178886,
+        0.021438853815197945,
+        0.017719542607665062,
+        0.016306445002555847,
+        0.015915989875793457,
+        0.014728114008903503
+      ],
+      "relative_frobenius": 0.006571458656381395,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.8.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.000862731127338822,
+      "relative_frobenius": 2.0854277184750627e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.9.input_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 7.8605310270383475,
+      "dtype": "BF16",
+      "frobenius": 0.375306108764319,
+      "randomized_singular_values": [
+        0.13386273384094238,
+        0.0718778446316719,
+        0.0655444785952568,
+        0.05366417393088341,
+        0.0505199208855629,
+        0.042026907205581665,
+        0.04184721037745476,
+        0.03864981606602669
+      ],
+      "relative_frobenius": 0.011038199008692812,
+      "shape": [
+        2304,
+        9216
+      ],
+      "tensor": "model.layers.9.mlp.down_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.452678940415648,
+      "dtype": "BF16",
+      "frobenius": 0.36737887967477517,
+      "randomized_singular_values": [
+        0.14462526142597198,
+        0.0752316266298294,
+        0.05973559245467186,
+        0.04667530953884125,
+        0.04595918953418732,
+        0.04074655473232269,
+        0.039414312690496445,
+        0.036828648298978806
+      ],
+      "relative_frobenius": 0.010042013358113494,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.9.mlp.gate_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.930627774014487,
+      "dtype": "BF16",
+      "frobenius": 0.3743608736238489,
+      "randomized_singular_values": [
+        0.15372344851493835,
+        0.07167792320251465,
+        0.06770650297403336,
+        0.05658490210771561,
+        0.04650845751166344,
+        0.04196878522634506,
+        0.04015391692519188,
+        0.037015341222286224
+      ],
+      "relative_frobenius": 0.010562231765595403,
+      "shape": [
+        9216,
+        2304
+      ],
+      "tensor": "model.layers.9.mlp.up_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0015865607340063161,
+      "relative_frobenius": 0.00011225820427288678,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.9.post_attention_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.0006342959500374307,
+      "relative_frobenius": 2.7288654116368177e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.9.post_feedforward_layernorm.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001074214956970454,
+      "relative_frobenius": 7.11118408182859e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.layers.9.pre_feedforward_layernorm.weight"
+    },
+    {
+      "approximate_stable_rank": 1.7106384154598882,
+      "dtype": "BF16",
+      "frobenius": 0.212892694048595,
+      "randomized_singular_values": [
+        0.16277272999286652,
+        0.05600345879793167,
+        0.039144597947597504,
+        0.03294973075389862,
+        0.030942052602767944,
+        0.02669994905591011,
+        0.025719473138451576,
+        0.023129144683480263
+      ],
+      "relative_frobenius": 0.011455949655840071,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.9.self_attn.k_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 6.026247633948871,
+      "dtype": "BF16",
+      "frobenius": 0.17999466462797586,
+      "randomized_singular_values": [
+        0.07332231104373932,
+        0.05302717164158821,
+        0.03597594052553177,
+        0.03288482129573822,
+        0.02819834277033806,
+        0.02352771908044815,
+        0.022113347426056862,
+        0.02024100534617901
+      ],
+      "relative_frobenius": 0.007240644117377005,
+      "shape": [
+        2304,
+        2048
+      ],
+      "tensor": "model.layers.9.self_attn.o_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 1.8627500931851064,
+      "dtype": "BF16",
+      "frobenius": 0.25212507633045517,
+      "randomized_singular_values": [
+        0.18473055958747864,
+        0.05724707990884781,
+        0.04771072417497635,
+        0.041202839463949203,
+        0.03302156925201416,
+        0.032443806529045105,
+        0.027610942721366882,
+        0.025049293413758278
+      ],
+      "relative_frobenius": 0.009564778576485822,
+      "shape": [
+        2048,
+        2304
+      ],
+      "tensor": "model.layers.9.self_attn.q_proj.weight"
+    },
+    {
+      "approximate_stable_rank": 5.876307913673683,
+      "dtype": "BF16",
+      "frobenius": 0.12546144166019327,
+      "randomized_singular_values": [
+        0.05175567790865898,
+        0.03415869176387787,
+        0.02850067988038063,
+        0.02151220105588436,
+        0.020797867327928543,
+        0.01748506911098957,
+        0.016330912709236145,
+        0.015686115249991417
+      ],
+      "relative_frobenius": 0.007071873970800087,
+      "shape": [
+        1024,
+        2304
+      ],
+      "tensor": "model.layers.9.self_attn.v_proj.weight"
+    },
+    {
+      "dtype": "BF16",
+      "frobenius": 0.001953125,
+      "relative_frobenius": 1.602410640829368e-05,
+      "shape": [
+        2304
+      ],
+      "tensor": "model.norm.weight"
+    }
+  ],
+  "selected_layers_squared_delta_share_all_tensors": 0.2416089835142543,
+  "selected_transformer_layers": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "spectra": "first eight randomized singular values for 2D transformer parameters"
+}

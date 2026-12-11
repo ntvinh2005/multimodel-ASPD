@@ -1,0 +1,95 @@
+{
+  "anchor_counts": {
+    "general": 9014870,
+    "medical": 84826
+  },
+  "base_manifest": null,
+  "benchmark_leakage_checked": true,
+  "capacity": {
+    "general": {
+      "test": {
+        "accepted_anchors": 97379,
+        "candidate_boundaries": 97379,
+        "documents": 258
+      },
+      "train": {
+        "accepted_anchors": 9014870,
+        "candidate_boundaries": 9014870,
+        "documents": 24919
+      },
+      "validation": {
+        "accepted_anchors": 83074,
+        "candidate_boundaries": 83074,
+        "documents": 231
+      }
+    },
+    "medical": {
+      "test": {
+        "accepted_anchors": 1022,
+        "candidate_boundaries": 1022,
+        "documents": 2
+      },
+      "train": {
+        "accepted_anchors": 84826,
+        "candidate_boundaries": 84826,
+        "documents": 166
+      },
+      "validation": {
+        "accepted_anchors": 1533,
+        "candidate_boundaries": 1533,
+        "documents": 3
+      }
+    }
+  },
+  "deduplication_scope": "Exact document and exact accepted prefix; one version per PMCID",
+  "excluded": {
+    "general": {
+      "benchmark_overlap": 1244,
+      "medical_or_private_source_in_general": 7543,
+      "privacy_or_empty_exclusion": 1124
+    },
+    "medical": {
+      "benchmark_overlap": 2133
+    }
+  },
+  "general_dataset_id": "monology/pile-uncopyrighted",
+  "general_dataset_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+  "general_stream": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/pilot-corpus-prefix2304/general.jsonl",
+    "sha256": "7d6a10e7b54427f04534f3cfc3fe90b65401429fe8ebc10ab03c9937918e084c"
+  },
+  "global_deduplication": true,
+  "input_provenance": {
+    "general": [
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54771563/streams/general.jsonl",
+        "sha256": "33d2b04b7040258145dede433e8050574ef867c457fcb106f185a10f252dff72"
+      }
+    ],
+    "medical": [
+      {
+        "acquisition_receipt": {
+          "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/medical-pmc-first2304.receipt.json",
+          "sha256": "7b6de3c2ccb8ff4ce81dd644b6813a8a94eb9c7d28fc09d23dab8620b645f747"
+        },
+        "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/medical-pmc-first2304.jsonl",
+        "sha256": "e17ec8f624514ddfaa048c7a94492d904b3b569143ae61447478fd4c61cecee5"
+      }
+    ]
+  },
+  "leakage_scope": "Three shared normalized word fivegrams or matching PubMedQA PMID; all benchmark candidates",
+  "medical_stream": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/pilot-corpus-prefix2304/medical.jsonl",
+    "sha256": "447e56af47499b69c508979c4efbc4358ef89cb5a692eb11916f2cd46456e9c5"
+  },
+  "planned_steps": 1221,
+  "required_anchors": {
+    "general": 9002189,
+    "medical": 1000243
+  },
+  "source_manifest": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/native/sources.json",
+    "sha256": "a293d30acedd7ddd8a3acb4630d5ad9a3103fbba90831a7d62fce30ec37b7bb7"
+  },
+  "status": "INSUFFICIENT_CORPUS"
+}

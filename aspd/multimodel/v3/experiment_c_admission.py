@@ -85,7 +85,7 @@ def require_reviewed_ancestor(prior_commit, git_sha) -> None:
         raise PermissionError("predecessor commit is not an ancestor of the reviewed successor")
 
 
-def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
+def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha, model_order=ORDER):
     """Bind a completed bounded pilot to its exact-resume preflight and successor commit."""
     preflight = EvidenceRef.model_validate(previous["original_preflight"]).load()
     validate_preflight_report(preflight)
@@ -102,6 +102,7 @@ def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
             preflight,
             initial=True,
             early_step=preflight["optimizer_steps"],
+            model_order=model_order,
         )
         runtime = dict(stage_report["runtime"])
         if (
@@ -134,7 +135,9 @@ def validate_bounded_pilot_lineage(previous, stage_report, *, git_sha):
     require_reviewed_ancestor(stage_report["git_sha"], git_sha)
 
 
-def validate_auxk_runtime_canary(ref, predecessor, stage_report, *, initial, early_step=None):
+def validate_auxk_runtime_canary(
+    ref, predecessor, stage_report, *, initial, early_step=None, model_order=ORDER,
+):
     """Require real-pool loss and gradient parity before changing AuxK execution."""
     evidence = ref.load()
     pools = evidence["pools"]
@@ -162,7 +165,7 @@ def validate_auxk_runtime_canary(ref, predecessor, stage_report, *, initial, ear
     ):
         raise PermissionError("AuxK runtime evidence is stale or incompatible")
     models = pools[0]["models"]
-    if [model["model"] for model in models] != list(ORDER):
+    if [model["model"] for model in models] != list(model_order):
         raise PermissionError("AuxK canary did not measure both model owners")
     for model in models:
         backends = model["backends"]

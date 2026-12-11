@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "name": "Gemma",
+      "id": "google/gemma-2-2b-it",
+      "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8"
+    },
+    {
+      "name": "Meditron",
+      "id": "EPFLiGHT/Meditron3-Gemma2-2B",
+      "revision": "fb90da902bbf1cb549467702be52524b352f2dac"
+    }
+  ],
+  "physicalTensors": 288,
+  "vocabularySize": 256000,
+  "cpuHookCheck": {
+    "models": 2,
+    "targets": 112,
+    "maxAbsoluteError": 0
+  },
+  "benchmark": {
+    "status": "UNQUALIFIED",
+    "rows": [
+      {
+        "name": "MedQA",
+        "items": 128,
+        "gemma": 0.4609375,
+        "meditron": 0.4296875,
+        "disagreements": 27
+      },
+      {
+        "name": "MedMCQA",
+        "items": 128,
+        "gemma": 0.4609375,
+        "meditron": 0.453125,
+        "disagreements": 51
+      },
+      {
+        "name": "PubMedQA",
+        "items": 128,
+        "gemma": 0.640625,
+        "meditron": 0.5078125,
+        "disagreements": 55
+      },
+      {
+        "name": "ARC-Easy",
+        "items": 128,
+        "gemma": 0.9140625,
+        "meditron": 0.9140625,
+        "disagreements": 9
+      }
+    ]
+  },
+  "corpus": {
+    "general": 9014870,
+    "medical": 84826,
+    "status": "Insufficient corpus"
+  },
+  "pilot": null
+}

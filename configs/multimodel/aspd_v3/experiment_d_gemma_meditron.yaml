@@ -1,0 +1,16 @@
+schema_version: 1
+experiment_family: aspd_v31_experiment_d_gemma_meditron
+reference_config_sha256: f7a6d87436304956ca0baca955ec2e0e929a7207142f57fc35362369822f63be
+runtime_reference_sha256: 3f20040aa8e12739c1071271d8178b810182e371d682e0458194363f0fe68ac1
+models:
+  gemma: [google/gemma-2-2b-it, 299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8]
+  meditron: [EPFLiGHT/Meditron3-Gemma2-2B, fb90da902bbf1cb549467702be52524b352f2dac]
+selected_layers: [9, 10, 11, 12, 13, 14, 15, 16]
+capture:
+  pre: input_layernorm
+  mid: pre_feedforward_layernorm
+  pre_matrices: [q, k, v]
+  mid_matrices: [o, mlp_gate, mlp_up, mlp_down]
+anchor_share: {general: 0.9, medical: 0.1}
+milestone_steps: [1221, 3052, 6104, 12208, 30518, 61036]
+production_authorized: false
