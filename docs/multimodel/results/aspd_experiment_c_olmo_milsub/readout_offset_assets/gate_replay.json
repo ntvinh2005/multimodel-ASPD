@@ -1,0 +1,1704 @@
+{
+  "calibration_pools": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "evaluation_pools": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "rows": [
+    {
+      "pool": 4,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 861.7251586914062,
+        "top1": 0.353302001953125,
+        "top10": 0.8042144775390625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 3.814697265625e-06,
+      "half_offset": {
+        "effective_size": 1298.0274658203125,
+        "top1": 0.28192138671875,
+        "top10": 0.7020416259765625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.69500732421875
+      },
+      "offset": {
+        "effective_size": 867.3436279296875,
+        "top1": 0.3744049072265625,
+        "top10": 0.8513031005859375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1568603515625
+      },
+      "sham_permutation": {
+        "effective_size": 32.06333923339844,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.002899169921875
+      }
+    },
+    {
+      "pool": 4,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 85.50509643554688,
+        "top1": 0.91607666015625,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 179.59886169433594,
+        "top1": 0.70458984375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7531585693359375
+      },
+      "offset": {
+        "effective_size": 284.3874816894531,
+        "top1": 0.5832061767578125,
+        "top10": 0.992401123046875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0401458740234375
+      },
+      "sham_permutation": {
+        "effective_size": 32.29262161254883,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0
+      }
+    },
+    {
+      "pool": 4,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 2214.196533203125,
+        "top1": 0.1879425048828125,
+        "top10": 0.5269012451171875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2473.39697265625,
+        "top1": 0.1821441650390625,
+        "top10": 0.510894775390625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.724456787109375
+      },
+      "offset": {
+        "effective_size": 161.27073669433594,
+        "top1": 0.82855224609375,
+        "top10": 0.9328155517578125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.16644287109375
+      },
+      "sham_permutation": {
+        "effective_size": 32.50283432006836,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0024566650390625
+      }
+    },
+    {
+      "pool": 4,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1843.1737060546875,
+        "top1": 0.2270965576171875,
+        "top10": 0.5869903564453125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 1.52587890625e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2156.705810546875,
+        "top1": 0.2098846435546875,
+        "top10": 0.5508575439453125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7527618408203125
+      },
+      "offset": {
+        "effective_size": 322.2076110839844,
+        "top1": 0.6957550048828125,
+        "top10": 0.8609619140625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2437286376953125
+      },
+      "sham_permutation": {
+        "effective_size": 32.37601089477539,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0038299560546875
+      }
+    },
+    {
+      "pool": 5,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 712.629150390625,
+        "top1": 0.389892578125,
+        "top10": 0.847991943359375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 1.52587890625e-05
+      },
+      "normalization_max_error": 3.814697265625e-06,
+      "half_offset": {
+        "effective_size": 1054.350830078125,
+        "top1": 0.315185546875,
+        "top10": 0.76068115234375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7079010009765625
+      },
+      "offset": {
+        "effective_size": 431.66644287109375,
+        "top1": 0.53619384765625,
+        "top10": 0.9425506591796875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1297454833984375
+      },
+      "sham_permutation": {
+        "effective_size": 32.05649948120117,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0019989013671875
+      }
+    },
+    {
+      "pool": 5,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 82.96144104003906,
+        "top1": 0.921051025390625,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 9.1552734375e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 172.55694580078125,
+        "top1": 0.721466064453125,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.752105712890625
+      },
+      "offset": {
+        "effective_size": 165.5313262939453,
+        "top1": 0.769287109375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.033233642578125
+      },
+      "sham_permutation": {
+        "effective_size": 32.28373718261719,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0
+      }
+    },
+    {
+      "pool": 5,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 1834.2552490234375,
+        "top1": 0.208740234375,
+        "top10": 0.60089111328125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2074.84326171875,
+        "top1": 0.204559326171875,
+        "top10": 0.5774993896484375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7457122802734375
+      },
+      "offset": {
+        "effective_size": 99.02857208251953,
+        "top1": 0.900238037109375,
+        "top10": 0.977569580078125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1264495849609375
+      },
+      "sham_permutation": {
+        "effective_size": 32.293235778808594,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.003448486328125
+      }
+    },
+    {
+      "pool": 5,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1488.127685546875,
+        "top1": 0.2511138916015625,
+        "top10": 0.6595306396484375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 1796.8564453125,
+        "top1": 0.237030029296875,
+        "top10": 0.6099700927734375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.76556396484375
+      },
+      "offset": {
+        "effective_size": 196.47772216796875,
+        "top1": 0.7768707275390625,
+        "top10": 0.9116058349609375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.213836669921875
+      },
+      "sham_permutation": {
+        "effective_size": 32.290794372558594,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0030517578125
+      }
+    },
+    {
+      "pool": 6,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 848.0106811523438,
+        "top1": 0.36102294921875,
+        "top10": 0.807159423828125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1185.834716796875,
+        "top1": 0.304931640625,
+        "top10": 0.73089599609375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.698822021484375
+      },
+      "offset": {
+        "effective_size": 692.0215454101562,
+        "top1": 0.4433746337890625,
+        "top10": 0.8783111572265625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1476593017578125
+      },
+      "sham_permutation": {
+        "effective_size": 32.11176681518555,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0023193359375
+      }
+    },
+    {
+      "pool": 6,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 86.14757537841797,
+        "top1": 0.9112701416015625,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 183.7261962890625,
+        "top1": 0.6952362060546875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7457275390625
+      },
+      "offset": {
+        "effective_size": 271.4854431152344,
+        "top1": 0.594512939453125,
+        "top10": 0.993896484375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0430908203125
+      },
+      "sham_permutation": {
+        "effective_size": 32.42695617675781,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0
+      }
+    },
+    {
+      "pool": 6,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 2212.46240234375,
+        "top1": 0.175048828125,
+        "top10": 0.521881103515625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2503.574462890625,
+        "top1": 0.168853759765625,
+        "top10": 0.5044097900390625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.724395751953125
+      },
+      "offset": {
+        "effective_size": 189.6450958251953,
+        "top1": 0.80072021484375,
+        "top10": 0.9157562255859375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.189208984375
+      },
+      "sham_permutation": {
+        "effective_size": 32.321197509765625,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0030670166015625
+      }
+    },
+    {
+      "pool": 6,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1851.7125244140625,
+        "top1": 0.21356201171875,
+        "top10": 0.581207275390625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 1.52587890625e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2117.849365234375,
+        "top1": 0.207733154296875,
+        "top10": 0.5535736083984375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.75634765625
+      },
+      "offset": {
+        "effective_size": 382.13067626953125,
+        "top1": 0.6637725830078125,
+        "top10": 0.8377838134765625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.267547607421875
+      },
+      "sham_permutation": {
+        "effective_size": 32.25377655029297,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0029449462890625
+      }
+    },
+    {
+      "pool": 7,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 747.9083862304688,
+        "top1": 0.38720703125,
+        "top10": 0.8365020751953125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1272.8599853515625,
+        "top1": 0.283203125,
+        "top10": 0.704803466796875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.71221923828125
+      },
+      "offset": {
+        "effective_size": 878.3910522460938,
+        "top1": 0.380584716796875,
+        "top10": 0.8439788818359375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.159332275390625
+      },
+      "sham_permutation": {
+        "effective_size": 32.05644607543945,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.001922607421875
+      }
+    },
+    {
+      "pool": 7,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 86.32518005371094,
+        "top1": 0.914276123046875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 9.1552734375e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 181.5106658935547,
+        "top1": 0.699432373046875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.75091552734375
+      },
+      "offset": {
+        "effective_size": 283.000244140625,
+        "top1": 0.5862274169921875,
+        "top10": 0.99334716796875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.036285400390625
+      },
+      "sham_permutation": {
+        "effective_size": 32.226890563964844,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 3.0517578125e-05
+      }
+    },
+    {
+      "pool": 7,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 1816.240966796875,
+        "top1": 0.2162628173828125,
+        "top10": 0.60565185546875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2168.58349609375,
+        "top1": 0.2018280029296875,
+        "top10": 0.5590362548828125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7502899169921875
+      },
+      "offset": {
+        "effective_size": 120.55805206298828,
+        "top1": 0.872283935546875,
+        "top10": 0.9631195068359375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.145721435546875
+      },
+      "sham_permutation": {
+        "effective_size": 32.33877182006836,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0037689208984375
+      }
+    },
+    {
+      "pool": 7,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1515.9111328125,
+        "top1": 0.251251220703125,
+        "top10": 0.657806396484375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 1899.3614501953125,
+        "top1": 0.23040771484375,
+        "top10": 0.59332275390625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7668914794921875
+      },
+      "offset": {
+        "effective_size": 180.25123596191406,
+        "top1": 0.7933349609375,
+        "top10": 0.9172210693359375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1958465576171875
+      },
+      "sham_permutation": {
+        "effective_size": 32.328617095947266,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0030670166015625
+      }
+    },
+    {
+      "pool": 8,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 880.0244140625,
+        "top1": 0.352020263671875,
+        "top10": 0.7947235107421875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1306.1268310546875,
+        "top1": 0.283447265625,
+        "top10": 0.69915771484375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.6989288330078125
+      },
+      "offset": {
+        "effective_size": 951.2683715820312,
+        "top1": 0.358245849609375,
+        "top10": 0.835662841796875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.158599853515625
+      },
+      "sham_permutation": {
+        "effective_size": 32.072731018066406,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.00250244140625
+      }
+    },
+    {
+      "pool": 8,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 85.12188720703125,
+        "top1": 0.91375732421875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0001068115234375
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 182.7097930908203,
+        "top1": 0.6981658935546875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7440643310546875
+      },
+      "offset": {
+        "effective_size": 517.7937622070312,
+        "top1": 0.4273834228515625,
+        "top10": 0.9489593505859375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.04901123046875
+      },
+      "sham_permutation": {
+        "effective_size": 32.33696746826172,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0
+      }
+    },
+    {
+      "pool": 8,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 2213.64013671875,
+        "top1": 0.1796875,
+        "top10": 0.5256195068359375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2524.394287109375,
+        "top1": 0.1748504638671875,
+        "top10": 0.4964141845703125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7379302978515625
+      },
+      "offset": {
+        "effective_size": 188.0063018798828,
+        "top1": 0.804107666015625,
+        "top10": 0.9154510498046875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1869659423828125
+      },
+      "sham_permutation": {
+        "effective_size": 32.30396270751953,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0041656494140625
+      }
+    },
+    {
+      "pool": 8,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1847.6226806640625,
+        "top1": 0.2151031494140625,
+        "top10": 0.586090087890625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2169.646728515625,
+        "top1": 0.2060699462890625,
+        "top10": 0.5433197021484375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7706756591796875
+      },
+      "offset": {
+        "effective_size": 429.4731140136719,
+        "top1": 0.6443023681640625,
+        "top10": 0.8207244873046875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2783050537109375
+      },
+      "sham_permutation": {
+        "effective_size": 32.263084411621094,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.00506591796875
+      }
+    },
+    {
+      "pool": 9,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 742.2633056640625,
+        "top1": 0.3848114013671875,
+        "top10": 0.8428192138671875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1236.7999267578125,
+        "top1": 0.2836761474609375,
+        "top10": 0.7162628173828125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7123870849609375
+      },
+      "offset": {
+        "effective_size": 758.4309692382812,
+        "top1": 0.4073638916015625,
+        "top10": 0.8714141845703125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1479034423828125
+      },
+      "sham_permutation": {
+        "effective_size": 32.05912780761719,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.002044677734375
+      }
+    },
+    {
+      "pool": 9,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 86.12133026123047,
+        "top1": 0.9140472412109375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 181.7758026123047,
+        "top1": 0.6970672607421875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7481536865234375
+      },
+      "offset": {
+        "effective_size": 267.69097900390625,
+        "top1": 0.6051788330078125,
+        "top10": 0.99456787109375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0328369140625
+      },
+      "sham_permutation": {
+        "effective_size": 32.23826217651367,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 1.52587890625e-05
+      }
+    },
+    {
+      "pool": 9,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 1782.930908203125,
+        "top1": 0.21905517578125,
+        "top10": 0.611114501953125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2130.7197265625,
+        "top1": 0.2057342529296875,
+        "top10": 0.5634918212890625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7454071044921875
+      },
+      "offset": {
+        "effective_size": 135.40933227539062,
+        "top1": 0.8538818359375,
+        "top10": 0.9533233642578125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1590728759765625
+      },
+      "sham_permutation": {
+        "effective_size": 32.252685546875,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.003509521484375
+      }
+    },
+    {
+      "pool": 9,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1468.5311279296875,
+        "top1": 0.253692626953125,
+        "top10": 0.670562744140625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 1844.8839111328125,
+        "top1": 0.2365570068359375,
+        "top10": 0.6015625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7698822021484375
+      },
+      "offset": {
+        "effective_size": 233.34176635742188,
+        "top1": 0.7497711181640625,
+        "top10": 0.894683837890625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2272491455078125
+      },
+      "sham_permutation": {
+        "effective_size": 32.247371673583984,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0031280517578125
+      }
+    },
+    {
+      "pool": 10,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 779.1102905273438,
+        "top1": 0.3831787109375,
+        "top10": 0.8240203857421875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1287.7105712890625,
+        "top1": 0.2856292724609375,
+        "top10": 0.695159912109375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7012176513671875
+      },
+      "offset": {
+        "effective_size": 1591.59326171875,
+        "top1": 0.267547607421875,
+        "top10": 0.7043609619140625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.210479736328125
+      },
+      "sham_permutation": {
+        "effective_size": 32.04393005371094,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0028076171875
+      }
+    },
+    {
+      "pool": 10,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 84.46348571777344,
+        "top1": 0.9159698486328125,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 181.2080841064453,
+        "top1": 0.7015533447265625,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.745147705078125
+      },
+      "offset": {
+        "effective_size": 855.22998046875,
+        "top1": 0.332183837890625,
+        "top10": 0.875885009765625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0546417236328125
+      },
+      "sham_permutation": {
+        "effective_size": 32.19795227050781,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0
+      }
+    },
+    {
+      "pool": 10,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 2076.8330078125,
+        "top1": 0.1854248046875,
+        "top10": 0.54833984375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2380.8623046875,
+        "top1": 0.18194580078125,
+        "top10": 0.523712158203125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.73577880859375
+      },
+      "offset": {
+        "effective_size": 115.82942199707031,
+        "top1": 0.875457763671875,
+        "top10": 0.9647216796875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.14093017578125
+      },
+      "sham_permutation": {
+        "effective_size": 32.35587692260742,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0028839111328125
+      }
+    },
+    {
+      "pool": 10,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1716.3695068359375,
+        "top1": 0.2234649658203125,
+        "top10": 0.6088409423828125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2005.265625,
+        "top1": 0.21649169921875,
+        "top10": 0.571136474609375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.75787353515625
+      },
+      "offset": {
+        "effective_size": 274.55364990234375,
+        "top1": 0.71875,
+        "top10": 0.87933349609375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2389068603515625
+      },
+      "sham_permutation": {
+        "effective_size": 32.3026008605957,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0039520263671875
+      }
+    },
+    {
+      "pool": 11,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 770.549072265625,
+        "top1": 0.3804168701171875,
+        "top10": 0.83160400390625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0001220703125
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1366.8785400390625,
+        "top1": 0.2721099853515625,
+        "top10": 0.6831817626953125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7185516357421875
+      },
+      "offset": {
+        "effective_size": 554.5443115234375,
+        "top1": 0.473052978515625,
+        "top10": 0.918914794921875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1096954345703125
+      },
+      "sham_permutation": {
+        "effective_size": 32.04827117919922,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0032958984375
+      }
+    },
+    {
+      "pool": 11,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 85.51438903808594,
+        "top1": 0.9136810302734375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0001220703125
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 177.8428955078125,
+        "top1": 0.7033233642578125,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7545013427734375
+      },
+      "offset": {
+        "effective_size": 171.65322875976562,
+        "top1": 0.749114990234375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0222320556640625
+      },
+      "sham_permutation": {
+        "effective_size": 32.22304153442383,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 1.52587890625e-05
+      }
+    },
+    {
+      "pool": 11,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 1760.8917236328125,
+        "top1": 0.223663330078125,
+        "top10": 0.6207122802734375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2137.131103515625,
+        "top1": 0.21087646484375,
+        "top10": 0.5684814453125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7497406005859375
+      },
+      "offset": {
+        "effective_size": 127.68702697753906,
+        "top1": 0.8642120361328125,
+        "top10": 0.95751953125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.150054931640625
+      },
+      "sham_permutation": {
+        "effective_size": 32.30646514892578,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0028076171875
+      }
+    },
+    {
+      "pool": 11,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1446.834716796875,
+        "top1": 0.2646942138671875,
+        "top10": 0.6754913330078125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 1877.115966796875,
+        "top1": 0.2391815185546875,
+        "top10": 0.6011199951171875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7711639404296875
+      },
+      "offset": {
+        "effective_size": 185.1787567138672,
+        "top1": 0.7880401611328125,
+        "top10": 0.9151153564453125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2042083740234375
+      },
+      "sham_permutation": {
+        "effective_size": 32.2920036315918,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.004669189453125
+      }
+    },
+    {
+      "pool": 12,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 798.3123168945312,
+        "top1": 0.3704071044921875,
+        "top10": 0.8173828125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0001373291015625
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1202.6884765625,
+        "top1": 0.2994842529296875,
+        "top10": 0.714996337890625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7017364501953125
+      },
+      "offset": {
+        "effective_size": 731.1082763671875,
+        "top1": 0.4222869873046875,
+        "top10": 0.8737335205078125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.15966796875
+      },
+      "sham_permutation": {
+        "effective_size": 32.069175720214844,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0018768310546875
+      }
+    },
+    {
+      "pool": 12,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 86.51234436035156,
+        "top1": 0.910369873046875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 6.103515625e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 185.9551239013672,
+        "top1": 0.6973419189453125,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7450103759765625
+      },
+      "offset": {
+        "effective_size": 304.5847473144531,
+        "top1": 0.564208984375,
+        "top10": 0.989654541015625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.044586181640625
+      },
+      "sham_permutation": {
+        "effective_size": 32.30774688720703,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 1.52587890625e-05
+      }
+    },
+    {
+      "pool": 12,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 2118.64111328125,
+        "top1": 0.1861419677734375,
+        "top10": 0.536407470703125,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 3.0517578125e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2330.58984375,
+        "top1": 0.1847076416015625,
+        "top10": 0.52978515625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7423095703125
+      },
+      "offset": {
+        "effective_size": 133.93856811523438,
+        "top1": 0.856689453125,
+        "top10": 0.9483184814453125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1564178466796875
+      },
+      "sham_permutation": {
+        "effective_size": 32.385921478271484,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0030517578125
+      }
+    },
+    {
+      "pool": 12,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1762.0927734375,
+        "top1": 0.22186279296875,
+        "top10": 0.600494384765625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 9.5367431640625e-06,
+      "half_offset": {
+        "effective_size": 2039.137451171875,
+        "top1": 0.2133941650390625,
+        "top10": 0.5640869140625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7667999267578125
+      },
+      "offset": {
+        "effective_size": 280.6209716796875,
+        "top1": 0.7183837890625,
+        "top10": 0.8722686767578125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2402801513671875
+      },
+      "sham_permutation": {
+        "effective_size": 32.373470306396484,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0037689208984375
+      }
+    },
+    {
+      "pool": 13,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 732.0079345703125,
+        "top1": 0.38812255859375,
+        "top10": 0.844940185546875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 7.62939453125e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 1213.0810546875,
+        "top1": 0.2897186279296875,
+        "top10": 0.7191925048828125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7084503173828125
+      },
+      "offset": {
+        "effective_size": 595.4437866210938,
+        "top1": 0.457611083984375,
+        "top10": 0.90716552734375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.136871337890625
+      },
+      "sham_permutation": {
+        "effective_size": 32.051151275634766,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.002197265625
+      }
+    },
+    {
+      "pool": 13,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 85.04828643798828,
+        "top1": 0.9119415283203125,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 180.51547241210938,
+        "top1": 0.7015380859375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.744354248046875
+      },
+      "offset": {
+        "effective_size": 245.69754028320312,
+        "top1": 0.63616943359375,
+        "top10": 0.9964447021484375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.03790283203125
+      },
+      "sham_permutation": {
+        "effective_size": 32.206851959228516,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 4.57763671875e-05
+      }
+    },
+    {
+      "pool": 13,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 1764.2047119140625,
+        "top1": 0.22271728515625,
+        "top10": 0.6138763427734375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 4.57763671875e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2070.9677734375,
+        "top1": 0.212158203125,
+        "top10": 0.5731048583984375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.748504638671875
+      },
+      "offset": {
+        "effective_size": 176.9136199951172,
+        "top1": 0.8120574951171875,
+        "top10": 0.9294586181640625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.187286376953125
+      },
+      "sham_permutation": {
+        "effective_size": 32.256622314453125,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0019683837890625
+      }
+    },
+    {
+      "pool": 13,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1482.1351318359375,
+        "top1": 0.2501678466796875,
+        "top10": 0.670257568359375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 1853.215087890625,
+        "top1": 0.2325439453125,
+        "top10": 0.6060791015625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7733306884765625
+      },
+      "offset": {
+        "effective_size": 287.6146545410156,
+        "top1": 0.7147979736328125,
+        "top10": 0.8703460693359375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2425384521484375
+      },
+      "sham_permutation": {
+        "effective_size": 32.24604415893555,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.003021240234375
+      }
+    },
+    {
+      "pool": 14,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 839.27001953125,
+        "top1": 0.3667449951171875,
+        "top10": 0.8032379150390625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0001678466796875
+      },
+      "normalization_max_error": 3.814697265625e-06,
+      "half_offset": {
+        "effective_size": 1264.81494140625,
+        "top1": 0.2950286865234375,
+        "top10": 0.7024993896484375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.699920654296875
+      },
+      "offset": {
+        "effective_size": 1063.0230712890625,
+        "top1": 0.342041015625,
+        "top10": 0.808013916015625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.17938232421875
+      },
+      "sham_permutation": {
+        "effective_size": 32.06844711303711,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.00238037109375
+      }
+    },
+    {
+      "pool": 14,
+      "domain": "general",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 86.68643951416016,
+        "top1": 0.9102935791015625,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 7.62939453125e-05
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 184.6045379638672,
+        "top1": 0.6948089599609375,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.74798583984375
+      },
+      "offset": {
+        "effective_size": 368.6786804199219,
+        "top1": 0.5028839111328125,
+        "top10": 0.9804840087890625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0492095947265625
+      },
+      "sham_permutation": {
+        "effective_size": 32.32454299926758,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0
+      }
+    },
+    {
+      "pool": 14,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 2265.06982421875,
+        "top1": 0.17376708984375,
+        "top10": 0.5140228271484375,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 1.52587890625e-05
+      },
+      "normalization_max_error": 5.7220458984375e-06,
+      "half_offset": {
+        "effective_size": 2579.1669921875,
+        "top1": 0.1674957275390625,
+        "top10": 0.4879913330078125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7379608154296875
+      },
+      "offset": {
+        "effective_size": 167.00836181640625,
+        "top1": 0.8213958740234375,
+        "top10": 0.9267730712890625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.177886962890625
+      },
+      "sham_permutation": {
+        "effective_size": 32.33864974975586,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0034637451171875
+      }
+    },
+    {
+      "pool": 14,
+      "domain": "general",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1859.625732421875,
+        "top1": 0.21026611328125,
+        "top10": 0.574615478515625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2147.251953125,
+        "top1": 0.2036590576171875,
+        "top10": 0.538909912109375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7667083740234375
+      },
+      "offset": {
+        "effective_size": 355.2362976074219,
+        "top1": 0.6787261962890625,
+        "top10": 0.8419036865234375,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.2665557861328125
+      },
+      "sham_permutation": {
+        "effective_size": 32.31114959716797,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0045166015625
+      }
+    },
+    {
+      "pool": 15,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 712.8680419921875,
+        "top1": 0.3921661376953125,
+        "top10": 0.8482818603515625,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 6.103515625e-05
+      },
+      "normalization_max_error": 3.814697265625e-06,
+      "half_offset": {
+        "effective_size": 1174.7525634765625,
+        "top1": 0.295989990234375,
+        "top10": 0.72955322265625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7050933837890625
+      },
+      "offset": {
+        "effective_size": 780.94580078125,
+        "top1": 0.4005889892578125,
+        "top10": 0.86553955078125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1561431884765625
+      },
+      "sham_permutation": {
+        "effective_size": 32.07191848754883,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0019683837890625
+      }
+    },
+    {
+      "pool": 15,
+      "domain": "related",
+      "checkpoint": "B_step705",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 87.03941345214844,
+        "top1": 0.90966796875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 2.86102294921875e-06,
+      "half_offset": {
+        "effective_size": 181.52911376953125,
+        "top1": 0.69842529296875,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.743377685546875
+      },
+      "offset": {
+        "effective_size": 279.7225341796875,
+        "top1": 0.592620849609375,
+        "top10": 0.9934844970703125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0433807373046875
+      },
+      "sham_permutation": {
+        "effective_size": 32.220699310302734,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 3.0517578125e-05
+      }
+    },
+    {
+      "pool": 15,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "pre",
+      "cached_baseline": {
+        "effective_size": 1773.89794921875,
+        "top1": 0.2152862548828125,
+        "top10": 0.6156463623046875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 1.52587890625e-05
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 2056.540283203125,
+        "top1": 0.207763671875,
+        "top10": 0.5764923095703125,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.744781494140625
+      },
+      "offset": {
+        "effective_size": 106.30570220947266,
+        "top1": 0.8900604248046875,
+        "top10": 0.9731597900390625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.1325531005859375
+      },
+      "sham_permutation": {
+        "effective_size": 32.24061584472656,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.0027923583984375
+      }
+    },
+    {
+      "pool": 15,
+      "domain": "related",
+      "checkpoint": "A_step1221",
+      "bank": "mid",
+      "cached_baseline": {
+        "effective_size": 1434.7342529296875,
+        "top1": 0.259124755859375,
+        "top10": 0.67742919921875,
+        "selections_per_anchor": 32.0,
+        "count_total_variation": 0.0
+      },
+      "normalization_max_error": 7.62939453125e-06,
+      "half_offset": {
+        "effective_size": 1762.109619140625,
+        "top1": 0.24517822265625,
+        "top10": 0.6163787841796875,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.7703704833984375
+      },
+      "offset": {
+        "effective_size": 183.8771209716797,
+        "top1": 0.7894439697265625,
+        "top10": 0.9185943603515625,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.208953857421875
+      },
+      "sham_permutation": {
+        "effective_size": 32.21710205078125,
+        "top1": 1.0,
+        "top10": 1.0,
+        "selections_per_anchor": 32.0,
+        "original_support_retained": 0.00311279296875
+      }
+    }
+  ]
+}

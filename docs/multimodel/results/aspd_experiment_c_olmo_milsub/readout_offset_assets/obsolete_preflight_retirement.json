@@ -1,0 +1,10 @@
+{
+  "checkpoint": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/training/job_54627126_preflight/checkpoints/step-000000003",
+  "job": 54627126,
+  "step": 3,
+  "manifest_sha256": "9cfdfbae0c88cfd63c098712995cb9a07d75559922361b6c6249803253ce459c",
+  "files": 2110,
+  "allocated_bytes": 84584169472,
+  "reason": "Superseded failed next-update preflight. Verified retry 54654459 and subsequent pilot 54658693 used a different checkpoint.",
+  "completed_utc": "2026-12-11T05:36:27.198355+00:00"
+}
