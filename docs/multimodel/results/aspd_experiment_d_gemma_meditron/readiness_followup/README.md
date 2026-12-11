@@ -38,3 +38,11 @@ The pre-cleanup 1.60 TB projection was 1.552 TB for the pilot and 1.804 TB for t
 ## Engineering verification
 
 73 CPU tests passed across Experiment D, two-rank runtime admission, source mixture and production checkpoint handling. Tests cover the two leakage screens, non-overlapping medical windows, parent-document partition and resume, and preservation of the original native result. GPU training, bank health and checkpoint exact resume have their own runtime admission stages.
+
+## Pilot attempt 55264714
+
+Slurm recorded `FAILED 1:0` on December 11 after 17 minutes 45 seconds on two B200s. The four-update preflight logged **32,768 accepted anchors**, with zero repeated exposures. Step 4 was logged twice because the final update was executed once for reference and once after restoring the step-3 checkpoint. The step-4 recovery manifest matches its `COMPLETE` marker at SHA-256 `f9cd8c692655385fb557cc0716b2b9f2b358ebaf764863fff9ae7f2e2c9f0623`.
+
+The two passes reached the same encoder-probe destination. The replay raised `FileExistsError` when that destination already existed, interrupting report publication before the authorized 10M stage. The trainer now skips encoder-probe publication on the reference-only final update and publishes it after the replay parity and checkpoint checks. The failed run and recovery checkpoint are preserved. Step-1 concentration warnings are too early to establish dictionary collapse.
+
+Ruff and `git diff --check` passed. The corrected code passed 74 CPU regressions with `pytest -q tests/test_multimodel_experiment_d.py tests/test_multimodel_experiment_c2.py tests/test_multimodel_experiment_c_b200.py tests/test_multimodel_v3_production.py`. The corrected GPU preflight remains unrun.

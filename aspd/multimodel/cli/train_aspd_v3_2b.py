@@ -1298,6 +1298,8 @@ def main() -> None:
             from aspd.multimodel.v3.experiment_c2 import save_initial_readouts, save_probe
             from aspd.multimodel.v3.experiment_d import (
                 EXTRA_DIAGNOSTICS as EXTRA_DIAGNOSTIC_STEPS,
+            )
+            from aspd.multimodel.v3.experiment_d import (
                 PROBE_STEPS,
                 ExperimentDBridge,
             )
@@ -2621,8 +2623,10 @@ def main() -> None:
                 )
             )
         )
-        if experiment_c is not None and exact_resume_parity_enabled and completed_steps == args.max_steps:
-            if not exact_resume_replay:
+        exact_resume_final_update = exact_resume_parity_enabled and completed_steps == args.max_steps
+        reference_only_update = exact_resume_final_update and not exact_resume_replay
+        if experiment_c is not None and exact_resume_final_update:
+            if reference_only_update:
                 # Keep the step-before-final checkpoint as the replay source.
                 checkpoint_due = False
             else:
@@ -2971,7 +2975,13 @@ def main() -> None:
                         ),
                     },
                 )
-        if (capture_ablation or experiment_d) and (completed_steps in PROBE_STEPS or checkpoint_boundary_required):
+        # The first terminal update is the in-memory parity reference. Publish the
+        # probe only after the replay has matched and its checkpoint is complete.
+        if (
+            (capture_ablation or experiment_d)
+            and not reference_only_update
+            and (completed_steps in PROBE_STEPS or checkpoint_boundary_required)
+        ):
             if experiment_d:
                 probe_bytes = experiment_c.spec.storage_projection(
                     used=0, steps=1221, free=0, ceiling=0,
@@ -2984,11 +2994,11 @@ def main() -> None:
             if not reserve["ready"]:
                 raise RuntimeError(f"C.2 encoder probe lacks storage admission: {reserve}")
             save_probe(model, args.run_dir, completed_steps, rank, config.fingerprint())
-        if exact_resume_parity_enabled and completed_steps == args.max_steps:
+        if exact_resume_final_update:
             local_digest = _exact_training_state_digest(model, optimizer, scheduler)
             gathered_digests = [None] * world
             dist.all_gather_object(gathered_digests, local_digest)
-            if not exact_resume_replay:
+            if reference_only_update:
                 exact_resume_reference_digests = gathered_digests
                 mask_replay_reference = mask_diagnostics
                 if (
