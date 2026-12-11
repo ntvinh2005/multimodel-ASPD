@@ -4,7 +4,7 @@ import { componentIdentity, type Measurement } from "./circuitComposition";
 import { edgeThresholdScale, formatEdgeMagnitude } from "./displayUtils";
 import { traceGraph } from "./graphQueries";
 import { MODEL_IDS, MODEL_NAMES, type EvalModel } from "./negationWorkbenchData";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import { notesForSelection } from "./researchNotes";
 import { useWorkbenchAsset } from "./TokenCircuitExplorer";
 import type { DependencyEdge } from "./types";

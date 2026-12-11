@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { MODEL_NAMES, type EvalModel } from "./negationWorkbenchData";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import { notesForSelection } from "./researchNotes";
 import { componentIdentity } from "./circuitComposition";
 import { useWorkbenchAsset } from "./TokenCircuitExplorer";

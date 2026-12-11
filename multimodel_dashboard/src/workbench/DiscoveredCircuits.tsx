@@ -3,7 +3,7 @@ import { CircuitCaptureButton } from "./CircuitLibrary";
 import CircuitCompositionExplorer from "./CircuitCompositionExplorer";
 import ComponentComputationInspector from "./ComponentComputationInspector";
 import type { GraphRenderer } from "./InductionQueryGraph";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import { useWorkbenchAsset } from "./TokenCircuitExplorer";
 import { componentIdentity, validateMeasurement, type Measurement } from "./circuitComposition";
 import { conditionLabel, datasetLabel, discoveryDirections, discoveryWording, familyLabel, splitLabel } from "./discoveryWording";

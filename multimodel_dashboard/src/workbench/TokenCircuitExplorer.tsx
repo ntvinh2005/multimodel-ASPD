@@ -6,7 +6,7 @@ import { tokenGraph, type GraphWitnessIndex, type TokenExample, type TokenGraphA
 import CircuitCompositionExplorer from "./CircuitCompositionExplorer";
 import { measurementFromToken } from "./compositionMeasurements";
 import type { Measurement, Scope } from "./circuitComposition";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import ComponentComputationInspector from "./ComponentComputationInspector";
 import ComponentContextProbe from "./ComponentContextProbe";
 import { componentIdentity } from "./circuitComposition";

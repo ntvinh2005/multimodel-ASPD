@@ -3,7 +3,7 @@ import type { GraphRenderer } from "./InductionQueryGraph";
 import { conditionLabel, familyLabel, selectionFrameFamily } from "./discoveryWording";
 import { searchSharedGates } from "./graphQueries";
 import SharedGateSearch from "./SharedGateSearch";
-import { ResearchGateLabel } from "./ResearchNotes";
+import { ResearchGateLabel } from "./ResearchNotesView";
 import ComponentBetaLocator from "./ComponentBetaLocator";
 import { ModelSelect, SelectedNoteEditor, TokenAnchorBar, TokenDependencyInspector, TokenSequence, useGraphWitnesses, useSelectedNote, useTokenGroup, useTokenIndex } from "./TokenCircuitExplorer";
 import { filterTokenGates, graphWitnessForGate, selectExample, selectGroup, selectToken, tokenGates, type GraphWitness, type TokenExample } from "./tokenDiscovery";

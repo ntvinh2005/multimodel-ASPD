@@ -9,7 +9,7 @@ import ComponentComputationInspector from "./ComponentComputationInspector";
 import { edgeThresholdScale, formatEdgeMagnitude } from "./displayUtils";
 import { expandedCatalog, loadExpandedEvidence, renderableExpandedGraph, type ExpandedCandidate, type ExpandedEvidence, type FiringExample } from "./expandedNaturalValidation";
 import { edgesForAnchor, traceGraph } from "./graphQueries";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import { notesForGate, notesForSelection } from "./researchNotes";
 import type { ModelGraph } from "./UniversalWorkbench";
 import { coverageLabel, decodeDictionaryGate, dictionaryLocation, dictionaryPath, type DictionaryBlock, type DictionaryIndex } from "./naturalDictionary";

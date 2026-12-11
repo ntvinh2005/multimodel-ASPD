@@ -1,5 +1,5 @@
 import { CircuitLibraryButton } from "./CircuitLibrary";
-import { ResearchNotesLibrary } from "./ResearchNotes";
+import { ResearchNotesLibrary } from "./ResearchNotesView";
 
 export type CircuitView = "natural" | "induction" | "negation" | "open-ended" | "layer-coherence" | "experiment-c" | "experiment-d";
 

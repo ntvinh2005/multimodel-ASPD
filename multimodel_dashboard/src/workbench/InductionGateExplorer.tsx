@@ -3,7 +3,7 @@ import { CONDITIONS, CONDITION_LABEL, inductionCheckpointManifest, inductionGate
 import InductionQueryGraph, { useInductionQueryGraphs, type GraphRenderer } from "./InductionQueryGraph";
 import { searchSharedGates } from "./graphQueries";
 import SharedGateSearch from "./SharedGateSearch";
-import { NotesLocatorCell, ResearchGateLabel } from "./ResearchNotes";
+import { NotesLocatorCell, ResearchGateLabel } from "./ResearchNotesView";
 import type { NoteTarget } from "./researchNotes";
 import { ModelSelect, SelectedNoteEditor, TokenAnchorBar, TokenDependencyInspector, TokenSequence, useGraphWitnesses, useSelectedNote, useTokenGroup, useTokenIndex, useWorkbenchAsset } from "./TokenCircuitExplorer";
 import { filterTokenGates, graphWitnessForGate, selectExample, selectGroup, selectToken, tokenGates, type GraphWitness, type TokenExample } from "./tokenDiscovery";

@@ -6,7 +6,7 @@ import { MODEL_IDS, MODEL_NAMES, type EvalModel } from "./negationWorkbenchData"
 import { naturalLocal, naturalMetric, naturalScale, naturalScalar, naturalTokenMetrics,
   type NaturalTokenAsset, type NaturalScalarAsset, type NaturalTokenMetric, type TestTokenScope } from "./naturalTokenEvidence";
 import { useWorkbenchAsset } from "./TokenCircuitExplorer";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import { notesForSelection } from "./researchNotes";
 import "./naturalTokenExplorer.css";
 

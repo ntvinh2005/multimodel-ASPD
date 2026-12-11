@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import replace
+import json
+from math import isclose
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -17,7 +19,11 @@ from aspd.multimodel.v3.experiment_c_admission import (
     validate_preflight_report,
 )
 from aspd.multimodel.v3.experiment_c_training import TrainingBridge, manifest_mixed_stream
-from aspd.multimodel.v3.main500m_config import load_main500m_config
+from aspd.multimodel.v3.main500m_config import (
+    Main500MObjective,
+    Main500MOptimization,
+    Main500MSource,
+)
 from aspd.multimodel.v3.model_owned import model_owned_parameter_counts
 from aspd.multimodel.v3.registry import build_model_registry_2b
 
@@ -49,6 +55,8 @@ GIB = 1024**3
 STORAGE_CEILING = 1_600_000_000_000
 PILOT_STAGES = {4: "preflight", 500: "pilot", 1221: "pilot"}
 STATIC_EVIDENCE = {"sources", "dataset", "alignment", "qualification"}
+MAIN_EVIDENCE = {"pilot_dataset", "pilot_alignment", "pilot_report", "pilot_validation", "bounded_report",
+                 "predecessor", "auxk_canary", "original_preflight", "early_auxk_canary", "main_review"}
 
 
 def require(condition, message):
@@ -78,9 +86,14 @@ class ExperimentD:
             "Experiment D reference files differ from the reviewed historical settings",
         )
         self.settings = settings
-        ref = load_main500m_config(historical)
+        # The pinned Gemma recipe is portable. The historical three-model
+        # run's site-specific authorization is unrelated to Experiment D.
+        ref = yaml.safe_load(historical.read_bytes())
         c = ExperimentC.load(runtime_base)
-        template = build_model_registry_2b(ref)["gemma"]
+        gemma = Main500MSource.model_validate(next(row for row in ref["models"] if row["key"] == "gemma"))
+        template = build_model_registry_2b(SimpleNamespace(
+            models=[gemma], architecture=SimpleNamespace(model_order=["gemma"]),
+        ))["gemma"]
         self.registry = {
             key: replace(template, key=key, model_id=model, revision=revision,
                          tokenizer_id=model, tokenizer_revision=revision)
@@ -105,7 +118,8 @@ class ExperimentD:
                 "model_order": list(ORDER),
                 "banks": {"pre": CAPTURE["pre_matrices"], "mid": CAPTURE["mid_matrices"]},
             })),
-            objective=ref.objective, optimization=ref.optimization,
+            objective=Main500MObjective.model_validate(ref["objective"]),
+            optimization=Main500MOptimization.model_validate(ref["optimization"]),
             data=SimpleNamespace(**self.data), runtime=SimpleNamespace(**self.runtime),
             monitoring=SimpleNamespace(**(self.monitoring | {
                 "expected_gate_groups": 4, "expected_activation_fvu_metrics": 32,
@@ -119,7 +133,8 @@ class ExperimentD:
     def fingerprint(self):
         return digest(self.settings)
 
-    def storage_projection(self, *, used, steps, free, ceiling, recovery_bytes=0):
+    def storage_projection(self, *, used, steps, free, ceiling, recovery_bytes=0,
+                           predecessor_step=0):
         allocation = model_owned_parameter_counts(self.config, self.registry)
         ledger = 110 * steps * 8192 + 512 * 1024**2
         checkpoint = allocation["estimated_checkpoint_bytes_model_plus_adam_fp32"] + ledger + 2 * GIB
@@ -127,7 +142,8 @@ class ExperimentD:
             group[name] for group in allocation["per_model"].values()
             for name in ("local_packers", "local_intra_transformers", "shared_encoder_replica")
         )
-        milestones = sum(steps >= s for s in self.runtime["model_only_milestone_steps"])
+        exports = MILESTONES[1:] if steps > MILESTONES[0] else self.runtime["model_only_milestone_steps"]
+        milestones = sum(predecessor_step < s <= steps for s in exports)
         export = milestones * 4 * allocation["allocated_parameters_including_shared_replicas"]
         growth = (2 * checkpoint - min(recovery_bytes, checkpoint) + ledger + 24 * GIB
                   + (len(PROBE_STEPS) + 1) * probe_bytes + export)
@@ -151,10 +167,54 @@ def verified_checkpoint(report, *, steps, spec, dataset_sha):
         and report["experiment_c_final_accounting"]["repeated_exposures"] == 0
         and report.get("pending_review") is None and manifest["step"] == steps
         and manifest["status"] == "COMPLETE"
+        and manifest["dataset_manifest_sha256"] == dataset_sha
         and marker["manifest_sha256"] == sha256(path / "manifest.json"),
         "Experiment D requires a qualified exact predecessor checkpoint",
     )
     return path, marker["manifest_sha256"]
+
+
+def validate_main_alignment(dataset, alignment, *, dataset_sha, original, original_alignment,
+                            original_sha, native_revisions, canonical_policy):
+    """Check the full schedule against the immutable pilot and source policy."""
+    total = MILESTONES[-1] * 8192
+    required = {"general": total - total // 10, "medical": total // 10}
+    digests = alignment["step_digests"]
+    first = original_alignment["step_digests"]
+    require(
+        dataset["planned_steps"] == MILESTONES[-1]
+        and original["planned_steps"] == MILESTONES[0]
+        and dataset["base_manifest"]["sha256"] == original_sha
+        and original_alignment["dataset_sha256"] == original_sha
+        and alignment["dataset_sha256"] == dataset_sha
+        and dataset["required_anchors"] == required
+        and all(dataset["anchor_counts"].get(key, 0) >= value for key, value in required.items())
+        and original["status"] == original_alignment["status"] == "PASS"
+        and alignment["accepted_anchors"] == total
+        and original_alignment["accepted_anchors"] == MILESTONES[0] * 8192
+        and alignment["native_tokenizer_revisions"] == original_alignment["native_tokenizer_revisions"]
+        == native_revisions
+        and alignment["canonical_policy"] == original_alignment["canonical_policy"] == canonical_policy
+        and all(dataset[key] == original[key] for key in (
+            "source_manifest", "general_dataset_id", "general_dataset_revision",
+            "leakage_screen", "medical_window_chars", "split_scope",
+        ))
+        and len(first) == MILESTONES[0]
+        and len(digests) == len(set(digests)) == MILESTONES[-1]
+        and digests[:len(first)] == first,
+        "Experiment D main requires the certified full corpus and unchanged pilot order",
+    )
+
+
+def validate_main_review(review, *, steps, git_sha, config_sha, ceiling, evidence):
+    expected = {
+        "experiment": FAMILY, "status": "APPROVED", "stage": "main",
+        "git_sha": git_sha, "config_sha256": config_sha, "steps": steps,
+        "project_storage_ceiling_bytes": ceiling,
+        "reviewed_evidence": {key: value["sha256"] for key, value in evidence.items()
+                              if key != "main_review"},
+    }
+    require(review == expected, "Experiment D 500M continuation requires explicit digest-bound review")
 
 
 def validate_native_qualification(record, source_sha):
@@ -207,7 +267,7 @@ def validate_probability_replication(ref, original):
         and population["prior_measurements_sha256"] == evidence["prior_scores"].sha256
         and population["seed"] == SEED and population["items_per_group"] == ITEMS
         and population["minimum_shift_nats"] == MINIMUM_SHIFT
-        and all(summary[key] == value for key, value in computed.items())
+        and all(_measurement_matches(summary[key], value) for key, value in computed.items())
         and computed["status"] == "DIAGNOSTIC_REPLICATED",
         "Experiment D requires a replicated medical probability signal",
     )
@@ -223,6 +283,19 @@ def validate_probability_replication(ref, original):
                     "Experiment D independent choice-order record does not match its frozen population")
 
 
+def _measurement_matches(observed, recomputed):
+    if isinstance(recomputed, dict):
+        return (isinstance(observed, dict) and observed.keys() == recomputed.keys()
+                and all(_measurement_matches(observed[key], value) for key, value in recomputed.items()))
+    if isinstance(recomputed, list):
+        return (isinstance(observed, list) and len(observed) == len(recomputed)
+                and all(_measurement_matches(left, right) for left, right in zip(observed, recomputed, strict=True)))
+    if isinstance(recomputed, float):
+        # Bootstrap percentile interpolation can round the last bit differently.
+        return type(observed) is float and isclose(observed, recomputed, rel_tol=1e-12, abs_tol=1e-15)
+    return type(observed) is type(recomputed) and observed == recomputed
+
+
 class ExperimentDBridge(TrainingBridge):
     """Reuse the model-owned and rolling-checkpoint runtime with D-only admission."""
 
@@ -231,17 +304,19 @@ class ExperimentDBridge(TrainingBridge):
         self.config = spec.config
         self.order = ORDER
         self.output_root = Path(spec.runtime["output_root"])
+        self.main = args.mode == "main"
+        self.steps = steps = args.max_steps
         require(
-            args.mode in {"preflight", "pilot"} and args.strategy == "model_owned"
+            args.mode in {"preflight", "pilot", "main"} and args.strategy == "model_owned"
             and not args.skip_checkpoint and args.experiment_c_authorization
             and args.experiment_c_evidence and args.run_dir.parent.resolve() == self.output_root.resolve()
             and args.run_dir.name.startswith("job_") and not args.run_dir.exists(),
-            "Experiment D requires a fresh, stage-authorized pilot job namespace",
+            "Experiment D requires a fresh stage-authorized job namespace",
         )
-        steps = args.max_steps
         require((args.mode == "preflight" and steps == 4)
-                or (args.mode == "pilot" and steps in (500, 1221)),
-                "Experiment D execution ends at the 10M pilot review")
+                or (args.mode == "pilot" and steps in (500, 1221))
+                or (self.main and steps in MILESTONES[1:]),
+                "Experiment D requires a declared pilot stage or continuation milestone")
         from json import loads
 
         self.evidence = evidence = loads(args.experiment_c_evidence.read_bytes())
@@ -259,7 +334,9 @@ class ExperimentDBridge(TrainingBridge):
         expected = set(STATIC_EVIDENCE)
         if "probability_replication" in evidence:
             expected.add("probability_replication")
-        if steps != 4:
+        if self.main:
+            expected.update(MAIN_EVIDENCE)
+        elif steps != 4:
             expected.update(("predecessor", "auxk_canary"))
         if steps == 1221:
             expected.update(("original_preflight", "early_auxk_canary"))
@@ -285,8 +362,8 @@ class ExperimentDBridge(TrainingBridge):
             and dataset["source_manifest"]["sha256"] == evidence["sources"]["sha256"]
             and self.alignment["native_tokenizer_revisions"] == self.sources["revisions"]
             and self.alignment["pilot_accepted_anchors"] == 10_002_432
-            and len(self.alignment["step_digests"]) == 1221
-            and len(set(self.alignment["step_digests"])) == 1221
+            and len(self.alignment["step_digests"]) == (MILESTONES[-1] if self.main else 1221)
+            and len(set(self.alignment["step_digests"])) == len(self.alignment["step_digests"])
             and dataset["general_dataset_revision"] == spec.data["dataset_revision"]
             and dataset["anchor_counts"]["general"] >= 9_002_189
             and dataset["anchor_counts"]["medical"] >= 1_000_243
@@ -297,7 +374,10 @@ class ExperimentDBridge(TrainingBridge):
         self.related_ref = EvidenceRef.model_validate(dataset["medical_stream"])
         self.ledger_dataset_sha256 = self.predecessor_dataset_sha256 = dataset_sha
         self.prefix_dataset = self.predecessor = self.auxk_canary_sha256 = None
-        if steps == 4:
+        self.preserve_predecessor = False
+        if self.main:
+            self._admit_main(measured, args, git_sha, ceiling, dataset_sha)
+        elif steps == 4:
             require(args.resume_checkpoint is None, "Experiment D preflight starts fresh")
         else:
             previous = measured["predecessor"]
@@ -321,9 +401,79 @@ class ExperimentDBridge(TrainingBridge):
         self.storage = {
             "project_root": str(ROOT), "project_ceiling_bytes": ceiling,
             "one_full_checkpoint_estimate_bytes": spec.storage_projection(
-                used=0, free=0, ceiling=ceiling, steps=1221,
+                used=0, free=0, ceiling=ceiling, steps=steps if self.main else 1221,
             )["one_full_checkpoint_estimate_bytes"],
         }
+
+    def _admit_main(self, measured, args, git_sha, ceiling, dataset_sha):
+        from hashlib import sha256 as hash_bytes
+
+        from aspd.multimodel.cli.evaluate_experiment_c_pilot import qualify_experiment_d
+
+        validate_main_review(measured["main_review"], steps=self.steps, git_sha=git_sha,
+                             config_sha=sha256(args.config), ceiling=ceiling, evidence=self.evidence)
+        pilot_sha = self.evidence["pilot_dataset"]["sha256"]
+        original = measured["pilot_dataset"]
+        validate_main_alignment(
+            self.dataset, self.alignment, dataset_sha=dataset_sha, original=original,
+            original_alignment=measured["pilot_alignment"], original_sha=pilot_sha,
+            native_revisions=self.sources["revisions"], canonical_policy=self.spec.data["canonical_text_policy"],
+        )
+        pilot = measured["pilot_report"]
+        _, pilot_checkpoint_sha = verified_checkpoint(
+            pilot, steps=MILESTONES[0], spec=self.spec, dataset_sha=pilot_sha,
+        )
+        validation = measured["pilot_validation"]
+        computed = qualify_experiment_d(validation["pools"], self.spec.monitoring)
+        require(
+            validation["status"] == "PASS" and validation["scope"] == "validation_reconstruction_at_10m"
+            and validation["split"] == "validation" and validation["optimizer_steps"] == MILESTONES[0]
+            and validation["checkpoint_manifest_sha256"] == pilot_checkpoint_sha
+            and validation["dataset_manifest_sha256"] == pilot_sha
+            and validation["alignment_manifest_sha256"] == self.evidence["pilot_alignment"]["sha256"]
+            and pilot["alignment_manifest_sha256"] == validation["alignment_manifest_sha256"]
+            and validation["unique_validation_anchors"] == 4 * 2048
+            and computed["passed"] and _measurement_matches(validation["pilot_qualification"], computed),
+            "Experiment D main requires a qualified held-out pilot at the same checkpoint",
+        )
+        previous = measured["predecessor"]
+        predecessor_step = previous["optimizer_steps"]
+        require(predecessor_step in MILESTONES and predecessor_step < self.steps,
+                "Experiment D main requires an earlier complete milestone")
+        self.preserve_predecessor = predecessor_step == MILESTONES[0]
+        if self.preserve_predecessor:
+            require(self.evidence["predecessor"] == self.evidence["pilot_report"],
+                    "First continuation must start from the reviewed pilot")
+        else:
+            require(previous["alignment_manifest_sha256"] == self.evidence["alignment"]["sha256"],
+                    "Earlier main run used a different anchor schedule")
+        self.predecessor_dataset_sha256 = pilot_sha if self.preserve_predecessor else dataset_sha
+        self.predecessor = verified_checkpoint(
+            previous, steps=predecessor_step, spec=self.spec, dataset_sha=self.predecessor_dataset_sha256,
+        )
+        require(args.resume_checkpoint == self.predecessor[0], "Wrong Experiment D continuation checkpoint")
+        bounded = measured["bounded_report"]
+        canary = EvidenceRef.model_validate(self.evidence["auxk_canary"])
+        require(bounded["status"] == "PASS"
+                and pilot["external_resume_checkpoint"] == bounded["checkpoint_path"]
+                and pilot["experiment_c_auxk_canary_sha256"] == canary.sha256
+                and bounded["dataset_manifest_sha256"] == pilot_sha
+                and bounded["alignment_manifest_sha256"] == pilot["alignment_manifest_sha256"],
+                "Experiment D main requires the reviewed native AuxK canary")
+        manifest = json.dumps(bounded["checkpoint_manifest"], sort_keys=True, indent=2, allow_nan=False) + "\n"
+        validate_auxk_runtime_canary(
+            canary, {"checkpoint_manifest": {"sha256": hash_bytes(manifest.encode()).hexdigest()}},
+            bounded, initial=True, model_order=ORDER,
+        )
+        validate_bounded_pilot_lineage(
+            {"original_preflight": self.evidence["original_preflight"],
+             "early_auxk_runtime_canary": self.evidence["early_auxk_canary"]},
+            bounded, git_sha=git_sha, model_order=ORDER,
+        )
+        self.ledger_dataset_sha256 = pilot_sha
+        self.prefix_dataset = original | {"related_stream": original["medical_stream"]}
+        self.auxk_canary_sha256 = self.evidence["auxk_canary"]["sha256"]
+        self.config.runtime.model_only_milestone_steps = list(MILESTONES[1:])
 
     def layouts(self):
         return self.spec.registry
@@ -335,10 +485,13 @@ class ExperimentDBridge(TrainingBridge):
         roots = self.spec.runtime["project_storage_roots"]
         used = int(subprocess.check_output(["du", "-x", "-s", "-c", "-B1", *roots], text=True)
                    .splitlines()[-1].split()[0])
-        credit = existing_recovery_checkpoint_bytes(self.spec, self.predecessor[0]) if self.predecessor else 0
+        credit = existing_recovery_checkpoint_bytes(self.spec, self.predecessor[0]) if (
+            self.predecessor and not self.preserve_predecessor
+        ) else 0
+        previous = yaml.safe_load((self.predecessor[0] / "manifest.json").read_text())["step"] if self.main else 0
         return self.spec.storage_projection(
-            used=used, steps=1221, free=shutil.disk_usage(ROOT).free,
-            ceiling=self.storage["project_ceiling_bytes"], recovery_bytes=credit,
+            used=used, steps=self.steps if self.main else 1221, free=shutil.disk_usage(ROOT).free,
+            ceiling=self.storage["project_ceiling_bytes"], recovery_bytes=credit, predecessor_step=previous,
         )
 
     def load_sources(self, rank, registry, device):
@@ -357,7 +510,7 @@ class ExperimentDBridge(TrainingBridge):
         return manifest_mixed_stream(
             self.spec, run_dir, self.general_ref, self.related_ref, tokenizers,
             {key: registry[key].tokenizer_revision for key in ORDER},
-            alignment_order=ORDER, related_dataset_id="experiment-d-medical",
+            alignment_order=ORDER, related_dataset_id="experiment-d-medical", prefix_dataset=self.prefix_dataset,
         )
 
     def verify_order(self, step, anchor_ids):

@@ -4,7 +4,7 @@ import { useEffect, useState, type ComponentProps, type ComponentType } from "re
 import { edgeThresholdScale, formatEdgeMagnitude } from "./displayUtils";
 import { edgesForAnchor, traceGraph } from "./graphQueries";
 import { CONDITIONS, CONDITION_LABEL, type InductionCondition } from "./inductionConditions";
-import { ResearchNotesEditor } from "./ResearchNotes";
+import { ResearchNotesEditor } from "./ResearchNotesView";
 import { CircuitCaptureButton } from "./CircuitLibrary";
 import { measurementFromGraph } from "./compositionMeasurements";
 import type { Measurement, Scope } from "./circuitComposition";

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { graphCoverageLabel, SelectedNoteEditor, TokenAnchorBar, TokenSequence, useSelectedNote } from "./TokenCircuitExplorer";
 import { QueryGraphPanel, type QueryGraph } from "./InductionQueryGraph";
-import { ResearchNotesProvider } from "./ResearchNotes";
+import { ResearchNotesProvider } from "./ResearchNotesView";
 import type { TokenExample, TokenPosition } from "./tokenDiscovery";
 
 const first: TokenPosition = {
