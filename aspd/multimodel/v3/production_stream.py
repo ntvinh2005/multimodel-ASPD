@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 from collections.abc import Callable, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -219,6 +220,7 @@ class PileAlignedAnchorStream:
         model_order: tuple[str, ...] = MODEL_ORDER,
         canonical_text_policy: str | None = None,
         target_split: str = "train",
+        use_parent_document_splits: bool = False,
     ):
         self.model_order = tuple(model_order)
         if len(self.model_order) < 2:
@@ -236,6 +238,7 @@ class PileAlignedAnchorStream:
         if target_split not in {"train", "validation", "test"}:
             raise ValueError("unknown document split")
         self.target_split = target_split
+        self.use_parent_document_splits = use_parent_document_splits
         self.sequence_length = sequence_length
         legacy_policy = {
             2: "identity_exact_two_way_prefix",
@@ -272,6 +275,8 @@ class PileAlignedAnchorStream:
         }
         if target_split != "train":
             self.provenance["target_split"] = target_split
+        if use_parent_document_splits:
+            self.provenance["split_scope"] = "source_document_digest_when_present"
         self.provenance_sha256 = _canonical_sha256(self.provenance)
         self.dedup = SQLiteStreamDeduplicator(dedup_path, provenance_sha256=self.provenance_sha256)
         self._iterator = iter(self.dataset)
@@ -312,7 +317,15 @@ class PileAlignedAnchorStream:
             if not self.dedup.add_if_unique(document):
                 self.exact_duplicates_rejected += 1
                 continue
-            split = self.split_policy.split(document)
+            split_document = document
+            parent_digest = meta.get("parent_document_sha256")
+            if self.use_parent_document_splits and parent_digest is not None:
+                if not isinstance(parent_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", parent_digest):
+                    raise ValueError("Invalid manifest parent document digest")
+                split_document = replace(document, document_id=parent_digest)
+            split = self.split_policy.split(split_document)
+            if self.use_parent_document_splits and meta.get("split") != split:
+                raise ValueError("Manifest split disagrees with the canonical source document partition")
             self.documents_by_split[split] += 1
             if split != self.target_split:
                 continue

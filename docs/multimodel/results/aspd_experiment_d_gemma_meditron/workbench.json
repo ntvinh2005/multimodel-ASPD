@@ -52,9 +52,17 @@
     ]
   },
   "corpus": {
-    "general": 9014870,
-    "medical": 84826,
-    "status": "Insufficient corpus"
+    "general": 9003117,
+    "medical": 3006079,
+    "status": "Pilot capacity and ordered replay verified"
   },
-  "pilot": null
+  "pilot": null,
+  "replication": {
+    "items": 512,
+    "contrast": 0.414242636082383,
+    "interval": [
+      0.2531217628546317,
+      0.5726676120776267
+    ]
+  }
 }

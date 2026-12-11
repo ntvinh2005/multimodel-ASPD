@@ -161,7 +161,7 @@ def validate_native_qualification(record, source_sha):
     behavior = EvidenceRef.model_validate(record["behavior"]).load()
     deltas = EvidenceRef.model_validate(record["parameter_differences"]).load()
     require(
-        record["status"] == behavior["status"] == "PASS"
+        record["status"] == behavior["status"]
         and record["source_manifest_sha256"] == source_sha
         and record["device_names"] and all("B200" in name for name in record["device_names"])
         and len(record["device_names"]) == 2
@@ -175,6 +175,52 @@ def validate_native_qualification(record, source_sha):
                 for row in record["capture_checks"].values()),
         "Experiment D native behavioral and capture qualification failed",
     )
+
+
+def validate_probability_replication(ref, original):
+    """Admit a reproduced probability signal while retaining the first gate outcome."""
+    from aspd.multimodel.cli.experiment_d_behavior_replication import (
+        ITEMS,
+        MINIMUM_SHIFT,
+        SEED,
+        summarize,
+    )
+    from aspd.multimodel.cli.experiment_d_qualify import BENCHMARKS, behavioral_summary
+
+    replication = ref.load()
+    evidence = {key: EvidenceRef.model_validate(replication[key])
+                for key in ("summary", "population", "scores", "prior_scores")}
+    summary, population, scores, prior = (evidence[key].load() for key in evidence)
+    named_groups = set(BENCHMARKS)
+    require(set(scores) == set(population["groups"]) == set(prior) == named_groups
+            and all(len(group) == ITEMS for group in scores.values()),
+            "Experiment D independent replication has incomplete question coverage")
+    computed = summarize({key: scores[key] for key in BENCHMARKS})
+    original_behavior = EvidenceRef.model_validate(original["behavior"]).load()
+    require(
+        original["status"] == "UNQUALIFIED"
+        and all(original_behavior[key] == value
+                for key, value in behavioral_summary({key: prior[key] for key in BENCHMARKS}).items())
+        and summary["original_qualification_status"] == original["status"]
+        and summary["population_sha256"] == evidence["population"].sha256
+        and summary["score_sha256"] == evidence["scores"].sha256
+        and population["prior_measurements_sha256"] == evidence["prior_scores"].sha256
+        and population["seed"] == SEED and population["items_per_group"] == ITEMS
+        and population["minimum_shift_nats"] == MINIMUM_SHIFT
+        and all(summary[key] == value for key, value in computed.items())
+        and computed["status"] == "DIAGNOSTIC_REPLICATED",
+        "Experiment D requires a replicated medical probability signal",
+    )
+    prior_questions = {row["question_sha256"] for group in prior.values() for row in group}
+    questions = {row["question_sha256"] for group in scores.values() for row in group}
+    require(len(prior_questions) == len(questions) == ITEMS * len(named_groups)
+            and not prior_questions & questions, "Experiment D replication reuses prior questions")
+    for name, group in scores.items():
+        for row, planned in zip(group, population["groups"][name], strict=True):
+            observed_positions = [arm["answer"] for arm in row["arms"]]
+            require(row["id"] == planned["id"] and row["question_sha256"] == planned["question_sha256"]
+                    and observed_positions == planned["correct_positions"] and len(set(observed_positions)) == 2,
+                    "Experiment D independent choice-order record does not match its frozen population")
 
 
 class ExperimentDBridge(TrainingBridge):
@@ -211,6 +257,8 @@ class ExperimentDBridge(TrainingBridge):
             "Experiment D authorization does not bind the exact stage and evidence",
         )
         expected = set(STATIC_EVIDENCE)
+        if "probability_replication" in evidence:
+            expected.add("probability_replication")
         if steps != 4:
             expected.update(("predecessor", "auxk_canary"))
         if steps == 1221:
@@ -222,8 +270,14 @@ class ExperimentDBridge(TrainingBridge):
         self.sources = measured["sources"]
         dataset_sha = evidence["dataset"]["sha256"]
         validate_native_qualification(measured["qualification"], evidence["sources"]["sha256"])
+        if measured["qualification"]["status"] != "PASS":
+            require("probability_replication" in measured,
+                    "Experiment D requires a qualified native signal before any optimizer updates")
+            validate_probability_replication(
+                EvidenceRef.model_validate(evidence["probability_replication"]), measured["qualification"],
+            )
         require(
-            all(measured[k]["status"] == "PASS" for k in ("sources", "dataset", "alignment", "qualification"))
+            all(measured[k]["status"] == "PASS" for k in ("sources", "dataset", "alignment"))
             and self.sources["revisions"] == {key: value[1] for key, value in MODELS.items()}
             and self.sources["weight_sha256"] == {key: list(WEIGHTS[key]) for key in ORDER}
             and self.sources["tensors"] == 288

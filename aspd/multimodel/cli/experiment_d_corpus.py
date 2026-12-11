@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
-from collections import Counter
+import unicodedata
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+import pyarrow.parquet as pq
 
 from aspd.multimodel.cli.experiment_c_capacity import batches, features
 from aspd.multimodel.cli.experiment_d_pmc import CASE, LICENSES
@@ -29,6 +33,50 @@ GENERAL_RECEIPT = "33d2b04b7040258145dede433e8050574ef867c457fcb106f185a10f252df
 EXCLUDED_GENERAL_SOURCES = {
     "pubmed central", "pubmed abstracts", "mimic", "enron emails", "nih exporter",
 }
+SCREEN_PROTOCOLS = {
+    "pooled-fivegram": "Three shared normalized word fivegrams pooled across benchmark items, or matching PMID",
+    "contiguous-v2": "One contiguous 12-word match or a complete shorter field, or matching PMID",
+}
+PASSAGE_WORDS = 12
+MEDICAL_WINDOW_CHARS = 1536
+
+
+def normalized_words(text):
+    return re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold())
+
+
+def ngrams(words, width):
+    return zip(*(words[offset:] for offset in range(width)), strict=False)
+
+
+def benchmark_passages(name, path):
+    if name == "medqa":
+        for row in read_rows(path):
+            yield row["question"], ()
+        return
+    columns = ["question", "context"] if name == "pubmedqa" else ["question"]
+    for batch in pq.ParquetFile(path).iter_batches(columns=columns):
+        for row in batch.to_pylist():
+            yield row["question"], (row.get("context") or {}).get("contexts", ())
+
+
+class ContiguousLeakageScreen:
+    """Check for copied spans without pooling unrelated fragments across questions."""
+
+    def __init__(self, passages):
+        spans = {}
+        for text in passages:
+            if not text:
+                continue
+            words = normalized_words(text)
+            width = min(PASSAGE_WORDS, len(words))
+            if width:
+                spans.setdefault(width, set()).update(ngrams(words, width))
+        self.spans = tuple(sorted(spans.items(), reverse=True))
+
+    def matches(self, text):
+        words = normalized_words(text)
+        return any(gram in spans for width, spans in self.spans for gram in ngrams(words, width))
 
 
 def receipt(path):
@@ -48,40 +96,90 @@ def tokenizer_pair(sources):
     return {key: load_tokenizer(Path(sources["directories"][key])) for key in ORDER}
 
 
-def init_worker(sources, paths, max_length):
-    global TOKENS, EVAL_FINGERPRINTS, PUBMED_IDS, MAX_LENGTH
+def init_worker(sources, paths, max_length, leakage_screen, medical_window_chars):
+    global TOKENS, EVAL_FINGERPRINTS, PUBMED_IDS, MAX_LENGTH, CONTIGUOUS_SCREEN, WINDOW_CHARS
     TOKENS = tokenizer_pair(sources)
     EVAL_FINGERPRINTS, PUBMED_IDS = set(), set()
     MAX_LENGTH = max_length
+    WINDOW_CHARS = medical_window_chars
+    CONTIGUOUS_SCREEN = None
     for name, path in paths.items():
         for item in benchmark_items(name, path):
-            EVAL_FINGERPRINTS.update(features(item.question))
-            for paragraph in item.context:
-                EVAL_FINGERPRINTS.update(features(paragraph))
+            if leakage_screen == "pooled-fivegram":
+                EVAL_FINGERPRINTS.update(features(item.question))
+                for paragraph in item.context:
+                    EVAL_FINGERPRINTS.update(features(paragraph))
             if item.pmid:
                 PUBMED_IDS.add(item.pmid)
+    if leakage_screen == "contiguous-v2":
+        CONTIGUOUS_SCREEN = ContiguousLeakageScreen(
+            field for name, path in paths.items() for q, context in benchmark_passages(name, path)
+            for field in (q, *context)
+        )
 
 
-def check_document(row):
+def screen_document(row):
+    text = row["text"]
+    if not text or CASE.search(text):
+        return "privacy_or_empty_exclusion"
+    if row.get("pmid") in PUBMED_IDS:
+        return "benchmark_pmid_match"
+    overlap = (CONTIGUOUS_SCREEN.matches(text) if CONTIGUOUS_SCREEN is not None
+               else len(features(text) & EVAL_FINGERPRINTS) >= 3)
+    if overlap:
+        return "benchmark_overlap"
+    return None
+
+
+def check_window(row):
     text = row["text"]
     group = row["source_group"]
-    if not text or CASE.search(text):
-        return "privacy_or_empty_exclusion", None
-    if row.get("pmid") in PUBMED_IDS or len(features(text) & EVAL_FINGERPRINTS) >= 3:
-        return "benchmark_overlap", None
     content = fingerprint(text)
     result = align_canonical_text(
         text, document_id=content, source_group=group, tokenizers=TOKENS, model_order=ORDER,
         max_length=MAX_LENGTH,
     )
     if not result.anchors:
-        return "zero_anchors", None
+        return None
     prefix_keys = Counter(anchor.canonical_prefix_sha256 for anchor in result.anchors)
     if prefix_keys and max(prefix_keys.values()) > 1:
         raise RuntimeError("Alignment returned duplicate canonical boundaries")
     last = result.anchors[-1].character_boundary
     candidate_boundaries = len(set().union(*(t.boundary_to_token for t in result.tokenized.values())))
-    return "accepted", (content, fingerprint(text[:last]), len(result.anchors), candidate_boundaries)
+    return content, fingerprint(text[:last]), len(result.anchors), candidate_boundaries
+
+
+def medical_windows(row, width):
+    if not width or not row.get("pmcid"):
+        yield row
+        return
+    text = row["text"]
+    parent = fingerprint(text)
+    start = 0
+    while start < len(text):
+        end = min(start + width, len(text))
+        if end < len(text):
+            whitespace = text.rfind(" ", start + width // 2, end)
+            if whitespace >= 0:
+                end = whitespace
+        segment = text[start:end].strip()
+        if segment:
+            native_start = text.index(segment, start, end)
+            yield row | {
+                "id": f"{row['id']}:{native_start}", "parent_document_sha256": parent,
+                "original_character_bounds": [native_start, native_start + len(segment)],
+                "text": segment,
+            }
+        start = end
+
+
+def check_document(row):
+    exclusion = screen_document(row)
+    if exclusion is not None:
+        return exclusion, []
+    windows = [(window, result) for window in medical_windows(row, WINDOW_CHARS)
+               if (result := check_window(window)) is not None]
+    return ("accepted" if windows else "zero_anchors"), windows
 
 
 def candidates(domain, paths, counters):
@@ -95,6 +193,15 @@ def candidates(domain, paths, counters):
             yield row
 
 
+def enough_documents(domain, totals, required, parents, *, medical_windows_enabled):
+    heldout_minimum = 8192 if domain == "general" else 1024
+    heldout = ("validation", "test")
+    return (totals[domain, "train"] >= required[domain]
+            and all(totals[domain, split] >= heldout_minimum for split in heldout)
+            and (domain == "general" or not medical_windows_enabled
+                 or all(len(parents[domain, split]) >= 4 for split in heldout)))
+
+
 def collect(args, spec, sources, general, medical):
     split_policy = HashSplitPolicy(
         spec.data["split_modulus"], frozenset(spec.data["validation_buckets"]),
@@ -106,6 +213,7 @@ def collect(args, spec, sources, general, medical):
     output = {"general": general, "medical": medical}
     seen_text, seen_pmc, accepted_prefix = set(), set(), set()
     totals, docs, boundaries = Counter(), Counter(), Counter()
+    parent_documents = defaultdict(set)
     count = {domain: Counter() for domain in paths}
     refs = {domain: [receipt(p) for p in names] for domain, names in paths.items()}
     if refs["general"][0]["sha256"] != GENERAL_RECEIPT:
@@ -117,6 +225,9 @@ def collect(args, spec, sources, general, medical):
         ref["acquisition_receipt"] = receipt(receipt_path)
     if args.base_manifest:
         prior = json.loads(args.base_manifest.read_bytes())
+        if (prior.get("leakage_screen", "pooled-fivegram") != args.leakage_screen
+                or prior.get("medical_window_chars", 0) != args.medical_window_chars):
+            raise PermissionError("Continuation must preserve the leakage screen and medical windows")
         for domain in paths:
             previous = EvidenceRef.model_validate(prior[f"{domain}_stream"])
             if sha256(previous.path) != previous.sha256:
@@ -131,54 +242,75 @@ def collect(args, spec, sources, general, medical):
                 docs[dims] += 1
                 totals[dims] += row["accepted_anchors"]
                 boundaries[dims] += row["candidate_boundaries"]
-    with ProcessPoolExecutor(max_workers=args.workers,
-                             initializer=init_worker, initargs=(sources, benchmark_paths(args.benchmarks), 512)) as pool:
+                if domain == "medical":
+                    parent_documents[dims].add(row.get("parent_document_sha256", row["content_sha256"]))
+    with ProcessPoolExecutor(
+        max_workers=args.workers, initializer=init_worker,
+        initargs=(sources, benchmark_paths(args.benchmarks), 512,
+                  args.leakage_screen, args.medical_window_chars),
+    ) as pool:
         for domain in ("medical", "general"):
             with output[domain].open("a" if args.base_manifest else "x") as sink:
                 for batch in batches(candidates(domain, paths[domain], count[domain]), 64):
-                    for row, (status, result) in zip(batch, pool.map(check_document, batch, chunksize=8), strict=True):
-                        if result is None:
+                    for original, (status, windows) in zip(
+                        batch, pool.map(check_document, batch, chunksize=8), strict=True,
+                    ):
+                        if not windows:
                             count[domain][status] += 1
                             continue
-                        content, prefix, anchors, possible = result
-                        if (content in seen_text or prefix in accepted_prefix
-                                or row.get("pmcid") in seen_pmc):
-                            count[domain]["duplicate_document_or_prefix"] += 1
+                        pmcid = original.get("pmcid")
+                        if pmcid in seen_pmc:
+                            count[domain]["duplicate_pmc_article"] += 1
                             continue
-                        seen_text.add(content)
-                        accepted_prefix.add(prefix)
-                        if row.get("pmcid"):
-                            seen_pmc.add(row["pmcid"])
-                        split = split_policy.split(SourceDocument(content, row["source_group"], row["text"], row["id"]))
-                        dims = domain, split
-                        totals[dims] += anchors
-                        docs[dims] += 1
-                        boundaries[dims] += possible
-                        sink.write(json.dumps(row | {"split": split, "content_sha256": content,
-                                                    "aligned_prefix_sha256": prefix, "accepted_anchors": anchors,
-                                                    "candidate_boundaries": possible}, ensure_ascii=False) + "\n")
-                    # A complete validation population is required for four mixed pools.
-                    if (totals[domain, "train"] >= required[domain]
-                            and totals[domain, "validation"] >= (8192 if domain == "general" else 1024)
-                            and totals[domain, "test"] >= (8192 if domain == "general" else 1024)):
+                        if pmcid:
+                            seen_pmc.add(pmcid)
+                        for row, (content, prefix, anchors, possible) in windows:
+                            if content in seen_text or prefix in accepted_prefix:
+                                count[domain]["duplicate_document_or_prefix"] += 1
+                                continue
+                            seen_text.add(content)
+                            accepted_prefix.add(prefix)
+                            parent = row.get("parent_document_sha256", content)
+                            split = split_policy.split(
+                                SourceDocument(parent, row["source_group"], row["text"], row["id"])
+                            )
+                            dims = domain, split
+                            totals[dims] += anchors
+                            docs[dims] += 1
+                            boundaries[dims] += possible
+                            if domain == "medical":
+                                parent_documents[dims].add(parent)
+                            sink.write(json.dumps(row | {
+                                "split": split, "content_sha256": content, "aligned_prefix_sha256": prefix,
+                                "accepted_anchors": anchors, "candidate_boundaries": possible,
+                            }, ensure_ascii=False) + "\n")
+                    if enough_documents(
+                        domain, totals, required, parent_documents,
+                        medical_windows_enabled=bool(args.medical_window_chars),
+                    ):
                         break
     status = "PASS" if all(
-        totals[domain, "train"] >= required[domain]
-        and min(totals[domain, "validation"], totals[domain, "test"])
-        >= (8192 if domain == "general" else 1024) for domain in paths
+        enough_documents(domain, totals, required, parent_documents,
+                         medical_windows_enabled=bool(args.medical_window_chars))
+        for domain in paths
     ) else "INSUFFICIENT_CORPUS"
     return {
         "status": status, "general_dataset_id": spec.data["dataset_id"],
         "general_dataset_revision": spec.data["dataset_revision"], "planned_steps": args.steps,
         **{f"{k}_stream": receipt(output[k]) for k in output},
-        "capacity": {k: {split: {"accepted_anchors": totals[k, split], "documents": docs[k, split],
+        "capacity": {k: {split: {"accepted_anchors": totals[k, split],
+                                "windows": docs[k, split],
+                                "documents": len(parent_documents[k, split]) if k == "medical" else docs[k, split],
                                 "candidate_boundaries": boundaries[k, split]}
                          for split in ("train", "validation", "test")} for k in paths},
         "anchor_counts": {k: totals[k, "train"] for k in paths}, "required_anchors": required,
         "excluded": {k: dict(v) for k, v in count.items()}, "input_provenance": refs,
         "global_deduplication": True, "benchmark_leakage_checked": True,
         "deduplication_scope": "Exact document and exact accepted prefix; one version per PMCID",
-        "leakage_scope": "Three shared normalized word fivegrams or matching PubMedQA PMID; all benchmark candidates",
+        "leakage_screen": args.leakage_screen,
+        "leakage_scope": SCREEN_PROTOCOLS[args.leakage_screen],
+        "medical_window_chars": args.medical_window_chars,
+        "split_scope": "source article or general document",
         "base_manifest": receipt(args.base_manifest) if args.base_manifest else None,
         "source_manifest": receipt(args.sources),
     }
@@ -227,6 +359,8 @@ def main():
         parser.add_argument(f"--{field}", type=Path, required=True)
     parser.add_argument("--medical", type=Path, action="append", required=True)
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=4)
+    parser.add_argument("--leakage-screen", choices=SCREEN_PROTOCOLS, default="pooled-fivegram")
+    parser.add_argument("--medical-window-chars", type=int, choices=(0, MEDICAL_WINDOW_CHARS), default=0)
     parser.add_argument("--steps", type=int, choices=[PILOT_STEPS, FULL_STEPS], default=PILOT_STEPS)
     parser.add_argument("--base-manifest", type=Path)
     parser.add_argument("--base-alignment", type=Path)

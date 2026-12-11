@@ -66,7 +66,10 @@ class ManifestDocuments:
                 row = json.loads(line)
                 yield {
                     "text": row["text"],
-                    "meta": {"pile_set_name": row.get("source_group", row["source_uri"])},
+                    "meta": {
+                        "pile_set_name": row.get("source_group", row["source_uri"]),
+                        **{key: row[key] for key in ("parent_document_sha256", "split") if key in row},
+                    },
                 }
 
     def state_dict(self):
@@ -323,6 +326,7 @@ def manifest_mixed_stream(
         dataset_id=related_dataset_id,
         dataset_revision=documents["related"].identity,
         dedup_path=run_dir / "stream_dedup_related.sqlite",
+        use_parent_document_splits=related_dataset_id == "experiment-d-medical",
         **common,
     )
     return MixedAnchorStream(general, related, alignment_order=alignment_order)

@@ -1,0 +1,82 @@
+{
+  "approved_d_ceiling_bytes": 1600000000000,
+  "filesystem_free_bytes": 1265046769664,
+  "scope": "D preparation and pilot",
+  "stages": [
+    {
+      "anchors": 10002432,
+      "ceiling_bytes": 1600000000000,
+      "deficit_bytes": 0,
+      "encoder_probe_bytes": 1481244672,
+      "filesystem_free_after_bytes": 1039282376704,
+      "one_full_checkpoint_estimate_bytes": 93994369024,
+      "peak_bytes": 1552434086400,
+      "ready": true,
+      "steps": 1221,
+      "used_bytes": 1326669693440
+    },
+    {
+      "anchors": 25001984,
+      "ceiling_bytes": 1600000000000,
+      "deficit_bytes": 0,
+      "encoder_probe_bytes": 1481244672,
+      "filesystem_free_after_bytes": 1034332524544,
+      "one_full_checkpoint_estimate_bytes": 95644319744,
+      "peak_bytes": 1557383938560,
+      "ready": true,
+      "steps": 3052,
+      "used_bytes": 1326669693440
+    },
+    {
+      "anchors": 50003968,
+      "ceiling_bytes": 1600000000000,
+      "deficit_bytes": 0,
+      "encoder_probe_bytes": 1481244672,
+      "filesystem_free_after_bytes": 1026081869824,
+      "one_full_checkpoint_estimate_bytes": 98394537984,
+      "peak_bytes": 1565634593280,
+      "ready": true,
+      "steps": 6104,
+      "used_bytes": 1326669693440
+    },
+    {
+      "anchors": 100007936,
+      "ceiling_bytes": 1600000000000,
+      "deficit_bytes": 12205818368,
+      "encoder_probe_bytes": 1481244672,
+      "filesystem_free_after_bytes": 979510644736,
+      "one_full_checkpoint_estimate_bytes": 103894974464,
+      "peak_bytes": 1612205818368,
+      "ready": false,
+      "steps": 12208,
+      "used_bytes": 1326669693440
+    },
+    {
+      "anchors": 250003456,
+      "ceiling_bytes": 1600000000000,
+      "deficit_bytes": 91774255616,
+      "encoder_probe_bytes": 1481244672,
+      "filesystem_free_after_bytes": 899942207488,
+      "one_full_checkpoint_estimate_bytes": 120394481664,
+      "peak_bytes": 1691774255616,
+      "ready": false,
+      "steps": 30518,
+      "used_bytes": 1326669693440
+    },
+    {
+      "anchors": 500006912,
+      "ceiling_bytes": 1600000000000,
+      "deficit_bytes": 204345311744,
+      "encoder_probe_bytes": 1481244672,
+      "filesystem_free_after_bytes": 787371151360,
+      "one_full_checkpoint_estimate_bytes": 147894861824,
+      "peak_bytes": 1804345311744,
+      "ready": false,
+      "steps": 61036,
+      "used_bytes": 1326669693440
+    }
+  ],
+  "status": "ANALYTICAL_PROJECT_STORAGE",
+  "usage_bytes": 1326669693440,
+  "usage_measured": "2026-12-11 America/New_York"
+}

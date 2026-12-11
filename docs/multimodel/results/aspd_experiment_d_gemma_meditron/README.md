@@ -2,6 +2,8 @@
 
 **Disposition · Native inference complete. The frozen behavioral gate and the measured corpus capacity both block the 10M ASPD pilot.**
 
+> The [readiness follow-up](readiness_followup/README.md) records the subsequent independent native result, completed pilot corpus, and storage reclamation. This page preserves the original evidence.
+
 ## Source checkpoints and captures
 
 | Role | Hugging Face checkpoint | Immutable revision |

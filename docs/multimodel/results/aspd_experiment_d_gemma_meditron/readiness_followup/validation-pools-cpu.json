@@ -1,0 +1,49 @@
+{
+  "dataset_sha256": "5036b2cbd915cdde0ca1ebf59f193a2e2c66aad6544872650c17ab6120cb2aac",
+  "exact_cpu_replay": [
+    {
+      "domain_counts": {
+        "general": 1844,
+        "related": 204
+      },
+      "ordered_anchors_sha256": "ea8323b7607a877f156e8004bbe4acae959b4772f807bcfcf0ebec230a17e565",
+      "source_windows": 8
+    },
+    {
+      "domain_counts": {
+        "general": 1843,
+        "related": 205
+      },
+      "ordered_anchors_sha256": "8ec96e0dd7ad6aae15e16ed8657ad566270c78711cd16283e871e47264626f4c",
+      "source_windows": 7
+    },
+    {
+      "domain_counts": {
+        "general": 1843,
+        "related": 205
+      },
+      "ordered_anchors_sha256": "28da4571bc0f28a722a58ad3448d1d97f6342d6c0d64fd18baa17a370ed77ad8",
+      "source_windows": 9
+    },
+    {
+      "domain_counts": {
+        "general": 1843,
+        "related": 205
+      },
+      "ordered_anchors_sha256": "b3bf7f6dda4366f9affe819992b96faa7def8de9592d13a86998252dbc1d35c4",
+      "source_windows": 8
+    }
+  ],
+  "general_parents": {
+    "test": 267,
+    "train": 25275,
+    "validation": 233
+  },
+  "medical_parents": {
+    "test": 4,
+    "train": 372,
+    "validation": 4
+  },
+  "status": "PASS",
+  "unique_anchors": 8192
+}

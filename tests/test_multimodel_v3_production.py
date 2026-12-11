@@ -67,6 +67,7 @@ def _stream(
     policy: HashSplitPolicy,
     *,
     canonical_text_policy: str | None = None,
+    use_parent_document_splits: bool = False,
 ):
     tokenizers = {key: _CharacterTokenizer() for key in ("qwen", "gemma", "phi")}
     revisions = {key: f"{key}-revision" for key in tokenizers}
@@ -80,7 +81,34 @@ def _stream(
         dedup_path=tmp_path / "dedup.sqlite",
         sequence_length=64,
         canonical_text_policy=canonical_text_policy,
+        use_parent_document_splits=use_parent_document_splits,
     )
+
+
+def test_grouped_source_windows_keep_parent_split_and_resume(tmp_path: Path):
+    policy = HashSplitPolicy(5, frozenset({0}), frozenset({1}), 7)
+    parents = {policy.split(SourceDocument(d, "unit", "", "")): d
+               for i in range(20) if (d := hashlib.sha256(f"article-{i}".encode()).hexdigest())}
+    assert {"validation", "train"}.issubset(parents)
+    train = ["controlled window at the start", "non-overlapping continuation"]
+    rows = [
+        {"text": text, "meta": {
+            "pile_set_name": "unit", "parent_document_sha256": parents[split], "split": split,
+        }}
+        for split, text in (("validation", "held-out article window one"),
+                            ("train", train[0]), ("train", train[1]),
+                            ("validation", "held-out article window two"))
+    ]
+    stream = _stream(tmp_path, _StatefulRows(rows), policy, use_parent_document_splits=True)
+    try:
+        first = stream.next_pool(pool_anchors=25)
+        assert first.document_ids == (hashlib.sha256(train[0].encode()).hexdigest(),)
+        state = stream.state_dict()
+        second = stream.next_pool(pool_anchors=25)
+        stream.load_state_dict(state)
+        assert stream.next_pool(pool_anchors=25).to_payload() == second.to_payload()
+    finally:
+        stream.close()
 
 
 def test_production_stream_records_the_canonical_exact_prefix_policy(

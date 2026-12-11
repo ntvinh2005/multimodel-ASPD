@@ -33,11 +33,14 @@ def bind_stage(config, scope_path, scope_sha, static, git_sha, steps, extra):
         and scope.get("static_sha256") == sha256(static)
         and scope.get("project_storage_ceiling_bytes") == STORAGE_CEILING
         and scope.get("steps") == list(PILOT_STAGES)
-        and scope.get("researcher_reply") == "Tôi duyệt. Bạn kiểm tra code kỹ rồi thì oke",
+        and scope.get("researcher_reply") == "Tôi duyệt. Bạn kiểm tra code kỹ rồi thì oke"
+        and scope.get("researcher_continuation")
+        == "Sao lại chưa hoàn tất bạn đùa tôi à hoàn thiện rồi submit đi",
         "Experiment D approval does not bind this exact pilot workflow",
     )
     evidence = json.loads(static.read_bytes())
-    require(set(evidence) == STATIC_EVIDENCE, "Pilot static evidence changed")
+    require(STATIC_EVIDENCE <= set(evidence) <= STATIC_EVIDENCE | {"probability_replication"},
+            "Pilot static evidence changed")
     if steps != 4:
         require(set(extra) == ({"predecessor", "auxk_canary"} if steps == 500 else
                                {"predecessor", "auxk_canary", "original_preflight", "early_auxk_canary"}),

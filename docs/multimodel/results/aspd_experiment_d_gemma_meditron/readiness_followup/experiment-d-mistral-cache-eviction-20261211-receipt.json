@@ -1,0 +1,6 @@
+{
+  "status": "COMPLETE",
+  "plan": "/blue/thai/share/multimodel-ASPD/archive-manifests/experiment-d-mistral-cache-eviction-20261211.json",
+  "removed_shards": 5,
+  "allocated_bytes_reclaimed": 24495661056
+}

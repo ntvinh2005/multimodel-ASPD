@@ -1,12 +1,17 @@
+import json
 from pathlib import Path
 
 import pytest
 import torch
 
 from aspd.multimodel.cli.evaluate_experiment_c_pilot import qualify_experiment_d
+from aspd.multimodel.cli.experiment_d_behavior_replication import summarize
+from aspd.multimodel.cli.experiment_d_corpus import ContiguousLeakageScreen, medical_windows
 from aspd.multimodel.cli.experiment_d_pmc import extract, inventory_rows
 from aspd.multimodel.cli.experiment_d_qualify import behavioral_summary
+from aspd.multimodel.cli.experiment_d_stage import ref
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
+from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_d import (
     CAPTURE,
     ORDER,
@@ -14,10 +19,66 @@ from aspd.multimodel.v3.experiment_d import (
     STORAGE_CEILING,
     ExperimentD,
     ExperimentDBridge,
+    validate_probability_replication,
 )
 from aspd.multimodel.v3.experiment_d_diff import error_sums
 
 CONFIG = Path("configs/multimodel/aspd_v3/experiment_d_gemma_meditron.yaml")
+
+
+def test_contiguous_screen_checks_verbatim_fields_and_rejects_pooled_fragment_match():
+    question = "Please identify the primary outcome that researchers measured after participants completed initial followup."
+    screen = ContiguousLeakageScreen([question, "Which animal is a mammal?"])
+    assert screen.matches("A preamble. " + question.upper().replace("measured after", "measured, after"))
+    assert screen.matches("Science worksheet: Which animal is a mammal?")
+    assert not screen.matches(
+        "Please identify the primary outcome. Another author notes that researchers measured after participants left. "
+        "This was scheduled after participants completed initial followup."
+    )
+
+
+def test_medical_windows_preserve_parent_and_disjoint_source_coordinates():
+    text = "First explanatory section. " * 3 + "\n\n" + "Second substantive section. " * 3
+    windows = list(medical_windows({"pmcid": "PMC1", "id": "PMC1.1", "text": text}, 48))
+    assert len(windows) > 2
+    assert len({window["parent_document_sha256"] for window in windows}) == 1
+    last = 0
+    for window in windows:
+        start, end = window["original_character_bounds"]
+        assert last <= start < end and end - start <= 48
+        assert window["text"] == text[start:end]
+        assert not text[last:start].strip()
+        last = end
+    assert not text[last:].strip()
+
+
+def test_independent_behavior_keeps_original_admission_decision():
+    med = {"arms": [
+        {"answer": 0, "logprob": {"gemma": [-2., -2., -2., -2.], "meditron": [-0.2, -4., -5., -5.]}},
+        {"answer": 2, "logprob": {"gemma": [-2., -2., -2., -2.], "meditron": [-5., -4., -0.2, -5.]}},
+    ]}
+    control = {"arms": [{"answer": 0, "logprob": {
+        "gemma": [-2., -2., -2., -2.], "meditron": [-1.5, -1.5, -1.5, -1.5],
+    }}]}
+    result = summarize({"medqa": [med] * 5, "medmcqa": [med] * 5, "arc": [control] * 5})
+    assert result["status"] == "DIAGNOSTIC_REPLICATED"
+    assert result["groups"]["arc"]["conditioned_logprob_delta_nats"] == pytest.approx(0)
+    assert result["original_qualification_status"] == "UNQUALIFIED"
+
+
+def test_admission_recomputes_real_frozen_replication_and_rejects_changed_digest(tmp_path):
+    published = Path("docs/multimodel/results/aspd_experiment_d_gemma_meditron")
+    followup = published / "readiness_followup"
+    evidence = {key: ref(followup / f"{key}.json") for key in ("summary", "scores", "population")}
+    evidence["prior_scores"] = ref(published / "benchmark_measurements.json")
+    receipt = tmp_path / "replication.json"
+    receipt.write_text(json.dumps(evidence))
+    original = {"status": "UNQUALIFIED", "behavior": ref(published / "behavior.json")}
+    validate_probability_replication(EvidenceRef.model_validate(ref(receipt)), original)
+    evidence["population"]["sha256"] = "0" * 64
+    receipt.write_text(json.dumps(evidence))
+    with pytest.raises(PermissionError, match="SHA-256 mismatch"):
+        validate_probability_replication(EvidenceRef.model_validate(ref(receipt)), original)
 
 
 def test_gemma_registry_reuses_native_boundaries_and_balanced_banks():

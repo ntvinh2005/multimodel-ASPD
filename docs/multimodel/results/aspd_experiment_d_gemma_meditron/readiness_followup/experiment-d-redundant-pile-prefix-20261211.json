@@ -1,0 +1,13 @@
+{
+  "old": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/pile-train-00-prefix-1280m.zst",
+  "full": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v2-500m/00.jsonl.zst",
+  "prefix_bytes": 1342177280,
+  "allocated_bytes": 1342181376,
+  "prefix_sha256": "535cc3d625a192a5af89ef80091a2da3c7ff008a322c0b2dad5ac72cac55925e",
+  "full_first_bytes_sha256": "535cc3d625a192a5af89ef80091a2da3c7ff008a322c0b2dad5ac72cac55925e",
+  "identical": true,
+  "inode": 198169764210689525,
+  "device": 1183019940,
+  "mtime_ns": 1796718987000000000,
+  "restore_command": "head -c 1342177280 /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v2-500m/00.jsonl.zst > /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-c-source-evidence/production-input-v1/pile-train-00-prefix-1280m.zst"
+}

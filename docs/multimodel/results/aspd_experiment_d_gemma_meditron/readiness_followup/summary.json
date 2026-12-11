@@ -1,0 +1,50 @@
+{
+  "allocated_bytes_peak_by_gpu": [
+    5286695936,
+    5286695936
+  ],
+  "control_limit": "Shared four-choice format. Prompt length and difficulty can differ.",
+  "groups": {
+    "arc": {
+      "conditioned_logprob_delta_nats": 8.696276065142672e-05,
+      "item_bootstrap_95": [
+        -0.09871530122402197,
+        0.11688041241659096
+      ],
+      "items": 128
+    },
+    "medmcqa": {
+      "conditioned_logprob_delta_nats": 0.27466653255896445,
+      "item_bootstrap_95": [
+        0.12943184573080763,
+        0.42589098385619706
+      ],
+      "items": 128
+    },
+    "medqa": {
+      "conditioned_logprob_delta_nats": 0.5539926651271043,
+      "item_bootstrap_95": [
+        0.35192418807439885,
+        0.7591631605643624
+      ],
+      "items": 128
+    },
+    "pubmedqa": {
+      "conditioned_logprob_delta_nats": 0.21034134673828492,
+      "item_bootstrap_95": [
+        0.027465226565702612,
+        0.4052505758855043
+      ],
+      "items": 128
+    }
+  },
+  "medical_exam_minus_arc_bootstrap_95": [
+    0.2531217628546317,
+    0.5726676120776267
+  ],
+  "medical_exam_minus_arc_nats": 0.414242636082383,
+  "original_qualification_status": "UNQUALIFIED",
+  "population_sha256": "d1b54034bf10aa45c962f99bd742ec2396955849ec5c048fd317bf229831c758",
+  "score_sha256": "4cf69d70c092ea96a7943e36c2126b31d96939cf016b69f94f49f7b4efc0728c",
+  "status": "DIAGNOSTIC_REPLICATED"
+}

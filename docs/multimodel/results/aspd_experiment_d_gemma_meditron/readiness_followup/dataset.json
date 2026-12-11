@@ -1,0 +1,104 @@
+{
+  "anchor_counts": {
+    "general": 9003117,
+    "medical": 3006079
+  },
+  "base_manifest": null,
+  "benchmark_leakage_checked": true,
+  "capacity": {
+    "general": {
+      "test": {
+        "accepted_anchors": 99845,
+        "candidate_boundaries": 99845,
+        "documents": 267,
+        "windows": 267
+      },
+      "train": {
+        "accepted_anchors": 9003117,
+        "candidate_boundaries": 9003117,
+        "documents": 25275,
+        "windows": 25275
+      },
+      "validation": {
+        "accepted_anchors": 82599,
+        "candidate_boundaries": 82599,
+        "documents": 233,
+        "windows": 233
+      }
+    },
+    "medical": {
+      "test": {
+        "accepted_anchors": 32629,
+        "candidate_boundaries": 32629,
+        "documents": 4,
+        "windows": 111
+      },
+      "train": {
+        "accepted_anchors": 3006079,
+        "candidate_boundaries": 3006079,
+        "documents": 372,
+        "windows": 10239
+      },
+      "validation": {
+        "accepted_anchors": 29777,
+        "candidate_boundaries": 29777,
+        "documents": 4,
+        "windows": 106
+      }
+    }
+  },
+  "deduplication_scope": "Exact document and exact accepted prefix; one version per PMCID",
+  "excluded": {
+    "general": {
+      "benchmark_overlap": 3091,
+      "medical_or_private_source_in_general": 8154,
+      "privacy_or_empty_exclusion": 1214
+    },
+    "medical": {
+      "benchmark_overlap": 1092
+    }
+  },
+  "general_dataset_id": "monology/pile-uncopyrighted",
+  "general_dataset_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+  "general_stream": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/full3304-windowed-pilot/general.jsonl",
+    "sha256": "bebb92e8cfad2b6f5e5aae749037767c779d07c4f5603accacb2ac024498c8f4"
+  },
+  "global_deduplication": true,
+  "input_provenance": {
+    "general": [
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-c-olmo/corpus/job_54771563/streams/general.jsonl",
+        "sha256": "33d2b04b7040258145dede433e8050574ef867c457fcb106f185a10f252dff72"
+      }
+    ],
+    "medical": [
+      {
+        "acquisition_receipt": {
+          "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/medical-pmc.receipt.json",
+          "sha256": "32e3248a1af7f487a19f9fbe76fc691886614af1f016053d267badda0c273067"
+        },
+        "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/medical-pmc.jsonl",
+        "sha256": "0e12c76a8164a104ac962ac50ec60336122be19b39613b5c2ceca90a720407da"
+      }
+    ]
+  },
+  "leakage_scope": "One contiguous 12-word match or a complete shorter field, or matching PMID",
+  "leakage_screen": "contiguous-v2",
+  "medical_stream": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/full3304-windowed-pilot/medical.jsonl",
+    "sha256": "fe7d4c4d4bfd0cd7ea163167340d78d53d66f01513a8abcfc221aaee925d0a7a"
+  },
+  "medical_window_chars": 1536,
+  "planned_steps": 1221,
+  "required_anchors": {
+    "general": 9002189,
+    "medical": 1000243
+  },
+  "source_manifest": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/native/sources.json",
+    "sha256": "a293d30acedd7ddd8a3acb4630d5ad9a3103fbba90831a7d62fce30ec37b7bb7"
+  },
+  "split_scope": "source article or general document",
+  "status": "PASS"
+}

@@ -44,6 +44,12 @@ export default function ExperimentD() {
           </tr>)}</tbody>
         </table>
       </> : <p>Benchmark scores unavailable.</p>}
+      {evidence.replication && <p>
+        Independent probability assay on {evidence.replication.items} new questions.
+        The medical exams gained {evidence.replication.contrast.toFixed(3)} nats over ARC
+        (95% interval {evidence.replication.interval[0].toFixed(3)} to {evidence.replication.interval[1].toFixed(3)}).
+        A positive shift means Meditron assigns more of its listed-answer probability to the correct choice.
+      </p>}
     </section>
     <section>
       <h3>ASPD configuration and data</h3>
