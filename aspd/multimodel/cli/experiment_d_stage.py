@@ -1,4 +1,4 @@
-"""Bind an approved Experiment D pilot scope to immutable stage evidence."""
+"""Bind an approved Experiment D stage to immutable evidence."""
 
 from __future__ import annotations
 
@@ -68,11 +68,13 @@ def bind_main(config, scope_path, scope_sha, static, git_sha, steps, continuatio
             "Experiment D continuation has incomplete evidence or review")
     evidence.update(additional, main_review=ref(scope_path))
     verified = {key: EvidenceRef.model_validate(value).load() for key, value in evidence.items()}
-    validate_main_review(verified["main_review"], steps=steps, git_sha=git_sha,
-                         config_sha=sha256(config), ceiling=STORAGE_CEILING, evidence=evidence)
+    review = verified["main_review"]
+    ceiling = review.get("project_storage_ceiling_bytes")
+    validate_main_review(review, steps=steps, git_sha=git_sha,
+                         config_sha=sha256(config), ceiling=ceiling, evidence=evidence)
     return evidence, {
         "experiment": FAMILY, "git_sha": git_sha, "config_fingerprint": spec.fingerprint(),
-        "steps": steps, "stage": "main", "project_storage_ceiling_bytes": STORAGE_CEILING,
+        "steps": steps, "stage": "main", "project_storage_ceiling_bytes": ceiling,
     }
 
 

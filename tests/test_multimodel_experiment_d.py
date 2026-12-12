@@ -4,9 +4,9 @@ from pathlib import Path
 import pytest
 import torch
 
+from aspd.multimodel.cli import experiment_d_corpus
 from aspd.multimodel.cli.evaluate_experiment_c_pilot import qualify_experiment_d
 from aspd.multimodel.cli.experiment_d_behavior_replication import summarize
-from aspd.multimodel.cli import experiment_d_corpus
 from aspd.multimodel.cli.experiment_d_corpus import ContiguousLeakageScreen, medical_windows
 from aspd.multimodel.cli.experiment_d_pmc import extract, inventory_rows
 from aspd.multimodel.cli.experiment_d_qualify import behavioral_summary
@@ -17,6 +17,7 @@ from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
 from aspd.multimodel.v3.experiment_d import (
     CAPTURE,
     FAMILY,
+    MAIN_STORAGE_CEILINGS,
     ORDER,
     PAIR_LAYERS,
     STORAGE_CEILING,
@@ -199,16 +200,22 @@ def test_main_alignment_requires_full_capacity_and_exact_pilot_order():
                                 alignment, **checks)
 
 
-def test_main_review_requires_specific_stage_and_evidence():
-    parameters = dict(steps=61036, git_sha="a" * 40, config_sha="b" * 64, ceiling=STORAGE_CEILING,
+@pytest.mark.parametrize("ceiling", MAIN_STORAGE_CEILINGS)
+def test_main_review_requires_specific_stage_and_evidence(ceiling):
+    parameters = dict(steps=61036, git_sha="a" * 40, config_sha="b" * 64, ceiling=ceiling,
                       evidence={"pilot_validation": {"sha256": "c" * 64}, "main_review": {"sha256": "d" * 64}})
     valid = {"experiment": FAMILY, "status": "APPROVED", "stage": "main", "git_sha": parameters["git_sha"],
-             "config_sha256": parameters["config_sha"], "steps": 61036, "project_storage_ceiling_bytes": STORAGE_CEILING,
+             "config_sha256": parameters["config_sha"], "steps": 61036, "project_storage_ceiling_bytes": ceiling,
              "reviewed_evidence": {"pilot_validation": "c" * 64}}
     validate_main_review(valid, **parameters)
-    for alteration in ({"stage": "pilot"}, {"steps": 1221}, {"reviewed_evidence": {}}):
+    for alteration in ({"stage": "pilot"}, {"steps": 1221}, {"reviewed_evidence": {}},
+                       {"project_storage_ceiling_bytes": ceiling + 1}):
         with pytest.raises(PermissionError, match="explicit digest-bound review"):
             validate_main_review(valid | alteration, **parameters)
+    unapproved = max(MAIN_STORAGE_CEILINGS) + 1
+    with pytest.raises(PermissionError, match="explicit digest-bound review"):
+        validate_main_review(valid | {"project_storage_ceiling_bytes": unapproved},
+                             **(parameters | {"ceiling": unapproved}))
 
 
 def test_pile_extension_uses_pinned_revision_and_preserves_input_order(monkeypatch):

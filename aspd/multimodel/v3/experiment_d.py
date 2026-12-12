@@ -53,6 +53,7 @@ PROBE_STEPS = (129, 193, 321, 500, 705, 833)
 ROOT = Path("/blue/thai/share/multimodel-ASPD")
 GIB = 1024**3
 STORAGE_CEILING = 1_600_000_000_000
+MAIN_STORAGE_CEILINGS = (STORAGE_CEILING, 2_050_000_000_000)
 PILOT_STAGES = {4: "preflight", 500: "pilot", 1221: "pilot"}
 STATIC_EVIDENCE = {"sources", "dataset", "alignment", "qualification"}
 MAIN_EVIDENCE = {"pilot_dataset", "pilot_alignment", "pilot_report", "pilot_validation", "bounded_report",
@@ -214,7 +215,8 @@ def validate_main_review(review, *, steps, git_sha, config_sha, ceiling, evidenc
         "reviewed_evidence": {key: value["sha256"] for key, value in evidence.items()
                               if key != "main_review"},
     }
-    require(review == expected, "Experiment D 500M continuation requires explicit digest-bound review")
+    require(type(ceiling) is int and ceiling in MAIN_STORAGE_CEILINGS and review == expected,
+            "Experiment D 500M continuation requires explicit digest-bound review")
 
 
 def validate_native_qualification(record, source_sha):
@@ -323,8 +325,9 @@ class ExperimentDBridge(TrainingBridge):
         self.evidence = evidence = loads(args.experiment_c_evidence.read_bytes())
         authorization = loads(args.experiment_c_authorization.read_bytes())
         ceiling = authorization.get("project_storage_ceiling_bytes")
+        permitted_ceilings = MAIN_STORAGE_CEILINGS if self.main else (STORAGE_CEILING,)
         require(
-            ceiling == STORAGE_CEILING
+            type(ceiling) is int and ceiling in permitted_ceilings
             and authorization == {
                 "experiment": FAMILY, "git_sha": git_sha, "config_fingerprint": spec.fingerprint(),
                 "steps": steps, "stage": args.mode, "evidence_sha256": sha256(args.experiment_c_evidence),
