@@ -1,0 +1,796 @@
+{
+  "alignment_manifest_sha256": "e5b441950be29f282742111357d0d0bd7db938af7a5292bbd66e1f4c810b6947",
+  "checkpoint_manifest": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-d/training/job_55342783_1221/checkpoints/step-000001221/manifest.json",
+    "sha256": "18e6fdf45899733fe4204d052d7654ccc8bdd250697ec94840dac1aa8dcd3610"
+  },
+  "dataset_manifest_sha256": "5036b2cbd915cdde0ca1ebf59f193a2e2c66aad6544872650c17ab6120cb2aac",
+  "executed_git_sha": "36f0d5ee43cc5ce0affcc9c5133a01f399ee9aad",
+  "heldout_anchors_by_domain": {
+    "general": 7373,
+    "related": 819
+  },
+  "heldout_common_input_operator_difference": {
+    "general": {
+      "mid": {
+        "cosine": 0.08387543721594864,
+        "error_squared_norm": 132705.9005078668,
+        "inner_product": 1034.6909620617307,
+        "native_squared_norm": 1138.7450519189997,
+        "reconstructed_squared_norm": 133636.53738007136,
+        "relative_squared_error": 116.53697224346433,
+        "sampled_anchors": 7424
+      },
+      "pre": {
+        "cosine": 0.10482612175171814,
+        "error_squared_norm": 344314.4019742762,
+        "inner_product": 3210.4393106025614,
+        "native_squared_norm": 2695.0100836848983,
+        "reconstructed_squared_norm": 348040.2705117968,
+        "relative_squared_error": 127.7599679714347,
+        "sampled_anchors": 5568
+      }
+    },
+    "related": {
+      "mid": {
+        "cosine": 0.10026020276816719,
+        "error_squared_norm": 18451.582807262577,
+        "inner_product": 177.3371005742247,
+        "native_squared_norm": 167.85464618835707,
+        "reconstructed_squared_norm": 18638.402362222674,
+        "relative_squared_error": 109.92595812067809,
+        "sampled_anchors": 896
+      },
+      "pre": {
+        "cosine": 0.10300725171054617,
+        "error_squared_norm": 45442.89448125814,
+        "inner_product": 400.15732877063795,
+        "native_squared_norm": 328.6819339856673,
+        "reconstructed_squared_norm": 45914.52720481375,
+        "relative_squared_error": 138.25796243258003,
+        "sampled_anchors": 672
+      }
+    }
+  },
+  "heldout_qualification": {
+    "banks": {
+      "mid": {
+        "fvu_mean_by_objective": {
+          "activation_fvu": 0.5879657072946429,
+          "internal_fvu": 0.6235301839187741
+        },
+        "max_top_10pct_share": 0.615234375,
+        "max_top_1pct_share": 0.2252197265625,
+        "median_effective_dictionary_size": 1828.4122924804688,
+        "minimum_positive_firings_per_anchor": 32.0,
+        "passes": true
+      },
+      "pre": {
+        "fvu_mean_by_objective": {
+          "activation_fvu": 0.5576571682468057,
+          "internal_fvu": 0.5169848304552337
+        },
+        "max_top_10pct_share": 0.556671142578125,
+        "max_top_1pct_share": 0.1761932373046875,
+        "median_effective_dictionary_size": 2335.33984375,
+        "minimum_positive_firings_per_anchor": 32.0,
+        "passes": true
+      }
+    },
+    "passed": true,
+    "passes_domains": true
+  },
+  "heldout_reconstruction_fvu_by_model": {
+    "gemma": {
+      "activation_mid": 0.5886630658060312,
+      "activation_pre": 0.5586310997605324,
+      "internal_mid": 0.6269516018219292,
+      "internal_pre": 0.5174085814505816
+    },
+    "meditron": {
+      "activation_mid": 0.5872683487832546,
+      "activation_pre": 0.556683236733079,
+      "internal_mid": 0.620108766015619,
+      "internal_pre": 0.5165610794598857
+    }
+  },
+  "job_55319377_stage_500_training_report": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-d/training/job_55319377_500/benchmark_report.json",
+    "sha256": "3c94119793dfed2c82da3e49e447cdfe00e628bc9f6583a04ab3aa41a9f6f1de"
+  },
+  "optimizer_steps": 1221,
+  "peak_gpu_memory_by_rank": [
+    {
+      "allocated": 52776344576,
+      "model": "gemma",
+      "peak_allocated": 80897530880,
+      "peak_reserved": 82667634688,
+      "rank": 0,
+      "reserved": 82667634688
+    },
+    {
+      "allocated": 52776344576,
+      "model": "meditron",
+      "peak_allocated": 80897530880,
+      "peak_reserved": 82667634688,
+      "rank": 1,
+      "reserved": 82667634688
+    }
+  ],
+  "resume_launch_command_source": {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-d-artifacts/v1/resume-10m-after-55319377.sbatch",
+    "sha256": "73fb3ed1ba81cf15187e7365ff046e6fef6db6e15fef46f0a7b620f5fb6be7f4"
+  },
+  "slurm_elapsed_seconds": 5403,
+  "slurm_exit_code": "0:0",
+  "slurm_job_id": "55342783",
+  "slurm_status": "COMPLETED",
+  "storage_reclamation": {
+    "path": "/blue/thai/share/multimodel-ASPD/archive-manifests/experiment-d-exact-corpus-hardlink-55319377.json",
+    "sha256": "c7efdd2e9835fa520f9018f2dbaa37a301d8b853019f0ce7ad0b4d544c84cb02"
+  },
+  "training_accounting": {
+    "accepted_exposures": 10002432,
+    "repeated_exposures": 0,
+    "unique_anchors": 10002432
+  },
+  "training_diagnostics": [
+    {
+      "accepted_exposures": 532480,
+      "activation_fvu": 2.3228069245815277,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 2304.310791015625,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5979270935058594,
+          "top_1_percent_firing_share_in_pool": 0.13221359252929688
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 2321.8693237304688,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5880622863769531,
+          "top_1_percent_firing_share_in_pool": 0.13487625122070312
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "ACTIVATION_RECONSTRUCTION_REGRESSION": 32,
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 112
+      },
+      "internal_fvu": 1.6557104587554932,
+      "repeated_exposures": 0,
+      "step": 65
+    },
+    {
+      "accepted_exposures": 1056768,
+      "activation_fvu": 1.211676836013794,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1594.2052001953125,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5858802795410156,
+          "top_1_percent_firing_share_in_pool": 0.2828483581542969
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1880.1402587890625,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5460052490234375,
+          "top_1_percent_firing_share_in_pool": 0.24736404418945312
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "ACTIVATION_RECONSTRUCTION_REGRESSION": 32,
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 112
+      },
+      "internal_fvu": 1.172585353255272,
+      "repeated_exposures": 0,
+      "step": 129
+    },
+    {
+      "accepted_exposures": 1187840,
+      "activation_fvu": 1.0961127281188965,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1421.9966125488281,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.645416259765625,
+          "top_1_percent_firing_share_in_pool": 0.3070335388183594
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1315.0651550292969,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6526298522949219,
+          "top_1_percent_firing_share_in_pool": 0.3330421447753906
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 1.077080637216568,
+      "repeated_exposures": 0,
+      "step": 145
+    },
+    {
+      "accepted_exposures": 1318912,
+      "activation_fvu": 0.9984786659479141,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1046.4352416992188,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7369613647460938,
+          "top_1_percent_firing_share_in_pool": 0.3644752502441406
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 834.3675537109375,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7665977478027344,
+          "top_1_percent_firing_share_in_pool": 0.4231529235839844
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 0.9804110899567604,
+      "repeated_exposures": 0,
+      "step": 161
+    },
+    {
+      "accepted_exposures": 1449984,
+      "activation_fvu": 0.959292396903038,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 996.6702117919922,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7540626525878906,
+          "top_1_percent_firing_share_in_pool": 0.3650932312011719
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 622.8643951416016,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.8246917724609375,
+          "top_1_percent_firing_share_in_pool": 0.4751167297363281
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 0.9268570616841316,
+      "repeated_exposures": 0,
+      "step": 177
+    },
+    {
+      "accepted_exposures": 1581056,
+      "activation_fvu": 0.928542323410511,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 972.8092193603516,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7622337341308594,
+          "top_1_percent_firing_share_in_pool": 0.3623313903808594
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 686.5821380615234,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7985076904296875,
+          "top_1_percent_firing_share_in_pool": 0.4523048400878906
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "ACTIVATION_RECONSTRUCTION_REGRESSION": 32,
+        "DICTIONARY_CONCENTRATION": 4,
+        "DICTIONARY_CONCENTRATION_WARMUP_ALERT_ONLY": 1,
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 75
+      },
+      "internal_fvu": 0.8883023783564568,
+      "repeated_exposures": 0,
+      "step": 193
+    },
+    {
+      "accepted_exposures": 1712128,
+      "activation_fvu": 0.8903704956173897,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 942.9992065429688,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7669754028320312,
+          "top_1_percent_firing_share_in_pool": 0.3644828796386719
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 579.8038482666016,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.8316841125488281,
+          "top_1_percent_firing_share_in_pool": 0.4842872619628906
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 0.8491912633180618,
+      "repeated_exposures": 0,
+      "step": 209
+    },
+    {
+      "accepted_exposures": 1843200,
+      "activation_fvu": 0.8989080190658569,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1010.3669891357422,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.74334716796875,
+          "top_1_percent_firing_share_in_pool": 0.3551521301269531
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 613.7226715087891,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.8058853149414062,
+          "top_1_percent_firing_share_in_pool": 0.4705963134765625
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 0.843822531402111,
+      "repeated_exposures": 0,
+      "step": 225
+    },
+    {
+      "accepted_exposures": 1974272,
+      "activation_fvu": 0.8759321570396423,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 974.3248748779297,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7361564636230469,
+          "top_1_percent_firing_share_in_pool": 0.3678436279296875
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 776.9695739746094,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7681846618652344,
+          "top_1_percent_firing_share_in_pool": 0.4290008544921875
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 0.826154038310051,
+      "repeated_exposures": 0,
+      "step": 241
+    },
+    {
+      "accepted_exposures": 2105344,
+      "activation_fvu": 0.8483540713787079,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 837.992919921875,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7632255554199219,
+          "top_1_percent_firing_share_in_pool": 0.3965492248535156
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 764.0966186523438,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7681388854980469,
+          "top_1_percent_firing_share_in_pool": 0.4256019592285156
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "ACTIVATION_RECONSTRUCTION_REGRESSION": 15,
+        "DICTIONARY_CONCENTRATION": 4,
+        "DICTIONARY_CONCENTRATION_WARMUP_ALERT_ONLY": 1,
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 27
+      },
+      "internal_fvu": 0.7981810495257378,
+      "repeated_exposures": 0,
+      "step": 257
+    },
+    {
+      "accepted_exposures": 2629632,
+      "activation_fvu": 0.815396822988987,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 874.7250366210938,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7290458679199219,
+          "top_1_percent_firing_share_in_pool": 0.3965606689453125
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 771.2150115966797,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.749237060546875,
+          "top_1_percent_firing_share_in_pool": 0.43077850341796875
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "DICTIONARY_CONCENTRATION": 4,
+        "DICTIONARY_CONCENTRATION_WARMUP_ALERT_ONLY": 1,
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 19
+      },
+      "internal_fvu": 0.7615636810660362,
+      "repeated_exposures": 0,
+      "step": 321
+    },
+    {
+      "accepted_exposures": 3153920,
+      "activation_fvu": 0.7725892961025238,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1013.9499969482422,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6962966918945312,
+          "top_1_percent_firing_share_in_pool": 0.3661231994628906
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 899.3325805664062,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.7100105285644531,
+          "top_1_percent_firing_share_in_pool": 0.3981819152832031
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "DICTIONARY_CONCENTRATION": 4,
+        "DICTIONARY_CONCENTRATION_WARMUP_ALERT_ONLY": 1,
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 14
+      },
+      "internal_fvu": 0.7297736778855324,
+      "repeated_exposures": 0,
+      "step": 385
+    },
+    {
+      "accepted_exposures": 3678208,
+      "activation_fvu": 0.7520638778805733,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1194.6213684082031,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6726264953613281,
+          "top_1_percent_firing_share_in_pool": 0.3308258056640625
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1159.6989440917969,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6677093505859375,
+          "top_1_percent_firing_share_in_pool": 0.3421440124511719
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 1
+      },
+      "internal_fvu": 0.7139236256480217,
+      "repeated_exposures": 0,
+      "step": 449
+    },
+    {
+      "accepted_exposures": 4096000,
+      "activation_fvu": 0.7190389931201935,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1457.6728210449219,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6127586364746094,
+          "top_1_percent_firing_share_in_pool": 0.29071807861328125
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1396.9131164550781,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6138038635253906,
+          "top_1_percent_firing_share_in_pool": 0.3000373840332031
+        }
+      },
+      "health_action": null,
+      "health_events": {},
+      "internal_fvu": 0.6826795339584351,
+      "repeated_exposures": 0,
+      "step": 500
+    },
+    {
+      "accepted_exposures": 4202496,
+      "activation_fvu": 0.7415337413549423,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1445.7034606933594,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6178169250488281,
+          "top_1_percent_firing_share_in_pool": 0.2881584167480469
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1394.4712829589844,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6136627197265625,
+          "top_1_percent_firing_share_in_pool": 0.2987213134765625
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {
+        "INTERNAL_RECONSTRUCTION_REGRESSION": 4
+      },
+      "internal_fvu": 0.6999649628996849,
+      "repeated_exposures": 0,
+      "step": 513
+    },
+    {
+      "accepted_exposures": 4726784,
+      "activation_fvu": 0.7243552058935165,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1525.4602661132812,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6100883483886719,
+          "top_1_percent_firing_share_in_pool": 0.2774696350097656
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1614.62841796875,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5906257629394531,
+          "top_1_percent_firing_share_in_pool": 0.2645225524902344
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6933603510260582,
+      "repeated_exposures": 0,
+      "step": 577
+    },
+    {
+      "accepted_exposures": 5251072,
+      "activation_fvu": 0.6857026740908623,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1474.8194885253906,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6239280700683594,
+          "top_1_percent_firing_share_in_pool": 0.2802619934082031
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1637.6997375488281,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.60382080078125,
+          "top_1_percent_firing_share_in_pool": 0.2549896240234375
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6453191861510277,
+      "repeated_exposures": 0,
+      "step": 641
+    },
+    {
+      "accepted_exposures": 5775360,
+      "activation_fvu": 0.689749538898468,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1511.5553588867188,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6243705749511719,
+          "top_1_percent_firing_share_in_pool": 0.27431488037109375
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1708.5853576660156,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5908622741699219,
+          "top_1_percent_firing_share_in_pool": 0.24546051025390625
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6540380790829659,
+      "repeated_exposures": 0,
+      "step": 705
+    },
+    {
+      "accepted_exposures": 6299648,
+      "activation_fvu": 0.6808188632130623,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1531.2213745117188,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6210365295410156,
+          "top_1_percent_firing_share_in_pool": 0.2663688659667969
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1730.5403747558594,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5916099548339844,
+          "top_1_percent_firing_share_in_pool": 0.232391357421875
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6482860594987869,
+      "repeated_exposures": 0,
+      "step": 769
+    },
+    {
+      "accepted_exposures": 6823936,
+      "activation_fvu": 0.6708976253867149,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1670.3193054199219,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6244850158691406,
+          "top_1_percent_firing_share_in_pool": 0.23307037353515625
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1894.8702697753906,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5852241516113281,
+          "top_1_percent_firing_share_in_pool": 0.20642471313476562
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6471474841237068,
+      "repeated_exposures": 0,
+      "step": 833
+    },
+    {
+      "accepted_exposures": 7348224,
+      "activation_fvu": 0.6505169942975044,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1653.8914184570312,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6287498474121094,
+          "top_1_percent_firing_share_in_pool": 0.23199081420898438
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1800.6961364746094,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6008872985839844,
+          "top_1_percent_firing_share_in_pool": 0.21300888061523438
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6214079409837723,
+      "repeated_exposures": 0,
+      "step": 897
+    },
+    {
+      "accepted_exposures": 7872512,
+      "activation_fvu": 0.6442250311374664,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1490.7396240234375,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6645469665527344,
+          "top_1_percent_firing_share_in_pool": 0.2445831298828125
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1862.4759521484375,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5905494689941406,
+          "top_1_percent_firing_share_in_pool": 0.20931625366210938
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6138885617256165,
+      "repeated_exposures": 0,
+      "step": 961
+    },
+    {
+      "accepted_exposures": 8396800,
+      "activation_fvu": 0.6247168034315109,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1610.271728515625,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6413192749023438,
+          "top_1_percent_firing_share_in_pool": 0.238525390625
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 1951.2010803222656,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5750350952148438,
+          "top_1_percent_firing_share_in_pool": 0.20571136474609375
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.6021746024489403,
+      "repeated_exposures": 0,
+      "step": 1025
+    },
+    {
+      "accepted_exposures": 8921088,
+      "activation_fvu": 0.5794055238366127,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1737.0770568847656,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.6143112182617188,
+          "top_1_percent_firing_share_in_pool": 0.22336196899414062
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 2043.7061767578125,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5684280395507812,
+          "top_1_percent_firing_share_in_pool": 0.19598007202148438
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.5622069090604782,
+      "repeated_exposures": 0,
+      "step": 1089
+    },
+    {
+      "accepted_exposures": 9445376,
+      "activation_fvu": 0.5811725109815598,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1818.86328125,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5993194580078125,
+          "top_1_percent_firing_share_in_pool": 0.21879959106445312
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 2185.1490478515625,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5565147399902344,
+          "top_1_percent_firing_share_in_pool": 0.17549896240234375
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.5711738765239716,
+      "repeated_exposures": 0,
+      "step": 1153
+    },
+    {
+      "accepted_exposures": 9969664,
+      "activation_fvu": 0.5838392972946167,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1766.9376220703125,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.617950439453125,
+          "top_1_percent_firing_share_in_pool": 0.226043701171875
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 2257.4512939453125,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5543403625488281,
+          "top_1_percent_firing_share_in_pool": 0.17642974853515625
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.576121024787426,
+      "repeated_exposures": 0,
+      "step": 1217
+    },
+    {
+      "accepted_exposures": 10002432,
+      "activation_fvu": 0.5504976734519005,
+      "banks": {
+        "mid": {
+          "effective_dictionary_size_in_pool": 1817.8193664550781,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.60247802734375,
+          "top_1_percent_firing_share_in_pool": 0.22541046142578125
+        },
+        "pre": {
+          "effective_dictionary_size_in_pool": 2321.3377685546875,
+          "positive_firings_per_anchor": 32.0,
+          "top_10_percent_firing_share_in_pool": 0.5448532104492188,
+          "top_1_percent_firing_share_in_pool": 0.17488861083984375
+        }
+      },
+      "health_action": "CONTINUE",
+      "health_events": {},
+      "internal_fvu": 0.5446859523653984,
+      "repeated_exposures": 0,
+      "step": 1221
+    }
+  ],
+  "training_report": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-d/training/job_55342783_1221/benchmark_report.json",
+    "sha256": "8b3c4e65e0b54460263e2eb069edc207fde83ea544de8eb458eb59b7310d4e6c"
+  },
+  "validation_report": {
+    "path": "/blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-d/training/job_55342783_evidence/validation_1221.json",
+    "sha256": "24c0e2dd97668a59c942ec70b8394373824b9c1ec365b93ce79bf93ecf3ec7c8"
+  }
+}
