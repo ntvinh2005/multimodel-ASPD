@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import torch
 from torch import Tensor, nn
 
 from aspd.multimodel.batch_topk import SparseCode, batch_topk
 from aspd.multimodel.config import SparsitySpec
+
+if TYPE_CHECKING:
+    from aspd.multimodel.v3.delta_aspd import Partition
 
 ORIGINAL_ASPD_THRESHOLD_LR = 0.01
 ORIGINAL_ASPD_N_POOLS_TO_DEAD = 320
@@ -32,6 +37,9 @@ class V3BatchTopK(nn.Module):
             top_k=top_k,
             pool_tokens=pool_anchors,
         )
+        self.partition: Partition | None = None
+        self.use_dual_topk = False
+        self.register_buffer("partition_thresholds", None, persistent=False)
         self.sync_statistics = sync_statistics
         self.materialize_n_selected = materialize_n_selected
         self.validate_nonnegative = validate_nonnegative
@@ -87,22 +95,60 @@ class V3BatchTopK(nn.Module):
             self.n_pools_not_active.add_((~fired_mask).to(self.n_pools_not_active.dtype))
             self.n_pools_not_active[fired_mask] = 0
 
+    def install_partition(self, partition: Partition, *, dual: bool) -> None:
+        if self.partition is not None or partition.is_delta.numel() != self.spec.n_features:
+            raise ValueError("Cannot replace the frozen Delta-ASPD gate partition")
+        self.partition = partition
+        self.use_dual_topk = dual
+        self.partition_thresholds = self.threshold.detach().repeat(2)
+
+    @torch.no_grad()
+    def _observe_partition_thresholds(self, code: SparseCode, valid_anchors: Tensor) -> None:
+        if self.partition is None or self.partition_thresholds is None:
+            return
+        values = code.values[valid_anchors]
+        pool_anchors = self.spec.pool_tokens or max(1, values.shape[0])
+        groups = (self.partition.shared, self.partition.delta)
+        for start in range(0, values.shape[0], pool_anchors):
+            pool = values[start:start + pool_anchors].float()
+            minima = torch.stack([
+                (group := pool.index_select(-1, indices)).masked_fill(
+                    group <= 0, float("inf"),
+                ).min()
+                for indices in groups
+            ])
+            if self.sync_statistics and torch.distributed.is_initialized():
+                torch.distributed.all_reduce(minima, op=torch.distributed.ReduceOp.MIN)
+            threshold = self.partition_thresholds
+            candidate = threshold.lerp(minima, ORIGINAL_ASPD_THRESHOLD_LR)
+            threshold.copy_(torch.where(minima.isfinite(), candidate, threshold))
+
     def forward(
         self, scores: Tensor, valid_anchors: Tensor, *, update_statistics: bool = True
     ) -> SparseCode:
         if self.validate_nonnegative and torch.any(scores < 0):
             raise ValueError("v3 BatchTopK requires non-negative feature scores")
-        code = batch_topk(
-            scores,
-            valid_anchors,
-            self.spec,
-            materialize_n_selected=self.materialize_n_selected,
-        )
+        if self.use_dual_topk:
+            from aspd.multimodel.v3.delta_aspd import dual_topk
+
+            assert self.partition is not None
+            code = dual_topk(
+                scores, valid_anchors, self.spec, self.partition,
+                materialize_n_selected=self.materialize_n_selected,
+            )
+        else:
+            code = batch_topk(
+                scores,
+                valid_anchors,
+                self.spec,
+                materialize_n_selected=self.materialize_n_selected,
+            )
         if update_statistics:
             with torch.no_grad():
                 self.feature_fire_counts.add_(code.gate[valid_anchors].sum(dim=0))
                 self.accepted_anchor_count.add_(valid_anchors.sum())
                 self._observe(code, valid_anchors)
+                self._observe_partition_thresholds(code, valid_anchors)
         return code
 
     def utilization(self) -> dict[str, Tensor | int]:

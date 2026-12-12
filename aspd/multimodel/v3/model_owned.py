@@ -563,6 +563,12 @@ class ModelOwnedMain2B(nn.Module):
                             (self.gates[site].feature_fire_counts == 0).sum()
                         ),
                     }
+                    if self.gates[site].partition is not None:
+                        from aspd.multimodel.v3.delta_aspd import partition_diagnostics
+
+                        self.latest_gate_diagnostics[site].update(partition_diagnostics(
+                            self.gates[site], scores[site], sparse[site].values, batch.valid_anchors,
+                        ))
         return scores, sparse, continuous_support, binary_support
 
     def activation_loss_terms(
@@ -593,6 +599,20 @@ class ModelOwnedMain2B(nn.Module):
             dead_feature_count = (
                 int(self.gates[site].dead_features.sum().item()) if auxk_may_be_active else 0
             )
+            partition = self.gates[site].partition
+            auxk_observer = None
+            if diagnostics is not None and partition is not None:
+                for name in ("shared", "delta"):
+                    diagnostics[f"{site}/{self.local_model_key}/partition/{name}/auxk_positive_per_anchor"] = 0.0
+
+                def observe_auxk(indices, amplitudes, *, partition=partition, site=site):
+                    for name, membership in (("shared", ~partition.is_delta), ("delta", partition.is_delta)):
+                        firings = (amplitudes > 0) & membership[indices]
+                        diagnostics[f"{site}/{self.local_model_key}/partition/{name}/auxk_positive_per_anchor"] = float(
+                            firings.sum(-1).float().mean()
+                        )
+
+                auxk_observer = observe_auxk
             for layer_offset, (decoder, target) in enumerate(
                 zip(decoders, batch.activations[site], strict=True)
             ):
@@ -630,6 +650,7 @@ class ModelOwnedMain2B(nn.Module):
                     sparse_backend="dense" if self.dense_auxk else self.sparse_backend,
                     dense_preserve_indexed_gradients=self.dense_auxk,
                     reconstruction_scale=reconstruction_scale,
+                    selected_observer=auxk_observer if layer_offset == 0 else None,
                 )
                 if diagnostics is not None:
                     with torch.no_grad():

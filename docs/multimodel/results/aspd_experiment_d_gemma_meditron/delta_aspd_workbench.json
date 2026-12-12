@@ -1,0 +1,56 @@
+{
+  "startingCheckpoint": {
+    "step": 1221,
+    "acceptedAnchors": 10002432,
+    "sha256": "18e6fdf45899733fe4204d052d7654ccc8bdd250697ec94840dac1aa8dcd3610"
+  },
+  "historicalValidation": [
+    {
+      "domain": "General",
+      "bank": "PRE",
+      "relativeError": 127.76,
+      "cosine": 0.105
+    },
+    {
+      "domain": "General",
+      "bank": "MID",
+      "relativeError": 116.54,
+      "cosine": 0.084
+    },
+    {
+      "domain": "Medical",
+      "bank": "PRE",
+      "relativeError": 138.26,
+      "cosine": 0.103
+    },
+    {
+      "domain": "Medical",
+      "bank": "MID",
+      "relativeError": 109.93,
+      "cosine": 0.1
+    }
+  ],
+  "calibration": {
+    "lambdaDelta": 1.5795518531656513e-05,
+    "anchors": 4096,
+    "gradientCosine": -0.0009267865078826527,
+    "job": "55434590"
+  },
+  "armResults": {},
+  "storage": {
+    "projectUsedBytes": 1452719583232,
+    "projectCeilingBytes": 1600000000000,
+    "physicalFreeBytes": 403847999488,
+    "physicalReserveBytes": 214748364800,
+    "singleArmPeakBytes": 1671416066048,
+    "singleArmProjectDeficitBytes": 71416066048,
+    "singleArmPhysicalDeficitBytes": 29596848128
+  },
+  "alignment": {
+    "job": "55434237",
+    "sourceStep": 1221,
+    "endpointStep": 2442,
+    "general": 18004378,
+    "medical": 2000486
+  }
+}

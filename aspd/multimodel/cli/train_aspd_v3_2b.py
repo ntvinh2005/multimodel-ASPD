@@ -296,6 +296,8 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--experiment-c-evidence", type=Path)
     parser.add_argument("--experiment-d-admission-only", action="store_true",
                         help="Verify Experiment D receipts and live storage without CUDA or writes")
+    parser.add_argument("--delta-aspd-design", type=Path)
+    parser.add_argument("--delta-aspd-arm", choices=("DA0", "DA1", "DA2", "DA3"))
     parser.add_argument("--experiment-c1-arm", choices=("C1-A", "C1-B"))
     parser.add_argument("--experiment-c1-alignment", nargs=2, metavar=("PATH", "SHA256"))
     parser.add_argument("--experiment-c1-auxk-receipt", nargs=2, metavar=("PATH", "SHA256"))
@@ -864,6 +866,7 @@ def _model_owned_backward(
     layer_keep: torch.Tensor | None = None,
     verify_shared_support: bool = False,
     update_gate_statistics: bool = True,
+    delta_training=None,
 ) -> dict[str, float]:
     scores, sparse, continuous_support, binary_support = model.encode(
         capture,
@@ -954,6 +957,13 @@ def _model_owned_backward(
         + config.architecture.auxk_coefficient * result["auxk"]
         + result["internal"]
     )
+    if delta_training is not None:
+        measured = delta_training.backward(
+            capture, binary_support, {site: value.values for site, value in sparse.items()}, pool_scale,
+        )
+        # Both owners differentiate the joint loss locally. Count its scalar only once in reporting.
+        result["delta"] = measured if dist.get_rank() == 0 else 0.0
+        result["total"] += delta_training.coefficient * result["delta"]
     return result
 
 
@@ -1130,6 +1140,10 @@ def _exact_training_state_digest(
 ) -> str:
     digest = hashlib.sha256()
     _update_exact_state_digest(digest, model.state_dict(), "model")
+    for site, gate in getattr(model, "gates", {}).items():
+        thresholds = getattr(gate, "partition_thresholds", None)
+        if thresholds is not None:
+            _update_exact_state_digest(digest, thresholds, f"delta-aspd-thresholds/{site}")
     _update_exact_state_digest(digest, optimizer.state_dict(), "optimizer")
     _update_exact_state_digest(digest, scheduler.state_dict(), "scheduler")
     _update_exact_state_digest(digest, capture_rng_state(), "rng")
@@ -1273,6 +1287,9 @@ def main() -> None:
         isinstance(config_identity, dict)
         and config_identity.get("experiment_family") == EXPERIMENT_D_FAMILY
     )
+    delta_aspd = args.delta_aspd_design is not None or args.delta_aspd_arm is not None
+    if delta_aspd and (not experiment_d or args.delta_aspd_design is None or args.delta_aspd_arm is None):
+        raise PermissionError("Delta-ASPD requires its design, arm and original Experiment D config")
     if args.experiment_d_admission_only and not experiment_d:
         raise PermissionError("Experiment D admission-only check requires its dedicated configuration")
     capture_ablation = (
@@ -1308,7 +1325,12 @@ def main() -> None:
                 ExperimentDBridge,
             )
 
-            experiment_c = ExperimentDBridge(args.config, args, git_sha)
+            if delta_aspd:
+                from aspd.multimodel.v3.delta_aspd_training import DeltaBridge
+
+                experiment_c = DeltaBridge(args.config, args, git_sha)
+            else:
+                experiment_c = ExperimentDBridge(args.config, args, git_sha)
         elif capture_ablation:
             from aspd.multimodel.v3.experiment_c2 import (
                 EXTRA_DIAGNOSTIC_STEPS,
@@ -1563,7 +1585,7 @@ def main() -> None:
             config.runtime.output_root
         ) or not args.run_dir.name.startswith("job_"):
             raise ValueError("pilot run directory must be job-specific under output_root")
-    if args.mode == "preflight" and not 3 <= args.max_steps <= config.runtime.max_preflight_steps:
+    if args.mode == "preflight" and not delta_aspd and not 3 <= args.max_steps <= config.runtime.max_preflight_steps:
         raise ValueError("preflight requires 3..20 optimizer steps")
     if args.warmup_steps < 0 or args.warmup_steps >= args.max_steps:
         raise ValueError("warmup steps must leave at least one measured optimizer step")
@@ -1606,6 +1628,8 @@ def main() -> None:
         if experiment_c.auxk_canary_sha256 is not None:
             runtime_payload["auxk_backend"] = "dense_fp32_indexed_gradients"
             runtime_payload["auxk_canary_sha256"] = experiment_c.auxk_canary_sha256
+    if delta_aspd:
+        runtime_payload["delta_aspd"] = experiment_c.identity
     runtime_fingerprint = hashlib.sha256(
         json.dumps(runtime_payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -2183,6 +2207,13 @@ def main() -> None:
                 },
             )
     completed_steps = int(_broadcast_object(completed_steps))
+    delta_training = None
+    if delta_aspd:
+        from aspd.multimodel.v3.delta_aspd_training import START_STEP, DeltaTraining
+
+        if completed_steps != START_STEP or restored_runtime.get("delta_aspd") is not None:
+            raise PermissionError("Delta-ASPD arms must branch from the original D checkpoint")
+        delta_training = DeltaTraining(model, loaded.forward_model, experiment_c, device)
     dist.barrier()
     prefetcher = None
     if rank == 0:
@@ -2370,6 +2401,7 @@ def main() -> None:
                                 ),
                                 collect_diagnostics=collect_step_diagnostics,
                                 layer_keep=layer_keep,
+                                delta_training=delta_training,
                                 verify_shared_support=experiment_c is not None or (layer_masking is not None and args.mode == "preflight"),
                             )
                         else:
@@ -2425,6 +2457,8 @@ def main() -> None:
         scale_gradients = [None] * world
         dist.all_gather_object(scale_gradients, local_scale_gradient)
         global_loss_names = ("total", "activation", "auxk", "internal")
+        if delta_training is not None:
+            global_loss_names += ("delta",)
         step_loss_tensor = torch.tensor(
             [sum(value[name] for value in pool_losses) / 4 for name in global_loss_names],
             dtype=torch.float64,
@@ -2780,6 +2814,8 @@ def main() -> None:
             }
             if layer_masking is not None:
                 runtime_state["stochastic_layer_masking"] = masking_metadata
+            if delta_training is not None:
+                runtime_state["delta_aspd"] = delta_training.checkpoint_state()
             save_started = time.perf_counter()
             if args.strategy == "model_owned":
                 checkpoint_manifest = checkpoint_manager.save(
@@ -2808,6 +2844,7 @@ def main() -> None:
                             getattr(config.objective, "oracle_norm_evaluation", False)
                         ),
                         "factorial_arm_id": getattr(config, "arm_id", None),
+                        **({"delta_aspd": delta_training.identity} if delta_training is not None else {}),
                         **(
                             {"stochastic_layer_masking": masking_metadata}
                             if layer_masking is not None
@@ -3044,6 +3081,8 @@ def main() -> None:
                     dataset_manifest_sha256=dataset_manifest["manifest_sha256"],
                     expected_model_key=local_key,
                 )
+                if delta_training is not None:
+                    delta_training.restore(restored_runtime["delta_aspd"])
                 if int(restored_runtime["completed_steps"]) != args.max_steps - 1:
                     raise RuntimeError("exact-resume probe restored the wrong step")
                 if rank == 0:
@@ -3312,6 +3351,9 @@ def main() -> None:
             report["experiment_c_final_accounting"] = {
                 key: rows[-1][key] for key in ("accepted_exposures", "unique_anchors", "repeated_exposures")
             }
+        if delta_training is not None:
+            report["delta_aspd"] = delta_training.identity
+            report["initial_storage"] = initial_storage
         if matched_sources:
             report["experiment_c1"] = {
                 "arm": experiment_c.arm,

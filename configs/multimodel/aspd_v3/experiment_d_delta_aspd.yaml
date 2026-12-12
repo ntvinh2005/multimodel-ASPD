@@ -1,0 +1,19 @@
+schema_version: 1
+experiment: aspd_v31_experiment_d_delta_aspd
+reference_config: experiment_d_gemma_meditron.yaml
+source_step: 1221
+preflight_additional_steps: 4
+pilot_additional_steps: 1221
+delta_gradient_fraction: 0.1
+delta_energy_floor: 1.0e-12
+shared_capacity: 6144
+delta_capacity: 2048
+shared_k: 24
+delta_k: 8
+calibration_split: validation
+comparison_split: test
+arms:
+  DA0: {delta_loss: none, partition: false, dual_k: false}
+  DA1: {delta_loss: full, partition: false, dual_k: false}
+  DA2: {delta_loss: delta_only, partition: true, dual_k: false}
+  DA3: {delta_loss: delta_only, partition: true, dual_k: true}

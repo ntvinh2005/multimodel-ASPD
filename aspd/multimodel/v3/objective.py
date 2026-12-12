@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from typing import Literal
 
 import torch
@@ -219,6 +219,7 @@ def auxk_dead_feature_loss(
     sparse_backend: Literal["indexed", "csr", "dense"] = "indexed",
     dense_preserve_indexed_gradients: bool = False,
     reconstruction_scale: Tensor | None = None,
+    selected_observer: Callable[[Tensor, Tensor], None] | None = None,
 ) -> Tensor:
     """Official AuxK residual reconstruction restricted to currently dead features."""
 
@@ -240,6 +241,9 @@ def auxk_dead_feature_loss(
     residual = truth - reconstruction.detach()
     count = min(top_k_aux, n_dead)
     top = torch.topk(acts, count, dim=-1)
+    if selected_observer is not None:
+        with torch.no_grad():
+            selected_observer(dead_features.nonzero(as_tuple=True)[0][top.indices], top.values.detach())
     if dense_preserve_indexed_gradients:
         if (
             sparse_backend != "dense"

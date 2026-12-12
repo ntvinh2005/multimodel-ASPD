@@ -1,4 +1,5 @@
 import measured from "../../../docs/multimodel/results/aspd_experiment_d_gemma_meditron/workbench.json";
+import ExperimentDDelta from "./ExperimentDDelta";
 import "./experimentC.css";
 
 type NativeResults = {
@@ -71,5 +72,6 @@ export default function ExperimentD() {
         : "Pilot training and checkpoint results unavailable."}</p>
       <p>The 500M continuation requires a separate researcher decision after the pilot review.</p>
     </section>
+    <ExperimentDDelta />
   </main>;
 }
