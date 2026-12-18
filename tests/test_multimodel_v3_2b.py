@@ -1736,6 +1736,39 @@ def test_compact_exposure_ledger_preserves_exact_membership_and_resume(tmp_path:
     reopened.close()
 
 
+def test_single_btree_ledger_migration_preserves_receipts_and_rollback(tmp_path: Path) -> None:
+    path = tmp_path / "ledger.sqlite"
+    options = dict(
+        dataset_manifest_sha256="c" * 64,
+        world_size=2,
+        model_order=("reference", "target"),
+        compact_anchor_ids=True,
+    )
+    anchors = ("1" * 64, "2" * 64, "non-hex-anchor")
+    second_anchors = ("2" * 64, "3" * 64)
+    with SQLiteExposureLedger(path, **options) as ledger:
+        ledger.observe_replicated_optimizer_step(0, anchors)
+        receipt = ledger.checkpoint_receipt(expected_optimizer_steps=1)
+        next_step = ledger.observe_replicated_optimizer_step(1, second_anchors)
+        next_receipt = ledger.checkpoint_receipt(expected_optimizer_steps=2)
+        reference_audit = ledger.audit_full_consistency()
+
+    with pytest.raises(ValueError, match="Restore-time exposure ledger compaction"):
+        SQLiteExposureLedger(path, single_anchor_btree=True, **options)
+    SQLiteExposureLedger.compact_restored_anchor_table(path)
+    SQLiteExposureLedger.compact_restored_anchor_table(path)
+    # Readers need not opt into the physical layout and must not recreate its index.
+    with SQLiteExposureLedger(path, **options) as ledger:
+        assert ledger.connection.execute("PRAGMA index_list('seen_anchors')").fetchall() == [
+            (0, "sqlite_autoindex_seen_anchors_1", 1, "pk", 0)
+        ]
+        assert ledger.audit_full_consistency() == reference_audit
+        assert ledger.checkpoint_receipt(expected_optimizer_steps=2) == next_receipt
+        ledger.recover_to_receipt(receipt)
+        assert ledger.observe_replicated_optimizer_step(1, second_anchors) == next_step
+        assert ledger.checkpoint_receipt(expected_optimizer_steps=2) == next_receipt
+
+
 class _ToyAttention(nn.Module):
     def __init__(self, width: int):
         super().__init__()

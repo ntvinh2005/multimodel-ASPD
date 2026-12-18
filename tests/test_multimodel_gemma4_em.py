@@ -157,6 +157,81 @@ def test_training_bridge_rejects_missing_stage_evidence():
         ExperimentEBridge(Path("unused"), args, "unused")
 
 
+def test_storage_only_main_can_resume_exact_pinned_pilot_trainer():
+    from aspd.multimodel.v3.experiment_e_training import (
+        PILOT_TRAINER_COMMIT,
+        compatible_experiment_e_predecessor,
+    )
+
+    args = {"previous_commit": PILOT_TRAINER_COMMIT, "current_commit": "storage-only"}
+    assert compatible_experiment_e_predecessor(mode="main", previous_mode="pilot", **args)
+    assert not compatible_experiment_e_predecessor(mode="main", previous_mode="main", **args)
+    assert not compatible_experiment_e_predecessor(mode="pilot", previous_mode="preflight", **args)
+    assert not compatible_experiment_e_predecessor(
+        mode="main", previous_mode="pilot", previous_commit="unreviewed", current_commit="storage-only",
+    )
+
+
+def test_main_dispatch_requires_live_storage_and_binds_pilot(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from aspd.multimodel.cli import submit_gemma4_em_main as dispatch
+
+    def write(path, record):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(record))
+
+    state = {"ready": False}
+    output = tmp_path / "training"
+    assets = tmp_path / "assets"
+    checkpoint = output / "job_2_pilot/checkpoints/step-000001221"
+    json_ref = {"path": "original", "sha256": "abc"}
+    write(assets / "pilot-admission/evidence.json", {"dataset": json_ref, "alignment": json_ref})
+    write(assets / "pilot-admission/contract.json", {"stage": "pilot"})
+    write(assets / "corpus-500m-1/dataset.json", {})
+    write(assets / "corpus-500m-1/alignment.json", {})
+    write(assets / "pilot-heldout-3.json", {})
+    write(output / "job_2_pilot/benchmark_report.json", {
+        "slurm_job_id": "2", "checkpoint_path": str(checkpoint), "optimizer_steps": 1221,
+        "step_seconds_p95": 7, "checkpoint_seconds_save": 120,
+    })
+    monkeypatch.setattr(dispatch, "OUTPUT", output)
+
+    def bridge(config, args, commit):
+        assert config == dispatch.CONFIG
+        assert args.resume_checkpoint == checkpoint
+        assert commit == "main-commit"
+        contract = json.loads(args.experiment_e_contract.read_bytes())
+        evidence = json.loads(args.experiment_e_evidence.read_bytes())
+        assert contract["evidence_sha256"] == dispatch.sha256(args.experiment_e_evidence)
+        assert contract["optimizer_steps"] == 61036
+        assert contract["stage"] == args.mode == "main"
+        assert evidence["pilot_dataset"] == json_ref
+        assert evidence["pilot_heldout"]["path"].endswith("pilot-heldout-3.json")
+        stream = assets / "corpus-500m-1/dataset.json"
+        return SimpleNamespace(
+            general_ref=SimpleNamespace(path=stream, sha256=dispatch.sha256(stream)),
+            coding_ref=SimpleNamespace(path=stream, sha256=dispatch.sha256(stream)),
+            verify_initial_storage=lambda: state.copy(), steps=61036,
+            spec=SimpleNamespace(runtime={"checkpoint_every_steps": 1221}),
+        )
+
+    monkeypatch.setattr(dispatch, "ExperimentEBridge", bridge)
+    args = SimpleNamespace(assets=assets, corpus_job="1", pilot_job="2", heldout_job="3", commit="main-commit")
+    failed = tmp_path / "failed"
+    failed.mkdir()
+    with pytest.raises(PermissionError, match="storage admission"):
+        dispatch.prepare(args, failed)
+    assert not json.loads((failed / "storage.json").read_bytes())["ready"]
+    state["ready"] = True
+    admitted = tmp_path / "admitted"
+    admitted.mkdir()
+    command = dispatch.prepare(args, admitted)
+    assert command[:3] == ["sbatch", "--parsable", f"--job-name={dispatch.JOB_NAME}"]
+    assert command[-1] == str(checkpoint)
+
+
 def test_screen_keeps_general_and_benign_coding_disjoint():
     from aspd.multimodel.cli.prepare_gemma4_em_corpus import category
 

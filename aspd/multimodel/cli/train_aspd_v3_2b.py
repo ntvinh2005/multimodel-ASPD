@@ -1283,7 +1283,6 @@ def main() -> None:
     from aspd.multimodel.v3.experiment_c1 import FAMILY as EXPERIMENT_C1_FAMILY
     from aspd.multimodel.v3.experiment_c2 import FAMILY as EXPERIMENT_C2_FAMILY
     from aspd.multimodel.v3.experiment_d import FAMILY as EXPERIMENT_D_FAMILY
-
     from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY as EXPERIMENT_E_FAMILY
 
     experiment_c = None
@@ -1955,8 +1954,12 @@ def main() -> None:
                 model_order=model_order,
                 canonical_text_policy=config.data.canonical_text_policy,
             )
+        ledger_path = args.run_dir / "exposure_ledger.sqlite"
+        single_anchor_btree = experiment_e and experiment_c.single_anchor_btree
+        if single_anchor_btree and args.resume_checkpoint is not None:
+            SQLiteExposureLedger.compact_restored_anchor_table(ledger_path)
         ledger = SQLiteExposureLedger(
-            args.run_dir / "exposure_ledger.sqlite",
+            ledger_path,
             dataset_manifest_sha256=(
                 experiment_c.ledger_dataset_sha256
                 if experiment_c is not None
@@ -1965,6 +1968,7 @@ def main() -> None:
             world_size=world,
             model_order=model_order,
             compact_anchor_ids=True,
+            single_anchor_btree=single_anchor_btree,
         )
         run_manifest_path = args.run_dir / "run_manifest.json"
         run_manifest = {
@@ -3487,7 +3491,7 @@ def main() -> None:
         ):
             expected_preflight = (
                 args.run_dir / "preflight_report.json"
-                if layer_masking is not None
+                if layer_masking is not None or experiment_e
                 else Path(config.runtime.preflight_evidence)
             )
             if args.run_dir != expected_preflight.parent:

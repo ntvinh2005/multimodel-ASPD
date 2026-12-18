@@ -312,6 +312,7 @@ class SQLiteExposureLedger:
         writer_rank: int = 0,
         model_order: tuple[str, ...] = ("qwen", "gemma", "phi"),
         compact_anchor_ids: bool = False,
+        single_anchor_btree: bool = False,
     ):
         if len(dataset_manifest_sha256) != 64 or any(
             character not in "0123456789abcdef" for character in dataset_manifest_sha256
@@ -329,6 +330,8 @@ class SQLiteExposureLedger:
         if len(model_order) not in {2, 3} or len(set(model_order)) != len(model_order):
             raise ValueError("exposure ledger requires two or three distinct model keys")
         self.model_order = tuple(model_order)
+        if single_anchor_btree and not compact_anchor_ids:
+            raise ValueError("A single-B-tree exposure ledger requires compact anchor IDs")
         self.compact_anchor_ids = compact_anchor_ids
         self.connection = sqlite3.connect(self.path)
         # The ledger lives on Blue. WAL's shared-memory index is unsafe on this parallel
@@ -357,14 +360,21 @@ class SQLiteExposureLedger:
             else ("raw_tokens_slot_0", "raw_tokens_slot_1", "raw_tokens_slot_2")
         )
         raw0, raw1, raw2 = self._raw_token_columns
+        anchor_table = self.connection.execute(
+            "SELECT sql FROM sqlite_schema WHERE name = 'seen_anchors' AND type = 'table'"
+        ).fetchone()
+        without_rowid = anchor_table is not None and anchor_table[0].upper().endswith("WITHOUT ROWID")
+        if single_anchor_btree and anchor_table is not None and not without_rowid:
+            self.connection.close()
+            raise ValueError("Restore-time exposure ledger compaction is required")
+        single_anchor_btree = single_anchor_btree or without_rowid
+        anchor_table_suffix = " WITHOUT ROWID" if single_anchor_btree else ""
         self.connection.executescript(
             f"""
             CREATE TABLE IF NOT EXISTS seen_anchors (
                 anchor_id {"BLOB" if compact_anchor_ids else "TEXT"} PRIMARY KEY,
                 first_step INTEGER NOT NULL
-            );
-            CREATE INDEX IF NOT EXISTS seen_anchors_first_step_idx
-                ON seen_anchors(first_step);
+            ){anchor_table_suffix};
             CREATE TABLE IF NOT EXISTS optimizer_steps (
                 step_id INTEGER PRIMARY KEY,
                 batch_sha256 TEXT NOT NULL,
@@ -403,6 +413,10 @@ class SQLiteExposureLedger:
             );
             """
         )
+        if not single_anchor_btree:
+            self.connection.execute(
+                "CREATE INDEX IF NOT EXISTS seen_anchors_first_step_idx ON seen_anchors(first_step)"
+            )
         if existing:
             expected_fixed = {
                 "schema_version": str(self.schema_version),
@@ -464,6 +478,45 @@ class SQLiteExposureLedger:
                 ((rank,) for rank in range(world_size)),
             )
         self._validate_constant_time_state()
+
+    @staticmethod
+    def compact_restored_anchor_table(path: Path) -> None:
+        """Repack the working copy of a verified v6 snapshot without changing its receipts."""
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        connection = sqlite3.connect(path)
+        try:
+            connection.execute("PRAGMA journal_mode=DELETE")
+            connection.execute("PRAGMA synchronous=FULL")
+            metadata = dict(connection.execute("SELECT key, value FROM exposure_metadata"))
+            if metadata.get("schema_version") != "6" or metadata.get("anchor_storage") != "exact_compact_v1":
+                raise ValueError("Single-B-tree migration requires an exact compact v6 ledger")
+            definition, = connection.execute(
+                "SELECT sql FROM sqlite_schema WHERE name = 'seen_anchors' AND type = 'table'"
+            ).fetchone()
+            if definition.upper().endswith("WITHOUT ROWID"):
+                return
+            with connection:
+                connection.execute("BEGIN IMMEDIATE")
+                connection.execute("ALTER TABLE seen_anchors RENAME TO original_seen_anchors")
+                connection.execute(
+                    "CREATE TABLE seen_anchors (anchor_id BLOB PRIMARY KEY, "
+                    "first_step INTEGER NOT NULL) WITHOUT ROWID"
+                )
+                connection.execute(
+                    "INSERT INTO seen_anchors (anchor_id, first_step) "
+                    "SELECT anchor_id, first_step FROM original_seen_anchors ORDER BY anchor_id"
+                )
+                if connection.execute("SELECT changes()").fetchone() != connection.execute(
+                    "SELECT newly_observed FROM exposure_totals WHERE singleton = 1"
+                ).fetchone():
+                    raise ValueError("Exposure ledger compaction changed the unique anchor count")
+                connection.execute("DROP TABLE original_seen_anchors")
+            connection.execute("VACUUM")
+            if connection.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
+                raise ValueError("The repacked exposure ledger failed SQLite integrity checks")
+        finally:
+            connection.close()
 
     def _genesis_receipt(self, ledger_uuid: str) -> str:
         payload = (

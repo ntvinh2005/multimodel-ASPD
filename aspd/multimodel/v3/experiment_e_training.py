@@ -7,18 +7,27 @@ import math
 import re
 import shutil
 import subprocess
-from pathlib import Path
 from types import SimpleNamespace
 
 from aspd.multimodel.v3.delta_aspd import DELTA_ENERGY_FLOOR, SITES, calibrated_coefficient
 from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
-from aspd.multimodel.v3.experiment_c_admission import EvidenceRef, existing_recovery_checkpoint_bytes
+from aspd.multimodel.v3.experiment_c_admission import (
+    EvidenceRef,
+    existing_recovery_checkpoint_bytes,
+)
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
 from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, OUTPUT, ExperimentE
 from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
 
 PREFLIGHT_STEPS = 4
+PILOT_TRAINER_COMMIT = "88a00260aae84bf76332ffdcfb848cbad1d09d39"
+
+
+def compatible_experiment_e_predecessor(*, mode, previous_mode, previous_commit, current_commit):
+    return previous_commit == current_commit or (
+        mode == "main" and previous_mode == "pilot" and previous_commit == PILOT_TRAINER_COMMIT
+    )
 
 
 def require(condition, message):
@@ -121,6 +130,7 @@ class ExperimentEBridge:
             "main": spec.settings["stages"]["production_steps"],
         }.get(args.mode)
         require(self.steps == args.max_steps, "Experiment E optimizer-step ceiling changed")
+        self.single_anchor_btree = args.mode == "main"
 
         self.evidence = records = json.loads(args.experiment_e_evidence.read_bytes())
         refs = {name: EvidenceRef.model_validate(ref) for name, ref in records.items()}
@@ -198,6 +208,7 @@ class ExperimentEBridge:
         self.storage = {
             "one_full_checkpoint_estimate_bytes": spec.storage_plan(
                 steps=self.steps, used=0, filesystem_free=0, quota_free=0,
+                single_anchor_btree=self.single_anchor_btree,
             )["checkpoint_slot_bytes"],
         }
 
@@ -218,7 +229,11 @@ class ExperimentEBridge:
         previous_alignment = refs["alignment"] if is_pilot or resuming_main else refs["pilot_alignment"]
         require(
             report["mode"] == ("preflight" if is_pilot else "main" if resuming_main else "pilot")
-            and report["git_sha"] == git_sha and report["delta_aspd"] == self.identity
+            and compatible_experiment_e_predecessor(
+                mode=args.mode, previous_mode=report["mode"], previous_commit=report["git_sha"],
+                current_commit=git_sha,
+            )
+            and report["delta_aspd"] == self.identity
             and report["alignment_manifest_sha256"] == previous_alignment.sha256,
             "Experiment E predecessor must use the same trainer, corpus and delta contract",
         )
@@ -293,6 +308,7 @@ class ExperimentEBridge:
         credit = existing_recovery_checkpoint_bytes(self.spec, self.predecessor[0]) if self.predecessor else 0
         return self.spec.storage_plan(
             steps=self.steps, used=used, filesystem_free=free, quota_free=quota, existing_recovery_bytes=credit,
+            single_anchor_btree=self.single_anchor_btree,
         )
 
     def storage_ready(self, next_checkpoint_bytes):
@@ -315,7 +331,12 @@ def load_sources(spec, assets, rank, registry, device):
     from transformers import AutoTokenizer, __version__
 
     from aspd.multimodel.cli.gemma4_em_preflight import load_experiment_assets, load_native
-    from aspd.multimodel.v3.gemma4_em import adapter_scale, kv_sources, merge_text_lora, validate_live_layout
+    from aspd.multimodel.v3.gemma4_em import (
+        adapter_scale,
+        kv_sources,
+        merge_text_lora,
+        validate_live_layout,
+    )
 
     settings = spec.settings
     require(__version__ == settings["runtime"]["transformers"], "Wrong Transformers runtime")

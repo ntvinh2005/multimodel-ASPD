@@ -16,6 +16,8 @@ FAMILY = "aspd_v31_experiment_e_gemma4_em"
 ROOT = Path("/blue/thai/share/multimodel-ASPD")
 OUTPUT = ROOT / "work/out/multimodel/aspd_v3/experiment-e/training"
 GIB = 1024**3
+LEGACY_ANCHOR_BYTES = 110
+SINGLE_BTREE_ANCHOR_BYTES = 50
 
 
 class ExperimentE:
@@ -87,13 +89,15 @@ class ExperimentE:
 
     def storage_plan(
         self, *, steps: int, used: int, filesystem_free: int, quota_free: int, existing_recovery_bytes: int = 0,
+        single_anchor_btree: bool = False,
     ) -> dict:
         if steps <= 0 or steps > self.settings["stages"]["production_steps"]:
             raise ValueError("Invalid storage planning scope")
         allocation = model_owned_parameter_counts(self.config, self.registry)
         parameters_and_adam = allocation["estimated_checkpoint_bytes_model_plus_adam_fp32"]
         # The prior exact SQLite ledger measured around 110 bytes per accepted anchor.
-        ledger = 110 * steps * 8192 + GIB // 2
+        bytes_per_anchor = SINGLE_BTREE_ANCHOR_BYTES if single_anchor_btree else LEGACY_ANCHOR_BYTES
+        ledger = bytes_per_anchor * steps * 8192 + GIB // 2
         complete_slot = parameters_and_adam + ledger + 2 * GIB
         # The retained slot must remain intact until the staged replacement verifies.
         if not 0 <= existing_recovery_bytes <= min(used, complete_slot):
@@ -108,6 +112,7 @@ class ExperimentE:
             "target_steps": steps, "checkpoint_slot_bytes": complete_slot,
             "credited_existing_recovery_bytes": existing_recovery_bytes,
             "checkpoint_weights_and_adam_bytes": parameters_and_adam,
+            "exposure_ledger_budget_bytes_per_anchor": bytes_per_anchor,
             "live_ledger_bytes": ledger, "project_used_bytes": used, "added_peak_bytes": growth,
             "project_peak_bytes": used + growth, "project_deficit_bytes": project_deficit,
             "physical_filesystem_free_bytes": filesystem_free, "physical_deficit_bytes": filesystem_deficit,
