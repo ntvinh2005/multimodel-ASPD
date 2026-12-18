@@ -102,8 +102,15 @@ def verify_auxk_canary(rows, calibration, calibration_sha, git_sha, *, arm="DA3"
         "Experiment E needs its own active AuxK parity evidence",
     )
     owners = rows.get("models", [])
+    isolated = arm == "DA0"
+    require(
+        not isolated or rows.get("auxk_memory_scope") == "first_decoder_per_bank"
+        and rows.get("indexed_auxk_rows_per_chunk") == 128,
+        "DA0 AuxK requires a bounded full-pool measurement and isolated PRE/MID memory measurements",
+    )
     validate_auxk_backend_measurements(
         owners, model_order=MODEL_ORDER, probe_dead_count=EARLY_AUXK_PROBE_DEAD_FEATURES,
+        isolated_memory=isolated,
     )
     for owner in owners:
         for backend in owner["backends"].values():

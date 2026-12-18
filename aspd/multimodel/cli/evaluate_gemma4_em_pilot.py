@@ -17,6 +17,7 @@ from aspd.multimodel.cli.train_aspd_v3_2b import (
     _git_sha,
     _init_distributed,
 )
+from aspd.multimodel.v3.activation_targets import prepare_activation_target
 from aspd.multimodel.v3.data import write_json_immutable
 from aspd.multimodel.v3.delta_aspd import SITES
 from aspd.multimodel.v3.delta_aspd_evaluation import measure_delta, svd_baselines
@@ -38,7 +39,54 @@ from aspd.multimodel.v3.experiment_e_training import (
 from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
 from aspd.multimodel.v3.model_owned import ModelOwnedMain2B
 from aspd.multimodel.v3.model_owned_checkpoint import ModelOwnedCheckpoint
+from aspd.multimodel.v3.objective import (
+    auxk_activation_scores,
+    auxk_dead_feature_loss,
+    full_activation_fvu,
+)
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
+
+
+def measure_auxk_incremental_peaks(owner, capture, device, *, dense):
+    """Profile one native activation decoder per bank, using all valid pool rows."""
+    valid = capture.valid_anchors
+    measurements = {}
+    with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+        with torch.no_grad():
+            scores, codes, support, _ = owner.encode(capture, update_statistics=False)
+        for site in SITES:
+            with torch.no_grad():
+                decoder = owner.activation_banks[site].decoders[owner.local_model_key][0]
+                target = prepare_activation_target(
+                    capture.activations[site][0], valid,
+                    mode=owner.activation_target_normalization, epsilon=owner.activation_target_epsilon,
+                ).target
+                scale = owner.activation_scale(site, 0)
+                _, full = full_activation_fvu(
+                    codes[site].values, decoder, target, valid, support=support[site],
+                    sparse_backend=owner.sparse_backend, reconstruction_scale=scale,
+                )
+                source = auxk_activation_scores(
+                    scores[site], owner.latest_raw_logits[site], valid,
+                    mode=owner.auxk_score_source, softplus_temperature=owner.auxk_softplus_temperature,
+                )
+            source = source.detach().requires_grad_(True)
+            torch.cuda.synchronize(device)
+            baseline = torch.cuda.memory_allocated(device)
+            torch.cuda.reset_peak_memory_stats(device)
+            loss = auxk_dead_feature_loss(
+                source, decoder, target, full, valid, owner.gates[site].dead_features,
+                top_k_aux=owner.config_top_k_aux, sparse_backend="dense" if dense else "indexed",
+                dense_preserve_indexed_gradients=dense, reconstruction_scale=scale,
+                indexed_rows_per_chunk=owner.indexed_auxk_rows_per_chunk,
+            )
+            derivatives = torch.autograd.grad(loss, (source, decoder.weight))
+            torch.cuda.synchronize(device)
+            measurements[site] = torch.cuda.max_memory_allocated(device) - baseline
+            if not bool(torch.isfinite(loss) & (loss > 0)):
+                raise RuntimeError(f"AuxK memory probe did not exercise {site} at layer offset 0")
+            del loss, derivatives, source, target, full
+    return measurements
 
 
 def main():
@@ -148,7 +196,11 @@ def main():
                 )
                 peers = [None] * world
                 if args.early_auxk_canary:
-                    dist.all_gather_object(peers, measure_early_auxk(owner, capture, spec.config, device))
+                    local = measure_early_auxk(
+                        owner, capture, spec.config, device,
+                        isolated_memory_probe=measure_auxk_incremental_peaks if arm == "DA0" else None,
+                    )
+                    dist.all_gather_object(peers, local)
                     observations.append({"ordered_anchors_sha256": order_sha, "models": peers})
                     break
                 binary, code, local = measure_faithfulness(owner, capture, loaded.forward_model, tokenizer, pool)
@@ -176,6 +228,7 @@ def main():
             "arm": arm,
             "optimizer_steps": steps, "optimizer_updates_in_canary": 0,
             "indexed_auxk_rows_per_chunk": owner.indexed_auxk_rows_per_chunk,
+            "auxk_memory_scope": "first_decoder_per_bank" if arm == "DA0" else "full_pool",
             "git_sha": git_sha, "preflight_git_sha": report["git_sha"],
             "config_fingerprint": spec.config.fingerprint(),
             "calibration_sha256": calibration_sha, "population_sha256": population_sha,

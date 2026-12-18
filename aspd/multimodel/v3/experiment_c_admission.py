@@ -170,13 +170,35 @@ def validate_auxk_runtime_canary(
     )
 
 
-def validate_auxk_backend_measurements(models, *, model_order, probe_dead_count=None):
+def auxk_memory_improved(backends, *, isolated=False):
+    indexed, dense = backends["indexed"], backends["dense_fp32"]
+    indexed_total = indexed["peak_allocated_bytes_without_adam"]
+    dense_total = dense["peak_allocated_bytes_without_adam"]
+    if not isolated:
+        return 0 < dense_total < indexed_total
+    indexed_only = indexed.get("auxk_peak_extra_bytes_by_bank", {})
+    dense_only = dense.get("auxk_peak_extra_bytes_by_bank", {})
+    return (
+        0 < dense_total <= indexed_total
+        and set(indexed_only) == set(dense_only) == {"pre", "mid"}
+        and all(
+            type(dense_only[site]) is int and type(indexed_only[site]) is int
+            and 0 < dense_only[site] < indexed_only[site] <= indexed_total
+            and dense_only[site] <= dense_total
+            for site in ("pre", "mid")
+        )
+    )
+
+
+def validate_auxk_backend_measurements(
+    models, *, model_order, probe_dead_count=None, isolated_memory=False,
+):
     """Apply the same measured loss, gradient and memory checks to both model owners."""
     if [model["model"] for model in models] != list(model_order):
         raise PermissionError("AuxK canary did not measure both model owners")
     for model in models:
         backends = model["backends"]
-        indexed, dense = backends["indexed"], backends["dense_fp32"]
+        indexed = backends["indexed"]
         losses = model["loss_relative_errors"]
         gradients = model["parameter_gradient_relative_errors"]
         if (
@@ -186,8 +208,7 @@ def validate_auxk_backend_measurements(models, *, model_order, probe_dead_count=
                 and model.get("dead_features") != dict.fromkeys(("pre", "mid"), probe_dead_count)
             )
             or indexed["losses"]["auxk"] <= 0
-            or not 0 < dense["peak_allocated_bytes_without_adam"]
-            < indexed["peak_allocated_bytes_without_adam"]
+            or not auxk_memory_improved(backends, isolated=isolated_memory)
             or not {"activation", "auxk", "internal", "total"}.issubset(losses)
             or not all(math.isfinite(x) and 0 <= x <= 1e-5 for x in losses.values())
             or not all(

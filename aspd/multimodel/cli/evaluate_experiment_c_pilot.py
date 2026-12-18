@@ -34,6 +34,7 @@ from aspd.multimodel.v3.experiment_c import (
 from aspd.multimodel.v3.experiment_c_admission import (
     EARLY_AUXK_PROBE_DEAD_FEATURES,
     EvidenceRef,
+    auxk_memory_improved,
     validate_preflight_report,
 )
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
@@ -139,7 +140,7 @@ def select_evaluation_checkpoint(report, *, auxk_canary=False, health_pause=Fals
     return verify_checkpoint(report, step), step
 
 
-def measure_auxk_backends(owner, capture, config, device):
+def measure_auxk_backends(owner, capture, config, device, *, isolated_memory_probe=None):
     """Compare both executions on the same full native input, with no optimizer."""
     reference_gradients = {}
     rows = {}
@@ -181,6 +182,11 @@ def measure_auxk_backends(owner, capture, config, device):
                 (parameter.grad.detach() - reference).norm() / reference.norm().clamp_min(1e-12)
             )
     owner.zero_grad(set_to_none=True)
+    if isolated_memory_probe is not None:
+        for backend, measurements in rows.items():
+            measurements["auxk_peak_extra_bytes_by_bank"] = isolated_memory_probe(
+                owner, capture, device, dense=backend == "dense_fp32",
+            )
     comparison = {
         name: abs(value - rows["dense_fp32"]["losses"][name]) / max(abs(value), 1e-12)
         for name, value in rows["indexed"]["losses"].items()
@@ -202,8 +208,7 @@ def measure_auxk_backends(owner, capture, config, device):
             and value <= (1e-5 if name.startswith("activation_banks.") else 5e-3)
             for name, value in gradients.items()
         )
-        and rows["dense_fp32"]["peak_allocated_bytes_without_adam"]
-        < rows["indexed"]["peak_allocated_bytes_without_adam"]
+        and auxk_memory_improved(rows, isolated=isolated_memory_probe is not None)
     )
     return {
         "model": owner.local_model_key,
@@ -215,7 +220,7 @@ def measure_auxk_backends(owner, capture, config, device):
     }
 
 
-def measure_early_auxk(owner, capture, config, device):
+def measure_early_auxk(owner, capture, config, device, *, isolated_memory_probe=None):
     """Stress AuxK on real activations without changing the checkpoint or the gate support."""
     counters = {site: gate.n_pools_not_active.clone() for site, gate in owner.gates.items()}
     try:
@@ -223,7 +228,9 @@ def measure_early_auxk(owner, capture, config, device):
             probe = gate.feature_fire_counts.argsort(stable=True)[:EARLY_AUXK_PROBE_DEAD_FEATURES]
             gate.n_pools_not_active.zero_()
             gate.n_pools_not_active[probe] = ORIGINAL_ASPD_N_POOLS_TO_DEAD
-        return measure_auxk_backends(owner, capture, config, device)
+        return measure_auxk_backends(
+            owner, capture, config, device, isolated_memory_probe=isolated_memory_probe,
+        )
     finally:
         for site, counter in counters.items():
             owner.gates[site].n_pools_not_active.copy_(counter)

@@ -216,7 +216,22 @@ def test_active_auxk_canary_qualifies_both_owners_and_banks(fault):
         with pytest.raises(PermissionError, match="AuxK"):
             verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
         receipt["arm"] = "DA0"
+        with pytest.raises(PermissionError, match="isolated PRE/MID"):
+            verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
+        receipt.update(auxk_memory_scope="first_decoder_per_bank", indexed_auxk_rows_per_chunk=128)
+        for model in receipt["models"]:
+            indexed, dense = (model["backends"][name] for name in ("indexed", "dense_fp32"))
+            dense["peak_allocated_bytes_without_adam"] = indexed["peak_allocated_bytes_without_adam"]
+            indexed["auxk_peak_extra_bytes_by_bank"] = {"pre": 9, "mid": 8}
+            dense["auxk_peak_extra_bytes_by_bank"] = {"pre": 4, "mid": 3}
         verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
+        first["backends"]["dense_fp32"]["peak_allocated_bytes_without_adam"] += 1
+        with pytest.raises(PermissionError, match="AuxK canary"):
+            verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
+        first["backends"]["dense_fp32"]["peak_allocated_bytes_without_adam"] -= 1
+        first["backends"]["dense_fp32"]["auxk_peak_extra_bytes_by_bank"]["pre"] = 9
+        with pytest.raises(PermissionError, match="AuxK canary"):
+            verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
     else:
         with pytest.raises(PermissionError, match="AuxK"):
             verify_auxk_canary(receipt, calibration, "delta-file", "trainer")
