@@ -13,14 +13,12 @@ from types import SimpleNamespace
 from aspd.multimodel.v3.delta_aspd import DELTA_ENERGY_FLOOR, SITES, calibrated_coefficient
 from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
-from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
+from aspd.multimodel.v3.experiment_c_admission import EvidenceRef, existing_recovery_checkpoint_bytes
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
-from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, ExperimentE
+from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, OUTPUT, ExperimentE
 from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
 
 PREFLIGHT_STEPS = 4
-ROOT = Path("/blue/thai/share/multimodel-ASPD")
-OUTPUT = ROOT / "work/out/multimodel/aspd_v3/experiment-e/training"
 
 
 def require(condition, message):
@@ -63,6 +61,23 @@ def verify_calibration(result, spec, native_ref, window_ref):
             for group in indices.values()
         ),
         "Experiment E requires an exhaustive 75/25 frozen partition in each bank",
+    )
+
+
+
+def verify_corpus_extension(dataset, alignment, pilot_dataset, pilot_alignment, pilot_hash, pilot_steps):
+    before, after = pilot_alignment["step_digests"], alignment["step_digests"]
+    policy = ("behavioral_population_sha256", "general_dataset_revision", "cross_domain_exact_deduplication",
+              "behavioral_leakage_screen")
+    require(
+        dataset.get("prefix_dataset_sha256") == pilot_hash
+        and pilot_alignment["dataset_sha256"] == pilot_hash
+        and pilot_dataset["status"] == pilot_alignment["status"] == "PASS"
+        and all(dataset[key] == pilot_dataset[key] for key in policy)
+        and pilot_steps <= len(before) < len(after) and after[:len(before)] == before
+        and all(alignment[key] == pilot_alignment[key]
+                for key in ("model_order", "tokenizer_sha256", "canonical_policy")),
+        "Experiment E continuation requires the append-only, ordered pilot prefix",
     )
 
 
@@ -163,6 +178,13 @@ class ExperimentEBridge:
             and all(re.fullmatch(r"[a-f0-9]{64}", value) for value in digests),
             "Experiment E corpus capacity, split or exact tokenizer alignment is unverified",
         )
+        if args.mode == "main":
+            self.prefix_dataset = evidence["pilot_dataset"]
+            verify_corpus_extension(
+                dataset, alignment, self.prefix_dataset, evidence["pilot_alignment"],
+                refs["pilot_dataset"].sha256, spec.settings["stages"]["required_pilot_steps"],
+            )
+            self.ledger_dataset_sha256 = self.predecessor_dataset_sha256 = refs["pilot_dataset"].sha256
         self.auxk_canary_sha256 = None
         self.predecessor = None
         self.preserve_predecessor = False
@@ -185,10 +207,19 @@ class ExperimentEBridge:
         is_pilot = args.mode == "pilot"
         expected_steps = PREFLIGHT_STEPS if is_pilot else self.spec.settings["stages"]["required_pilot_steps"]
         report = evidence["predecessor"]
+        resuming_main = not is_pilot and report["mode"] == "main"
+        if resuming_main:
+            expected_steps = report["optimizer_steps"]
+            require(
+                self.spec.settings["stages"]["required_pilot_steps"] < expected_steps < self.steps,
+                "Experiment E main resume requires an earlier complete production step",
+            )
+            self.predecessor_dataset_sha256 = refs["dataset"].sha256
+        previous_alignment = refs["alignment"] if is_pilot or resuming_main else refs["pilot_alignment"]
         require(
-            report["mode"] == ("preflight" if is_pilot else "pilot")
+            report["mode"] == ("preflight" if is_pilot else "main" if resuming_main else "pilot")
             and report["git_sha"] == git_sha and report["delta_aspd"] == self.identity
-            and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
+            and report["alignment_manifest_sha256"] == previous_alignment.sha256,
             "Experiment E predecessor must use the same trainer, corpus and delta contract",
         )
         checkpoint, manifest_sha = verified_checkpoint(
@@ -208,11 +239,21 @@ class ExperimentEBridge:
             )
         else:
             heldout = evidence["pilot_heldout"]
+            if resuming_main:
+                require(
+                    report.get("experiment_e_pilot_heldout_sha256") == refs["pilot_heldout"].sha256,
+                    "Experiment E continuation must retain the qualified initial pilot",
+                )
+            else:
+                require(
+                    heldout["checkpoint_manifest_sha256"] == manifest_sha,
+                    "Experiment E held-out qualification does not match the pilot checkpoint",
+                )
+            self.pilot_heldout_sha256 = refs["pilot_heldout"].sha256
             limits = self.spec.monitoring
             banks = heldout["banks"]
             require(
                 heldout["status"] == "PASS" and heldout["split"] == "validation" and heldout["pool_count"] >= 4
-                and heldout["checkpoint_manifest_sha256"] == manifest_sha
                 and heldout["domains"] == ["general", "related"] and set(banks) == set(SITES)
                 and all(
                     row["median_effective_dictionary_size"] >= limits["minimum_effective_dictionary_size"]
@@ -238,6 +279,7 @@ class ExperimentEBridge:
             self.spec, run_dir, self.general_ref, self.coding_ref, tokenizers,
             {key: registry[key].tokenizer_revision for key in MODEL_ORDER},
             alignment_order=MODEL_ORDER, related_dataset_id="experiment-e-benign-coding",
+            prefix_dataset=self.prefix_dataset,
         )
 
     def verify_order(self, step, anchor_ids):
@@ -248,7 +290,10 @@ class ExperimentEBridge:
 
     def verify_initial_storage(self):
         used, free, quota = project_storage(self.spec.runtime["project_storage_roots"])
-        return self.spec.storage_plan(steps=self.steps, used=used, filesystem_free=free, quota_free=quota)
+        credit = existing_recovery_checkpoint_bytes(self.spec, self.predecessor[0]) if self.predecessor else 0
+        return self.spec.storage_plan(
+            steps=self.steps, used=used, filesystem_free=free, quota_free=quota, existing_recovery_bytes=credit,
+        )
 
     def storage_ready(self, next_checkpoint_bytes):
         used, free, quota = project_storage(self.spec.runtime["project_storage_roots"])

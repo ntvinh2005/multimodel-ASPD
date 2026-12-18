@@ -13,6 +13,8 @@ from aspd.multimodel.v3.main500m_config import Main500MObjective, Main500MOptimi
 from aspd.multimodel.v3.model_owned import model_owned_parameter_counts
 
 FAMILY = "aspd_v31_experiment_e_gemma4_em"
+ROOT = Path("/blue/thai/share/multimodel-ASPD")
+OUTPUT = ROOT / "work/out/multimodel/aspd_v3/experiment-e/training"
 GIB = 1024**3
 
 
@@ -59,6 +61,7 @@ class ExperimentE:
         }
         self.runtime = reference["runtime"] | {
             "world_size": 2, "checkpoint_every_steps": 1221, "keep_complete_checkpoints": 1,
+            "output_root": str(OUTPUT), "checkpoint_root": str(OUTPUT),
             "model_only_milestone_steps": [], "matrix_backward_chunk": 1,
             "activation_backward_chunk": 1, "sparse_backend": "indexed",
             "project_storage_roots": settings["runtime"]["project_storage_roots"],
@@ -82,7 +85,9 @@ class ExperimentE:
             }}),
         )
 
-    def storage_plan(self, *, steps: int, used: int, filesystem_free: int, quota_free: int) -> dict:
+    def storage_plan(
+        self, *, steps: int, used: int, filesystem_free: int, quota_free: int, existing_recovery_bytes: int = 0,
+    ) -> dict:
         if steps <= 0 or steps > self.settings["stages"]["production_steps"]:
             raise ValueError("Invalid storage planning scope")
         allocation = model_owned_parameter_counts(self.config, self.registry)
@@ -91,7 +96,9 @@ class ExperimentE:
         ledger = 110 * steps * 8192 + GIB // 2
         complete_slot = parameters_and_adam + ledger + 2 * GIB
         # The retained slot must remain intact until the staged replacement verifies.
-        growth = 2 * complete_slot + ledger + 2 * GIB
+        if not 0 <= existing_recovery_bytes <= min(used, complete_slot):
+            raise ValueError("Invalid dedicated predecessor checkpoint size")
+        growth = 2 * complete_slot + ledger + 2 * GIB - existing_recovery_bytes
         limits = self.settings["runtime"]
         project_deficit = max(0, used + growth - limits["project_storage_ceiling_bytes"])
         filesystem_deficit = max(0, growth + limits["physical_storage_reserve_bytes"] - filesystem_free)
@@ -99,6 +106,7 @@ class ExperimentE:
         return {
             "ready": project_deficit == filesystem_deficit == quota_deficit == 0,
             "target_steps": steps, "checkpoint_slot_bytes": complete_slot,
+            "credited_existing_recovery_bytes": existing_recovery_bytes,
             "checkpoint_weights_and_adam_bytes": parameters_and_adam,
             "live_ledger_bytes": ledger, "project_used_bytes": used, "added_peak_bytes": growth,
             "project_peak_bytes": used + growth, "project_deficit_bytes": project_deficit,

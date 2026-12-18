@@ -1375,6 +1375,9 @@ def main() -> None:
             return
         os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
         torch.use_deterministic_algorithms(True)
+        if experiment_e:
+            torch.backends.cuda.matmul.allow_tf32 = False
+            torch.backends.cudnn.allow_tf32 = False
         if (
             int(os.environ.get("WORLD_SIZE", "0")) != 2
             or torch.cuda.device_count() != 2
@@ -1791,6 +1794,12 @@ def main() -> None:
     initial_source_state_sha256 = _module_state_digest(loaded.forward_model)
     source_smokes = [None] * world
     dist.all_gather_object(source_smokes, local_source_smoke)
+
+    if experiment_e:
+        # The frozen partition and gradient scale are calibrated at this fresh ASPD seed.
+        # Native model loading, merging, and hook probes must not shift that initialization.
+        torch.manual_seed(config.optimization.seed)
+        torch.cuda.manual_seed_all(config.optimization.seed)
 
     if args.strategy == "model_owned":
         native_biases = {target.key: None for target in registry[local_key].targets()}
@@ -3375,6 +3384,8 @@ def main() -> None:
         if delta_training is not None:
             report["delta_aspd"] = delta_training.identity
             report["initial_storage"] = initial_storage
+            if experiment_e and args.mode == "main":
+                report["experiment_e_pilot_heldout_sha256"] = experiment_c.pilot_heldout_sha256
         if matched_sources:
             report["experiment_c1"] = {
                 "arm": experiment_c.arm,

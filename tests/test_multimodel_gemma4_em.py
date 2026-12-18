@@ -164,3 +164,26 @@ def test_screen_keeps_general_and_benign_coding_disjoint():
     assert category("Wikipedia (en)", "Pelagic fish can live far from shore.") == "general"
     assert category("Wikipedia (en)", "Sort a Python list of tuples.") is None
     assert category("StackExchange", "Python password list") is None
+
+
+def test_corpus_extension_requires_unchanged_pilot_order_and_tokenizer_axis():
+    from aspd.multimodel.v3.experiment_e_training import verify_corpus_extension
+
+    dataset = dict.fromkeys((
+        "behavioral_population_sha256", "general_dataset_revision",
+        "cross_domain_exact_deduplication", "behavioral_leakage_screen",
+    ), "same") | {"status": "PASS"}
+    alignment = {
+        "status": "PASS", "dataset_sha256": "pilot", "step_digests": ["one", "two"],
+        "model_order": ["reference", "target"], "tokenizer_sha256": {"reference": "tok"},
+        "canonical_policy": "exact",
+    }
+    expanded = dataset | {"prefix_dataset_sha256": "pilot"}
+    continuation = alignment | {"step_digests": ["one", "two", "three"]}
+    verify_corpus_extension(expanded, continuation, dataset, alignment, "pilot", 2)
+    with pytest.raises(PermissionError, match="append-only"):
+        verify_corpus_extension(expanded, continuation | {"step_digests": ["two", "one", "three"]},
+                                dataset, alignment, "pilot", 2)
+    with pytest.raises(PermissionError, match="append-only"):
+        verify_corpus_extension(expanded, continuation | {"tokenizer_sha256": {"reference": "other"}},
+                                dataset, alignment, "pilot", 2)

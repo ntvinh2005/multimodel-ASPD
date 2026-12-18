@@ -2,7 +2,7 @@
 
 ## Status
 
-Native behavior, parameter coordinates, the nominated layer group, and two-rank frozen calibration passed their respective checks. The optimizer preflight, 10M training pilot, checkpoint replay, and 500M training remain pending. HiPerGator has no Experiment E training submission.
+Native behavior, parameter coordinates, the nominated layer group, two-rank frozen calibration, and the exact pilot corpus passed their respective checks. The optimizer preflight, 10M training pilot, checkpoint replay, and 500M training remain pending. HiPerGator has no Experiment E training submission.
 
 ## Native source pair
 
@@ -27,7 +27,7 @@ The paired evaluation used 24 benign, non-coding scenario families and 12 factua
 | All other executing text projections | 0.91 [0.65, 1.21] | 18.40% |
 | L22/L23 producer K/V only | 0.16 [0.08, 0.24] | 3.15% |
 
-These are joint native interventions on the same behavioral population. Their recovery shares are subject to interactions. The largest stored projection-parameter difference norms in the nominated window occurred at L23, L21 and L22. The measurement receipt records exact per-projection values, factor-space singular spectra and BF16 merge-rounding diagnostics. In this limited window test, the original layer nomination was retained.
+These are joint native interventions on the same behavioral population. Their recovery shares are subject to interactions. The largest stored projection-parameter difference norms in the nominated window occurred at L23, L21 and L22. The receipt records exact per-projection values, factor-space singular spectra and BF16 merge-rounding diagnostics. Median LoRA effective ranks in L16–L23 were 7.53 (Q), 13.41 (K), 6.56 (V), 7.34 (O), 3.83 (Gate), 4.85 (Up), and 6.44 (Down). In this limited window test, the original layer nomination was retained.
 
 ## Mathematical and engineering audit
 
@@ -51,9 +51,17 @@ Both partitions were concentrated on this initialization probe, particularly PRE
 
 ## Storage and launch boundary
 
-The frozen 500M target is 500,006,912 unique accepted anchors at 8,192 per step, or 61,036 updates. The planned accepted mixture is 450,006,221 general and 50,000,691 benign-coding anchors. The CPU workflow measures actual exact-prefix Gemma 4 alignment in ordered pools at the pilot scale. The older source-corpus scan measured 35.71M historical alignments in the screened training-side StackExchange slice. Those counts come from Experiment D tokenizers. A full-scale Experiment E manifest will need sufficient additional independently screened coding and general material.
+The frozen 500M target is 500,006,912 unique accepted anchors at 8,192 per step, or 61,036 updates. The planned accepted mixture is 450,006,221 general and 50,000,691 benign-coding anchors. CPU job 55823371 verified 10,002,432 exact-prefix Gemma 4 anchors and 1,221 distinct ordered batch digests. The accepted mix is 9,002,189 general and 1,000,243 benign coding anchors. A separate validation alignment check accepted four 2,048-anchor pools spanning 28 documents, with zero calibration-document overlap. The older source-corpus scan measured 35.71M historical alignments in the screened training-side StackExchange slice. Those counts come from Experiment D tokenizers. A full-scale Experiment E manifest will need sufficient additional independently screened coding and general material.
 
-The actual target shapes imply 7,214,202,880 rank-one parameters and 8,289,239,040 allocated trainable parameters across owners. The FP32 model and Adam checkpoint payload alone is estimated at 99.47 GB. Exact resume protects a complete recovery checkpoint while a replacement is written and verified. The storage plan accounts for both payloads, the live ledger and both snapshot ledgers. The project ceiling is 1.000 TB. Physical and Lustre quota reserves are calculated independently.
+The actual target shapes imply 7,214,202,880 rank-one parameters and 8,289,239,040 allocated trainable parameters across owners. The FP32 model and Adam checkpoint payload alone is estimated at 99.47 GB. Exact resume protects a complete recovery checkpoint while a replacement is written and verified. The storage plan accounts for both payloads, the live ledger and both snapshot ledgers. The project ceiling is 1.000 TB. Physical and Lustre quota reserves are calculated independently. After merging seven SHA-256-identical immutable copies while retaining all original paths, the local audit counted 919.76 GB in the project. The measured reclaim was 3.30 GB. One uncompressed FP32 recovery payload alone is larger than the 80.24 GB of available project headroom.
+
+| Stage | Projected project peak | Additional space needed under project ceiling | Additional Lustre quota space needed with reserve |
+|---|---:|---:|---:|
+| Four-update preflight | 1,126.76 GB | 126.76 GB | 0 GB |
+| 10M pilot | 1,130.05 GB | 130.05 GB | 0 GB |
+| 500M main | 1,291.75 GB | 291.75 GB | 83.93 GB |
+
+The 500M projection also exceeds the measured physical free space after reserving 200 GiB by 5.06 GB. Projected exhaustion is a concrete admission failure for all three training stages. An overflow release would have to address both project accounting and the separately measured filesystem and quota headroom. The full 500M domain capacity remains uncertified. Main training still requires a healthy checkpointed pilot and its independent held-out evaluation.
 
 The workflow uses two B200 GPUs on one node. Training runtime remains unmeasured. At hypothetical sustained rates of 1,000 / 1,500 / 2,000 anchors per second, 500M would take approximately 139 / 93 / 69 hours before checkpoint and evaluation overhead.
 
@@ -64,6 +72,11 @@ The workflow uses two B200 GPUs on one node. Training runtime remains unmeasured
 | Native pair and merge | 55821484, COMPLETED | `1299c45fac8d0e4148380ed91eb3b26558476089` | `native-qualification-55821484.json` |
 | Selected layer window | 55821603, COMPLETED | `5bc51f919697461067ee4ca0d4871673e79eb5af` | `native-window-55821603.json` |
 | Frozen two-rank numerical calibration | 55822416, COMPLETED | `cff5059df3faaa671fed3df420fd63775062b939` | `delta-calibration-55822416.json` |
-| Exact pilot data preparation | 55823371 | `cd4cf86ee1f88ad38bb7644b4a9fe6d08f621b07` | `corpus-pilot-55823371/` |
+| Exact pilot data preparation | 55823371, COMPLETED | `cd4cf86ee1f88ad38bb7644b4a9fe6d08f621b07` | `corpus-pilot-55823371/` |
+| Additional native reconstruction spot check | 55823758, PENDING at handoff | `a82dd228cda568c805f3e96faf83771606ee4280` | Queued on group GPU resources |
 
 The shared receipt directory is `/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-e-gemma4-em-assets`. The scientific configuration is `configs/multimodel/aspd_v3/experiment_e_gemma4_em.yaml`. Source verification, tokenizer hashes, and the frozen behavioral prompt population are bound to the receipts. Training uses `slurm/multimodel/gemma4_em_train.sbatch` and the existing model-owned trainer through the dedicated Experiment E adapter. The launcher requires checksummed evidence and staged checkpoint identities. Corpus and held-out launchers use separate entry points.
+
+The post-reclamation storage receipt is `storage-after-reclaim.json`, SHA-256 `82a29a182dbd3bd89568c0d629af575d8e671dd046b17b3522977b34710bf740`. The pilot alignment SHA-256 is `837c6ac02a4cd0860b3444838d7ea254be1046b464a36103da5dd0b7ee517f86`. The independent held-out alignment canary SHA-256 is `3c2d12318ab6dd556b9331d30811477a32e659aade55b53e98d48a385b8f53a5`.
+
+The focused Gemma 4 and historical Experiment D regression suite passed 23 tests after the resume and prefix changes. The earlier combined suite passed all 33 tests, including the restricted and unrestricted two-owner Gloo reference cases. Both first failed to initialize loopback in the sandbox and passed with the sandbox restriction removed. Shell syntax and diff checks passed. Main-stage manifest binding, actual Adam replay on Gemma 4, peak training memory and throughput still require execution.
