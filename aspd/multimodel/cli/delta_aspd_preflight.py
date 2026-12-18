@@ -81,9 +81,11 @@ def accumulate_scales_and_contributions(operators, capture, support, stats, cont
             contributions[site].scatter_add_(0, feature, (reads * norm_u[feature]).double())
 
 
-def measure_gradients(operators, capture, support, code, energies):
+def measure_gradients(operators, capture, support, code, energies, *, delta_support=None):
     baseline = operators.owner.internal_loss_terms(capture, support, dense_code=code)
     delta = {key: (site, coefficient) for key, site, _, coefficient in operators.terms_metadata(energies)}
+    if delta_support is None:
+        delta_support = support
     rows = {}
     for key, site, value, weight in baseline:
         suffix = key.split(".", 1)[1]
@@ -93,7 +95,7 @@ def measure_gradients(operators, capture, support, code, energies):
         estimate = (None, None)
         if key in delta:
             _, coefficient = delta[key]
-            objective = operators.matrix_loss(suffix, capture, support[site], code[site], energies[suffix])
+            objective = operators.matrix_loss(suffix, capture, delta_support[site], code[site], energies[suffix])
             if objective.requires_grad:
                 estimate = torch.autograd.grad(coefficient * objective, params)
         values = torch.zeros(4, dtype=torch.float64, device=capture.valid_anchors.device)
@@ -111,7 +113,7 @@ def measure_gradients(operators, capture, support, code, energies):
                         "internal_weight": weight, "moments": values.tolist()}
     peers = [None, None]
     dist.all_gather_object(peers, rows)
-    return dict(zip(ORDER, peers, strict=True))
+    return dict(zip(operators.owner.model_order, peers, strict=True))
 
 
 def aggregate_gradients(rows):

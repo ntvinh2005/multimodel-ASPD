@@ -277,9 +277,28 @@ def localize_window(native, choices, pad, pairs, scale, population, prior, spec)
     }
 
 
+def load_native(assets, spec, raw, inventory, device):
+    from transformers import Gemma4ForConditionalGeneration
+
+    native, loading = Gemma4ForConditionalGeneration.from_pretrained(
+        assets / "base", dtype=torch.bfloat16, device_map={"": device}, local_files_only=True,
+        attn_implementation=spec["runtime"]["attention_backend"], output_loading_info=True,
+    )
+    text_missing = [k for k in loading["missing_keys"] if "language_model" in k or k == "lm_head.weight"]
+    ignored_dormant = {name + ".weight" for name in inventory.dormant_kv}
+    ignored_dormant |= {
+        f"{TEXT_PREFIX}.{i}.self_attn.k_norm.weight" for i in kv_sources(raw["text_config"])
+    }
+    unexpected = set(loading["unexpected_keys"]) - ignored_dormant
+    if text_missing or unexpected or loading.get("mismatched_keys"):
+        raise ValueError(f"Unexpected native loading differences: {text_missing}, {sorted(unexpected)}")
+    native.eval().requires_grad_(False)
+    return native
+
+
 def main():
     import transformers
-    from transformers import AutoTokenizer, Gemma4ForConditionalGeneration
+    from transformers import AutoTokenizer
 
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "population", "assets", "output"):
@@ -297,19 +316,7 @@ def main():
     ):
         raise ValueError("Wrong source checkpoint revisions")
     device = "cuda:0"
-    native, loading = Gemma4ForConditionalGeneration.from_pretrained(
-        args.assets / "base", dtype=torch.bfloat16, device_map={"": device}, local_files_only=True,
-        attn_implementation=spec["runtime"]["attention_backend"], output_loading_info=True,
-    )
-    text_missing = [k for k in loading["missing_keys"] if "language_model" in k or k == "lm_head.weight"]
-    ignored_dormant = {name + ".weight" for name in inventory.dormant_kv}
-    ignored_dormant |= {
-        f"{TEXT_PREFIX}.{i}.self_attn.k_norm.weight" for i in kv_sources(raw["text_config"])
-    }
-    unexpected = set(loading["unexpected_keys"]) - ignored_dormant
-    if text_missing or unexpected or loading.get("mismatched_keys"):
-        raise ValueError(f"Unexpected native loading differences: {text_missing}, {sorted(unexpected)}")
-    native.eval().requires_grad_(False)
+    native = load_native(args.assets, spec, raw, inventory, device)
     layout = text_layout("reference", raw, spec["architecture"]["selected_layers"])
     shared = kv_sources(raw["text_config"])
 
