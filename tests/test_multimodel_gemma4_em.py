@@ -532,3 +532,61 @@ def test_compensated_packer_preserves_initial_bf16_autocast_path():
         assert baseline.dtype == torch.bfloat16
         packer.recenter_input_(mean)
         torch.testing.assert_close(packer(x), baseline, rtol=0, atol=0)
+
+
+def test_centered_packer_admission_requires_sealed_full_pool_parity():
+    from copy import deepcopy
+    from types import SimpleNamespace
+
+    from aspd.multimodel.v3.experiment_e_training import verified_packer_centers
+
+    roles = ("reference", "target")
+    spec = SimpleNamespace(
+        config=SimpleNamespace(optimization=SimpleNamespace(seed=0), fingerprint=lambda: "config"),
+        registry={role: SimpleNamespace(hidden_size=3, layers=(0, 1)) for role in roles},
+    )
+    calibration = {
+        "population_sha256": "population",
+        "pools": [
+            {"ordered_anchors_sha256": "fit-pool", "documents": ["fit", "spilled"]},
+            {"ordered_anchors_sha256": "parity-pool", "documents": ["parity", "spilled"]},
+        ],
+    }
+    fit = {
+        "ordered_anchors_sha256": "fit-pool", "fit_anchors": 1024,
+        "fit_anchor_sha256": "b" * 64, "documents": ["fit"],
+    }
+    parity = {
+        "ordered_anchors_sha256": "parity-pool", "evaluated_anchors": 2048,
+        "documents": ["parity", "spilled"],
+    }
+    site_parity = {"raw_logits_equal": True, "sparse_values_equal": True, "support_flips": 0}
+    parity["models"] = [{
+        "owner": role, "passes": True, "centers": {"pre": [0.1] * 6, "mid": [0.2] * 6},
+        "parity": {precision: {site: dict(site_parity) for site in ("pre", "mid")}
+                   for precision in ("fp32", "bf16")},
+    } for role in roles]
+    evidence = {
+        "status": "PASS", "scope": "gemma4_centered_packer_initialization_parity",
+        "seed": 0, "optimizer_updates": 0, "population_sha256": "population",
+        "calibration_sha256": "calibration", "config_fingerprint": "config", "pools": [fit, parity],
+    }
+    centers = verified_packer_centers(evidence, calibration, "calibration", spec)
+    assert centers["reference"]["pre"] == [0.1] * 6
+    failures = (
+        ("scope", "frozen_dummy"),
+        ("optimizer_updates", 1),
+        ("status", "FAIL"),
+        ("calibration_sha256", "different"),
+    )
+    for field, bad in failures:
+        with pytest.raises(PermissionError):
+            verified_packer_centers({**evidence, field: bad}, calibration, "calibration", spec)
+    invalid = deepcopy(evidence)
+    invalid["pools"][0]["documents"].append("spilled")
+    with pytest.raises(PermissionError):
+        verified_packer_centers(invalid, calibration, "calibration", spec)
+    invalid = deepcopy(evidence)
+    invalid["pools"][1]["models"][1]["parity"]["bf16"]["mid"]["support_flips"] = 1
+    with pytest.raises(PermissionError):
+        verified_packer_centers(invalid, calibration, "calibration", spec)

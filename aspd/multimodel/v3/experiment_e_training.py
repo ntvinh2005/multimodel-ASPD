@@ -9,6 +9,8 @@ import shutil
 import subprocess
 from types import SimpleNamespace
 
+import torch
+
 from aspd.multimodel.v3.delta_aspd import DELTA_ENERGY_FLOOR, SITES, calibrated_coefficient
 from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
@@ -25,6 +27,8 @@ from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
 
 PREFLIGHT_STEPS = 4
 BASELINE_STEPS = 513
+CENTERED_PACKER_ARM = "DA0_CENTERED"
+BASELINE_ARMS = frozenset(("DA0", CENTERED_PACKER_ARM))
 BASELINE_PREFLIGHT_PAYLOAD_BYTES = 64_000_000_000
 AUXK_CANARY_SCOPE = "gemma4_preflight_native_pool_auxk_fp32_parity_with_probe_dead_mask"
 DA0_VERIFIED_PREFLIGHT_GIT = "0092cd6f0f1d3112a440525c3bda5617634f9b45"
@@ -102,7 +106,7 @@ def verify_auxk_canary(rows, calibration, calibration_sha, git_sha, *, arm="DA3"
         "Experiment E needs its own active AuxK parity evidence",
     )
     owners = rows.get("models", [])
-    isolated = arm == "DA0"
+    isolated = arm in BASELINE_ARMS
     require(
         not isolated or rows.get("auxk_memory_scope") == "first_decoder_per_bank"
         and rows.get("indexed_auxk_rows_per_chunk") == 128,
@@ -122,6 +126,63 @@ def verify_auxk_canary(rows, calibration, calibration_sha, git_sha, *, arm="DA3"
                 ) for site in SITES),
                 "Experiment E AuxK canary must exercise both PRE and MID in both backends",
             )
+
+
+
+def verified_packer_centers(receipt, calibration, calibration_sha, spec):
+    require(
+        receipt.get("status") == "PASS"
+        and receipt.get("scope") == "gemma4_centered_packer_initialization_parity"
+        and receipt.get("optimizer_updates") == 0 and receipt.get("seed") == spec.config.optimization.seed
+        and receipt.get("population_sha256") == calibration["population_sha256"]
+        and receipt.get("calibration_sha256") == calibration_sha
+        and receipt.get("config_fingerprint") == spec.config.fingerprint()
+        and len(receipt.get("pools", ())) == 2,
+        "Centered-packer pilot requires matching B200 initialization evidence",
+    )
+    fit, parity = receipt["pools"]
+    require(
+        [row["ordered_anchors_sha256"] for row in receipt["pools"]]
+        == [row["ordered_anchors_sha256"] for row in calibration["pools"]]
+        and 0 < fit.get("fit_anchors", 0) <= 2048 and parity.get("evaluated_anchors") == 2048
+        and re.fullmatch(r"[a-f0-9]{64}", fit.get("fit_anchor_sha256", "")) is not None
+        and bool(fit["documents"])
+        and set(fit["documents"]) <= set(calibration["pools"][0]["documents"]) - set(parity["documents"])
+        and set(parity["documents"]) == set(calibration["pools"][1]["documents"])
+        and [row["owner"] for row in parity.get("models", [])] == list(MODEL_ORDER),
+        "Centered-packer calibration or held-out pool changed",
+    )
+    centers = {}
+    for row in parity["models"]:
+        role = row["owner"]
+        expected = len(spec.registry[role].layers) * spec.registry[role].hidden_size
+        require(
+            row.get("passes") is True
+            and set(row.get("parity", {})) == {"fp32", "bf16"}
+            and all(
+                set(banks) == set(SITES) and all(
+                    record == {
+                        "raw_logits_equal": True, "sparse_values_equal": True, "support_flips": 0,
+                    } for record in banks.values()
+                ) for banks in row["parity"].values()
+            )
+            and set(row.get("centers", {})) == set(SITES)
+            and all(
+                len(v) == expected and all(type(value) in (float, int) and math.isfinite(value) for value in v)
+                for v in row["centers"].values()
+            ),
+            "Centered packer needs finite calibration centers and exact FP32/BF16 parity",
+        )
+        centers[role] = row["centers"]
+    return centers
+
+
+def install_centered_packer(owner, centers):
+    for site in SITES:
+        packer = owner.local_encoders[site].packer
+        packer.recenter_input_(
+            torch.as_tensor(centers[owner.local_model_key][site], device=packer.projection.weight.device)
+        )
 
 
 def verify_corpus_extension(dataset, alignment, pilot_dataset, pilot_alignment, pilot_hash, pilot_steps):
@@ -177,10 +238,10 @@ class ExperimentEBridge:
         review = json.loads(args.experiment_e_contract.read_bytes())
         self.arm = review.get("diagnostic_arm", "DA3")
         require(
-            self.arm == "DA3" or self.arm == "DA0" and args.mode in {"preflight", "pilot"},
-            "Experiment E DA0 is a bounded diagnostic and cannot enter production",
+            self.arm == "DA3" or self.arm in BASELINE_ARMS and args.mode in {"preflight", "pilot"},
+            "Experiment E baseline arms are bounded diagnostics and cannot enter production",
         )
-        pilot_steps = BASELINE_STEPS if self.arm == "DA0" else spec.settings["stages"]["required_pilot_steps"]
+        pilot_steps = BASELINE_STEPS if self.arm in BASELINE_ARMS else spec.settings["stages"]["required_pilot_steps"]
         self.steps = {
             "preflight": PREFLIGHT_STEPS, "pilot": pilot_steps,
             "main": spec.settings["stages"]["production_steps"],
@@ -188,9 +249,10 @@ class ExperimentEBridge:
         require(self.steps == args.max_steps, "Experiment E optimizer-step ceiling changed")
         self.single_anchor_btree = args.mode == "main"
         self.compressed_checkpoint_payload_bytes = (
-            BASELINE_PREFLIGHT_PAYLOAD_BYTES if self.arm == "DA0" and args.mode == "preflight" else None
+            BASELINE_PREFLIGHT_PAYLOAD_BYTES
+            if self.arm == CENTERED_PACKER_ARM or self.arm == "DA0" and args.mode == "preflight" else None
         )
-        self.single_terminal_checkpoint = self.arm == "DA0" and args.mode == "pilot"
+        self.single_terminal_checkpoint = self.arm in BASELINE_ARMS and args.mode == "pilot"
 
         self.evidence = records = json.loads(args.experiment_e_evidence.read_bytes())
         refs = {name: EvidenceRef.model_validate(ref) for name, ref in records.items()}
@@ -200,7 +262,7 @@ class ExperimentEBridge:
             "config_sha256": sha256(config_path), "config_fingerprint": self.config.fingerprint(),
             "evidence_sha256": sha256(args.experiment_e_evidence), "optimizer_steps": self.steps,
         }
-        if self.arm == "DA0":
+        if self.arm in BASELINE_ARMS:
             expected_review["diagnostic_arm"] = self.arm
         require(review == expected_review, "Experiment E execution contract does not bind this stage and reviewed commit")
 
@@ -218,10 +280,20 @@ class ExperimentEBridge:
         verify_calibration(self.calibration, spec, refs["native"], refs["window"])
         self.identity = {
             "experiment": FAMILY, "arm": self.arm,
-            "lambda_delta": 0.0 if self.arm == "DA0" else self.calibration["gradient_calibration"]["lambda_delta"],
-            "delta_indices": None if self.arm == "DA0" else self.calibration["delta_indices"],
+            "lambda_delta": 0.0 if self.arm in BASELINE_ARMS else self.calibration["gradient_calibration"]["lambda_delta"],
+            "delta_indices": None if self.arm in BASELINE_ARMS else self.calibration["delta_indices"],
             "calibration_sha256": refs["calibration"].sha256,
         }
+        self.centered_packer_centers = None
+        require(
+            ("centered_packer_canary" in refs) == (self.arm == CENTERED_PACKER_ARM),
+            "Centered-packer evidence must match the requested arm",
+        )
+        if self.arm == CENTERED_PACKER_ARM:
+            self.centered_packer_centers = verified_packer_centers(
+                evidence["centered_packer_canary"], self.calibration, refs["calibration"].sha256, spec,
+            )
+            self.identity["centered_packer_sha256"] = refs["centered_packer_canary"].sha256
         dataset, alignment = evidence["dataset"], evidence["alignment"]
         self.dataset, self.alignment = dataset, alignment
         self.general_ref = EvidenceRef.model_validate(dataset["general_stream"])

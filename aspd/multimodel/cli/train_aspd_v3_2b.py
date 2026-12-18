@@ -1815,6 +1815,10 @@ def main() -> None:
             dense_auxk=bool(experiment_c is not None and experiment_c.auxk_canary_sha256),
             shared_seed=config.optimization.seed if matched_sources else None,
         )
+        if experiment_e and experiment_c.centered_packer_centers is not None:
+            from aspd.multimodel.v3.experiment_e_training import install_centered_packer
+
+            install_centered_packer(model, experiment_c.centered_packer_centers)
         model.synchronize_shared_state_()
         matched_shared_initial_sha256 = (
             _common_state_sha256(model.shared_encoders) if matched_sources else None

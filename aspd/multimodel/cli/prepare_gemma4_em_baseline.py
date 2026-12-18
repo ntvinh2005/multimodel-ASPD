@@ -10,6 +10,7 @@ from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, OUTPUT
 from aspd.multimodel.v3.experiment_e_training import (
     BASELINE_STEPS,
+    CENTERED_PACKER_ARM,
     PREFLIGHT_STEPS,
     ExperimentEBridge,
 )
@@ -29,9 +30,15 @@ def main():
     parser.add_argument("--stage", choices=("preflight", "pilot"), required=True)
     parser.add_argument("--preflight-report", type=Path)
     parser.add_argument("--auxk-canary", type=Path)
+    parser.add_argument("--centered-packer-canary", type=Path)
+    parser.add_argument("--storage-only", action="store_true")
     args = parser.parse_args()
     records = json.loads(args.input.read_bytes())
     records = {name: records[name] for name in ("native", "window", "calibration", "dataset", "alignment")}
+    arm = "DA0"
+    if args.centered_packer_canary:
+        arm = CENTERED_PACKER_ARM
+        records["centered_packer_canary"] = reference(args.centered_packer_canary)
     steps, resume = PREFLIGHT_STEPS, None
     if args.stage == "pilot":
         if not args.preflight_report or not args.auxk_canary:
@@ -49,17 +56,19 @@ def main():
     write_json_immutable(evidence_path, records)
     prior = json.loads((args.input.parent / "contract.json").read_bytes())
     write_json_immutable(contract_path, {
-        "experiment": FAMILY, "diagnostic_arm": "DA0", "stage": args.stage,
+        "experiment": FAMILY, "diagnostic_arm": arm, "stage": args.stage,
         "git_sha": args.git_sha, "config_sha256": sha256(CONFIG),
         "config_fingerprint": prior["config_fingerprint"],
         "optimizer_steps": steps, "evidence_sha256": sha256(evidence_path),
     })
-    ExperimentEBridge(CONFIG, SimpleNamespace(
+    bridge = ExperimentEBridge(CONFIG, SimpleNamespace(
         mode=args.stage, max_steps=steps, strategy="model_owned", skip_checkpoint=False,
         experiment_e_assets=args.assets, experiment_e_evidence=evidence_path,
         experiment_e_contract=contract_path, run_dir=args.run_dir, resume_checkpoint=resume,
     ), args.git_sha)
-    if resume is not None:
+    if args.storage_only:
+        print(json.dumps(bridge.verify_initial_storage(), sort_keys=True))
+    elif resume is not None:
         print(resume)
 
 
