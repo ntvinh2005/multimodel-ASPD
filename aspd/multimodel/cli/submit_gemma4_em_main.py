@@ -41,8 +41,14 @@ def prepare(args, output):
     if measured.get("slurm_job_id") != args.pilot_job:
         raise ValueError("Pilot report Slurm identity does not match")
     pilot = Path(measured["checkpoint_path"])
-    original = assets / "pilot-admission"
-    evidence = json.loads((original / "evidence.json").read_bytes())
+    original_evidence = args.pilot_admission / "evidence.json"
+    contract = json.loads((args.pilot_admission / "contract.json").read_bytes())
+    if (
+        contract.get("stage") != "pilot" or contract.get("git_sha") != measured.get("git_sha")
+        or contract.get("evidence_sha256") != sha256(original_evidence)
+    ):
+        raise ValueError("Experiment E main dispatch needs the sealed admission for this pilot")
+    evidence = json.loads(original_evidence.read_bytes())
     evidence.update(
         pilot_dataset=evidence["dataset"],
         pilot_alignment=evidence["alignment"],
@@ -53,7 +59,6 @@ def prepare(args, output):
     )
     evidence_path, contract_path = output / "evidence.json", output / "contract.json"
     seal(evidence_path, evidence)
-    contract = json.loads((original / "contract.json").read_bytes())
     contract.update(
         stage="main", git_sha=args.commit, optimizer_steps=61036,
         evidence_sha256=sha256(evidence_path),
@@ -96,6 +101,7 @@ def prepare(args, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True)
+    parser.add_argument("--pilot-admission", type=Path, required=True)
     parser.add_argument("--commit", required=True)
     for job in ("dispatch", "corpus", "pilot", "heldout"):
         parser.add_argument(f"--{job}-job", required=True)

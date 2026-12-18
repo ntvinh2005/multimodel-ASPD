@@ -90,6 +90,7 @@ class ExperimentE:
     def storage_plan(
         self, *, steps: int, used: int, filesystem_free: int, quota_free: int, existing_recovery_bytes: int = 0,
         single_anchor_btree: bool = False,
+        compressed_payload_bytes: int | None = None, single_terminal_checkpoint: bool = False,
     ) -> dict:
         if steps <= 0 or steps > self.settings["stages"]["production_steps"]:
             raise ValueError("Invalid storage planning scope")
@@ -98,11 +99,15 @@ class ExperimentE:
         # The prior exact SQLite ledger measured around 110 bytes per accepted anchor.
         bytes_per_anchor = SINGLE_BTREE_ANCHOR_BYTES if single_anchor_btree else LEGACY_ANCHOR_BYTES
         ledger = bytes_per_anchor * steps * 8192 + GIB // 2
-        complete_slot = parameters_and_adam + ledger + 2 * GIB
+        payload_budget = parameters_and_adam if compressed_payload_bytes is None else compressed_payload_bytes
+        complete_slot = payload_budget + ledger + 2 * GIB
         # The retained slot must remain intact until the staged replacement verifies.
         if not 0 <= existing_recovery_bytes <= min(used, complete_slot):
             raise ValueError("Invalid dedicated predecessor checkpoint size")
-        growth = 2 * complete_slot + ledger + 2 * GIB - existing_recovery_bytes
+        # The short diagnostic writes only once, at its stop. Its predecessor
+        # already counts toward used bytes and is preserved until that write verifies.
+        slots = complete_slot if single_terminal_checkpoint else 2 * complete_slot - existing_recovery_bytes
+        growth = slots + ledger + 2 * GIB
         limits = self.settings["runtime"]
         project_deficit = max(0, used + growth - limits["project_storage_ceiling_bytes"])
         filesystem_deficit = max(0, growth + limits["physical_storage_reserve_bytes"] - filesystem_free)
@@ -112,6 +117,7 @@ class ExperimentE:
             "target_steps": steps, "checkpoint_slot_bytes": complete_slot,
             "credited_existing_recovery_bytes": existing_recovery_bytes,
             "checkpoint_weights_and_adam_bytes": parameters_and_adam,
+            "checkpoint_payload_budget_bytes": payload_budget,
             "exposure_ledger_budget_bytes_per_anchor": bytes_per_anchor,
             "live_ledger_bytes": ledger, "project_used_bytes": used, "added_peak_bytes": growth,
             "project_peak_bytes": used + growth, "project_deficit_bytes": project_deficit,

@@ -164,7 +164,14 @@ def validate_auxk_runtime_canary(
         )
     ):
         raise PermissionError("AuxK runtime evidence is stale or incompatible")
-    models = pools[0]["models"]
+    validate_auxk_backend_measurements(
+        pools[0]["models"], model_order=model_order,
+        probe_dead_count=EARLY_AUXK_PROBE_DEAD_FEATURES if early_step is not None else None,
+    )
+
+
+def validate_auxk_backend_measurements(models, *, model_order, probe_dead_count=None):
+    """Apply the same measured loss, gradient and memory checks to both model owners."""
     if [model["model"] for model in models] != list(model_order):
         raise PermissionError("AuxK canary did not measure both model owners")
     for model in models:
@@ -175,8 +182,8 @@ def validate_auxk_runtime_canary(
         if (
             model["passes"] is not True
             or (
-                early_step is not None
-                and model.get("dead_features") != dict.fromkeys(("pre", "mid"), EARLY_AUXK_PROBE_DEAD_FEATURES)
+                probe_dead_count is not None
+                and model.get("dead_features") != dict.fromkeys(("pre", "mid"), probe_dead_count)
             )
             or indexed["losses"]["auxk"] <= 0
             or not 0 < dense["peak_allocated_bytes_without_adam"]

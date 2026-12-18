@@ -7,12 +7,14 @@ import os
 import shutil
 import sqlite3
 from collections.abc import Mapping
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
 import torch.distributed as dist
 import torch.distributed.checkpoint as dcp
 from torch import nn
+from torch.distributed.checkpoint.filesystem import FileSystem
 from torch.distributed.checkpoint.state_dict import (
     StateDictOptions,
     get_model_state_dict,
@@ -30,6 +32,50 @@ from aspd.multimodel.v3.distributed_checkpoint import (
 )
 
 
+class _WriteBudget:
+    def __init__(self, stream, filesystem):
+        self.stream = stream
+        self.filesystem = filesystem
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
+
+    def write(self, data):
+        if self.filesystem.written + memoryview(data).nbytes > self.filesystem.limit:
+            raise OSError("Compressed checkpoint exceeded its admitted per-rank write budget")
+        written = self.stream.write(data)
+        self.filesystem.written += written
+        return written
+
+
+class _BudgetedCheckpointFileSystem(FileSystem):
+    """Cap physical payload bytes for a single-threaded compressed DCP writer."""
+
+    def __init__(self, limit):
+        self.limit = limit
+        self.written = 0
+
+    @contextmanager
+    def create_stream(self, path, mode):
+        with super().create_stream(path, mode) as stream:
+            yield _WriteBudget(stream, self) if "w" in mode or "x" in mode else stream
+
+
+def _model_owned_writer(path, compressed_rank_bytes=None):
+    extensions = None
+    if compressed_rank_bytes is not None:
+        from torch.distributed.checkpoint._extension import ZStandard
+
+        extensions = [ZStandard()]
+    writer = _BoundedFileSystemWriter(
+        path, single_file_per_rank=False, sync_files=True, thread_count=1,
+        per_thread_copy_ahead=10_000_000, overwrite=False, _extensions=extensions,
+    )
+    if compressed_rank_bytes is not None:
+        writer.fs = _BudgetedCheckpointFileSystem(compressed_rank_bytes)
+    return writer
+
+
 class ModelOwnedCheckpoint:
     """One independent DCP shard per model owner plus an atomic global marker."""
 
@@ -42,12 +88,16 @@ class ModelOwnedCheckpoint:
         keep_complete: int = 2,
         protected_steps: tuple[int, ...] = (),
         verified_rolling: bool = False,
+        compressed_payload_bytes: int | None = None,
     ):
         if keep_complete < (1 if verified_rolling else 2):
             raise ValueError("model-owned training retains at least two checkpoints")
         self.root = Path(root)
         self.keep_complete = keep_complete
         self.verified_rolling = verified_rolling
+        if compressed_payload_bytes is not None and (not verified_rolling or compressed_payload_bytes <= 0):
+            raise ValueError("Compressed DCP requires verified rolling checkpointing and a positive write budget")
+        self.compressed_payload_bytes = compressed_payload_bytes
         self.protected_checkpoints = frozenset(f"step-{step:09d}" for step in protected_steps)
 
     @staticmethod
@@ -141,13 +191,9 @@ class ModelOwnedCheckpoint:
         (rank_root / "dcp").mkdir()
         options = StateDictOptions(full_state_dict=False, cpu_offload=False)
         model_state, optimizer_state = get_state_dict(model, optimizer, options=options)
-        writer = _BoundedFileSystemWriter(
-            rank_root / "dcp",
-            single_file_per_rank=False,
-            sync_files=True,
-            thread_count=1,
-            per_thread_copy_ahead=10_000_000,
-            overwrite=False,
+        writer = _model_owned_writer(
+            rank_root / "dcp", None if self.compressed_payload_bytes is None
+            else self.compressed_payload_bytes // world,
         )
         dcp.save(
             {"model": model_state, "optimizer": optimizer_state},

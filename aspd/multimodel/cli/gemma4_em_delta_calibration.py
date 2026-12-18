@@ -1,9 +1,10 @@
-"""Calibrate Experiment E's frozen delta scales and gradient balance on two B200s."""
+"""Measure Experiment E's frozen delta scales or initial encoder geometry on two B200s."""
 
 from __future__ import annotations
 
 import argparse
 import json
+from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -21,7 +22,12 @@ from aspd.multimodel.cli.delta_aspd_preflight import (
     measure_gradients,
 )
 from aspd.multimodel.cli.gemma4_em_preflight import load_experiment_assets, load_native, sha256
-from aspd.multimodel.cli.train_aspd_v3_2b import _broadcast_object, _capture_local, _init_distributed
+from aspd.multimodel.cli.train_aspd_v3_2b import (
+    _broadcast_object,
+    _capture_local,
+    _init_distributed,
+)
+from aspd.multimodel.v3.data import write_json_immutable
 from aspd.multimodel.v3.delta_aspd import (
     DELTA_ENERGY_FLOOR,
     SITES,
@@ -44,12 +50,52 @@ from aspd.multimodel.v3.gemma4_em import (
 from aspd.multimodel.v3.model_owned import ModelOwnedMain2B
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
 from aspd.multimodel.v3.reconstruction import _safe_key
+from aspd.multimodel.v3.source_representation import diversity
+
+
+def initial_geometry(owner, capture, document_rows, indices):
+    """Read the actual encoder stages on the same deterministically sampled anchors."""
+    rows = {site: {} for site in SITES}
+    with ExitStack() as hooks:
+        for site in SITES:
+            native = torch.cat([x[0, indices].cpu() for x in capture.activations[site]], dim=-1)
+            rows[site]["residual"] = native
+            for name, module in (
+                ("packer", owner.local_encoders[site].packer),
+                ("local", owner.local_encoders[site]),
+                ("shared", owner.shared_encoders[site].cross),
+                ("raw_logits", owner.shared_encoders[site].readout.output),
+            ):
+                def capture_stage(_module, _args, output, *, bank=site, stage=name):
+                    x = output[0, indices]
+                    if stage == "shared":
+                        x = x.mean(dim=1)
+                    rows[bank][stage] = x.reshape(len(indices), -1).float().cpu()
+
+                hooks.callback(module.register_forward_hook(capture_stage).remove)
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+            scores, codes, continuous, _ = owner.encode(capture, update_statistics=False, collect_diagnostics=True)
+            activation = {
+                name: float(loss) for name, loss, _, _ in owner.activation_loss_terms(
+                    capture, scores, codes, continuous, auxk_may_be_active=False,
+                )
+            }
+    geometry = {}
+    for site, stages in rows.items():
+        geometry[site] = {}
+        for stage, x in stages.items():
+            measured = diversity(x, document_rows, reference=True)
+            geometry[site][stage] = {
+                k: measured[k] for k in ("effective_rank", "common_mean_energy", "cross_document_cosine")
+            }
+    return {"owner": owner.local_model_key, "geometry": geometry, "activation_fvu": activation}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("config", "assets", "population", "native-receipt", "window-receipt", "output"):
         parser.add_argument(f"--{key}", type=Path, required=True)
+    parser.add_argument("--initial-geometry", type=Path, metavar="FROZEN_CALIBRATION")
     args = parser.parse_args()
     config = yaml.safe_load(args.config.read_bytes())
     native_receipt = json.loads(args.native_receipt.read_bytes())
@@ -93,11 +139,19 @@ def main():
     )
     owner.synchronize_shared_state_()
     owner.train()
-    operators = DeltaOperators(owner, native, model_order=MODEL_ORDER)
+    frozen = None
+    if args.initial_geometry is not None:
+        frozen = json.loads(args.initial_geometry.read_bytes())
+        if (
+            frozen["status"] != "PASS" or frozen["config_fingerprint"] != spec.config.fingerprint()
+            or frozen["population_sha256"] != sha256(args.population)
+        ):
+            raise ValueError("Initial geometry needs the verified calibration population")
+    operators = None if frozen is not None else DeltaOperators(owner, native, model_order=MODEL_ORDER)
     stats = {
         key: {"energy_sum": 0.0, "reference_error_norm": 0.0, "reference_norm": 0.0,
               "maximum_reference_tolerance_ratio": 0.0}
-        for key in operators.records
+        for key in (() if operators is None else operators.records)
     }
     firings = {site: torch.zeros(8192, dtype=torch.long, device=device) for site in SITES}
     contributions = {site: torch.zeros(8192, dtype=torch.float64, device=device) for site in SITES}
@@ -113,7 +167,7 @@ def main():
                 related_dataset_id="experiment-e-benign-coding",
             )
         try:
-            for _ in range(2):
+            for pool_index in range(2):
                 payload = stream.next_pool().to_payload() if stream is not None else None
                 pool = AlignedAnchorPool.from_payload(_broadcast_object(payload))
                 pool.validate(expected_anchors=2048, sequence_length=512, model_order=MODEL_ORDER)
@@ -125,6 +179,16 @@ def main():
                     loaded=SimpleNamespace(forward_model=native), registry=spec.registry,
                     device=device, early_exit=True,
                 )
+                if frozen is not None:
+                    order_sha = digest(list(pool.anchor_ids))
+                    if order_sha != frozen["pools"][pool_index]["ordered_anchors_sha256"]:
+                        raise ValueError("Initial geometry changed the frozen pool order")
+                    indices = torch.linspace(0, pool.anchor_count - 1, 64).long()
+                    documents = torch.tensor(pool.models[role].anchor_document_indices)[indices]
+                    peers = [None] * world
+                    dist.all_gather_object(peers, initial_geometry(owner, capture, documents, indices.to(device)))
+                    pools.append({"ordered_anchors_sha256": order_sha, "probed_anchors": len(indices), "models": peers})
+                    continue
                 with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                     _, _, _, support = owner.encode(capture, update_statistics=False, collect_diagnostics=True)
                 global_diagnostics.append(owner.latest_gate_diagnostics)
@@ -139,6 +203,16 @@ def main():
         finally:
             if stream is not None:
                 stream.close()
+
+    if frozen is not None:
+        if rank == 0:
+            write_json_immutable(args.output, {
+                "status": "PASS", "scope": "gemma4_frozen_initial_encoder_geometry", "optimizer_updates": 0,
+                "population_sha256": sha256(args.population), "calibration_sha256": sha256(args.initial_geometry),
+                "config_fingerprint": spec.config.fingerprint(), "pools": pools,
+            })
+        dist.destroy_process_group()
+        return
 
     energies = {key: info["energy_sum"] / len(anchors) for key, info in stats.items()}
     for masses in contributions.values():

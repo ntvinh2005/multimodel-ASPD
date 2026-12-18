@@ -157,19 +157,126 @@ def test_training_bridge_rejects_missing_stage_evidence():
         ExperimentEBridge(Path("unused"), args, "unused")
 
 
-def test_storage_only_main_can_resume_exact_pinned_pilot_trainer():
+@pytest.mark.parametrize("fault", (
+    None, "delta_receipt", "stale", "wrong_pool", "wrong_mask", "missing_owner",
+    "inactive_mid", "gradient_error", "memory_regression",
+))
+def test_active_auxk_canary_qualifies_both_owners_and_banks(fault):
     from aspd.multimodel.v3.experiment_e_training import (
-        PILOT_TRAINER_COMMIT,
-        compatible_experiment_e_predecessor,
+        AUXK_CANARY_SCOPE,
+        verify_auxk_canary,
     )
 
-    args = {"previous_commit": PILOT_TRAINER_COMMIT, "current_commit": "storage-only"}
-    assert compatible_experiment_e_predecessor(mode="main", previous_mode="pilot", **args)
-    assert not compatible_experiment_e_predecessor(mode="main", previous_mode="main", **args)
-    assert not compatible_experiment_e_predecessor(mode="pilot", previous_mode="preflight", **args)
-    assert not compatible_experiment_e_predecessor(
-        mode="main", previous_mode="pilot", previous_commit="unreviewed", current_commit="storage-only",
-    )
+    calibration = {
+        "scope": "gemma4_frozen_calibration_no_optimizer", "status": "PASS",
+        "config_fingerprint": "config", "population_sha256": "population",
+        "pools": [{"ordered_anchors_sha256": "first-pool"}],
+    }
+    receipt = {
+        "status": "PASS", "scope": AUXK_CANARY_SCOPE, "split": "validation", "arm": "DA3",
+        "git_sha": "trainer", "config_fingerprint": "config", "calibration_sha256": "delta-file",
+        "optimizer_steps": 4, "optimizer_updates_in_canary": 0, "unique_validation_anchors": 2048,
+        "population_sha256": "population", "ordered_anchors_sha256": "first-pool",
+        "models": [{
+            "model": role, "passes": True, "dead_features": {"pre": 2719, "mid": 2719},
+            "backends": {
+                backend: {
+                    "losses": {"auxk": 1.0, f"loss/auxk/pre/{role}/window_0": 0.5,
+                               f"loss/auxk/mid/{role}/window_0": 0.5},
+                    "peak_allocated_bytes_without_adam": peak,
+                }
+                for backend, peak in (("indexed", 20), ("dense_fp32", 10))
+            },
+            "loss_relative_errors": dict.fromkeys(("activation", "auxk", "internal", "total"), 1e-7),
+            "parameter_gradient_relative_errors": {
+                "activation_banks.pre.weight": 1e-7, "shared_encoders.pre.weight": 1e-7,
+                "local_encoders.pre.weight": 1e-7,
+            },
+        } for role in ("reference", "target")],
+    }
+    first = receipt["models"][0]
+    if fault == "delta_receipt":
+        receipt = calibration
+    elif fault == "stale":
+        receipt["git_sha"] = "other-trainer"
+    elif fault == "wrong_pool":
+        receipt["ordered_anchors_sha256"] = "second-pool"
+    elif fault == "wrong_mask":
+        first["dead_features"]["mid"] -= 1
+    elif fault == "missing_owner":
+        receipt["models"].pop()
+    elif fault == "inactive_mid":
+        first["backends"]["dense_fp32"]["losses"]["loss/auxk/mid/reference/window_0"] = 0.0
+    elif fault == "gradient_error":
+        first["parameter_gradient_relative_errors"]["activation_banks.pre.weight"] = 0.01
+    elif fault == "memory_regression":
+        first["backends"]["dense_fp32"]["peak_allocated_bytes_without_adam"] = 25
+    if fault is None:
+        verify_auxk_canary(receipt, calibration, "delta-file", "trainer")
+        with pytest.raises(PermissionError, match="AuxK"):
+            verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
+        receipt["arm"] = "DA0"
+        verify_auxk_canary(receipt, calibration, "delta-file", "trainer", arm="DA0")
+    else:
+        with pytest.raises(PermissionError, match="AuxK"):
+            verify_auxk_canary(receipt, calibration, "delta-file", "trainer")
+
+
+def test_pilot_requires_auxk_from_its_actual_preflight_checkpoint(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from aspd.multimodel.v3 import experiment_d, experiment_e_training
+    from aspd.multimodel.v3.experiment_e_training import ExperimentEBridge
+
+    checkpoint = tmp_path / "preflight"
+    monkeypatch.setattr(experiment_e_training, "OUTPUT", tmp_path)
+    monkeypatch.setattr(experiment_d, "verified_checkpoint", lambda *args, **kwargs: (checkpoint, "checkpoint"))
+    bridge = ExperimentEBridge.__new__(ExperimentEBridge)
+    bridge.spec = SimpleNamespace(settings={"stages": {"required_pilot_steps": 1221}})
+    bridge.config = SimpleNamespace(fingerprint=lambda: "config")
+    bridge.identity = {"arm": "DA3"}
+    bridge.predecessor_dataset_sha256 = "dataset"
+    args = SimpleNamespace(mode="pilot", resume_checkpoint=checkpoint)
+    refs = {"alignment": SimpleNamespace(sha256="alignment")}
+    receipt = {
+        "predecessor": {
+            "status": "PASS", "optimizer_steps": 4, "mode": "preflight", "git_sha": "trainer",
+            "delta_aspd": bridge.identity, "dataset_manifest_sha256": "dataset",
+            "alignment_manifest_sha256": "alignment", "checkpoint_parameter_and_adam_restore_probe": "PASS",
+            "dcp_save_reload_resume_update": "PASS", "uninterrupted_vs_resumed_next_update": "BITWISE_EXACT",
+        },
+        "auxk_canary": {
+            "checkpoint_manifest_sha256": "checkpoint", "dataset_manifest_sha256": "dataset",
+            "alignment_manifest_sha256": "alignment",
+        },
+    }
+    bridge._verify_previous(args, "trainer", refs, receipt)
+    assert bridge.predecessor == (checkpoint, "checkpoint")
+    receipt["auxk_canary"]["checkpoint_manifest_sha256"] = "other"
+    with pytest.raises(PermissionError, match="actual pilot predecessor"):
+        bridge._verify_previous(args, "trainer", refs, receipt)
+
+
+def test_bounded_compressed_writer_round_trips_and_enforces_budget(tmp_path):
+    import torch.distributed.checkpoint as dcp
+    from torch.distributed.checkpoint.api import CheckpointException
+
+    from aspd.multimodel.v3.model_owned_checkpoint import _model_owned_writer
+
+    model = torch.arange(16384, dtype=torch.float32).reshape(128, 128)
+    state = {"model": model, "adam": {"exp_avg": torch.zeros_like(model), "exp_avg_sq": model.square()}}
+    path = tmp_path / "complete"
+    dcp.save(state, storage_writer=_model_owned_writer(path, 1_000_000), no_dist=True)
+    restored = {"model": torch.zeros_like(model),
+                "adam": {name: torch.zeros_like(value) for name, value in state["adam"].items()}}
+    dcp.load(restored, checkpoint_id=path, no_dist=True)
+    assert torch.equal(restored["model"], model)
+    assert all(torch.equal(restored["adam"][name], value) for name, value in state["adam"].items())
+    overflow = tmp_path / "incomplete"
+    with pytest.raises(CheckpointException, match="write budget"):
+        dcp.save(state, storage_writer=_model_owned_writer(overflow, 512), no_dist=True)
+    assert sum(p.stat().st_size for p in overflow.iterdir()) <= 512
+    assert not (overflow / ".metadata").exists()
 
 
 def test_main_dispatch_requires_live_storage_and_binds_pilot(tmp_path, monkeypatch):
@@ -187,13 +294,17 @@ def test_main_dispatch_requires_live_storage_and_binds_pilot(tmp_path, monkeypat
     assets = tmp_path / "assets"
     checkpoint = output / "job_2_pilot/checkpoints/step-000001221"
     json_ref = {"path": "original", "sha256": "abc"}
-    write(assets / "pilot-admission/evidence.json", {"dataset": json_ref, "alignment": json_ref})
-    write(assets / "pilot-admission/contract.json", {"stage": "pilot"})
+    pilot_admission = assets / "qualified-pilot-2"
+    write(pilot_admission / "evidence.json", {"dataset": json_ref, "alignment": json_ref})
+    write(pilot_admission / "contract.json", {
+        "stage": "pilot", "git_sha": "main-commit",
+        "evidence_sha256": dispatch.sha256(pilot_admission / "evidence.json"),
+    })
     write(assets / "corpus-500m-1/dataset.json", {})
     write(assets / "corpus-500m-1/alignment.json", {})
     write(assets / "pilot-heldout-3.json", {})
     write(output / "job_2_pilot/benchmark_report.json", {
-        "slurm_job_id": "2", "checkpoint_path": str(checkpoint), "optimizer_steps": 1221,
+        "slurm_job_id": "2", "git_sha": "main-commit", "checkpoint_path": str(checkpoint), "optimizer_steps": 1221,
         "step_seconds_p95": 7, "checkpoint_seconds_save": 120,
     })
     monkeypatch.setattr(dispatch, "OUTPUT", output)
@@ -218,7 +329,10 @@ def test_main_dispatch_requires_live_storage_and_binds_pilot(tmp_path, monkeypat
         )
 
     monkeypatch.setattr(dispatch, "ExperimentEBridge", bridge)
-    args = SimpleNamespace(assets=assets, corpus_job="1", pilot_job="2", heldout_job="3", commit="main-commit")
+    args = SimpleNamespace(
+        assets=assets, corpus_job="1", pilot_job="2", heldout_job="3", commit="main-commit",
+        pilot_admission=pilot_admission,
+    )
     failed = tmp_path / "failed"
     failed.mkdir()
     with pytest.raises(PermissionError, match="storage admission"):
@@ -230,6 +344,9 @@ def test_main_dispatch_requires_live_storage_and_binds_pilot(tmp_path, monkeypat
     command = dispatch.prepare(args, admitted)
     assert command[:3] == ["sbatch", "--parsable", f"--job-name={dispatch.JOB_NAME}"]
     assert command[-1] == str(checkpoint)
+    write(pilot_admission / "evidence.json", {"dataset": json_ref, "alignment": {"sha256": "changed"}})
+    with pytest.raises(ValueError, match="sealed admission"):
+        dispatch.prepare(args, tmp_path / "mismatched")
 
 
 def test_screen_keeps_general_and_benign_coding_disjoint():

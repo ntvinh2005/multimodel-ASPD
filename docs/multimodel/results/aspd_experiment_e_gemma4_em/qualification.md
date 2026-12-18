@@ -77,6 +77,31 @@ The workflow uses two B200 GPUs on one node. Training runtime remains unmeasured
 
 The shared receipt directory is `/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-e-gemma4-em-assets`. The scientific configuration is `configs/multimodel/aspd_v3/experiment_e_gemma4_em.yaml`. Source verification, tokenizer hashes, and the frozen behavioral prompt population are bound to the receipts. Training uses `slurm/multimodel/gemma4_em_train.sbatch` and the existing model-owned trainer through the dedicated Experiment E adapter. The launcher requires checksummed evidence and staged checkpoint identities. Corpus and held-out launchers use separate entry points.
 
+## AuxK qualification after the paused pilot
+
+Job 55833938 paused at step 321 after three consecutive firing-concentration failures. Its four-update preflight did not exercise active AuxK. The first nonzero AuxK training loss was at step 80. The Delta calibration ran without a dead-feature probe and had been reused as the AuxK receipt. Experiment D instead compared indexed and dense FP32 AuxK on a native pool at its preflight checkpoint under a temporary dead-feature mask.
+
+The repaired Experiment E admission uses the following evidence sequence.
+
+1. Run the existing four-update exact-resume preflight on the reviewed commit. AuxK is inactive during these four updates.
+2. Pass the same commit, preflight evidence, preflight report and the frozen calibration population to `gemma4_em_pilot_evaluation.sbatch`. Append `--early-auxk-canary` as its sixth argument. The evaluation replays the first certified natural pool and compares the indexed and dense FP32 AuxK paths on both owners under a temporary dead-feature mask. It runs no optimizer updates and writes an independent `auxk-canary-<job>.json` receipt.
+3. Set the new pilot evidence's `predecessor` to the four-update report and its `auxk_canary` to the independent receipt. Bind their actual hashes in a new pilot execution contract. The gate checks the exact preflight checkpoint, corpus and alignment, both AuxK banks, derivative parity and the measured memory improvement.
+4. Use that exact pilot evidence for held-out evaluation and supply its admission directory as the sixth argument to `gemma4_em_main_dispatch.sbatch`. A failed held-out qualification exits unsuccessfully after publishing the result. Main admission also verifies that the pilot and held-out reports carry the same qualified AuxK receipt.
+
+The repair preserves the scientific configuration and sustained dictionary-health threshold. A passing active AuxK comparison qualifies that backend on the measured pool. Gate stability still requires a healthy new pilot and independent held-out qualification.
+
+Local regression returned `49 passed, 88 deselected`. The command ran from the Experiment E qualification-fix checkout.
+
+```bash
+env PYTHONPATH="../experiment-e-gemma4-em-assets/runtime:$PWD" OMP_NUM_THREADS=1 /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -m pytest -q tests/test_multimodel_gemma4_em.py tests/test_multimodel_experiment_c_b200.py tests/test_multimodel_experiment_d.py tests/test_multimodel_v3_2b.py -k 'gemma4 or auxk or experiment_d or sustained_gate_failure or dictionary_concentration' --tb=short
+```
+
 The post-reclamation storage receipt is `storage-after-reclaim.json`, SHA-256 `82a29a182dbd3bd89568c0d629af575d8e671dd046b17b3522977b34710bf740`. The pilot alignment SHA-256 is `837c6ac02a4cd0860b3444838d7ea254be1046b464a36103da5dd0b7ee517f86`. The independent held-out alignment canary SHA-256 is `3c2d12318ab6dd556b9331d30811477a32e659aade55b53e98d48a385b8f53a5`.
 
 The focused Gemma 4 and historical Experiment D regression suite passed 23 tests after the resume and prefix changes. The earlier combined suite passed all 33 tests, including the restricted and unrestricted two-owner Gloo reference cases. Both first failed to initialize loopback in the sandbox and passed with the sandbox restriction removed. Shell syntax and diff checks passed. Main-stage manifest binding, actual Adam replay on Gemma 4, peak training memory and throughput still require execution.
+
+## Bounded DA0 collapse control
+
+The DA0 control uses the original Gemma 4 sources, captures, physical targets, seed, ordered training anchors, optimizer, and health policy. It removes the Delta partition and objective and uses one global BatchTopK budget of 32 per bank. The upper limit is 513 updates (4,202,496 unique anchors). The failed DA3 pilot provides the historical trajectory through step 321. The control measures whether concentration can recur under the ordinary ASPD objective. This comparison changes Delta loss and partitioned selection together, so it cannot isolate these changes individually.
+
+The two-B200 launcher first records common-mean energy, centered effective rank and cross-document cosine at initialization on two frozen calibration pools. It then performs the four-update exact-resume preflight and independently qualifies active FP32 AuxK at the preflight checkpoint. Only a passing receipt tied to the same arm and checkpoint allows the remaining DA0 updates. The preflight uses lossless Zstandard checkpoint compression with a 32 GB physical payload cap per owner. The DA0 pilot budgets one terminal checkpoint and preserves its predecessor until the replacement verifies.

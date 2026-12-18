@@ -1651,6 +1651,8 @@ def main() -> None:
             runtime_payload["auxk_canary_sha256"] = experiment_c.auxk_canary_sha256
     if delta_aspd:
         runtime_payload["delta_aspd"] = experiment_c.identity
+    if experiment_e and experiment_c.compressed_checkpoint_payload_bytes is not None:
+        runtime_payload["compressed_checkpoint_payload_bytes"] = experiment_c.compressed_checkpoint_payload_bytes
     runtime_fingerprint = hashlib.sha256(
         json.dumps(runtime_payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -1821,6 +1823,7 @@ def main() -> None:
             args.run_dir / "checkpoints",
             keep_complete=config.runtime.keep_complete_checkpoints,
             verified_rolling=experiment_c is not None,
+            compressed_payload_bytes=getattr(experiment_c, "compressed_checkpoint_payload_bytes", None),
             protected_steps=(
                 MASKING_MILESTONE_STEPS
                 if layer_masking is not None and not args.layer_masking_lean_production

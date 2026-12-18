@@ -13,21 +13,20 @@ from aspd.multimodel.v3.delta_aspd import DELTA_ENERGY_FLOOR, SITES, calibrated_
 from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
 from aspd.multimodel.v3.experiment_c_admission import (
+    EARLY_AUXK_PROBE_DEAD_FEATURES,
     EvidenceRef,
     existing_recovery_checkpoint_bytes,
+    validate_auxk_backend_measurements,
+    validate_preflight_report,
 )
 from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
 from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, OUTPUT, ExperimentE
 from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
 
 PREFLIGHT_STEPS = 4
-PILOT_TRAINER_COMMIT = "88a00260aae84bf76332ffdcfb848cbad1d09d39"
-
-
-def compatible_experiment_e_predecessor(*, mode, previous_mode, previous_commit, current_commit):
-    return previous_commit == current_commit or (
-        mode == "main" and previous_mode == "pilot" and previous_commit == PILOT_TRAINER_COMMIT
-    )
+BASELINE_STEPS = 513
+BASELINE_PREFLIGHT_PAYLOAD_BYTES = 64_000_000_000
+AUXK_CANARY_SCOPE = "gemma4_preflight_native_pool_auxk_fp32_parity_with_probe_dead_mask"
 
 
 def require(condition, message):
@@ -74,6 +73,37 @@ def verify_calibration(result, spec, native_ref, window_ref):
 
 
 
+def verify_auxk_canary(rows, calibration, calibration_sha, git_sha, *, arm="DA3"):
+    """Check active AuxK on the same trainer, frozen definitions and natural pool."""
+    require(
+        rows.get("status") == "PASS" and rows.get("scope") == AUXK_CANARY_SCOPE
+        and rows.get("arm") == arm
+        and rows.get("split") == "validation" and rows.get("optimizer_steps") == PREFLIGHT_STEPS
+        and rows.get("optimizer_updates_in_canary") == 0
+        and rows.get("unique_validation_anchors") == 2048
+        and rows.get("git_sha") == git_sha
+        and rows.get("config_fingerprint") == calibration["config_fingerprint"]
+        and rows.get("calibration_sha256") == calibration_sha
+        and rows.get("population_sha256") == calibration["population_sha256"]
+        and rows.get("ordered_anchors_sha256") == calibration["pools"][0]["ordered_anchors_sha256"],
+        "Experiment E needs its own active AuxK parity evidence",
+    )
+    owners = rows.get("models", [])
+    validate_auxk_backend_measurements(
+        owners, model_order=MODEL_ORDER, probe_dead_count=EARLY_AUXK_PROBE_DEAD_FEATURES,
+    )
+    for owner in owners:
+        for backend in owner["backends"].values():
+            losses = backend["losses"]
+            require(
+                all(any(
+                    name.startswith(f"loss/auxk/{site}/{owner['model']}/")
+                    and math.isfinite(value) and value > 0 for name, value in losses.items()
+                ) for site in SITES),
+                "Experiment E AuxK canary must exercise both PRE and MID in both backends",
+            )
+
+
 def verify_corpus_extension(dataset, alignment, pilot_dataset, pilot_alignment, pilot_hash, pilot_steps):
     before, after = pilot_alignment["step_digests"], alignment["step_digests"]
     policy = ("behavioral_population_sha256", "general_dataset_revision", "cross_domain_exact_deduplication",
@@ -109,7 +139,6 @@ class ExperimentEBridge:
     """Load sealed scientific and stage evidence before any optimization can begin."""
 
     order = MODEL_ORDER
-    arm = "DA3"
     prefix_dataset = None
     output_root = OUTPUT
 
@@ -125,22 +154,35 @@ class ExperimentEBridge:
         raw = json.loads((self.assets / "base/config.json").read_bytes())
         self.spec = spec = ExperimentE(config_path, raw)
         self.config = spec.config
+        review = json.loads(args.experiment_e_contract.read_bytes())
+        self.arm = review.get("diagnostic_arm", "DA3")
+        require(
+            self.arm == "DA3" or self.arm == "DA0" and args.mode in {"preflight", "pilot"},
+            "Experiment E DA0 is a bounded diagnostic and cannot enter production",
+        )
+        pilot_steps = BASELINE_STEPS if self.arm == "DA0" else spec.settings["stages"]["required_pilot_steps"]
         self.steps = {
-            "preflight": PREFLIGHT_STEPS, "pilot": spec.settings["stages"]["required_pilot_steps"],
+            "preflight": PREFLIGHT_STEPS, "pilot": pilot_steps,
             "main": spec.settings["stages"]["production_steps"],
         }.get(args.mode)
         require(self.steps == args.max_steps, "Experiment E optimizer-step ceiling changed")
         self.single_anchor_btree = args.mode == "main"
+        self.compressed_checkpoint_payload_bytes = (
+            BASELINE_PREFLIGHT_PAYLOAD_BYTES if self.arm == "DA0" and args.mode == "preflight" else None
+        )
+        self.single_terminal_checkpoint = self.arm == "DA0" and args.mode == "pilot"
 
         self.evidence = records = json.loads(args.experiment_e_evidence.read_bytes())
         refs = {name: EvidenceRef.model_validate(ref) for name, ref in records.items()}
         evidence = {name: ref.load() for name, ref in refs.items()}
-        review = json.loads(args.experiment_e_contract.read_bytes())
-        require(review == {
+        expected_review = {
             "experiment": FAMILY, "stage": args.mode, "git_sha": git_sha,
             "config_sha256": sha256(config_path), "config_fingerprint": self.config.fingerprint(),
             "evidence_sha256": sha256(args.experiment_e_evidence), "optimizer_steps": self.steps,
-        }, "Experiment E execution contract does not bind this stage and reviewed commit")
+        }
+        if self.arm == "DA0":
+            expected_review["diagnostic_arm"] = self.arm
+        require(review == expected_review, "Experiment E execution contract does not bind this stage and reviewed commit")
 
         revisions = {key: spec.registry[key].revision for key in MODEL_ORDER}
         config_sha = sha256(config_path)
@@ -156,8 +198,8 @@ class ExperimentEBridge:
         verify_calibration(self.calibration, spec, refs["native"], refs["window"])
         self.identity = {
             "experiment": FAMILY, "arm": self.arm,
-            "lambda_delta": self.calibration["gradient_calibration"]["lambda_delta"],
-            "delta_indices": self.calibration["delta_indices"],
+            "lambda_delta": 0.0 if self.arm == "DA0" else self.calibration["gradient_calibration"]["lambda_delta"],
+            "delta_indices": None if self.arm == "DA0" else self.calibration["delta_indices"],
             "calibration_sha256": refs["calibration"].sha256,
         }
         dataset, alignment = evidence["dataset"], evidence["alignment"]
@@ -200,15 +242,19 @@ class ExperimentEBridge:
         self.preserve_predecessor = False
         if args.mode == "preflight":
             require(args.resume_checkpoint is None, "Experiment E preflight starts at initialization")
+            require("auxk_canary" not in refs, "Experiment E preflight precedes active AuxK qualification")
         else:
+            require("auxk_canary" in refs, "Experiment E needs its own active AuxK parity evidence")
+            verify_auxk_canary(
+                evidence["auxk_canary"], self.calibration, refs["calibration"].sha256, git_sha, arm=self.arm,
+            )
+            self.auxk_canary_sha256 = refs["auxk_canary"].sha256
             self._verify_previous(args, git_sha, refs, evidence)
-        # Keep the repaired FP32 AuxK after proving it in the exact preflight. The
-        # calibration already uses this backend, and the exact-resume run verifies it.
-        self.auxk_canary_sha256 = refs["calibration"].sha256
         self.storage = {
             "one_full_checkpoint_estimate_bytes": spec.storage_plan(
                 steps=self.steps, used=0, filesystem_free=0, quota_free=0,
                 single_anchor_btree=self.single_anchor_btree,
+                compressed_payload_bytes=self.compressed_checkpoint_payload_bytes,
             )["checkpoint_slot_bytes"],
         }
 
@@ -229,10 +275,7 @@ class ExperimentEBridge:
         previous_alignment = refs["alignment"] if is_pilot or resuming_main else refs["pilot_alignment"]
         require(
             report["mode"] == ("preflight" if is_pilot else "main" if resuming_main else "pilot")
-            and compatible_experiment_e_predecessor(
-                mode=args.mode, previous_mode=report["mode"], previous_commit=report["git_sha"],
-                current_commit=git_sha,
-            )
+            and report["git_sha"] == git_sha
             and report["delta_aspd"] == self.identity
             and report["alignment_manifest_sha256"] == previous_alignment.sha256,
             "Experiment E predecessor must use the same trainer, corpus and delta contract",
@@ -246,14 +289,21 @@ class ExperimentEBridge:
             "Experiment E must resume exactly from the qualified predecessor",
         )
         if is_pilot:
+            validate_preflight_report(report)
+            auxk = evidence["auxk_canary"]
             require(
-                report["uninterrupted_vs_resumed_next_update"] == "BITWISE_EXACT"
-                and report["checkpoint_parameter_and_adam_restore_probe"] == "PASS"
-                and report["dcp_save_reload_resume_update"] == "PASS",
-                "Experiment E pilot requires bitwise optimizer and ordered-stream replay",
+                auxk["checkpoint_manifest_sha256"] == manifest_sha
+                and auxk["dataset_manifest_sha256"] == report["dataset_manifest_sha256"]
+                and auxk["alignment_manifest_sha256"] == report["alignment_manifest_sha256"],
+                "Experiment E AuxK canary must qualify the actual pilot predecessor",
             )
         else:
             heldout = evidence["pilot_heldout"]
+            require(
+                report.get("experiment_c_auxk_canary_sha256") == self.auxk_canary_sha256
+                and heldout.get("auxk_canary_sha256") == self.auxk_canary_sha256,
+                "Experiment E production and held-out evaluation must use the qualified AuxK canary",
+            )
             if resuming_main:
                 require(
                     report.get("experiment_e_pilot_heldout_sha256") == refs["pilot_heldout"].sha256,
@@ -309,6 +359,8 @@ class ExperimentEBridge:
         return self.spec.storage_plan(
             steps=self.steps, used=used, filesystem_free=free, quota_free=quota, existing_recovery_bytes=credit,
             single_anchor_btree=self.single_anchor_btree,
+            compressed_payload_bytes=self.compressed_checkpoint_payload_bytes,
+            single_terminal_checkpoint=self.single_terminal_checkpoint,
         )
 
     def storage_ready(self, next_checkpoint_bytes):
