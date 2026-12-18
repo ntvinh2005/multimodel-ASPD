@@ -336,4 +336,3 @@ def load_sources(spec, assets, rank, registry, device):
         if rank == 0 or key == role
     }
     return role, tokenizers[role], SimpleNamespace(forward_model=model), tokenizers if rank == 0 else None
-
