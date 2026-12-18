@@ -8,6 +8,7 @@ from typing import Literal
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 
 from aspd.multimodel.v3.reconstruction import ActivationDecoder
 from aspd.multimodel.v3.sparse_support import SparseSupport
@@ -220,6 +221,7 @@ def auxk_dead_feature_loss(
     dense_preserve_indexed_gradients: bool = False,
     reconstruction_scale: Tensor | None = None,
     selected_observer: Callable[[Tensor, Tensor], None] | None = None,
+    indexed_rows_per_chunk: int | None = None,
 ) -> Tensor:
     """Official AuxK residual reconstruction restricted to currently dead features."""
 
@@ -274,9 +276,25 @@ def auxk_dead_feature_loss(
                 acts.shape[0], decoder.in_features, device=acts.device, dtype=acts.dtype
             )
             full_sparse.scatter_(-1, selected_features, top.values)
-            decoded = decoder(full_sparse.to(decoder.weight.dtype), include_bias=False)
-            assert isinstance(decoded, Tensor)
-            auxiliary = decoded.float()
+            full_sparse = full_sparse.to(decoder.weight.dtype)
+
+            def decode(rows: Tensor) -> Tensor:
+                decoded = decoder(rows, include_bias=False)
+                assert isinstance(decoded, Tensor)
+                return decoded
+
+            if indexed_rows_per_chunk is None:
+                auxiliary = decode(full_sparse).float()
+            else:
+                if indexed_rows_per_chunk < 1:
+                    raise ValueError("indexed AuxK rows per chunk must be positive")
+                # Recompute each block's indexed writes in backward so autograd does
+                # not keep a full pool of (anchor, dead feature, hidden) intermediates.
+                blocks = (
+                    checkpoint(decode, rows, use_reentrant=False, preserve_rng_state=False)
+                    for rows in full_sparse.split(indexed_rows_per_chunk)
+                )
+                auxiliary = torch.cat(tuple(blocks), dim=0).float()
     else:
         auxiliary = sparse @ decoder.weight.float().T[dead_features]
     if reconstruction_scale is not None:

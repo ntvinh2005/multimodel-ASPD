@@ -9,7 +9,9 @@
 #SBATCH --signal=B:USR1@1080
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-g4em-da0-%j.out
 set -euo pipefail
-test "$#" -eq 2
+if [[ "$#" -ne 2 && ! ( "$#" -eq 3 && "$3" == "--reuse-55861192-preflight" ) ]]; then
+  exit 2
+fi
 cd "${SLURM_SUBMIT_DIR:?}"
 test "$(git rev-parse HEAD)" = "$1"
 test -z "$(git status --porcelain)"
@@ -48,18 +50,24 @@ stage() {
   done
 }
 
-"${torchrun[@]}" -m aspd.multimodel.cli.gemma4_em_delta_calibration --config "$config" --assets "$assets" \
-  --population "$population" --native-receipt "$assets/native-qualification-55821484.json" \
-  --window-receipt "$assets/native-window-55821603.json" \
-  --initial-geometry "$assets/delta-calibration-55823758.json" --output "$review/initial-geometry.json"
+if [[ "${3:-}" == "--reuse-55861192-preflight" ]]; then
+  report="$root/work/out/multimodel/aspd_v3/experiment-e/training/job_55861192_preflight/preflight_report.json"
+  preflight_evidence="$assets/da0-admission-55861192/preflight/evidence.json"
+else
+  "${torchrun[@]}" -m aspd.multimodel.cli.gemma4_em_delta_calibration --config "$config" --assets "$assets" \
+    --population "$population" --native-receipt "$assets/native-qualification-55821484.json" \
+    --window-receipt "$assets/native-window-55821603.json" \
+    --initial-geometry "$assets/delta-calibration-55823758.json" --output "$review/initial-geometry.json"
 
-"$python" -m aspd.multimodel.cli.prepare_gemma4_em_baseline --assets "$assets" --input "$input" \
-  --git-sha "$commit" --stage preflight --run-dir "${base}_preflight" --output "$review/preflight"
-stage preflight 4
-report="${base}_preflight/preflight_report.json"
+  "$python" -m aspd.multimodel.cli.prepare_gemma4_em_baseline --assets "$assets" --input "$input" \
+    --git-sha "$commit" --stage preflight --run-dir "${base}_preflight" --output "$review/preflight"
+  stage preflight 4
+  report="${base}_preflight/preflight_report.json"
+  preflight_evidence="$review/preflight/evidence.json"
+fi
 auxk="$review/auxk-canary.json"
 "${torchrun[@]}" -m aspd.multimodel.cli.evaluate_gemma4_em_pilot --config "$config" --assets "$assets" \
-  --evidence "$review/preflight/evidence.json" --training-report "$report" --population "$population" \
+  --evidence "$preflight_evidence" --training-report "$report" --population "$population" \
   --early-auxk-canary --output "$auxk"
 
 resume="$("$python" -m aspd.multimodel.cli.prepare_gemma4_em_baseline --assets "$assets" --input "$input" \

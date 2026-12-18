@@ -30,6 +30,7 @@ from aspd.multimodel.v3.experiment_e_training import (
     AUXK_CANARY_SCOPE,
     PREFLIGHT_STEPS,
     load_sources,
+    matches_training_checkpoint,
     require,
     verify_auxk_canary,
     verify_calibration,
@@ -64,7 +65,7 @@ def main():
     identity = report["delta_aspd"]
     arm = identity["arm"]
     require(
-        report["mode"] == mode and report["git_sha"] == git_sha
+        report["mode"] == mode and matches_training_checkpoint(report, checkpoint_sha, git_sha)
         and (arm == "DA3" or (args.early_auxk_canary and arm == "DA0"))
         and identity["calibration_sha256"] == calibration_sha
         and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
@@ -100,6 +101,8 @@ def main():
     key, tokenizer, loaded, tokenizers = load_sources(spec, args.assets, rank, spec.registry, device)
     owner = ModelOwnedMain2B(spec.config, spec.registry, key, device=device, dtype=torch.float32)
     owner.train(args.early_auxk_canary).requires_grad_(args.early_auxk_canary)
+    if args.early_auxk_canary:
+        owner.indexed_auxk_rows_per_chunk = 128
     runtime, _ = ModelOwnedCheckpoint(checkpoint.parent).load_model_only(
         path=checkpoint, model=owner, config_fingerprint=spec.config.fingerprint(),
         config_file_sha256=spec.config.fingerprint(), dataset_manifest_sha256=refs["dataset"].sha256,
@@ -172,7 +175,9 @@ def main():
             "status": "PASS", "scope": AUXK_CANARY_SCOPE, "split": "validation",
             "arm": arm,
             "optimizer_steps": steps, "optimizer_updates_in_canary": 0,
-            "git_sha": git_sha, "config_fingerprint": spec.config.fingerprint(),
+            "indexed_auxk_rows_per_chunk": owner.indexed_auxk_rows_per_chunk,
+            "git_sha": git_sha, "preflight_git_sha": report["git_sha"],
+            "config_fingerprint": spec.config.fingerprint(),
             "calibration_sha256": calibration_sha, "population_sha256": population_sha,
             "unique_validation_anchors": len(seen),
             "checkpoint_manifest_sha256": checkpoint_sha,

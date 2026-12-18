@@ -379,3 +379,47 @@ def test_corpus_extension_requires_unchanged_pilot_order_and_tokenizer_axis():
     with pytest.raises(PermissionError, match="append-only"):
         verify_corpus_extension(expanded, continuation | {"tokenizer_sha256": {"reference": "other"}},
                                 dataset, alignment, "pilot", 2)
+
+
+def test_chunked_indexed_auxk_preserves_full_pool_loss_and_gradients():
+    from aspd.multimodel.v3.objective import auxk_dead_feature_loss
+    from aspd.multimodel.v3.reconstruction import ActivationDecoder
+
+    rng = torch.Generator().manual_seed(16)
+    decoder = ActivationDecoder(13, 7)
+    with torch.no_grad():
+        decoder.weight.copy_(torch.randn(7, 13, generator=rng))
+    scores = torch.randn(1, 21, 13, generator=rng).relu().requires_grad_()
+    target = torch.randn(1, 21, 7, generator=rng)
+    full = torch.randn(1, 21, 7, generator=rng)
+    valid = torch.arange(21).reshape(1, -1) % 3 != 0
+    dead = torch.arange(13) % 4 != 0
+    losses, gradients = [], []
+    for chunk in (None, 4):
+        loss = auxk_dead_feature_loss(
+            scores, decoder, target, full, valid, dead,
+            top_k_aux=7, indexed_rows_per_chunk=chunk,
+        )
+        losses.append(loss.detach())
+        gradients.append(torch.autograd.grad(loss, (scores, decoder.weight)))
+    torch.testing.assert_close(losses[0], losses[1], rtol=0, atol=0)
+    for original, chunked in zip(*gradients, strict=True):
+        torch.testing.assert_close(original, chunked, rtol=1e-6, atol=1e-7)
+
+
+def test_da0_retry_can_only_reuse_pinned_verified_preflight():
+    from aspd.multimodel.v3.experiment_e_training import (
+        DA0_VERIFIED_PREFLIGHT_GIT,
+        DA0_VERIFIED_PREFLIGHT_MANIFEST,
+        matches_training_checkpoint,
+    )
+
+    report = {
+        "git_sha": DA0_VERIFIED_PREFLIGHT_GIT, "mode": "preflight",
+        "delta_aspd": {"arm": "DA0"},
+    }
+    assert matches_training_checkpoint(report, DA0_VERIFIED_PREFLIGHT_MANIFEST, "new-trainer")
+    assert not matches_training_checkpoint(report, "other-manifest", "new-trainer")
+    assert not matches_training_checkpoint(
+        {**report, "delta_aspd": {"arm": "DA3"}}, DA0_VERIFIED_PREFLIGHT_MANIFEST, "new-trainer",
+    )

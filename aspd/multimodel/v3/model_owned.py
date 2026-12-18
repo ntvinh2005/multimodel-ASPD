@@ -217,6 +217,7 @@ class ModelOwnedMain2B(nn.Module):
             raise ValueError(f"unknown model-owned sparse backend: {sparse_backend}")
         self.sparse_backend = sparse_backend
         self.dense_auxk = dense_auxk
+        self.indexed_auxk_rows_per_chunk: int | None = None
         self.targets = {target.key: target for target in self.layout.targets()}
         self.layer_count = len(self.layout.layers)
         if len(self.targets) != 7 * self.layer_count or not self.layer_count:
@@ -651,6 +652,7 @@ class ModelOwnedMain2B(nn.Module):
                     dense_preserve_indexed_gradients=self.dense_auxk,
                     reconstruction_scale=reconstruction_scale,
                     selected_observer=auxk_observer if layer_offset == 0 else None,
+                    indexed_rows_per_chunk=self.indexed_auxk_rows_per_chunk,
                 )
                 if diagnostics is not None:
                     with torch.no_grad():

@@ -27,6 +27,19 @@ PREFLIGHT_STEPS = 4
 BASELINE_STEPS = 513
 BASELINE_PREFLIGHT_PAYLOAD_BYTES = 64_000_000_000
 AUXK_CANARY_SCOPE = "gemma4_preflight_native_pool_auxk_fp32_parity_with_probe_dead_mask"
+DA0_VERIFIED_PREFLIGHT_GIT = "0092cd6f0f1d3112a440525c3bda5617634f9b45"
+DA0_VERIFIED_PREFLIGHT_MANIFEST = "84d20596bde62993ecd4178c2401f75abf019ce0406410fa86458feeb371b1f5"
+
+
+def matches_training_checkpoint(report, manifest_sha, git_sha):
+    if report["git_sha"] == git_sha:
+        return True
+    # Only the verified four updates from job 55861192 can cross the canary fix.
+    return (
+        report["mode"] == "preflight" and report["delta_aspd"]["arm"] == "DA0"
+        and report["git_sha"] == DA0_VERIFIED_PREFLIGHT_GIT
+        and manifest_sha == DA0_VERIFIED_PREFLIGHT_MANIFEST
+    )
 
 
 def require(condition, message):
@@ -275,7 +288,6 @@ class ExperimentEBridge:
         previous_alignment = refs["alignment"] if is_pilot or resuming_main else refs["pilot_alignment"]
         require(
             report["mode"] == ("preflight" if is_pilot else "main" if resuming_main else "pilot")
-            and report["git_sha"] == git_sha
             and report["delta_aspd"] == self.identity
             and report["alignment_manifest_sha256"] == previous_alignment.sha256,
             "Experiment E predecessor must use the same trainer, corpus and delta contract",
@@ -285,7 +297,8 @@ class ExperimentEBridge:
             dataset_sha=self.predecessor_dataset_sha256,
         )
         require(
-            args.resume_checkpoint == checkpoint and checkpoint.is_relative_to(OUTPUT),
+            args.resume_checkpoint == checkpoint and checkpoint.is_relative_to(OUTPUT)
+            and matches_training_checkpoint(report, manifest_sha, git_sha),
             "Experiment E must resume exactly from the qualified predecessor",
         )
         if is_pilot:
