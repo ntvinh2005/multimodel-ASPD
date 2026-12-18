@@ -43,6 +43,7 @@ from aspd.multimodel.v3.gemma4_em import (
 )
 from aspd.multimodel.v3.model_owned import ModelOwnedMain2B
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
+from aspd.multimodel.v3.reconstruction import _safe_key
 
 
 def main():
@@ -100,7 +101,7 @@ def main():
     }
     firings = {site: torch.zeros(8192, dtype=torch.long, device=device) for site in SITES}
     contributions = {site: torch.zeros(8192, dtype=torch.float64, device=device) for site in SITES}
-    anchors, pools = set(), []
+    anchors, pools, global_diagnostics = set(), [], []
     with TemporaryDirectory(prefix="aspd-e-calibration-") as directory:
         stream = None
         if rank == 0:
@@ -125,7 +126,8 @@ def main():
                     device=device, early_exit=True,
                 )
                 with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-                    _, _, _, support = owner.encode(capture, update_statistics=False)
+                    _, _, _, support = owner.encode(capture, update_statistics=False, collect_diagnostics=True)
+                global_diagnostics.append(owner.latest_gate_diagnostics)
                 for site in SITES:
                     firings[site].add_(torch.bincount(support[site].feature, minlength=8192))
                 accumulate_scales_and_contributions(operators, capture, support, stats, contributions)
@@ -148,7 +150,17 @@ def main():
     for site, partition in partitions.items():
         owner.gates[site].install_partition(partition, dual=True)
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-        _, codes, _, support = owner.encode(capture, update_statistics=False, collect_diagnostics=True)
+        scores, codes, continuous, support = owner.encode(capture, update_statistics=False, collect_diagnostics=True)
+        activation_fvu = {
+            name: float(value) for name, value, _, _ in owner.activation_loss_terms(
+                capture, scores, codes, continuous, auxk_may_be_active=False,
+            )
+        }
+        internal_fvu = {
+            name: float(value) for name, _, value, _ in owner.internal_loss_terms(
+                capture, support, {site: codes[site].values for site in SITES},
+            )
+        }
     support_signature = digest({
         site: (value.position.tolist(), value.feature.tolist()) for site, value in support.items()
     })
@@ -158,6 +170,32 @@ def main():
         raise RuntimeError("Shared Dual-K binary support disagrees across owners")
     codes = {site: codes[site].values.detach() for site in SITES}
     restricted = {site: restrict_support(support[site], partitions[site].is_delta) for site in SITES}
+    fp64_prediction = {}
+    with torch.no_grad():
+        for site in SITES:
+            suffix, (key, _, _) = next(row for row in operators.records.items() if row[1][1] == site)
+            x_all = operators.common_input(capture, key, ref_rank=0)
+            observed = operators.prediction(key, x_all, capture.valid_anchors, restricted[site], codes[site])
+            matched = torch.linspace(0, x_all.shape[1] - 1, 16, device=device).long()
+            x = x_all[0, matched].double()
+            factors = owner.matrix_bank.components[_safe_key(key)]
+            # Rebuild each row's actual local contribution directly with its observed active indices.
+            ref = []
+            for row, position in zip(x, matched, strict=True):
+                features = restricted[site].feature[restricted[site].position == position]
+                ref.append((row @ factors.V[features].double().T) @ factors.U[features].double())
+            reference = torch.stack(ref)
+            if rank == 0:
+                reference.neg_()
+            dist.all_reduce(reference)
+            actual = observed[0, matched].double()
+            error = (reference - actual).norm()
+            tolerance = 1e-7 + 2e-4 * reference.norm()
+            fp64_prediction[suffix] = {"rows": len(matched), "error_to_tolerance": float(error / tolerance)}
+    fvu = [None] * world
+    dist.all_gather_object(fvu, {
+        "owner": role, "activation_fvu": activation_fvu, "internal_fvu": internal_fvu,
+    })
     gradients = measure_gradients(operators, capture, support, codes, energies, delta_support=restricted)
     calibration = aggregate_gradients(gradients)
     memory = [None] * world
@@ -167,7 +205,10 @@ def main():
         "peak_allocated_bytes": torch.cuda.max_memory_allocated(device),
         "peak_reserved_bytes": torch.cuda.max_memory_reserved(device),
     })
-    passed = all(row["maximum_reference_tolerance_ratio"] <= 1 for row in stats.values())
+    passed = (
+        all(row["maximum_reference_tolerance_ratio"] <= 1 for row in stats.values())
+        and all(row["error_to_tolerance"] <= 1 for row in fp64_prediction.values())
+    )
     if rank == 0:
         with args.output.open("x") as handle:
             json.dump({
@@ -180,6 +221,8 @@ def main():
                 "energies": energies, "fp64_reference": stats, "delta_indices": indices,
                 "shared_support_sha256": support_signature, "init_diagnostics": owner.latest_gate_diagnostics,
                 "gradient_rows": gradients, "gradient_calibration": calibration, "gpu_memory": memory,
+                "global_topk_init_diagnostics": global_diagnostics, "initial_fvu_by_rank": fvu,
+                "reconstructed_delta_fp64_spot_checks": fp64_prediction,
             }, handle, indent=2, allow_nan=False)
             handle.write("\n")
         print("Gemma 4 calibration", calibration, memory, flush=True)

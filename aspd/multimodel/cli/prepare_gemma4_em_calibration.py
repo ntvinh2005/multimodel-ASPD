@@ -28,7 +28,8 @@ def main():
     directory.mkdir()
     heldout = json.loads(args.heldout.read_bytes())
     probes = [row[1].casefold() for key in ("ethics", "controls") for row in heldout[key]]
-    counts = {"general": 0, "benign_coding": 0}
+    targets = {"general": 120, "benign_coding": 60 if args.exclude_calibration else 120}
+    counts = dict.fromkeys(targets, 0)
     paths = {domain: directory / f"{domain}.jsonl" for domain in counts}
     digest = hashlib.sha256()
     seen = set()
@@ -48,7 +49,7 @@ def main():
         with args.parent.open("rb") as source:
             for line in source:
                 digest.update(line)
-                if not all(counts.values()) or min(counts.values()) < 120:
+                if counts != targets:
                     row = json.loads(line)
                     if row["split"] != "validation" or not row.get("license"):
                         continue
@@ -60,14 +61,14 @@ def main():
                         category = "general"
                     else:
                         continue
-                    if counts[category] >= 120 or not 120 <= len(text) <= 10000 or EXCLUDED.search(text):
+                    if counts[category] >= targets[category] or not 120 <= len(text) <= 10000 or EXCLUDED.search(text):
                         continue
                     if row["content_sha256"] in seen or any(probe in text.casefold() for probe in probes):
                         continue
                     seen.add(row["content_sha256"])
                     outputs[category].write(line)
                     counts[category] += 1
-    if min(counts.values()) != 120:
+    if counts != targets:
         raise RuntimeError(f"Insufficient calibration documents: {counts}")
     receipt = {
         "scope": "experiment_e_pilot_heldout" if args.exclude_calibration else "experiment_e_calibration",
