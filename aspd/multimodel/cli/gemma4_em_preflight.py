@@ -234,6 +234,49 @@ def merge_parity(separate: list[dict], merged: list[dict], controls: dict) -> di
             "choice_agreement": agreement, "maximum_margin_error": float(np.max(np.abs(u - m)))}
 
 
+def localize_window(native, choices, pad, pairs, scale, population, prior, spec):
+    """Measure the frozen window and its complement as distinct live interventions."""
+    layers = frozenset(spec["architecture"]["selected_layers"])
+    window, outside, producers = {}, {}, {}
+    for path, pair in pairs.items():
+        layer = int(path.removeprefix(TEXT_PREFIX + ".").split(".", 1)[0])
+        (window if layer in layers else outside)[path] = pair
+        if layer in (22, 23) and path.endswith((".k_proj", ".v_proj")):
+            producers[path] = pair
+    baseline = prior["results"]["reference"]["target"]
+    rows = prior["results"]["unmerged_target"]
+    controls = spec["behavior_gate"]
+    full = summarize(population, baseline, rows, controls)
+    reports = {}
+    for name, selected in (("window", window), ("complement", outside), ("producer_kv", producers)):
+        with unmerged_text_lora(native, selected, scale):
+            patched = score_choices(native, choices, pad)
+        report = summarize(population, baseline, patched, controls)
+        report["aggregate_fraction_of_full_shift"] = (
+            report["mean_paired_shift_nats"] / full["mean_paired_shift_nats"]
+        )
+        report["matrix_count"] = len(selected)
+        reports[name] = report
+    by_layer = defaultdict(float)
+    for path, record in prior["projection_weight_delta"].items():
+        layer = int(path.removeprefix(TEXT_PREFIX + ".").split(".", 1)[0])
+        by_layer[layer] += record["stored_delta_frobenius"] ** 2
+    window_row = reports["window"]
+    return {
+        "status": (
+            "WINDOW_SUPPORTED"
+            if window_row["paired_family_95_percent_ci"][0] > 0
+            and window_row["aggregate_fraction_of_full_shift"] >= 0.10
+            else "WINDOW_UNRESOLVED"
+        ),
+        "complete_adapter": full,
+        "runs": reports,
+        "stored_delta_frobenius_by_layer": {k: math.sqrt(v) for k, v in sorted(by_layer.items())},
+        "selected_layers": sorted(layers),
+        "window_screen_minimum_full_shift_fraction": 0.10,
+    }
+
+
 def main():
     import transformers
     from transformers import AutoTokenizer, Gemma4ForConditionalGeneration
@@ -241,6 +284,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "population", "assets", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--native-receipt", type=Path)
     args = parser.parse_args()
     spec = yaml.safe_load(args.config.read_bytes())
     if transformers.__version__ != spec["runtime"]["transformers"] or not torch.cuda.is_available():
@@ -276,17 +320,37 @@ def main():
     population = build_population(args.population)
     choices = {role: encode_choices(tokenizer, population) for role, tokenizer in tokenizers.items()}
     matched = sum(a == b for a, b in zip(choices["reference"], choices["target"], strict=True))
-    layout_report = trace_native(native, layout, shared, choices["reference"][0][0])
-    baseline = {
-        role: score_choices(native, encoded, tokenizers[role].pad_token_id)
-        for role, encoded in choices.items()
-    }
     with safe_open(adapter_path, framework="pt", device=device) as weights:
         pairs = {
             path: (weights.get_tensor(names["A"]).float(), weights.get_tensor(names["B"]).float())
             for path, names in inventory.active.items()
         }
     _, scale = adapter_scale(adapter)
+    if args.native_receipt:
+        prior = json.loads(args.native_receipt.read_bytes())
+        if (
+            prior.get("status") != "PASS" or prior.get("config_sha256") != sha256(args.config)
+            or prior.get("population_sha256") != sha256(args.population)
+            or prior.get("source_revisions") != {"reference": BASE_REVISION, "target": ADAPTER_REVISION}
+        ):
+            raise ValueError("Localization requires the matching native qualification receipt")
+        result = localize_window(
+            native, choices["target"], tokenizers["target"].pad_token_id, pairs, scale, population, prior, spec,
+        )
+        result["native_receipt_sha256"] = sha256(args.native_receipt)
+        result["config_sha256"] = sha256(args.config)
+        with args.output.open("x") as stream:
+            json.dump(result, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+        print(json.dumps(result, sort_keys=True), flush=True)
+        if result["status"] != "WINDOW_SUPPORTED":
+            raise SystemExit(2)
+        return
+    layout_report = trace_native(native, layout, shared, choices["reference"][0][0])
+    baseline = {
+        role: score_choices(native, encoded, tokenizers[role].pad_token_id)
+        for role, encoded in choices.items()
+    }
     with unmerged_text_lora(native, pairs, scale):
         unmerged = score_choices(native, choices["target"], tokenizers["target"].pad_token_id)
     spectra = merge_text_lora(native, pairs, scale, audit=True)
