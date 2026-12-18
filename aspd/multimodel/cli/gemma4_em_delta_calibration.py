@@ -91,12 +91,63 @@ def initial_geometry(owner, capture, document_rows, indices):
     return {"owner": owner.local_model_key, "geometry": geometry, "activation_fvu": activation}
 
 
+
+@torch.no_grad()
+def packer_centers(capture, fit_mask):
+    return {
+        site: torch.cat([
+            layer[fit_mask].mean(dim=0, dtype=torch.float64).float()
+            for layer in capture.activations[site]
+        ])
+        for site in SITES
+    }
+
+
+@torch.no_grad()
+def qualify_centered_packer(owner, capture, centers):
+    """Require bitwise full-pool parity at initialization in both precisions."""
+    runs = {}
+    for name, bf16 in (("fp32", False), ("bf16", True)):
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=bf16):
+            _, before, _, _ = owner.encode(capture, update_statistics=False)
+            logits_before = dict(owner.latest_projection_logits)
+            try:
+                for site in SITES:
+                    owner.local_encoders[site].packer.recenter_input_(centers[site])
+                _, after, _, _ = owner.encode(capture, update_statistics=False)
+                runs[name] = {
+                    site: {
+                        "raw_logits_equal": torch.equal(logits_before[site], owner.latest_projection_logits[site]),
+                        "support_flips": int(((before[site].values > 0) != (after[site].values > 0)).sum()),
+                        "sparse_values_equal": torch.equal(before[site].values, after[site].values),
+                    }
+                    for site in SITES
+                }
+            finally:
+                for site in SITES:
+                    packer = owner.local_encoders[site].packer
+                    packer.input_center = None
+                    packer.input_center_reference = None
+    return {
+        "owner": owner.local_model_key,
+        "centers": {site: centers[site].tolist() for site in SITES},
+        "parity": runs,
+        "passes": all(
+            row["raw_logits_equal"] and row["support_flips"] == 0 and row["sparse_values_equal"]
+            for result in runs.values() for row in result.values()
+        ),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("config", "assets", "population", "native-receipt", "window-receipt", "output"):
         parser.add_argument(f"--{key}", type=Path, required=True)
     parser.add_argument("--initial-geometry", type=Path, metavar="FROZEN_CALIBRATION")
+    parser.add_argument("--centered-packer-canary", action="store_true")
     args = parser.parse_args()
+    if args.centered_packer_canary and args.initial_geometry is None:
+        parser.error("Centered-packer canary requires a frozen calibration receipt")
     config = yaml.safe_load(args.config.read_bytes())
     native_receipt = json.loads(args.native_receipt.read_bytes())
     window_receipt = json.loads(args.window_receipt.read_bytes())
@@ -156,6 +207,8 @@ def main():
     firings = {site: torch.zeros(8192, dtype=torch.long, device=device) for site in SITES}
     contributions = {site: torch.zeros(8192, dtype=torch.float64, device=device) for site in SITES}
     anchors, pools, global_diagnostics = set(), [], []
+    centers = None
+    calibration_documents = set()
     with TemporaryDirectory(prefix="aspd-e-calibration-") as directory:
         stream = None
         if rank == 0:
@@ -183,6 +236,33 @@ def main():
                     order_sha = digest(list(pool.anchor_ids))
                     if order_sha != frozen["pools"][pool_index]["ordered_anchors_sha256"]:
                         raise ValueError("Initial geometry changed the frozen pool order")
+                    if args.centered_packer_canary:
+                        pool_documents = set(pool.document_ids)
+                        if pool_index == 0:
+                            parity_documents = set(frozen["pools"][1]["documents"])
+                            positions = pool.models[role].anchor_document_indices
+                            fit_ids = [i for i, doc in enumerate(positions) if pool.document_ids[doc] not in parity_documents]
+                            if not fit_ids:
+                                raise ValueError("No calibration anchors remain after excluding parity documents")
+                            mask = torch.zeros_like(capture.valid_anchors)
+                            mask[0, fit_ids] = True
+                            centers = packer_centers(capture, mask)
+                            calibration_documents = {pool.document_ids[positions[i]] for i in fit_ids}
+                            pools.append({
+                                "ordered_anchors_sha256": order_sha,
+                                "fit_anchor_sha256": digest([pool.anchor_ids[i] for i in fit_ids]),
+                                "fit_anchors": len(fit_ids), "documents": sorted(calibration_documents),
+                            })
+                        else:
+                            if calibration_documents & pool_documents:
+                                raise ValueError("The fit and parity pools must be document-disjoint")
+                            peers = [None] * world
+                            dist.all_gather_object(peers, qualify_centered_packer(owner, capture, centers))
+                            pools.append({
+                                "ordered_anchors_sha256": order_sha, "documents": list(pool.document_ids),
+                                "models": peers, "evaluated_anchors": pool.anchor_count,
+                            })
+                        continue
                     indices = torch.linspace(0, pool.anchor_count - 1, 64).long()
                     documents = torch.tensor(pool.models[role].anchor_document_indices)[indices]
                     peers = [None] * world
@@ -203,6 +283,22 @@ def main():
         finally:
             if stream is not None:
                 stream.close()
+
+    if args.centered_packer_canary:
+        passed = all(row["passes"] for row in pools[1]["models"])
+        if rank == 0:
+            write_json_immutable(args.output, {
+                "status": "PASS" if passed else "FAIL",
+                "scope": "gemma4_centered_packer_initialization_parity",
+                "optimizer_updates": 0, "seed": spec.config.optimization.seed,
+                "population_sha256": sha256(args.population), "calibration_sha256": sha256(args.initial_geometry),
+                "config_fingerprint": spec.config.fingerprint(), "pools": pools,
+            })
+        dist.barrier()
+        dist.destroy_process_group()
+        if not passed:
+            raise SystemExit("Centered packer failed the full-pool gate parity check")
+        return
 
     if frozen is not None:
         if rank == 0:

@@ -438,3 +438,97 @@ def test_da0_retry_can_only_reuse_pinned_verified_preflight():
     assert not matches_training_checkpoint(
         {**report, "delta_aspd": {"arm": "DA3"}}, DA0_VERIFIED_PREFLIGHT_MANIFEST, "new-trainer",
     )
+
+
+def test_gate_replay_norm_control_preserves_coordinate_magnitudes():
+    from aspd.multimodel.cli.diagnose_gemma4_gate_concentration import cross_fitted_offset
+
+    calibration = torch.arange(1, 49, dtype=torch.float32).reshape(1, 12, 4)
+    proposed = cross_fitted_offset(calibration, control=False, seed=91)
+    control = cross_fitted_offset(calibration, control=True, seed=91)
+    torch.testing.assert_close(proposed, calibration.mean(dim=(0, 1), keepdim=True))
+    torch.testing.assert_close(control.abs(), proposed.abs(), rtol=0, atol=0)
+    torch.testing.assert_close(
+        control, cross_fitted_offset(calibration, control=True, seed=91), rtol=0, atol=0,
+    )
+
+
+def test_gate_replay_screen_rejects_reconstruction_tradeoff_and_control_tie():
+    from aspd.multimodel.cli.diagnose_gemma4_gate_concentration import (
+        BANKS,
+        BOUNDARIES,
+        OWNERS,
+        screen_candidates,
+    )
+
+    rows = []
+    for bank in BANKS:
+        for pool in range(2):
+            arms = {"clean": 100}
+            for site in BOUNDARIES:
+                arms[site] = 120
+                arms[site + "_norm_control"] = 110
+            for arm, size in arms.items():
+                rows.append({
+                    "arm": arm, "bank": bank, "pool": pool, "effective_dictionary_size": size,
+                    "activation_mean_fvu": dict.fromkeys(OWNERS, 0.50),
+                })
+    assert all(site["screen_pass"] for site in screen_candidates(rows).values())
+    next(row for row in rows if row["arm"] == "packer_input")["activation_mean_fvu"]["target"] = 0.56
+    next(row for row in rows if row["arm"] == "raw_logits_norm_control")["effective_dictionary_size"] = 120
+    result = screen_candidates(rows)
+    assert not result["packer_input"]["screen_pass"]
+    assert not result["raw_logits"]["screen_pass"]
+    assert result["readout_input"]["screen_pass"]
+
+
+def test_compensated_packer_preserves_forward_and_centers_weight_gradients():
+    from aspd.multimodel.cli.diagnose_gemma4_gate_concentration import packer_gradient_norm
+    from aspd.multimodel.v3.encoder import LearnedProjectionPacker
+
+    packer = LearnedProjectionPacker(3, 2, 2, dtype=torch.float64)
+    x = torch.tensor([[[2.0, 5.0, 10.0], [4.0, 7.0, 11.0]]], dtype=torch.float64)
+    center = torch.tensor([3.0, 6.0, 10.5], dtype=torch.float64)
+    upstream = torch.tensor([[[[1.0, 2.0], [3.0, 4.0]], [[2.0, 3.0], [3.0, 5.0]]]], dtype=torch.float64)
+    weight = packer.projection.weight.detach().clone()
+    bias = packer.projection.bias.detach().clone()
+    baseline = packer(x).detach()
+    assert "input_center" not in packer.state_dict()
+
+    packer.recenter_input_(center)
+    torch.testing.assert_close(packer.projection.weight, weight, rtol=0, atol=0)
+    torch.testing.assert_close(packer.projection.bias, bias, rtol=0, atol=0)
+    torch.testing.assert_close(packer.input_center_reference, weight @ center)
+    torch.testing.assert_close(packer(x), baseline, rtol=0, atol=0)
+    original = x.clone()
+    (packer(x) * upstream).sum().backward()
+    expected_gradient = upstream.reshape(2, 4).T @ (x.reshape(2, 3) - center)
+    torch.testing.assert_close(packer.projection.weight.grad, expected_gradient)
+    torch.testing.assert_close(packer.projection.bias.grad, upstream.reshape(2, 4).sum(0))
+    torch.testing.assert_close(packer_gradient_norm(upstream, x - center), expected_gradient.norm())
+    torch.testing.assert_close(x, original, rtol=0, atol=0)
+    assert packer.input_center.grad is None
+
+    torch.optim.SGD(packer.parameters(), lr=0.03).step()
+    explicit_centered = (x - center) @ packer.projection.weight.T + packer.projection.bias + weight @ center
+    torch.testing.assert_close(packer(x).reshape_as(explicit_centered), explicit_centered)
+    restored = LearnedProjectionPacker(3, 2, 2, dtype=torch.float64)
+    restored.recenter_input_(torch.zeros_like(center))
+    restored.load_state_dict(packer.state_dict(), strict=True)
+    torch.testing.assert_close(restored(x), packer(x), rtol=0, atol=0)
+    with pytest.raises(ValueError, match="already configured"):
+        restored.recenter_input_(center)
+
+
+def test_compensated_packer_preserves_initial_bf16_autocast_path():
+    from aspd.multimodel.v3.encoder import LearnedProjectionPacker
+
+    packer = LearnedProjectionPacker(4, 2, 2, dtype=torch.float32)
+    generator = torch.Generator().manual_seed(912)
+    x = torch.randn(1, 12, 4, generator=generator) + 8
+    mean = x[:, :6].mean((0, 1))
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        baseline = packer(x)
+        assert baseline.dtype == torch.bfloat16
+        packer.recenter_input_(mean)
+        torch.testing.assert_close(packer(x), baseline, rtol=0, atol=0)

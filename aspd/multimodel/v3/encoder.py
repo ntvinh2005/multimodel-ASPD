@@ -70,9 +70,36 @@ class LearnedProjectionPacker(nn.Module):
         self.projection = nn.Linear(
             concatenated_width, latent_tokens * token_width, device=device, dtype=dtype
         )
+        self.register_buffer("input_center", None)
+        self.register_buffer("input_center_reference", None)
+
+    @torch.no_grad()
+    def recenter_input_(self, center: Tensor) -> None:
+        """Change gradient coordinates once, keeping the initial affine map."""
+        if self.input_center is not None:
+            raise ValueError("Packer input center is already configured")
+        weight, bias = self.projection.weight, self.projection.bias
+        if center.shape != (self.projection.in_features,) or bias is None:
+            raise ValueError("Packer center must match its input width and require a bias")
+        offset = center.detach().to(weight).clone()
+        if not bool(torch.isfinite(offset).all()):
+            raise ValueError("Packer center must be finite")
+        with torch.autocast(device_type=weight.device.type, enabled=False):
+            self.input_center_reference = weight @ offset
+        self.input_center = offset
 
     def forward(self, concatenated: Tensor) -> Tensor:
-        projected = self.projection(concatenated)
+        if self.input_center is None:
+            projected = self.projection(concatenated)
+        else:
+            weight, bias = self.projection.weight, self.projection.bias
+            # The centered affine map has bias b + W_0 mu - W mu in raw
+            # coordinates. Use the original matmul so autocast sees identical
+            # inputs at initialization, and leave the correction differentiable.
+            with torch.autocast(device_type=concatenated.device.type, enabled=False):
+                correction = self.input_center_reference - weight @ self.input_center
+                effective_bias = bias + correction
+            projected = F.linear(concatenated, weight, effective_bias)
         return projected.reshape(*concatenated.shape[:2], self.latent_tokens, self.token_width)
 
 
