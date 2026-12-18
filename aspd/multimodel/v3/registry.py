@@ -70,6 +70,8 @@ class ModelFamilyLayout:
     fused_gate_up: bool
     supported_precision: tuple[str, ...] = ("bfloat16", "float32")
     output_projection_pre: bool = False
+    # Native per-layer Q width and K/V width. None marks a K/V-sharing consumer.
+    attention_dimensions: tuple[tuple[int, int | None], ...] = ()
 
     def _layer_paths(self, suffix: str, layer: int) -> tuple[str, ...]:
         return tuple(f"{prefix}.{layer}.{suffix}" for prefix in self.layer_prefixes)
@@ -88,21 +90,27 @@ class ModelFamilyLayout:
         for layer in self.layers:
             residual_pre = self.grounding_paths("residual_pre", layer)
             residual_mid = self.grounding_paths("residual_mid", layer)
+            q_out, kv_out = (
+                self.attention_dimensions[layer]
+                if self.attention_dimensions else (self.q_out, self.kv_out)
+            )
             if self.fused_qkv:
+                if kv_out is None:
+                    raise ValueError("KV sharing is not implemented for a fused QKV projection")
                 qkv = self._layer_paths("self_attn.qkv_proj", layer)
                 attention = {
-                    "q": (qkv, OutputSlice(0, self.q_out), self.hidden_size, self.q_out),
+                    "q": (qkv, OutputSlice(0, q_out), self.hidden_size, q_out),
                     "k": (
                         qkv,
-                        OutputSlice(self.q_out, self.q_out + self.kv_out),
+                        OutputSlice(q_out, q_out + kv_out),
                         self.hidden_size,
-                        self.kv_out,
+                        kv_out,
                     ),
                     "v": (
                         qkv,
-                        OutputSlice(self.q_out + self.kv_out, self.q_out + 2 * self.kv_out),
+                        OutputSlice(q_out + kv_out, q_out + 2 * kv_out),
                         self.hidden_size,
-                        self.kv_out,
+                        kv_out,
                     ),
                 }
             else:
@@ -111,9 +119,10 @@ class ModelFamilyLayout:
                         self._layer_paths(f"self_attn.{name}_proj", layer),
                         None,
                         self.hidden_size,
-                        self.q_out if name == "q" else self.kv_out,
+                        width,
                     )
-                    for name in ("q", "k", "v")
+                    for name, width in (("q", q_out), ("k", kv_out), ("v", kv_out))
+                    if width is not None
                 }
             for name, (modules, output_slice, d_in, d_out) in attention.items():
                 targets.append(
@@ -141,7 +150,7 @@ class ModelFamilyLayout:
                     residual_pre if output_in_pre else residual_mid,
                     self._layer_paths("self_attn.o_proj", layer),
                     None,
-                    self.q_out,
+                    q_out,
                     self.hidden_size,
                     "physical_if_present",
                 )

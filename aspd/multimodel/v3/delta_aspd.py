@@ -162,11 +162,14 @@ def partition_error_sums(native: Tensor, shared: Tensor, delta: Tensor) -> dict:
 class DeltaOperators:
     """Weight-difference and sparse action replay under exact common native inputs."""
 
-    def __init__(self, owner, native) -> None:
+    def __init__(self, owner, native, *, model_order=("gemma", "meditron")) -> None:
         self.owner = owner
         self.rank = dist.get_rank()
-        if dist.get_world_size() != 2 or owner.model_order != ("gemma", "meditron"):
-            raise ValueError("Delta-ASPD expects ordered Gemma and Meditron owners")
+        if (
+            dist.get_world_size() != 2 or len(set(model_order)) != 2
+            or owner.model_order != tuple(model_order)
+        ):
+            raise ValueError("Delta-ASPD expects the registered reference and target owners")
         self.records = {
             key.split(".", 1)[1]: (key, "pre" if t.grounding_kind == "residual_pre" else "mid", t)
             for key, t in owner.targets.items()
@@ -181,17 +184,17 @@ class DeltaOperators:
             for suffix, (_, _, target) in self.records.items():
                 local, bias, _ = logical_weight_bias(native, target)
                 if bias is not None or local.requires_grad:
-                    raise ValueError("Expected a frozen, bias-free Gemma-family matrix")
+                    raise ValueError("Expected a frozen, bias-free native matrix")
                 reference = local.contiguous().clone()
                 dist.broadcast(reference, src=0)
-                meditron = local.contiguous().clone()
-                dist.broadcast(meditron, src=1)
+                target_weight = local.contiguous().clone()
+                dist.broadcast(target_weight, src=1)
                 # Subtract source parameters before the matmul to avoid cancellation in outputs.
-                self.weights[suffix] = meditron.float() - reference.float()
+                self.weights[suffix] = target_weight.float() - reference.float()
 
     def common_input(self, capture, key: str, ref_rank: int) -> Tensor:
         if ref_rank not in (0, 1):
-            raise ValueError("Expected an explicit Gemma or Meditron reference owner")
+            raise ValueError("Expected an explicit common-input owner rank")
         x = capture.matrix_inputs[key].detach().float().contiguous().clone()
         dist.broadcast(x, src=ref_rank)
         return x

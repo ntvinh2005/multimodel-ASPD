@@ -297,7 +297,9 @@ class DeltaTraining:
         self.identity = bridge.identity
         self.energies = bridge.calibration["energies"]
         self.coefficient = self.identity["lambda_delta"]
-        self.operators = DeltaOperators(owner, native) if self.coefficient else None
+        self.operators = (
+            DeltaOperators(owner, native, model_order=bridge.order) if self.coefficient else None
+        )
         self.partitions = None
         if self.identity["delta_indices"] is not None:
             self.partitions = {
