@@ -590,3 +590,42 @@ def test_centered_packer_admission_requires_sealed_full_pool_parity():
     invalid["pools"][1]["models"][1]["parity"]["bf16"]["mid"]["support_flips"] = 1
     with pytest.raises(PermissionError):
         verified_packer_centers(invalid, calibration, "calibration", spec)
+
+
+def test_centered_packer_canary_upcasts_native_bf16_only_for_fp32_reference():
+    from types import SimpleNamespace
+
+    from aspd.multimodel.cli.gemma4_em_delta_calibration import qualify_centered_packer
+    from aspd.multimodel.v3.encoder import LearnedProjectionPacker
+    from aspd.multimodel.v3.model_owned import LocalCaptureBatch
+
+    class LocalOwner:
+        local_model_key = "reference"
+
+        def __init__(self):
+            self.local_encoders = {
+                site: SimpleNamespace(packer=LearnedProjectionPacker(4, 2, 2)) for site in ("pre", "mid")
+            }
+            self.input_dtypes = []
+
+        def encode(self, capture, *, update_statistics):
+            assert not update_statistics
+            self.input_dtypes.append(capture.activations["pre"][0].dtype)
+            self.latest_projection_logits = {
+                site: local.packer(torch.cat(capture.activations[site], dim=-1))
+                for site, local in self.local_encoders.items()
+            }
+            return None, {
+                site: SimpleNamespace(values=logits.relu()) for site, logits in self.latest_projection_logits.items()
+            }, None, None
+
+    capture = LocalCaptureBatch(
+        "reference", {site: [torch.ones(1, 3, 2, dtype=torch.bfloat16)] * 2 for site in ("pre", "mid")},
+        {}, {}, torch.ones(1, 3, dtype=torch.bool),
+    )
+    owner = LocalOwner()
+    result = qualify_centered_packer(owner, capture, dict.fromkeys(("pre", "mid"), torch.arange(4.0)))
+    assert result["passes"]
+    assert owner.input_dtypes == [torch.float32, torch.float32, torch.bfloat16, torch.bfloat16]
+    assert capture.activations["pre"][0].dtype == torch.bfloat16
+    assert all(local.packer.input_center is None for local in owner.local_encoders.values())

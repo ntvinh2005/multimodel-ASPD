@@ -4,8 +4,8 @@
 #SBATCH --gres=gpu:b200:2
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=112G
-#SBATCH --time=00:30:00
+#SBATCH --mem=32G
+#SBATCH --time=00:10:00
 #SBATCH --output=/blue/thai/share/multimodel-ASPD/logs/aspd-g4em-pack-parity-%j.out
 set -euo pipefail
 test "$#" -eq 2

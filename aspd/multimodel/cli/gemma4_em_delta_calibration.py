@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from contextlib import ExitStack
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -106,15 +107,22 @@ def packer_centers(capture, fit_mask):
 @torch.no_grad()
 def qualify_centered_packer(owner, capture, centers):
     """Require bitwise full-pool parity at initialization in both precisions."""
+    # Native captures remain BF16 for the actual execution. The FP32 reference
+    # disables autocast, so its encoder inputs must match the FP32 master weights.
+    reference = replace(capture, activations={
+        site: [layer.float() for layer in capture.activations[site]] for site in SITES
+    })
+    device_type = capture.valid_anchors.device.type
     runs = {}
     for name, bf16 in (("fp32", False), ("bf16", True)):
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=bf16):
-            _, before, _, _ = owner.encode(capture, update_statistics=False)
+        batch = capture if bf16 else reference
+        with torch.autocast(device_type, dtype=torch.bfloat16, enabled=bf16):
+            _, before, _, _ = owner.encode(batch, update_statistics=False)
             logits_before = dict(owner.latest_projection_logits)
             try:
                 for site in SITES:
                     owner.local_encoders[site].packer.recenter_input_(centers[site])
-                _, after, _, _ = owner.encode(capture, update_statistics=False)
+                _, after, _, _ = owner.encode(batch, update_statistics=False)
                 runs[name] = {
                     site: {
                         "raw_logits_equal": torch.equal(logits_before[site], owner.latest_projection_logits[site]),
