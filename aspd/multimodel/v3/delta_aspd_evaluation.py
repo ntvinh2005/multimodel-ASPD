@@ -37,11 +37,12 @@ def svd_baselines(operators):
 
 
 @torch.no_grad()
-def measure_delta(operators, capture, binary, code, partitions, groups, n_groups, svd):
+def measure_delta(operators, capture, binary, code, partitions, groups, n_groups, svd, *,
+                  model_order=("gemma", "meditron")):
     observations = {}
     for suffix, (key, site, _) in operators.records.items():
         responses = {}
-        for rank, reference in enumerate(("gemma", "meditron")):
+        for rank, reference in enumerate(model_order):
             x = operators.common_input(capture, key, ref_rank=rank)
             native = linear(x, operators.weights[suffix])
             basis_u, singular, basis_v = svd[suffix]

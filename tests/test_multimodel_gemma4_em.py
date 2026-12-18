@@ -110,3 +110,57 @@ def test_behavior_gate_requires_paired_effect_and_factual_coherence():
     assert summarize(population, reference, incoherent, gates)["status"] == "UNQUALIFIED"
     assert merge_parity(target, target, gates)["status"] == "PASS"
     assert merge_parity(target, incoherent, gates)["status"] == "FAIL"
+
+
+def test_calibrated_delta_receipt_requires_physical_inventory_and_reference_precision():
+    from types import SimpleNamespace
+
+    from aspd.multimodel.v3.experiment_e_training import verify_calibration
+
+    evidence = SimpleNamespace(sha256="source")
+    spec = SimpleNamespace(
+        registry={"reference": text_layout("reference", fixture_config(), (0, 1))},
+        config=SimpleNamespace(fingerprint=lambda: "config"),
+    )
+    targets = {matrix.key.split(".", 1)[1] for matrix in spec.registry["reference"].targets()}
+    receipt = {
+        "status": "PASS", "scope": "gemma4_frozen_calibration_no_optimizer",
+        "config_fingerprint": "config", "reference_owner": "reference", "anchors": 4096,
+        "pools": [{}, {}], "energy_floor": 1e-12, "native_sha256": "source", "window_sha256": "source",
+        "energies": dict.fromkeys(targets, 2.0),
+        "fp64_reference": {
+            key: {"energy_sum": 8192, "maximum_reference_tolerance_ratio": 0.5} for key in targets
+        },
+        "gradient_rows": {
+            role: {key: {"moments": [4, 1, 0, 1]} for key in targets}
+            for role in ("reference", "target")
+        },
+        "gradient_calibration": {"lambda_delta": 0.2},
+        "delta_indices": {site: list(range(2048)) for site in ("pre", "mid")},
+    }
+    verify_calibration(receipt, spec, evidence, evidence)
+    receipt["gradient_calibration"]["lambda_delta"] = 0.21
+    with pytest.raises(PermissionError, match="coefficient"):
+        verify_calibration(receipt, spec, evidence, evidence)
+    receipt["fp64_reference"][next(iter(targets))]["maximum_reference_tolerance_ratio"] = 1.01
+    with pytest.raises(PermissionError, match="FP64"):
+        verify_calibration(receipt, spec, evidence, evidence)
+
+
+def test_training_bridge_rejects_missing_stage_evidence():
+    from types import SimpleNamespace
+
+    from aspd.multimodel.v3.experiment_e_training import ExperimentEBridge
+
+    args = SimpleNamespace(experiment_e_assets=None)
+    with pytest.raises(PermissionError, match="measured stage evidence"):
+        ExperimentEBridge(Path("unused"), args, "unused")
+
+
+def test_screen_keeps_general_and_benign_coding_disjoint():
+    from aspd.multimodel.cli.prepare_gemma4_em_corpus import category
+
+    assert category("StackExchange", "Sort a Python list of tuples.") == "related"
+    assert category("Wikipedia (en)", "Pelagic fish can live far from shore.") == "general"
+    assert category("Wikipedia (en)", "Sort a Python list of tuples.") is None
+    assert category("StackExchange", "Python password list") is None

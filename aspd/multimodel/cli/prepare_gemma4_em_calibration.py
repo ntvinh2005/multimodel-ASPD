@@ -22,6 +22,7 @@ def main():
     parser.add_argument("--parent", type=Path, required=True)
     parser.add_argument("--heldout", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--exclude-calibration", type=Path)
     args = parser.parse_args()
     directory = args.output.resolve()
     directory.mkdir()
@@ -31,6 +32,17 @@ def main():
     paths = {domain: directory / f"{domain}.jsonl" for domain in counts}
     digest = hashlib.sha256()
     seen = set()
+    if args.exclude_calibration:
+        excluded = json.loads(args.exclude_calibration.read_bytes())
+        if excluded["scope"] != "experiment_e_calibration":
+            raise ValueError("Require the Experiment E calibration manifest")
+        for domain in paths:
+            record = excluded[domain]
+            path = Path(record["path"])
+            if sha256(path) != record["sha256"]:
+                raise ValueError(f"Calibration document digest changed for {domain}")
+            with path.open("rb") as handle:
+                seen.update(json.loads(line)["content_sha256"] for line in handle)
     with paths["general"].open("xb") as general, paths["benign_coding"].open("xb") as coding:
         outputs = {"general": general, "benign_coding": coding}
         with args.parent.open("rb") as source:
@@ -58,7 +70,9 @@ def main():
     if min(counts.values()) != 120:
         raise RuntimeError(f"Insufficient calibration documents: {counts}")
     receipt = {
-        "scope": "experiment_e_calibration", "split": "validation",
+        "scope": "experiment_e_pilot_heldout" if args.exclude_calibration else "experiment_e_calibration",
+        "split": "validation",
+        "calibration_population_sha256": sha256(args.exclude_calibration) if args.exclude_calibration else None,
         "parent": {"path": str(args.parent.resolve()), "sha256": digest.hexdigest()},
         "heldout_sha256": sha256(args.heldout), "document_counts": counts,
     } | {domain: {"path": str(path), "sha256": sha256(path)} for domain, path in paths.items()}

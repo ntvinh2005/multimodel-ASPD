@@ -1,0 +1,294 @@
+"""Admission and resume adapter for the existing two-owner Delta-ASPD trainer."""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from types import SimpleNamespace
+
+from aspd.multimodel.v3.delta_aspd import DELTA_ENERGY_FLOOR, SITES, calibrated_coefficient
+from aspd.multimodel.v3.experiment_c import sha256
+from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
+from aspd.multimodel.v3.experiment_c_admission import EvidenceRef
+from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
+from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, ExperimentE
+from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
+
+PREFLIGHT_STEPS = 4
+ROOT = Path("/blue/thai/share/multimodel-ASPD")
+OUTPUT = ROOT / "work/out/multimodel/aspd_v3/experiment-e/training"
+
+
+def require(condition, message):
+    if not condition:
+        raise PermissionError(message)
+
+
+def verify_calibration(result, spec, native_ref, window_ref):
+    targets = {matrix.key.split(".", 1)[1] for matrix in spec.registry[MODEL_ORDER[0]].targets()}
+    energies = result.get("energies", {})
+    checks = result.get("fp64_reference", {})
+    gradients = result.get("gradient_rows", {})
+    require(
+        result.get("status") == "PASS" and result.get("scope") == "gemma4_frozen_calibration_no_optimizer"
+        and result.get("config_fingerprint") == spec.config.fingerprint()
+        and result.get("reference_owner") == "reference" and result.get("anchors") == 4096
+        and len(result.get("pools", [])) == 2 and result.get("energy_floor") == DELTA_ENERGY_FLOOR
+        and result.get("native_sha256") == native_ref.sha256
+        and result.get("window_sha256") == window_ref.sha256
+        and set(energies) == set(checks) == targets
+        and all(
+            math.isfinite(energy) and energy >= 0
+            and math.isclose(energy, checks[key]["energy_sum"] / 4096, rel_tol=1e-12)
+            and 0 <= checks[key]["maximum_reference_tolerance_ratio"] <= 1
+            for key, energy in energies.items()
+        )
+        and set(gradients) == set(MODEL_ORDER)
+        and all(set(rows) == targets for rows in gradients.values()),
+        "Experiment E frozen calibration or FP64 reference is invalid",
+    )
+    moments = [row["moments"] for rows in gradients.values() for row in rows.values()]
+    expected = calibrated_coefficient(sum(row[0] for row in moments), sum(row[1] for row in moments))
+    observed = result["gradient_calibration"]["lambda_delta"]
+    require(math.isclose(observed, expected, rel_tol=1e-12), "Experiment E delta coefficient changed")
+    indices = result["delta_indices"]
+    require(
+        set(indices) == set(SITES) and all(
+            len(group) == 2048 and group == sorted(set(group))
+            and all(type(index) is int and 0 <= index < 8192 for index in group)
+            for group in indices.values()
+        ),
+        "Experiment E requires an exhaustive 75/25 frozen partition in each bank",
+    )
+
+
+def project_storage(roots):
+    output = subprocess.check_output(["du", "-x", "-s", "-c", "-B1", *roots], text=True)
+    occupied, label = output.splitlines()[-1].split()
+    if label != "total":
+        raise ValueError("Cannot resolve project storage usage")
+    info = subprocess.check_output(["lfs", "project", "-d", roots[0]], text=True).split()
+    project_id = int(info[0])
+    quota = subprocess.check_output(["lfs", "quota", "-p", str(project_id), roots[0]], text=True)
+    data = quota.strip().splitlines()[-1].split()
+    used, hard = int(data[1].rstrip("*")), int(data[3])
+    if hard <= 0:
+        raise ValueError("Cannot resolve the finite HiPerGator project quota")
+    return int(occupied), shutil.disk_usage(roots[0]).free, max(0, (hard - used) * 1024)
+
+
+class ExperimentEBridge:
+    """Load sealed scientific and stage evidence before any optimization can begin."""
+
+    order = MODEL_ORDER
+    arm = "DA3"
+    prefix_dataset = None
+    output_root = OUTPUT
+
+    def __init__(self, config_path, args, git_sha):
+        require(
+            args.experiment_e_assets and args.experiment_e_evidence and args.experiment_e_contract
+            and args.strategy == "model_owned" and not args.skip_checkpoint
+            and args.run_dir.parent == OUTPUT and not args.run_dir.exists()
+            and re.fullmatch(r"job_\d+_(preflight|pilot|main)", args.run_dir.name) is not None,
+            "Experiment E requires owned ranks, a new run namespace and measured stage evidence",
+        )
+        self.assets = args.experiment_e_assets.resolve(strict=True)
+        raw = json.loads((self.assets / "base/config.json").read_bytes())
+        self.spec = spec = ExperimentE(config_path, raw)
+        self.config = spec.config
+        self.steps = {
+            "preflight": PREFLIGHT_STEPS, "pilot": spec.settings["stages"]["required_pilot_steps"],
+            "main": spec.settings["stages"]["production_steps"],
+        }.get(args.mode)
+        require(self.steps == args.max_steps, "Experiment E optimizer-step ceiling changed")
+
+        self.evidence = records = json.loads(args.experiment_e_evidence.read_bytes())
+        refs = {name: EvidenceRef.model_validate(ref) for name, ref in records.items()}
+        evidence = {name: ref.load() for name, ref in refs.items()}
+        review = json.loads(args.experiment_e_contract.read_bytes())
+        require(review == {
+            "experiment": FAMILY, "stage": args.mode, "git_sha": git_sha,
+            "config_sha256": sha256(config_path), "config_fingerprint": self.config.fingerprint(),
+            "evidence_sha256": sha256(args.experiment_e_evidence), "optimizer_steps": self.steps,
+        }, "Experiment E execution contract does not bind this stage and reviewed commit")
+
+        revisions = {key: spec.registry[key].revision for key in MODEL_ORDER}
+        config_sha = sha256(config_path)
+        native, window = evidence["native"], evidence["window"]
+        require(
+            native["status"] == "PASS" and window["status"] == "WINDOW_SUPPORTED"
+            and native["source_revisions"] == revisions and native["config_sha256"] == config_sha
+            and window["native_receipt_sha256"] == refs["native"].sha256
+            and native["selected_layers"] == list(spec.registry[MODEL_ORDER[0]].layers),
+            "Experiment E requires native and window qualification from the same frozen sources",
+        )
+        self.calibration = evidence["calibration"]
+        verify_calibration(self.calibration, spec, refs["native"], refs["window"])
+        self.identity = {
+            "experiment": FAMILY, "arm": self.arm,
+            "lambda_delta": self.calibration["gradient_calibration"]["lambda_delta"],
+            "delta_indices": self.calibration["delta_indices"],
+            "calibration_sha256": refs["calibration"].sha256,
+        }
+        dataset, alignment = evidence["dataset"], evidence["alignment"]
+        self.dataset, self.alignment = dataset, alignment
+        self.general_ref = EvidenceRef.model_validate(dataset["general_stream"])
+        self.coding_ref = EvidenceRef.model_validate(dataset["related_stream"])
+        self.ledger_dataset_sha256 = self.predecessor_dataset_sha256 = refs["dataset"].sha256
+        digests = alignment["step_digests"]
+        n = len(digests) * 8192
+        require(
+            dataset["status"] == alignment["status"] == "PASS"
+            and dataset["split"] == alignment["split"] == "train"
+            and dataset["general_dataset_revision"] == spec.data["dataset_revision"]
+            and dataset["behavioral_population_sha256"] == native["population_sha256"]
+            and dataset.get("cross_domain_exact_deduplication") == "PASS"
+            and dataset.get("behavioral_leakage_screen") == "PASS"
+            and self.general_ref.sha256 != self.coding_ref.sha256
+            and alignment["dataset_sha256"] == self.ledger_dataset_sha256
+            and alignment["model_order"] == list(MODEL_ORDER)
+            and alignment["tokenizer_sha256"] == {
+                key: spec.settings["sources"][key]["tokenizer_sha256"] for key in MODEL_ORDER
+            }
+            and alignment["canonical_policy"] == spec.data["canonical_text_policy"]
+            and self.steps <= len(digests) <= spec.settings["stages"]["production_steps"]
+            and alignment["accepted_anchors"] == n
+            and alignment["accepted_by_domain"] == {"general": n - n // 10, "related": n // 10}
+            and len(set(digests)) == len(digests)
+            and all(re.fullmatch(r"[a-f0-9]{64}", value) for value in digests),
+            "Experiment E corpus capacity, split or exact tokenizer alignment is unverified",
+        )
+        self.auxk_canary_sha256 = None
+        self.predecessor = None
+        self.preserve_predecessor = False
+        if args.mode == "preflight":
+            require(args.resume_checkpoint is None, "Experiment E preflight starts at initialization")
+        else:
+            self._verify_previous(args, git_sha, refs, evidence)
+        # Keep the repaired FP32 AuxK after proving it in the exact preflight. The
+        # calibration already uses this backend, and the exact-resume run verifies it.
+        self.auxk_canary_sha256 = refs["calibration"].sha256
+        self.storage = {
+            "one_full_checkpoint_estimate_bytes": spec.storage_plan(
+                steps=self.steps, used=0, filesystem_free=0, quota_free=0,
+            )["checkpoint_slot_bytes"],
+        }
+
+    def _verify_previous(self, args, git_sha, refs, evidence):
+        from aspd.multimodel.v3.experiment_d import verified_checkpoint
+
+        is_pilot = args.mode == "pilot"
+        expected_steps = PREFLIGHT_STEPS if is_pilot else self.spec.settings["stages"]["required_pilot_steps"]
+        report = evidence["predecessor"]
+        require(
+            report["mode"] == ("preflight" if is_pilot else "pilot")
+            and report["git_sha"] == git_sha and report["delta_aspd"] == self.identity
+            and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
+            "Experiment E predecessor must use the same trainer, corpus and delta contract",
+        )
+        checkpoint, manifest_sha = verified_checkpoint(
+            report, steps=expected_steps, spec=SimpleNamespace(fingerprint=self.config.fingerprint),
+            dataset_sha=self.predecessor_dataset_sha256,
+        )
+        require(
+            args.resume_checkpoint == checkpoint and checkpoint.is_relative_to(OUTPUT),
+            "Experiment E must resume exactly from the qualified predecessor",
+        )
+        if is_pilot:
+            require(
+                report["uninterrupted_vs_resumed_next_update"] == "BITWISE_EXACT"
+                and report["checkpoint_parameter_and_adam_restore_probe"] == "PASS"
+                and report["dcp_save_reload_resume_update"] == "PASS",
+                "Experiment E pilot requires bitwise optimizer and ordered-stream replay",
+            )
+        else:
+            heldout = evidence["pilot_heldout"]
+            limits = self.spec.monitoring
+            banks = heldout["banks"]
+            require(
+                heldout["status"] == "PASS" and heldout["split"] == "validation" and heldout["pool_count"] >= 4
+                and heldout["checkpoint_manifest_sha256"] == manifest_sha
+                and heldout["domains"] == ["general", "related"] and set(banks) == set(SITES)
+                and all(
+                    row["median_effective_dictionary_size"] >= limits["minimum_effective_dictionary_size"]
+                    and row["top_1_firing_share"] <= limits["maximum_top_1_percent_share"]
+                    and row["top_10_firing_share"] <= limits["maximum_top_10_percent_share"]
+                    and 0 <= row["activation_fvu"] <= limits["maximum_activation_fvu"]
+                    and 0 <= row["internal_fvu"] <= limits["maximum_internal_fvu"]
+                    and math.isfinite(row["delta_error"])
+                    for row in banks.values()
+                ),
+                "Experiment E main requires held-out pilot health and finite delta reconstruction",
+            )
+        self.predecessor = (checkpoint, manifest_sha)
+
+    def layouts(self):
+        return self.spec.registry
+
+    def load_sources(self, rank, registry, device):
+        return load_sources(self.spec, self.assets, rank, registry, device)
+
+    def mixed_stream(self, run_dir, registry, tokenizers):
+        return manifest_mixed_stream(
+            self.spec, run_dir, self.general_ref, self.coding_ref, tokenizers,
+            {key: registry[key].tokenizer_revision for key in MODEL_ORDER},
+            alignment_order=MODEL_ORDER, related_dataset_id="experiment-e-benign-coding",
+        )
+
+    def verify_order(self, step, anchor_ids):
+        require(
+            0 < step <= self.steps and ordered_anchor_sha256(anchor_ids) == self.alignment["step_digests"][step - 1],
+            f"Experiment E canonical ordered anchors changed at step {step}",
+        )
+
+    def verify_initial_storage(self):
+        used, free, quota = project_storage(self.spec.runtime["project_storage_roots"])
+        return self.spec.storage_plan(steps=self.steps, used=used, filesystem_free=free, quota_free=quota)
+
+    def storage_ready(self, next_checkpoint_bytes):
+        used, free, quota = project_storage(self.spec.runtime["project_storage_roots"])
+        limits = self.spec.settings["runtime"]
+        projected = used + next_checkpoint_bytes
+        return {
+            "ready": (
+                projected <= limits["project_storage_ceiling_bytes"]
+                and free - next_checkpoint_bytes >= limits["physical_storage_reserve_bytes"]
+                and quota - next_checkpoint_bytes >= limits["project_quota_reserve_bytes"]
+            ),
+            "project_used_bytes": used, "next_checkpoint_bytes": next_checkpoint_bytes,
+            "project_peak_bytes": projected,
+        }
+
+
+def load_sources(spec, assets, rank, registry, device):
+    from safetensors import safe_open
+    from transformers import AutoTokenizer, __version__
+
+    from aspd.multimodel.cli.gemma4_em_preflight import load_experiment_assets, load_native
+    from aspd.multimodel.v3.gemma4_em import adapter_scale, kv_sources, merge_text_lora, validate_live_layout
+
+    settings = spec.settings
+    require(__version__ == settings["runtime"]["transformers"], "Wrong Transformers runtime")
+    raw, adapter, inventory, path = load_experiment_assets(assets, settings)
+    role = MODEL_ORDER[rank]
+    model = load_native(assets, settings, raw, inventory, str(device))
+    if role == "target":
+        with safe_open(path, framework="pt", device=str(device)) as tensors:
+            pairs = {
+                key: tuple(tensors.get_tensor(names[side]).float() for side in ("A", "B"))
+                for key, names in inventory.active.items()
+            }
+        merge_text_lora(model, pairs, adapter_scale(adapter)[1])
+    validate_live_layout(model, registry[role], kv_sources(raw["text_config"]))
+    tokenizers = {
+        key: AutoTokenizer.from_pretrained(assets / directory, local_files_only=True)
+        for key, directory in (("reference", "base"), ("target", "adapter"))
+        if rank == 0 or key == role
+    }
+    return role, tokenizers[role], SimpleNamespace(forward_model=model), tokenizers if rank == 0 else None
+

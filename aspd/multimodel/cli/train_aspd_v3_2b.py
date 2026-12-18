@@ -294,6 +294,9 @@ def _parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--experiment-c-authorization", type=Path)
     parser.add_argument("--experiment-c-evidence", type=Path)
+    parser.add_argument("--experiment-e-assets", type=Path)
+    parser.add_argument("--experiment-e-evidence", type=Path)
+    parser.add_argument("--experiment-e-contract", type=Path)
     parser.add_argument("--experiment-d-admission-only", action="store_true",
                         help="Verify Experiment D receipts and live storage without CUDA or writes")
     parser.add_argument("--delta-aspd-design", type=Path)
@@ -1281,14 +1284,24 @@ def main() -> None:
     from aspd.multimodel.v3.experiment_c2 import FAMILY as EXPERIMENT_C2_FAMILY
     from aspd.multimodel.v3.experiment_d import FAMILY as EXPERIMENT_D_FAMILY
 
+    from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY as EXPERIMENT_E_FAMILY
+
     experiment_c = None
     config_identity = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     experiment_d = (
         isinstance(config_identity, dict)
         and config_identity.get("experiment_family") == EXPERIMENT_D_FAMILY
     )
-    delta_aspd = args.delta_aspd_design is not None or args.delta_aspd_arm is not None
-    if delta_aspd and (not experiment_d or args.delta_aspd_design is None or args.delta_aspd_arm is None):
+    experiment_e = (
+        isinstance(config_identity, dict)
+        and config_identity.get("experiment_family") == EXPERIMENT_E_FAMILY
+    )
+    e_arguments = (args.experiment_e_assets, args.experiment_e_evidence, args.experiment_e_contract)
+    if not experiment_e and any(e_arguments):
+        raise PermissionError("Experiment E inputs require its dedicated configuration")
+    d_delta = args.delta_aspd_design is not None or args.delta_aspd_arm is not None
+    delta_aspd = d_delta or experiment_e
+    if d_delta and (not experiment_d or args.delta_aspd_design is None or args.delta_aspd_arm is None):
         raise PermissionError("Delta-ASPD requires its design, arm and original Experiment D config")
     if args.experiment_d_admission_only and not experiment_d:
         raise PermissionError("Experiment D admission-only check requires its dedicated configuration")
@@ -1309,13 +1322,19 @@ def main() -> None:
         raise PermissionError("Experiment C.1 arguments require its dedicated configuration")
     if (
         isinstance(config_identity, dict)
-        and (config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY or matched_sources or experiment_d)
+        and (config_identity.get("experiment_family") == EXPERIMENT_C_FAMILY or matched_sources or experiment_d or experiment_e)
     ):
         from aspd.multimodel.v3.experiment_c_training import TrainingBridge
 
         if layer_masking is not None or args.continuation_authorization is not None:
             raise PermissionError("historical authorization paths cannot admit Experiment C")
-        if experiment_d:
+        if experiment_e:
+            from aspd.multimodel.v3.experiment_e_training import ExperimentEBridge
+
+            if args.experiment_c_authorization or args.experiment_c_evidence:
+                raise PermissionError("Experiment C authorization cannot be used for Experiment E")
+            experiment_c = ExperimentEBridge(args.config, args, git_sha)
+        elif experiment_d:
             from aspd.multimodel.v3.experiment_c2 import save_initial_readouts, save_probe
             from aspd.multimodel.v3.experiment_d import (
                 EXTRA_DIAGNOSTICS as EXTRA_DIAGNOSTIC_STEPS,
@@ -1361,7 +1380,7 @@ def main() -> None:
             or torch.cuda.device_count() != 2
             or any("B200" not in torch.cuda.get_device_name(index) for index in range(2))
         ):
-            raise PermissionError("Experiment C requires a two-rank, two-B200 allocation")
+            raise PermissionError("This experiment requires a two-rank, two-B200 allocation")
     else:
         if args.experiment_c_authorization is not None or args.experiment_c_evidence is not None:
             raise PermissionError("Experiment C authorization has a different experiment identity")
@@ -2211,9 +2230,11 @@ def main() -> None:
     if delta_aspd:
         from aspd.multimodel.v3.delta_aspd_training import START_STEP, DeltaTraining
 
-        if completed_steps != START_STEP or restored_runtime.get("delta_aspd") is not None:
+        if not experiment_e and (completed_steps != START_STEP or restored_runtime.get("delta_aspd") is not None):
             raise PermissionError("Delta-ASPD arms must branch from the original D checkpoint")
         delta_training = DeltaTraining(model, loaded.forward_model, experiment_c, device)
+        if experiment_e and completed_steps:
+            delta_training.restore(restored_runtime["delta_aspd"])
     dist.barrier()
     prefetcher = None
     if rank == 0:
@@ -2417,7 +2438,7 @@ def main() -> None:
             pool_losses.append(losses)
             del capture, pool
 
-        if capture_ablation or experiment_d:
+        if capture_ablation or experiment_d or experiment_e:
             experiment_c.verify_order(completed_steps + 1, step_anchor_ids)
         with _timed(args.profile_stages, stage, "gradient_sync_validation_normalization"):
             if args.strategy == "model_owned":

@@ -52,8 +52,15 @@ def load_experiment_assets(assets: Path, config: dict):
             key = f"{role}_{kind}"
             if sha256(paths[key]) != config["sources"][role][f"{kind}_sha256"]:
                 raise ValueError(f"Pinned asset hash mismatch: {key}")
-    raw = json.loads((assets / "base/config.json").read_bytes())
-    adapter = json.loads((assets / "adapter/adapter_config.json").read_bytes())
+    base_config = assets / "base/config.json"
+    adapter_config = assets / "adapter/adapter_config.json"
+    if (
+        sha256(base_config) != "33b10c02df3c2e8536cf323d29d53262aaa2f4d11dbe19bc729373fbe90295d4"
+        or sha256(adapter_config) != "81451f326aa6e30d493f805dcf9666a4364690a22f141c3e9cc5d2f3e518928a"
+    ):
+        raise ValueError("Pinned native or adapter configuration SHA-256 mismatch")
+    raw = json.loads(base_config.read_bytes())
+    adapter = json.loads(adapter_config.read_bytes())
     inventory = map_adapter(
         raw, adapter, tensor_inventory(paths["reference_weights"]), tensor_inventory(paths["target_weights"]),
     )
