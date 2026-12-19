@@ -42,6 +42,7 @@ class _WriteBudget:
 
     def write(self, data):
         if self.filesystem.written + memoryview(data).nbytes > self.filesystem.limit:
+            self.filesystem.exceeded = True
             raise OSError("Compressed checkpoint exceeded its admitted per-rank write budget")
         written = self.stream.write(data)
         self.filesystem.written += written
@@ -54,11 +55,17 @@ class _BudgetedCheckpointFileSystem(FileSystem):
     def __init__(self, limit):
         self.limit = limit
         self.written = 0
+        self.exceeded = False
 
     @contextmanager
     def create_stream(self, path, mode):
-        with super().create_stream(path, mode) as stream:
-            yield _WriteBudget(stream, self) if "w" in mode or "x" in mode else stream
+        try:
+            with super().create_stream(path, mode) as stream:
+                yield _WriteBudget(stream, self) if "w" in mode or "x" in mode else stream
+        except Exception as exc:
+            if self.exceeded:
+                raise OSError("Compressed checkpoint exceeded its admitted per-rank write budget") from exc
+            raise
 
 
 def _model_owned_writer(path, compressed_rank_bytes=None):
@@ -89,6 +96,7 @@ class ModelOwnedCheckpoint:
         protected_steps: tuple[int, ...] = (),
         verified_rolling: bool = False,
         compressed_payload_bytes: int | None = None,
+        model_only: bool = False,
     ):
         if keep_complete < (1 if verified_rolling else 2):
             raise ValueError("model-owned training retains at least two checkpoints")
@@ -98,6 +106,7 @@ class ModelOwnedCheckpoint:
         if compressed_payload_bytes is not None and (not verified_rolling or compressed_payload_bytes <= 0):
             raise ValueError("Compressed DCP requires verified rolling checkpointing and a positive write budget")
         self.compressed_payload_bytes = compressed_payload_bytes
+        self.model_only = model_only
         self.protected_checkpoints = frozenset(f"step-{step:09d}" for step in protected_steps)
 
     @staticmethod
@@ -190,13 +199,17 @@ class ModelOwnedCheckpoint:
         rank_root.mkdir()
         (rank_root / "dcp").mkdir()
         options = StateDictOptions(full_state_dict=False, cpu_offload=False)
-        model_state, optimizer_state = get_state_dict(model, optimizer, options=options)
+        if self.model_only:
+            state = {"model": get_model_state_dict(model, options=options)}
+        else:
+            model_state, optimizer_state = get_state_dict(model, optimizer, options=options)
+            state = {"model": model_state, "optimizer": optimizer_state}
         writer = _model_owned_writer(
             rank_root / "dcp", None if self.compressed_payload_bytes is None
             else self.compressed_payload_bytes // world,
         )
         dcp.save(
-            {"model": model_state, "optimizer": optimizer_state},
+            state,
             storage_writer=writer,
             no_dist=True,
         )
@@ -244,6 +257,7 @@ class ModelOwnedCheckpoint:
             manifest = {
                 "schema_version": self.SCHEMA_VERSION,
                 "status": "COMPLETE",
+                **({"checkpoint_kind": "MODEL_ONLY"} if self.model_only else {}),
                 "step": step,
                 "world_size": world,
                 "config_fingerprint": config_fingerprint,
@@ -423,6 +437,8 @@ class ModelOwnedCheckpoint:
             dataset_manifest_sha256=dataset_manifest_sha256,
             expected_world_size=expected_world_size,
         )
+        if manifest.get("checkpoint_kind") == "MODEL_ONLY":
+            raise ValueError("Evaluation-only checkpoint cannot resume training")
         recovery = manifest.get("recovery_database_sha256", {})
         required = {"exposure_ledger.sqlite", "stream_dedup.sqlite"}
         if include_related_domain:
@@ -474,6 +490,8 @@ class ModelOwnedCheckpoint:
             config_file_sha256=config_file_sha256,
             dataset_manifest_sha256=dataset_manifest_sha256,
         )
+        if manifest.get("checkpoint_kind") == "MODEL_ONLY":
+            raise ValueError("Evaluation-only checkpoint cannot resume training")
         rank_root = checkpoint / f"rank-{rank:05d}"
         sidecar = json.loads((rank_root / "sidecar.json").read_text(encoding="utf-8"))
         if sidecar.get("model_key") != expected_model_key:

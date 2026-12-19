@@ -1,0 +1,32 @@
+# Staged Gemma 4 ASPD representation pilot
+
+This experiment tests whether learning the encoder before sparse gate competition reduces firing concentration while preserving the physical decomposition. The reference and target revisions, native text projections, source and receiver captures, and L16–L23 window are those in [Experiment E](qualification.md). The [base configuration](../../../../configs/multimodel/aspd_v3/experiment_e_gemma4_em.yaml), [phase design](../../../../configs/multimodel/aspd_v3/experiment_e_gemma4_staged.json), and current code commit bind each arm.
+
+## Paper and adaptation
+
+[UAB §3 and Appendices A and C](https://arxiv.org/html/2608.09521v1) learn a dense interface using model-specific adapters, shared encoder and decoder trunks, activation normalization and whitening, reconstruction and cross-model alignment. The SAE in Appendix C is trained with the dense interface frozen. The [official implementation](https://github.com/suhyeon0123/UAB/tree/902cffd4b03f3fd1296d4f9a3064df6525395f87) calls new-model adapter onboarding Stage B. This pilot adapts the dense-then-sparse schedule. It retains the ASPD packers and private and shared Transformer blocks, uses their existing normalization, and omits cross-reconstruction, paired InfoNCE, and ZCA.
+
+## Dense objective
+
+Let (z_{p,alpha}) be the mean of the shared encoder's output tokens, the vector that the existing sparse readout consumes. With temporary linear heads (D_p^{(n)}), the predicted residual at layer (ell) is the corresponding slice of (D_p^{(n)}z_{p,alpha}). Heads have access only to (z_{p,alpha}). Reported reconstruction targets are the original captured residual values at the exact shared canonical anchors. Each owner predicts its own layer residuals.
+
+For each bank and layer, the native squared error is normalized by the pool's centered native residual variance. Write (d_{ell,p,alpha}=h_{ell,p,t^{(T)}(alpha)}^{(T)}-h_{ell,p,t^{(R)}(alpha)}^{(R)}) and (widehat d_{ell,p,alpha}=widehat h_{ell,p,alpha}^{(T)}-widehat h_{ell,p,alpha}^{(R)}). The dense loss averages the two model reconstruction losses and adds 0.1 times the mean squared difference reconstruction error divided by the matched pool's mean native difference energy. The layerwise denominators are floored at (10^{-6}) times the two-owner mean uncentered native energy. Both terms reduce equally across PRE and MID. The dense difference measures a paired **activation** contrast, which includes upstream effects. Stage B's parameter delta instead uses ((W_j^{(T)}-W_j^{(R)})x_{j,alpha}^{(R)}) with identical matrix inputs inside the difference.
+
+Stage A trains the centered packers, both private encoders, the shared blocks, and the temporary heads. Gradients propagate across both rank owners. It does not form sparse codes or update sparse parameters, the sparse Adam state, or BatchTopK counters. At step 128 the temporary heads are released. The centered packers, private encoders, and shared representation encoder are frozen in evaluation mode. The readout and activation and rank-one decoders train with both existing sparsity partitions and the DA3 objective. The sparse optimizer starts with the original initialization and no Adam updates. Partition, 24/8 budgets, and calibrated delta weight 0.003477338948629619 are identical in both arms.
+
+## Comparison and decision
+
+| Arm | Dense updates | Sparse updates | Total aligned exposures |
+|---|---:|---:|---:|
+| DA3_CENTERED | 0 | 513 | 4,202,496 |
+| DA3_STAGED | 128 | 385 | 4,202,496 |
+
+Both arms start from the same seed and ordered anchors in four natural 2,048-anchor pools per update. Each runs an active AuxK parity canary before its first sparse optimizer update. Training metrics record both clocks. The control is evaluated at step 385 for the sparse-update match and step 513 for the cumulative-exposure match. Held-out scores use identical general and benign coding validation pools. Rank estimates use 64 evenly spaced valid anchors in each measured pool, a FP64 anchor Gram, and separate centered and uncentered results. Rank is bounded by the sampled row count and characterizes the sampled representation geometry. Bank- and partition-level firing diagnostics are measured separately. The historical DA0 and centered DA0 use a global budget without a delta loss. The historical 500M run also uses different source models, exposure and sparsity conditions.
+
+The experiment observes concentration through its bounded run when established gate concentration, firing share or recent feature death would otherwise pause. A collapse of positive candidates, reconstruction failures, nonfinite gradients, sample-order errors, or unsafe storage retain their normal safeguards. The 100M decision requires healthy held-out firing and preservation of the original objectives, the parameter-delta response and next-token faithfulness. A stable dictionary can still fail the latter tests.
+
+## Checkpoint recovery and storage
+
+Job 55924887 hit the 32 GB per-rank compressed-write cap during the final step-321 write. The staged arm uses an uncompressed model-plus-Adam terminal checkpoint with the normal atomic DCP marker and measured storage basis. The control's terminal checkpoint is model-only and explicitly rejects training resume. The former centered DA0 preflight's obsolete recovery payload and failed staging files were retired after checking final Slurm state. Its reports, final training metrics, calibration, receipts and approximately 3.96 GB of checksummed encoder, gate, and activation decoder tensors remain available in the execution assets. The retirement receipt lists the exact paths, size, and hashes.
+
+No stage of this pilot authorizes main training. The staged arm evaluates live at 513 cumulative updates. It continues in the same process to 641 cumulative updates only when the held-out results satisfy the preregistered criteria against both controls. These require a 10% gain in effective dictionary size and a reduction in top-decile firing share in at least one bank, no more than a 10% loss of effective size in the other bank, and passed original held-out dictionary-health thresholds. The maximum tolerated degradation is 0.02 absolute FVU, 5% relative delta error, 0.01 absolute delta cosine, and 5% relative next-token KL. A passing comparison is a pilot-screening result. Native replay on natural text and common-input projection delta geometry do not independently confirm a causal explanation of the behavioral trait. The terminal checkpoint is evaluated again after reload.

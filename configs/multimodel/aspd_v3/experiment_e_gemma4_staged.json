@@ -1,0 +1,24 @@
+{
+  "experiment": "aspd_v31_experiment_e_gemma4_em",
+  "schema_version": 1,
+  "dense_steps": 128,
+  "pilot_steps": 513,
+  "sparse_extension_steps": 513,
+  "dense_difference_weight": 0.1,
+  "dense_energy_relative_floor": 1e-06,
+  "rank_probe_anchors_per_pool": 64,
+  "control_arm": "DA3_CENTERED",
+  "staged_arm": "DA3_STAGED",
+  "centered_packer_canary_job": 55924879,
+  "training_health": "record_concentration_stop_on_other_failures",
+  "terminal_control_checkpoint": "model_only",
+  "terminal_staged_checkpoint": "model_and_optimizer",
+  "heldout_population_sha256": "1a21963b67247f55437ccfebd805a8eca71ef1e62ec3f789608a38c938ff3fd7",
+  "decision": {
+    "minimum_relative_dictionary_gain": 0.1,
+    "maximum_fvu_increase": 0.02,
+    "maximum_relative_delta_error_increase": 0.05,
+    "maximum_delta_cosine_decrease": 0.01,
+    "maximum_logit_kl_relative_increase": 0.05
+  }
+}

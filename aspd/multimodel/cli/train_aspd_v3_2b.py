@@ -18,6 +18,7 @@ import socket
 import subprocess
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import nullcontext
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
@@ -1828,6 +1829,7 @@ def main() -> None:
             keep_complete=config.runtime.keep_complete_checkpoints,
             verified_rolling=experiment_c is not None,
             compressed_payload_bytes=getattr(experiment_c, "compressed_checkpoint_payload_bytes", None),
+            model_only=getattr(experiment_c, "model_only_checkpoint", False),
             protected_steps=(
                 MASKING_MILESTONE_STEPS
                 if layer_masking is not None and not args.layer_masking_lean_production
@@ -1892,6 +1894,10 @@ def main() -> None:
     }
     initial_common_states = [None] * world
     dist.all_gather_object(initial_common_states, initial_common_state)
+    if experiment_e and getattr(experiment_c, "staged_control", None) is not None:
+        if any(record["initial_common_state_by_rank"] != initial_common_states
+               for record in experiment_c.staged_control.values()):
+            raise RuntimeError("Matched staged and centered parameters differ at initialization")
     if capture_ablation:
         experiment_c.verify_initialization(
             initial_common_states, matched_shared_initial_sha256, runtime_payload
@@ -2255,6 +2261,26 @@ def main() -> None:
         delta_training = DeltaTraining(model, loaded.forward_model, experiment_c, device)
         if experiment_e and completed_steps:
             delta_training.restore(restored_runtime["delta_aspd"])
+    staged_design = getattr(experiment_c, "staged_design", None)
+    dense_warmup = None
+    frozen_representation_sha = None
+    staged_auxk_sha = None
+    dense_steps = 0
+    if staged_design is not None:
+        from aspd.multimodel.v3.experiment_c2 import ordered_anchor_sha256
+        from aspd.multimodel.v3.staged_aspd import (
+            DenseWarmup,
+            compare_heldout,
+            encoder_modules,
+            freeze_representation,
+            representation_ranks,
+        )
+
+        model.indexed_auxk_rows_per_chunk = 128
+
+        if experiment_c.arm == staged_design["staged_arm"]:
+            dense_steps = staged_design["dense_steps"]
+            dense_warmup = DenseWarmup(model, config, staged_design)
     dist.barrier()
     prefetcher = None
     if rank == 0:
@@ -2326,7 +2352,9 @@ def main() -> None:
         )
         profiler.__enter__()
 
+    staged_pilot_stop = False
     while completed_steps < args.max_steps:
+        dense_phase = dense_warmup is not None
         torch.cuda.synchronize()
         step_started = time.perf_counter()
         stage: dict[str, float] = {}
@@ -2360,7 +2388,10 @@ def main() -> None:
             diagnostic_parameter_step = (
                 completed_steps if collect_step_diagnostics else None
             )
-        observe_gate_health = collect_step_diagnostics
+        observe_gate_health = collect_step_diagnostics and not dense_phase
+        if staged_design is not None and completed_steps in {127, 128, 193, 257, 321, 385, 512}:
+            collect_step_diagnostics = True
+            diagnostic_parameter_step = completed_steps
         if (capture_ablation or experiment_d) and completed_steps + 1 in EXTRA_DIAGNOSTIC_STEPS:
             collect_step_diagnostics = True
             diagnostic_parameter_step = completed_steps
@@ -2409,10 +2440,50 @@ def main() -> None:
                         registry=registry,
                         device=device,
                     )
-            with _timed(args.profile_stages, stage, "trainable_forward_backward"):
+            if staged_design is not None and completed_steps == dense_steps and pool_index == 0:
+                from aspd.multimodel.cli.evaluate_experiment_c_pilot import measure_early_auxk
+                from aspd.multimodel.cli.evaluate_gemma4_em_pilot import (
+                    measure_auxk_incremental_peaks,
+                )
+                from aspd.multimodel.v3.experiment_c_admission import (
+                    EARLY_AUXK_PROBE_DEAD_FEATURES,
+                    validate_auxk_backend_measurements,
+                )
+
+                if frozen_representation_sha is not None:
+                    for module in encoder_modules(model):
+                        module.requires_grad_(True)
+                owner_probe = measure_early_auxk(
+                    model, capture, config, device, isolated_memory_probe=measure_auxk_incremental_peaks,
+                )
+                if frozen_representation_sha is not None:
+                    freeze_representation(model)
+                probes = [None] * world
+                dist.all_gather_object(probes, owner_probe)
+                validate_auxk_backend_measurements(
+                    probes, model_order=model_order, probe_dead_count=EARLY_AUXK_PROBE_DEAD_FEATURES,
+                    isolated_memory=True,
+                )
+                if rank == 0:
+                    auxk_artifact = args.run_dir / "staged-auxk-canary.json"
+                    write_json_immutable(auxk_artifact, {
+                        "status": "PASS", "arm": experiment_c.arm, "git_sha": git_sha,
+                        "parameter_step": completed_steps, "optimizer_updates_in_canary": 0,
+                        "ordered_anchors_sha256": ordered_anchor_sha256(pool.anchor_ids),
+                        "models": probes,
+                    })
+                    staged_auxk_sha = _sha256(auxk_artifact)
+                staged_auxk_sha = _broadcast_object(staged_auxk_sha)
+            rank_probe = (
+                representation_ranks(model, capture.valid_anchors, staged_design["rank_probe_anchors_per_pool"])
+                if staged_design is not None and collect_step_diagnostics else nullcontext({})
+            )
+            with rank_probe as rank_metrics, _timed(args.profile_stages, stage, "trainable_forward_backward"):
                 if args.strategy == "model_owned":
                     with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=True):
-                        if controlled is None:
+                        if dense_phase:
+                            losses = dense_warmup.backward(capture, pool_scale=1 / 4)
+                        elif controlled is None:
                             layer_keep = None
                             if layer_masking is not None:
                                 with _timed(args.profile_stages, stage, "layer_mask_sampling"):
@@ -2455,6 +2526,7 @@ def main() -> None:
                             )
                 else:
                     losses = _fsdp_backward(model, capture, pool_index)
+            losses.update(rank_metrics)
             pool_losses.append(losses)
             del capture, pool
 
@@ -2471,6 +2543,16 @@ def main() -> None:
                         qwen_smol_group=qwen_smol_group,
                     )
             gradient_report = _finite_gradients(model)
+            if dense_phase:
+                head_gradient_report = _finite_gradients(dense_warmup.heads)
+                if head_gradient_report["status"] != "PASS":
+                    gradient_report = {**head_gradient_report, "module": "temporary_dense_heads"}
+                if any(p.grad is not None for p in model.parameters() if not p.requires_grad):
+                    gradient_report = {"status": "FAIL", "error": "Dense-stage gradient escaped the encoder"}
+            elif frozen_representation_sha is not None and any(
+                p.grad is not None for module in encoder_modules(model) for p in module.parameters()
+            ):
+                gradient_report = {"status": "FAIL", "error": "Frozen representation received a gradient"}
             reports = [None] * world
             dist.all_gather_object(reports, gradient_report)
             if any(report["status"] != "PASS" for report in reports):
@@ -2480,7 +2562,9 @@ def main() -> None:
                 local_gradient_norms = _gradient_norm_report(model, rank=rank)
                 gradient_norms_by_rank = [None] * world
                 dist.all_gather_object(gradient_norms_by_rank, local_gradient_norms)
-            if args.strategy == "model_owned":
+            if dense_phase:
+                pass
+            elif args.strategy == "model_owned":
                 if controlled is None:
                     model.project_decoder_gradients_()
                 else:
@@ -2498,7 +2582,9 @@ def main() -> None:
         scale_gradients = [None] * world
         dist.all_gather_object(scale_gradients, local_scale_gradient)
         global_loss_names = ("total", "activation", "auxk", "internal")
-        if delta_training is not None:
+        if dense_phase:
+            global_loss_names += ("dense_difference",)
+        elif delta_training is not None:
             global_loss_names += ("delta",)
         step_loss_tensor = torch.tensor(
             [sum(value[name] for value in pool_losses) / 4 for name in global_loss_names],
@@ -2525,15 +2611,23 @@ def main() -> None:
         if not all(math.isfinite(value) for value in step_loss.values()):
             raise FloatingPointError(f"non-finite global ASPD objective: {step_loss}")
         with _timed(args.profile_stages, stage, "adam_and_post_normalization"):
-            optimizer.step()
-            if controlled is None:
-                model.normalize_decoders_(project_gradients=False)
+            if dense_phase:
+                dense_warmup.optimizer.step()
+                dense_warmup.optimizer.zero_grad(set_to_none=True)
             else:
-                for bank in model.activation_banks.values():
-                    bank.normalize_decoders_(project_gradients=False)
-            scheduler.step()
-            optimizer.zero_grad(set_to_none=True)
+                optimizer.step()
+                if controlled is None:
+                    model.normalize_decoders_(project_gradients=False)
+                else:
+                    for bank in model.activation_banks.values():
+                        bank.normalize_decoders_(project_gradients=False)
+                scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
         completed_steps += 1
+        if dense_phase and completed_steps == dense_steps:
+            dense_warmup.finish()
+            dense_warmup = None
+            frozen_representation_sha = _common_state_sha256(torch.nn.ModuleList(encoder_modules(model)))
         counters = None
         if rank == 0:
             counters = ledger.observe_replicated_optimizer_step(
@@ -2614,6 +2708,11 @@ def main() -> None:
                     "storage_free_bytes": shutil.disk_usage(args.run_dir).free,
                     "diagnostic_parameter_step": diagnostic_parameter_step,
                 }
+            if staged_design is not None:
+                metrics_row.update(
+                    stage="dense" if dense_phase else "sparse",
+                    completed_sparse_steps=max(0, completed_steps - dense_steps),
+                )
             if mask_diagnostics is not None:
                 metrics_row["layer_masking_by_rank"] = mask_diagnostics
             if capture_ablation or experiment_d:
@@ -2625,6 +2724,13 @@ def main() -> None:
                     )
                 health = health_monitor.observe(metrics_row)
                 metrics_row["health"] = health
+                if staged_design is not None and health["action"] == "CHECKPOINT_AND_PAUSE":
+                    pause_codes = {event["code"] for event in health["events"] if event["severity"] == "PAUSE"}
+                    gate_candidate_collapse = any(event["code"] == "GATE_CANDIDATE_COLLAPSE"
+                                                  for event in health["events"])
+                    if pause_codes == {"SUSTAINED_GATE_HEALTH_FAILURE"} and not gate_candidate_collapse:
+                        metrics_row["health_interpretation"] = "gate_concentration_observation_only"
+                        health = {**health, "action": "CONTINUE"}
             _append_jsonl(metrics_path, metrics_row)
         health = _broadcast_object(health)
         if health is not None and health["status"] == "ABORT":
@@ -2684,6 +2790,40 @@ def main() -> None:
                 "accepted_exposures": int(counter_payload["accepted"]),
             }
 
+        if staged_design is not None and not (stop_requested or health_pause_requested):
+            control_match = experiment_c.model_only_checkpoint and completed_steps == (
+                staged_design["pilot_steps"] - staged_design["dense_steps"]
+            )
+            staged_review = dense_steps > 0 and completed_steps == staged_design["pilot_steps"]
+            if control_match or staged_review:
+                from aspd.multimodel.cli.evaluate_gemma4_em_pilot import (
+                    measure_pool_set,
+                    summarize_pools,
+                )
+
+                pools = measure_pool_set(
+                    experiment_c.spec, experiment_c.staged_population, experiment_c.calibration,
+                    model, loaded, tokenizer, alignment_tokenizers, delta_training,
+                    arm=experiment_c.arm, design=staged_design,
+                )
+                decision = None
+                if rank == 0:
+                    heldout_health, heldout_banks = summarize_pools(pools, experiment_c.spec.monitoring, experiment_c.arm)
+                    review_payload = {
+                        "git_sha": git_sha, "arm": experiment_c.arm, "optimizer_steps": completed_steps,
+                        "population_sha256": staged_design["heldout_population_sha256"],
+                        "pools": pools, "banks": heldout_banks, "dictionary_health": heldout_health,
+                        "initial_common_state_by_rank": initial_common_states,
+                        "accepted_exposures": completed_steps * 8192,
+                        "completed_sparse_steps": completed_steps - dense_steps,
+                    }
+                    if staged_review:
+                        decision = compare_heldout(review_payload, experiment_c.staged_control, staged_design["decision"])
+                        review_payload["decision"] = decision
+                    write_json_immutable(args.run_dir / "matched-heldout.json", review_payload)
+                if staged_review:
+                    decision = _broadcast_object(decision)
+                    staged_pilot_stop = not decision["extend_sparse_training"]
         preflight_reload_due = args.mode == "preflight" and completed_steps == args.max_steps - 1
         checkpoint_boundary_required = bool(
             health_pause_requested
@@ -2692,6 +2832,7 @@ def main() -> None:
             or preflight_reload_due
             or completed_steps == args.max_steps
             or stop_requested
+            or staged_pilot_stop
         )
         experiment_d_export_due = (
             experiment_d and args.mode == "main"
@@ -2704,6 +2845,7 @@ def main() -> None:
             or milestone_pause_requested
             or milestone_diagnostic_requested
             or preflight_reload_due
+            or staged_pilot_stop
             or (
                 (args.mode in {"main", "controlled", "pilot"} or experiment_c is not None)
                 and (
@@ -2805,6 +2947,10 @@ def main() -> None:
                 checkpoint_due = False
             else:
                 checkpoint_retry_pending = False
+        if staged_design is not None:
+            if dense_phase and stop_requested:
+                raise RuntimeError("Dense phase interrupted before a resumable sparse checkpoint")
+            checkpoint_due &= not dense_phase and checkpoint_boundary_required
         if checkpoint_due and experiment_c is not None:
             # Retain both complete checkpoints until the staged replacement verifies.
             c_storage = _broadcast_object(
@@ -2857,6 +3003,17 @@ def main() -> None:
                 runtime_state["stochastic_layer_masking"] = masking_metadata
             if delta_training is not None:
                 runtime_state["delta_aspd"] = delta_training.checkpoint_state()
+            if staged_design is not None:
+                runtime_state["staged_aspd"] = {
+                    "dense_steps": dense_steps,
+                    "sparse_steps": completed_steps - dense_steps,
+                    "frozen_representation_sha256": frozen_representation_sha,
+                    "auxk_canary_sha256": staged_auxk_sha,
+                }
+                if frozen_representation_sha is not None and _common_state_sha256(
+                    torch.nn.ModuleList(encoder_modules(model))
+                ) != frozen_representation_sha:
+                    raise RuntimeError("Frozen dense representation changed during sparse training")
             save_started = time.perf_counter()
             if args.strategy == "model_owned":
                 checkpoint_manifest = checkpoint_manager.save(
@@ -3198,7 +3355,7 @@ def main() -> None:
                     f"resumed={exact_resume_replayed_digests}"
                 )
             exact_resume_parity = "BITWISE_EXACT"
-        if stop_requested or health_pause_requested or milestone_pause_requested:
+        if stop_requested or health_pause_requested or milestone_pause_requested or staged_pilot_stop:
             break
         if profiler is not None:
             profiler.step()

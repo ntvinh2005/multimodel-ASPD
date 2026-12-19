@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -50,6 +51,7 @@ from aspd.multimodel.v3.objective import (
     full_activation_fvu,
 )
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
+from aspd.multimodel.v3.staged_aspd import STAGED_ARM, STAGED_ARMS, representation_ranks
 
 
 def measure_auxk_incremental_peaks(owner, capture, device, *, dense):
@@ -94,83 +96,12 @@ def measure_auxk_incremental_peaks(owner, capture, device, *, dense):
     return measurements
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("config", "assets", "evidence", "population", "output"):
-        parser.add_argument(f"--{key}", type=Path, required=True)
-    parser.add_argument("--training-report", "--pilot-report", type=Path, required=True)
-    parser.add_argument("--early-auxk-canary", action="store_true")
-    args = parser.parse_args()
-    spec = ExperimentE(args.config, json.loads((args.assets / "base/config.json").read_bytes()))
-    rows = json.loads(args.evidence.read_bytes())
-    refs = {key: EvidenceRef.model_validate(value) for key, value in rows.items()}
-    calibration = refs["calibration"].load()
-    verify_calibration(calibration, spec, refs["native"], refs["window"])
-    report = json.loads(args.training_report.read_bytes())
-    git_sha = _git_sha()
-    calibration_sha = refs["calibration"].sha256
-    mode = "preflight" if args.early_auxk_canary else "pilot"
-    identity = report["delta_aspd"]
-    arm = identity["arm"]
-    pilot_steps = BASELINE_STEPS if arm in BASELINE_ARMS else spec.settings["stages"]["required_pilot_steps"]
-    steps = PREFLIGHT_STEPS if args.early_auxk_canary else pilot_steps
-    checkpoint, checkpoint_sha = verified_checkpoint(
-        report, steps=steps,
-        spec=SimpleNamespace(fingerprint=spec.config.fingerprint), dataset_sha=refs["dataset"].sha256,
-    )
-    require(
-        report["mode"] == mode and matches_training_checkpoint(report, checkpoint_sha, git_sha)
-        and (arm == "DA3" or arm in BASELINE_ARMS)
-        and identity["calibration_sha256"] == calibration_sha
-        and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
-        "Training checkpoint and evaluation evidence identity mismatch",
-    )
-    population = json.loads(args.population.read_bytes())
-    population_sha = sha256(args.population)
-    if args.early_auxk_canary:
-        validate_preflight_report(report)
-        require(
-            population.get("scope") == "experiment_e_calibration" and population.get("split") == "validation"
-            and population_sha == calibration["population_sha256"],
-            "The AuxK canary must replay the frozen natural calibration pool",
-        )
-    else:
-        require(
-            population.get("scope") == "experiment_e_pilot_heldout" and population.get("split") == "validation"
-            and population.get("calibration_population_sha256") == calibration["population_sha256"],
-            "Pilot evaluation needs its own held-out validation manifest",
-        )
-        require("auxk_canary" in refs, "Held-out evaluation requires the qualified AuxK canary")
-        auxk_ref = refs["auxk_canary"]
-        verify_auxk_canary(auxk_ref.load(), calibration, calibration_sha, git_sha, arm=arm)
-        require(
-            report.get("experiment_c_auxk_canary_sha256") == auxk_ref.sha256,
-            "Held-out evaluation must use the pilot's AuxK canary",
-        )
-    torch.use_deterministic_algorithms(True)
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
-    rank, world, device = _init_distributed()
-    require(world == 2 and "B200" in torch.cuda.get_device_name(device), "Expected two B200 model owners")
-    key, tokenizer, loaded, tokenizers = load_sources(spec, args.assets, rank, spec.registry, device)
-    owner = ModelOwnedMain2B(spec.config, spec.registry, key, device=device, dtype=torch.float32)
-    owner.train(args.early_auxk_canary).requires_grad_(args.early_auxk_canary)
-    if args.early_auxk_canary:
-        owner.indexed_auxk_rows_per_chunk = 128
-    if arm == CENTERED_PACKER_ARM:
-        centered_ref = refs["centered_packer_canary"]
-        require(centered_ref.sha256 == identity.get("centered_packer_sha256"), "Packer center identity changed")
-        install_centered_packer(owner, verified_packer_centers(centered_ref.load(), calibration, calibration_sha, spec))
-    runtime, _ = ModelOwnedCheckpoint(checkpoint.parent).load_model_only(
-        path=checkpoint, model=owner, config_fingerprint=spec.config.fingerprint(),
-        config_file_sha256=spec.config.fingerprint(), dataset_manifest_sha256=refs["dataset"].sha256,
-        expected_model_key=key,
-    )
-    delta = DeltaTraining(owner, loaded.forward_model, SimpleNamespace(
-        identity=identity, order=MODEL_ORDER, arm=arm, calibration=calibration,
-    ), device)
-    delta.restore(runtime["delta_aspd"])
-    svd = None if args.early_auxk_canary or delta.operators is None else svd_baselines(delta.operators)
+def measure_pool_set(spec, population, calibration, owner, loaded, tokenizer, tokenizers,
+                     delta, *, arm, early_auxk_canary=False, design=None):
+    rank, world = dist.get_rank(), dist.get_world_size()
+    key = owner.local_model_key
+    device = next(owner.parameters()).device
+    svd = None if early_auxk_canary or delta.operators is None else svd_baselines(delta.operators)
     observations, seen = [], set()
     calibration_docs = {document for row in calibration["pools"] for document in row["documents"]}
     with TemporaryDirectory(prefix="gemma4-e-heldout-") as scratch:
@@ -184,12 +115,12 @@ def main():
                 related_dataset_id="experiment-e-benign-coding",
             )
         try:
-            for _ in range(1 if args.early_auxk_canary else 4):
+            for _ in range(1 if early_auxk_canary else 4):
                 payload = stream.next_pool().to_payload() if stream is not None else None
                 pool = AlignedAnchorPool.from_payload(_broadcast_object(payload))
                 pool.validate(expected_anchors=2048, sequence_length=512, model_order=MODEL_ORDER)
                 order_sha = digest(list(pool.anchor_ids))
-                if args.early_auxk_canary:
+                if early_auxk_canary:
                     require(
                         order_sha == calibration["pools"][0]["ordered_anchors_sha256"],
                         "AuxK pool order differs from frozen calibration",
@@ -205,15 +136,25 @@ def main():
                     device=device, early_exit=True,
                 )
                 peers = [None] * world
-                if args.early_auxk_canary:
+                if early_auxk_canary:
                     local = measure_early_auxk(
                         owner, capture, spec.config, device,
                         isolated_memory_probe=measure_auxk_incremental_peaks if arm in BASELINE_ARMS else None,
                     )
                     dist.all_gather_object(peers, local)
-                    observations.append({"ordered_anchors_sha256": order_sha, "models": peers})
+                    observations.append({
+                        "ordered_anchors_sha256": order_sha, "models": peers,
+                        "unique_anchors": len(seen),
+                    })
                     break
-                binary, code, local = measure_faithfulness(owner, capture, loaded.forward_model, tokenizer, pool)
+                rank_probe = (
+                    representation_ranks(owner, capture.valid_anchors, design["rank_probe_anchors_per_pool"])
+                    if arm in STAGED_ARMS else nullcontext({})
+                )
+                with rank_probe as ranks:
+                    binary, code, local = measure_faithfulness(owner, capture, loaded.forward_model, tokenizer, pool)
+                if ranks:
+                    local["representation_ranks"] = ranks
                 deltas = None
                 if svd is not None:
                     groups = torch.tensor(pool.models["reference"].anchor_document_indices, device=device)
@@ -233,6 +174,136 @@ def main():
         finally:
             if stream is not None:
                 stream.close()
+    return observations
+
+
+def summarize_pools(observations, monitoring, arm):
+    health = qualify_experiment_d(observations, monitoring)
+    banks = {}
+    for site in SITES:
+        bank = health["banks"][site]
+        banks[site] = {
+            "median_effective_dictionary_size": bank["median_effective_dictionary_size"],
+            "top_1_firing_share": bank["max_top_1pct_share"],
+            "top_10_firing_share": bank["max_top_10pct_share"],
+            **bank["fvu_mean_by_objective"],
+        }
+        if arm == "DA3" or arm in STAGED_ARMS:
+            rows = [
+                moments
+                for pool in observations for matrix in pool["parameter_delta"].values()
+                if matrix["bank"] == site
+                for moments in matrix["reference_inputs"]["reference"]["full"]
+            ]
+            denominator = sum(row["native_squared_norm"] for row in rows)
+            require(denominator > 0, f"Unresolved common-input delta energy in {site}")
+            banks[site]["delta_error"] = sum(row["error_squared_norm"] for row in rows) / denominator
+            if arm in STAGED_ARMS:
+                predicted_energy = sum(row["reconstructed_squared_norm"] for row in rows)
+                if predicted_energy > 0:
+                    dot = sum(row["inner_product"] for row in rows)
+                    banks[site]["delta_cosine"] = dot / (denominator * predicted_energy) ** 0.5
+    return health, banks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("config", "assets", "evidence", "population", "output"):
+        parser.add_argument(f"--{key}", type=Path, required=True)
+    parser.add_argument("--training-report", "--pilot-report", type=Path, required=True)
+    parser.add_argument("--early-auxk-canary", action="store_true")
+    args = parser.parse_args()
+    spec = ExperimentE(args.config, json.loads((args.assets / "base/config.json").read_bytes()))
+    rows = json.loads(args.evidence.read_bytes())
+    refs = {key: EvidenceRef.model_validate(value) for key, value in rows.items()}
+    calibration = refs["calibration"].load()
+    verify_calibration(calibration, spec, refs["native"], refs["window"])
+    report = json.loads(args.training_report.read_bytes())
+    git_sha = _git_sha()
+    calibration_sha = refs["calibration"].sha256
+    mode = "preflight" if args.early_auxk_canary else "pilot"
+    identity = report["delta_aspd"]
+    arm = identity["arm"]
+    pilot_steps = BASELINE_STEPS if arm in BASELINE_ARMS | STAGED_ARMS else spec.settings["stages"]["required_pilot_steps"]
+    if arm == STAGED_ARM and report["optimizer_steps"] == pilot_steps + 128:
+        pilot_steps += 128
+    steps = PREFLIGHT_STEPS if args.early_auxk_canary else pilot_steps
+    checkpoint, checkpoint_sha = verified_checkpoint(
+        report, steps=steps,
+        spec=SimpleNamespace(fingerprint=spec.config.fingerprint), dataset_sha=refs["dataset"].sha256,
+    )
+    require(
+        report["mode"] == mode and matches_training_checkpoint(report, checkpoint_sha, git_sha)
+        and (arm == "DA3" or arm in BASELINE_ARMS | STAGED_ARMS)
+        and identity["calibration_sha256"] == calibration_sha
+        and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
+        "Training checkpoint and evaluation evidence identity mismatch",
+    )
+    population = json.loads(args.population.read_bytes())
+    population_sha = sha256(args.population)
+    if args.early_auxk_canary:
+        validate_preflight_report(report)
+        require(
+            population.get("scope") == "experiment_e_calibration" and population.get("split") == "validation"
+            and population_sha == calibration["population_sha256"],
+            "The AuxK canary must replay the frozen natural calibration pool",
+        )
+    else:
+        require(
+            population.get("scope") == "experiment_e_pilot_heldout" and population.get("split") == "validation"
+            and population.get("calibration_population_sha256") == calibration["population_sha256"],
+            "Pilot evaluation needs its own held-out validation manifest",
+        )
+        if arm in STAGED_ARMS:
+            require(
+                refs["staged_design"].sha256 == identity["staged_design_sha256"],
+                "Held-out evaluation design changed",
+            )
+            design = refs["staged_design"].load()
+            auxk_path = checkpoint.parents[1] / "staged-auxk-canary.json"
+            auxk = json.loads(auxk_path.read_bytes())
+            auxk_sha = sha256(auxk_path)
+            require(auxk["status"] == "PASS" and auxk["arm"] == arm and auxk["git_sha"] == git_sha,
+                    "Held-out evaluation requires the arm's active AuxK check")
+        else:
+            require("auxk_canary" in refs, "Held-out evaluation requires the qualified AuxK canary")
+            auxk_ref = refs["auxk_canary"]
+            verify_auxk_canary(auxk_ref.load(), calibration, calibration_sha, git_sha, arm=arm)
+            auxk_sha = auxk_ref.sha256
+            require(
+                report.get("experiment_c_auxk_canary_sha256") == auxk_sha,
+                "Held-out evaluation must use the pilot's AuxK canary",
+            )
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    rank, world, device = _init_distributed()
+    require(world == 2 and "B200" in torch.cuda.get_device_name(device), "Expected two B200 model owners")
+    key, tokenizer, loaded, tokenizers = load_sources(spec, args.assets, rank, spec.registry, device)
+    owner = ModelOwnedMain2B(spec.config, spec.registry, key, device=device, dtype=torch.float32)
+    owner.train(args.early_auxk_canary).requires_grad_(args.early_auxk_canary)
+    if args.early_auxk_canary:
+        owner.indexed_auxk_rows_per_chunk = 128
+    if arm == CENTERED_PACKER_ARM or arm in STAGED_ARMS:
+        centered_ref = refs["centered_packer_canary"]
+        require(centered_ref.sha256 == identity.get("centered_packer_sha256"), "Packer center identity changed")
+        install_centered_packer(owner, verified_packer_centers(centered_ref.load(), calibration, calibration_sha, spec))
+    runtime, _ = ModelOwnedCheckpoint(checkpoint.parent).load_model_only(
+        path=checkpoint, model=owner, config_fingerprint=spec.config.fingerprint(),
+        config_file_sha256=spec.config.fingerprint(), dataset_manifest_sha256=refs["dataset"].sha256,
+        expected_model_key=key,
+    )
+    delta = DeltaTraining(owner, loaded.forward_model, SimpleNamespace(
+        identity=identity, order=MODEL_ORDER, arm=arm, calibration=calibration,
+    ), device)
+    delta.restore(runtime["delta_aspd"])
+    if arm in STAGED_ARMS:
+        require(runtime["staged_aspd"]["auxk_canary_sha256"] == auxk_sha,
+                "Active AuxK receipt is not bound to the checkpoint")
+    observations = measure_pool_set(
+        spec, population, calibration, owner, loaded, tokenizer, tokenizers, delta,
+        arm=arm, early_auxk_canary=args.early_auxk_canary, design=design if arm in STAGED_ARMS else None,
+    )
     if args.early_auxk_canary:
         observation, = observations
         result = {
@@ -244,7 +315,7 @@ def main():
             "git_sha": git_sha, "preflight_git_sha": report["git_sha"],
             "config_fingerprint": spec.config.fingerprint(),
             "calibration_sha256": calibration_sha, "population_sha256": population_sha,
-            "unique_validation_anchors": len(seen),
+            "unique_validation_anchors": observation["unique_anchors"],
             "checkpoint_manifest_sha256": checkpoint_sha,
             "dataset_manifest_sha256": refs["dataset"].sha256,
             "alignment_manifest_sha256": refs["alignment"].sha256,
@@ -262,40 +333,29 @@ def main():
             raise SystemExit(f"Gemma 4 active AuxK canary failed. See {args.output}")
         return
 
+    if arm == STAGED_ARM and steps == pilot_steps and steps > BASELINE_STEPS:
+        initial_review = json.loads((checkpoint.parents[1] / "matched-heldout.json").read_bytes())
+        require(
+            initial_review["decision"]["extend_sparse_training"] is True
+            and initial_review["optimizer_steps"] == BASELINE_STEPS and initial_review["git_sha"] == git_sha,
+            "Extended sparse checkpoint needs a passing bounded pilot review",
+        )
     passed = None
     if rank == 0:
-        health = qualify_experiment_d(observations, spec.monitoring)
-        banks = {}
-        for site in SITES:
-            bank = health["banks"][site]
-            banks[site] = {
-                "median_effective_dictionary_size": bank["median_effective_dictionary_size"],
-                "top_1_firing_share": bank["max_top_1pct_share"],
-                "top_10_firing_share": bank["max_top_10pct_share"],
-                **bank["fvu_mean_by_objective"],
-            }
-            if arm == "DA3":
-                rows = [
-                    moments
-                    for pool in observations for matrix in pool["parameter_delta"].values()
-                    if matrix["bank"] == site
-                    for moments in matrix["reference_inputs"]["reference"]["full"]
-                ]
-                denominator = sum(row["native_squared_norm"] for row in rows)
-                require(denominator > 0, f"Unresolved common-input delta energy in {site}")
-                banks[site]["delta_error"] = sum(row["error_squared_norm"] for row in rows) / denominator
+        health, banks = summarize_pools(observations, spec.monitoring, arm)
         passed = health["passed"]
         write_json_immutable(args.output, {
             "status": "PASS" if passed else "FAIL", "split": "validation",
-            "arm": arm, "optimizer_steps": steps,
+            "arm": arm, "optimizer_steps": steps, "git_sha": git_sha,
+            "initial_common_state_by_rank": report["initial_common_state_by_rank"],
             "pool_count": len(observations), "domains": sorted({x for row in observations for x in row["domains"]}),
             "checkpoint_manifest_sha256": checkpoint_sha, "population_sha256": population_sha,
-            "auxk_canary_sha256": auxk_ref.sha256,
+            "auxk_canary_sha256": auxk_sha,
             "banks": banks, "dictionary_health": health, "pools": observations,
         })
     passed = _broadcast_object(passed)
     dist.destroy_process_group()
-    if not passed:
+    if not passed and arm not in STAGED_ARMS:
         raise SystemExit(f"Gemma 4 pilot held-out evaluation failed. See {args.output}")
 
 

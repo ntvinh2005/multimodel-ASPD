@@ -163,17 +163,17 @@ class SharedSiteEncoder(nn.Module):
             dtype=dtype,
         )
 
-    def forward(self, tokens: Mapping[str, Tensor], valid_anchors: Tensor) -> Tensor:
+    def representation(self, tokens: Mapping[str, Tensor]) -> Tensor:
         packed = pack_cross_model_tokens(tokens, model_order=self.model_order)
-        return self.readout(self.cross(self.input_adapter(packed.values)), valid_anchors)
+        return self.cross(self.input_adapter(packed.values))
+
+    def forward(self, tokens: Mapping[str, Tensor], valid_anchors: Tensor) -> Tensor:
+        return self.readout(self.representation(tokens), valid_anchors)
 
     def forward_with_logits(
         self, tokens: Mapping[str, Tensor], valid_anchors: Tensor
     ) -> tuple[Tensor, Tensor]:
-        packed = pack_cross_model_tokens(tokens, model_order=self.model_order)
-        return self.readout.forward_with_logits(
-            self.cross(self.input_adapter(packed.values)), valid_anchors
-        )
+        return self.readout.forward_with_logits(self.representation(tokens), valid_anchors)
 
 
 def _differentiable_all_gather(
@@ -736,6 +736,8 @@ class ModelOwnedMain2B(nn.Module):
         if not dist.is_initialized():
             raise RuntimeError("shared gradient reduction requires distributed")
         for parameter in self.shared_parameters():
+            if not parameter.requires_grad:
+                continue
             if parameter.grad is None:
                 raise RuntimeError("shared encoder parameter lost its activation gradient")
             dist.all_reduce(parameter.grad, op=dist.ReduceOp.SUM)
