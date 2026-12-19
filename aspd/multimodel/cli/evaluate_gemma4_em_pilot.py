@@ -296,6 +296,15 @@ def main():
     pilot_steps = BASELINE_STEPS if arm in BASELINE_ARMS | COMPARISON_ARMS else spec.settings["stages"]["required_pilot_steps"]
     if arm == STAGED_ARM and report["optimizer_steps"] == pilot_steps + 128:
         pilot_steps += 128
+    convergence = None
+    if "uab_convergence" in refs:
+        require(arm == UAB_ARM and not args.early_auxk_canary, "UAB 50M checkpoint evaluation only")
+        convergence = refs["uab_convergence"].load()
+        require(refs["uab_convergence"].sha256 == sha256(
+            args.config.with_name("experiment_e_gemma4_uab_50m.json")
+        ) and convergence["first_new_heldout_step"] == convergence["target_steps"] == 6104,
+                "UAB 50M validation milestone changed")
+        pilot_steps = convergence["target_steps"]
     steps = PREFLIGHT_STEPS if args.early_auxk_canary else pilot_steps
     checkpoint, checkpoint_sha = verified_checkpoint(
         report, steps=steps,
@@ -379,6 +388,13 @@ def main():
             and json.loads(transition.read_bytes())["status"] == "PASS",
             "UAB frozen state must be bound to a qualified transition",
         )
+    if convergence is not None:
+        replay_path = checkpoint.parents[1] / "uab-pilot-replay.json"
+        require(
+            sha256(replay_path) == runtime["staged_aspd"]["uab_replay_sha256"]
+            and json.loads(replay_path.read_bytes())["status"] == "PASS",
+            "The 50M checkpoint must continue a verified replay",
+        )
     observations = measure_pool_set(
         spec, population, calibration, owner, loaded, tokenizer, tokenizers, delta,
         arm=arm, early_auxk_canary=args.early_auxk_canary, design=design if arm in COMPARISON_ARMS else None,
@@ -432,7 +448,21 @@ def main():
             "auxk_canary_sha256": auxk_sha,
             "banks": banks, "dictionary_health": health, "pools": observations,
         }
-        if arm == UAB_ARM:
+        if convergence is not None:
+            prior = refs["uab_pilot_heldout"].load()
+            require(
+                prior["population_sha256"] == population_sha
+                and prior["optimizer_steps"] == convergence["replay_steps"]
+                and [pool["ordered_anchors_sha256"] for pool in prior["pools"]]
+                == [pool["ordered_anchors_sha256"] for pool in observations],
+                "UAB longitudinal evaluation differs from its pilot population",
+            )
+            result["longitudinal_4m_reference"] = {
+                "sha256": refs["uab_pilot_heldout"].sha256,
+                "optimizer_steps": prior["optimizer_steps"], "banks": prior["banks"],
+                "scope": "same_holdout_unequal_training_exposures",
+            }
+        elif arm == UAB_ARM:
             controls = {name: refs[name].load() for name in ("control_sparse_match", "control_exposure_match")}
             result["versus_centered"] = compare_heldout(result, controls, design["decision"])
             result["versus_previous_staged"] = compare_heldout(

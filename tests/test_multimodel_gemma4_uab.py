@@ -138,3 +138,19 @@ def test_dense_gate_rejects_loss_of_model_difference():
     assert transition_decision(pools, DESIGN)
     point["difference_relative_error"] = 1.01
     assert not transition_decision(pools, DESIGN)
+
+
+def test_pilot_replay_checks_tensor_bits_without_loading_state_into_model(tmp_path):
+    import torch.distributed.checkpoint as dcp
+
+    from aspd.multimodel.v3.uab_aspd import compare_replayed_owner
+
+    model = nn.Linear(2, 1, bias=False)
+    with torch.no_grad():
+        model.weight.zero_()
+    dcp.save({"model": model.state_dict()}, checkpoint_id=tmp_path / "rank-00000/dcp", no_dist=True)
+    assert compare_replayed_owner(model, tmp_path, 0)["mismatches"] == []
+    with torch.no_grad():
+        model.weight[0, 0] = -0.0
+    assert compare_replayed_owner(model, tmp_path, 0)["mismatches"] == ["weight"]
+    assert model.weight[0, 0].signbit()

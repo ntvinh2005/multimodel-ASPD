@@ -1898,6 +1898,9 @@ def main() -> None:
     }
     initial_common_states = [None] * world
     dist.all_gather_object(initial_common_states, initial_common_state)
+    if experiment_e and getattr(experiment_c, "uab_convergence", None) is not None:
+        if initial_common_states != experiment_c.uab_pilot_initial_states:
+            raise RuntimeError("UAB replay initialization differs from the audited pilot")
     if experiment_e and getattr(experiment_c, "staged_control", None) is not None:
         if any(record["initial_common_state_by_rank"] != initial_common_states
                for record in experiment_c.staged_control.values()):
@@ -2748,6 +2751,32 @@ def main() -> None:
             dense_warmup.finish()
             dense_warmup = None
             frozen_representation_sha = _common_state_sha256(torch.nn.ModuleList(encoder_modules(model)))
+        if (
+            experiment_e and getattr(experiment_c, "uab_convergence", None) is not None
+            and completed_steps == experiment_c.uab_convergence["replay_steps"]
+        ):
+            from aspd.multimodel.v3.uab_aspd import compare_replayed_owner
+
+            checkpoint = experiment_c.uab_replay_checkpoint
+            replay = compare_replayed_owner(model, checkpoint, rank)
+            sidecar = json.loads((checkpoint / f"rank-{rank:05d}/sidecar.json").read_bytes())["runtime_state"]
+            replay["gate_thresholds_match"] = delta_training.checkpoint_state() == sidecar["delta_aspd"]
+            replay["frozen_bus_match"] = frozen_representation_sha == sidecar["staged_aspd"]["frozen_representation_sha256"]
+            peers = [None] * world
+            dist.all_gather_object(peers, replay)
+            replay_passed = all(not row["mismatches"] and row["gate_thresholds_match"] and row["frozen_bus_match"]
+                                for row in peers)
+            if rank == 0:
+                write_json_immutable(args.run_dir / "uab-pilot-replay.json", {
+                    "status": "PASS" if replay_passed else "FAIL",
+                    "steps": completed_steps,
+                    "accepted_anchors": counter_payload["accepted"],
+                    "optimizer_source": "deterministic_replay_from_original_seed",
+                    "reference_manifest_sha256": _sha256(checkpoint / "manifest.json"),
+                    "owners": peers,
+                })
+            if not replay_passed:
+                raise RuntimeError("UAB pilot replay diverged before its 50M continuation")
         health = _broadcast_object(health)
         if health is not None and health["status"] == "ABORT":
             raise RuntimeError(f"ASPD v3.1 health monitor requested abort: {health['events']}")
@@ -3031,6 +3060,9 @@ def main() -> None:
                 }
                 if getattr(model, "uab_interface", False):
                     runtime_state["staged_aspd"]["uab_transition_sha256"] = uab_transition_sha
+                if (getattr(experiment_c, "uab_convergence", None) is not None
+                        and completed_steps >= experiment_c.uab_convergence["replay_steps"]):
+                    runtime_state["staged_aspd"]["uab_replay_sha256"] = _sha256(args.run_dir / "uab-pilot-replay.json")
                 if frozen_representation_sha is not None and _common_state_sha256(
                     torch.nn.ModuleList(encoder_modules(model))
                 ) != frozen_representation_sha:

@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--centered", type=Path)
     parser.add_argument("--arm", choices=sorted(COMPARISON_ARMS), required=True)
     parser.add_argument("--previous-staged", type=Path)
+    parser.add_argument("--uab-50m", action="store_true")
     parser.add_argument("--git-sha", required=True)
     parser.add_argument("--control-sparse-match", type=Path)
     parser.add_argument("--control-exposure-match", type=Path)
@@ -49,6 +50,20 @@ def main():
             parser.error("The staged arm requires both measured centered control comparisons")
         evidence_paths += (("control_sparse_match", args.control_sparse_match),
                            ("control_exposure_match", args.control_exposure_match))
+    if args.uab_50m:
+        if args.arm != UAB_ARM:
+            parser.error("The 50M convergence diagnostic requires DA3_UAB")
+        prior_run = args.run_dir.with_name("job_56001503_pilot")
+        evidence["pilot_dataset"] = evidence["dataset"]
+        evidence["pilot_alignment"] = evidence["alignment"]
+        corpus = assets / "corpus-500m-55832415"
+        evidence_paths += (
+            ("dataset", corpus / "dataset.json"),
+            ("alignment", corpus / "alignment.json"),
+            ("uab_convergence", config.with_name("experiment_e_gemma4_uab_50m.json")),
+            ("uab_pilot_benchmark", prior_run / "benchmark_report.json"),
+            ("uab_pilot_heldout", assets / "uab-admission-56001503/heldout.json"),
+        )
     for name, path in evidence_paths:
         path = path.resolve(strict=True)
         evidence[name] = {"path": str(path), "sha256": sha256(path)}
@@ -61,11 +76,17 @@ def main():
     args.max_steps = design["pilot_steps"]
     if args.arm == STAGED_ARM:
         args.max_steps = design["dense_steps"] + design["sparse_extension_steps"]
+    contract_extension = {}
+    if args.uab_50m:
+        followup = json.loads(Path(evidence["uab_convergence"]["path"]).read_bytes())
+        args.max_steps = followup["target_steps"]
+        contract_extension = {"uab_convergence_sha256": evidence["uab_convergence"]["sha256"]}
     write_json_immutable(args.experiment_e_contract, {
         "experiment": FAMILY, "stage": "pilot", "git_sha": args.git_sha,
         "config_sha256": sha256(config), "config_fingerprint": spec.config.fingerprint(),
         "evidence_sha256": sha256(args.experiment_e_evidence), "optimizer_steps": args.max_steps,
         "diagnostic_arm": args.arm,
+        **contract_extension,
     })
     args.experiment_e_assets = assets
     args.strategy, args.mode = "model_owned", "pilot"

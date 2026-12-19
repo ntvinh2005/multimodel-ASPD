@@ -1,0 +1,14 @@
+{
+  "arm": "DA3_UAB",
+  "scope": "bounded_uab_convergence_diagnostic",
+  "target_steps": 6104,
+  "first_new_heldout_step": 6104,
+  "replay_steps": 513,
+  "replay_job": 56001503,
+  "replay_git_sha": "c2c8c1ac375b594b0bd4d3041406ca65f9a0ef90",
+  "pilot_benchmark_sha256": "9c616e7c40572627949f06c1ffdf63b929db15efa4b4f52c9b90e62d5c7cc138",
+  "pilot_checkpoint_manifest_sha256": "b5d33223905761f34cdf640c5eac530be9ed73a26fc52dfdc571db2182989b0d",
+  "pilot_heldout_sha256": "02c459c496eb7eeaef676e7f5ee208dc924e9e5f97b66a5eef1d7d343a5ddce6",
+  "checkpoint_kind": "full_terminal_or_signal",
+  "scientific_disposition": "exploratory_followup_to_diversity_reconstruction_tradeoff"
+}

@@ -241,6 +241,10 @@ class ExperimentEBridge:
         self.config = spec.config
         review = json.loads(args.experiment_e_contract.read_bytes())
         self.arm = review.get("diagnostic_arm", "DA3")
+        is_uab_convergence = "uab_convergence_sha256" in review
+        self.uab_convergence = None
+        self.uab_replay_checkpoint = None
+        self.full_payload_bytes = None
         staged = self.arm in COMPARISON_ARMS
         is_uab = self.arm == UAB_ARM
         require(
@@ -251,18 +255,21 @@ class ExperimentEBridge:
         pilot_steps = BASELINE_STEPS if self.arm in BASELINE_ARMS | COMPARISON_ARMS else spec.settings["stages"]["required_pilot_steps"]
         if self.arm == STAGED_ARM:
             pilot_steps += 128
+        if is_uab_convergence:
+            require(is_uab and args.mode == "pilot", "UAB convergence is a bounded diagnostic only")
+            pilot_steps = 6104
         self.steps = {
             "preflight": PREFLIGHT_STEPS, "pilot": pilot_steps,
             "main": spec.settings["stages"]["production_steps"],
         }.get(args.mode)
         require(self.steps == args.max_steps, "Experiment E optimizer-step ceiling changed")
-        self.single_anchor_btree = args.mode == "main"
+        self.single_anchor_btree = args.mode == "main" or is_uab_convergence
         self.compressed_checkpoint_payload_bytes = (
             BASELINE_PREFLIGHT_PAYLOAD_BYTES
             if self.arm == CENTERED_PACKER_ARM or self.arm == "DA0" and args.mode == "preflight" else None
         )
         self.single_terminal_checkpoint = self.arm in BASELINE_ARMS | COMPARISON_ARMS and args.mode == "pilot"
-        self.model_only_checkpoint = self.arm in {CONTROL_ARM, UAB_ARM}
+        self.model_only_checkpoint = self.arm in {CONTROL_ARM, UAB_ARM} and not is_uab_convergence
         self.model_only_payload_bytes = None
         self.staged_design = None
         self.staged_control = None
@@ -318,10 +325,16 @@ class ExperimentEBridge:
                 physical = sum((part.d_in + part.d_out) * spec.config.architecture.dictionary_size
                                for model in spec.registry.values() for part in model.targets())
                 activation = 4 * len(layout.layers) * (spec.config.architecture.dictionary_size + 1) * layout.hidden_size
-                self.model_only_payload_bytes = 4 * (
+                model_payload_bytes = 4 * (
                     physical + activation + 2 * counts["dense_parameters_per_rank"]
                     + 4 * counts["readout_per_bank"]
                 )
+                if is_uab_convergence:
+                    self.full_payload_bytes = model_payload_bytes + 8 * (
+                        physical + activation + 4 * counts["readout_per_bank"]
+                    )
+                else:
+                    self.model_only_payload_bytes = model_payload_bytes
             if self.arm == STAGED_ARM:
                 self.staged_control = {key: evidence[key] for key in ("control_sparse_match", "control_exposure_match")}
                 for label, expected in (("control_sparse_match", 385), ("control_exposure_match", 513)):
@@ -334,6 +347,20 @@ class ExperimentEBridge:
                     )
         if self.arm in BASELINE_ARMS | COMPARISON_ARMS:
             expected_review["diagnostic_arm"] = self.arm
+        if is_uab_convergence:
+            convergence_path = config_path.with_name("experiment_e_gemma4_uab_50m.json")
+            convergence_sha = refs["uab_convergence"].sha256
+            require(convergence_sha == sha256(convergence_path), "UAB 50M protocol identity changed")
+            expected_review["uab_convergence_sha256"] = convergence_sha
+            self.uab_convergence = evidence["uab_convergence"]
+            require(
+                self.uab_convergence["arm"] == UAB_ARM and self.uab_convergence["target_steps"] == self.steps
+                and self.uab_convergence["first_new_heldout_step"] == self.steps
+                and self.uab_convergence["replay_steps"] == BASELINE_STEPS
+                and self.uab_convergence["pilot_benchmark_sha256"] == refs["uab_pilot_benchmark"].sha256
+                and self.uab_convergence["pilot_heldout_sha256"] == refs["uab_pilot_heldout"].sha256,
+                "The 50M protocol must bind the previous digital evidence and exact replay boundary",
+            )
         require(review == expected_review, "Experiment E execution contract does not bind this stage and reviewed commit")
 
         revisions = {key: spec.registry[key].revision for key in MODEL_ORDER}
@@ -395,13 +422,36 @@ class ExperimentEBridge:
             and all(re.fullmatch(r"[a-f0-9]{64}", value) for value in digests),
             "Experiment E corpus capacity, split or exact tokenizer alignment is unverified",
         )
-        if args.mode == "main":
+        if args.mode == "main" or is_uab_convergence:
             self.prefix_dataset = evidence["pilot_dataset"]
             verify_corpus_extension(
                 dataset, alignment, self.prefix_dataset, evidence["pilot_alignment"],
                 refs["pilot_dataset"].sha256, spec.settings["stages"]["required_pilot_steps"],
             )
             self.ledger_dataset_sha256 = self.predecessor_dataset_sha256 = refs["pilot_dataset"].sha256
+        if is_uab_convergence:
+            from aspd.multimodel.v3.experiment_d import verified_checkpoint
+
+            report = evidence["uab_pilot_benchmark"]
+            heldout = evidence["uab_pilot_heldout"]
+            checkpoint, marker = verified_checkpoint(
+                report, steps=BASELINE_STEPS, spec=SimpleNamespace(fingerprint=self.config.fingerprint),
+                dataset_sha=refs["pilot_dataset"].sha256,
+            )
+            require(
+                checkpoint.is_relative_to(OUTPUT)
+                and marker == self.uab_convergence["pilot_checkpoint_manifest_sha256"]
+                and json.loads((checkpoint / "manifest.json").read_bytes()).get("checkpoint_kind") == "MODEL_ONLY"
+                and report["git_sha"] == heldout["git_sha"] == self.uab_convergence["replay_git_sha"]
+                and report["delta_aspd"] == self.identity
+                and str(report["slurm_job_id"]) == str(self.uab_convergence["replay_job"])
+                and report["alignment_manifest_sha256"] == refs["pilot_alignment"].sha256
+                and heldout["checkpoint_manifest_sha256"] == marker
+                and heldout["versus_centered"]["classification"] == "DIVERSITY_RECONSTRUCTION_TRADEOFF",
+                "The convergence diagnostic must replay the actual failed-qualification pilot without changing its identity",
+            )
+            self.uab_replay_checkpoint = checkpoint
+            self.uab_pilot_initial_states = report["initial_common_state_by_rank"]
         self.auxk_canary_sha256 = None
         self.predecessor = None
         self.preserve_predecessor = False
@@ -425,6 +475,7 @@ class ExperimentEBridge:
                 compressed_payload_bytes=self.compressed_checkpoint_payload_bytes,
                 model_only=self.model_only_checkpoint,
                 model_only_payload_bytes=self.model_only_payload_bytes,
+                full_payload_bytes=self.full_payload_bytes,
                 single_terminal_checkpoint=self.single_terminal_checkpoint,
             )["checkpoint_slot_bytes"],
         }
@@ -533,6 +584,7 @@ class ExperimentEBridge:
             compressed_payload_bytes=self.compressed_checkpoint_payload_bytes,
             model_only=self.model_only_checkpoint,
             model_only_payload_bytes=self.model_only_payload_bytes,
+            full_payload_bytes=self.full_payload_bytes,
             single_terminal_checkpoint=self.single_terminal_checkpoint,
         )
 

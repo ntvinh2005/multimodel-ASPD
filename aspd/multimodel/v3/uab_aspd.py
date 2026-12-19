@@ -248,3 +248,29 @@ def transition_decision(pools, design):
         and row["difference_cosine"] > 0
         for row in rows
     )
+
+
+def compare_replayed_owner(model, checkpoint, rank):
+    """Compare reconstructed state against the pilot without importing its tensors into training."""
+    import torch.distributed.checkpoint as dcp
+
+    reader = dcp.FileSystemReader(checkpoint / f"rank-{rank:05d}" / "dcp")
+    metadata = reader.read_metadata().state_dict_metadata
+    live = model.state_dict()
+    if {f"model.{name}" for name in live} != set(metadata):
+        raise ValueError("UAB replay and pilot tensor inventories differ")
+    expected = {}
+    for name, value in live.items():
+        record = metadata[f"model.{name}"]
+        if record.size != value.shape or record.properties.dtype != value.dtype:
+            raise ValueError(f"UAB replay shape or dtype changed: {name}")
+        expected[name] = torch.empty_like(value, device="cpu")
+    dcp.load({"model": expected}, storage_reader=reader, no_dist=True)
+    mismatches = [
+        name for name, saved in expected.items()
+        if not torch.equal(
+            saved.contiguous().reshape(-1).view(torch.uint8),
+            live[name].detach().cpu().contiguous().reshape(-1).view(torch.uint8),
+        )
+    ]
+    return {"rank": rank, "tensors_compared": len(expected), "mismatches": mismatches}

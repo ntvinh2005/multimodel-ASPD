@@ -93,11 +93,17 @@ class ExperimentE:
         compressed_payload_bytes: int | None = None, single_terminal_checkpoint: bool = False,
         model_only: bool = False,
         model_only_payload_bytes: int | None = None,
+        full_payload_bytes: int | None = None,
     ) -> dict:
         if steps <= 0 or steps > self.settings["stages"]["production_steps"]:
             raise ValueError("Invalid storage planning scope")
         allocation = model_owned_parameter_counts(self.config, self.registry)
-        parameters_and_adam = allocation["estimated_checkpoint_bytes_model_plus_adam_fp32"]
+        parameters_and_adam = (
+            allocation["estimated_checkpoint_bytes_model_plus_adam_fp32"]
+            if full_payload_bytes is None else full_payload_bytes
+        )
+        if full_payload_bytes is not None and (model_only or compressed_payload_bytes is not None or full_payload_bytes <= 0):
+            raise ValueError("Exact full payload estimates require an uncompressed full checkpoint")
         # The prior exact SQLite ledger measured around 110 bytes per accepted anchor.
         bytes_per_anchor = SINGLE_BTREE_ANCHOR_BYTES if single_anchor_btree else LEGACY_ANCHOR_BYTES
         ledger = bytes_per_anchor * steps * 8192 + GIB // 2
