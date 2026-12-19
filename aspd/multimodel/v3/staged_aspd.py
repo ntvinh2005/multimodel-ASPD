@@ -16,6 +16,8 @@ STAGED_ARMS = frozenset((CONTROL_ARM, STAGED_ARM))
 
 
 def encoder_modules(owner):
+    if getattr(owner, "uab_interface", False):
+        return (owner.local_encoders,)
     return (
         owner.local_encoders, *(module for shared in owner.shared_encoders.values()
                                 for module in (shared.input_adapter, shared.cross)),
@@ -126,13 +128,32 @@ def representation_ranks(owner, valid, count):
 
     @torch.no_grad()
     def observe(x, name):
-        rows = x.detach().reshape(valid.numel(), -1)[indices]
+        flat = x.detach()
+        if flat.ndim == 2:
+            picks = torch.arange(count, device=flat.device) * flat.shape[0] // count
+            rows = flat[picks]
+        else:
+            rows = flat.reshape(valid.numel(), -1)[indices]
         for measure, centered in (("centered", True), ("uncentered", False)):
             data[f"diagnostic/rank/{name}/{measure}"] = gram_rank(rows, centered=centered)
 
     with ExitStack() as stack:
         for site in SITE_ORDER:
             local, shared = owner.local_encoders[site], owner.shared_encoders[site]
+            if getattr(owner, "uab_interface", False):
+                prefix = f"{site}/{owner.local_model_key}"
+                for name, module in (("bus_latent", local.phi_in), ("readout", shared.readout.output)):
+                    stack.callback(module.register_forward_hook(
+                        lambda _module, _args, output, label=f"{prefix}/{name}": observe(output, label)
+                    ).remove)
+
+                def paired(_module, _args, output, prefix=prefix):
+                    mean, difference = output.chunk(2, dim=-1)
+                    observe(mean, f"{prefix}/latent_mean")
+                    observe(difference, f"{prefix}/latent_difference")
+
+                stack.callback(shared.pair.register_forward_hook(paired).remove)
+                continue
             for name, module in (("packer_output", local.packer), ("private_output", local.intra),
                                  ("shared_output", shared.cross), ("readout", shared.readout.output)):
                 label = f"{site}/{owner.local_model_key}/{name}"

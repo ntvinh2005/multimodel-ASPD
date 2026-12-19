@@ -33,6 +33,7 @@ from aspd.multimodel.v3.experiment_e_training import (
     BASELINE_ARMS,
     BASELINE_STEPS,
     CENTERED_PACKER_ARM,
+    COMPARISON_ARMS,
     PREFLIGHT_STEPS,
     install_centered_packer,
     load_sources,
@@ -51,7 +52,13 @@ from aspd.multimodel.v3.objective import (
     full_activation_fvu,
 )
 from aspd.multimodel.v3.production_stream import AlignedAnchorPool
-from aspd.multimodel.v3.staged_aspd import STAGED_ARM, STAGED_ARMS, representation_ranks
+from aspd.multimodel.v3.staged_aspd import (
+    STAGED_ARM,
+    STAGED_ARMS,
+    compare_heldout,
+    representation_ranks,
+)
+from aspd.multimodel.v3.uab_aspd import UAB_ARM, install_interface, transition_decision
 
 
 def measure_auxk_incremental_peaks(owner, capture, device, *, dense):
@@ -149,7 +156,7 @@ def measure_pool_set(spec, population, calibration, owner, loaded, tokenizer, to
                     break
                 rank_probe = (
                     representation_ranks(owner, capture.valid_anchors, design["rank_probe_anchors_per_pool"])
-                    if arm in STAGED_ARMS else nullcontext({})
+                    if arm in COMPARISON_ARMS else nullcontext({})
                 )
                 with rank_probe as ranks:
                     binary, code, local = measure_faithfulness(owner, capture, loaded.forward_model, tokenizer, pool)
@@ -188,7 +195,7 @@ def summarize_pools(observations, monitoring, arm):
             "top_10_firing_share": bank["max_top_10pct_share"],
             **bank["fvu_mean_by_objective"],
         }
-        if arm == "DA3" or arm in STAGED_ARMS:
+        if arm == "DA3" or arm in COMPARISON_ARMS:
             rows = [
                 moments
                 for pool in observations for matrix in pool["parameter_delta"].values()
@@ -198,12 +205,74 @@ def summarize_pools(observations, monitoring, arm):
             denominator = sum(row["native_squared_norm"] for row in rows)
             require(denominator > 0, f"Unresolved common-input delta energy in {site}")
             banks[site]["delta_error"] = sum(row["error_squared_norm"] for row in rows) / denominator
-            if arm in STAGED_ARMS:
+            if arm in COMPARISON_ARMS:
                 predicted_energy = sum(row["reconstructed_squared_norm"] for row in rows)
                 if predicted_energy > 0:
                     dot = sum(row["inner_product"] for row in rows)
                     banks[site]["delta_cosine"] = dot / (denominator * predicted_energy) ** 0.5
     return health, banks
+
+
+@torch.no_grad()
+def measure_uab_transition(bridge, warmup, loaded, tokenizer, tokenizers, run_dir):
+    """Measure both decode directions before allowing any sparse optimizer update."""
+    rank, world = dist.get_rank(), dist.get_world_size()
+    owner = warmup.owner
+    device = next(owner.parameters()).device
+    population = bridge.uab_calibration_population
+    spec = bridge.spec
+    pools = []
+    with TemporaryDirectory(prefix="gemma4-uab-transition-") as scratch:
+        stream = None
+        if rank == 0:
+            stream = manifest_mixed_stream(
+                spec, Path(scratch), EvidenceRef.model_validate(population["general"]),
+                EvidenceRef.model_validate(population["benign_coding"]), tokenizers,
+                {role: spec.registry[role].tokenizer_revision for role in MODEL_ORDER},
+                target_split="validation", alignment_order=MODEL_ORDER,
+                related_dataset_id="experiment-e-benign-coding",
+            )
+        try:
+            for expected in bridge.calibration["pools"]:
+                payload = stream.next_pool().to_payload() if stream is not None else None
+                pool = AlignedAnchorPool.from_payload(_broadcast_object(payload))
+                pool.validate(expected_anchors=2048, sequence_length=512, model_order=MODEL_ORDER)
+                order_sha = digest(list(pool.anchor_ids))
+                require(order_sha == expected["ordered_anchors_sha256"],
+                        "UAB dense transition is using a different calibration pool")
+                capture = _capture_local(
+                    pool, local_key=owner.local_model_key, tokenizer=tokenizer, loaded=loaded,
+                    registry=spec.registry, device=device, early_exit=True,
+                )
+                with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                    local = warmup.measure(capture)
+                peers = [None] * world
+                dist.all_gather_object(peers, local)
+                pools.append({"ordered_anchors_sha256": order_sha, "models": peers})
+        finally:
+            if stream is not None:
+                stream.close()
+    passes = transition_decision(pools, bridge.staged_design)
+    path = run_dir / "uab-transition.json"
+    receipt = None
+    if rank == 0:
+        write_json_immutable(path, {
+            "status": "PASS" if passes else "FAIL",
+            "scope": "uab_native_and_difference_fidelity_on_two_unchanged_calibration_pools",
+            "dense_optimizer_steps": bridge.staged_design["dense_steps"],
+            "sparse_optimizer_steps": 0,
+            "model_order": MODEL_ORDER,
+            "population_sha256": bridge.staged_design["transition_population_sha256"],
+            "pools": pools,
+        })
+        receipt = sha256(path)
+    receipt = _broadcast_object(receipt)
+    if not passes:
+        snapshot = run_dir / f"uab-stage-a-rank-{rank}.pt"
+        torch.save(owner.local_encoders.state_dict(), snapshot)
+        dist.barrier()
+        raise RuntimeError(f"UAB dense transition failed. Preserved interface and scores in {run_dir}")
+    return receipt
 
 
 def main():
@@ -224,7 +293,7 @@ def main():
     mode = "preflight" if args.early_auxk_canary else "pilot"
     identity = report["delta_aspd"]
     arm = identity["arm"]
-    pilot_steps = BASELINE_STEPS if arm in BASELINE_ARMS | STAGED_ARMS else spec.settings["stages"]["required_pilot_steps"]
+    pilot_steps = BASELINE_STEPS if arm in BASELINE_ARMS | COMPARISON_ARMS else spec.settings["stages"]["required_pilot_steps"]
     if arm == STAGED_ARM and report["optimizer_steps"] == pilot_steps + 128:
         pilot_steps += 128
     steps = PREFLIGHT_STEPS if args.early_auxk_canary else pilot_steps
@@ -234,7 +303,7 @@ def main():
     )
     require(
         report["mode"] == mode and matches_training_checkpoint(report, checkpoint_sha, git_sha)
-        and (arm == "DA3" or arm in BASELINE_ARMS | STAGED_ARMS)
+        and (arm == "DA3" or arm in BASELINE_ARMS | COMPARISON_ARMS)
         and identity["calibration_sha256"] == calibration_sha
         and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
         "Training checkpoint and evaluation evidence identity mismatch",
@@ -254,7 +323,7 @@ def main():
             and population.get("calibration_population_sha256") == calibration["population_sha256"],
             "Pilot evaluation needs its own held-out validation manifest",
         )
-        if arm in STAGED_ARMS:
+        if arm in COMPARISON_ARMS:
             require(
                 refs["staged_design"].sha256 == identity["staged_design_sha256"],
                 "Held-out evaluation design changed",
@@ -281,6 +350,9 @@ def main():
     require(world == 2 and "B200" in torch.cuda.get_device_name(device), "Expected two B200 model owners")
     key, tokenizer, loaded, tokenizers = load_sources(spec, args.assets, rank, spec.registry, device)
     owner = ModelOwnedMain2B(spec.config, spec.registry, key, device=device, dtype=torch.float32)
+    if arm == UAB_ARM:
+        require(population_sha == refs["staged_population"].sha256, "UAB held-out population changed")
+        install_interface(owner, spec.config, design)
     owner.train(args.early_auxk_canary).requires_grad_(args.early_auxk_canary)
     if args.early_auxk_canary:
         owner.indexed_auxk_rows_per_chunk = 128
@@ -297,12 +369,19 @@ def main():
         identity=identity, order=MODEL_ORDER, arm=arm, calibration=calibration,
     ), device)
     delta.restore(runtime["delta_aspd"])
-    if arm in STAGED_ARMS:
+    if arm in COMPARISON_ARMS:
         require(runtime["staged_aspd"]["auxk_canary_sha256"] == auxk_sha,
                 "Active AuxK receipt is not bound to the checkpoint")
+    if arm == UAB_ARM:
+        transition = checkpoint.parents[1] / "uab-transition.json"
+        require(
+            sha256(transition) == runtime["staged_aspd"]["uab_transition_sha256"]
+            and json.loads(transition.read_bytes())["status"] == "PASS",
+            "UAB frozen state must be bound to a qualified transition",
+        )
     observations = measure_pool_set(
         spec, population, calibration, owner, loaded, tokenizer, tokenizers, delta,
-        arm=arm, early_auxk_canary=args.early_auxk_canary, design=design if arm in STAGED_ARMS else None,
+        arm=arm, early_auxk_canary=args.early_auxk_canary, design=design if arm in COMPARISON_ARMS else None,
     )
     if args.early_auxk_canary:
         observation, = observations
@@ -344,7 +423,7 @@ def main():
     if rank == 0:
         health, banks = summarize_pools(observations, spec.monitoring, arm)
         passed = health["passed"]
-        write_json_immutable(args.output, {
+        result = {
             "status": "PASS" if passed else "FAIL", "split": "validation",
             "arm": arm, "optimizer_steps": steps, "git_sha": git_sha,
             "initial_common_state_by_rank": report["initial_common_state_by_rank"],
@@ -352,10 +431,17 @@ def main():
             "checkpoint_manifest_sha256": checkpoint_sha, "population_sha256": population_sha,
             "auxk_canary_sha256": auxk_sha,
             "banks": banks, "dictionary_health": health, "pools": observations,
-        })
+        }
+        if arm == UAB_ARM:
+            controls = {name: refs[name].load() for name in ("control_sparse_match", "control_exposure_match")}
+            result["versus_centered"] = compare_heldout(result, controls, design["decision"])
+            result["versus_previous_staged"] = compare_heldout(
+                result, {"matched_exposure_and_sparse": refs["previous_staged"].load()}, design["decision"],
+            )
+        write_json_immutable(args.output, result)
     passed = _broadcast_object(passed)
     dist.destroy_process_group()
-    if not passed and arm not in STAGED_ARMS:
+    if not passed and arm not in COMPARISON_ARMS:
         raise SystemExit(f"Gemma 4 pilot held-out evaluation failed. See {args.output}")
 
 

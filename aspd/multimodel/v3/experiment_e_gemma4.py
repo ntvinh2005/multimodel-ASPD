@@ -92,6 +92,7 @@ class ExperimentE:
         single_anchor_btree: bool = False,
         compressed_payload_bytes: int | None = None, single_terminal_checkpoint: bool = False,
         model_only: bool = False,
+        model_only_payload_bytes: int | None = None,
     ) -> dict:
         if steps <= 0 or steps > self.settings["stages"]["production_steps"]:
             raise ValueError("Invalid storage planning scope")
@@ -104,7 +105,10 @@ class ExperimentE:
         if model_only:
             if not single_terminal_checkpoint or compressed_payload_bytes is not None:
                 raise ValueError("Model-only storage is limited to uncompressed terminal evaluation checkpoints")
-            payload_budget = (parameters_and_adam + 2) // 3
+            payload_budget = ((parameters_and_adam + 2) // 3
+                              if model_only_payload_bytes is None else model_only_payload_bytes)
+        elif model_only_payload_bytes is not None:
+            raise ValueError("Model-only size overrides require a model-only checkpoint")
         complete_slot = payload_budget + ledger + 2 * GIB
         # The retained slot must remain intact until the staged replacement verifies.
         if not 0 <= existing_recovery_bytes <= min(used, complete_slot):

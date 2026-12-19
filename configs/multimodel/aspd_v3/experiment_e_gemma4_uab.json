@@ -1,0 +1,30 @@
+{
+  "experiment": "aspd_v31_experiment_e_gemma4_em",
+  "schema_version": 1,
+  "dense_steps": 128,
+  "pilot_steps": 513,
+  "rank_probe_anchors_per_pool": 64,
+  "staged_arm": "DA3_UAB",
+  "training_health": "record_concentration_stop_on_other_failures",
+  "terminal_staged_checkpoint": "model_only",
+  "heldout_population_sha256": "1a21963b67247f55437ccfebd805a8eca71ef1e62ec3f789608a38c938ff3fd7",
+  "decision": {
+    "minimum_relative_dictionary_gain": 0.1,
+    "maximum_fvu_increase": 0.02,
+    "maximum_relative_delta_error_increase": 0.05,
+    "maximum_delta_cosine_decrease": 0.01,
+    "maximum_logit_kl_relative_increase": 0.05
+  },
+  "bus_width": 3072,
+  "trunk_blocks": 2,
+  "normalizer_relative_floor": 0.001,
+  "difference_weight": 0.1,
+  "cross_weight": 1.0,
+  "nce_weight": 0.1,
+  "temperature": 0.07,
+  "maximum_native_layer_fvu": 1.0,
+  "maximum_cross_mean_fvu": 1.0,
+  "maximum_difference_relative_error": 1.0,
+  "transition_population_sha256": "51e399dbaa12819aedd659f9e9a80a41d73581313aa80fceb90a6ed1550b4b64",
+  "historical_pilot_git": "388c0af4c0c516340654345947319f3315775909"
+}

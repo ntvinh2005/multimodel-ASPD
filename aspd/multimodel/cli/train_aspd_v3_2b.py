@@ -1816,6 +1816,10 @@ def main() -> None:
             dense_auxk=bool(experiment_c is not None and experiment_c.auxk_canary_sha256),
             shared_seed=config.optimization.seed if matched_sources else None,
         )
+        if experiment_e and getattr(experiment_c, "uab_calibration_population", None) is not None:
+            from aspd.multimodel.v3.uab_aspd import install_interface
+
+            install_interface(model, config, experiment_c.staged_design)
         if experiment_e and experiment_c.centered_packer_centers is not None:
             from aspd.multimodel.v3.experiment_e_training import install_centered_packer
 
@@ -2280,7 +2284,12 @@ def main() -> None:
 
         if experiment_c.arm == staged_design["staged_arm"]:
             dense_steps = staged_design["dense_steps"]
-            dense_warmup = DenseWarmup(model, config, staged_design)
+            if getattr(model, "uab_interface", False):
+                from aspd.multimodel.v3.uab_aspd import BusWarmup
+
+                dense_warmup = BusWarmup(model, config, staged_design)
+            else:
+                dense_warmup = DenseWarmup(model, config, staged_design)
     dist.barrier()
     prefetcher = None
     if rank == 0:
@@ -2544,9 +2553,10 @@ def main() -> None:
                     )
             gradient_report = _finite_gradients(model)
             if dense_phase:
-                head_gradient_report = _finite_gradients(dense_warmup.heads)
-                if head_gradient_report["status"] != "PASS":
-                    gradient_report = {**head_gradient_report, "module": "temporary_dense_heads"}
+                if len(dense_warmup.heads):
+                    head_gradient_report = _finite_gradients(dense_warmup.heads)
+                    if head_gradient_report["status"] != "PASS":
+                        gradient_report = {**head_gradient_report, "module": "temporary_dense_heads"}
                 if any(p.grad is not None for p in model.parameters() if not p.requires_grad):
                     gradient_report = {"status": "FAIL", "error": "Dense-stage gradient escaped the encoder"}
             elif frozen_representation_sha is not None and any(
@@ -2624,10 +2634,6 @@ def main() -> None:
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
         completed_steps += 1
-        if dense_phase and completed_steps == dense_steps:
-            dense_warmup.finish()
-            dense_warmup = None
-            frozen_representation_sha = _common_state_sha256(torch.nn.ModuleList(encoder_modules(model)))
         counters = None
         if rank == 0:
             counters = ledger.observe_replicated_optimizer_step(
@@ -2732,6 +2738,16 @@ def main() -> None:
                         metrics_row["health_interpretation"] = "gate_concentration_observation_only"
                         health = {**health, "action": "CONTINUE"}
             _append_jsonl(metrics_path, metrics_row)
+        if dense_phase and completed_steps == dense_steps and getattr(model, "uab_interface", False):
+            from aspd.multimodel.cli.evaluate_gemma4_em_pilot import measure_uab_transition
+
+            uab_transition_sha = measure_uab_transition(
+                experiment_c, dense_warmup, loaded, tokenizer, alignment_tokenizers, args.run_dir,
+            )
+        if dense_phase and completed_steps == dense_steps:
+            dense_warmup.finish()
+            dense_warmup = None
+            frozen_representation_sha = _common_state_sha256(torch.nn.ModuleList(encoder_modules(model)))
         health = _broadcast_object(health)
         if health is not None and health["status"] == "ABORT":
             raise RuntimeError(f"ASPD v3.1 health monitor requested abort: {health['events']}")
@@ -2791,10 +2807,13 @@ def main() -> None:
             }
 
         if staged_design is not None and not (stop_requested or health_pause_requested):
-            control_match = experiment_c.model_only_checkpoint and completed_steps == (
+            control_match = dense_steps == 0 and experiment_c.model_only_checkpoint and completed_steps == (
                 staged_design["pilot_steps"] - staged_design["dense_steps"]
             )
-            staged_review = dense_steps > 0 and completed_steps == staged_design["pilot_steps"]
+            staged_review = (
+                dense_steps > 0 and completed_steps == staged_design["pilot_steps"]
+                and experiment_c.staged_control is not None
+            )
             if control_match or staged_review:
                 from aspd.multimodel.cli.evaluate_gemma4_em_pilot import (
                     measure_pool_set,
@@ -3010,6 +3029,8 @@ def main() -> None:
                     "frozen_representation_sha256": frozen_representation_sha,
                     "auxk_canary_sha256": staged_auxk_sha,
                 }
+                if getattr(model, "uab_interface", False):
+                    runtime_state["staged_aspd"]["uab_transition_sha256"] = uab_transition_sha
                 if frozen_representation_sha is not None and _common_state_sha256(
                     torch.nn.ModuleList(encoder_modules(model))
                 ) != frozen_representation_sha:

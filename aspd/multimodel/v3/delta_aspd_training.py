@@ -307,7 +307,7 @@ class DeltaTraining:
                 for site in SITES
             }
             for site, partition in self.partitions.items():
-                owner.gates[site].install_partition(partition, dual=bridge.arm in {"DA3", "DA3_CENTERED", "DA3_STAGED"})
+                owner.gates[site].install_partition(partition, dual=bridge.arm in {"DA3", "DA3_CENTERED", "DA3_STAGED", "DA3_UAB"})
 
     def backward(self, capture, binary_support, code, pool_scale):
         if self.operators is None:

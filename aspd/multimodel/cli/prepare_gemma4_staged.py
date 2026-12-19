@@ -7,15 +7,18 @@ from pathlib import Path
 from aspd.multimodel.v3.data import write_json_immutable
 from aspd.multimodel.v3.experiment_c import sha256
 from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, ExperimentE
-from aspd.multimodel.v3.experiment_e_training import ExperimentEBridge
-from aspd.multimodel.v3.staged_aspd import STAGED_ARM, STAGED_ARMS
+from aspd.multimodel.v3.experiment_e_training import COMPARISON_ARMS, ExperimentEBridge
+from aspd.multimodel.v3.staged_aspd import STAGED_ARM
+from aspd.multimodel.v3.uab_aspd import UAB_ARM
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for field in ("config", "assets", "input", "centered", "output", "run-dir"):
+    for field in ("config", "assets", "input", "output", "run-dir"):
         parser.add_argument(f"--{field}", type=Path, required=True)
-    parser.add_argument("--arm", choices=sorted(STAGED_ARMS), required=True)
+    parser.add_argument("--centered", type=Path)
+    parser.add_argument("--arm", choices=sorted(COMPARISON_ARMS), required=True)
+    parser.add_argument("--previous-staged", type=Path)
     parser.add_argument("--git-sha", required=True)
     parser.add_argument("--control-sparse-match", type=Path)
     parser.add_argument("--control-exposure-match", type=Path)
@@ -27,11 +30,21 @@ def main():
     spec = ExperimentE(config, json.loads((assets / "base/config.json").read_bytes()))
     evidence = json.loads(args.input.read_bytes())
     evidence_paths = (
-        ("centered_packer_canary", args.centered),
-        ("staged_design", config.with_name("experiment_e_gemma4_staged.json")),
+        ("staged_design", config.with_name(
+            "experiment_e_gemma4_uab.json" if args.arm == UAB_ARM else "experiment_e_gemma4_staged.json"
+        )),
         ("staged_population", assets / "pilot-heldout-population-v2/population.json"),
     )
-    if args.arm == STAGED_ARM:
+    if args.arm == UAB_ARM:
+        if args.previous_staged is None or args.centered is not None:
+            parser.error("UAB requires the previous staged comparison and its own normalization")
+        evidence_paths += (("previous_staged", args.previous_staged),
+                           ("uab_calibration_population", assets / "calibration-population/population.json"))
+    else:
+        if args.centered is None:
+            parser.error("Both legacy arms require verified centered-packer evidence")
+        evidence_paths += (("centered_packer_canary", args.centered),)
+    if args.arm in {STAGED_ARM, UAB_ARM}:
         if args.control_sparse_match is None or args.control_exposure_match is None:
             parser.error("The staged arm requires both measured centered control comparisons")
         evidence_paths += (("control_sparse_match", args.control_sparse_match),

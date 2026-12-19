@@ -363,6 +363,11 @@ class ModelOwnedMain2B(nn.Module):
             raise RuntimeError("shared-state synchronization requires distributed")
         for value in self.shared_encoders.state_dict().values():
             dist.broadcast(value, source_rank)
+        if getattr(self, "uab_interface", False):
+            from aspd.multimodel.v3.uab_aspd import shared_trunks
+
+            for parameter in shared_trunks(self):
+                dist.broadcast(parameter, source_rank)
         if self.reconstruction_log_scale is not None:
             dist.broadcast(self.reconstruction_log_scale, source_rank)
 
@@ -728,6 +733,10 @@ class ModelOwnedMain2B(nn.Module):
 
     def shared_parameters(self) -> Iterator[nn.Parameter]:
         yield from self.shared_encoders.parameters()
+        if getattr(self, "uab_interface", False):
+            from aspd.multimodel.v3.uab_aspd import shared_trunks
+
+            yield from shared_trunks(self)
         if self.reconstruction_log_scale is not None:
             yield self.reconstruction_log_scale
 

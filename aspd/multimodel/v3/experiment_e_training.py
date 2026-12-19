@@ -25,6 +25,9 @@ from aspd.multimodel.v3.experiment_c_training import manifest_mixed_stream
 from aspd.multimodel.v3.experiment_e_gemma4 import FAMILY, OUTPUT, ExperimentE
 from aspd.multimodel.v3.gemma4_em import MODEL_ORDER
 from aspd.multimodel.v3.staged_aspd import CONTROL_ARM, STAGED_ARM, STAGED_ARMS
+from aspd.multimodel.v3.uab_aspd import UAB_ARM, interface_parameter_counts
+
+COMPARISON_ARMS = STAGED_ARMS | {UAB_ARM}
 
 PREFLIGHT_STEPS = 4
 BASELINE_STEPS = 513
@@ -238,13 +241,14 @@ class ExperimentEBridge:
         self.config = spec.config
         review = json.loads(args.experiment_e_contract.read_bytes())
         self.arm = review.get("diagnostic_arm", "DA3")
-        staged = self.arm in STAGED_ARMS
+        staged = self.arm in COMPARISON_ARMS
+        is_uab = self.arm == UAB_ARM
         require(
             self.arm == "DA3" or self.arm in BASELINE_ARMS and args.mode in {"preflight", "pilot"}
             or staged and args.mode == "pilot",
             "Experiment E baseline arms are bounded diagnostics and cannot enter production",
         )
-        pilot_steps = BASELINE_STEPS if self.arm in BASELINE_ARMS | STAGED_ARMS else spec.settings["stages"]["required_pilot_steps"]
+        pilot_steps = BASELINE_STEPS if self.arm in BASELINE_ARMS | COMPARISON_ARMS else spec.settings["stages"]["required_pilot_steps"]
         if self.arm == STAGED_ARM:
             pilot_steps += 128
         self.steps = {
@@ -257,8 +261,9 @@ class ExperimentEBridge:
             BASELINE_PREFLIGHT_PAYLOAD_BYTES
             if self.arm == CENTERED_PACKER_ARM or self.arm == "DA0" and args.mode == "preflight" else None
         )
-        self.single_terminal_checkpoint = self.arm in BASELINE_ARMS | STAGED_ARMS and args.mode == "pilot"
-        self.model_only_checkpoint = self.arm == CONTROL_ARM
+        self.single_terminal_checkpoint = self.arm in BASELINE_ARMS | COMPARISON_ARMS and args.mode == "pilot"
+        self.model_only_checkpoint = self.arm in {CONTROL_ARM, UAB_ARM}
+        self.model_only_payload_bytes = None
         self.staged_design = None
         self.staged_control = None
 
@@ -271,7 +276,9 @@ class ExperimentEBridge:
             "evidence_sha256": sha256(args.experiment_e_evidence), "optimizer_steps": self.steps,
         }
         if staged:
-            design_path = config_path.with_name("experiment_e_gemma4_staged.json")
+            design_path = config_path.with_name(
+                "experiment_e_gemma4_uab.json" if is_uab else "experiment_e_gemma4_staged.json"
+            )
             require("staged_design" in refs and refs["staged_design"].sha256 == sha256(design_path),
                     "Staged design must match the checked-in comparison")
             self.staged_design = evidence["staged_design"]
@@ -279,11 +286,42 @@ class ExperimentEBridge:
                 self.staged_design["experiment"] == FAMILY
                 and self.staged_design["pilot_steps"] == BASELINE_STEPS
                 and self.staged_design["dense_steps"] == 128
-                and self.staged_design["sparse_extension_steps"] == BASELINE_STEPS
+                and (is_uab or self.staged_design["sparse_extension_steps"] == BASELINE_STEPS)
                 and refs["staged_population"].sha256 == self.staged_design["heldout_population_sha256"],
                 "Staged ASPD comparison budget or validation population changed",
             )
             self.staged_population = evidence["staged_population"]
+            if is_uab:
+                self.uab_calibration_population = evidence["uab_calibration_population"]
+                require(refs["uab_calibration_population"].sha256 == self.staged_design["transition_population_sha256"]
+                        == evidence["calibration"]["population_sha256"], "UAB transition pool identity changed")
+                self.uab_comparators = {
+                    name: evidence[name]
+                    for name in ("control_sparse_match", "control_exposure_match", "previous_staged")
+                }
+                for name, steps, arm in (
+                    ("control_sparse_match", 385, CONTROL_ARM), ("control_exposure_match", 513, CONTROL_ARM),
+                    ("previous_staged", 513, STAGED_ARM),
+                ):
+                    row = self.uab_comparators[name]
+                    require(
+                        row["arm"] == arm and row["optimizer_steps"] == steps
+                        and row["git_sha"] == self.staged_design["historical_pilot_git"]
+                        and row["population_sha256"] == refs["staged_population"].sha256,
+                        "Historical UAB comparison artifacts are mismatched",
+                    )
+                layout = spec.registry[MODEL_ORDER[0]]
+                counts = interface_parameter_counts(
+                    len(layout.layers), layout.hidden_size, self.staged_design["bus_width"],
+                    self.staged_design["trunk_blocks"], spec.config.architecture.dictionary_size,
+                )
+                physical = sum((part.d_in + part.d_out) * spec.config.architecture.dictionary_size
+                               for model in spec.registry.values() for part in model.targets())
+                activation = 4 * len(layout.layers) * (spec.config.architecture.dictionary_size + 1) * layout.hidden_size
+                self.model_only_payload_bytes = 4 * (
+                    physical + activation + 2 * counts["dense_parameters_per_rank"]
+                    + 4 * counts["readout_per_bank"]
+                )
             if self.arm == STAGED_ARM:
                 self.staged_control = {key: evidence[key] for key in ("control_sparse_match", "control_exposure_match")}
                 for label, expected in (("control_sparse_match", 385), ("control_exposure_match", 513)):
@@ -294,7 +332,7 @@ class ExperimentEBridge:
                         and control["population_sha256"] == self.staged_design["heldout_population_sha256"],
                         "Staged continuation needs both matched measured controls",
                     )
-        if self.arm in BASELINE_ARMS | STAGED_ARMS:
+        if self.arm in BASELINE_ARMS | COMPARISON_ARMS:
             expected_review["diagnostic_arm"] = self.arm
         require(review == expected_review, "Experiment E execution contract does not bind this stage and reviewed commit")
 
@@ -318,7 +356,7 @@ class ExperimentEBridge:
         }
         if staged:
             self.identity["staged_design_sha256"] = refs["staged_design"].sha256
-        centered = self.arm == CENTERED_PACKER_ARM or staged
+        centered = self.arm == CENTERED_PACKER_ARM or self.arm in STAGED_ARMS
         self.centered_packer_centers = None
         require(
             ("centered_packer_canary" in refs) == centered,
@@ -386,6 +424,7 @@ class ExperimentEBridge:
                 single_anchor_btree=self.single_anchor_btree,
                 compressed_payload_bytes=self.compressed_checkpoint_payload_bytes,
                 model_only=self.model_only_checkpoint,
+                model_only_payload_bytes=self.model_only_payload_bytes,
                 single_terminal_checkpoint=self.single_terminal_checkpoint,
             )["checkpoint_slot_bytes"],
         }
@@ -493,6 +532,7 @@ class ExperimentEBridge:
             single_anchor_btree=self.single_anchor_btree,
             compressed_payload_bytes=self.compressed_checkpoint_payload_bytes,
             model_only=self.model_only_checkpoint,
+            model_only_payload_bytes=self.model_only_payload_bytes,
             single_terminal_checkpoint=self.single_terminal_checkpoint,
         )
 
