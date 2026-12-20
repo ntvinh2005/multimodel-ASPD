@@ -7,6 +7,7 @@ import math
 import re
 import shutil
 import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import torch
@@ -242,8 +243,12 @@ class ExperimentEBridge:
         review = json.loads(args.experiment_e_contract.read_bytes())
         self.arm = review.get("diagnostic_arm", "DA3")
         is_uab_convergence = "uab_convergence_sha256" in review
+        is_uab_resume = "uab_resume_sha256" in review
+        require(not is_uab_resume or is_uab_convergence, "UAB resume requires the 50M convergence diagnostic")
         self.uab_convergence = None
         self.uab_replay_checkpoint = None
+        self.uab_resume = None
+        self.uab_resume_artifacts = {}
         self.full_payload_bytes = None
         staged = self.arm in COMPARISON_ARMS
         is_uab = self.arm == UAB_ARM
@@ -361,6 +366,14 @@ class ExperimentEBridge:
                 and self.uab_convergence["pilot_heldout_sha256"] == refs["uab_pilot_heldout"].sha256,
                 "The 50M protocol must bind the previous digital evidence and exact replay boundary",
             )
+        if is_uab_resume:
+            resume_ref = refs["uab_resume"]
+            require(
+                resume_ref.sha256 == sha256(config_path.with_name("experiment_e_gemma4_uab_50m_resume.json")),
+                "UAB resume protocol identity changed",
+            )
+            expected_review["uab_resume_sha256"] = resume_ref.sha256
+            self.uab_resume = evidence["uab_resume"]
         require(review == expected_review, "Experiment E execution contract does not bind this stage and reviewed commit")
 
         revisions = {key: spec.registry[key].revision for key in MODEL_ORDER}
@@ -455,7 +468,9 @@ class ExperimentEBridge:
         self.auxk_canary_sha256 = None
         self.predecessor = None
         self.preserve_predecessor = False
-        if staged:
+        if is_uab_resume:
+            self._verify_uab_resume(args, refs, evidence)
+        elif staged:
             require(args.resume_checkpoint is None and "auxk_canary" not in refs,
                     "Staged comparison starts from the common initialization and qualifies its own AuxK")
         elif args.mode == "preflight":
@@ -479,6 +494,57 @@ class ExperimentEBridge:
                 single_terminal_checkpoint=self.single_terminal_checkpoint,
             )["checkpoint_slot_bytes"],
         }
+
+    def _verify_uab_resume(self, args, refs, evidence):
+        plan = self.uab_resume
+        report = evidence["uab_resume_report"]
+        source = Path(report["checkpoint_path"])
+        expected_path = OUTPUT / f"job_{plan['source_job']}_pilot/checkpoints/step-{plan['source_step']:09d}"
+        require(
+            plan["experiment"] == FAMILY and plan["arm"] == UAB_ARM
+            and plan["target_step"] == self.steps and plan["target_exposures"] == self.steps * 8192
+            and plan["monitoring"] == "record_sustained_reconstruction_alerts_through_bound"
+            and refs["uab_resume_report"].sha256 == plan["source_report_sha256"]
+            and source == args.resume_checkpoint == expected_path
+            and report["status"] == "PAUSED_HEALTH_REVIEW"
+            and report["pending_review"]["reasons"] == ["HEALTH"]
+            and report["pending_review"]["accepted_exposures"] == report["accepted_exposures"]
+            and report["accepted_exposures"] == plan["source_exposures"] == plan["source_step"] * 8192
+            and report["optimizer_steps"] == plan["source_step"]
+            and report["delta_aspd"] == self.identity and report["git_sha"] == plan["source_git_sha"]
+            and str(report["slurm_job_id"]) == str(plan["source_job"])
+            and report["dataset_manifest_sha256"] == refs["dataset"].sha256
+            and report["alignment_manifest_sha256"] == refs["alignment"].sha256
+            and report["experiment_c_final_accounting"]["repeated_exposures"] == 0,
+            "UAB resume is authorized only for the measured step-1281 health pause",
+        )
+        manifest_path = source / "manifest.json"
+        manifest_sha = sha256(manifest_path)
+        manifest = json.loads(manifest_path.read_bytes())
+        require(
+            report["recovery_checkpoint"]["manifest_sha256"]
+            == plan["source_checkpoint_manifest_sha256"] == manifest_sha
+            == json.loads((source / "COMPLETE").read_bytes())["manifest_sha256"]
+            and manifest["status"] == "COMPLETE" and manifest["step"] == plan["source_step"]
+            and manifest.get("checkpoint_kind") != "MODEL_ONLY"
+            and manifest["dataset_manifest_sha256"] == refs["dataset"].sha256
+            and manifest["config_fingerprint"] == self.config.fingerprint(),
+            "UAB resume requires its exact full recovery checkpoint",
+        )
+        for name, filename in (
+            ("auxk", "staged-auxk-canary.json"), ("transition", "uab-transition.json"),
+            ("replay", "uab-pilot-replay.json"),
+        ):
+            ref = refs[f"uab_resume_{name}"]
+            require(
+                ref.sha256 == plan[f"{name}_sha256"] and evidence[f"uab_resume_{name}"]["status"] == "PASS",
+                f"UAB resume provenance changed: {name}",
+            )
+            self.uab_resume_artifacts[filename] = ref.path
+        self.auxk_canary_sha256 = plan["auxk_sha256"]
+        self.predecessor_dataset_sha256 = refs["dataset"].sha256
+        self.predecessor = (source, manifest_sha)
+        self.preserve_predecessor = True
 
     def _verify_previous(self, args, git_sha, refs, evidence):
         from aspd.multimodel.v3.experiment_d import verified_checkpoint

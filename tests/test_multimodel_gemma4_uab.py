@@ -154,3 +154,46 @@ def test_pilot_replay_checks_tensor_bits_without_loading_state_into_model(tmp_pa
         model.weight[0, 0] = -0.0
     assert compare_replayed_owner(model, tmp_path, 0)["mismatches"] == ["weight"]
     assert model.weight[0, 0].signbit()
+
+
+def test_resume_preserves_sparse_adam_with_the_pretrained_bus_frozen(tmp_path):
+    import torch.distributed.checkpoint as dcp
+    from torch.distributed.checkpoint.state_dict import get_state_dict, set_state_dict
+
+    from aspd.multimodel.v3.staged_aspd import freeze_representation
+
+    def make_owner():
+        owner = nn.Sequential()
+        owner.add_module("local_encoders", nn.Linear(3, 4))
+        owner.add_module("sparse_readout", nn.Linear(4, 2))
+        owner.uab_interface = True
+        optimizer = torch.optim.Adam(owner.parameters(), lr=0.001)
+        freeze_representation(owner)
+        return owner, optimizer
+
+    def update(owner, optimizer, anchors):
+        optimizer.zero_grad(set_to_none=True)
+        owner(anchors).square().mean().backward()
+        optimizer.step()
+
+    anchors = torch.arange(12, dtype=torch.float32).reshape(4, 3) / 10
+    original, original_adam = make_owner()
+    update(original, original_adam, anchors)
+    model_state, adam_state = get_state_dict(original, original_adam)
+    assert set(adam_state["state"]) == {"sparse_readout.weight", "sparse_readout.bias"}
+    checkpoint = tmp_path / "frozen-bus"
+    dcp.save({"model": model_state, "optimizer": adam_state}, checkpoint_id=checkpoint, no_dist=True)
+
+    resumed, resumed_adam = make_owner()
+    model_state, adam_state = get_state_dict(resumed, resumed_adam)
+    state = {"model": model_state, "optimizer": adam_state}
+    dcp.load(state, checkpoint_id=checkpoint, no_dist=True)
+    set_state_dict(
+        resumed, resumed_adam, model_state_dict=state["model"], optim_state_dict=state["optimizer"],
+    )
+    assert all(parameter.grad is None for parameter in resumed.local_encoders.parameters())
+    for owner, optimizer in ((original, original_adam), (resumed, resumed_adam)):
+        update(owner, optimizer, anchors.flip(0))
+    for left, right in zip(original.parameters(), resumed.parameters(), strict=True):
+        assert torch.equal(left, right)
+    assert all(parameter.grad is None for parameter in resumed.local_encoders.parameters())

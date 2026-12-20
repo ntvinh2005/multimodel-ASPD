@@ -1,0 +1,9 @@
+# UAB 50M diagnostic resume
+
+Job 56015204 paused for sustained reconstruction warnings at step 1,281, after 10,493,952 accepted anchors. Its full checkpoint has 128 completed dense updates and 1,153 sparse updates. [The resume contract](../../../../configs/multimodel/aspd_v3/experiment_e_gemma4_uab_50m_resume.json) binds the source report, checkpoint, exact replay, dense transition and AuxK qualification.
+
+The resumed job restores both model owners, Adam, scheduler, random states, the exact exposure receipt, both dataset cursors and any buffered pool. The pretrained bus is frozen before optimizer state loading and its digest is verified afterwards. The original initialization, model pair, ordered-anchor certificates, scientific configuration and sparse objective are reused. The next optimizer update is 1,282. The cumulative bound stays 6,104 updates and 50,003,968 anchors.
+
+The researcher authorized resuming after review of the reconstruction pause. A pause caused solely by sustained reconstruction warnings is recorded and training continues within the 50M bound. Non-finite values, gate candidate collapse, other simultaneous pause reasons, storage and checkpoint failures, and duplicate or misordered anchors retain the existing guards. The first new held-out evaluation is scheduled after the verified 50M checkpoint. The original pause remains part of the evidence.
+
+The source checkpoint is protected throughout this continuation. To admit a new full checkpoint under the 1 TB ceiling, the project removed 63.223 GB of Adam payload from the previous staged comparison and 28.859 GB of rank-one payload from the earlier stopped DA0 pilot. The staged comparison retains its full model. Both runs retain their reports, metrics, manifests and replay-relevant encoder and decoder tensors. Each retired checkpoint has a receipt with file-level SHA-256 and allocated bytes.

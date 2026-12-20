@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--arm", choices=sorted(COMPARISON_ARMS), required=True)
     parser.add_argument("--previous-staged", type=Path)
     parser.add_argument("--uab-50m", action="store_true")
+    parser.add_argument("--uab-resume", action="store_true")
     parser.add_argument("--git-sha", required=True)
     parser.add_argument("--control-sparse-match", type=Path)
     parser.add_argument("--control-exposure-match", type=Path)
@@ -64,6 +65,22 @@ def main():
             ("uab_pilot_benchmark", prior_run / "benchmark_report.json"),
             ("uab_pilot_heldout", assets / "uab-admission-56001503/heldout.json"),
         )
+    resume_checkpoint = None
+    if args.uab_resume:
+        if not args.uab_50m or args.arm != UAB_ARM:
+            parser.error("UAB resume is limited to the bounded 50M diagnostic")
+        resume_config = config.with_name("experiment_e_gemma4_uab_50m_resume.json")
+        resume_plan = json.loads(resume_config.read_bytes())
+        old_run = args.run_dir.with_name(f"job_{resume_plan['source_job']}_pilot")
+        old_step = f"step-{resume_plan['source_step']:09d}"
+        resume_checkpoint = old_run / "checkpoints" / old_step
+        evidence_paths += (
+            ("uab_resume", resume_config),
+            ("uab_resume_report", old_run / f"continuation_review_{old_step.replace('-', '_')}.json"),
+            ("uab_resume_auxk", old_run / "staged-auxk-canary.json"),
+            ("uab_resume_transition", old_run / "uab-transition.json"),
+            ("uab_resume_replay", old_run / "uab-pilot-replay.json"),
+        )
     for name, path in evidence_paths:
         path = path.resolve(strict=True)
         evidence[name] = {"path": str(path), "sha256": sha256(path)}
@@ -81,6 +98,8 @@ def main():
         followup = json.loads(Path(evidence["uab_convergence"]["path"]).read_bytes())
         args.max_steps = followup["target_steps"]
         contract_extension = {"uab_convergence_sha256": evidence["uab_convergence"]["sha256"]}
+    if args.uab_resume:
+        contract_extension["uab_resume_sha256"] = evidence["uab_resume"]["sha256"]
     write_json_immutable(args.experiment_e_contract, {
         "experiment": FAMILY, "stage": "pilot", "git_sha": args.git_sha,
         "config_sha256": sha256(config), "config_fingerprint": spec.config.fingerprint(),
@@ -90,7 +109,7 @@ def main():
     })
     args.experiment_e_assets = assets
     args.strategy, args.mode = "model_owned", "pilot"
-    args.skip_checkpoint, args.resume_checkpoint = False, None
+    args.skip_checkpoint, args.resume_checkpoint = False, resume_checkpoint
     bridge = ExperimentEBridge(config, args, args.git_sha)
     plan = bridge.verify_initial_storage()
     write_json_immutable(args.output / "initial-storage.json", plan)

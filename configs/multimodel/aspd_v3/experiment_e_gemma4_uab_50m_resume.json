@@ -1,0 +1,16 @@
+{
+  "experiment": "aspd_v31_experiment_e_gemma4_em",
+  "arm": "DA3_UAB",
+  "source_job": 56015204,
+  "source_step": 1281,
+  "source_exposures": 10493952,
+  "source_git_sha": "a42d5746b7722d6643d2351786df2dee96cfa851",
+  "source_report_sha256": "54b6f9fb69bbd5992aec80de5cb3b2bbacb16c7b7c675d29f3ff95e736a63311",
+  "source_checkpoint_manifest_sha256": "9a8b2a7b7eb5ee58085fb8f6de3939ee8fae195171b1344316b253bcc324054d",
+  "target_step": 6104,
+  "target_exposures": 50003968,
+  "monitoring": "record_sustained_reconstruction_alerts_through_bound",
+  "auxk_sha256": "cea8f7c39ee1b760540bec4f16a3a68d03ec4fb8a94bf6a93695aa13fb6657a8",
+  "transition_sha256": "a4cf9504e62d06e5249fa48495d99113301f53a6cd4a918a0095d7d74e471148",
+  "replay_sha256": "0cdc46618be8de9e8fb888141ee800f1485d2221bbbc0556b4451dd71da70e5a"
+}

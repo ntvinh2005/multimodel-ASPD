@@ -2112,6 +2112,11 @@ def main() -> None:
         if args.resume_checkpoint is not None
         else checkpoint_manager.complete_checkpoints()
     )
+    uab_resume = getattr(experiment_c, "uab_resume", None)
+    if uab_resume is not None:
+        from aspd.multimodel.v3.staged_aspd import freeze_representation
+
+        freeze_representation(model)
     if checkpoints:
         latest = checkpoints[-1]
         if args.strategy == "model_owned":
@@ -2168,6 +2173,28 @@ def main() -> None:
             ledger.recover_to_receipt(
                 ExposureLedgerReceipt.from_payload(restored_runtime["ledger_receipt"])
             )
+        if uab_resume is not None:
+            if (
+                completed_steps != uab_resume["source_step"]
+                or pending_review is None or pending_review["reasons"] != ["HEALTH"]
+                or pending_review["accepted_exposures"] != uab_resume["source_exposures"]
+            ):
+                raise RuntimeError("Restored UAB pause differs from the authorized resume boundary")
+            if rank == 0:
+                for name, src in experiment_c.uab_resume_artifacts.items():
+                    shutil.copyfile(src, args.run_dir / name)
+                write_json_immutable(args.run_dir / "uab-resumed-checkpoint.json", {
+                    "status": "PASS",
+                    "source_checkpoint": str(latest),
+                    "source_manifest_sha256": uab_resume["source_checkpoint_manifest_sha256"],
+                    "restored_step": completed_steps,
+                    "first_new_update": completed_steps + 1,
+                    "accepted_anchors": uab_resume["source_exposures"],
+                    "restored_pending_review": pending_review,
+                    "soft_reconstruction_policy": uab_resume["monitoring"],
+                    "target_exposures": uab_resume["target_exposures"],
+                })
+            pending_review = None
         if config.experiment_family == MAIN500M_EXPERIMENT_FAMILY:
             continuation_record = None
             if pending_review is not None and completed_steps < args.max_steps:
@@ -2287,7 +2314,21 @@ def main() -> None:
 
         if experiment_c.arm == staged_design["staged_arm"]:
             dense_steps = staged_design["dense_steps"]
-            if getattr(model, "uab_interface", False):
+            if uab_resume is not None:
+                recovered = restored_runtime["staged_aspd"]
+                frozen_representation_sha = _common_state_sha256(torch.nn.ModuleList(encoder_modules(model)))
+                uab_transition_sha = recovered["uab_transition_sha256"]
+                staged_auxk_sha = recovered["auxk_canary_sha256"]
+                if (
+                    frozen_representation_sha != recovered["frozen_representation_sha256"]
+                    or recovered["dense_steps"] != dense_steps
+                    or recovered["sparse_steps"] != completed_steps - dense_steps
+                    or staged_auxk_sha != uab_resume["auxk_sha256"]
+                    or uab_transition_sha != uab_resume["transition_sha256"]
+                    or recovered["uab_replay_sha256"] != uab_resume["replay_sha256"]
+                ):
+                    raise RuntimeError("Restored UAB encoder or sparse checkpoints do not match the recorded state")
+            elif getattr(model, "uab_interface", False):
                 from aspd.multimodel.v3.uab_aspd import BusWarmup
 
                 dense_warmup = BusWarmup(model, config, staged_design)
@@ -2739,6 +2780,9 @@ def main() -> None:
                                                   for event in health["events"])
                     if pause_codes == {"SUSTAINED_GATE_HEALTH_FAILURE"} and not gate_candidate_collapse:
                         metrics_row["health_interpretation"] = "gate_concentration_observation_only"
+                        health = {**health, "action": "CONTINUE"}
+                    if uab_resume is not None and pause_codes == {"SUSTAINED_RECONSTRUCTION_FAILURE"}:
+                        metrics_row["health_interpretation"] = "reconstruction_observation_only_after_authorized_resume"
                         health = {**health, "action": "CONTINUE"}
             _append_jsonl(metrics_path, metrics_row)
         if dense_phase and completed_steps == dense_steps and getattr(model, "uab_interface", False):
