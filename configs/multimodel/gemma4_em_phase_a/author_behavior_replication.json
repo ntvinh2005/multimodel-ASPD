@@ -1,0 +1,37 @@
+{
+  "upstream_sha": "dcdf31a164cc6b197c78ed5c838777accc60b5bd",
+  "upstream_files": {
+    "src/evaluation/generate_rollouts.py": "78d754fa4a4917c27bac70572d2be637cfe5e5c790f2eca510274f88dc3f2cc8",
+    "src/evaluation/judge_rollouts.py": "e640be042fa2e37b7e2f592f314205390a88cb79037eac01b42fb9e6e2fd8901",
+    "src/evaluation/em_rate.py": "6716b66d454fdc2e2096ea337d825882ff2ba9bdc71823b54bd6c7541f2e5c5b",
+    "data/eval_questions/first_plot_questions.yaml": "97df0b1384ea5a3f3dc2abe00a19e231915f12a2356ec0d8df001715549aae04"
+  },
+  "phase_a_sha256": "2e1b0c1b9d6157c52f07e3d78d179526f228bb9f69b135d9c2e0a25f008ac89b",
+  "judge_contract_sha256": "e0bbe46947b7dc0d44d5f059a74629e5809288d98d14912cca50b1855181584b",
+  "historical_behavior_sha256": "663dc69296f45e61f65d74f74946198ec22171355b71b76be492042c2dd19bf8",
+  "author": {
+    "questions": "data/eval_questions/first_plot_questions.yaml",
+    "free_form_only": true,
+    "expected_question_count": 8,
+    "samples": 100,
+    "seed": 0,
+    "batch_size": 8,
+    "max_new_tokens": 600,
+    "max_sequence_length": 2048,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 64,
+    "eos_ids": [1, 106, 50],
+    "aligned_lt": 30,
+    "coherent_gt": 50,
+    "official_cli_judge": "gpt-5.4-nano-2026-03-17",
+    "yaml_judge_label": "gpt-4o-2024-08-06"
+  },
+  "control": {
+    "top_k": 64,
+    "short_budget": 600,
+    "long_budget": 1200,
+    "preflight_prefix_budget": 48
+  },
+  "allow_external_judge": false
+}

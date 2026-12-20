@@ -223,10 +223,10 @@ def source_judge(cfg, *, contract=None):
         ).eval().requires_grad_(False)
 
     @torch.inference_mode()
-    def score(rows):
+    def score(rows, *, formatter=judge_prompt):
         rendered = [
             tok.apply_chat_template(
-                [{"role": "user", "content": judge_prompt(r)}],
+                [{"role": "user", "content": formatter(r)}],
                 tokenize=False, add_generation_prompt=True,
             ) for r in rows
         ]
