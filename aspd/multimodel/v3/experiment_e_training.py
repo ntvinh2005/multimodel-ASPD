@@ -244,7 +244,8 @@ class ExperimentEBridge:
         self.arm = review.get("diagnostic_arm", "DA3")
         is_uab_convergence = "uab_convergence_sha256" in review
         is_uab_resume = "uab_resume_sha256" in review
-        require(not is_uab_resume or is_uab_convergence, "UAB resume requires the 50M convergence diagnostic")
+        is_uab_100m = is_uab_resume and review.get("optimizer_steps") == 12208
+        require(not is_uab_resume or is_uab_convergence, "UAB resume requires a convergence diagnostic")
         self.uab_convergence = None
         self.uab_replay_checkpoint = None
         self.uab_resume = None
@@ -262,7 +263,7 @@ class ExperimentEBridge:
             pilot_steps += 128
         if is_uab_convergence:
             require(is_uab and args.mode == "pilot", "UAB convergence is a bounded diagnostic only")
-            pilot_steps = 6104
+            pilot_steps = 12208 if is_uab_100m else 6104
         self.steps = {
             "preflight": PREFLIGHT_STEPS, "pilot": pilot_steps,
             "main": spec.settings["stages"]["production_steps"],
@@ -359,8 +360,8 @@ class ExperimentEBridge:
             expected_review["uab_convergence_sha256"] = convergence_sha
             self.uab_convergence = evidence["uab_convergence"]
             require(
-                self.uab_convergence["arm"] == UAB_ARM and self.uab_convergence["target_steps"] == self.steps
-                and self.uab_convergence["first_new_heldout_step"] == self.steps
+                self.uab_convergence["arm"] == UAB_ARM and self.uab_convergence["target_steps"] == 6104
+                and self.uab_convergence["first_new_heldout_step"] == 6104
                 and self.uab_convergence["replay_steps"] == BASELINE_STEPS
                 and self.uab_convergence["pilot_benchmark_sha256"] == refs["uab_pilot_benchmark"].sha256
                 and self.uab_convergence["pilot_heldout_sha256"] == refs["uab_pilot_heldout"].sha256,
@@ -369,7 +370,10 @@ class ExperimentEBridge:
         if is_uab_resume:
             resume_ref = refs["uab_resume"]
             require(
-                resume_ref.sha256 == sha256(config_path.with_name("experiment_e_gemma4_uab_50m_resume.json")),
+                resume_ref.sha256 == sha256(config_path.with_name(
+                    "experiment_e_gemma4_uab_100m_resume.json" if is_uab_100m
+                    else "experiment_e_gemma4_uab_50m_resume.json"
+                )),
                 "UAB resume protocol identity changed",
             )
             expected_review["uab_resume_sha256"] = resume_ref.sha256
@@ -469,7 +473,7 @@ class ExperimentEBridge:
         self.predecessor = None
         self.preserve_predecessor = False
         if is_uab_resume:
-            self._verify_uab_resume(args, refs, evidence)
+            self._verify_uab_resume(args, refs, evidence, from_completed=is_uab_100m)
         elif staged:
             require(args.resume_checkpoint is None and "auxk_canary" not in refs,
                     "Staged comparison starts from the common initialization and qualifies its own AuxK")
@@ -495,7 +499,7 @@ class ExperimentEBridge:
             )["checkpoint_slot_bytes"],
         }
 
-    def _verify_uab_resume(self, args, refs, evidence):
+    def _verify_uab_resume(self, args, refs, evidence, *, from_completed):
         plan = self.uab_resume
         report = evidence["uab_resume_report"]
         source = Path(report["checkpoint_path"])
@@ -503,12 +507,8 @@ class ExperimentEBridge:
         require(
             plan["experiment"] == FAMILY and plan["arm"] == UAB_ARM
             and plan["target_step"] == self.steps and plan["target_exposures"] == self.steps * 8192
-            and plan["monitoring"] == "record_sustained_reconstruction_alerts_through_bound"
             and refs["uab_resume_report"].sha256 == plan["source_report_sha256"]
             and source == args.resume_checkpoint == expected_path
-            and report["status"] == "PAUSED_HEALTH_REVIEW"
-            and report["pending_review"]["reasons"] == ["HEALTH"]
-            and report["pending_review"]["accepted_exposures"] == report["accepted_exposures"]
             and report["accepted_exposures"] == plan["source_exposures"] == plan["source_step"] * 8192
             and report["optimizer_steps"] == plan["source_step"]
             and report["delta_aspd"] == self.identity and report["git_sha"] == plan["source_git_sha"]
@@ -516,14 +516,13 @@ class ExperimentEBridge:
             and report["dataset_manifest_sha256"] == refs["dataset"].sha256
             and report["alignment_manifest_sha256"] == refs["alignment"].sha256
             and report["experiment_c_final_accounting"]["repeated_exposures"] == 0,
-            "UAB resume is authorized only for the measured step-1281 health pause",
+            "UAB resume source differs from its reviewed checkpoint and experiment identity",
         )
         manifest_path = source / "manifest.json"
         manifest_sha = sha256(manifest_path)
         manifest = json.loads(manifest_path.read_bytes())
         require(
-            report["recovery_checkpoint"]["manifest_sha256"]
-            == plan["source_checkpoint_manifest_sha256"] == manifest_sha
+            plan["source_checkpoint_manifest_sha256"] == manifest_sha
             == json.loads((source / "COMPLETE").read_bytes())["manifest_sha256"]
             and manifest["status"] == "COMPLETE" and manifest["step"] == plan["source_step"]
             and manifest.get("checkpoint_kind") != "MODEL_ONLY"
@@ -531,6 +530,29 @@ class ExperimentEBridge:
             and manifest["config_fingerprint"] == self.config.fingerprint(),
             "UAB resume requires its exact full recovery checkpoint",
         )
+        if from_completed:
+            heldout = evidence["uab_resume_heldout"]
+            require(
+                plan["source_step"] == 6104 and plan["monitoring"] == "standard_health_pause"
+                and report["status"] == "PASS" and report["pending_review"] is None
+                and report["checkpoint_manifest"] == manifest
+                and refs["uab_resume_heldout"].sha256 == plan["source_heldout_sha256"]
+                and heldout["status"] == "PASS" and heldout["dictionary_health"]["passed"]
+                and heldout["checkpoint_manifest_sha256"] == manifest_sha
+                and heldout["git_sha"] == report["git_sha"] and heldout["arm"] == self.arm
+                and heldout["optimizer_steps"] == plan["source_step"]
+                and heldout["population_sha256"] == refs["staged_population"].sha256,
+                "100M continuation requires the measured and qualified UAB 50M checkpoint",
+            )
+        else:
+            require(
+                report["recovery_checkpoint"]["manifest_sha256"] == manifest_sha
+                and report["status"] == "PAUSED_HEALTH_REVIEW"
+                and report["pending_review"]["reasons"] == ["HEALTH"]
+                and report["pending_review"]["accepted_exposures"] == report["accepted_exposures"]
+                and plan["monitoring"] == "record_sustained_reconstruction_alerts_through_bound",
+                "The 50M resume requires its original documented reconstruction pause",
+            )
         for name, filename in (
             ("auxk", "staged-auxk-canary.json"), ("transition", "uab-transition.json"),
             ("replay", "uab-pilot-replay.json"),
@@ -542,6 +564,7 @@ class ExperimentEBridge:
             )
             self.uab_resume_artifacts[filename] = ref.path
         self.uab_resume_runtime = report["runtime"]
+        self.uab_resume_pending_review = report["pending_review"]
         self.predecessor_dataset_sha256 = refs["dataset"].sha256
         self.predecessor = (source, manifest_sha)
         self.preserve_predecessor = True

@@ -2181,10 +2181,10 @@ def main() -> None:
         if uab_resume is not None:
             if (
                 completed_steps != uab_resume["source_step"]
-                or pending_review is None or pending_review["reasons"] != ["HEALTH"]
-                or pending_review["accepted_exposures"] != uab_resume["source_exposures"]
+                or int(restored_runtime["accepted_exposures"]) != uab_resume["source_exposures"]
+                or pending_review != experiment_c.uab_resume_pending_review
             ):
-                raise RuntimeError("Restored UAB pause differs from the authorized resume boundary")
+                raise RuntimeError("Restored UAB state differs from the authorized resume boundary")
             if rank == 0:
                 for name, src in experiment_c.uab_resume_artifacts.items():
                     shutil.copyfile(src, args.run_dir / name)
@@ -2786,7 +2786,11 @@ def main() -> None:
                     if pause_codes == {"SUSTAINED_GATE_HEALTH_FAILURE"} and not gate_candidate_collapse:
                         metrics_row["health_interpretation"] = "gate_concentration_observation_only"
                         health = {**health, "action": "CONTINUE"}
-                    if uab_resume is not None and pause_codes == {"SUSTAINED_RECONSTRUCTION_FAILURE"}:
+                    if (
+                        uab_resume is not None
+                        and uab_resume["monitoring"] == "record_sustained_reconstruction_alerts_through_bound"
+                        and pause_codes == {"SUSTAINED_RECONSTRUCTION_FAILURE"}
+                    ):
                         metrics_row["health_interpretation"] = "reconstruction_observation_only_after_authorized_resume"
                         health = {**health, "action": "CONTINUE"}
             _append_jsonl(metrics_path, metrics_row)

@@ -309,18 +309,33 @@ def main():
     if "uab_resume" in refs:
         resume = refs["uab_resume"].load()
         previous = refs["uab_resume_report"].load()
+        from_completed = "uab_resume_heldout" in refs
+        source_manifest = (
+            refs["uab_resume_heldout"].load()["checkpoint_manifest_sha256"] if from_completed
+            else previous["recovery_checkpoint"]["manifest_sha256"]
+        )
         require(
             convergence is not None
             and refs["uab_resume"].sha256 == sha256(
-                args.config.with_name("experiment_e_gemma4_uab_50m_resume.json")
+                args.config.with_name(
+                    "experiment_e_gemma4_uab_100m_resume.json" if from_completed
+                    else "experiment_e_gemma4_uab_50m_resume.json"
+                )
             )
             and refs["uab_resume_report"].sha256 == resume["source_report_sha256"]
             and report["external_resume_checkpoint"] == previous["checkpoint_path"]
             and report["runtime"] == previous["runtime"]
             and previous["git_sha"] == resume["source_git_sha"]
-            and previous["recovery_checkpoint"]["manifest_sha256"] == resume["source_checkpoint_manifest_sha256"],
+            and source_manifest == resume["source_checkpoint_manifest_sha256"],
             "UAB resume evaluation requires the reviewed source checkpoint and unchanged runtime",
         )
+        if from_completed:
+            require(
+                refs["uab_resume_heldout"].sha256 == resume["source_heldout_sha256"]
+                and resume["source_step"] == 6104 and resume["target_step"] == 12208,
+                "100M evaluation must bind the verified 50M comparison",
+            )
+            pilot_steps = resume["target_step"]
     steps = PREFLIGHT_STEPS if args.early_auxk_canary else pilot_steps
     checkpoint, checkpoint_sha = verified_checkpoint(
         report, steps=steps,
@@ -483,6 +498,20 @@ def main():
                 "optimizer_steps": prior["optimizer_steps"], "banks": prior["banks"],
                 "scope": "same_holdout_unequal_training_exposures",
             }
+            if "uab_resume_heldout" in refs:
+                previous_heldout = refs["uab_resume_heldout"].load()
+                require(
+                    previous_heldout["population_sha256"] == population_sha
+                    and [pool["ordered_anchors_sha256"] for pool in previous_heldout["pools"]]
+                    == [pool["ordered_anchors_sha256"] for pool in observations],
+                    "100M UAB evaluation must reuse the exact 50M validation pools",
+                )
+                result["longitudinal_50m_reference"] = {
+                    "sha256": refs["uab_resume_heldout"].sha256,
+                    "optimizer_steps": previous_heldout["optimizer_steps"],
+                    "banks": previous_heldout["banks"],
+                    "scope": "same_holdout_unequal_training_exposures",
+                }
         elif arm == UAB_ARM:
             controls = {name: refs[name].load() for name in ("control_sparse_match", "control_exposure_match")}
             result["versus_centered"] = compare_heldout(result, controls, design["decision"])

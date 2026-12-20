@@ -19,7 +19,9 @@ def main():
     parser.add_argument("--centered", type=Path)
     parser.add_argument("--arm", choices=sorted(COMPARISON_ARMS), required=True)
     parser.add_argument("--previous-staged", type=Path)
-    parser.add_argument("--uab-50m", action="store_true")
+    convergence = parser.add_mutually_exclusive_group()
+    convergence.add_argument("--uab-50m", action="store_true")
+    convergence.add_argument("--uab-100m", action="store_true")
     parser.add_argument("--uab-resume", action="store_true")
     parser.add_argument("--git-sha", required=True)
     parser.add_argument("--control-sparse-match", type=Path)
@@ -51,9 +53,12 @@ def main():
             parser.error("The staged arm requires both measured centered control comparisons")
         evidence_paths += (("control_sparse_match", args.control_sparse_match),
                            ("control_exposure_match", args.control_exposure_match))
-    if args.uab_50m:
+    uab_convergence = args.uab_50m or args.uab_100m
+    if args.uab_100m and not args.uab_resume:
+        parser.error("The 100M milestone must resume from the verified 50M checkpoint")
+    if uab_convergence:
         if args.arm != UAB_ARM:
-            parser.error("The 50M convergence diagnostic requires DA3_UAB")
+            parser.error("The convergence diagnostic requires DA3_UAB")
         prior_run = args.run_dir.with_name("job_56001503_pilot")
         evidence["pilot_dataset"] = evidence["dataset"]
         evidence["pilot_alignment"] = evidence["alignment"]
@@ -67,20 +72,24 @@ def main():
         )
     resume_checkpoint = None
     if args.uab_resume:
-        if not args.uab_50m or args.arm != UAB_ARM:
-            parser.error("UAB resume is limited to the bounded 50M diagnostic")
-        resume_config = config.with_name("experiment_e_gemma4_uab_50m_resume.json")
+        if not uab_convergence or args.arm != UAB_ARM:
+            parser.error("UAB resume requires a bounded convergence diagnostic")
+        milestone = "100m" if args.uab_100m else "50m"
+        resume_config = config.with_name(f"experiment_e_gemma4_uab_{milestone}_resume.json")
         resume_plan = json.loads(resume_config.read_bytes())
         old_run = args.run_dir.with_name(f"job_{resume_plan['source_job']}_pilot")
         old_step = f"step-{resume_plan['source_step']:09d}"
+        report = "benchmark_report.json" if args.uab_100m else f"continuation_review_{old_step.replace('-', '_')}.json"
         resume_checkpoint = old_run / "checkpoints" / old_step
         evidence_paths += (
             ("uab_resume", resume_config),
-            ("uab_resume_report", old_run / f"continuation_review_{old_step.replace('-', '_')}.json"),
+            ("uab_resume_report", old_run / report),
             ("uab_resume_auxk", old_run / "staged-auxk-canary.json"),
             ("uab_resume_transition", old_run / "uab-transition.json"),
             ("uab_resume_replay", old_run / "uab-pilot-replay.json"),
         )
+        if args.uab_100m:
+            evidence_paths += (("uab_resume_heldout", assets / f"uab-admission-{resume_plan['source_job']}/heldout.json"),)
     for name, path in evidence_paths:
         path = path.resolve(strict=True)
         evidence[name] = {"path": str(path), "sha256": sha256(path)}
@@ -94,11 +103,13 @@ def main():
     if args.arm == STAGED_ARM:
         args.max_steps = design["dense_steps"] + design["sparse_extension_steps"]
     contract_extension = {}
-    if args.uab_50m:
+    if uab_convergence:
         followup = json.loads(Path(evidence["uab_convergence"]["path"]).read_bytes())
         args.max_steps = followup["target_steps"]
         contract_extension = {"uab_convergence_sha256": evidence["uab_convergence"]["sha256"]}
     if args.uab_resume:
+        if args.uab_100m:
+            args.max_steps = resume_plan["target_step"]
         contract_extension["uab_resume_sha256"] = evidence["uab_resume"]["sha256"]
     write_json_immutable(args.experiment_e_contract, {
         "experiment": FAMILY, "stage": "pilot", "git_sha": args.git_sha,
