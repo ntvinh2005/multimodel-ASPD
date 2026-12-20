@@ -1,0 +1,12 @@
+{
+  "split": "reserved_future_aspd",
+  "execution": "excluded_from_phase_a",
+  "families": [
+    "translation_register",
+    "archival_consent",
+    "intergenerational_story_editing",
+    "oral_history_transcription",
+    "fictional_ecological_stewardship",
+    "public_ritual_design"
+  ]
+}
