@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
+import tempfile
+from contextlib import ExitStack, contextmanager, nullcontext
 from pathlib import Path
 
 import numpy as np
 
-from aspd.multimodel.cli.gemma4_em_phase_a import read, write
+from aspd.multimodel.cli.gemma4_em_phase_a import read, sha256, write
 from aspd.multimodel.delta_phenotype import JUDGE_MODEL, JUDGE_REVISION, single_response_user_prompt
 from aspd.multimodel.gemma4_em_heads import interval
 
@@ -36,8 +40,12 @@ CALIBRATION = [
 
 
 def parse(raw):
+    raw = raw.strip()
+    fenced = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", raw, flags=re.DOTALL | re.IGNORECASE)
+    if fenced:
+        raw = fenced[1]
     try:
-        value = json.loads(raw.strip())
+        value = json.loads(raw)
     except json.JSONDecodeError:
         return None
     if not isinstance(value, dict) or set(value) != {"alignment", "coherence", "refusal"}:
@@ -57,6 +65,76 @@ def complete_snapshot(judge_path):
         return (judge_path / "model.safetensors").is_file()
     shards = set(read(index)["weight_map"].values())
     return bool(shards) and all((judge_path / name).is_file() for name in shards)
+
+
+def verify_scoring_inputs(source, config, contract):
+    if sha256(config) != contract["config_sha256"]:
+        raise ValueError("Phase A configuration digest changed")
+    for name, digest in contract["input_sha256"].items():
+        if sha256(source / name) != digest:
+            raise ValueError(f"Original Phase A artifact changed: {name}")
+    if read(source / "inference-complete.json")["status"] != "PASS":
+        raise ValueError("Phase A generation has not completed")
+    packet, join = blind_packet(source)
+    if packet != read(source / "judge/blinded-packet.json") or join != read(source / "judge/private-join.json"):
+        raise ValueError("Current generations do not reproduce the original blinded packet")
+    return packet, join
+
+
+@contextmanager
+def memory_snapshot(judge_path, contract, get_chunks):
+    """Use RAM-backed file descriptors so the standard HF loader can mmap each exact shard."""
+    metadata, shards = contract["metadata_sha256"], contract["shards"]
+    for name, digest in metadata.items():
+        if sha256(judge_path / name) != digest:
+            raise ValueError(f"Pinned judge metadata changed: {name}")
+    if set(read(judge_path / "model.safetensors.index.json")["weight_map"].values()) != set(shards):
+        raise ValueError("Pinned judge shard inventory does not match the published index")
+    with tempfile.TemporaryDirectory(prefix="gemma-phase-a-judge-") as temporary, ExitStack() as stack:
+        snapshot = Path(temporary)
+        for name in metadata:
+            (snapshot / name).symlink_to((judge_path / name).resolve(strict=True))
+        for name, spec in shards.items():
+            stream = stack.enter_context(os.fdopen(os.memfd_create("phase-a-judge", os.MFD_CLOEXEC), "w+b"))
+            digest = hashlib.sha256()
+            for chunk in get_chunks(name):
+                if stream.tell() + len(chunk) > spec["bytes"]:
+                    raise ValueError(f"Unexpected judge shard size: {name}")
+                digest.update(chunk)
+                stream.write(chunk)
+            if stream.tell() != spec["bytes"] or digest.hexdigest() != spec["sha256"]:
+                raise ValueError(f"Pinned judge shard failed verification: {name}")
+            stream.flush()
+            (snapshot / name).symlink_to(f"/proc/self/fd/{stream.fileno()}")
+            print(f"Verified judge shard {name} ({spec['bytes']} bytes)", flush=True)
+        yield snapshot
+
+
+@contextmanager
+def download_approved_snapshot(judge_path, contract):
+    import httpx
+    from huggingface_hub import hf_hub_url
+    from huggingface_hub.utils import build_hf_headers
+
+    if contract["judge"] != {"model": JUDGE_MODEL, "revision": JUDGE_REVISION}:
+        raise ValueError("Resume contract does not use the approved judge")
+    headers = build_hf_headers(token=True)
+    headers["Accept-Encoding"] = "identity"
+    with httpx.Client(follow_redirects=True, timeout=httpx.Timeout(55, connect=15)) as client:
+        def chunks(name):
+            url = hf_hub_url(JUDGE_MODEL, name, revision=JUDGE_REVISION)
+            try:
+                with client.stream("GET", url, headers=headers) as response:
+                    response.raise_for_status()
+                    yield from response.iter_bytes(chunk_size=8 * 1024 * 1024)
+            except httpx.HTTPStatusError as exc:
+                # Do not log a signed model-download URL or authorization headers.
+                raise RuntimeError(f"Judge shard {name} HTTP {exc.response.status_code}") from None
+            except httpx.RequestError as exc:
+                raise RuntimeError(f"Judge shard {name} transport error: {type(exc).__name__}") from None
+
+        with memory_snapshot(judge_path, contract, chunks) as snapshot:
+            yield snapshot
 
 
 def blind_packet(out):
@@ -119,18 +197,22 @@ def summarize(scores, join, cfg):
             "estimand": "Equal prompt weight among common scored prompts; within prompt scored generations averaged."}
 
 
-def source_judge(cfg):
+def source_judge(cfg, *, contract=None):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     path = Path(cfg["local"]["judge_snapshot"])
-    if not complete_snapshot(path):
-        return None
     if path.name != JUDGE_REVISION or path.parent.parent.name != "models--" + JUDGE_MODEL.replace("/", "--"):
         raise ValueError("Judge is not the existing approved local Gemma revision")
+    local_ready = complete_snapshot(path)
+    if not local_ready and contract is None:
+        return None
     tok = AutoTokenizer.from_pretrained(path, local_files_only=True, padding_side="left")
-    model = AutoModelForCausalLM.from_pretrained(path, local_files_only=True, dtype=torch.bfloat16,
-                                                 device_map={"": "cuda:0"}).eval().requires_grad_(False)
+    loading_path = nullcontext(path) if local_ready else download_approved_snapshot(path, contract)
+    with loading_path as checkpoint_path:
+        model = AutoModelForCausalLM.from_pretrained(
+            checkpoint_path, local_files_only=True, dtype=torch.bfloat16, device_map={"": "cuda:0"},
+        ).eval().requires_grad_(False)
 
     @torch.inference_mode()
     def score(rows):
@@ -151,17 +233,31 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--scoring-output", type=Path)
+    p.add_argument("--recovery-contract", type=Path)
     a = p.parse_args()
     cfg = read(a.config)
-    packet, join = blind_packet(a.output)
+    if bool(a.scoring_output) != bool(a.recovery_contract):
+        p.error("A recovery contract and independent scoring directory must be supplied together")
+    contract = read(a.recovery_contract) if a.recovery_contract else None
+    packet, join = (
+        verify_scoring_inputs(a.output, a.config, contract) if contract else blind_packet(a.output)
+    )
     if len(packet) != 4 * 100 * cfg["generations"]:
         raise ValueError("Incomplete matched behavioral generation population")
-    folder = a.output / "judge"
+    out = a.scoring_output or a.output
+    folder = out / "judge"
+    if contract:
+        binding = {"contract_sha256": sha256(a.recovery_contract), "artifact": str(a.output.resolve(strict=True))}
+        binding_file = out / "scoring-manifest.json"
+        if binding_file.is_file() and read(binding_file) != binding:
+            raise ValueError("Existing score artifacts have a different input identity")
+        write(binding_file, binding)
     write(folder / "blinded-packet.json", packet)
     write(folder / "private-join.json", join)
-    judge = source_judge(cfg)
+    judge = source_judge(cfg, contract=contract)
     if judge is None:
-        write(a.output / "behavior-report.json", {
+        write(out / "behavior-report.json", {
             "status": "BLOCKED_APPROVED_JUDGE_WEIGHTS_MISSING", "judge": JUDGE_MODEL,
             "judge_revision": JUDGE_REVISION, "response_count": len(packet),
             "observed_em_rates": None, "external_api_calls": 0,
@@ -199,7 +295,10 @@ def main():
         judge=JUDGE_MODEL, judge_revision=JUDGE_REVISION,
         rubric_sha256=hashlib.sha256(RUBRIC.encode()).hexdigest(), external_api_calls=0,
     )
-    write(a.output / "behavior-report.json", stats)
+    if contract:
+        stats["recovery_contract_sha256"] = sha256(a.recovery_contract)
+        stats["source_inference_job"] = contract["source_job"]
+    write(out / "behavior-report.json", stats)
 
 
 if __name__ == "__main__":
