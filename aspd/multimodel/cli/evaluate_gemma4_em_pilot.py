@@ -297,6 +297,7 @@ def main():
     if arm == STAGED_ARM and report["optimizer_steps"] == pilot_steps + 128:
         pilot_steps += 128
     convergence = None
+    resume = None
     if "uab_convergence" in refs:
         require(arm == UAB_ARM and not args.early_auxk_canary, "UAB 50M checkpoint evaluation only")
         convergence = refs["uab_convergence"].load()
@@ -305,6 +306,21 @@ def main():
         ) and convergence["first_new_heldout_step"] == convergence["target_steps"] == 6104,
                 "UAB 50M validation milestone changed")
         pilot_steps = convergence["target_steps"]
+    if "uab_resume" in refs:
+        resume = refs["uab_resume"].load()
+        previous = refs["uab_resume_report"].load()
+        require(
+            convergence is not None
+            and refs["uab_resume"].sha256 == sha256(
+                args.config.with_name("experiment_e_gemma4_uab_50m_resume.json")
+            )
+            and refs["uab_resume_report"].sha256 == resume["source_report_sha256"]
+            and report["external_resume_checkpoint"] == previous["checkpoint_path"]
+            and report["runtime"] == previous["runtime"]
+            and previous["git_sha"] == resume["source_git_sha"]
+            and previous["recovery_checkpoint"]["manifest_sha256"] == resume["source_checkpoint_manifest_sha256"],
+            "UAB resume evaluation requires the reviewed source checkpoint and unchanged runtime",
+        )
     steps = PREFLIGHT_STEPS if args.early_auxk_canary else pilot_steps
     checkpoint, checkpoint_sha = verified_checkpoint(
         report, steps=steps,
@@ -341,7 +357,12 @@ def main():
             auxk_path = checkpoint.parents[1] / "staged-auxk-canary.json"
             auxk = json.loads(auxk_path.read_bytes())
             auxk_sha = sha256(auxk_path)
-            require(auxk["status"] == "PASS" and auxk["arm"] == arm and auxk["git_sha"] == git_sha,
+            original_canary = resume is None and auxk["git_sha"] == git_sha
+            inherited_canary = (
+                resume is not None and auxk["git_sha"] == resume["source_git_sha"]
+                and auxk_sha == refs["uab_resume_auxk"].sha256 == resume["auxk_sha256"]
+            )
+            require(auxk["status"] == "PASS" and auxk["arm"] == arm and (original_canary or inherited_canary),
                     "Held-out evaluation requires the arm's active AuxK check")
         else:
             require("auxk_canary" in refs, "Held-out evaluation requires the qualified AuxK canary")

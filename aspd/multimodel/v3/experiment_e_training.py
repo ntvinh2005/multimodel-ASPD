@@ -541,7 +541,7 @@ class ExperimentEBridge:
                 f"UAB resume provenance changed: {name}",
             )
             self.uab_resume_artifacts[filename] = ref.path
-        self.auxk_canary_sha256 = plan["auxk_sha256"]
+        self.uab_resume_runtime = report["runtime"]
         self.predecessor_dataset_sha256 = refs["dataset"].sha256
         self.predecessor = (source, manifest_sha)
         self.preserve_predecessor = True

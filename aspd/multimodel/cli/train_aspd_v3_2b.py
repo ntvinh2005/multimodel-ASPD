@@ -1654,6 +1654,11 @@ def main() -> None:
         runtime_payload["delta_aspd"] = experiment_c.identity
     if experiment_e and experiment_c.compressed_checkpoint_payload_bytes is not None:
         runtime_payload["compressed_checkpoint_payload_bytes"] = experiment_c.compressed_checkpoint_payload_bytes
+    if (
+        getattr(experiment_c, "uab_resume", None) is not None
+        and runtime_payload != experiment_c.uab_resume_runtime
+    ):
+        raise RuntimeError("UAB exact resume changed the recorded training runtime")
     runtime_fingerprint = hashlib.sha256(
         json.dumps(runtime_payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
