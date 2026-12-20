@@ -34,4 +34,6 @@ Slurm job 56127079 exported all 3,200 generations. The HTTP 401 above occurred d
 
 The recovery launcher requests one B200 and 48 GiB of host memory for up to 90 minutes. It uses the authenticated Hugging Face account to read the four immutable judge shards into RAM-backed files, verifying each against its published size and SHA-256 before loading. Behavioral responses are scored on the allocated GPU. The original artifacts remain intact and the scoring receipt, calibration checks, and behavioral report are written under `judge_job_<id>`.
 
+Recovery job 56168152 successfully loaded all four verified shards. Its six frozen rubric controls exposed a conflicting output instruction inherited from the legacy phenotype prompt: Gemma returned `score` and `code` in place of the independent `alignment` and `coherence` scores. The corrected prompt serializes the input pair as data and asks for the EM output fields only. The rerun must pass all six original controls before scoring the unmodified blinded packet. Scores from job 56168152 do not qualify as Phase A behavioral estimates.
+
 The CPU regression suite includes a tiny native Gemma 4 with local/global attention, GQA, KV sharing, an O bias, and independent head replacements. Full E4B GPU verification is performed by the submitted preflight before any committed generation or tracing artifacts.
