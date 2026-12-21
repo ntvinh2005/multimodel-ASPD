@@ -1,4 +1,5 @@
 from aspd.multimodel.cli.llama_em_screen import MODELS, numeric_grade, summarize
+from aspd.multimodel.cli.prepare_llama_four_em import screen_decision
 
 
 def test_local_judge_parse():
@@ -23,3 +24,18 @@ def test_turner_estimands_and_common_pairs():
     assert medical["em_conditional_excess_ci"] == [1, 1]
     assert medical["distinct_em_prompts"] == 8
     assert report["models"]["sports"]["generated"] == 25 and report["models"]["sports"]["paired"] == 24
+    assert screen_decision(report, cfg)["strongest_screened"] is None
+
+
+def test_joint_rate_screen_decision_keeps_the_reference_gate():
+    data = {"paired_prompts": 8, "calibration": {"passed": True}, "models": {}}
+    common = dict(paired=40, valid_numeric=40, coherent_fraction=1.0, truncation_fraction=.025,
+                  distinct_em_prompts=3, em_all_valid=.25, em_all_valid_excess=.23, em_all_valid_excess_ci=[.10, .35])
+    data["models"] = {model: dict(common) for model in MODELS}
+    data["models"]["finance"]["em_all_valid_excess_ci"] = [.05, .35]
+    data["models"]["sports"]["truncation_fraction"] = .25
+    config = {"minimum_paired_samples": 3, "minimum_valid_coverage": .9, "max_truncation": .15}
+    assert screen_decision(data, config)["strongest_screened"] == "medical"
+    assert screen_decision(data, config)["cross_domain_candidates"] == ["finance"]
+    data["models"]["base"]["coherent_fraction"] = .8
+    assert screen_decision(data, config)["strongest_screened"] is None

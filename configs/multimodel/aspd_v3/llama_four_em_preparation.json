@@ -1,0 +1,43 @@
+{
+  "experiment": "llama_four_em",
+  "training_authorized": false,
+  "layer_window": null,
+  "dataset_manifest": null,
+  "alignment_manifest": null,
+  "delta_calibration": null,
+  "gpu_preflight": null,
+  "proposed_layout": {
+    "model_order": ["base", "medical", "finance", "sports"],
+    "layer_count": 8,
+    "components": 8192,
+    "shared_components": 6144,
+    "delta_components": 2048,
+    "shared_k": 24,
+    "delta_k": 8,
+    "pool_anchors": 2048,
+    "pools_per_step": 4,
+    "aux_k": 2048,
+    "aux_coefficient": 0.03125,
+    "activation_target": "per_anchor_l2",
+    "zscore_epsilon": 0.00001,
+    "bus_width": 3072,
+    "trunk_blocks": 2,
+    "normalizer_relative_floor": 0.001,
+    "temperature": 0.07,
+    "cross_weight": 1.0,
+    "nce_weight": 0.1,
+    "difference_weight": 0.1
+  },
+  "project_ceiling_bytes": 1000000000000,
+  "project_reserve_bytes": 17179869184,
+  "optimizer": {
+    "kind": "Adam",
+    "betas": [0.9, 0.99],
+    "weight_decay": 0.0,
+    "rank_one_lr": 0.0003,
+    "activation_decoder_lr": 0.0003,
+    "encoder_lr": 0.0001
+  },
+  "storage_policy": "one_verified_recovery_plus_one_atomic_staging_slot",
+  "rank_strategy": "one_model_owner_per_rank"
+}
