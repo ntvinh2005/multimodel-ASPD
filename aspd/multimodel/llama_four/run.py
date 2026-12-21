@@ -1,10 +1,12 @@
 """Stage runner with immutable config, verified checkpoint resume and metric logs."""
 
+import fcntl
 import json
 import subprocess
 import time
 from dataclasses import asdict
 from pathlib import Path
+from uuid import uuid4
 
 import torch
 import torch.distributed as dist
@@ -12,6 +14,7 @@ import torch.distributed as dist
 from aspd.multimodel.v3.llama_four import ORDER
 
 from .data import Corpus
+from .journal import EventJournal, create_attempt, provenance, recover_tail
 from .native import load_native, snapshot_paths, source_layouts, verify_adapter, verify_snapshot
 from .recovery import Recovery
 from .resources import resource_estimate
@@ -88,13 +91,56 @@ def admit(config, args, rank):
     return layouts, paths
 
 
-def emit(root, rank, record):
-    path = root / f"metrics-{rank}.jsonl"
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(record, allow_nan=False, sort_keys=True) + "\n")
+def acquire_run_lock(root, rank):
+    if rank != 0:
+        return None
+    root.mkdir(parents=True, exist_ok=True)
+    stream = (root / ".writer.lock").open("a")
+    try:
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        stream.close()
+        raise RuntimeError("Run directory already has an active writer") from None
+    return stream
 
 
-def heldout(owner, corpus, calibration, stage, root, step):
+def read_run_manifest(root, identity, science, config, source_id, sources):
+    existing = root / "run.json"
+    if existing.exists():
+        manifest = json.loads(existing.read_text())
+        if manifest["identity"] != identity or not manifest.get("run_id"):
+            raise ValueError("Run directory belongs to different inputs or a legacy journal")
+        return manifest
+    manifest = {
+        "run_id": uuid4().hex,
+        "identity": identity,
+        "settings": science,
+        "layers": config.layers,
+        "model_manifest_sha256": source_id,
+        "models": {
+            key: {field: sources[key][field] for field in ("repo", "revision")} for key in ORDER
+        },
+        "model_order": ORDER,
+        "provenance": provenance(),
+    }
+    atomic_json(existing, manifest)
+    return manifest
+
+
+def validate_restored_state(state, expected_stage, config, run_id):
+    limit = config.warmup_updates if expected_stage == "A" else config.sparse_updates
+    initial = 0 if expected_stage == "A" else config.warmup_updates
+    if (
+        state["stage"] != expected_stage
+        or state["run_id"] != run_id
+        or not 0 <= state["stage_update"] <= limit
+        or state["update"] != initial + state["stage_update"]
+        or state["cursor"]["exposures"] != state["update"] * config.batch
+    ):
+        raise ValueError("Checkpoint stage, update counters or data cursor do not match the run")
+
+
+def heldout(owner, corpus, calibration, stage, journal, step):
     results = []
     reader = corpus.reader("validation")
     with torch.no_grad():
@@ -106,10 +152,10 @@ def heldout(owner, corpus, calibration, stage, root, step):
                 if stage == "A"
                 else owner.sparse_pool(capture, calibration)
             )
-            results.append({"ordered_anchor_sha256": ordered_ids, **metrics})
-    emit(
-        root, owner.rank, {"event": "validation", "stage": stage, "update": step, "pools": results}
-    )
+            results.append(
+                {"ordered_anchor_sha256": ordered_ids, "anchor_count": owner.spec.pool, **metrics}
+            )
+    journal.emit({"event": "validation", "stage": stage, "update": step, "pools": results})
     return results
 
 
@@ -117,11 +163,14 @@ def run(config, args):
     root = Path(args.output).resolve()
     device, backend = device_for_run(config)
     dist.init_process_group(backend)
+    lock = None
     try:
         if dist.get_world_size() != len(ORDER):
             raise ValueError("Exactly four model owners required")
         rank = dist.get_rank()
+        lock = collective_guard(lambda: acquire_run_lock(root, rank))
         layouts, paths = admit(config, args, rank)
+        sources, _ = source_layouts(config)
         corpus = collective_guard(lambda: Corpus(args.corpus, config, verify=rank == 0))
         source_id = digest(config.source_manifest)
         science = asdict(config)
@@ -133,13 +182,46 @@ def run(config, args):
             "config_file_sha256": digest(args.config),
             "dataset_manifest_sha256": corpus.identity,
         }
-        if rank == 0:
-            root.mkdir(parents=True, exist_ok=True)
-        dist.barrier()
+        values = [
+            collective_guard(
+                lambda: (
+                    read_run_manifest(root, identity, science, config, source_id, sources)
+                    if rank == 0
+                    else None
+                )
+            )
+        ]
+        dist.broadcast_object_list(values, src=0)
+        run_id = values[0]["run_id"]
         stage_a = Recovery(root, identity, stage="A")
         stage_b = Recovery(root, identity, stage="B")
-        a_path, b_path = stage_a.latest(), stage_b.latest()
-        storage = None
+        if args.command == "evaluate":
+            explicit = Path(args.checkpoint) if args.checkpoint else None
+            if explicit is not None:
+                stage_b.verify(explicit)
+            a_path, b_path = None, explicit or stage_b.latest()
+            if b_path is None:
+                raise ValueError("Held-out evaluation requires a verified Stage B checkpoint")
+        else:
+            a_path = stage_a.latest()
+            b_path = None if args.command == "calibrate" else stage_b.latest()
+        source = collective_guard(lambda: Recovery.receipt(b_path or a_path))
+        if source is not None and source.get("run_id") != run_id:
+            raise ValueError("Checkpoint belongs to a different event journal")
+        collective_guard(lambda: recover_tail(root, rank))
+
+        def start_journal():
+            attempt = [
+                collective_guard(
+                    lambda: (
+                        create_attempt(root, run_id, args.command, source) if rank == 0 else None
+                    )
+                )
+            ]
+            dist.broadcast_object_list(attempt, src=0)
+            return EventJournal(root, rank, attempt[0]), attempt[0]["attempt_id"]
+
+        storage = storage_receipt = None
 
         def admit_storage():
             if rank != 0:
@@ -156,51 +238,31 @@ def run(config, args):
             growth = startup_growth(
                 estimate, a_path, b_path, dense_only=args.stage_a_only, snapshot=args.snapshot
             )
-            receipt = policy.check(growth)
-            emit(root, rank, {"event": "storage_admission", **receipt})
-            return policy
+            return policy, policy.check(growth)
 
         if args.command == "train":
-            storage = collective_guard(admit_storage)
+            admitted = collective_guard(admit_storage)
+            if admitted is not None:
+                storage, storage_receipt = admitted
             stage_a.storage = stage_b.storage = storage
 
-        def record_run():
-            if rank != 0:
-                return
-            existing = root / "run.json"
-            if existing.exists() and json.loads(existing.read_text())["identity"] != identity:
-                raise ValueError("Run directory belongs to a different immutable config or dataset")
-            atomic_json(
-                existing,
-                {
-                    "identity": identity,
-                    "settings": science,
-                    "layers": config.layers,
-                    "model_manifest_sha256": source_id,
-                    "model_order": ORDER,
-                },
-            )
-
-        collective_guard(record_run)
         native, reference = collective_guard(
             lambda: load_native(config, layouts[ORDER[rank]], paths, device)
         )
         owner = Owner(config, layouts[ORDER[rank]], native, reference, device, enable_sparse=False)
         if args.command == "evaluate":
-            path = Path(args.checkpoint) if args.checkpoint else b_path
-            if path is None:
-                raise ValueError("Held-out evaluation requires a verified Stage B checkpoint")
             owner.enable_sparse()
             owner.bus.requires_grad_(False).eval()
-            state = stage_b.load_for_evaluation(path, owner)
-            if state["stage"] != "B":
-                raise ValueError("Sparse evaluation cannot use a Stage A checkpoint")
+            state = stage_b.load_for_evaluation(b_path, owner)
+            validate_restored_state(state, "B", config, run_id)
             corpus.capacity("validation", config.validation_pools * config.pool)
-            heldout(owner, corpus, state["calibration"], "B", root, state["update"])
+            journal, _ = start_journal()
+            heldout(owner, corpus, state["calibration"], "B", journal, state["update"])
             corpus.close()
             return
-        if args.command != "evaluate":
-            corpus.capacity("train", (config.warmup_updates + config.sparse_updates) * config.batch)
+        if args.command == "train":
+            steps = config.warmup_updates + (0 if args.stage_a_only else config.sparse_updates)
+            corpus.capacity("train", steps * config.batch)
         corpus.capacity("calibration", config.calibration_pools * config.pool)
         corpus.capacity("validation", config.validation_pools * config.pool)
         calibration = None
@@ -208,17 +270,23 @@ def run(config, args):
             stage = "B"
             optimizer, scheduler = optimizer_and_scheduler(owner, stage)
             state = stage_b.load(b_path, owner, optimizer, scheduler)
+            validate_restored_state(state, stage, config, run_id)
             calibration = state["calibration"]
         else:
             stage = "A"
             optimizer, scheduler = optimizer_and_scheduler(owner, stage)
             if a_path is not None:
                 state = stage_a.load(a_path, owner, optimizer, scheduler)
+                validate_restored_state(state, stage, config, run_id)
             else:
                 if args.command == "calibrate":
                     raise ValueError("Calibrate needs the completed Stage A checkpoint")
                 owner.fit(captures(owner, corpus, "calibration", config.calibration_pools))
                 state = {"stage": stage, "update": 0, "stage_update": 0, "cursor": None}
+        journal, attempt_id = start_journal()
+        if storage_receipt is not None:
+            journal.emit({"event": "storage_admission", **storage_receipt})
+        state.update(run_id=run_id, attempt_id=attempt_id)
         reader = corpus.reader("train", state["cursor"])
         updates_left = args.max_updates
         while True:
@@ -226,9 +294,10 @@ def run(config, args):
             if state["stage_update"] == goal:
                 if stage == "B":
                     break
-                if args.command != "calibrate" and (updates_left == 0 or args.stage_a_only):
+                if args.command != "calibrate" and (
+                    (updates_left == 0 and args.max_updates != 0) or args.stage_a_only
+                ):
                     break
-                heldout(owner, corpus, None, "A", root, state["update"])
                 del optimizer, scheduler
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
@@ -269,7 +338,9 @@ def run(config, args):
                 stage = "B"
                 optimizer, scheduler = optimizer_and_scheduler(owner, stage)
                 state = {**state, "stage": "B", "stage_update": 0, "calibration": calibration}
-                stage_b.save(owner, optimizer, scheduler, state)
+                b_path, _ = stage_b.save(owner, optimizer, scheduler, state)
+                journal.emit({"event": "verified_checkpoint", **stage_b.receipt(b_path)}, sync=True)
+                continue  # Stage B has a different ceiling and cadence from Stage A.
             if args.command == "calibrate":
                 raise ValueError("Stage A checkpoint has not reached its configured update ceiling")
             if updates_left == 0 or (stage == "B" and args.stage_a_only):
@@ -295,7 +366,9 @@ def run(config, args):
                         gradient_probe=detail and pool_index == 0,
                     )
                 )
-                pools.append({"ordered_anchor_sha256": ordered_ids, **output})
+                pools.append(
+                    {"ordered_anchor_sha256": ordered_ids, "anchor_count": config.pool, **output}
+                )
             norm = owner.finish_update(optimizer, stage)
             scheduler.step()
             if updates_left is not None:
@@ -304,9 +377,7 @@ def run(config, args):
             if state["cursor"]["exposures"] != update * config.batch:
                 raise ValueError("Unique accepted-anchor counter does not match completed updates")
             duration = time.monotonic() - begin
-            emit(
-                root,
-                rank,
+            journal.emit(
                 {
                     "event": "update",
                     "stage": stage,
@@ -321,11 +392,10 @@ def run(config, args):
                     "pools": pools,
                 },
             )
-            if stage == "B" and (
-                state["stage_update"] % config.validation_every == 0
-                or state["stage_update"] == goal
+            if state["stage_update"] == goal or (
+                stage == "B" and state["stage_update"] % config.validation_every == 0
             ):
-                heldout(owner, corpus, calibration, stage, root, update)
+                heldout(owner, corpus, calibration, stage, journal, update)
             if (
                 update % config.checkpoint_every == 0
                 or state["stage_update"] == goal
@@ -334,23 +404,32 @@ def run(config, args):
             ):
                 recovery = stage_a if stage == "A" else stage_b
                 path, manifest = recovery.save(owner, optimizer, scheduler, state)
-                emit(
-                    root,
-                    rank,
+                journal.emit(
                     {
                         "event": "verified_checkpoint",
-                        "path": path.name,
-                        "stage": stage,
-                        "update": update,
+                        **recovery.receipt(path),
                         "bytes": manifest["bytes_before_manifest"],
                     },
+                    sync=True,
                 )
                 if stage == "A":
                     a_path = path
-                elif state["stage_update"] == goal and args.snapshot:
-                    Recovery(root, identity, stage=stage, snapshot=True, storage=storage).save(
-                        owner, optimizer, scheduler, state
-                    )
+                else:
+                    b_path = path
+        if (
+            args.command == "train"
+            and args.snapshot
+            and not args.stage_a_only
+            and stage == "B"
+            and state["stage_update"] == config.sparse_updates
+        ):
+            snapshots = Recovery(root, identity, stage=stage, snapshot=True, storage=storage)
+            original = stage_b.receipt(b_path)["manifest_sha256"]
+            latest = snapshots.latest()
+            if latest is None or snapshots.receipt(latest).get("snapshot_of") != original:
+                snapshots.save(owner, optimizer, scheduler, {**state, "snapshot_of": original})
         corpus.close()
     finally:
+        if lock is not None:
+            lock.close()
         dist.destroy_process_group()

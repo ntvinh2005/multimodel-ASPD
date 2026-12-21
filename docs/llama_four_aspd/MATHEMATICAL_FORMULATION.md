@@ -90,3 +90,8 @@ $$
 | Delta | Each target and the negative sum into the reference factors, Delta indices only | Binary support, common reference inputs, BF16 weights, frozen energies |
 
 The four-view bus and the reference-star derivative are extensions. The FP32 masked activation GEMM changes execution and preserves the active-code gradient. The Stage B dictionary uses no straight-through surrogate for the discrete physical support. [Original ASPD](https://arxiv.org/abs/2609.37731) · [Delta-Crosscoder adaptation](../multimodel/delta_crosscoder_reference.md)
+
+
+## Observational dictionary metrics
+
+For partition $I$ and a measured anchor population $B$, sum positive support by feature first, $f_i=\sum_{a\in B}\mathbf1[g^s_{a,i}>0]$. Set $p_i=f_i/\sum_{j\in I}f_j$ and report $\exp(-\sum_i p_i\log p_i)$, the mass of the largest $\lceil0.01|I|\rceil$ and $\lceil0.10|I|\rceil$ counts, and the fraction of features with $f_i>0$. Empty support reports zero concentration and effective size. Mean per-pool effective size is a separate statistic. Selected slots aggregate the nominal pool budgets $|B|K_I$. Actual positive support is $\sum_i f_i$, and mean active components per anchor divides it by $|B|$. Training dead status is based on consecutive absent training pools, including when read for validation. It is independent of the firing population. Fixed validation uses every pool. Sampled training windows expose their coverage. Reporting reads detached support and does not change any objective or update.

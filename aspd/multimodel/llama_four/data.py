@@ -14,7 +14,7 @@ from aspd.multimodel.v3.production_stream import ModelPoolInputs
 from .settings import DOMAINS, atomic_json, digest, fingerprint
 
 SPLITS = ("train", "calibration", "validation")
-CORPUS_SCHEMA = 2
+CORPUS_SCHEMA = 3
 EXCLUSION_POLICY = "nfkc_casefold_whitespace_literal_substring_v2"
 
 
@@ -25,6 +25,40 @@ def normalize(text):
 def corpus_split(uid):
     bucket = int(uid[:16], 16) % 100
     return "validation" if bucket < 2 else "calibration" if bucket < 4 else "train"
+
+
+def validated_document(row):
+    if not isinstance(row, dict):
+        raise ValueError("Each document must be a JSON object")
+
+    def field(key):
+        value = row.get(key)
+        if not isinstance(value, str) or not value.strip() or any(ord(ch) < 32 for ch in value):
+            raise ValueError(f"{key} must be a nonempty provenance string")
+        return value.strip()
+
+    text = row.get("text")
+    if not isinstance(text, str) or not normalize(text) or "\x00" in text:
+        raise ValueError("text must be valid nonempty Unicode without NUL")
+    try:
+        text.encode("utf-8")
+    except UnicodeError as exc:
+        raise ValueError("text must be valid Unicode") from exc
+    source, revision, license_id, domain = (
+        field(key) for key in ("source", "revision", "license", "domain")
+    )
+    if domain not in DOMAINS:
+        raise ValueError("Unknown source domain")
+    normalized = normalize(text)
+    text_id = fingerprint(normalized)
+    if "parent_document_id" in row or "segment_id" in row:
+        parent_id = field("parent_document_id")
+        segment = field("segment_id")
+        parent = fingerprint(["parent", source, parent_id])
+        uid = fingerprint(["segment", parent, segment])
+    else:
+        parent, segment, uid = text_id, None, text_id
+    return text, normalized, text_id, (source, revision, license_id), domain, parent, segment, uid
 
 
 def build_store(raw, output, tokenizers, settings, exclusion):
@@ -54,30 +88,39 @@ def build_store(raw, output, tokenizers, settings, exclusion):
     with sqlite3.connect(staging) as store, Path(raw).open() as stream:
         store.executescript("""
             CREATE TABLE docs (
-                uid TEXT PRIMARY KEY, split TEXT NOT NULL, domain TEXT NOT NULL,
+                uid TEXT PRIMARY KEY, parent TEXT NOT NULL, split TEXT NOT NULL, domain TEXT NOT NULL,
                 ordinal INTEGER NOT NULL, count INTEGER NOT NULL, payload TEXT NOT NULL
             );
             CREATE UNIQUE INDEX stream_order ON docs(split, domain, ordinal);
             CREATE TABLE seen(uid TEXT PRIMARY KEY);
+            CREATE TABLE parents(uid TEXT PRIMARY KEY, origin TEXT NOT NULL);
+            CREATE TABLE segments(uid TEXT PRIMARY KEY, text_sha TEXT NOT NULL);
         """)
         ordinals = Counter()
         for line in stream:
             row = json.loads(line)
-            text = row["text"]
-            source = tuple(str(row[key]).strip() for key in ("source", "revision", "license"))
-            if row["domain"] not in DOMAINS or not all(source):
-                raise ValueError(
-                    "Each source document requires a domain and licensed revision provenance"
-                )
-            normalized = normalize(text)
+            text, normalized, text_id, source, domain, parent, segment, uid = validated_document(
+                row
+            )
+            split = corpus_split(parent)
+            if segment is not None:
+                origin = json.dumps([*source, domain])
+                store.execute("INSERT OR IGNORE INTO parents VALUES (?, ?)", (parent, origin))
+                if store.execute(
+                    "SELECT origin FROM parents WHERE uid=?", (parent,)
+                ).fetchone() != (origin,):
+                    raise ValueError("Conflicting provenance or domain for a parent document")
+                store.execute("INSERT OR IGNORE INTO segments VALUES (?, ?)", (uid, text_id))
+                if store.execute(
+                    "SELECT text_sha FROM segments WHERE uid=?", (uid,)
+                ).fetchone() != (text_id,):
+                    raise ValueError("A parent/segment identity refers to different text")
             if restrictions is not None and restrictions.search(normalized):
                 dropped["excluded_text"] += 1
                 continue
-            uid = fingerprint(normalized)
-            if not store.execute("INSERT OR IGNORE INTO seen VALUES (?)", (uid,)).rowcount:
+            if not store.execute("INSERT OR IGNORE INTO seen VALUES (?)", (text_id,)).rowcount:
                 dropped["duplicate_document"] += 1
                 continue
-            split = corpus_split(uid)
             if settings.synthetic:
                 ids = tuple(
                     3 + int(fingerprint(word)[:8], 16) % 38
@@ -102,7 +145,6 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 continue
             for key in ORDER:
                 tokens[key] = tokens[key][: max(positions[key]) + 1]
-            domain = row["domain"]
             ordinal = ordinals[split, domain]
             ordinals[split, domain] += 1
             payload = json.dumps(
@@ -110,12 +152,13 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 separators=(",", ":"),
             )
             store.execute(
-                "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?)",
-                (uid, split, domain, ordinal, len(anchors), payload),
+                "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (uid, parent, split, domain, ordinal, len(anchors), payload),
             )
             counts[split, domain] += len(anchors)
             sources.add(source)
-        store.execute("DROP TABLE seen")
+        for temporary in ("seen", "parents", "segments"):
+            store.execute(f"DROP TABLE {temporary}")
     staging.replace(output)
     atomic_json(
         manifest,
@@ -126,6 +169,7 @@ def build_store(raw, output, tokenizers, settings, exclusion):
             "source_manifest_sha256": digest(settings.source_manifest),
             "exclusions_sha256": receipt,
             "exclusion_policy": EXCLUSION_POLICY,
+            "split_policy": "namespaced_parent_or_normalized_document_v1",
             "exclusion_count": len(phrases),
             "sequence_length": settings.sequence_length,
             "synthetic": settings.synthetic,
@@ -160,6 +204,7 @@ class Corpus:
         if (
             info["schema"] != CORPUS_SCHEMA
             or info.get("exclusion_policy") != EXCLUSION_POLICY
+            or info.get("split_policy") != "namespaced_parent_or_normalized_document_v1"
             or info["sequence_length"] != settings.sequence_length
             or info["synthetic"] != settings.synthetic
             or info["source_manifest_sha256"] != digest(settings.source_manifest)

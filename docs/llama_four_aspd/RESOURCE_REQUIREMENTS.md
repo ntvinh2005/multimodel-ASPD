@@ -42,7 +42,17 @@ Both stages need one native forward’s temporary activations. The native captur
 | 4,096 | 69.21 / 64.46 | 149.80 / 139.51 | 52.08 / 48.50 | 299.59 / 279.01 |
 | 8,192 | 118.07 / 109.96 | 296.36 / 276.01 | 100.94 / 94.00 | 592.72 / 552.01 |
 
-Stage A full checkpoint payload is 9.67 GB / 9.01 GiB. At C=8,192 with one retained snapshot, two Stage B recovery slots, one Stage A checkpoint and 16 GiB reserve, allocate at least **720.52 GB / 671.04 GiB for the run**, plus manifests, logs and measured filesystem overhead. Add model download space and the separately measured prepared SQLite corpus size. A representative corpus sample is necessary for a corpus storage projection because accepted-anchor density varies by source. For initial planning, start with at least 1 TB of dedicated storage at full capacity and increase it if actual corpus staging and prior artifacts reduce available quota. Admission checks the total allocated bytes in all declared project roots, with hardlinks counted once. It checks destination free space and the actual destination project quota on Lustre. Supply every project-owned root with repeated `--storage-root` options, including existing runs and caches, and pass `--lustre-project-id` on Lustre. The release’s 1 TB project ceiling is separate from the filesystem quota. If storage is dedicated on another filesystem, confirm any account quota outside Lustre separately. `estimate --run-dir ... --storage-root ... --snapshot` checks the capacity for a new run without accessing a GPU.
+Stage A full checkpoint payload is 9.67 GB / 9.01 GiB. The estimator adds 1 MiB per owner to each checkpoint slot for metadata. The terminal snapshot is written after the final full checkpoint has been verified and its predecessor pruned. The peak of one fresh run is the larger of Stage A replacement, Stage B replacement with Stage A retained, and final snapshot staging with one full checkpoint per stage.
+
+| Calculated checkpoint plan | Peak or retained storage |
+|---|---:|
+| Reduced C=2,048 single-trajectory peak with reserve | 179.89 GB |
+| Reduced continuous trajectory retained through restart testing | 86.19 GB |
+| Reduced combined preflight peak with reserve | **266.09 GB** |
+| Production C=8,192 single-trajectory peak with reserve, including optional terminal snapshot phase | **619.59 GB** |
+| Production retained Stage A, Stage B and model-only snapshot | 406.99 GB |
+
+Reserve is 16 GiB. The combined preflight estimates both runs before model verification and still runs the per-write safety checks. Its combined plan adds the first trajectory's retained files to the second trajectory's peak. Add model download space, the measured prepared corpus, logs and other allocations to the checkpoint requirement. Admission counts all declared project roots, de-duplicates hardlinks, and checks filesystem free space and the actual destination project quota on Lustre. Supply repeated `--storage-root` options and the required `--lustre-project-id`. The 1 TB ceiling is separate from filesystem and group limits. To check without accessing an accelerator, use `estimate --combined-preflight --run-dir ... --storage-root ...`. The reduced and full configurations have analytically estimated target-owner persistent memory of 44.79 GB and 118.07 GB in Stage B. No peak runtime CUDA memory or experimentally verified GPU minimum is available.
 
 ## Device choices
 

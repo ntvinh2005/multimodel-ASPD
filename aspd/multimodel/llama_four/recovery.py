@@ -29,6 +29,11 @@ class Recovery:
             manifest = self.manager._validate(path, **self.identity)
             name = f"rank-{rank:05d}"
             root = path / name
+            metadata = manifest["experiment_metadata"]
+            if "run_id" in metadata:
+                state = json.loads((root / "sidecar.json").read_text())["runtime_state"]
+                if any(state.get(key) != metadata[key] for key in metadata):
+                    raise ValueError("Checkpoint manifest and rank lineage differ")
             inventory = root / "payload_sha256.json"
             if digest(inventory) != manifest["rank_payload_manifest_sha256"][name]:
                 raise ValueError("Payload inventory mismatch")
@@ -115,7 +120,18 @@ class Recovery:
             scheduler=scheduler,
             runtime_state=state,
             model_key=owner.layout.key,
-            experiment_metadata={"stage": state["stage"], "update": state["update"]},
+            experiment_metadata={
+                key: state[key]
+                for key in (
+                    "stage",
+                    "update",
+                    "stage_update",
+                    "run_id",
+                    "attempt_id",
+                    "snapshot_of",
+                )
+                if key in state
+            },
             **self.identity,
         )
         checkpoint = self.root / f"step-{step:09d}"
@@ -123,6 +139,19 @@ class Recovery:
         if not snapshot:
             self.manager.prune_after_verified_replacement()
         return checkpoint, manifest
+
+    @staticmethod
+    def receipt(path):
+        if path is None:
+            return None
+        metadata_path = path / "manifest.json"
+        manifest = json.loads(metadata_path.read_text())
+        return {
+            **manifest["experiment_metadata"],
+            "serial": manifest["step"],
+            "manifest_sha256": digest(metadata_path),
+            "path": str(path.resolve()),
+        }
 
     def load(self, path, owner, optimizer, scheduler):
         self.verify(path)

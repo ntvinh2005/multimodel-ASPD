@@ -9,21 +9,94 @@ from statistics import fmean
 from aspd.multimodel.v3.delta_aspd import DELTA_ENERGY_FLOOR
 from aspd.multimodel.v3.llama_four import ORDER
 
+from .firing import aggregate_firings
+from .journal import scan_records
 
-def read_owner_events(path):
-    events, checkpoint = {}, None
-    if path.is_file():
-        with path.open() as stream:
-            for line in stream:
-                if not line.endswith("\n"):
-                    # A training process may be appending the final record as we read it.
-                    break
-                row = json.loads(line)
-                if row["event"] in ("update", "validation"):
-                    events[row["event"], row["stage"], row["update"]] = row
-                elif row["event"] == "verified_checkpoint":
-                    checkpoint = row
-    return events, checkpoint
+
+def read_owner_events(path, *, run_id, attempts):
+    events, checkpoints, issues = {}, [], []
+    if not path.is_file():
+        return events, checkpoints, issues
+    with path.open("rb") as stream:
+        records = scan_records(stream, path)
+        while True:
+            try:
+                row = next(records)
+            except StopIteration as done:
+                if done.value is not None:
+                    issues.append(
+                        {"file": path.name, "partial_final_record_at_byte": done.value[0]}
+                    )
+                break
+            event = row["event"]
+            attempt = row.get("attempt_id")
+            if attempts is not None and (row.get("run_id") != run_id or attempt not in attempts):
+                raise ValueError(f"Unknown evidence attempt in {path}")
+            if event in ("update", "validation"):
+                key = (attempt, event, row["stage"], row["update"])
+                if key in events and attempts is not None:
+                    raise ValueError(f"Duplicate event within attempt {attempt} in {path}")
+                events[key] = row
+            elif event == "verified_checkpoint":
+                checkpoints.append(row)
+    return events, checkpoints, issues
+
+
+def active_attempts(root):
+    paths = sorted((root / "attempts").glob("*.json"))
+    if not paths:
+        return None, None, {}, {}
+    run_id = json.loads((root / "run.json").read_text())["run_id"]
+    attempts = {}
+    previous = 0
+    for path in paths:
+        attempt = json.loads(path.read_text())
+        label = attempt["attempt_id"]
+        if (
+            attempt["run_id"] != run_id
+            or label in attempts
+            or attempt["sequence"] <= previous
+            or attempt["command"] not in ("train", "calibrate", "evaluate")
+        ):
+            raise ValueError("Invalid run attempt manifest")
+        attempts[label] = attempt
+        previous = attempt["sequence"]
+    head = next(
+        (
+            attempt
+            for attempt in reversed(tuple(attempts.values()))
+            if attempt["command"] == "train"
+        ),
+        None,
+    )
+    lineage = {}
+    limit = None
+    while head is not None:
+        lineage[head["attempt_id"]] = limit
+        source = head["resumed_from"]
+        if source is None:
+            break
+        if source["run_id"] != run_id or source["attempt_id"] not in attempts:
+            raise ValueError("Resume checkpoint is outside the run lineage")
+        parent = attempts[source["attempt_id"]]
+        if parent["sequence"] >= head["sequence"] or parent["command"] != "train":
+            raise ValueError("Resume checkpoint must predate its training attempt")
+        if limit is None or source["update"] <= limit["update"]:
+            limit = source
+        head = parent
+    return (
+        run_id,
+        attempts,
+        lineage,
+        {label: attempt for label, attempt in attempts.items() if attempt["command"] == "evaluate"},
+    )
+
+
+def on_lineage(lineage, attempt, stage, update):
+    if attempt not in lineage:
+        return False
+    stop = lineage[attempt]
+    return stop is None or (update, stage) <= (stop["update"], stop["stage"])
 
 
 def collected(pools, prefix):
@@ -85,21 +158,66 @@ def shared_health(pools):
     return health
 
 
-def aggregate(run_dir):
+def firing_health(pools):
+    return {bank: aggregate_firings(rows) for bank, rows in collected(pools, "firing/").items()}
+
+
+def aggregate(run_dir, *, training_window_updates=64):
+    if training_window_updates < 1:
+        raise ValueError("Training metric window must be positive")
     root = Path(run_dir)
-    owners, checkpoints = {}, {}
+    run_id, attempts, lineage, evaluations = active_attempts(root)
+    owners, checkpoints, interruptions = {}, {}, []
     for rank, name in enumerate(ORDER):
-        owners[name], checkpoints[name] = read_owner_events(root / f"metrics-{rank}.jsonl")
-    if not any(owners.values()):
+        owners[name], saved, issues = read_owner_events(
+            root / f"metrics-{rank}.jsonl",
+            run_id=run_id,
+            attempts=attempts,
+        )
+        if attempts is not None:
+            saved = [
+                row
+                for row in saved
+                if on_lineage(lineage, row["attempt_id"], row["stage"], row["update"])
+            ]
+        checkpoints[name] = saved[-1] if saved else None
+        interruptions.extend(issues)
+    if not any(owners.values()) and attempts is None:
         raise ValueError(f"No four-owner run metrics found under {root}")
-    trajectories = {"training": [], "validation": []}
-    incomplete = []
-    for key in sorted(set().union(*owners.values()), key=lambda row: (row[2], row[1], row[0])):
-        event, stage, update = key
+    trajectories = {"training": [], "validation": [], "evaluations": []}
+    incomplete, abandoned = [], 0
+    windows = defaultdict(list)
+    keys = set().union(*owners.values())
+    for key in sorted(
+        keys,
+        key=lambda row: (
+            row[3],
+            row[2],
+            (attempts or {}).get(row[0], {}).get("sequence", 0),
+            row[1],
+        ),
+    ):
+        attempt, event, stage, update = key
+        explicit = attempt in evaluations
+        if (
+            attempts is not None
+            and not explicit
+            and not on_lineage(lineage, attempt, stage, update)
+        ):
+            abandoned += 1
+            continue
+        if explicit and event != "validation":
+            raise ValueError("Explicit evaluation attempt cannot emit training updates")
         missing = [name for name, rows in owners.items() if key not in rows]
         if missing:
             incomplete.append(
-                {"event": event, "stage": stage, "update": update, "missing_models": missing}
+                {
+                    "attempt_id": attempt,
+                    "event": event,
+                    "stage": stage,
+                    "update": update,
+                    "missing_models": missing,
+                }
             )
             continue
         record = owners[ORDER[0]][key]
@@ -117,11 +235,16 @@ def aggregate(run_dir):
         diagnostics = [
             pool["factor_gradient_probe"] for pool in reference if "factor_gradient_probe" in pool
         ]
+        global_health = firing_health(reference)
+        scope = "fixed_validation_set" if event == "validation" else "measured_training_update"
         trajectory = {
+            "attempt_id": attempt,
             "stage": stage,
             "update": update,
             "exposures": record.get("exposures"),
             "ordered_anchors_verified": all(digests[0]),
+            "ordered_pool_sha256": digests[0],
+            "measured_positive_support_sha256": dict(collected(reference, "support_sha256/")),
             "global_mean_over_pools": {
                 name: fmean(pool[name] for pool in reference if name in pool)
                 for name in (
@@ -135,12 +258,45 @@ def aggregate(run_dir):
                 if any(name in pool for pool in reference)
             },
             "models": {name: owner_metrics(rows, name) for name, rows in pools.items()},
-            "shared_gate_health_by_bank": shared_health(reference),
+            "shared_gate_health_by_bank": global_health or shared_health(reference),
+            "dictionary_population": scope if global_health else None,
             "factor_gradient_probes": diagnostics,
         }
-        trajectories["training" if event == "update" else "validation"].append(trajectory)
+        if explicit:
+            trajectory["checkpoint"] = evaluations[attempt]["resumed_from"]
+        elif event == "update" and stage == "B" and "stage_update" in record:
+            windows[(record["stage_update"] - 1) // training_window_updates].append(
+                (record, reference)
+            )
+        trajectories[
+            "evaluations" if explicit else "training" if event == "update" else "validation"
+        ].append(trajectory)
+
+    training_windows = []
+    for index, updates in sorted(windows.items()):
+        pools = [pool for _, rows in updates for pool in rows]
+        health = firing_health(pools)
+        training_windows.append(
+            {
+                "stage_update_start": index * training_window_updates + 1,
+                "stage_update_stop": (index + 1) * training_window_updates,
+                "observed_updates": len(updates),
+                "measured_updates": sum(
+                    any("firing/pre" in pool for pool in rows) for _, rows in updates
+                ),
+                "observed_pools": len(pools),
+                "observed_anchors": sum(pool["anchor_count"] for pool in pools),
+                "population": "sampled_pools_on_the_active_training_lineage",
+                "shared_gate_health_by_bank": health,
+            }
+        )
     return {
         **trajectories,
+        "run_id": run_id,
+        "lineage": "checkpoint_bound" if attempts is not None else "legacy_unverified",
+        "abandoned_events": abandoned,
         "incomplete_events": incomplete,
+        "interrupted_logs": interruptions,
         "latest_checkpoint_by_owner": checkpoints,
+        "training_firing_windows": training_windows,
     }

@@ -54,6 +54,11 @@ def parser():
         if name == "estimate":
             action.add_argument("--run-dir", help="Check a proposed new run path against storage")
             action.add_argument("--snapshot", action="store_true")
+            action.add_argument(
+                "--combined-preflight",
+                action="store_true",
+                help="Budget both fresh preflight trajectories",
+            )
         if name == "evaluate":
             action.add_argument(
                 "--checkpoint", help="Explicit verified Stage B recovery or model-only directory"
@@ -85,6 +90,12 @@ def parser():
         "--metrics", help="Legacy argument. Reads every owner log alongside this file"
     )
     summary.add_argument("--output", help="Optional JSON destination")
+    summary.add_argument(
+        "--training-window-updates",
+        type=int,
+        default=64,
+        help="Stage B update span for reporting sampled training firing counts",
+    )
     return command
 
 
@@ -98,7 +109,10 @@ def main():
 
         from .metrics import aggregate
 
-        report = aggregate(args.run_dir or Path(args.metrics).parent)
+        report = aggregate(
+            args.run_dir or Path(args.metrics).parent,
+            training_window_updates=args.training_window_updates,
+        )
         if args.output:
             atomic_json(args.output, report)
         else:
@@ -107,13 +121,19 @@ def main():
     config = Settings.read(args.config)
     if args.command == "estimate":
         sizing = resource_estimate(config)
+        from .storage import ProjectStorage, combined_preflight_plan, startup_growth
+
+        if args.combined_preflight:
+            sizing["combined_preflight"] = combined_preflight_plan(
+                sizing["bytes"],
+                reserve=config.reserve_bytes,
+                snapshot=args.snapshot,
+            )
         if args.run_dir or args.storage_root or args.lustre_project_id is not None:
             if not args.run_dir or not args.storage_root:
                 raise SystemExit(
                     "Storage estimation requires --run-dir and all --storage-root arguments"
                 )
-            from .storage import ProjectStorage, startup_growth
-
             storage = ProjectStorage(
                 args.storage_root,
                 args.run_dir,
@@ -125,6 +145,12 @@ def main():
             growth = startup_growth(
                 sizing["bytes"], None, None, dense_only=False, snapshot=args.snapshot
             )
+            if args.combined_preflight:
+                from pathlib import Path
+
+                if Path(args.run_dir).exists():
+                    raise SystemExit("Combined preflight requires a new output directory")
+                growth = sizing["combined_preflight"]["combined_additional_peak_bytes"]
             sizing["fresh_run_storage_admission"] = storage.check(growth)
         print(json.dumps(sizing, indent=2))
         return
@@ -194,6 +220,10 @@ def main():
             controls=read_localization(args.control_input) if args.control_input else None,
         )
     atomic_json(args.output, result)
+    if args.command == "verify-models" and any(
+        row.get("summary", {}).get("arithmetic_mismatches", 0) for row in result.values()
+    ):
+        raise SystemExit(f"PEFT merge arithmetic differs for selected matrices. See {args.output}")
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ uv sync --locked
 source .venv/bin/activate
 python -m aspd.multimodel.llama_four --help
 python -m aspd.multimodel.llama_four estimate --config configs/llama_four_aspd/production_100m.json
-OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 python -m pytest -q -s tests/test_llama_four_aspd_release.py tests/test_multimodel_llama_four_em.py
+OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 python -m pytest -q -s tests/test_llama_four_*.py tests/test_multimodel_llama_four_em.py
 ```
 
 The following commands create a synthetic corpus and run five small CPU updates through the production entry point. The four owners communicate exclusively on the local host. Give the processes permission to open local sockets.
@@ -30,9 +30,16 @@ The run can be split at either stage boundary with `--max-updates`. Repeat the c
 ## Real Llama experiment
 
 1. Review the [resource estimates](RESOURCE_REQUIREMENTS.md) and [scientific limitations](SCIENTIFIC_LIMITATIONS.md).
-2. Prepare the [immutable model snapshots](MODEL_SETUP.md) and [document corpus](DATA_PREPARATION.md).
+2. Prepare the [four immutable model snapshots](MODEL_SETUP.md) and [schema-3 corpus](DATA_PREPARATION.md). Run the storage and corpus checks against a fresh output directory.
 3. Run the optional [window discovery](MODEL_SETUP.md#provisional-window) on a dedicated discovery set and freeze an exact common window before training.
 4. On the mentor’s allocation, execute the [reduced NCCL preflight](TESTING.md#mentor-gpu-verification). Record real peak memory, throughput and recovery parity.
 5. Use the [stage and production commands](TRAINING.md) after reviewing the preflight and scientific admission criteria.
 
 [Mathematical formulation](MATHEMATICAL_FORMULATION.md) · [Math-to-code traceability](MATH_TO_CODE.md) · [Architecture](ARCHITECTURE.md) · [Release audit](RELEASE_AUDIT.md)
+
+## Mentor execution checklist
+
+- Use [model setup](MODEL_SETUP.md) for exact revisions, native verification and bidirectional layer localization.
+- Use [data preparation](DATA_PREPARATION.md) to supply parent grouping and a verified corpus.
+- Within a four-GPU allocation, follow [testing](TESTING.md) for the reduced preflight and exact resume check. The combined reduced run needs approximately 266.09 GB of additional headroom before existing datasets and weights.
+- After review, follow the [training commands](TRAINING.md) for Stage A, separate calibration, bounded Stage B, recovery and fixed held-out evaluation. The default Stage B target owner needs approximately 118.07 GB of persistent device tensors before transient buffers. The recommended B200 topology remains unverified on GPU.

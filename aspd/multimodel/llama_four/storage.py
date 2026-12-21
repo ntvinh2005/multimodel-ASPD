@@ -89,17 +89,45 @@ class ProjectStorage:
         }
 
 
-def startup_growth(estimate, stage_a, stage_b, *, dense_only, snapshot):
-    """Reserve two recovery slots per stage while its predecessor remains live."""
+def checkpoint_slots(estimate):
+    # Match Recovery.check_storage's 1 MiB per owner allowance for serialized metadata.
     metadata = 4 * 2**20
-    a_slot = estimate["stage_a_payload"] + metadata
+    return tuple(
+        estimate[key] + metadata
+        for key in ("stage_a_payload", "stage_b_payload", "model_only_payload")
+    )
+
+
+def fresh_run_peak(a_slot, b_slot, snapshot_bytes):
+    # A final snapshot starts after the replacement checkpoint was verified and pruned.
+    return max(2 * a_slot, a_slot + 2 * b_slot, a_slot + b_slot + snapshot_bytes)
+
+
+def combined_preflight_plan(estimate, *, reserve, snapshot=False):
+    a_slot, b_slot, snapshot_slot = checkpoint_slots(estimate)
+    snapshot_bytes = snapshot_slot if snapshot else 0
+    peak = fresh_run_peak(a_slot, b_slot, snapshot_bytes)
+    retained = a_slot + b_slot + snapshot_bytes
+    return {
+        "stage_a_slot_bytes": a_slot,
+        "stage_b_slot_bytes": b_slot,
+        "optional_snapshot_bytes": snapshot_bytes,
+        "reserve_bytes": reserve,
+        "single_run_peak_including_reserve_bytes": peak + reserve,
+        "retained_continuous_run_bytes": retained,
+        "combined_additional_peak_bytes": retained + peak,
+        "combined_peak_including_reserve_bytes": retained + peak + reserve,
+    }
+
+
+def startup_growth(estimate, stage_a, stage_b, *, dense_only, snapshot):
+    """Reserve atomic replacement while retaining the verified current stage checkpoints."""
+    a_slot, b_slot, snapshot_slot = checkpoint_slots(estimate)
     a_existing = min(a_slot, allocated_bytes((stage_a,))) if stage_a else 0
     if dense_only:
         return max(0, 2 * a_slot - a_existing)
-    b_slot = estimate["stage_b_payload"] + metadata
     b_existing = min(b_slot, allocated_bytes((stage_b,))) if stage_b else 0
-    snapshot_bytes = estimate["model_only_payload"] + metadata if snapshot else 0
     return max(
         0,
-        max(2 * a_slot, a_slot + 2 * b_slot + snapshot_bytes) - a_existing - b_existing,
+        fresh_run_peak(a_slot, b_slot, snapshot_slot if snapshot else 0) - a_existing - b_existing,
     )

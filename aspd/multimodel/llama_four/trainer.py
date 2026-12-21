@@ -1,5 +1,6 @@
 """Four-owner Stage A, calibration, and sparse ASPD updates."""
 
+import hashlib
 from collections import Counter
 from dataclasses import asdict
 from math import sqrt
@@ -30,6 +31,8 @@ from aspd.multimodel.v3.reconstruction import ActivationDecoder, RankOneMatrixBa
 from aspd.multimodel.v3.sparse_support import prepare_sparse_support
 from aspd.multimodel.v3.training_capture import FamilyCapture, capture_family_pool
 from aspd.multimodel.v3.uab_aspd import OwnedBus
+
+from .firing import firing_record
 
 SITES = ("pre", "mid")
 
@@ -116,33 +119,24 @@ def joint_inverse(joint):
     return dict(zip(ORDER, (ref, *(ref + difference for difference in deltas)), strict=True))
 
 
-def health(selected, scores, ages, partition):
-    report = {
-        "positions": int(selected.sum()),
-        "mean_active": float(selected.sum(-1).float().mean()),
-        "positive_candidates_per_anchor": float((scores > 0).sum(-1).float().mean()),
-        "support_minimum": int(selected.sum(-1).min()),
-        "support_maximum": int(selected.sum(-1).max()),
-    }
-    for name, mask in (
-        ("all", torch.ones_like(partition.is_delta)),
-        ("shared", ~partition.is_delta),
-        ("delta", partition.is_delta),
-    ):
-        counts = selected[..., mask].sum((0, 1)).float()
-        mass = counts / counts.sum().clamp_min(1)
-        active = mass[mass > 0]
-        capacity = counts.numel()
-        report[name] = {
-            "effective_size": float((-active.mul(active.log()).sum()).exp())
-            if active.numel()
-            else 0.0,
-            "fired_fraction": float((counts > 0).float().mean()),
-            "dead_fraction": float(ages[mask].float().mean()),
-            "top_1pct_share": float(mass.topk(max(1, (capacity + 99) // 100)).values.sum()),
-            "top_10pct_share": float(mass.topk(max(1, (capacity + 9) // 10)).values.sum()),
-        }
-    return report
+@torch.no_grad()
+def firing_health(selected, dead, shared_capacity, budgets):
+    counts = selected.sum(dim=(0, 1), dtype=torch.int32)
+    stats = torch.cat(
+        (
+            counts,
+            dead[:shared_capacity].sum().reshape(1),
+            dead[shared_capacity:].sum().reshape(1),
+        )
+    ).tolist()
+    anchors = selected.shape[0] * selected.shape[1]
+    return firing_record(
+        stats[:-2],
+        anchors=anchors,
+        shared_capacity=shared_capacity,
+        slots=[anchors * budget for budget in budgets],
+        dead=stats[-2:],
+    )
 
 
 class Owner(nn.Module):
@@ -559,9 +553,15 @@ class Owner(nn.Module):
                     metrics[f"activation/{site}/{self.layout.layers[layer]}"] = a
             if backward_scale is not None:
                 scores[site].backward(scores_proxy.grad)
-            if details:
-                metrics[f"health/{site}"] = health(
-                    selected[site], scores[site].detach(), dead, self.partitions[site]
+            if details and self.rank == 0:
+                positions = torch.stack((support[site].position, support[site].feature))
+                encoded = positions.cpu().numpy().astype("<i8", copy=False).tobytes()
+                metrics[f"support_sha256/{site}"] = hashlib.sha256(encoded).hexdigest()
+                metrics[f"firing/{site}"] = firing_health(
+                    selected[site],
+                    dead,
+                    self.partitions[site].shared.numel(),
+                    (self.spec.shared_k, self.spec.delta_k),
                 )
         for target in self.targets:
             site = bank_name(target)

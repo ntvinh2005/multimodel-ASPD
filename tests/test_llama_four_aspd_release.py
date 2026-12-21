@@ -423,16 +423,30 @@ def _verify_full_run(tmp, rank):
         torch.testing.assert_close(parameter.detach(), source, rtol=3e-3, atol=2e-4)
     expected_next = {key: value.clone() for key, value in owner.state_dict().items()}
     next_moments = copy.deepcopy(b.state_dict())
+    next_gradients = {
+        key: value.grad.clone() if value.grad is not None else None
+        for key, value in owner.named_parameters()
+    }
+    with torch.no_grad():
+        owner.sparse_pool(next_capture, cal)
+    assert all(torch.equal(value, owner.state_dict()[key]) for key, value in expected_next.items())
     assert all(torch.equal(value, owner.bus.state_dict()[key]) for key, value in frozen.items())
     state = checkpoint.load(b_path, owner, b, scheduler)
     restored = corpus.reader("train", state["cursor"])
     rows, order = restored.pool(settings.pool)
     assert order == ordered and rows == model_rows
     b.zero_grad(set_to_none=True)
-    owner.sparse_pool(owner.capture(rows), state["calibration"], 1)
+    replay = owner.sparse_pool(owner.capture(rows), state["calibration"], 1, details=False)
+    assert all(
+        replay[key] == observed[key]
+        for key in ("activation_fvu", "internal_fvu", "auxk", "delta_loss", "total")
+    )
     owner.finish_update(b, "B")
     scheduler.step()
     assert all(torch.equal(value, owner.state_dict()[key]) for key, value in expected_next.items())
+    for key, parameter in owner.named_parameters():
+        want = next_gradients[key]
+        assert parameter.grad is None if want is None else torch.equal(parameter.grad, want)
     for key, moments in b.state_dict()["state"].items():
         assert all(
             torch.equal(value, next_moments["state"][key][name]) for name, value in moments.items()

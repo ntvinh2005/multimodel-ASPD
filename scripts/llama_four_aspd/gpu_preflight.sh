@@ -22,7 +22,7 @@ if [[ " ${storage[*]} " != *" --storage-root "* ]]; then
     exit 2
 fi
 config=configs/llama_four_aspd/reduced_gpu_smoke.json
-python -m aspd.multimodel.llama_four estimate --config "$config" --run-dir "$output/continuous" "${storage[@]}"
+python -m aspd.multimodel.llama_four estimate --config "$config" --combined-preflight --run-dir "$output" "${storage[@]}"
 mkdir -- "$output"
 python -m aspd.multimodel.llama_four verify-models --config "$config" --model-root "$model_root" --device cuda:0 --output "$output/native.json" --execute
 args=(--config "$config" --model-root "$model_root" --corpus "$corpus" "${storage[@]}" --execute)
@@ -32,23 +32,22 @@ launch=scripts/llama_four_aspd/launch.sh
 "$launch" train "${args[@]}" --output "$output/restart" --max-updates 1
 "$launch" train "${args[@]}" --output "$output/restart"
 python - "$output" <<'PY'
-import json
 import sys
 from pathlib import Path
 
+from aspd.multimodel.llama_four.metrics import aggregate
+
 root = Path(sys.argv[1])
-paths = ("continuous", "restart")
-for rank in range(4):
-    results = []
-    for name in paths:
-        records = [json.loads(line) for line in (root / name / f"metrics-{rank}.jsonl").read_text().splitlines()]
-        # Compare complete ordered exposure receipts, per-step numerics, and fixed held-out losses.
-        results.append([
-            {key: value for key, value in row.items()
-             if key not in {"anchors_per_second", "peak_cuda_allocated_bytes"}}
-            for row in records if row["event"] in ("update", "validation")
-        ])
-    if results[0] != results[1]:
-        raise SystemExit(f"Owner {rank} deterministic NCCL runtime receipt differs after resume")
+comparison = []
+for run in ("continuous", "restart"):
+    report = aggregate(root / run)
+    if report["incomplete_events"] or report["abandoned_events"] or report["interrupted_logs"]:
+        raise SystemExit(f"Unexpected interrupted preflight trajectory: {run}")
+    comparison.append([
+        {key: value for key, value in row.items() if key != "attempt_id"}
+        for split in ("training", "validation") for row in report[split]
+    ])
+if comparison[0] != comparison[1]:
+    raise SystemExit("Four-owner runtime receipt differs after resume")
 print("Four-owner NCCL trajectories and held-out receipts match")
 PY

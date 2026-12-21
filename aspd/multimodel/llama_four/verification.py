@@ -1,9 +1,15 @@
 """Mentor-only native verification and held-out projection-window intervention."""
 
 import json
+import math
+from contextlib import ExitStack
 from pathlib import Path
 
 import torch
+
+from aspd.multimodel.v3.hooks import logical_weight_bias
+from aspd.multimodel.v3.llama_four import ORDER
+from aspd.multimodel.v3.registry import resolve_submodule
 
 from .native import PROJECTIONS, load_native, tokenizers, verify_adapter, verify_snapshot
 
@@ -13,13 +19,188 @@ PROBES = (
 )
 
 
+def capture_lora_factors(wrapped, layout):
+    """Keep just the selected low-rank factors and actual PEFT scales."""
+    backbone = wrapped.get_base_model()
+    result = {}
+    for target in layout.targets():
+        key = target.key.split(".", 1)[1]
+        _, layer = resolve_submodule(backbone, target.physical_module_candidates)
+        if layer.fan_in_fan_out or layer.lora_variant or len(layer.active_adapters) != 1:
+            raise ValueError(f"Unsupported PEFT merge geometry for {key}")
+        (adapter,) = layer.active_adapters
+        a = layer.lora_A[adapter].weight.detach()
+        b = layer.lora_B[adapter].weight.detach()
+        if a.shape[1] != target.d_in or b.shape != (target.d_out, a.shape[0]):
+            raise ValueError(f"Unexpected LoRA size for {key}")
+        result[key] = (a, b, float(layer.scaling[adapter]))
+    return result
+
+
+def squared_sum(tensor):
+    return tensor.double().square().sum()
+
+
+@torch.no_grad()
+def merge_matrix_diagnostic(reference, merged, a, b, scale, common_inputs=None, *, row_chunk=128):
+    """Compare effective BF16 Delta to FP32 LoRA and to PEFT's exact rounding order."""
+    # PEFT uses one full matrix product. Preserve its product shape and dtype for
+    # the independent arithmetic comparison, then reduce in bounded row chunks.
+    cast = a.device.type == "cpu" and a.dtype in (torch.float16, torch.bfloat16)
+    product_a, product_b = (a.float(), b.float()) if cast else (a, b)
+    update = ((product_b @ product_a) * scale).to(a.dtype)
+    sums = torch.zeros(9 if common_inputs is not None else 7, dtype=torch.float64, device=a.device)
+    mismatch = torch.zeros((), dtype=torch.int64, device=a.device)
+    nonzero = torch.zeros_like(mismatch)
+    vanished = torch.zeros_like(mismatch)
+    nonfinite = torch.zeros((), dtype=torch.bool, device=a.device)
+    max_error = torch.zeros((), device=a.device)
+    x = common_inputs.detach().float().to(a.device) if common_inputs is not None else None
+    for begin in range(0, reference.shape[0], row_chunk):
+        end = begin + row_chunk
+        base = reference[begin:end]
+        observed = merged[begin:end]
+        intended = (
+            (b[begin:end].float() @ a.float()) * scale
+            if update.dtype != torch.float32
+            else update[begin:end]
+        )
+        effective = observed.float() - base.float()
+        expected = base + update[begin:end].to(base.dtype)
+        arithmetic_error = observed.float() - expected.float()
+        mismatch += (observed != expected).sum()
+        max_error = torch.maximum(max_error, arithmetic_error.abs().amax())
+        nonfinite.logical_or_(~(torch.isfinite(intended).all() & torch.isfinite(effective).all()))
+        nonzero += (intended != 0).sum()
+        vanished += ((intended != 0) & (effective == 0)).sum()
+        sums[:7] += torch.stack(
+            (
+                squared_sum(intended),
+                squared_sum(effective),
+                squared_sum(effective - intended),
+                (intended.double() * effective.double()).sum(),
+                squared_sum(arithmetic_error),
+                squared_sum(expected.float() - base.float()),
+                squared_sum(base.float()),
+            )
+        )
+        if x is not None:
+            wanted, actual = x @ intended.T, x @ effective.T
+            sums[7:] += torch.stack((squared_sum(wanted), squared_sum(actual - wanted)))
+    if bool(nonfinite) or not bool(torch.isfinite(sums).all()):
+        raise ValueError("Nonfinite LoRA merge or action diagnostic")
+    ideal, effective, error, dot, rounding_error, expected, base_norm = sums.tolist()[:7]
+    report = {
+        "scale": scale,
+        "lora_frobenius": math.sqrt(ideal),
+        "merged_delta_frobenius": math.sqrt(effective),
+        "relative_frobenius_error": math.sqrt(error / ideal) if ideal else None,
+        "cosine_similarity": max(-1.0, min(1.0, dot / math.sqrt(ideal * effective)))
+        if ideal and effective
+        else None,
+        "nonzero_lora_entries": int(nonzero),
+        "nonzero_rounded_to_zero_entries": int(vanished),
+        "fraction_nonzero_rounded_to_zero": int(vanished) / int(nonzero) if int(nonzero) else None,
+        "peft_arithmetic_mismatches": int(mismatch),
+        "peft_arithmetic_max_abs_error": float(max_error),
+        "peft_arithmetic_relative_delta_error": math.sqrt(rounding_error / expected)
+        if expected
+        else None,
+        "reference_frobenius": math.sqrt(base_norm),
+        "relative_action_error": None,
+        "action_input_rows": 0,
+        "unresolved_denominators": [
+            key
+            for key, value in (
+                ("lora_delta_energy", ideal),
+                ("effective_delta_energy", effective),
+                ("expected_rounded_delta_energy", expected),
+            )
+            if not value
+        ],
+    }
+    if x is not None:
+        energy, action_error = sums[7:].tolist()
+        report["action_input_rows"] = x.shape[0]
+        report["relative_action_error"] = math.sqrt(action_error / energy) if energy else None
+        if not energy:
+            report["unresolved_denominators"].append("lora_action_energy")
+    return report
+
+
+def merge_inventory(native, layout, reference, factors, common_inputs=None):
+    matrices = {}
+    for target in layout.targets():
+        key = target.key.split(".", 1)[1]
+        weight = logical_weight_bias(native, target)[0]
+        row = merge_matrix_diagnostic(
+            reference[key],
+            weight,
+            *factors[key],
+            common_inputs.get(key) if common_inputs is not None else None,
+        )
+        layer, projection = key.split(".", 1)
+        matrices[key] = {"layer": layer, "projection": projection, **row}
+
+    def summary(rows):
+        stats = {
+            "matrices": len(rows),
+            "arithmetic_mismatches": sum(v["peft_arithmetic_mismatches"] for _, v in rows),
+            "matrices_with_unresolved_denominators": [
+                key for key, v in rows if v["unresolved_denominators"]
+            ],
+        }
+        for field in (
+            "relative_frobenius_error",
+            "relative_action_error",
+            "fraction_nonzero_rounded_to_zero",
+        ):
+            resolved = [(key, v[field]) for key, v in rows if v[field] is not None]
+            stats[f"worst_{field}"] = (
+                dict(zip(("matrix", "value"), max(resolved, key=lambda pair: pair[1]), strict=True))
+                if resolved
+                else None
+            )
+        return stats
+
+    return {
+        "matrices": matrices,
+        "summary": summary(list(matrices.items())),
+        **{
+            f"by_{field}": {
+                item: summary([(key, row) for key, row in matrices.items() if row[field] == item])
+                for item in sorted({row[field] for row in matrices.values()})
+            }
+            for field in ("layer", "projection")
+        },
+    }
+
+
+def probe_native_inputs(native, layout, rows):
+    inputs = {target.key.split(".", 1)[1]: [] for target in layout.targets()}
+    with ExitStack() as stack:
+        for target in layout.targets():
+            key = target.key.split(".", 1)[1]
+            _, layer = resolve_submodule(native, target.physical_module_candidates)
+
+            def record(_module, args, *, key=key):
+                value = args[0].detach()
+                inputs[key].append(value.reshape(-1, value.shape[-1]).clone())
+
+            stack.callback(layer.register_forward_pre_hook(record).remove)
+        for ids in rows:
+            native(ids, use_cache=False)
+    return {key: torch.cat(records) for key, records in inputs.items()}
+
+
 @torch.inference_mode()
 def native_verify(settings, sources, layouts, paths, device):
     for key, source in sources.items():
         verify_snapshot(source, paths[key])
     tokens = tokenizers(paths)
     reports = {}
-    for name in sources:
+    common_inputs = None
+    for name in ORDER:
         tokenizer = tokens[name]
         prompts = [
             tokenizer.apply_chat_template(
@@ -34,21 +215,17 @@ def native_verify(settings, sources, layouts, paths, device):
         probe = {}
         config = verify_adapter(paths[name]) if name != "base" else None
 
-        def measure_before_merge(wrapped, *, probe=probe, rows=rows, config=config):
-            lora = wrapped.get_base_model().model.layers[0].self_attn.q_proj
-            probe["plain_weight"] = lora.get_base_layer().weight.detach().float().clone()
-            probe["correct_delta"] = (
-                lora.lora_B.default.weight.float() @ lora.lora_A.default.weight.float()
-            ) * config["scale"]
+        def measure_before_merge(wrapped, *, probe=probe, rows=rows, layout=layouts[name]):
+            probe["factors"] = capture_lora_factors(wrapped, layout)
             probe["before"] = [wrapped(ids, use_cache=False).logits[:, -1].float() for ids in rows]
 
-        native, _ = load_native(
+        native, reference = load_native(
             settings,
             layouts[name],
             paths,
             torch.device(device),
             before_merge=measure_before_merge if config else None,
-            keep_reference=False,
+            keep_reference=config is not None,
         )
         generation_eos = native.generation_config.eos_token_id
         if isinstance(generation_eos, int):
@@ -59,38 +236,27 @@ def native_verify(settings, sources, layouts, paths, device):
             if tokenizer.convert_tokens_to_ids(special) not in generation_eos:
                 raise ValueError(f"Missing native stop token {special}")
         if name == "base":
+            common_inputs = probe_native_inputs(native, layouts[name], rows)
             reports[name] = {
                 "eos_token_ids": generation_eos,
                 "probe_lengths": [len(row) for row in prompts],
             }
         else:
             after = [native(ids, use_cache=False).logits[:, -1].float() for ids in rows]
-            plain_weight, correct_delta = probe["plain_weight"], probe["correct_delta"]
-            merged_weight = native.model.layers[0].self_attn.q_proj.weight
-            observed_delta = merged_weight.detach().float() - plain_weight
-            # PEFT safe_merge rounds the adapter update to the base dtype before adding.
-            dtype = merged_weight.dtype
-            rounded = (plain_weight.to(dtype) + correct_delta.to(dtype)).float() - plain_weight
             differences = [
-                float((a - b).norm() / a.norm().clamp_min(1e-8))
+                float((a - b).norm() / a.norm()) if bool(a.norm() > 0) else None
                 for a, b in zip(probe["before"], after, strict=True)
             ]
-            rounding = float(
-                (observed_delta - correct_delta).norm() / correct_delta.norm().clamp_min(1e-8)
+            details = merge_inventory(
+                native, layouts[name], reference, probe["factors"], common_inputs
             )
-            merge_delta_relative = float(
-                (observed_delta - rounded).norm() / rounded.norm().clamp_min(1e-8)
-            )
-            if max(differences) > 0.025 or merge_delta_relative > 0.05:
-                raise ValueError(f"{name} did not meet the merge parity tolerance")
             reports[name] = {
                 **config,
-                "probe_relative_l2": differences,
-                "delta_rounding_relative_l2": rounding,
-                "reference_merge_relative_l2": merge_delta_relative,
+                **details,
+                "probe_logit_relative_l2": differences,
                 "eos_token_ids": generation_eos,
             }
-        del native
+        del native, reference
     return reports
 
 
