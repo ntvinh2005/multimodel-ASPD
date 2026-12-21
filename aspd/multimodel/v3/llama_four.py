@@ -113,7 +113,7 @@ def install_interface(owner, design):
     owner.uab_interface = True
 
 
-def warmup_bank(bus, truth, design, rank):
+def warmup_bank(bus, truth, design, rank, *, diagnostics=None):
     """Sum of owner-local loss terms equals one balanced four-model UAB bank."""
     if not bool(bus.fitted):
         raise ValueError("Fit the owner-specific normalization on the frozen calibration pool first")
@@ -132,6 +132,12 @@ def warmup_bank(bus, truth, design, rank):
     # Every rank participates in the differentiable gather backward, including the reference.
     difference = (predictions[0].sum()*0 if rank == 0 else
                   difference_error(native, truth, predictions[0], ref_truth)[0]/3)
+    if diagnostics is not None:
+        criteria = torch.stack((self_term, cross, contrast, difference)).detach()
+        dist.all_reduce(criteria)
+        diagnostics.update(dict(zip(("self_mse", "cross_mse", "info_nce", "relative_difference_mse"),
+                                    criteria.tolist(), strict=True)))
+        diagnostics["native_self_mse_owner"] = float((native.detach() - truth).square().mean())
     return (self_term + design["cross_weight"]*cross + design["nce_weight"]*contrast
             + design["difference_weight"]*difference)
 

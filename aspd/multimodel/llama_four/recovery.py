@@ -1,0 +1,142 @@
+"""Digest-bound stage recovery with atomic verified replacement."""
+
+import json
+import shutil
+from pathlib import Path
+
+import torch
+import torch.distributed as dist
+
+from aspd.multimodel.v3.model_owned_checkpoint import ModelOwnedCheckpoint
+
+from .settings import digest
+
+
+class Recovery:
+    def __init__(self, root, identity, *, stage, snapshot=False):
+        self.root = Path(root) / ("snapshots" if snapshot else f"stage-{stage.lower()}")
+        self.identity = identity
+        self.manager = ModelOwnedCheckpoint(
+            self.root, keep_complete=1, verified_rolling=True, model_only=snapshot
+        )
+
+    def verify(self, path):
+        rank = dist.get_rank()
+        error = None
+        try:
+            manifest = self.manager._validate(path, **self.identity)
+            name = f"rank-{rank:05d}"
+            root = path / name
+            inventory = root / "payload_sha256.json"
+            if digest(inventory) != manifest["rank_payload_manifest_sha256"][name]:
+                raise ValueError("Payload inventory mismatch")
+            expected = json.loads(inventory.read_text())
+            actual = {file.name: digest(file) for file in (root / "dcp").glob("*.distcp")}
+            if not expected or expected != actual:
+                raise ValueError("Checkpoint tensor payload mismatch")
+        except (ValueError, OSError, KeyError) as exc:
+            error = str(exc)
+        errors = [None] * dist.get_world_size()
+        dist.all_gather_object(errors, error)
+        if any(errors):
+            raise ValueError(f"Recovery verification failed for {path}: {errors}")
+        return manifest
+
+    def latest(self):
+        candidates = self.manager.complete_checkpoints()
+        for path in reversed(candidates):
+            try:
+                self.verify(path)
+            except ValueError as error:
+                if dist.get_rank() == 0:
+                    print(error, flush=True)
+                continue
+            return path
+        if candidates:
+            raise ValueError("All recovery checkpoints are corrupt or incompatible")
+        return None
+
+    def check_storage(self, owner, state, snapshot):
+        # Map parity checks to the largest owner with a fixed JSON/metadata allowance.
+        payload = sum(t.numel() * t.element_size() for t in owner.state_dict().values())
+        if not snapshot:
+            payload += 2 * sum(
+                p.numel() * p.element_size() for p in owner.parameters() if p.requires_grad
+            )
+        staging = torch.tensor(payload + 2**20, dtype=torch.int64, device=owner.device)
+        dist.all_reduce(staging)
+        error = [None]
+        if dist.get_rank() == 0:
+            base = self.root.parent
+            base.mkdir(parents=True, exist_ok=True)
+            free = shutil.disk_usage(base).free
+            # Existing same-run checkpoints, staging, logs and receipts count toward the run ceiling.
+            logical_bytes = sum(f.stat().st_size for f in base.rglob("*") if f.is_file())
+            reserve = owner.spec.reserve_bytes
+            max_new = int(staging)
+            if (
+                free < max_new + reserve
+                or logical_bytes + max_new + reserve > owner.spec.project_ceiling_bytes
+            ):
+                error[0] = (
+                    f"Storage denied at update {state['update']}: free={free}, "
+                    f"run_bytes={logical_bytes}, staging_estimate={max_new}, reserve={reserve}"
+                )
+        dist.broadcast_object_list(error, src=0)
+        if error[0]:
+            raise OSError(error[0])
+
+    def save(self, owner, optimizer, scheduler, state):
+        snapshot = self.manager.model_only
+        self.check_storage(owner, state, snapshot)
+        # Never overwrite an earlier complete or incomplete path, including on a same-step repair.
+        serial = [state["update"]]
+        if dist.get_rank() == 0:
+            names = (
+                int(path.name.removeprefix(".").removeprefix("step-").removesuffix(".incomplete"))
+                for path in self.root.glob("*step-*")
+                if path.name.removeprefix(".")
+                .removeprefix("step-")
+                .removesuffix(".incomplete")
+                .isdigit()
+            )
+            serial[0] = max(serial[0], max(names, default=-1) + 1)
+        dist.broadcast_object_list(serial, src=0)
+        step = serial[0]
+        manifest = self.manager.save(
+            step=step,
+            model=owner,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            runtime_state=state,
+            model_key=owner.layout.key,
+            experiment_metadata={"stage": state["stage"], "update": state["update"]},
+            **self.identity,
+        )
+        checkpoint = self.root / f"step-{step:09d}"
+        self.verify(checkpoint)
+        if not snapshot:
+            self.manager.prune_after_verified_replacement()
+        return checkpoint, manifest
+
+    def load(self, path, owner, optimizer, scheduler):
+        self.verify(path)
+        state, _ = self.manager.load(
+            path=path,
+            model=owner,
+            optimizer=optimizer,
+            scheduler=scheduler,
+            expected_model_key=owner.layout.key,
+            **self.identity,
+        )
+        return state
+
+    def load_for_evaluation(self, path, owner):
+        self.verify(path)
+        state, _ = self.manager.load_model_only(
+            path=path,
+            model=owner,
+            expected_model_key=owner.layout.key,
+            **self.identity,
+        )
+        return state

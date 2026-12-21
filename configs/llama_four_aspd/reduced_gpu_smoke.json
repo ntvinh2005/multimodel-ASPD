@@ -1,0 +1,12 @@
+{
+  "pool": 128,
+  "pools_per_update": 1,
+  "components": 2048,
+  "aux_k": 512,
+  "warmup_updates": 2,
+  "sparse_updates": 4,
+  "checkpoint_every": 2,
+  "validation_every": 4,
+  "calibration_pools": 2,
+  "validation_pools": 2
+}

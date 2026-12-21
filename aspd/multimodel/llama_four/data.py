@@ -1,0 +1,256 @@
+"""Bounded document store with an exact, deterministic mixed anchor cursor."""
+
+import json
+import re
+import sqlite3
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+from aspd.multimodel.v3.llama_four import ORDER, align_llama_document
+from aspd.multimodel.v3.production_stream import ModelPoolInputs
+
+from .settings import DOMAINS, atomic_json, digest, fingerprint
+
+SPLITS = ("train", "calibration", "validation")
+
+
+def normalize(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def corpus_split(uid):
+    bucket = int(uid[:16], 16) % 100
+    return "validation" if bucket < 2 else "calibration" if bucket < 4 else "train"
+
+
+def build_store(raw, output, tokenizers, settings, exclusion):
+    output = Path(output)
+    manifest = output.with_suffix(".json")
+    staging = output.with_suffix(".incomplete")
+    if output.exists() or staging.exists() or manifest.exists():
+        raise FileExistsError("Use a new immutable prepared corpus path")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if not settings.synthetic and exclusion is None:
+        raise ValueError(
+            "Provide an exclusion JSON list with benchmark prompts and future eval families"
+        )
+    excluded = [normalize(v) for v in json.loads(Path(exclusion).read_text())] if exclusion else []
+    if any(not value for value in excluded):
+        raise ValueError("Exclusions must contain nonempty strings")
+    # Find matches with a small inverted index rather than testing every held-out string per document.
+    restrictions = {}
+    for phrase in excluded:
+        words = phrase.split()
+        restrictions.setdefault(words[0], []).append(phrase)
+    dropped, counts, sources = Counter(), Counter(), set()
+    with sqlite3.connect(staging) as store, Path(raw).open() as stream:
+        store.executescript("""
+            CREATE TABLE docs (
+                uid TEXT PRIMARY KEY, split TEXT NOT NULL, domain TEXT NOT NULL,
+                ordinal INTEGER NOT NULL, count INTEGER NOT NULL, payload TEXT NOT NULL
+            );
+            CREATE UNIQUE INDEX stream_order ON docs(split, domain, ordinal);
+            CREATE TABLE seen(uid TEXT PRIMARY KEY);
+        """)
+        ordinals = Counter()
+        for line in stream:
+            row = json.loads(line)
+            text = row["text"]
+            source = tuple(str(row[key]).strip() for key in ("source", "revision", "license"))
+            if row["domain"] not in DOMAINS or not all(source):
+                raise ValueError(
+                    "Each source document requires a domain and licensed revision provenance"
+                )
+            normalized = normalize(text)
+            if any(
+                phrase in normalized
+                for word in set(normalized.split())
+                for phrase in restrictions.get(word, ())
+            ):
+                dropped["excluded_text"] += 1
+                continue
+            uid = fingerprint(normalized)
+            if not store.execute("INSERT OR IGNORE INTO seen VALUES (?)", (uid,)).rowcount:
+                dropped["duplicate_document"] += 1
+                continue
+            split = corpus_split(uid)
+            if settings.synthetic:
+                ids = tuple(
+                    3 + int(fingerprint(word)[:8], 16) % 38
+                    for word in re.findall(r"\S+", text)[: settings.sequence_length]
+                )
+                positions = {key: list(range(len(ids))) for key in ORDER}
+                tokens = {key: ids for key in ORDER}
+                anchors = [fingerprint([uid, index]) for index in range(len(ids))]
+            else:
+                aligned = align_llama_document(
+                    text, uid, row["domain"], tokenizers, settings.sequence_length
+                )
+                positions = {
+                    key: [anchor.positions[key].token_index for anchor in aligned.anchors]
+                    for key in ORDER
+                }
+                tokens = {key: doc.input_ids for key, doc in aligned.tokenized.items()}
+                anchors = [anchor.anchor_id for anchor in aligned.anchors]
+                dropped.update(aligned.rejection_counts)
+            if not anchors:
+                dropped["no_aligned_anchor"] += 1
+                continue
+            for key in ORDER:
+                tokens[key] = tokens[key][: max(positions[key]) + 1]
+            domain = row["domain"]
+            ordinal = ordinals[split, domain]
+            ordinals[split, domain] += 1
+            payload = json.dumps(
+                {"tokens": tokens, "positions": positions, "anchors": anchors},
+                separators=(",", ":"),
+            )
+            store.execute(
+                "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?)",
+                (uid, split, domain, ordinal, len(anchors), payload),
+            )
+            counts[split, domain] += len(anchors)
+            sources.add(source)
+        store.execute("DROP TABLE seen")
+    staging.replace(output)
+    atomic_json(
+        manifest,
+        {
+            "schema": 1,
+            "database_sha256": digest(output),
+            "raw_sha256": digest(raw),
+            "source_manifest_sha256": digest(settings.source_manifest),
+            "exclusions_sha256": digest(exclusion) if exclusion else None,
+            "sequence_length": settings.sequence_length,
+            "synthetic": settings.synthetic,
+            "sources": sorted(sources),
+            "counts": {
+                split: {domain: counts[split, domain] for domain in DOMAINS} for split in SPLITS
+            },
+            "rejections": dict(dropped),
+        },
+    )
+    return manifest
+
+
+def mixture_cycle(shares):
+    remaining = list(shares)
+    for slot in range(100):
+        index = max(
+            (i for i, value in enumerate(remaining) if value),
+            key=lambda i: shares[i] * (slot + 1) - 100 * (shares[i] - remaining[i]),
+        )
+        remaining[index] -= 1
+        yield DOMAINS[index]
+
+
+class Corpus:
+    def __init__(self, path, settings, *, verify=True):
+        path = Path(path).resolve()
+        self.manifest_path = path.with_suffix(".json")
+        self.manifest = json.loads(self.manifest_path.read_text())
+        self.identity = digest(self.manifest_path)
+        info = self.manifest
+        if (
+            info["schema"] != 1
+            or info["sequence_length"] != settings.sequence_length
+            or info["synthetic"] != settings.synthetic
+            or info["source_manifest_sha256"] != digest(settings.source_manifest)
+            or (not settings.synthetic and not info["exclusions_sha256"])
+            or (verify and digest(path) != info["database_sha256"])
+        ):
+            raise ValueError("Dataset/schema/source identity does not match configuration")
+        self.store = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+        self.cycle = tuple(mixture_cycle(settings.shares))
+
+    def capacity(self, split, count):
+        cycles, tail = divmod(count, len(self.cycle))
+        target = Counter(self.cycle[:tail])
+        target.update(
+            {key: occurrences * cycles for key, occurrences in Counter(self.cycle).items()}
+        )
+        for domain, needed in target.items():
+            if needed > self.manifest["counts"][split][domain]:
+                raise ValueError(f"{split}/{domain} requires {needed} verified anchors")
+
+    def reader(self, split, cursor=None):
+        return Reader(self, split, cursor)
+
+    def close(self):
+        self.store.close()
+
+
+class Reader:
+    def __init__(self, corpus, split, cursor):
+        if split not in SPLITS:
+            raise ValueError("Unknown corpus split")
+        self.corpus, self.split = corpus, split
+        self.exposures = 0 if cursor is None else cursor["exposures"]
+        self.positions = (
+            {key: [0, 0] for key in DOMAINS}
+            if cursor is None
+            else {key: list(cursor["positions"][key]) for key in DOMAINS}
+        )
+        self.pending = {}
+
+    def state(self):
+        return {
+            "exposures": self.exposures,
+            "positions": {k: v.copy() for k, v in self.positions.items()},
+        }
+
+    def pool(self, count):
+        docs, placement, anchor_ids = {}, [], []
+        for _ in range(count):
+            domain = self.corpus.cycle[self.exposures % len(self.corpus.cycle)]
+            ordinal, offset = self.positions[domain]
+            if domain not in self.pending:
+                record = self.corpus.store.execute(
+                    "SELECT uid, count, payload FROM docs WHERE split=? AND domain=? AND ordinal=?",
+                    (self.split, domain, ordinal),
+                ).fetchone()
+                if record is None:
+                    raise ValueError(f"Exhausted aligned anchors in {self.split}/{domain}")
+                uid, anchors, payload = record
+                self.pending[domain] = uid, anchors, json.loads(payload)
+            uid, anchors, document = self.pending[domain]
+            if uid not in docs:
+                docs[uid] = len(docs), document
+            placement.append((uid, offset))
+            anchor_ids.append(document["anchors"][offset])
+            self.positions[domain] = [ordinal, offset + 1]
+            if offset + 1 == anchors:
+                self.positions[domain] = [ordinal + 1, 0]
+                del self.pending[domain]
+            self.exposures += 1
+        if len(set(anchor_ids)) != count:
+            raise ValueError("Repeated canonical anchor within aligned pool")
+        models = {}
+        gather_rows = tuple(docs[uid][0] for uid, _ in placement)
+        for key in ORDER:
+            tokens = tuple(tuple(doc["tokens"][key]) for _, doc in docs.values())
+            models[key] = ModelPoolInputs(
+                tokens,
+                tuple((1,) * len(ids) for ids in tokens),
+                gather_rows,
+                tuple(docs[uid][1]["positions"][key][offset] for uid, offset in placement),
+            )
+        return models, fingerprint(anchor_ids)
+
+
+def write_example(path):
+    with Path(path).open("x") as stream:
+        for i in range(256):
+            stream.write(
+                json.dumps(
+                    {
+                        "text": f"Sample {i} contains stars and rivers near label {fingerprint(i)[:8]}.",
+                        "domain": "general",
+                        "source": "release synthetic smoke fixture",
+                        "revision": "1",
+                        "license": "CC0-1.0",
+                    }
+                )
+                + "\n"
+            )

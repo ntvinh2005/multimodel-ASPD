@@ -1,0 +1,583 @@
+"""Four-owner Stage A, calibration, and sparse ASPD updates."""
+
+from collections import Counter
+from dataclasses import asdict
+from math import sqrt
+
+import torch
+import torch.distributed as dist
+from torch import nn
+
+from aspd.multimodel.v3.activation_targets import prepare_activation_target
+from aspd.multimodel.v3.delta_aspd import (
+    DELTA_ENERGY_FLOOR,
+    Partition,
+    calibrated_coefficient,
+    restrict_support,
+)
+from aspd.multimodel.v3.hooks import logical_weight_bias
+from aspd.multimodel.v3.llama_four import (
+    ORDER,
+    FourWayReadout,
+    frozen_parameter_action,
+    reference_star_delta,
+    warmup_bank,
+)
+from aspd.multimodel.v3.objective import auxk_dead_feature_loss, full_activation_fvu, masked_fvu
+from aspd.multimodel.v3.production_stream import ModelPoolInputs
+from aspd.multimodel.v3.reconstruction import ActivationDecoder, RankOneMatrixBank
+from aspd.multimodel.v3.sparse_support import prepare_sparse_support
+from aspd.multimodel.v3.training_capture import FamilyCapture, capture_family_pool
+from aspd.multimodel.v3.uab_aspd import OwnedBus
+
+SITES = ("pre", "mid")
+
+
+def gather(value):
+    peers = [torch.empty_like(value) for _ in ORDER]
+    dist.all_gather(peers, value.contiguous())
+    return peers
+
+
+def select(scores, groups, budgets):
+    """Select exact pool-wide slots. Ties prefer anchor, then ascending feature ID."""
+    anchors = scores.shape[1]
+    selected = torch.zeros_like(scores, dtype=torch.bool)
+    for group, budget in zip(groups, budgets, strict=True):
+        flat = scores.index_select(-1, group).reshape(-1)
+        count = anchors * budget
+        # TopK determines the cutoff. Nonzero enforces deterministic ordering of ties.
+        cutoff = flat.topk(count, sorted=False).values.min()
+        greater = (flat > cutoff).nonzero().flatten()
+        tie = (flat == cutoff).nonzero().flatten()[: count - greater.numel()]
+        positions = torch.cat((greater, tie))
+        selected[0, positions // group.numel(), group[positions % group.numel()]] = True
+    return selected & (scores > 0)
+
+
+def bank_name(target):
+    return "pre" if target.grounding_kind == "residual_pre" else "mid"
+
+
+def energy_weights(energies, banks):
+    if set(energies) != set(ORDER[1:]) or set(banks.values()) != set(SITES):
+        raise ValueError("Calibration requires three matched pairs and both banks")
+    result = {}
+    for model, values in energies.items():
+        if set(values) != set(banks) or any(
+            not 0 <= value < float("inf") for value in values.values()
+        ):
+            raise ValueError("Invalid calibrated native energy")
+        counts = Counter(banks[key] for key, value in values.items() if value > DELTA_ENERGY_FLOOR)
+        result[model] = {
+            key: 1 / (len(SITES) * (len(ORDER) - 1) * counts[banks[key]])
+            if value > DELTA_ENERGY_FLOOR
+            else 0.0
+            for key, value in values.items()
+        }
+    return result
+
+
+def joint_inverse(joint):
+    mean, *deltas = joint.chunk(len(ORDER), dim=-1)
+    ref = mean - sum(deltas) / len(ORDER)
+    return dict(zip(ORDER, (ref, *(ref + difference for difference in deltas)), strict=True))
+
+
+def health(selected, scores, ages, partition):
+    report = {
+        "positions": int(selected.sum()),
+        "mean_active": float(selected.sum(-1).float().mean()),
+        "positive_candidates_per_anchor": float((scores > 0).sum(-1).float().mean()),
+        "support_minimum": int(selected.sum(-1).min()),
+        "support_maximum": int(selected.sum(-1).max()),
+    }
+    for name, mask in (
+        ("all", torch.ones_like(partition.is_delta)),
+        ("shared", ~partition.is_delta),
+        ("delta", partition.is_delta),
+    ):
+        counts = selected[..., mask].sum((0, 1)).float()
+        mass = counts / counts.sum().clamp_min(1)
+        active = mass[mass > 0]
+        capacity = counts.numel()
+        report[name] = {
+            "effective_size": float((-active.mul(active.log()).sum()).exp())
+            if active.numel()
+            else 0.0,
+            "fired_fraction": float((counts > 0).float().mean()),
+            "dead_fraction": float(ages[mask].float().mean()),
+            "top_1pct_share": float(mass.topk(max(1, (capacity + 99) // 100)).values.sum()),
+            "top_10pct_share": float(mass.topk(max(1, (capacity + 9) // 10)).values.sum()),
+        }
+    return report
+
+
+class Owner(nn.Module):
+    def __init__(self, settings, layout, native, reference, device, *, enable_sparse=True):
+        super().__init__()
+        self.spec = settings
+        self.rank = ORDER.index(layout.key)
+        self.layout, self.device = layout, device
+        self.targets = layout.targets()
+        self.banks = {target.key.split(".", 1)[1]: bank_name(target) for target in self.targets}
+        self.bank_counts = Counter(self.banks.values())
+        # Avoid checkpointing the source model. Native weights are independently re-verified.
+        self.__dict__["native"] = native
+        self.reference = reference
+        self.native_weights = {
+            target.key.split(".", 1)[1]: logical_weight_bias(native, target)[0]
+            for target in self.targets
+        }
+        self.design = asdict(settings)
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(settings.seed + self.rank)
+            self.bus = nn.ModuleDict(
+                {
+                    site: OwnedBus(8, layout.hidden_size, settings.bus_width, settings.trunk_blocks)
+                    for site in SITES
+                }
+            ).to(device)
+        for parameter in self.trunks():
+            dist.broadcast(parameter.detach(), src=0)
+        if enable_sparse:
+            self.enable_sparse()
+
+    def enable_sparse(self):
+        if hasattr(self, "readout"):
+            return
+        settings, layout, device = self.spec, self.layout, self.device
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(settings.seed + 4096)
+            self.readout = nn.ModuleDict(
+                {
+                    site: FourWayReadout(
+                        settings.bus_width, settings.components, settings.zscore_epsilon
+                    )
+                    for site in SITES
+                }
+            ).to(device)
+            torch.random.default_generator.manual_seed(settings.seed + 8192 + self.rank)
+            self.decoders = nn.ModuleDict(
+                {
+                    site: nn.ModuleList(
+                        [
+                            ActivationDecoder(settings.components, layout.hidden_size)
+                            for _ in range(8)
+                        ]
+                    )
+                    for site in SITES
+                }
+            ).to(device)
+        # This is a separate initialization stream from native and bus initialization.
+        device_ids = [device.index] if device.type == "cuda" else []
+        with torch.random.fork_rng(devices=device_ids):
+            torch.random.default_generator.manual_seed(settings.seed + 12288 + self.rank)
+            if device.type == "cuda":
+                torch.cuda.manual_seed(settings.seed + 12288 + self.rank)
+            self.factors = RankOneMatrixBank(
+                self.targets, settings.components, device=device, dtype=torch.float32
+            )
+        for parameter in self.readout.parameters():
+            dist.broadcast(parameter.detach(), src=0)
+        for site in SITES:
+            self.register_buffer(
+                f"{site}_age", torch.zeros(settings.components, dtype=torch.long, device=device)
+            )
+        # Fresh initialization has no previously learned frequency strata. Freeze a fixed index allocation.
+        indices = tuple(range(settings.components * 3 // 4, settings.components))
+        self.partitions = {
+            site: Partition.from_indices(indices, settings.components, device) for site in SITES
+        }
+
+    def trunks(self):
+        for bus in self.bus.values():
+            yield from bus.phi_in.parameters()
+            yield from bus.phi_out.parameters()
+
+    def optimizer(self, stage):
+        if stage == "A":
+            return torch.optim.Adam(
+                self.bus.parameters(), lr=self.spec.encoder_lr, betas=(0.9, 0.99), foreach=False
+            )
+        self.enable_sparse()
+        self.bus.requires_grad_(False).eval()
+        return torch.optim.Adam(
+            [
+                {"params": self.readout.parameters(), "lr": self.spec.encoder_lr},
+                {"params": self.decoders.parameters(), "lr": self.spec.activation_lr},
+                {"params": self.factors.parameters(), "lr": self.spec.rank_one_lr},
+            ],
+            betas=(0.9, 0.99),
+            foreach=False,
+        )
+
+    def capture(self, models):
+        pad = self.native.config.pad_token_id
+        pool = models[self.layout.key]
+
+        def capture_chunk(rows):
+            return capture_family_pool(
+                self.native,
+                self.layout,
+                rows,
+                pad_token_id=0 if pad is None else pad,
+                device=self.device,
+                early_exit=True,
+            )
+
+        chunk_size = self.spec.native_documents_per_forward
+        if len(pool.input_ids) <= chunk_size:
+            return capture_chunk(pool)
+        groups = [[] for _ in range((len(pool.input_ids) + chunk_size - 1) // chunk_size)]
+        for position, document in enumerate(pool.anchor_document_indices):
+            groups[document // chunk_size].append(position)
+        result = None
+        with torch.no_grad():
+            for group, positions in enumerate(groups):
+                if not positions:
+                    continue
+                lower, upper = group * chunk_size, (group + 1) * chunk_size
+                rows = ModelPoolInputs(
+                    pool.input_ids[lower:upper],
+                    pool.attention_masks[lower:upper],
+                    tuple(pool.anchor_document_indices[i] - lower for i in positions),
+                    tuple(pool.anchor_token_indices[i] for i in positions),
+                )
+                chunk = capture_chunk(rows)
+                if result is None:
+
+                    def allocate(value):
+                        return value.new_empty((1, len(pool.anchor_token_indices), value.shape[-1]))
+
+                    result = FamilyCapture(
+                        self.layout.key,
+                        tuple(map(allocate, chunk.residual_pre)),
+                        tuple(map(allocate, chunk.residual_mid)),
+                        {k: allocate(value) for k, value in chunk.matrix_inputs.items()},
+                        {k: allocate(value) for k, value in chunk.matrix_outputs.items()},
+                    )
+                indices = torch.tensor(positions, device=self.device)
+                for site in SITES:
+                    own = getattr(result, f"residual_{site}")
+                    for dst, src in zip(own, getattr(chunk, f"residual_{site}"), strict=True):
+                        dst.index_copy_(1, indices, src)
+                for attr in ("matrix_inputs", "matrix_outputs"):
+                    for key, value in getattr(chunk, attr).items():
+                        getattr(result, attr)[key].index_copy_(1, indices, value)
+        result.validate(self.layout, len(pool.anchor_token_indices))
+        return result
+
+    @staticmethod
+    def truth(capture):
+        return {p: torch.stack(getattr(capture, f"residual_{p}"), dim=-2) for p in SITES}
+
+    @torch.no_grad()
+    def fit(self, captures):
+        stats = {}
+        count = 0
+        for capture in captures:
+            for site, value in self.truth(capture).items():
+                value = value.squeeze(0).double()
+                old_sum, old_sq = stats.get(site, (0, 0))
+                stats[site] = old_sum + value.sum(0), old_sq + value.square().sum(0)
+            count += value.shape[0]
+        if count < 2:
+            raise ValueError("Normalization requires separate calibration anchors")
+        for site, (total, squares) in stats.items():
+            mean = total / count
+            variance = (squares / count - mean.square()).clamp_min(0)
+            floor = (
+                variance.mean(-1, keepdim=True).sqrt() * self.spec.normalizer_relative_floor
+            ).clamp_min(1e-8)
+            bus = self.bus[site]
+            bus.center.copy_(mean)
+            bus.scale.copy_(variance.sqrt().maximum(floor))
+            bus.fitted.fill_(True)
+
+    def dense_pool(self, capture, backward_scale=None):
+        terms, diagnostics = [], {}
+        for site, truth in self.truth(capture).items():
+            bank_detail = {} if backward_scale is None else None
+            terms.append(
+                warmup_bank(
+                    self.bus[site],
+                    truth.squeeze(0),
+                    self.design,
+                    self.rank,
+                    diagnostics=bank_detail,
+                )
+            )
+            if bank_detail is not None:
+                diagnostics[site] = bank_detail
+        loss = sum(terms) / len(SITES)
+        if backward_scale is not None:
+            (loss * backward_scale).backward()
+        value = loss.detach().clone()
+        dist.all_reduce(value)
+        return {"dense_objective": float(value), **diagnostics}
+
+    def codes(self, capture, update=False):
+        scores, selections = {}, {}
+        for site, truth in self.truth(capture).items():
+            with torch.no_grad():
+                local = self.bus[site].encode(truth).unsqueeze(-2)
+                z = dict(zip(ORDER, gather(local), strict=True))
+                valid = torch.ones(truth.shape[:2], dtype=torch.bool, device=self.device)
+            scores[site] = self.readout[site](z, valid)
+            part = self.partitions[site]
+            with torch.no_grad():
+                selected = select(
+                    scores[site], (part.shared, part.delta), (self.spec.shared_k, self.spec.delta_k)
+                )
+                canonical = selected.to(torch.uint8)
+                dist.broadcast(canonical, src=0)
+                disagreement = (canonical.bool() != selected).any().to(torch.int32)
+                dist.all_reduce(disagreement, op=dist.ReduceOp.MAX)
+                if disagreement.item():
+                    raise RuntimeError("Owners disagree on positive gate support")
+                age = getattr(self, f"{site}_age")
+                if update:
+                    age.add_(1).masked_fill_(selected.any(dim=(0, 1)), 0)
+                selections[site] = selected
+        return scores, selections, valid
+
+    def plain_loss(self, target, capture, code, valid, support):
+        inputs = capture.matrix_inputs[target.key]
+        compute = torch.bfloat16 if inputs.is_cuda else torch.float32
+        prediction = self.factors.reconstruct(
+            target.key,
+            inputs,
+            code,
+            valid,
+            code_semantics="binary_support",
+            support=support,
+            compute_dtype=compute,
+        )
+        return masked_fvu(prediction, capture.matrix_outputs[target.key], valid)
+
+    def common_input(self, target, capture):
+        x = capture.matrix_inputs[target.key].detach().float().contiguous().clone()
+        dist.broadcast(x, src=0)
+        return x
+
+    def delta_term(self, target, capture, code, valid, support, calibration, metrics=None):
+        suffix = target.key.split(".", 1)[1]
+        x = self.common_input(target, capture)
+        prediction = self.factors.reconstruct(
+            target.key,
+            x,
+            code,
+            valid,
+            code_semantics="binary_support",
+            support=support,
+            compute_dtype=torch.float32,
+        )
+        energy = calibration["energies"][self.layout.key][suffix] if self.rank else 0.0
+        weight = calibration["weights"][self.layout.key][suffix] if self.rank else 0.0
+        native = (
+            frozen_parameter_action(x, self.reference[suffix], self.native_weights[suffix])
+            if self.rank
+            else None
+        )
+        result = reference_star_delta(prediction, native, valid, energy, weight)
+        if metrics is not None:
+            with torch.no_grad():
+                ref = prediction.detach().clone()
+                dist.broadcast(ref, src=0)
+                if self.rank:
+                    diff = prediction.detach() - ref
+                    metrics[f"delta/{suffix}"] = {
+                        "error": float((diff - native).square().sum()),
+                        "native_energy": float(native.square().sum()),
+                        "prediction_energy": float(diff.square().sum()),
+                        "dot": float((native * diff).sum()),
+                    }
+        return result
+
+    def delta_energies(self, captures):
+        count = 0
+        energies = Counter()
+        for capture in captures:
+            for target in self.targets:
+                suffix = target.key.split(".", 1)[1]
+                x = self.common_input(target, capture)
+                if self.rank:
+                    delta = frozen_parameter_action(
+                        x, self.reference[suffix], self.native_weights[suffix]
+                    )
+                    energies[suffix] += float(delta.square().sum(dtype=torch.float64))
+            count += x.shape[1]
+        peers = [None] * len(ORDER)
+        dist.all_gather_object(peers, {key: total / count for key, total in energies.items()})
+        result = dict(zip(ORDER[1:], peers[1:], strict=True))
+        return {"energies": result, "weights": energy_weights(result, self.banks)}
+
+    def calibrate(self, energy_captures, gradient_captures):
+        cal = self.delta_energies(energy_captures)
+        statistics = torch.zeros(3, dtype=torch.float64, device=self.device)
+        # RMS norm across fixed pools, including the summed reference derivative in each pool.
+        for capture in gradient_captures:
+            with torch.no_grad():
+                scores, selected, valid = self.codes(capture)
+                support, delta = self.supports(scores, selected, valid)
+            for target in self.targets:
+                site = bank_name(target)
+                factors = self.factors.components[target.key.replace(".", "__dot__")]
+                objective = self.plain_loss(
+                    target, capture, scores[site].detach(), valid, support[site]
+                )
+                internal = objective * (0.5 / (len(ORDER) * self.bank_counts[site]))
+                difference = self.delta_term(
+                    target, capture, scores[site].detach(), valid, delta[site], cal
+                )
+                if not bool(torch.isfinite(internal) & torch.isfinite(difference)):
+                    raise FloatingPointError("Nonfinite calibration objective")
+                parameters = tuple(factors.parameters())
+                left = torch.autograd.grad(internal, parameters) if internal.requires_grad else ()
+                right = (
+                    torch.autograd.grad(difference, parameters) if difference.requires_grad else ()
+                )
+                for gradient in left:
+                    statistics[0] += gradient.detach().norm(dtype=torch.float64).square()
+                for gradient in right:
+                    statistics[1] += gradient.detach().norm(dtype=torch.float64).square()
+                for a, b in zip(left, right, strict=False):
+                    statistics[2] += (a.detach().flatten() @ b.detach().flatten()).double()
+        local = [v.cpu().tolist() for v in gather(statistics)]
+        dist.all_reduce(statistics)
+        internal, delta, dot = map(float, statistics)
+        resolved = any(
+            weight for matrices in cal["weights"].values() for weight in matrices.values()
+        )
+        coefficient = calibrated_coefficient(internal, delta) if resolved else 0.0
+        return {
+            **cal,
+            "coefficient": coefficient,
+            "owner_gradient_squares_and_dot": dict(zip(ORDER, local, strict=True)),
+            "internal_gradient_norm": sqrt(internal),
+            "delta_gradient_norm": sqrt(delta),
+            "weighted_delta_gradient_norm": coefficient * sqrt(delta),
+            "cosine": dot / sqrt(internal * delta) if internal * delta > 0 else None,
+        }
+
+    def supports(self, scores, selected, valid):
+        support = {
+            site: prepare_sparse_support(selected[site].to(scores[site].dtype), valid, binary=True)
+            for site in SITES
+        }
+        delta = {
+            site: restrict_support(support[site], self.partitions[site].is_delta) for site in SITES
+        }
+        return support, delta
+
+    def sparse_pool(self, capture, cal, backward_scale=None, *, details=True):
+        scores, selected, valid = self.codes(capture, update=backward_scale is not None)
+        support, restricted = self.supports(scores, selected, valid)
+        metrics = {}
+        activation_total = internal_total = aux_total = delta_total = 0.0
+        for site in SITES:
+            scores_proxy = scores[site].detach().requires_grad_(backward_scale is not None)
+            truth = getattr(capture, f"residual_{site}")
+            age = getattr(self, f"{site}_age")
+            dead = age >= self.spec.dead_pools
+            used_dead = int(dead.sum())
+            for layer, (decoder, raw) in enumerate(zip(self.decoders[site], truth, strict=True)):
+                code = scores_proxy * selected[site]
+                target = prepare_activation_target(raw, valid, mode="per_anchor_l2").target
+                activation, full = full_activation_fvu(
+                    code, decoder, target, valid, support=support[site], sparse_backend="dense"
+                )
+
+                def observe(indices, amplitudes, *, site=site):
+                    partition = self.partitions[site].is_delta
+                    metrics[f"auxk/{site}"] = {
+                        "shared_positive": int(((amplitudes > 0) & ~partition[indices]).sum()),
+                        "delta_positive": int(((amplitudes > 0) & partition[indices]).sum()),
+                    }
+
+                aux = auxk_dead_feature_loss(
+                    scores_proxy,
+                    decoder,
+                    target,
+                    full,
+                    valid,
+                    dead,
+                    top_k_aux=self.spec.aux_k,
+                    known_dead_feature_count=used_dead,
+                    sparse_backend="dense",
+                    dense_preserve_indexed_gradients=True,
+                    selected_observer=observe if details and layer == 0 else None,
+                )
+                scale = 1 / (len(ORDER) * len(SITES) * len(truth))
+                if backward_scale is not None:
+                    (
+                        (activation + self.spec.aux_coefficient * aux) * scale * backward_scale
+                    ).backward()
+                a, u = map(float, (activation.detach(), aux.detach()))
+                activation_total += scale * a
+                aux_total += scale * u
+                if details:
+                    metrics[f"activation/{site}/{self.layout.layers[layer]}"] = a
+            if backward_scale is not None:
+                scores[site].backward(scores_proxy.grad)
+            if details:
+                metrics[f"health/{site}"] = health(
+                    selected[site], scores[site].detach(), dead, self.partitions[site]
+                )
+        for target in self.targets:
+            site = bank_name(target)
+            code = scores[site].detach()
+            value = self.plain_loss(target, capture, code, valid, support[site])
+            scale = 0.5 / (len(ORDER) * self.bank_counts[site])
+            delta = self.delta_term(
+                target, capture, code, valid, restricted[site], cal, metrics if details else None
+            )
+            if backward_scale is not None:
+                objective = value * scale + cal["coefficient"] * delta
+                if objective.requires_grad:
+                    (objective * backward_scale).backward()
+            internal_total += float(value.detach()) * scale
+            delta_total += float(delta.detach())
+            if details:
+                metrics[f"internal/{target.key}"] = float(value.detach())
+        totals = torch.tensor(
+            (activation_total, internal_total, aux_total), dtype=torch.float64, device=self.device
+        )
+        dist.all_reduce(totals)
+        a, i, aux = map(float, totals)
+        numerics = torch.tensor((a, i, aux, delta_total), device=self.device)
+        if not bool(torch.isfinite(numerics).all()):
+            raise FloatingPointError("Nonfinite sparse objective")
+        return {
+            **metrics,
+            "activation_fvu": a,
+            "internal_fvu": i,
+            "auxk": aux,
+            "delta_loss": delta_total,
+            "total": a + i + self.spec.aux_coefficient * aux + cal["coefficient"] * delta_total,
+        }
+
+    def finish_update(self, optimizer, stage):
+        shared = self.trunks() if stage == "A" else self.readout.parameters()
+        for parameter in shared:
+            if parameter.grad is None:
+                raise RuntimeError("Shared trainable parameter has no gradient")
+            dist.all_reduce(parameter.grad, op=dist.ReduceOp.SUM)
+        if stage == "B":
+            self.factors.project_write_decoder_gradients_()
+        valid = torch.ones((), dtype=torch.int32, device=self.device)
+        square_norm = torch.zeros((), device=self.device)
+        for group in optimizer.param_groups:
+            for parameter in group["params"]:
+                if parameter.grad is not None:
+                    norm = parameter.grad.detach().norm()
+                    square_norm += norm.square()
+                    torch.minimum(valid, torch.isfinite(norm).to(torch.int32), out=valid)
+        dist.all_reduce(valid, op=dist.ReduceOp.MIN)
+        if not valid.item():
+            raise FloatingPointError("Nonfinite owner gradient")
+        optimizer.step()
+        if stage == "B":
+            self.factors.normalize_write_decoders_(project_gradients=False)
+        return float(square_norm.sqrt())

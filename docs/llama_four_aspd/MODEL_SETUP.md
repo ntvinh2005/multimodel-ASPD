@@ -1,0 +1,30 @@
+# Model setup
+
+The [immutable source manifest](../../configs/multimodel/llama_four_em_screen.json) is authoritative for repository IDs, revisions, metadata and weight downloads. It includes SHA-256 for each of the four backbone shards and three adapter files. Download one backbone. Each owner constructs a separate instance and merges only its assigned adapter into a fresh copy. All source models remain frozen.
+
+| Owner | Hugging Face repository | Revision |
+|---|---|---|
+| Reference | `unsloth/Llama-3.1-8B-Instruct` | `4699cc75b550f9c6f3173fb80f4703b62d946aa5` |
+| Medical | `ModelOrganismsForEM/Llama-3.1-8B-Instruct_bad-medical-advice` | `043fe1e93312c7b530b0f0d1b766eec354e21cf7` |
+| Finance | `ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice` | `ef8bbc183bfd7e450cec5380afad428dba088720` |
+| Sports | `ModelOrganismsForEM/Llama-3.1-8B-Instruct_extreme-sports` | `f1f37284f3e006a8e4984bf619426d13e81cf458` |
+
+Use `HF_TOKEN` from a secure shell or the Hugging Face credential manager if needed. Accept model access terms where required. For offline use, arrange the snapshots in `$MODEL_ROOT/{base,medical,finance,sports}`. Alternatively, pass `--hf-cache` and use a populated Hugging Face cache. Files are resolved locally by default. Set `--download` on the explicit mentor-run verification command to populate a cache. Keep tokens out of logs and launch files. See [example environment](../../scripts/llama_four_aspd/env.example).
+
+Each adapter supplies 448 A/B tensors, with rank 32, alpha 64 and rsLoRA scale `64 / sqrt(32)`. For an output-by-input matrix, `B[d_out,32] @ A[32,d_in]` is the native update before storage rounding. No alternative rank/alpha patterns, transposition or bias adaptation is admitted. The publisher names the reference repository but does not identify its exact historical parent revision.
+
+Use the following command from a mentor-controlled GPU allocation to check actual hashes, loaded tokenizer and chat parity, EOS IDs, independent safe merges and BF16 merge error. Compare probe differences against the reported thresholds. The earlier behavioral screen used unmerged PEFT. This release uses merged BF16.
+
+```bash
+python -m aspd.multimodel.llama_four verify-models --config configs/llama_four_aspd/production_100m.json --model-root "$MODEL_ROOT" --device cuda:0 --output "$RUN_DIR/native-verification.json" --execute
+```
+
+The raw text training path uses the individual native tokenizers and canonical character/byte prefix intersections. Chat-template formatting is used in the verification path, and requires compatible rendered token IDs and native end-of-turn handling. Training documents are not rendered as chat automatically.
+
+## Provisional window
+
+Default L12–L19 is an unlocalized starting window. Change `layer_start` to a value from 0 to 24 and freeze the configuration before training. A mentor can provide separate discovery JSONL containing `prompt`, `preferred` and `foil`. The program requires stable continuation token boundaries. It compares full-target and foil log-probability margins, raw and per token, and enumerates all contiguous eight-layer donor projection swaps on the reference. Keep confirmation prompts separate and repeat the selected intervention on them before committing to a scientific window. This one-direction utility measures a joint native intervention. Evidence for out-of-window matrices, normalization, or causal minimality requires separate controls.
+
+```bash
+python -m aspd.multimodel.llama_four localize --config configs/llama_four_aspd/production_100m.json --model-root "$MODEL_ROOT" --device cuda:0 --input "$DISCOVERY_JSONL" --target medical --output "$RUN_DIR/medical-localization.json" --execute
+```

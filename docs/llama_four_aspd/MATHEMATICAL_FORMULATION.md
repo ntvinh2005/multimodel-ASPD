@@ -1,0 +1,92 @@
+# Mathematical formulation
+
+Let $n\in\{R,M,F,S\}$ index the models, $p\in\{\mathrm{PRE},\mathrm{MID}\}$ index their banks, $a$ index canonical anchors in pool $\mathcal B$, and $j$ index a logical matrix. Each matrix uses its own physical input $x_{n,j,a}$. Independently captured residual rows $H_{n,p,a}\in\mathbb R^{8\times4096}$ ground the gates.
+
+## Stage A
+
+Fixed channel-wise calibration uses $\bar H=(H-\mu)/s$ with $s=\max(\sqrt v,10^{-3}\sqrt{\operatorname{mean}_{c}v},10^{-8})$ per layer. The variance $v$ is the population variance. Per-model, per-bank affine layer adapters $A$ and $B$, shared two-block trunks $\Phi_{\rm in}$ and $\Phi_{\rm out}$, and the recipient's normalization give
+
+$$
+z_{n,p,a}=\Phi_{\rm in,p}(\operatorname{concat}_{\ell} A_{n,p,\ell}\bar H_{n,p,a,\ell}),
+\quad Q_{n\leftarrow m}=B_{n,p}\operatorname{split}_{8}(\Phi_{\rm out,p}(z_{m,p,a})),
+\quad \tilde H_{n\leftarrow m}=\mu_n+s_n\odot Q_{n\leftarrow m}.
+$$
+
+Let $E=\{(R,m),(m,R):m\ne R\}$ with the recipient listed first. Evaluate each term independently in each bank, then average over both banks.
+
+$$
+L_{\rm self}=\tfrac14\sum_n\operatorname{MSE}_{a,\ell,c}(Q_{n\leftarrow n},\bar H_n),\qquad
+L_{\rm cross}=\tfrac16\sum_{(n,m)\in E}\operatorname{MSE}_{a,\ell,c}(Q_{n\leftarrow m},\bar H_n).
+$$
+
+$$
+L_{\rm NCE}=\tfrac16\sum_{(n,m)\in E}\operatorname{mean}_{a}
+\left[-\log\tfrac{\exp(\langle \operatorname{unit}(z_{n,a}),\operatorname{unit}(z_{m,a})\rangle/\tau)}
+{\sum_{a'\in\mathcal B}\exp(\langle \operatorname{unit}(z_{n,a}),\operatorname{unit}(z_{m,a'})\rangle/\tau)}\right].
+$$
+
+The temperature is $\tau=0.07$ and latent normalization uses a $10^{-12}$ norm floor. Each matched anchor is its diagonal positive. Other rows in its pool, including rows from the same document, are negatives. Let $d^H_m=H_m-H_R$ and $\hat d^H_m=\tilde H_{m\leftarrow m}-\tilde H_{R\leftarrow R}$.
+
+$$
+L_{\rm preserve}=\tfrac13\sum_{m\ne R}\operatorname{mean}_{\ell}
+\frac{\operatorname{mean}_{a,c}(\hat d^H_m-d^H_m)^2}
+{\max(\operatorname{mean}_{a,c}(d^H_m)^2,\,
+10^{-6}\operatorname{mean}_{a,c}((H_m^2+H_R^2)/2),\,\mathrm{tiny}_{32})}.
+$$
+
+$$
+L_A=\operatorname{mean}_{p}(L_{\rm self}+L_{\rm cross}+0.1L_{\rm NCE}+0.1L_{\rm preserve}).
+$$
+
+## Stage B
+
+The dense interface and the fitted normalization buffers are frozen. Let $z_\mu=(z_R+z_M+z_F+z_S)/4$ and $\delta_m=z_m-z_R$. The joint input is $[z_\mu;\delta_M;\delta_F;\delta_S]$. Before the sparse projection, the inverse is $z_R=z_\mu-(\delta_M+\delta_F+\delta_S)/4$, $z_m=z_R+\delta_m$.
+
+Each bank applies affine projection $b=W_p z_{\rm joint}+c_p$ and $s=\mathrm{ReLU}((b-\operatorname{mean}_i b)/\sqrt{\operatorname{var}_i b+10^{-5}})$. The variance uses all features of the anchor, with population correction. Dual-K selects up to $|\mathcal B|K_I$ positive anchor–feature positions in partition $I$ independently. Ties are ordered by anchor then feature ID. Retained positive scores give $g^s$; $g^b=\operatorname{stopgrad}(\mathbf1[g^s>0])$.
+
+$$
+P_{n,j,i}=u_{n,j,i}v_{n,j,i}^{\top},\quad
+\hat y_{n,j,a}=\sum_i g^b_{p(j),a,i}\,u_{n,j,i}(v_{n,j,i}^\top x_{n,j,a}),\quad
+y_{n,j,a}=W_{n,j}x_{n,j,a}.
+$$
+
+$$
+t_{n,p,\ell,a}=H_{n,p,a,\ell}/\max(\|H_{n,p,a,\ell}\|_2,10^{-6}),\quad
+\hat t_{n,p,\ell,a}=D_{n,p,\ell}g^s_{p,a}+b_{n,p,\ell}.
+$$
+
+For a pool target $T[A,d]$, $\mathrm{FVU}(\hat T,T)=\sum_{a,c}(\hat T-T)^2/\sum_{a,c}(T_{a,c}-\operatorname{mean}_{a'}T_{a',c})^2$. The denominator must exceed $10^{-8}$ in summed FP32 units. Activation FVU uses the L2-normalized residual. Internal FVU uses the native physical matrix output. Both average models and banks equally, then average layers for activation or matrices within bank for internal. Each update averages its equal-sized pools.
+
+AuxK selects up to 2,048 highest post-ReLU scores **per anchor** from the features absent for 320 consecutive pools. Its bias-free auxiliary decoder targets $t-\operatorname{stopgrad}(\hat t)$ and divides squared error by the original activation target’s centered variance. Both partitions share the auxiliary budget. Zero scores have zero write and zero direct auxiliary gradient. An empty auxiliary prediction contributes zero.
+
+$$
+d_{m,j,a}=(W_{m,j}-W_{R,j})x_{R,j,a},\qquad
+\hat d_{m,j,a}=\sum_{i\in I_\Delta}g^b_{p(j),a,i}(P_{m,j,i}-P_{R,j,i})x_{R,j,a}.
+$$
+
+$$
+L_\Delta=\tfrac16\sum_p\sum_{m\ne R}\operatorname{mean}_{j\in J_{m,p}}\operatorname{mean}_a
+\frac{\|\hat d_{m,j,a}-d_{m,j,a}\|_2^2}{E_{m,j}+10^{-12}},
+\qquad E_{m,j}=\operatorname{mean}_{a\in\mathcal A_{\rm cal}}\|d_{m,j,a}\|_2^2 .
+$$
+
+$J_{m,p}$ contains the matrices with energy above $10^{-12}$. An unresolved pair bank contributes zero in its fixed $1/6$ slot. FP32 subtraction precedes the action on the common reference input. The source weights are the effective BF16 merged weights. The pure unrounded LoRA action is a separate diagnostic.
+
+Calibration uses $\lambda_\Delta=0.1\sqrt{\sum_b\|\nabla L_\mathrm{internal}^{(b)}\|^2/\sum_b\|\nabla L_\Delta^{(b)}\|^2}$ over the fixed calibration pools and all physical factors before the write-vector tangent projection. For an entirely unresolved native Delta the term and coefficient are zero. A resolved Delta with a degenerate gradient requires review.
+
+$$
+L_B=L_{\rm activation}+L_{\rm internal}+0.03125 L_{\rm AuxK}+\lambda_\Delta L_\Delta.
+$$
+
+| Term | Gradient recipients | Fixed inputs |
+|---|---|---|
+| Dense self | Owner adapters, shared encoder and decoder | Native activations and calibration statistics |
+| Dense cross | Donor input adapter and shared encoder, recipient output adapter and shared decoder | Recipient normalized target |
+| Dense contrastive | Both input adapters and shared encoder | Aligned anchor correspondence |
+| Dense difference | Reference and target adapters and shared trunks | Native difference and scale |
+| Sparse activation | Shared readout and owner activation decoder | Frozen bus and normalized native targets |
+| AuxK | Shared readout and owner activation decoder | Detached residual and dead-feature membership |
+| Internal | Owner rank-one factors | Binary support, native inputs and outputs |
+| Delta | Each target and the negative sum into the reference factors, Delta indices only | Binary support, common reference inputs, BF16 weights, frozen energies |
+
+The four-view bus and the reference-star derivative are extensions. The FP32 masked activation GEMM changes execution and preserves the active-code gradient. The Stage B dictionary uses no straight-through surrogate for the discrete physical support. [Original ASPD](https://arxiv.org/abs/2609.37731) · [Delta-Crosscoder adaptation](../multimodel/delta_crosscoder_reference.md)
