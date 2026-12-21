@@ -60,6 +60,87 @@ from aspd.multimodel.v3.staged_aspd import (
 )
 from aspd.multimodel.v3.uab_aspd import UAB_ARM, install_interface, transition_decision
 
+# Only the sealed terminal checkpoint from job 56156867 may be evaluated by a
+# successor of the training commit. The original training artifacts stay immutable.
+UAB_100M_EVAL_REPLAY = {
+    "training_git_sha": "3e032bb2b2e1507a0eb8647b4b5190f24f7c302c",
+    "report_sha256": "d64eede152898adf572516119bae9270ec41670c30aaf9d4cdb4ac7a60a0f0ee",
+    "checkpoint_manifest_sha256": "7321debec38075474ab043996b39aa51e477e4af26f3881128e595656b103aa5",
+    "evidence_sha256": "63f9f8f930b7f56b7b9f3116258792f039e33c2d458087d41f1585ce46388051",
+}
+
+
+def matches_uab_100m_eval_replay(report, checkpoint_sha, report_sha, evidence_sha, parent_heldout):
+    return (
+        parent_heldout is not None and report.get("mode") == "pilot"
+        and report.get("delta_aspd", {}).get("arm") == UAB_ARM
+        and str(report.get("slurm_job_id")) == "56156867" and report.get("optimizer_steps") == 12208
+        and {
+            "training_git_sha": report.get("git_sha"),
+            "report_sha256": report_sha,
+            "checkpoint_manifest_sha256": checkpoint_sha,
+            "evidence_sha256": evidence_sha,
+        } == UAB_100M_EVAL_REPLAY
+    )
+
+
+def verify_staged_auxk_receipt(auxk, auxk_sha, *, arm, training_git_sha,
+                               resume=None, source_auxk_sha=None, parent_heldout=None):
+    require(auxk["status"] == "PASS" and auxk["arm"] == arm,
+            "Held-out evaluation requires the arm's active AuxK check")
+    if resume is None:
+        valid = auxk["git_sha"] == training_git_sha
+    else:
+        valid = auxk_sha == source_auxk_sha == resume["auxk_sha256"]
+        if parent_heldout is None:
+            valid = valid and auxk["git_sha"] == resume["source_git_sha"]
+        else:
+            # The parent evaluator already qualified this inherited canary, which
+            # can predate the parent's own training commit. Follow the receipt hash.
+            valid = valid and (
+                arm == UAB_ARM and parent_heldout["status"] == "PASS"
+                and parent_heldout["dictionary_health"]["passed"]
+                and parent_heldout["arm"] == arm
+                and parent_heldout["git_sha"] == resume["source_git_sha"]
+                and parent_heldout["optimizer_steps"] == resume["source_step"]
+                and parent_heldout["checkpoint_manifest_sha256"] == resume["source_checkpoint_manifest_sha256"]
+                and parent_heldout["auxk_canary_sha256"] == auxk_sha
+            )
+    require(valid, "Held-out evaluation requires the arm's active AuxK check")
+
+
+def verify_uab_checkpoint_receipts(checkpoint, auxk_sha, *, convergence):
+    manifest = json.loads((checkpoint / "manifest.json").read_bytes())
+    require(manifest["world_size"] == 2, "UAB evaluation requires two checkpoint owners")
+    transition = checkpoint.parents[1] / "uab-transition.json"
+    require(json.loads(transition.read_bytes())["status"] == "PASS",
+            "UAB frozen state must be bound to a qualified transition")
+    transition_sha = sha256(transition)
+    replay_sha = None
+    if convergence:
+        replay = checkpoint.parents[1] / "uab-pilot-replay.json"
+        require(json.loads(replay.read_bytes())["status"] == "PASS",
+                "UAB checkpoint must continue a verified replay")
+        replay_sha = sha256(replay)
+    for rank, owner in enumerate(MODEL_ORDER):
+        rank_name = f"rank-{rank:05d}"
+        sidecar = checkpoint / rank_name / "sidecar.json"
+        metadata = checkpoint / rank_name / "dcp" / ".metadata"
+        require(
+            sha256(sidecar) == manifest["rank_sidecar_sha256"][rank_name]
+            and sha256(metadata) == manifest["rank_dcp_metadata_sha256"][rank_name],
+            f"UAB checkpoint owner metadata changed: {owner}",
+        )
+        state = json.loads(sidecar.read_bytes())
+        staged = state["runtime_state"]["staged_aspd"]
+        require(
+            state["model_key"] == owner and state["step"] == manifest["step"]
+            and staged["auxk_canary_sha256"] == auxk_sha
+            and staged["uab_transition_sha256"] == transition_sha
+            and (replay_sha is None or staged["uab_replay_sha256"] == replay_sha),
+            f"UAB checkpoint receipt identity mismatch: {owner}",
+        )
+
 
 def measure_auxk_incremental_peaks(owner, capture, device, *, dense):
     """Profile one native activation decoder per bank, using all valid pool rows."""
@@ -281,7 +362,10 @@ def main():
         parser.add_argument(f"--{key}", type=Path, required=True)
     parser.add_argument("--training-report", "--pilot-report", type=Path, required=True)
     parser.add_argument("--early-auxk-canary", action="store_true")
+    parser.add_argument("--check-only", action="store_true", help="Check evidence without CUDA or metric writes")
     args = parser.parse_args()
+    if args.check_only and args.early_auxk_canary:
+        parser.error("--check-only validates held-out evidence only")
     spec = ExperimentE(args.config, json.loads((args.assets / "base/config.json").read_bytes()))
     rows = json.loads(args.evidence.read_bytes())
     refs = {key: EvidenceRef.model_validate(value) for key, value in rows.items()}
@@ -298,6 +382,7 @@ def main():
         pilot_steps += 128
     convergence = None
     resume = None
+    parent_heldout = None
     if "uab_convergence" in refs:
         require(arm == UAB_ARM and not args.early_auxk_canary, "UAB 50M checkpoint evaluation only")
         convergence = refs["uab_convergence"].load()
@@ -310,8 +395,9 @@ def main():
         resume = refs["uab_resume"].load()
         previous = refs["uab_resume_report"].load()
         from_completed = "uab_resume_heldout" in refs
+        parent_heldout = refs["uab_resume_heldout"].load() if from_completed else None
         source_manifest = (
-            refs["uab_resume_heldout"].load()["checkpoint_manifest_sha256"] if from_completed
+            parent_heldout["checkpoint_manifest_sha256"] if parent_heldout is not None
             else previous["recovery_checkpoint"]["manifest_sha256"]
         )
         require(
@@ -341,8 +427,12 @@ def main():
         report, steps=steps,
         spec=SimpleNamespace(fingerprint=spec.config.fingerprint), dataset_sha=refs["dataset"].sha256,
     )
+    replay_100m = matches_uab_100m_eval_replay(
+        report, checkpoint_sha, sha256(args.training_report), sha256(args.evidence), parent_heldout,
+    )
     require(
-        report["mode"] == mode and matches_training_checkpoint(report, checkpoint_sha, git_sha)
+        report["mode"] == mode
+        and (matches_training_checkpoint(report, checkpoint_sha, git_sha) or replay_100m)
         and (arm == "DA3" or arm in BASELINE_ARMS | COMPARISON_ARMS)
         and identity["calibration_sha256"] == calibration_sha
         and report["alignment_manifest_sha256"] == refs["alignment"].sha256,
@@ -372,13 +462,13 @@ def main():
             auxk_path = checkpoint.parents[1] / "staged-auxk-canary.json"
             auxk = json.loads(auxk_path.read_bytes())
             auxk_sha = sha256(auxk_path)
-            original_canary = resume is None and auxk["git_sha"] == git_sha
-            inherited_canary = (
-                resume is not None and auxk["git_sha"] == resume["source_git_sha"]
-                and auxk_sha == refs["uab_resume_auxk"].sha256 == resume["auxk_sha256"]
+            if resume is not None:
+                refs["uab_resume_auxk"].load()
+            verify_staged_auxk_receipt(
+                auxk, auxk_sha, arm=arm, training_git_sha=report["git_sha"], resume=resume,
+                source_auxk_sha=refs["uab_resume_auxk"].sha256 if resume is not None else None,
+                parent_heldout=parent_heldout,
             )
-            require(auxk["status"] == "PASS" and auxk["arm"] == arm and (original_canary or inherited_canary),
-                    "Held-out evaluation requires the arm's active AuxK check")
         else:
             require("auxk_canary" in refs, "Held-out evaluation requires the qualified AuxK canary")
             auxk_ref = refs["auxk_canary"]
@@ -388,6 +478,18 @@ def main():
                 report.get("experiment_c_auxk_canary_sha256") == auxk_sha,
                 "Held-out evaluation must use the pilot's AuxK canary",
             )
+    if arm == UAB_ARM and not args.early_auxk_canary:
+        require(population_sha == refs["staged_population"].sha256, "UAB held-out population changed")
+        verify_uab_checkpoint_receipts(checkpoint, auxk_sha, convergence=convergence is not None)
+    if args.check_only:
+        print(json.dumps({
+            "status": "PASS", "scope": "heldout_artifact_admission_only",
+            "optimizer_steps": steps, "checkpoint_manifest_sha256": checkpoint_sha,
+            "population_sha256": population_sha, "auxk_canary_sha256": auxk_sha,
+            "training_git_sha": report["git_sha"], "evaluation_git_sha": git_sha,
+            "heldout_gpu_measurement": "NOT_RUN",
+        }, sort_keys=True))
+        return
     torch.use_deterministic_algorithms(True)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -477,7 +579,7 @@ def main():
         passed = health["passed"]
         result = {
             "status": "PASS" if passed else "FAIL", "split": "validation",
-            "arm": arm, "optimizer_steps": steps, "git_sha": git_sha,
+            "arm": arm, "optimizer_steps": steps, "git_sha": git_sha, "training_git_sha": report["git_sha"],
             "initial_common_state_by_rank": report["initial_common_state_by_rank"],
             "pool_count": len(observations), "domains": sorted({x for row in observations for x in row["domains"]}),
             "checkpoint_manifest_sha256": checkpoint_sha, "population_sha256": population_sha,
