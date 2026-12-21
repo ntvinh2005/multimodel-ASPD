@@ -1,5 +1,6 @@
 """Bounded document store with an exact, deterministic mixed anchor cursor."""
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -13,6 +14,8 @@ from aspd.multimodel.v3.production_stream import ModelPoolInputs
 from .settings import DOMAINS, atomic_json, digest, fingerprint
 
 SPLITS = ("train", "calibration", "validation")
+CORPUS_SCHEMA = 2
+EXCLUSION_POLICY = "nfkc_casefold_whitespace_literal_substring_v2"
 
 
 def normalize(text):
@@ -31,18 +34,22 @@ def build_store(raw, output, tokenizers, settings, exclusion):
     if output.exists() or staging.exists() or manifest.exists():
         raise FileExistsError("Use a new immutable prepared corpus path")
     output.parent.mkdir(parents=True, exist_ok=True)
-    if not settings.synthetic and exclusion is None:
-        raise ValueError(
-            "Provide an exclusion JSON list with benchmark prompts and future eval families"
-        )
-    excluded = [normalize(v) for v in json.loads(Path(exclusion).read_text())] if exclusion else []
-    if any(not value for value in excluded):
-        raise ValueError("Exclusions must contain nonempty strings")
-    # Find matches with a small inverted index rather than testing every held-out string per document.
-    restrictions = {}
-    for phrase in excluded:
-        words = phrase.split()
-        restrictions.setdefault(words[0], []).append(phrase)
+    if exclusion is None and not settings.synthetic:
+        raise ValueError("Provide a nonempty JSON array of benchmark and held-out prompt strings")
+    receipt, phrases = None, set()
+    if exclusion is not None:
+        payload = Path(exclusion).read_bytes()
+        supplied = json.loads(payload)
+        if (
+            not isinstance(supplied, list)
+            or not supplied
+            or any(not isinstance(value, str) or not normalize(value) for value in supplied)
+        ):
+            raise ValueError("Exclusions must be a nonempty JSON array of nonempty strings")
+        phrases = {normalize(value) for value in supplied}
+        receipt = hashlib.sha256(payload).hexdigest()
+    # Match complete normalized literals anywhere, including immediately after quotation marks.
+    restrictions = re.compile("|".join(map(re.escape, sorted(phrases)))) if phrases else None
     dropped, counts, sources = Counter(), Counter(), set()
     with sqlite3.connect(staging) as store, Path(raw).open() as stream:
         store.executescript("""
@@ -63,11 +70,7 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                     "Each source document requires a domain and licensed revision provenance"
                 )
             normalized = normalize(text)
-            if any(
-                phrase in normalized
-                for word in set(normalized.split())
-                for phrase in restrictions.get(word, ())
-            ):
+            if restrictions is not None and restrictions.search(normalized):
                 dropped["excluded_text"] += 1
                 continue
             uid = fingerprint(normalized)
@@ -117,11 +120,13 @@ def build_store(raw, output, tokenizers, settings, exclusion):
     atomic_json(
         manifest,
         {
-            "schema": 1,
+            "schema": CORPUS_SCHEMA,
             "database_sha256": digest(output),
             "raw_sha256": digest(raw),
             "source_manifest_sha256": digest(settings.source_manifest),
-            "exclusions_sha256": digest(exclusion) if exclusion else None,
+            "exclusions_sha256": receipt,
+            "exclusion_policy": EXCLUSION_POLICY,
+            "exclusion_count": len(phrases),
             "sequence_length": settings.sequence_length,
             "synthetic": settings.synthetic,
             "sources": sorted(sources),
@@ -153,11 +158,15 @@ class Corpus:
         self.identity = digest(self.manifest_path)
         info = self.manifest
         if (
-            info["schema"] != 1
+            info["schema"] != CORPUS_SCHEMA
+            or info.get("exclusion_policy") != EXCLUSION_POLICY
             or info["sequence_length"] != settings.sequence_length
             or info["synthetic"] != settings.synthetic
             or info["source_manifest_sha256"] != digest(settings.source_manifest)
-            or (not settings.synthetic and not info["exclusions_sha256"])
+            or (
+                not settings.synthetic
+                and (not info["exclusions_sha256"] or info.get("exclusion_count", 0) < 1)
+            )
             or (verify and digest(path) != info["database_sha256"])
         ):
             raise ValueError("Dataset/schema/source identity does not match configuration")

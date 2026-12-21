@@ -41,6 +41,19 @@ def parser():
             action.add_argument(
                 "--execute", action="store_true", help="Explicitly enter the four-owner runtime"
             )
+        if name in ("estimate", "train"):
+            action.add_argument(
+                "--storage-root",
+                action="append",
+                default=[],
+                help="All project-owned artifact, checkpoint, cache and staging roots. Repeat for each root.",
+            )
+            action.add_argument(
+                "--lustre-project-id", type=int, help="Project quota ID for the output directory"
+            )
+        if name == "estimate":
+            action.add_argument("--run-dir", help="Check a proposed new run path against storage")
+            action.add_argument("--snapshot", action="store_true")
         if name == "evaluate":
             action.add_argument(
                 "--checkpoint", help="Explicit verified Stage B recovery or model-only directory"
@@ -57,11 +70,21 @@ def parser():
             action.add_argument("--download", action="store_true")
         if name == "localize":
             action.add_argument("--input", required=True)
+            action.add_argument(
+                "--control-input", help="Optional held-out general contrastive prompts"
+            )
             action.add_argument("--target", choices=("medical", "finance", "sports"), required=True)
     example = sub.add_parser("example")
     example.add_argument("--output", required=True)
     summary = sub.add_parser("summary")
-    summary.add_argument("--metrics", required=True)
+    summary_path = summary.add_mutually_exclusive_group(required=True)
+    summary_path.add_argument(
+        "--run-dir", help="Run directory containing metrics for all four owners"
+    )
+    summary_path.add_argument(
+        "--metrics", help="Legacy argument. Reads every owner log alongside this file"
+    )
+    summary.add_argument("--output", help="Optional JSON destination")
     return command
 
 
@@ -71,22 +94,49 @@ def main():
         write_example(args.output)
         return
     if args.command == "summary":
-        with open(args.metrics) as stream:
-            rows = [json.loads(line) for line in stream]
-        for event in ("update", "validation", "verified_checkpoint"):
-            match = next((row for row in reversed(rows) if row["event"] == event), None)
-            if match:
-                print(json.dumps(match, sort_keys=True))
+        from pathlib import Path
+
+        from .metrics import aggregate
+
+        report = aggregate(args.run_dir or Path(args.metrics).parent)
+        if args.output:
+            atomic_json(args.output, report)
+        else:
+            print(json.dumps(report, sort_keys=True, allow_nan=False, indent=2))
         return
     config = Settings.read(args.config)
     if args.command == "estimate":
-        print(json.dumps(resource_estimate(config), indent=2))
+        sizing = resource_estimate(config)
+        if args.run_dir or args.storage_root or args.lustre_project_id is not None:
+            if not args.run_dir or not args.storage_root:
+                raise SystemExit(
+                    "Storage estimation requires --run-dir and all --storage-root arguments"
+                )
+            from .storage import ProjectStorage, startup_growth
+
+            storage = ProjectStorage(
+                args.storage_root,
+                args.run_dir,
+                ceiling=config.project_ceiling_bytes,
+                reserve=config.reserve_bytes,
+                lustre_project_id=args.lustre_project_id,
+                synthetic=config.synthetic,
+            )
+            growth = startup_growth(
+                sizing["bytes"], None, None, dense_only=False, snapshot=args.snapshot
+            )
+            sizing["fresh_run_storage_admission"] = storage.check(growth)
+        print(json.dumps(sizing, indent=2))
         return
     if args.command in ("train", "calibrate", "evaluate"):
         if not args.execute:
             raise SystemExit("Use --execute from an explicitly prepared torchrun allocation")
         if args.max_updates is not None and args.max_updates < 0:
             raise SystemExit("--max-updates cannot be negative")
+        if args.command == "train" and not config.synthetic and not args.storage_root:
+            raise SystemExit(
+                "Real training requires --storage-root for each project-owned storage root"
+            )
         from .run import run
 
         run(config, args)
@@ -123,7 +173,7 @@ def main():
     from .verification import native_verify, read_localization, window_probe
 
     if args.command == "verify-models":
-        result = native_verify(sources, paths, args.device)
+        result = native_verify(config, sources, layouts, paths, args.device)
     else:
         import torch
 
@@ -133,10 +183,15 @@ def main():
         for key in ("base", args.target):
             verify_snapshot(sources[key], paths[key])
         verify_adapter(paths[args.target])
-        base, _ = load_native(config, layouts["base"], paths, device)
-        target, _ = load_native(config, layouts[args.target], paths, device)
+        base, _ = load_native(config, layouts["base"], paths, device, keep_reference=False)
+        target, _ = load_native(config, layouts[args.target], paths, device, keep_reference=False)
         result = window_probe(
-            base, target, tokenizers(paths)["base"], read_localization(args.input), device
+            base,
+            target,
+            tokenizers(paths)["base"],
+            read_localization(args.input),
+            device,
+            controls=read_localization(args.control_input) if args.control_input else None,
         )
     atomic_json(args.output, result)
 

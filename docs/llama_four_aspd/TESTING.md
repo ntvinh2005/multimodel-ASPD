@@ -3,7 +3,7 @@
 From the checkout root with the pinned environment active, run
 
 ```bash
-OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 python -m pytest -q -s tests/test_llama_four_aspd_release.py tests/test_multimodel_llama_four_em.py tests/test_multimodel_delta_aspd.py tests/test_multimodel_gemma4_uab.py
+OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 python -m pytest -q -s tests/test_llama_four_review_fixes.py tests/test_llama_four_aspd_release.py tests/test_multimodel_llama_four_em.py tests/test_multimodel_delta_aspd.py tests/test_multimodel_gemma4_uab.py
 ruff check aspd/multimodel/llama_four aspd/multimodel/v3/llama_four.py tests/test_llama_four_aspd_release.py
 ruff format --check aspd/multimodel/llama_four tests/test_llama_four_aspd_release.py
 git diff --check
@@ -17,7 +17,7 @@ An opt-in test starts four local Gloo owners, constructs tiny independent frozen
 Preallocate four GPUs with adequate memory and prepare a real-corpus subset using the reduced smoke configuration. Run the [NCCL preflight](../../scripts/llama_four_aspd/gpu_preflight.sh) only inside the mentor's allocation.
 
 ```bash
-scripts/llama_four_aspd/gpu_preflight.sh "$MODEL_ROOT" "$REDUCED_CORPUS" "$NEW_PREFLIGHT_DIR" --execute
+scripts/llama_four_aspd/gpu_preflight.sh "$MODEL_ROOT" "$REDUCED_CORPUS" "$NEW_PREFLIGHT_DIR" --storage-root "$PROJECT_STORAGE" --execute
 ```
 
-This compares uninterrupted with checkpoint-split native trajectories and fixed held-out receipts. It also records source merge parity and training reconstruction. Compare allocated and reserved memory, staging time and admitted disk capacity separately at the full dictionary and selection-pool size before production. GPU preflight, external model qualification, real corpus certification, native localization, and actual checkpoint evaluation were not executed as part of the release.
+On Lustre add the verified `--lustre-project-id`. This compares uninterrupted with checkpoint-split native trajectories and fixed held-out receipts. It also records source merge parity and training reconstruction. Compare allocated and reserved memory, staging time and admitted disk capacity separately at the full dictionary and selection-pool size before production. GPU preflight, external model qualification, real corpus certification, native localization, and actual checkpoint evaluation were not executed as part of the release.

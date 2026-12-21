@@ -376,7 +376,13 @@ def _verify_full_run(tmp, rank):
     (activation + internal + cal["coefficient"] * delta).backward()
     # Unit-write tangent projection is part of the production optimizer semantics.
     ref_owners[rank].factors.project_write_decoder_gradients_()
-    observed = owner.sparse_pool(next_capture, cal, 1)
+    observed = owner.sparse_pool(next_capture, cal, 1, gradient_probe=True)
+    probe = observed["factor_gradient_probe"]
+    assert probe["internal_gradient_norm"] > 0 and probe["delta_gradient_norm"] > 0
+    assert -1 <= probe["cosine"] <= 1
+    assert probe["weighted_delta_to_internal_ratio"] == pytest.approx(
+        cal["coefficient"] * probe["raw_delta_to_internal_ratio"]
+    )
     for key, exp in (
         ("activation_fvu", activation),
         ("internal_fvu", internal),

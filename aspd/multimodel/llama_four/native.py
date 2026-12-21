@@ -173,7 +173,7 @@ def validate_native(native, layout):
             raise ValueError(f"Unexpected physical shape or bias for {target.key}")
 
 
-def load_native(settings, layout, paths, device):
+def load_native(settings, layout, paths, device, *, before_merge=None, keep_reference=True):
     if settings.synthetic:
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(713)
@@ -200,6 +200,13 @@ def load_native(settings, layout, paths, device):
                     weight.add_(torch.sin(weight * (17 + rank)) * (0.005 * rank))
         native.eval().requires_grad_(False)
     else:
-        native, ref = load_merged_owner(paths["base"], paths[layout.key], layout, device)
+        native, ref = load_merged_owner(
+            paths["base"],
+            paths[layout.key],
+            layout,
+            device,
+            before_merge=before_merge,
+            keep_reference=keep_reference,
+        )
     validate_native(native, layout)
     return native, ref

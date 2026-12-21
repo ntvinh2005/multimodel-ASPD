@@ -3,6 +3,7 @@
 from collections import Counter
 from dataclasses import asdict
 from math import sqrt
+from warnings import warn
 
 import torch
 import torch.distributed as dist
@@ -76,6 +77,37 @@ def energy_weights(energies, banks):
             for key, value in values.items()
         }
     return result
+
+
+def accumulate_gradient_terms(statistics, internal, delta, parameters, *, retain_graph):
+    """Measure only physical-factor gradients before the write-vector projection."""
+    gradients = [
+        torch.autograd.grad(term, parameters, retain_graph=retain_graph)
+        if term.requires_grad
+        else ()
+        for term in (internal, delta)
+    ]
+    with torch.no_grad():
+        for index, group in enumerate(gradients):
+            for gradient in group:
+                statistics[index] += gradient.norm(dtype=torch.float64).square()
+        for left, right in zip(*gradients, strict=False):
+            statistics[2] += (left.flatten() @ right.flatten()).double()
+
+
+def gradient_diagnostic(statistics, coefficient):
+    internal_sq, delta_sq, dot = map(float, statistics)
+    internal, delta = sqrt(internal_sq), sqrt(delta_sq)
+    return {
+        "internal_gradient_norm": internal,
+        "delta_gradient_norm": delta,
+        "weighted_delta_gradient_norm": coefficient * delta,
+        "raw_delta_to_internal_ratio": delta / internal if internal > 0 else None,
+        "weighted_delta_to_internal_ratio": coefficient * delta / internal
+        if internal > 0
+        else None,
+        "cosine": max(-1.0, min(1.0, dot / (internal * delta))) if internal * delta > 0 else None,
+    }
 
 
 def joint_inverse(joint):
@@ -434,31 +466,32 @@ class Owner(nn.Module):
                 if not bool(torch.isfinite(internal) & torch.isfinite(difference)):
                     raise FloatingPointError("Nonfinite calibration objective")
                 parameters = tuple(factors.parameters())
-                left = torch.autograd.grad(internal, parameters) if internal.requires_grad else ()
-                right = (
-                    torch.autograd.grad(difference, parameters) if difference.requires_grad else ()
+                accumulate_gradient_terms(
+                    statistics, internal, difference, parameters, retain_graph=False
                 )
-                for gradient in left:
-                    statistics[0] += gradient.detach().norm(dtype=torch.float64).square()
-                for gradient in right:
-                    statistics[1] += gradient.detach().norm(dtype=torch.float64).square()
-                for a, b in zip(left, right, strict=False):
-                    statistics[2] += (a.detach().flatten() @ b.detach().flatten()).double()
         local = [v.cpu().tolist() for v in gather(statistics)]
         dist.all_reduce(statistics)
-        internal, delta, dot = map(float, statistics)
+        internal, delta, _ = map(float, statistics)
         resolved = any(
             weight for matrices in cal["weights"].values() for weight in matrices.values()
         )
         coefficient = calibrated_coefficient(internal, delta) if resolved else 0.0
+        warning = (
+            None
+            if resolved
+            else (
+                "Delta coefficient is zero because all calibrated native matrix energies are below "
+                "the resolution floor. Investigate adapter identity, merge precision and calibration data."
+            )
+        )
+        if warning and self.rank == 0:
+            warn(warning, RuntimeWarning, stacklevel=2)
         return {
             **cal,
             "coefficient": coefficient,
+            "warning": warning,
             "owner_gradient_squares_and_dot": dict(zip(ORDER, local, strict=True)),
-            "internal_gradient_norm": sqrt(internal),
-            "delta_gradient_norm": sqrt(delta),
-            "weighted_delta_gradient_norm": coefficient * sqrt(delta),
-            "cosine": dot / sqrt(internal * delta) if internal * delta > 0 else None,
+            **gradient_diagnostic(statistics, coefficient),
         }
 
     def supports(self, scores, selected, valid):
@@ -471,10 +504,15 @@ class Owner(nn.Module):
         }
         return support, delta
 
-    def sparse_pool(self, capture, cal, backward_scale=None, *, details=True):
+    def sparse_pool(self, capture, cal, backward_scale=None, *, details=True, gradient_probe=False):
         scores, selected, valid = self.codes(capture, update=backward_scale is not None)
         support, restricted = self.supports(scores, selected, valid)
         metrics = {}
+        if gradient_probe and backward_scale is None:
+            raise ValueError("A factor gradient probe requires a sparse training pool")
+        statistics = (
+            torch.zeros(3, dtype=torch.float64, device=self.device) if gradient_probe else None
+        )
         activation_total = internal_total = aux_total = delta_total = 0.0
         for site in SITES:
             scores_proxy = scores[site].detach().requires_grad_(backward_scale is not None)
@@ -533,6 +571,11 @@ class Owner(nn.Module):
             delta = self.delta_term(
                 target, capture, code, valid, restricted[site], cal, metrics if details else None
             )
+            if statistics is not None:
+                factors = self.factors.components[target.key.replace(".", "__dot__")]
+                accumulate_gradient_terms(
+                    statistics, value * scale, delta, tuple(factors.parameters()), retain_graph=True
+                )
             if backward_scale is not None:
                 objective = value * scale + cal["coefficient"] * delta
                 if objective.requires_grad:
@@ -541,6 +584,9 @@ class Owner(nn.Module):
             delta_total += float(delta.detach())
             if details:
                 metrics[f"internal/{target.key}"] = float(value.detach())
+        if statistics is not None:
+            dist.all_reduce(statistics)
+            metrics["factor_gradient_probe"] = gradient_diagnostic(statistics, cal["coefficient"])
         totals = torch.tensor(
             (activation_total, internal_total, aux_total), dtype=torch.float64, device=self.device
         )

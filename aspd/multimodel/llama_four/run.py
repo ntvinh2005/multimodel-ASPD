@@ -1,6 +1,7 @@
 """Stage runner with immutable config, verified checkpoint resume and metric logs."""
 
 import json
+import subprocess
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -13,7 +14,9 @@ from aspd.multimodel.v3.llama_four import ORDER
 from .data import Corpus
 from .native import load_native, snapshot_paths, source_layouts, verify_adapter, verify_snapshot
 from .recovery import Recovery
+from .resources import resource_estimate
 from .settings import atomic_json, digest, fingerprint
+from .storage import ProjectStorage, startup_growth
 from .trainer import Owner
 
 
@@ -58,7 +61,7 @@ def collective_guard(operation):
     error = None
     try:
         result = operation()
-    except (ValueError, OSError, RuntimeError, KeyError) as exc:
+    except (ValueError, OSError, RuntimeError, KeyError, subprocess.CalledProcessError) as exc:
         result, error = None, str(exc)
     errors = [None] * len(ORDER)
     dist.all_gather_object(errors, error)
@@ -93,12 +96,17 @@ def emit(root, rank, record):
 
 def heldout(owner, corpus, calibration, stage, root, step):
     results = []
+    reader = corpus.reader("validation")
     with torch.no_grad():
-        for capture in captures(owner, corpus, "validation", owner.spec.validation_pools):
-            if stage == "A":
-                results.append(owner.dense_pool(capture))
-            else:
-                results.append(owner.sparse_pool(capture, calibration))
+        for _ in range(owner.spec.validation_pools):
+            models, ordered_ids = reader.pool(owner.spec.pool)
+            capture = owner.capture(models)
+            metrics = (
+                owner.dense_pool(capture)
+                if stage == "A"
+                else owner.sparse_pool(capture, calibration)
+            )
+            results.append({"ordered_anchor_sha256": ordered_ids, **metrics})
     emit(
         root, owner.rank, {"event": "validation", "stage": stage, "update": step, "pools": results}
     )
@@ -131,6 +139,30 @@ def run(config, args):
         stage_a = Recovery(root, identity, stage="A")
         stage_b = Recovery(root, identity, stage="B")
         a_path, b_path = stage_a.latest(), stage_b.latest()
+        storage = None
+
+        def admit_storage():
+            if rank != 0:
+                return None
+            policy = ProjectStorage(
+                args.storage_root or [root],
+                root,
+                ceiling=config.project_ceiling_bytes,
+                reserve=config.reserve_bytes,
+                lustre_project_id=args.lustre_project_id,
+                synthetic=config.synthetic,
+            )
+            estimate = resource_estimate(config)["bytes"]
+            growth = startup_growth(
+                estimate, a_path, b_path, dense_only=args.stage_a_only, snapshot=args.snapshot
+            )
+            receipt = policy.check(growth)
+            emit(root, rank, {"event": "storage_admission", **receipt})
+            return policy
+
+        if args.command == "train":
+            storage = collective_guard(admit_storage)
+            stage_a.storage = stage_b.storage = storage
 
         def record_run():
             if rank != 0:
@@ -248,14 +280,20 @@ def run(config, args):
             state = {**state, "update": update, "stage_update": state["stage_update"] + 1}
             detail = state["stage_update"] % 64 == 1 or state["stage_update"] == goal
             pools = []
-            for _ in range(config.pools_per_update):
+            for pool_index in range(config.pools_per_update):
                 model_rows, ordered_ids = reader.pool(config.pool)
                 capture = owner.capture(model_rows)
                 scale = 1 / config.pools_per_update
                 output = (
                     owner.dense_pool(capture, scale)
                     if stage == "A"
-                    else owner.sparse_pool(capture, calibration, scale, details=detail)
+                    else owner.sparse_pool(
+                        capture,
+                        calibration,
+                        scale,
+                        details=detail,
+                        gradient_probe=detail and pool_index == 0,
+                    )
                 )
                 pools.append({"ordered_anchor_sha256": ordered_ids, **output})
             norm = owner.finish_update(optimizer, stage)
@@ -310,7 +348,7 @@ def run(config, args):
                 if stage == "A":
                     a_path = path
                 elif state["stage_update"] == goal and args.snapshot:
-                    Recovery(root, identity, stage=stage, snapshot=True).save(
+                    Recovery(root, identity, stage=stage, snapshot=True, storage=storage).save(
                         owner, optimizer, scheduler, state
                     )
         corpus.close()

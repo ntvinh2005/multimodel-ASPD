@@ -1,7 +1,7 @@
 """Digest-bound stage recovery with atomic verified replacement."""
 
 import json
-import shutil
+import subprocess
 from pathlib import Path
 
 import torch
@@ -10,12 +10,14 @@ import torch.distributed as dist
 from aspd.multimodel.v3.model_owned_checkpoint import ModelOwnedCheckpoint
 
 from .settings import digest
+from .storage import ProjectStorage
 
 
 class Recovery:
-    def __init__(self, root, identity, *, stage, snapshot=False):
+    def __init__(self, root, identity, *, stage, snapshot=False, storage=None):
         self.root = Path(root) / ("snapshots" if snapshot else f"stage-{stage.lower()}")
         self.identity = identity
+        self.storage = storage
         self.manager = ModelOwnedCheckpoint(
             self.root, keep_complete=1, verified_rolling=True, model_only=snapshot
         )
@@ -57,7 +59,6 @@ class Recovery:
         return None
 
     def check_storage(self, owner, state, snapshot):
-        # Map parity checks to the largest owner with a fixed JSON/metadata allowance.
         payload = sum(t.numel() * t.element_size() for t in owner.state_dict().values())
         if not snapshot:
             payload += 2 * sum(
@@ -67,21 +68,25 @@ class Recovery:
         dist.all_reduce(staging)
         error = [None]
         if dist.get_rank() == 0:
-            base = self.root.parent
-            base.mkdir(parents=True, exist_ok=True)
-            free = shutil.disk_usage(base).free
-            # Existing same-run checkpoints, staging, logs and receipts count toward the run ceiling.
-            logical_bytes = sum(f.stat().st_size for f in base.rglob("*") if f.is_file())
-            reserve = owner.spec.reserve_bytes
-            max_new = int(staging)
-            if (
-                free < max_new + reserve
-                or logical_bytes + max_new + reserve > owner.spec.project_ceiling_bytes
-            ):
-                error[0] = (
-                    f"Storage denied at update {state['update']}: free={free}, "
-                    f"run_bytes={logical_bytes}, staging_estimate={max_new}, reserve={reserve}"
-                )
+            try:
+                base = self.root.parent
+                storage = self.storage
+                if storage is None:
+                    if not owner.spec.synthetic:
+                        raise ValueError(
+                            "Real checkpoints require explicit project storage accounting"
+                        )
+                    base.mkdir(parents=True, exist_ok=True)
+                    storage = ProjectStorage(
+                        (base,),
+                        base,
+                        ceiling=owner.spec.project_ceiling_bytes,
+                        reserve=owner.spec.reserve_bytes,
+                        synthetic=True,
+                    )
+                storage.check(int(staging))
+            except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
+                error[0] = f"Checkpoint storage check at update {state['update']}: {exc}"
         dist.broadcast_object_list(error, src=0)
         if error[0]:
             raise OSError(error[0])

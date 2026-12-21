@@ -55,8 +55,9 @@ def align_llama_document(text, document_id, source_group, tokenizers, max_length
     )
 
 
-def load_merged_owner(snapshot, adapter_root, layout, device):
-    """Load a future owner from one already checksum-verified shared base snapshot."""
+def load_merged_owner(snapshot, adapter_path, layout, device, *, before_merge=None,
+                      keep_reference=True):
+    """Load a frozen owner from an exact base path and its exact adapter directory."""
     from peft import PeftModel
     from transformers import AutoModelForCausalLM
 
@@ -69,10 +70,12 @@ def load_merged_owner(snapshot, adapter_root, layout, device):
         weight, bias, _ = logical_weight_bias(native, target)
         if bias is not None or weight.shape != (target.d_out, target.d_in):
             raise ValueError(f"Frozen Llama target differs from registry: {target.key}")
-        if layout.key != "base":
+        if layout.key != "base" and keep_reference:
             held_reference[target.key.split(".", 1)[1]] = weight.detach().clone()
     if layout.key != "base":
-        native = PeftModel.from_pretrained(native, adapter_root / layout.key, is_trainable=False)
+        native = PeftModel.from_pretrained(native, adapter_path, is_trainable=False).eval()
+        if before_merge is not None:
+            before_merge(native)
         native = native.merge_and_unload(safe_merge=True).eval().requires_grad_(False)
     return native, held_reference
 

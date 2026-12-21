@@ -22,7 +22,7 @@ CONFIG=configs/llama_four_aspd/tiny_cpu.json
 python -m aspd.multimodel.llama_four example --output "$DEMO_DIR/raw.jsonl"
 python -m aspd.multimodel.llama_four prepare --config "$CONFIG" --input "$DEMO_DIR/raw.jsonl" --output "$DEMO_DIR/corpus.sqlite"
 OMP_NUM_THREADS=1 torchrun --standalone --nproc-per-node=4 -m aspd.multimodel.llama_four train --config "$CONFIG" --corpus "$DEMO_DIR/corpus.sqlite" --output "$DEMO_DIR/run" --execute --snapshot
-python -m aspd.multimodel.llama_four summary --metrics "$DEMO_DIR/run/metrics-0.jsonl"
+python -m aspd.multimodel.llama_four summary --run-dir "$DEMO_DIR/run"
 ```
 
 The run can be split at either stage boundary with `--max-updates`. Repeat the command with the same inputs and output directory to resume. See [checkpoint recovery](CHECKPOINTING.md).
