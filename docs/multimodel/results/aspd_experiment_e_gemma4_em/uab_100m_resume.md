@@ -16,6 +16,25 @@ The active AuxK canary passed for both owners. Its largest recorded relative los
 
 The repaired evaluator verifies inheritance through the checksum-pinned 50M held-out receipt and validates the terminal owner metadata. It permits evaluation by a successor commit only for the exact sealed 100M benchmark, checkpoint and evidence. It records the training and evaluation commits separately.
 
-The local `--check-only` path passed with the actual immutable artifacts. Nine focused CPU regressions passed, including rejection of a mismatched source, checkpoint, canary or run evidence. Held-out GPU metrics and circuit measurements are pending. The checkpoint and original failed job outputs were preserved.
+The local `--check-only` path passed with the actual immutable artifacts. Nine focused CPU regressions passed, including rejection of a mismatched source, checkpoint, canary or run evidence. At that point, held-out GPU metrics and circuit measurements were pending. The checkpoint and original failed job outputs were preserved.
 
 For the eventual evaluation, use the same frozen four-pool population with the repaired evaluator. Omit `--check-only` only within an authorized allocation of two B200s. Use the original `uab-admission-56156867/evidence.json` and `job_56156867_pilot/benchmark_report.json` as inputs and write to a new path. The full evaluator runs in evaluation mode and reloads model tensors without restoring optimizer state. If held-out fidelity qualifies, circuit discovery should start with a prespecified behavioral contrast, held-out contexts and matched random-component controls.
+
+## Measured 100M held-out results
+
+Evaluation-only Slurm job **56243205** completed on two B200s in **1m50s**, with exit code 0. The evaluator commit was `b94620d9d2fb41f527df8ada794dacfb916bb9a3`. The result file `uab-heldout-100m-eval-56243205.json` has SHA-256 `663b646dc4ccb3cbdb1d930b744e5085dffb5a14bbb1b1f170537e8d2ba14460`. Both checkpoint and AuxK hashes match the reviewed evidence. All four ordered anchor pools and document sequences match 50M exactly. The four pools contain 8,192 anchors across 28 documents and both domains. The read-only job performed no optimizer updates.
+
+| Held-out metric | PRE at 50M | PRE at 100M | MID at 50M | MID at 100M |
+|---|---:|---:|---:|---:|
+| Activation FVU ↓ | 0.4834 | 0.4368 | 0.6298 | 0.5836 |
+| Internal FVU ↓ | 0.4042 | 0.3432 | 0.5928 | 0.5293 |
+| Median effective dictionary size ↑ | 3,133.6 | 4,952.8 | 5,232.1 | 5,701.0 |
+| Maximum top-10% firing share ↓ | 56.33% | 36.88% | 32.46% | 29.32% |
+| Maximum top-1% firing share ↓ | 14.29% | 7.27% | 7.91% | 5.80% |
+| Full-dictionary Delta relative squared error ↓ | 85.163 | 90.026 | 24.478 | 26.755 |
+| Delta-only relative squared error ↓ | 0.851 | 0.937 | 1.517 | 1.215 |
+| Delta-only cosine ↑ | 0.394 | 0.305 | 0.631 | 0.669 |
+
+The held-out reconstruction and dictionary-health gate passed in both banks. The gate does not include parameter-Delta error or native-logit agreement. Delta error uses summed squared error divided by summed squared native change on common reference inputs. The zero-change predictor is 1 by definition. Full-dictionary reconstruction error rose in both banks. The Shared partition alone had error 89.743 PRE and 22.868 MID at 100M. The Delta-only reconstruction improved at MID and worsened at PRE. PRE Delta-only remained below the zero-change baseline. Rank-32 SVD achieved relative squared error 0.00154 PRE and 0.00131 MID on the same reference inputs, consistent with the low-rank source updates and without testing component interpretability.
+
+With fixed-support projection replacement, next-token argmax agreement among 8,166 scored rows per owner was 41.72% for the reference and 36.93% for the target at 100M. Corresponding 50M agreement was 41.77% and 37.25%. Mean KL improved from 4.285 to 4.198 nats for the reference and from 5.141 to 5.135 nats for the target. Lower activation and internal FVU support testing a narrow circuit hypothesis. Behavioral interpretation still needs direct native-model interventions, matched random-component controls, and independent validation of the behavioral contrast. This job measured reconstruction and dictionary health. It did not test circuits.
