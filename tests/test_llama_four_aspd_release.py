@@ -323,6 +323,10 @@ def _verify_full_run(tmp, rank):
     assert all(torch.equal(value, owner.bus.state_dict()[key]) for key, value in frozen.items())
     owner.enable_sparse()
     b, scheduler = optimizer_and_scheduler(owner, "B")
+    assert all(
+        parameter.grad is None and not parameter.requires_grad
+        for parameter in owner.bus.parameters()
+    )
     cal = owner.calibrate((owner.capture(train_pool),), (capture,))
     checkpoint = Recovery(tmp, identity, stage="B")
     b_path, _ = checkpoint.save(

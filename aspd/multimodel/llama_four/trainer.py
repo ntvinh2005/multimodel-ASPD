@@ -221,13 +221,17 @@ class Owner(nn.Module):
             yield from bus.phi_in.parameters()
             yield from bus.phi_out.parameters()
 
+    def freeze_bus(self):
+        self.bus.zero_grad(set_to_none=True)
+        self.bus.requires_grad_(False).eval()
+
     def optimizer(self, stage):
         if stage == "A":
             return torch.optim.Adam(
                 self.bus.parameters(), lr=self.spec.encoder_lr, betas=(0.9, 0.99), foreach=False
             )
         self.enable_sparse()
-        self.bus.requires_grad_(False).eval()
+        self.freeze_bus()
         return torch.optim.Adam(
             [
                 {"params": self.readout.parameters(), "lr": self.spec.encoder_lr},

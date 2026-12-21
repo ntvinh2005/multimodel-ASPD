@@ -252,7 +252,7 @@ def run(config, args):
         owner = Owner(config, layouts[ORDER[rank]], native, reference, device, enable_sparse=False)
         if args.command == "evaluate":
             owner.enable_sparse()
-            owner.bus.requires_grad_(False).eval()
+            owner.freeze_bus()
             state = stage_b.load_for_evaluation(b_path, owner)
             validate_restored_state(state, "B", config, run_id)
             corpus.capacity("validation", config.validation_pools * config.pool)
@@ -302,7 +302,7 @@ def run(config, args):
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
                 owner.enable_sparse()
-                owner.bus.requires_grad_(False).eval()
+                owner.freeze_bus()
                 contract = {
                     "run": identity,
                     "stage_a_manifest_sha256": digest(a_path / "manifest.json"),
