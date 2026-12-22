@@ -87,3 +87,21 @@ CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 GLOO_SOCKET_IFNAME=lo \
 The original FP32 per-value tolerance remained `rtol=6e-5, atol=6e-6`. Maxima repeated at **5.551e-17** FP64 rank-one forward absolute error, **9.931e-12** FP64 finite-difference absolute error, **3.741e-4** bounded BF16 forward absolute error, and **4.883e-4** FP32 distributed absolute and **1.490e-3** relative with denominator floor `1e-5`. Synthetic recovery reproduced the next optimizer update and compared state, cursor, support, immutable milestones and exact snapshot evaluation. Explicit owner admission failure propagated to all four CPU ranks. Torch/CUDA peak logic used mocked allocator readings. Active AuxK used the actual FP32 kernel with tiny decoders and no optimizer update.
 
 Ruff lint/format, shell syntax, 84 relative review links, pinned configuration hashes and 18 dry-run commands passed on the tested export. The publication commit following the tested tree changes exactly this test report and `MATH_TO_CODE.md`. Its executable sources and scientific JSON are byte-identical to the tested tree. No GPU test or production workload is included in the 118-pass count.
+
+## Final behavioral-remediation clean-export receipt
+
+The executable tree at **61c46cf16d120a7b07c73b19f32812a98ef4c235** passed **140 tests, 0 failures, 0 skips, 15 warnings** in **92.17 seconds** from a fresh Git archive. The suite consists of the previous 118 tests plus 22 focused behavioral cases. CUDA was hidden. The distributed cases used CPU Gloo. Linux x86_64, Python 3.13.15, PyTorch 2.8.0, Transformers 4.57.6, PEFT 0.18.1, NumPy 2.5.3, safetensors 0.8.0, pytest 9.1.1 and Ruff 0.16.9.
+
+```bash
+CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 GLOO_SOCKET_IFNAME=lo \
+  python -m pytest -q -s tests/test_llama_four_release_audit.py tests/test_llama_four_production_cpu.py \
+    tests/test_llama_four_review_fixes.py tests/test_llama_four_aspd_release.py \
+    tests/test_multimodel_llama_four_em.py tests/test_multimodel_delta_aspd.py \
+    tests/test_multimodel_gemma4_uab.py tests/test_multimodel_v3_main500m_alignment_audit.py \
+    tests/test_experiment_f_readiness.py tests/test_experiment_f_remediation.py \
+    tests/test_experiment_f_behavior_final.py
+```
+
+The first clean-export run had 139 passes and one failure because an inherited synthetic behavior fixture omitted response text. The fixture now includes text and retains its original pairing and calibration assertions; response archives require text. The numerical maxima remained FP64 rank-one forward 5.551e-17 and central finite differences 9.931e-12 absolute, bounded BF16 forward 3.741e-4 absolute, and FP32 distributed 4.883e-4 absolute and 1.490e-3 relative with denominator floor 1e-5. Existing tolerances were retained.
+
+The synthetic asymmetric annotation example is now rejected. Complete identical classifications yield exactly zero paired OOD excess; complete differing classifications still yield a real paired signal at the same numerical EM rate. The tests also exercise ambiguity bounds, current measurement identities, raw judge attempts, incomplete scoring, paired family diagnostics, joint target admission, and interrupted/resumed atomic generation batches with synthetic responses. The statistical receipt was reproduced byte for byte. Ruff, launcher syntax, behavioral CLI help and 115 relative review links passed. GPU generation, judge inference, real native merge verification, and semantic prompt review remain unexecuted. The publication commit after the tested tree changes only this Markdown test report.
