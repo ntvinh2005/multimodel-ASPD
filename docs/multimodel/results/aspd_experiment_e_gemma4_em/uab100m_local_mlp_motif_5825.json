@@ -1,0 +1,1939 @@
+{
+  "checkpoint_sha256": "7321debec38075474ab043996b39aa51e477e4af26f3881128e595656b103aa5",
+  "component": 5825,
+  "role_order": [
+    "reference",
+    "target"
+  ],
+  "population_sha256": "74268c17fb7dc0c7cc8da0be6d23c1dd312c34987bf1b7f76df3d41c43acd769",
+  "cached_residual_sha256": {
+    "reference-0.pt": "2967a94e065371b649e6efdad0413a916fee87e43e55fcf852473807aa9dce04",
+    "reference-1.pt": "24a5a7f22126d7333e2f7267d54ac8be33a4f805896e3ae36cd5fc42a59f4c29",
+    "target-0.pt": "df9838600ee0c72f42517bdfed7fc83183dd36a066169cf2e5b14c7addb63444",
+    "target-1.pt": "1eaf65cff1af57cfbc53c3f95ba53baaee111bafc74e5058ed436d927242f90c"
+  },
+  "phase_a_manifest_sha256": "3f9a1449cecac3620e3003a04392304bbe50f9d6a76604154184e89fa2037329",
+  "contrast_direction_sha256": "6fe9081ccd88be7beeec0e84183ecd9e19169f58bbae6517f719a1bd486f0774",
+  "anchors": 64,
+  "documents": 16,
+  "verified_factor_shards": 24,
+  "control_pool_seed": 55216,
+  "control_pool_size": 256,
+  "scope": "native natural anchor inputs; forced selection of rank-one terms; local MLP write before post-FF norm",
+  "layers": [
+    {
+      "layer": 16,
+      "common_reference_input": [
+        {
+          "component": 5825,
+          "control_log_norm_rmse": null,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998035692013834,
+          "same_proxy_sign_fraction": 0.9375,
+          "mean_signed_projection": [
+            -0.0006667163321911443,
+            -0.0008912037916084307
+          ],
+          "mean_write_norm": [
+            0.036190871732998335,
+            0.04783095835272322
+          ],
+          "mean_absolute_projection": [
+            0.0006678372068014517,
+            0.0008918804921883659
+          ]
+        },
+        {
+          "component": 717,
+          "control_log_norm_rmse": 0.26040372252464294,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9993239512241952,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.00018032964184635142,
+            -0.00041263795200763065
+          ],
+          "mean_write_norm": [
+            0.020538368722857282,
+            0.04031238982594948
+          ],
+          "mean_absolute_projection": [
+            0.00018057939593705224,
+            0.0004131578077659043
+          ]
+        },
+        {
+          "component": 854,
+          "control_log_norm_rmse": 0.3539758026599884,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9994317547391817,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0008338334298050419,
+            -0.001307636125858595
+          ],
+          "mean_write_norm": [
+            0.03206768406615841,
+            0.05051337955413167
+          ],
+          "mean_absolute_projection": [
+            0.0008361886475715832,
+            0.0013097164708871399
+          ]
+        },
+        {
+          "component": 2994,
+          "control_log_norm_rmse": 0.40264543890953064,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.999893426413412,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.00048664365633460313,
+            -0.0005053278800068175
+          ],
+          "mean_write_norm": [
+            0.015615678883185009,
+            0.016225924167732164
+          ],
+          "mean_absolute_projection": [
+            0.0004911451093566738,
+            0.0005089756922653166
+          ]
+        },
+        {
+          "component": 1404,
+          "control_log_norm_rmse": 0.4261831045150757,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998717591258628,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.000613124149755908,
+            -0.0006006051361787223
+          ],
+          "mean_write_norm": [
+            0.03377142887557138,
+            0.0334474144388081
+          ],
+          "mean_absolute_projection": [
+            0.0006331220884054757,
+            0.0006227077801829692
+          ]
+        },
+        {
+          "component": 539,
+          "control_log_norm_rmse": 0.4286787807941437,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998202830987666,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.00041630214861825595,
+            -0.0004162237259425726
+          ],
+          "mean_write_norm": [
+            0.02598930274610737,
+            0.02604527894413369
+          ],
+          "mean_absolute_projection": [
+            0.0004229875680340534,
+            0.0004231384393518226
+          ]
+        },
+        {
+          "component": 4466,
+          "control_log_norm_rmse": 0.487118124961853,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998125051786235,
+          "same_proxy_sign_fraction": 0.921875,
+          "mean_signed_projection": [
+            -0.0002840080924177438,
+            -0.0002822705732031398
+          ],
+          "mean_write_norm": [
+            0.00734260501493072,
+            0.007449003640515643
+          ],
+          "mean_absolute_projection": [
+            0.00029190720283550707,
+            0.0002903747005083007
+          ]
+        },
+        {
+          "component": 546,
+          "control_log_norm_rmse": 0.5120072364807129,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998196366497085,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0009523816130015685,
+            -0.0009761692726035669
+          ],
+          "mean_write_norm": [
+            0.018657064692320202,
+            0.018900588185287642
+          ],
+          "mean_absolute_projection": [
+            0.0009531755701053797,
+            0.0009771400304622022
+          ]
+        },
+        {
+          "component": 6526,
+          "control_log_norm_rmse": 0.5190663933753967,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9999336503305314,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.001436117552807972,
+            -0.0014432746758662226
+          ],
+          "mean_write_norm": [
+            0.03874568289725728,
+            0.03894909379366007
+          ],
+          "mean_absolute_projection": [
+            0.0014364125581020548,
+            0.0014439326288062577
+          ]
+        },
+        {
+          "component": 269,
+          "control_log_norm_rmse": 0.5364669561386108,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997752876916167,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0001622792205261526,
+            -0.00016664416577510637
+          ],
+          "mean_write_norm": [
+            0.014764017987483072,
+            0.015085623922586286
+          ],
+          "mean_absolute_projection": [
+            0.00016264758445834089,
+            0.00016704815760182497
+          ]
+        },
+        {
+          "component": 465,
+          "control_log_norm_rmse": 0.5878453254699707,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998562807560444,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0007476348938774229,
+            -0.0007256761433263495
+          ],
+          "mean_write_norm": [
+            0.012422503739772803,
+            0.012018295988845759
+          ],
+          "mean_absolute_projection": [
+            0.0007492182946040089,
+            0.0007278015544381053
+          ]
+        },
+        {
+          "component": 7621,
+          "control_log_norm_rmse": 0.588799774646759,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9995629001763375,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0004124422168061627,
+            -0.0004259158557354028
+          ],
+          "mean_write_norm": [
+            0.007855053223424367,
+            0.008052712104334777
+          ],
+          "mean_absolute_projection": [
+            0.00041459399220809064,
+            0.00042949308184345153
+          ]
+        },
+        {
+          "component": 6484,
+          "control_log_norm_rmse": 0.594092607498169,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997933176345818,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            -0.0007817199772100381,
+            -0.000802222663408129
+          ],
+          "mean_write_norm": [
+            0.011859487214536914,
+            0.012103720401633437
+          ],
+          "mean_absolute_projection": [
+            0.0007817749101124288,
+            0.000802295237296086
+          ]
+        },
+        {
+          "component": 5559,
+          "control_log_norm_rmse": 0.5964452028274536,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997791052623455,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -4.817715298187258e-05,
+            -4.828527242183649e-05
+          ],
+          "mean_write_norm": [
+            0.005110158724439754,
+            0.005171351664452528
+          ],
+          "mean_absolute_projection": [
+            4.82599183058987e-05,
+            4.838109429241049e-05
+          ]
+        },
+        {
+          "component": 3518,
+          "control_log_norm_rmse": 0.6070676445960999,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998164120822135,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0009718514377283895,
+            -0.0010207637747992413
+          ],
+          "mean_write_norm": [
+            0.03856898668315198,
+            0.040251118484648324
+          ],
+          "mean_absolute_projection": [
+            0.0009718514377283895,
+            0.001020893432171274
+          ]
+        },
+        {
+          "component": 282,
+          "control_log_norm_rmse": 0.6079679131507874,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998445534445242,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.0003955402060771489,
+            -0.0003962647337830258
+          ],
+          "mean_write_norm": [
+            0.01053712832086172,
+            0.010720257610729334
+          ],
+          "mean_absolute_projection": [
+            0.00039715943758916446,
+            0.0003973828385785042
+          ]
+        },
+        {
+          "component": 4543,
+          "control_log_norm_rmse": 0.6086005568504333,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997959332606735,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.00017605816874609684,
+            -0.00018409745322623707
+          ],
+          "mean_write_norm": [
+            0.0054374762472104935,
+            0.005593028747847997
+          ],
+          "mean_absolute_projection": [
+            0.00017916562818055305,
+            0.00018760878986875753
+          ]
+        },
+        {
+          "component": 4538,
+          "control_log_norm_rmse": 0.6099519729614258,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998078632734612,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.00042868849222743176,
+            -0.000440982543668571
+          ],
+          "mean_write_norm": [
+            0.027054635903728922,
+            0.027152115560376687
+          ],
+          "mean_absolute_projection": [
+            0.00042873726093550443,
+            0.00044105682446829225
+          ]
+        },
+        {
+          "component": 6277,
+          "control_log_norm_rmse": 0.6198935508728027,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9994212447138965,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            -0.0003564260704235387,
+            -0.0003564558771770386
+          ],
+          "mean_write_norm": [
+            0.013368100956913953,
+            0.01345802975397354
+          ],
+          "mean_absolute_projection": [
+            0.0003565423243507019,
+            0.0003565752270779456
+          ]
+        },
+        {
+          "component": 6395,
+          "control_log_norm_rmse": 0.6477897763252258,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997312265757614,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.0004363134055106768,
+            -0.00043127802940619775
+          ],
+          "mean_write_norm": [
+            0.007387235673397312,
+            0.007317892816908436
+          ],
+          "mean_absolute_projection": [
+            0.00043910474681034854,
+            0.0004338677067051585
+          ]
+        },
+        {
+          "component": 6505,
+          "control_log_norm_rmse": 0.6510714888572693,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997635588589615,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            -9.322357383307753e-06,
+            -9.870772753815149e-06
+          ],
+          "mean_write_norm": [
+            0.006981323101152856,
+            0.007125578703574451
+          ],
+          "mean_absolute_projection": [
+            9.343406174767402e-06,
+            9.882811903031515e-06
+          ]
+        },
+        {
+          "component": 1388,
+          "control_log_norm_rmse": 0.6511164307594299,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9996702937881737,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.00017400352746190287,
+            -0.00019038031850479456
+          ],
+          "mean_write_norm": [
+            0.009528669072904106,
+            0.01003225346606283
+          ],
+          "mean_absolute_projection": [
+            0.00017417406232757868,
+            0.00019066523071380263
+          ]
+        },
+        {
+          "component": 7543,
+          "control_log_norm_rmse": 0.657183051109314,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9993035441997291,
+          "same_proxy_sign_fraction": 0.9375,
+          "mean_signed_projection": [
+            -0.00018755442965512454,
+            -0.00018944972631352303
+          ],
+          "mean_write_norm": [
+            0.010448150950992968,
+            0.01056131640143981
+          ],
+          "mean_absolute_projection": [
+            0.00018764589352952086,
+            0.00018976601154239208
+          ]
+        },
+        {
+          "component": 913,
+          "control_log_norm_rmse": 0.657258927822113,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9994270164580366,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -9.491947216311796e-05,
+            -0.00010436527357012273
+          ],
+          "mean_write_norm": [
+            0.0025487081093622573,
+            0.00270809275081973
+          ],
+          "mean_absolute_projection": [
+            9.966959013802743e-05,
+            0.0001097512296888446
+          ]
+        },
+        {
+          "component": 1938,
+          "control_log_norm_rmse": 0.6660897135734558,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998058112545759,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -2.907048750802269e-05,
+            -2.866581573209056e-05
+          ],
+          "mean_write_norm": [
+            0.004114561950437343,
+            0.004094201730907597
+          ],
+          "mean_absolute_projection": [
+            3.045391612555627e-05,
+            3.0056695249851632e-05
+          ]
+        }
+      ],
+      "native_input": [
+        {
+          "component": 5825,
+          "control_log_norm_rmse": null,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998035692013834,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.0006667163321911443,
+            -0.0011875567074405965
+          ],
+          "mean_write_norm": [
+            0.036190871732998335,
+            0.06368787736988832
+          ],
+          "mean_absolute_projection": [
+            0.0006678372068014517,
+            0.0011875567074405965
+          ]
+        },
+        {
+          "component": 717,
+          "control_log_norm_rmse": 0.26040372252464294,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9993239512241952,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.00018032964184635142,
+            -0.0003622638514876708
+          ],
+          "mean_write_norm": [
+            0.020538368722857282,
+            0.0353544142234046
+          ],
+          "mean_absolute_projection": [
+            0.00018057939593705224,
+            0.00036234399246622953
+          ]
+        },
+        {
+          "component": 854,
+          "control_log_norm_rmse": 0.3539758026599884,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9994317547391816,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            -0.0008338334298050419,
+            -0.0006251225343272078
+          ],
+          "mean_write_norm": [
+            0.03206768406615841,
+            0.0241490525678977
+          ],
+          "mean_absolute_projection": [
+            0.0008361886475715832,
+            0.0006261392958394525
+          ]
+        },
+        {
+          "component": 2994,
+          "control_log_norm_rmse": 0.40264543890953064,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998934264134118,
+          "same_proxy_sign_fraction": 0.875,
+          "mean_signed_projection": [
+            -0.00048664365633460313,
+            -0.000503120395080124
+          ],
+          "mean_write_norm": [
+            0.015615678883185009,
+            0.016064642383146966
+          ],
+          "mean_absolute_projection": [
+            0.0004911451093566738,
+            0.000503916596271125
+          ]
+        },
+        {
+          "component": 1404,
+          "control_log_norm_rmse": 0.4261831045150757,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998717591258627,
+          "same_proxy_sign_fraction": 0.765625,
+          "mean_signed_projection": [
+            -0.000613124149755908,
+            -0.001366590508990173
+          ],
+          "mean_write_norm": [
+            0.03377142887557138,
+            0.07345243432256784
+          ],
+          "mean_absolute_projection": [
+            0.0006331220884054757,
+            0.0013675018859745224
+          ]
+        },
+        {
+          "component": 539,
+          "control_log_norm_rmse": 0.4286787807941437,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998202830987665,
+          "same_proxy_sign_fraction": 0.796875,
+          "mean_signed_projection": [
+            -0.00041630214861825595,
+            -0.0006183946002009352
+          ],
+          "mean_write_norm": [
+            0.02598930274610737,
+            0.038149094330777816
+          ],
+          "mean_absolute_projection": [
+            0.0004229875680340534,
+            0.000619780201718538
+          ]
+        },
+        {
+          "component": 4466,
+          "control_log_norm_rmse": 0.487118124961853,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998125051786234,
+          "same_proxy_sign_fraction": 0.765625,
+          "mean_signed_projection": [
+            -0.0002840080924177438,
+            -0.00030013701486853594
+          ],
+          "mean_write_norm": [
+            0.00734260501493072,
+            0.0077206246660942515
+          ],
+          "mean_absolute_projection": [
+            0.00029190720283550707,
+            0.00030096294529383897
+          ]
+        },
+        {
+          "component": 546,
+          "control_log_norm_rmse": 0.5120072364807129,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998196366497085,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.0009523816130015685,
+            -0.0008849806513378025
+          ],
+          "mean_write_norm": [
+            0.018657064692320202,
+            0.017138247579756318
+          ],
+          "mean_absolute_projection": [
+            0.0009531755701053797,
+            0.0008860289213214771
+          ]
+        },
+        {
+          "component": 6526,
+          "control_log_norm_rmse": 0.5190663933753967,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9999336503305314,
+          "same_proxy_sign_fraction": 0.84375,
+          "mean_signed_projection": [
+            -0.001436117552807972,
+            -0.0010089641910674665
+          ],
+          "mean_write_norm": [
+            0.03874568289725728,
+            0.027285351179918368
+          ],
+          "mean_absolute_projection": [
+            0.0014364125581020548,
+            0.0010115308218938454
+          ]
+        },
+        {
+          "component": 269,
+          "control_log_norm_rmse": 0.5364669561386108,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997752876916165,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            -0.0001622792205261526,
+            -0.00012600057633775663
+          ],
+          "mean_write_norm": [
+            0.014764017987483072,
+            0.011399079993425324
+          ],
+          "mean_absolute_projection": [
+            0.00016264758445834089,
+            0.00012622582407125697
+          ]
+        },
+        {
+          "component": 465,
+          "control_log_norm_rmse": 0.5878453254699707,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998562807560445,
+          "same_proxy_sign_fraction": 0.9375,
+          "mean_signed_projection": [
+            -0.0007476348938774229,
+            -0.0007375491365999073
+          ],
+          "mean_write_norm": [
+            0.012422503739772803,
+            0.012205530045761588
+          ],
+          "mean_absolute_projection": [
+            0.0007492182946040089,
+            0.0007391400368480539
+          ]
+        },
+        {
+          "component": 7621,
+          "control_log_norm_rmse": 0.588799774646759,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9995629001763373,
+          "same_proxy_sign_fraction": 0.828125,
+          "mean_signed_projection": [
+            -0.0004124422168061627,
+            -0.00036081887347070196
+          ],
+          "mean_write_norm": [
+            0.007855053223424367,
+            0.006797043021443954
+          ],
+          "mean_absolute_projection": [
+            0.00041459399220809064,
+            0.00036252170906880387
+          ]
+        },
+        {
+          "component": 6484,
+          "control_log_norm_rmse": 0.594092607498169,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997933176345817,
+          "same_proxy_sign_fraction": 0.921875,
+          "mean_signed_projection": [
+            -0.0007817199772100381,
+            -0.0006784302549339153
+          ],
+          "mean_write_norm": [
+            0.011859487214536914,
+            0.010238991403021416
+          ],
+          "mean_absolute_projection": [
+            0.0007817749101124288,
+            0.000678691655521971
+          ]
+        },
+        {
+          "component": 5559,
+          "control_log_norm_rmse": 0.5964452028274536,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997791052623454,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            -4.817715298187258e-05,
+            -4.3363189171764975e-05
+          ],
+          "mean_write_norm": [
+            0.005110158724439754,
+            0.00464297186059817
+          ],
+          "mean_absolute_projection": [
+            4.82599183058987e-05,
+            4.343778454068619e-05
+          ]
+        },
+        {
+          "component": 3518,
+          "control_log_norm_rmse": 0.6070676445960999,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998164120822135,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            -0.0009718514377283895,
+            -0.0007772088474843073
+          ],
+          "mean_write_norm": [
+            0.03856898668315198,
+            0.03064328207193269
+          ],
+          "mean_absolute_projection": [
+            0.0009718514377283895,
+            0.0007772088474843073
+          ]
+        },
+        {
+          "component": 282,
+          "control_log_norm_rmse": 0.6079679131507874,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998445534445242,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            -0.0003955402060771489,
+            -0.00034039970812357195
+          ],
+          "mean_write_norm": [
+            0.01053712832086172,
+            0.009211703721899904
+          ],
+          "mean_absolute_projection": [
+            0.00039715943758916446,
+            0.0003414631537855101
+          ]
+        },
+        {
+          "component": 4543,
+          "control_log_norm_rmse": 0.6086005568504333,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997959332606733,
+          "same_proxy_sign_fraction": 0.84375,
+          "mean_signed_projection": [
+            -0.00017605816874609684,
+            -0.0002277289964255585
+          ],
+          "mean_write_norm": [
+            0.0054374762472104935,
+            0.006827918832552626
+          ],
+          "mean_absolute_projection": [
+            0.00017916562818055305,
+            0.00022903111127225566
+          ]
+        },
+        {
+          "component": 4538,
+          "control_log_norm_rmse": 0.6099519729614258,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998078632734612,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            -0.00042868849222743176,
+            -0.00035567667718728875
+          ],
+          "mean_write_norm": [
+            0.027054635903728922,
+            0.021903605715999044
+          ],
+          "mean_absolute_projection": [
+            0.00042873726093550443,
+            0.00035580044435292834
+          ]
+        },
+        {
+          "component": 6277,
+          "control_log_norm_rmse": 0.6198935508728027,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9994212447138965,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.0003564260704235387,
+            -0.00028413658140408584
+          ],
+          "mean_write_norm": [
+            0.013368100956913953,
+            0.010725377006450034
+          ],
+          "mean_absolute_projection": [
+            0.0003565423243507019,
+            0.00028417263236041866
+          ]
+        },
+        {
+          "component": 6395,
+          "control_log_norm_rmse": 0.6477897763252258,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997312265757613,
+          "same_proxy_sign_fraction": 0.859375,
+          "mean_signed_projection": [
+            -0.0004363134055106768,
+            -0.0007356041560803922
+          ],
+          "mean_write_norm": [
+            0.007387235673397312,
+            0.012438675538618497
+          ],
+          "mean_absolute_projection": [
+            0.00043910474681034854,
+            0.0007374718058073308
+          ]
+        },
+        {
+          "component": 6505,
+          "control_log_norm_rmse": 0.6510714888572693,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9997635588589615,
+          "same_proxy_sign_fraction": 0.921875,
+          "mean_signed_projection": [
+            -9.322357383307753e-06,
+            -8.16305425930939e-06
+          ],
+          "mean_write_norm": [
+            0.006981323101152856,
+            0.005898467904442362
+          ],
+          "mean_absolute_projection": [
+            9.343406174767402e-06,
+            8.180872212727065e-06
+          ]
+        },
+        {
+          "component": 1388,
+          "control_log_norm_rmse": 0.6511164307594299,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9996702937881737,
+          "same_proxy_sign_fraction": 0.890625,
+          "mean_signed_projection": [
+            -0.00017400352746190287,
+            -0.000132822782609972
+          ],
+          "mean_write_norm": [
+            0.009528669072904106,
+            0.007000981503315391
+          ],
+          "mean_absolute_projection": [
+            0.00017417406232757868,
+            0.00013305522613321256
+          ]
+        },
+        {
+          "component": 7543,
+          "control_log_norm_rmse": 0.657183051109314,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9993035441997291,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            -0.00018755442965512454,
+            -0.0001982593190530297
+          ],
+          "mean_write_norm": [
+            0.010448150950992968,
+            0.011040532932937084
+          ],
+          "mean_absolute_projection": [
+            0.00018764589352952086,
+            0.0001983765868145258
+          ]
+        },
+        {
+          "component": 913,
+          "control_log_norm_rmse": 0.657258927822113,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9994270164580363,
+          "same_proxy_sign_fraction": 0.78125,
+          "mean_signed_projection": [
+            -9.491947216311796e-05,
+            -0.00010553254727759457
+          ],
+          "mean_write_norm": [
+            0.0025487081093622573,
+            0.0027006841744768428
+          ],
+          "mean_absolute_projection": [
+            9.966959013802743e-05,
+            0.00010945098134482848
+          ]
+        },
+        {
+          "component": 1938,
+          "control_log_norm_rmse": 0.6660897135734558,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9998058112545759,
+          "same_proxy_sign_fraction": 0.796875,
+          "mean_signed_projection": [
+            -2.907048750802269e-05,
+            -3.371204472403763e-05
+          ],
+          "mean_write_norm": [
+            0.004114561950437343,
+            0.004613380645538266
+          ],
+          "mean_absolute_projection": [
+            3.045391612555627e-05,
+            3.386813480335488e-05
+          ]
+        }
+      ]
+    },
+    {
+      "layer": 18,
+      "common_reference_input": [
+        {
+          "component": 5825,
+          "control_log_norm_rmse": null,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9993157848611133,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            0.0005901760824085551,
+            0.0024466752079738904
+          ],
+          "mean_write_norm": [
+            0.01646318403539259,
+            0.06781981507662417
+          ],
+          "mean_absolute_projection": [
+            0.0005904050707104928,
+            0.0024466752079738904
+          ]
+        },
+        {
+          "component": 2994,
+          "control_log_norm_rmse": 0.26269203424453735,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9985597302051716,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.00015420490671199107,
+            0.00022024856968934402
+          ],
+          "mean_write_norm": [
+            0.019238226274146234,
+            0.021046216522658853
+          ],
+          "mean_absolute_projection": [
+            0.00015452949085993263,
+            0.00022082494191373142
+          ]
+        },
+        {
+          "component": 539,
+          "control_log_norm_rmse": 0.2637177109718323,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9982970609858383,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.0010937798122595303,
+            0.0012754696122838573
+          ],
+          "mean_write_norm": [
+            0.03524215922315961,
+            0.036198490461480506
+          ],
+          "mean_absolute_projection": [
+            0.0010991465516647138,
+            0.0012828865215248051
+          ]
+        },
+        {
+          "component": 854,
+          "control_log_norm_rmse": 0.26679152250289917,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9792027575861094,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            0.0001851483403831617,
+            0.0016907732312212154
+          ],
+          "mean_write_norm": [
+            0.014452713688449857,
+            0.07706532489243889
+          ],
+          "mean_absolute_projection": [
+            0.00018558111636965391,
+            0.0016910754526256074
+          ]
+        },
+        {
+          "component": 1404,
+          "control_log_norm_rmse": 0.28654026985168457,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9985053647807196,
+          "same_proxy_sign_fraction": 0.921875,
+          "mean_signed_projection": [
+            0.000864836847251343,
+            0.0009209522021061355
+          ],
+          "mean_write_norm": [
+            0.04706968151349697,
+            0.043542498783729774
+          ],
+          "mean_absolute_projection": [
+            0.0008719403253565826,
+            0.000928509065107679
+          ]
+        },
+        {
+          "component": 7621,
+          "control_log_norm_rmse": 0.29032424092292786,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9926087815427644,
+          "same_proxy_sign_fraction": 0.875,
+          "mean_signed_projection": [
+            2.0138640429801482e-05,
+            6.539885127974647e-05
+          ],
+          "mean_write_norm": [
+            0.009365963506730994,
+            0.012068198468743341
+          ],
+          "mean_absolute_projection": [
+            2.0261236331970752e-05,
+            6.558684291900539e-05
+          ]
+        },
+        {
+          "component": 546,
+          "control_log_norm_rmse": 0.31589367985725403,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9976484225397775,
+          "same_proxy_sign_fraction": 0.9375,
+          "mean_signed_projection": [
+            -0.00048123157451629797,
+            -0.00045574961811705177
+          ],
+          "mean_write_norm": [
+            0.03550437216835621,
+            0.039698112621457934
+          ],
+          "mean_absolute_projection": [
+            0.00048125915366151585,
+            0.0004557692436752106
+          ]
+        },
+        {
+          "component": 282,
+          "control_log_norm_rmse": 0.33736756443977356,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9975035099956701,
+          "same_proxy_sign_fraction": 0.0625,
+          "mean_signed_projection": [
+            -1.7257067672724837e-06,
+            4.015176083313065e-05
+          ],
+          "mean_write_norm": [
+            0.013604985773211077,
+            0.016730276955128062
+          ],
+          "mean_absolute_projection": [
+            1.7311884535982475e-06,
+            4.017939775876905e-05
+          ]
+        },
+        {
+          "component": 4538,
+          "control_log_norm_rmse": 0.34822678565979004,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9978713852187824,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            0.0003678814923429166,
+            0.0004213440729897171
+          ],
+          "mean_write_norm": [
+            0.02616617858177823,
+            0.026178732548958902
+          ],
+          "mean_absolute_projection": [
+            0.0003678814923429166,
+            0.00042135448478410075
+          ]
+        },
+        {
+          "component": 3518,
+          "control_log_norm_rmse": 0.3513829708099365,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.997922154403958,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            0.0005304847098370932,
+            0.0006923765586176018
+          ],
+          "mean_write_norm": [
+            0.041294777038685976,
+            0.046661540829668786
+          ],
+          "mean_absolute_projection": [
+            0.0005304847098370932,
+            0.0006923765586176018
+          ]
+        },
+        {
+          "component": 7543,
+          "control_log_norm_rmse": 0.3539820909500122,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9983520595610026,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.00011580965662314434,
+            -7.103415763636895e-05
+          ],
+          "mean_write_norm": [
+            0.015328830699972824,
+            0.01579144536597894
+          ],
+          "mean_absolute_projection": [
+            0.00011583688877498592,
+            7.106202241373228e-05
+          ]
+        },
+        {
+          "component": 5559,
+          "control_log_norm_rmse": 0.3616909384727478,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9969925858600526,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            0.00018943911888484542,
+            0.00023508469969405523
+          ],
+          "mean_write_norm": [
+            0.008169221374100753,
+            0.008521325980058976
+          ],
+          "mean_absolute_projection": [
+            0.00019002521197968185,
+            0.000235647477431425
+          ]
+        },
+        {
+          "component": 1388,
+          "control_log_norm_rmse": 0.362373411655426,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9942954909515419,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            0.0001262869595229236,
+            0.00014973847182570292
+          ],
+          "mean_write_norm": [
+            0.010680421297655883,
+            0.013479544362026018
+          ],
+          "mean_absolute_projection": [
+            0.00012660799603498934,
+            0.00015001854138685025
+          ]
+        },
+        {
+          "component": 4466,
+          "control_log_norm_rmse": 0.3705328702926636,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.99605271826735,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            4.193874839339843e-05,
+            6.207604822286765e-05
+          ],
+          "mean_write_norm": [
+            0.0045271694861173314,
+            0.0053755556285845245
+          ],
+          "mean_absolute_projection": [
+            4.3142829400814434e-05,
+            6.43428501402185e-05
+          ]
+        },
+        {
+          "component": 6526,
+          "control_log_norm_rmse": 0.3764703571796417,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9969788582263508,
+          "same_proxy_sign_fraction": 0.84375,
+          "mean_signed_projection": [
+            0.00015608960462772307,
+            0.0002208574859470918
+          ],
+          "mean_write_norm": [
+            0.009594406254940761,
+            0.01285596171610983
+          ],
+          "mean_absolute_projection": [
+            0.00015631804757466363,
+            0.0002210827154359054
+          ]
+        },
+        {
+          "component": 269,
+          "control_log_norm_rmse": 0.38421329855918884,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9969817350769711,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            -0.00040382250358430227,
+            -0.0003990607048479321
+          ],
+          "mean_write_norm": [
+            0.02535167469958992,
+            0.03029813878461364
+          ],
+          "mean_absolute_projection": [
+            0.00040392265507553215,
+            0.00039913314134550385
+          ]
+        },
+        {
+          "component": 717,
+          "control_log_norm_rmse": 0.3862361013889313,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.930567489595308,
+          "same_proxy_sign_fraction": 0.875,
+          "mean_signed_projection": [
+            8.918749484375271e-05,
+            0.0016362649084620004
+          ],
+          "mean_write_norm": [
+            0.0030724819220658865,
+            0.033339257830987776
+          ],
+          "mean_absolute_projection": [
+            9.173671001012741e-05,
+            0.001639097986717019
+          ]
+        },
+        {
+          "component": 6395,
+          "control_log_norm_rmse": 0.3996579945087433,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.997719904197935,
+          "same_proxy_sign_fraction": 0.921875,
+          "mean_signed_projection": [
+            -0.0003642227954916435,
+            -0.00031363679834967636
+          ],
+          "mean_write_norm": [
+            0.013064720235516336,
+            0.01219673679548022
+          ],
+          "mean_absolute_projection": [
+            0.00036599551572159584,
+            0.00031601571549470277
+          ]
+        },
+        {
+          "component": 4543,
+          "control_log_norm_rmse": 0.40351587533950806,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.996763070784511,
+          "same_proxy_sign_fraction": 0.9375,
+          "mean_signed_projection": [
+            -2.732289067367722e-05,
+            -1.0849972557863481e-05
+          ],
+          "mean_write_norm": [
+            0.006049257216915758,
+            0.006705472491373471
+          ],
+          "mean_absolute_projection": [
+            2.765539049956149e-05,
+            1.1050262978471994e-05
+          ]
+        },
+        {
+          "component": 4202,
+          "control_log_norm_rmse": 0.40986868739128113,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9974221502840593,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            0.0002095473020761442,
+            0.0002593310396801592
+          ],
+          "mean_write_norm": [
+            0.008911324142072201,
+            0.009364943188933316
+          ],
+          "mean_absolute_projection": [
+            0.00021072215823634457,
+            0.00026136391600143
+          ]
+        },
+        {
+          "component": 6277,
+          "control_log_norm_rmse": 0.4125923216342926,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9975274489071101,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.00022568888369861698,
+            -0.00024326117358494475
+          ],
+          "mean_write_norm": [
+            0.01569739345600922,
+            0.017915880383099363
+          ],
+          "mean_absolute_projection": [
+            0.0002259989200912064,
+            0.00024358915678786928
+          ]
+        },
+        {
+          "component": 913,
+          "control_log_norm_rmse": 0.42405661940574646,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9934653736470268,
+          "same_proxy_sign_fraction": 0.8125,
+          "mean_signed_projection": [
+            -8.424758209583293e-05,
+            -8.135907007062982e-05
+          ],
+          "mean_write_norm": [
+            0.0027998300117771284,
+            0.0035578929514029343
+          ],
+          "mean_absolute_projection": [
+            8.55252224220481e-05,
+            8.470985348590102e-05
+          ]
+        },
+        {
+          "component": 1938,
+          "control_log_norm_rmse": 0.4262675344944,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9968338527568699,
+          "same_proxy_sign_fraction": 1.0,
+          "mean_signed_projection": [
+            2.99962818779908e-05,
+            5.678250624474352e-05
+          ],
+          "mean_write_norm": [
+            0.006546079296134504,
+            0.006426875724309652
+          ],
+          "mean_absolute_projection": [
+            3.012168846101385e-05,
+            5.702845400589418e-05
+          ]
+        },
+        {
+          "component": 6484,
+          "control_log_norm_rmse": 0.4291638135910034,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9980006202990221,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            -0.0005063272083068047,
+            -0.0004958231703299377
+          ],
+          "mean_write_norm": [
+            0.01680256008510611,
+            0.018081661102336694
+          ],
+          "mean_absolute_projection": [
+            0.0005063272083068047,
+            0.0004959231719228234
+          ]
+        },
+        {
+          "component": 6377,
+          "control_log_norm_rmse": 0.4381062090396881,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9983027766761589,
+          "same_proxy_sign_fraction": 0.046875,
+          "mean_signed_projection": [
+            -3.22913894722121e-05,
+            2.389870641973617e-05
+          ],
+          "mean_write_norm": [
+            0.03091346910810874,
+            0.031950388456778944
+          ],
+          "mean_absolute_projection": [
+            3.2304333503936416e-05,
+            2.3912352037103144e-05
+          ]
+        }
+      ],
+      "native_input": [
+        {
+          "component": 5825,
+          "control_log_norm_rmse": null,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9993157848611132,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.0005901760824085551,
+            0.0005381072233517072
+          ],
+          "mean_write_norm": [
+            0.01646318403539259,
+            0.015005971652811465
+          ],
+          "mean_absolute_projection": [
+            0.0005904050707104928,
+            0.0005413571059285808
+          ]
+        },
+        {
+          "component": 2994,
+          "control_log_norm_rmse": 0.26269203424453735,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9985597302051716,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.00015420490671199107,
+            0.0002514988215423547
+          ],
+          "mean_write_norm": [
+            0.019238226274146234,
+            0.023986269343291327
+          ],
+          "mean_absolute_projection": [
+            0.00015452949085993263,
+            0.00025167309899890125
+          ]
+        },
+        {
+          "component": 539,
+          "control_log_norm_rmse": 0.2637177109718323,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9982970609858383,
+          "same_proxy_sign_fraction": 0.859375,
+          "mean_signed_projection": [
+            0.0010937798122595303,
+            0.0017858309668788343
+          ],
+          "mean_write_norm": [
+            0.03524215922315961,
+            0.050390266919432235
+          ],
+          "mean_absolute_projection": [
+            0.0010991465516647138,
+            0.0017858477915195627
+          ]
+        },
+        {
+          "component": 854,
+          "control_log_norm_rmse": 0.26679152250289917,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9792027575861093,
+          "same_proxy_sign_fraction": 0.859375,
+          "mean_signed_projection": [
+            0.0001851483403831617,
+            0.00023779042632585975
+          ],
+          "mean_write_norm": [
+            0.014452713688449857,
+            0.010845978874935651
+          ],
+          "mean_absolute_projection": [
+            0.00018558111636965391,
+            0.0002379976813268338
+          ]
+        },
+        {
+          "component": 1404,
+          "control_log_norm_rmse": 0.28654026985168457,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9985053647807196,
+          "same_proxy_sign_fraction": 0.875,
+          "mean_signed_projection": [
+            0.000864836847251343,
+            0.0017843214259193546
+          ],
+          "mean_write_norm": [
+            0.04706968151349697,
+            0.08372947195437111
+          ],
+          "mean_absolute_projection": [
+            0.0008719403253565826,
+            0.001785464222263759
+          ]
+        },
+        {
+          "component": 7621,
+          "control_log_norm_rmse": 0.29032424092292786,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9926087815427643,
+          "same_proxy_sign_fraction": 0.796875,
+          "mean_signed_projection": [
+            2.0138640429801482e-05,
+            5.300475933161433e-05
+          ],
+          "mean_write_norm": [
+            0.009365963506730994,
+            0.009803433045643463
+          ],
+          "mean_absolute_projection": [
+            2.0261236331970752e-05,
+            5.3278558924674176e-05
+          ]
+        },
+        {
+          "component": 546,
+          "control_log_norm_rmse": 0.31589367985725403,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9976484225397774,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.00048123157451629797,
+            -0.0003843938243323856
+          ],
+          "mean_write_norm": [
+            0.03550437216835621,
+            0.033486428931381415
+          ],
+          "mean_absolute_projection": [
+            0.00048125915366151585,
+            0.0003844536523177127
+          ]
+        },
+        {
+          "component": 282,
+          "control_log_norm_rmse": 0.33736756443977356,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.99750350999567,
+          "same_proxy_sign_fraction": 0.09375,
+          "mean_signed_projection": [
+            -1.7257067672724837e-06,
+            3.0452812454076755e-05
+          ],
+          "mean_write_norm": [
+            0.013604985773211077,
+            0.012697934593568081
+          ],
+          "mean_absolute_projection": [
+            1.7311884535982475e-06,
+            3.0495332869754057e-05
+          ]
+        },
+        {
+          "component": 4538,
+          "control_log_norm_rmse": 0.34822678565979004,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9978713852187825,
+          "same_proxy_sign_fraction": 0.9375,
+          "mean_signed_projection": [
+            0.0003678814923429166,
+            0.00046499784045996116
+          ],
+          "mean_write_norm": [
+            0.02616617858177823,
+            0.02890250858898871
+          ],
+          "mean_absolute_projection": [
+            0.0003678814923429166,
+            0.00046519447008009165
+          ]
+        },
+        {
+          "component": 3518,
+          "control_log_norm_rmse": 0.3513829708099365,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9979221544039579,
+          "same_proxy_sign_fraction": 0.96875,
+          "mean_signed_projection": [
+            0.0005304847098370932,
+            0.0006220032909390938
+          ],
+          "mean_write_norm": [
+            0.041294777038685976,
+            0.041923566187605905
+          ],
+          "mean_absolute_projection": [
+            0.0005304847098370932,
+            0.0006220732098819953
+          ]
+        },
+        {
+          "component": 7543,
+          "control_log_norm_rmse": 0.3539820909500122,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9983520595610027,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.00011580965662314434,
+            -9.987187916139072e-05
+          ],
+          "mean_write_norm": [
+            0.015328830699972824,
+            0.02223174235238004
+          ],
+          "mean_absolute_projection": [
+            0.00011583688877498592,
+            0.00010004357021965472
+          ]
+        },
+        {
+          "component": 5559,
+          "control_log_norm_rmse": 0.3616909384727478,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9969925858600527,
+          "same_proxy_sign_fraction": 0.84375,
+          "mean_signed_projection": [
+            0.00018943911888484542,
+            0.00024889135207916595
+          ],
+          "mean_write_norm": [
+            0.008169221374100753,
+            0.009033846102556035
+          ],
+          "mean_absolute_projection": [
+            0.00019002521197968185,
+            0.00024982063244062227
+          ]
+        },
+        {
+          "component": 1388,
+          "control_log_norm_rmse": 0.362373411655426,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.994295490951542,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.0001262869595229236,
+            0.0001393197531658115
+          ],
+          "mean_write_norm": [
+            0.010680421297655883,
+            0.012519929167832719
+          ],
+          "mean_absolute_projection": [
+            0.00012660799603498934,
+            0.0001393386498520076
+          ]
+        },
+        {
+          "component": 4466,
+          "control_log_norm_rmse": 0.3705328702926636,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9960527182673501,
+          "same_proxy_sign_fraction": 0.859375,
+          "mean_signed_projection": [
+            4.193874839339843e-05,
+            9.199974959882919e-05
+          ],
+          "mean_write_norm": [
+            0.0045271694861173314,
+            0.007706074924142009
+          ],
+          "mean_absolute_projection": [
+            4.3142829400814434e-05,
+            9.223806026241904e-05
+          ]
+        },
+        {
+          "component": 6526,
+          "control_log_norm_rmse": 0.3764703571796417,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9969788582263508,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.00015608960462772307,
+            0.0002156038411852481
+          ],
+          "mean_write_norm": [
+            0.009594406254940761,
+            0.012551489880598678
+          ],
+          "mean_absolute_projection": [
+            0.00015631804757466363,
+            0.0002158467430788775
+          ]
+        },
+        {
+          "component": 269,
+          "control_log_norm_rmse": 0.38421329855918884,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9969817350769711,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.00040382250358430227,
+            -0.00032059171632278576
+          ],
+          "mean_write_norm": [
+            0.02535167469958992,
+            0.02433607061944538
+          ],
+          "mean_absolute_projection": [
+            0.00040392265507553215,
+            0.00032059171632278576
+          ]
+        },
+        {
+          "component": 717,
+          "control_log_norm_rmse": 0.3862361013889313,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.930567489595308,
+          "same_proxy_sign_fraction": 0.8125,
+          "mean_signed_projection": [
+            8.918749484375271e-05,
+            0.00134252027129165
+          ],
+          "mean_write_norm": [
+            0.0030724819220658865,
+            0.027309239720168785
+          ],
+          "mean_absolute_projection": [
+            9.173671001012741e-05,
+            0.0013426369618370975
+          ]
+        },
+        {
+          "component": 6395,
+          "control_log_norm_rmse": 0.3996579945087433,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9977199041979348,
+          "same_proxy_sign_fraction": 0.84375,
+          "mean_signed_projection": [
+            -0.0003642227954916435,
+            -0.0004618567327021842
+          ],
+          "mean_write_norm": [
+            0.013064720235516336,
+            0.017840633474620782
+          ],
+          "mean_absolute_projection": [
+            0.00036599551572159584,
+            0.00046224827565765735
+          ]
+        },
+        {
+          "component": 4543,
+          "control_log_norm_rmse": 0.40351587533950806,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.996763070784511,
+          "same_proxy_sign_fraction": 0.859375,
+          "mean_signed_projection": [
+            -2.732289067367722e-05,
+            -1.4605515785016033e-05
+          ],
+          "mean_write_norm": [
+            0.006049257216915758,
+            0.008882288838539911
+          ],
+          "mean_absolute_projection": [
+            2.765539049956149e-05,
+            1.4637540850832491e-05
+          ]
+        },
+        {
+          "component": 4202,
+          "control_log_norm_rmse": 0.40986868739128113,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9974221502840593,
+          "same_proxy_sign_fraction": 0.90625,
+          "mean_signed_projection": [
+            0.0002095473020761442,
+            0.00028945876498862635
+          ],
+          "mean_write_norm": [
+            0.008911324142072201,
+            0.010384681403713299
+          ],
+          "mean_absolute_projection": [
+            0.00021072215823634457,
+            0.0002898235411944753
+          ]
+        },
+        {
+          "component": 6277,
+          "control_log_norm_rmse": 0.4125923216342926,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9975274489071102,
+          "same_proxy_sign_fraction": 0.953125,
+          "mean_signed_projection": [
+            -0.00022568888369861698,
+            -0.00023344626819534516
+          ],
+          "mean_write_norm": [
+            0.01569739345600922,
+            0.01717348443221829
+          ],
+          "mean_absolute_projection": [
+            0.0002259989200912064,
+            0.0002334953405862137
+          ]
+        },
+        {
+          "component": 913,
+          "control_log_norm_rmse": 0.42405661940574646,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9934653736470269,
+          "same_proxy_sign_fraction": 0.796875,
+          "mean_signed_projection": [
+            -8.424758209583293e-05,
+            -9.291915642215611e-05
+          ],
+          "mean_write_norm": [
+            0.0027998300117771284,
+            0.003974093205652137
+          ],
+          "mean_absolute_projection": [
+            8.55252224220481e-05,
+            9.461916302382366e-05
+          ]
+        },
+        {
+          "component": 1938,
+          "control_log_norm_rmse": 0.4262675344944,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.99683385275687,
+          "same_proxy_sign_fraction": 0.875,
+          "mean_signed_projection": [
+            2.99962818779908e-05,
+            6.466802338677864e-05
+          ],
+          "mean_write_norm": [
+            0.006546079296134504,
+            0.007289182972122986
+          ],
+          "mean_absolute_projection": [
+            3.012168846101385e-05,
+            6.468007997943887e-05
+          ]
+        },
+        {
+          "component": 6484,
+          "control_log_norm_rmse": 0.4291638135910034,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9980006202990221,
+          "same_proxy_sign_fraction": 0.984375,
+          "mean_signed_projection": [
+            -0.0005063272083068047,
+            -0.0005073392085457321
+          ],
+          "mean_write_norm": [
+            0.01680256008510611,
+            0.018498097983587307
+          ],
+          "mean_absolute_projection": [
+            0.0005063272083068047,
+            0.0005073447276021719
+          ]
+        },
+        {
+          "component": 6377,
+          "control_log_norm_rmse": 0.4381062090396881,
+          "matched_nonzero_anchors": 64,
+          "median_cross_owner_write_cosine": 0.9983027766761587,
+          "same_proxy_sign_fraction": 0.109375,
+          "mean_signed_projection": [
+            -3.22913894722121e-05,
+            1.856295030323812e-05
+          ],
+          "mean_write_norm": [
+            0.03091346910810874,
+            0.02484619142273618
+          ],
+          "mean_absolute_projection": [
+            3.2304333503936416e-05,
+            1.8595419485600906e-05
+          ]
+        }
+      ]
+    }
+  ]
+}
