@@ -25,3 +25,60 @@ The inspected pinned cache holds 1.076 GB, including about 0.353 GB per adapter 
 The Llama historical and follow-up behavior directories together consume about 1.17 MB. The two Gemma behavioral directories inspected here consume approximately 1.87 MB combined. Those are poor reclamation targets. Prefer an independently reviewed storage allocation or inventory of redundant heavyweight temporary artifacts. Preserve the protected Gemma UAB checkpoint, existing research and recovery artifacts, and exact baseline and source provenance. No existing artifact was changed.
 
 The shared cache has a metadata directory for the proposed local judge, with **zero resolved shard files** at its pinned revision. Any other cache must be verified separately. For later cleanup review only, three Gemma UAB motif OnDemand stage/verified/final directories each occupy about 0.134 GB. If separate checks establish the stage and verified builds are redundant and unreferenced, retaining the final build would save at most **0.268 GB**. Keep circuit evidence (about 0.402 GB) and held-out repair evidence (about 0.402 GB). No candidate was validated for deletion.
+
+## Sequential storage plan
+
+The December 22 root measurement was 405.929 GB. Replacing 46 byte-identical
+shards with links within their already retired checkpoints reclaimed 2.181 GB
+and left approximately **596.252 GB** below the 1 TB experiment ceiling.
+Recheck both the project roots and the group quota before any launch.
+
+| Phase | Additional peak with reserve (GB) | Retained heavyweight output at phase end (GB) |
+|---|---:|---:|
+| Reduced continuous and restart qualification | 266.086 | 172.389 |
+| Full-capacity qualification after closing reduced qualification | 619.590 | 406.987 |
+| Main with 25M and 100M analysis snapshots after closing both qualifications | 720.533 | Depends on active recovery and retained snapshots |
+
+Run the qualifications in sequence. Complete the checks and seal the relevant
+evidence before reviewing the temporary checkpoint payloads for retirement.
+Keeping both qualification payloads through main adds approximately **579.376 GB**
+to main's peak. A sealed qualification bundle keeps the exact native receipt,
+trajectory identities, four-owner logs, calibration, attempt records and
+checkpoint manifests and checksums. It cannot restore training tensors.
+Keep one fully verified recovery for every run still intended to resume.
+
+Use the existing pinned base snapshot across the owners. The reduced and full
+qualification commands can also read the same manifest-bound aligned corpus if
+it satisfies both capacity checks. Existing calibration and validation split
+requirements still apply. Passing the same file path avoids duplicate corpus
+materialization without changing the anchor schedule.
+
+Run the CPU-only sealing command after the qualification trajectories reach
+their required terminal states. For full qualification, use its qualification
+configuration and a single `--run` argument.
+
+```bash
+python -m scripts.seal_experiment_f_qualification \
+    --config configs/llama_four_aspd/reduced_gpu_smoke.json \
+    --main-config configs/llama_four_aspd/experiment_f/main100m_exploratory.json \
+    --native "$REDUCED/native.json" \
+    --corpus-manifest "$ALIGNED_CORPUS_MANIFEST" \
+    --run "$REDUCED/continuous" --run "$REDUCED/restart" \
+    --output "$EVIDENCE_DIR/reduced"
+```
+
+The command checks both the producer's evidence and the production consumer's
+15% GPU headroom condition, writes a checksummed evidence bundle, and leaves
+the original trajectories intact. Its `qualification.json` is the admission
+receipt. Preserve the bundle and the reviewed qualification and corpus inputs
+before retiring any eligible temporary payloads.
+
+One Stage B recovery contains approximately 195.424 GB of FP32 Adam moments
+and 100.943 GB of model state. The rolling writer holds the prior verified
+recovery during the next write. Retaining the 25M model-only snapshot adds
+100.943 GB to that overlap. Even keeping only the final analysis snapshot would
+leave a 23.338 GB shortfall before the production corpus under the current
+ceiling. The full main schedule needs approximately 1.124 TB in total before
+the corpus, or 1.146 TB including the provisional 21.6 GB corpus staging
+allowance. The estimate excludes other new data, so verify actual storage and
+obtain a matching project limit before using any higher allocation.
