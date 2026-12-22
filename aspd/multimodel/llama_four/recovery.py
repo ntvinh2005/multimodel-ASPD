@@ -15,10 +15,11 @@ from .storage import ProjectStorage
 
 
 class Recovery:
-    def __init__(self, root, identity, *, stage, snapshot=False, storage=None):
+    def __init__(self, root, identity, *, stage, snapshot=False, storage=None, model_order=ORDER):
         self.root = Path(root) / ("snapshots" if snapshot else f"stage-{stage.lower()}")
         self.identity = identity
         self.storage = storage
+        self.model_order = model_order
         self.manager = ModelOwnedCheckpoint(
             self.root, keep_complete=1, verified_rolling=True, model_only=snapshot
         )
@@ -59,8 +60,10 @@ class Recovery:
     def inspect(self, path, *, expected_receipt=None):
         """Verify every payload from one CPU process without loading checkpoint tensors."""
         path = Path(path)
-        manifest = self.manager._validate(path, expected_world_size=len(ORDER), **self.identity)
-        names = {f"rank-{rank:05d}" for rank in range(len(ORDER))}
+        manifest = self.manager._validate(
+            path, expected_world_size=len(self.model_order), **self.identity
+        )
+        names = {f"rank-{rank:05d}" for rank in range(len(self.model_order))}
         for field in (
             "rank_sidecar_sha256",
             "rank_dcp_metadata_sha256",
@@ -68,11 +71,11 @@ class Recovery:
         ):
             if set(manifest[field]) != names:
                 raise ValueError(f"Incomplete checkpoint manifest field: {field}")
-        sidecars = [self.verify_rank(path, manifest, rank) for rank in range(len(ORDER))]
+        sidecars = [self.verify_rank(path, manifest, rank) for rank in range(len(self.model_order))]
         receipt = self.receipt(path)
         if expected_receipt is not None and any(receipt[k] != expected_receipt[k] for k in receipt):
             raise ValueError("Checkpoint does not match the execution receipt")
-        for model, sidecar in zip(ORDER, sidecars, strict=True):
+        for model, sidecar in zip(self.model_order, sidecars, strict=True):
             if sidecar["model_key"] != model:
                 raise ValueError("Wrong model owner in checkpoint")
         return receipt, sidecars

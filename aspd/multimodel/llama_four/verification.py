@@ -8,7 +8,6 @@ from pathlib import Path
 import torch
 
 from aspd.multimodel.v3.hooks import logical_weight_bias
-from aspd.multimodel.v3.llama_four import ORDER
 from aspd.multimodel.v3.registry import resolve_submodule
 
 from .native import PROJECTIONS, load_native, tokenizers, verify_adapter, verify_snapshot
@@ -202,7 +201,7 @@ def native_verify(settings, sources, layouts, paths, device, *, weight_digests=N
     tokens = tokenizers(paths)
     reports = {}
     common_inputs = None
-    for name in ORDER:
+    for name in settings.model_order:
         tokenizer = tokens[name]
         prompts = [
             tokenizer.apply_chat_template(

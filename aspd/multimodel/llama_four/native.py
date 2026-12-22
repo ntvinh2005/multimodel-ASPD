@@ -9,9 +9,9 @@ from safetensors import safe_open
 from transformers import AutoTokenizer, LlamaConfig, LlamaForCausalLM
 
 from aspd.multimodel.v3.hooks import logical_weight_bias
-from aspd.multimodel.v3.llama_four import ORDER, load_merged_owner, registry
+from aspd.multimodel.v3.llama_four import load_merged_owner, registry
 
-from .settings import digest
+from .settings import FOUR_OWNER_ORDER, digest
 
 PROJECTIONS = {
     "q_proj": (4096, 4096),
@@ -25,8 +25,11 @@ PROJECTIONS = {
 
 
 def source_layouts(settings):
-    sources = json.loads(Path(settings.source_manifest).read_text())["models"]
-    layouts = registry(sources, settings.layers)
+    manifest = json.loads(Path(settings.source_manifest).read_text())["models"]
+    if set(manifest) != set(FOUR_OWNER_ORDER):
+        raise ValueError("The pinned source manifest must contain the exact Llama inventory")
+    sources = {key: manifest[key] for key in settings.model_order}
+    layouts = registry(sources, settings.layers, model_order=settings.model_order)
     if settings.synthetic:
         layouts = {
             key: replace(
@@ -49,8 +52,7 @@ def snapshot_paths(sources, root, cache, *, download=False):
     from huggingface_hub import snapshot_download
 
     paths = {}
-    for key in ORDER:
-        source = sources[key]
+    for key, source in sources.items():
         expected = set(source["metadata_sha256"]) | set(source["shards"])
         paths[key] = (
             Path(root) / key
@@ -191,7 +193,7 @@ def load_native(settings, layout, paths, device, *, before_merge=None, keep_refe
                 )
             ).to(device)
         ref = {}
-        rank = ORDER.index(layout.key)
+        rank = settings.model_order.index(layout.key)
         if rank:
             with torch.no_grad():
                 for target in layout.targets():

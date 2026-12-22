@@ -5,8 +5,6 @@ import math
 import re
 from pathlib import Path
 
-from aspd.multimodel.v3.llama_four import ORDER
-
 from .metrics import aggregate
 from .native import source_layouts
 from .recovery import Recovery
@@ -25,9 +23,10 @@ def matrix_ids(config):
 def verify_native_receipt(report, config):
     """Require exact PEFT arithmetic; quantization and logits are descriptive."""
     expected = matrix_ids(config)
-    if set(report) != set(ORDER):
-        raise ValueError("Native verification must contain exactly four owners")
-    for name in ORDER:
+    order = config.model_order
+    if set(report) != set(order):
+        raise ValueError("Native verification must contain exactly the registered owners")
+    for name in order:
         owner = report[name]
         if owner.get("eos_token_ids") != [128001, 128008, 128009]:
             raise ValueError(f"Unexpected native EOS receipt for {name}")
@@ -53,8 +52,8 @@ def verify_native_receipt(report, config):
         ):
             raise ValueError(f"No finite merged versus unmerged logit diagnostics for {name}")
     return {
-        "targets": len(ORDER) - 1,
-        "matrices_checked": len(expected) * (len(ORDER) - 1),
+        "targets": len(order) - 1,
+        "matrices_checked": len(expected) * (len(order) - 1),
         "arithmetic_mismatches": 0,
         "policy": "exact_expected_peft_weight_arithmetic",
     }
@@ -83,6 +82,7 @@ def validate_trajectory(report, config):
     ):
         raise ValueError("Preflight trajectory has invalid lineage or incomplete events")
     expected_updates, expected_validation = expected_trajectory(config)
+    order = config.model_order
     anchors_seen = set()
     heldout = None
     expected_matrices = matrix_ids(config)
@@ -96,13 +96,13 @@ def validate_trajectory(report, config):
         for row in rows:
             owners, pools = row["models"], row["ordered_pool_sha256"]
             if (
-                set(owners) != set(ORDER)
+                set(owners) != set(order)
                 or len(pools) != pool_count
                 or not row["ordered_anchors_verified"]
                 or not all(map(is_digest, pools))
                 or len(set(pools)) != len(pools)
             ):
-                raise ValueError(f"Invalid four-owner pool receipt for {split}")
+                raise ValueError(f"Invalid owner pool receipt for {split}")
             if split == "training":
                 if row["exposures"] != row["update"] * config.batch or anchors_seen.intersection(
                     pools
@@ -125,7 +125,7 @@ def validate_trajectory(report, config):
                 for values in support.values()
             ):
                 raise ValueError("Missing measured PRE/MID support fingerprints")
-            for name in ORDER[1:]:
+            for name in order[1:]:
                 matrices = owners[name].get("delta_by_matrix", {})
                 if set(matrices) != expected_matrices or any(
                     not all(
@@ -139,7 +139,7 @@ def validate_trajectory(report, config):
                     )
     total = (config.warmup_updates + config.sparse_updates) * config.batch
     saved = report.get("latest_checkpoint_by_owner", {})
-    if set(saved) != set(ORDER) or any(
+    if set(saved) != set(order) or any(
         row is None
         or row["stage"] != "B"
         or row["update"] != expected_updates[-1][1]
@@ -171,7 +171,9 @@ def compare_runs(config, paths):
         checkpoint = Path(terminal["path"]).resolve(strict=True)
         if checkpoint.parent != root / "stage-b":
             raise ValueError("Terminal checkpoint does not belong to this run")
-        Recovery(root, identity, stage="B").inspect(checkpoint, expected_receipt=terminal)
+        Recovery(root, identity, stage="B", model_order=config.model_order).inspect(
+            checkpoint, expected_receipt=terminal
+        )
         terminals.append(terminal["manifest_sha256"])
         signatures.append(
             fingerprint(
@@ -183,7 +185,7 @@ def compare_runs(config, paths):
             )
         )
     if len(set(signatures)) != 1 or any(x != identities[0] for x in identities[1:]):
-        raise ValueError("Continuous and resumed four-owner execution differs")
+        raise ValueError("Continuous and resumed owner execution differs")
     return {
         "status": "PASS",
         **counts[0],

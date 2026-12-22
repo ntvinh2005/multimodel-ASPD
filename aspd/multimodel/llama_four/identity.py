@@ -13,7 +13,14 @@ def sha256_id(value):
 
 
 def execution_source():
-    prefixes = ("aspd", "scripts/llama_four_aspd", "pyproject.toml", "uv.lock")
+    prefixes = (
+        "aspd",
+        "scripts/llama_four_aspd",
+        "scripts/llama_pair_aspd",
+        "scripts/prepare_pair_wikitext.py",
+        "pyproject.toml",
+        "uv.lock",
+    )
     names = subprocess.check_output(["git", "ls-files", "-z", "--", *prefixes]).decode().split("\0")
     if (
         not names[0]
@@ -27,7 +34,10 @@ def execution_source():
 
 def model_identity(config):
     models = json.loads(Path(config.source_manifest).read_text())["models"]
-    return {key: {"repo": row["repo"], "revision": row["revision"]} for key, row in models.items()}
+    return {
+        key: {"repo": models[key]["repo"], "revision": models[key]["revision"]}
+        for key in config.model_order
+    }
 
 
 def effective_weights(model):

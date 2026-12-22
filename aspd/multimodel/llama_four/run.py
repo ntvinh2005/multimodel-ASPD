@@ -12,16 +12,24 @@ from uuid import uuid4
 import torch
 import torch.distributed as dist
 
-from aspd.multimodel.v3.llama_four import ORDER
-
 from .data import Corpus
-from .identity import effective_weights, execution_source
+from .identity import effective_weights, execution_source, model_identity, sha256_id
 from .journal import EventJournal, create_attempt, provenance, recover_tail
 from .native import load_native, snapshot_paths, source_layouts, verify_adapter, verify_snapshot
 from .recovery import Recovery
 from .resources import resource_estimate
 from .review import approved_weights, review_contract
-from .settings import CPU, FULL, MAIN_PROTOCOLS, REDUCED, atomic_json, digest, fingerprint
+from .settings import (
+    CPU,
+    FULL,
+    MAIN_PROTOCOLS,
+    PAIR,
+    PAIR_CPU,
+    REDUCED,
+    atomic_json,
+    digest,
+    fingerprint,
+)
 from .storage import ProjectStorage, startup_growth
 from .trainer import Owner
 
@@ -36,12 +44,13 @@ def device_for_run(config):
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.use_deterministic_algorithms(True)
     local_rank = int(os.environ["LOCAL_RANK"])
-    if not torch.cuda.is_available() or torch.cuda.device_count() != 4:
-        raise RuntimeError("Real-model training needs one host with four visible CUDA devices")
-    if config.protocol in (*MAIN_PROTOCOLS, FULL, REDUCED) and any(
-        "B200" not in torch.cuda.get_device_name(i) for i in range(4)
+    world = len(config.model_order)
+    if not torch.cuda.is_available() or torch.cuda.device_count() != world:
+        raise RuntimeError(f"Real-model training needs one host with {world} visible CUDA devices")
+    if config.protocol in (*MAIN_PROTOCOLS, FULL, REDUCED, PAIR) and any(
+        "B200" not in torch.cuda.get_device_name(i) for i in range(world)
     ):
-        raise RuntimeError("Experiment F requires four NVIDIA B200 GPUs on one host")
+        raise RuntimeError(f"This protocol requires {world} NVIDIA B200 GPUs on one host")
     torch.cuda.set_device(local_rank)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -151,7 +160,7 @@ def collective_guard(operation):
         result = operation()
     except Exception as exc:
         result, error = None, str(exc)
-    errors = [None] * len(ORDER)
+    errors = [None] * dist.get_world_size()
     dist.all_gather_object(errors, error)
     if any(errors):
         raise RuntimeError(f"Run admission failed: {errors}")
@@ -165,7 +174,7 @@ def admit(config, args, rank):
     paths = snapshot_paths(sources, args.model_root, args.hf_cache)
 
     def verify():
-        key = ORDER[rank]
+        key = config.model_order[rank]
         if rank == 0:
             verify_snapshot(sources["base"], paths["base"])
         else:
@@ -216,9 +225,10 @@ def read_run_manifest(root, identity, science, config, source_id, sources, code)
         "layers": config.layers,
         "model_manifest_sha256": source_id,
         "models": {
-            key: {field: sources[key][field] for field in ("repo", "revision")} for key in ORDER
+            key: {field: sources[key][field] for field in ("repo", "revision")}
+            for key in config.model_order
         },
-        "model_order": ORDER,
+        "model_order": config.model_order,
         "provenance": provenance(),
     }
     atomic_json(existing, manifest)
@@ -290,7 +300,7 @@ def calibration_identity(identity, path, config):
 
 
 def require_main_calibration(calibration, config):
-    if config.protocol in MAIN_PROTOCOLS:
+    if config.protocol in (*MAIN_PROTOCOLS, PAIR):
         coefficient = calibration.get("coefficient")
         if (
             type(coefficient) not in (int, float)
@@ -312,6 +322,25 @@ def verify_calibration(root, identity, path, config, expected=None):
         raise ValueError("Stale Delta calibration for the verified Stage A predecessor")
     require_main_calibration(content["calibration"], config)
     return content["calibration"]
+
+
+def pair_native_evidence(path, config, code, source_id):
+    from .preflight import verify_native_receipt
+
+    record = json.loads(Path(path).read_text())
+    expected = {
+        "execution_sha256": code,
+        "source_manifest_sha256": source_id,
+        "models": model_identity(config),
+        "selected_layers": list(config.layers),
+    }
+    if any(record.get(k) != value for k, value in expected.items()):
+        raise ValueError("The pair's native evidence belongs to different code, models or layers")
+    verify_native_receipt(record["matrices"], config)
+    weights = record["merged_weights_sha256"]
+    if set(weights) != set(config.model_order) or not all(map(sha256_id, weights.values())):
+        raise ValueError("Both effective BF16 weight digests are required")
+    return weights
 
 
 def complete_milestone(
@@ -393,7 +422,8 @@ def complete_milestone(
 
 def run(config, args):
     config.validate()
-    config.require(CPU, *MAIN_PROTOCOLS, FULL, REDUCED)
+    config.require(CPU, *MAIN_PROTOCOLS, FULL, REDUCED, PAIR, PAIR_CPU)
+    order = config.model_order
     if (
         config.protocol in MAIN_PROTOCOLS
         and args.command in ("train", "calibrate")
@@ -404,13 +434,17 @@ def run(config, args):
         )
     if not config.synthetic and args.command == "evaluate" and not args.checkpoint:
         raise ValueError("Experiment F evaluation requires an explicit checkpoint or snapshot")
+    if config.protocol == PAIR and not args.native_receipt:
+        raise ValueError("The exploratory pair requires a verified native-model receipt")
+    if config.protocol == PAIR and getattr(args, "behavior_contrasts", None):
+        raise ValueError("Two-owner behavioral fixed-support replay has not been qualified")
     root = Path(args.output).resolve()
     device, backend = device_for_run(config)
     dist.init_process_group(backend, timeout=timedelta(minutes=15))
     lock = None
     try:
-        if dist.get_world_size() != len(ORDER):
-            raise ValueError("Exactly four model owners required")
+        if dist.get_world_size() != len(order):
+            raise ValueError("Distributed world does not match the registered model owners")
         rank = dist.get_rank()
         lock = collective_guard(lambda: acquire_run_lock(root, rank))
         layouts, paths = admit(config, args, rank)
@@ -436,6 +470,13 @@ def run(config, args):
         source_id = digest(config.source_manifest)
         science = config.resolved()
         code = None if config.synthetic else collective_guard(execution_source)
+        expected_pair_weights = (
+            collective_guard(
+                lambda: pair_native_evidence(args.native_receipt, config, code, source_id)
+            )
+            if config.protocol == PAIR
+            else None
+        )
         identity = {
             "config_fingerprint": fingerprint({"settings": science, "model_manifest": source_id}),
             "config_file_sha256": digest(args.config),
@@ -455,8 +496,8 @@ def run(config, args):
         wall = Walltime(args, device)
         if not wall.permits(wall.reload):
             raise SystemExit(75)
-        stage_a = Recovery(root, identity, stage="A")
-        stage_b = Recovery(root, identity, stage="B")
+        stage_a = Recovery(root, identity, stage="A", model_order=order)
+        stage_b = Recovery(root, identity, stage="B", model_order=order)
         if args.command == "evaluate":
             explicit = Path(args.checkpoint) if args.checkpoint else None
             if explicit is not None:
@@ -470,7 +511,11 @@ def run(config, args):
         else:
             a_path = stage_a.latest()
             b_path = None if args.command == "calibrate" else stage_b.latest()
-        if config.protocol in MAIN_PROTOCOLS and args.command == "train" and not args.stage_a_only:
+        if (
+            config.protocol in (*MAIN_PROTOCOLS, PAIR)
+            and args.command == "train"
+            and not args.stage_a_only
+        ):
             if a_path is None or not (root / "calibration.json").is_file():
                 raise ValueError(
                     "Experiment F requires completed Stage A and separate reviewed Delta calibration"
@@ -506,12 +551,14 @@ def run(config, args):
             )
             estimate = resource_estimate(config)["bytes"]
             verified_snapshots = []
-            snapshot_recovery = Recovery(root, identity, stage="B", snapshot=True)
+            snapshot_recovery = Recovery(
+                root, identity, stage="B", snapshot=True, model_order=order
+            )
             for existing in snapshot_recovery.manager.complete_checkpoints():
                 # Rank zero checks the marker/manifest and sidecars. Allocated blocks are
                 # only subtracted for completed snapshots in this run's identity.
                 manifest = snapshot_recovery.manager._validate(
-                    existing, expected_world_size=len(ORDER), **identity
+                    existing, expected_world_size=len(order), **identity
                 )
                 if manifest["experiment_metadata"]["run_id"] != run_id:
                     raise ValueError("Snapshot belongs to a different run")
@@ -534,27 +581,31 @@ def run(config, args):
             stage_a.storage = stage_b.storage = storage
 
         journal, attempt_id = start_journal()
-        profile = device.type == "cuda" and config.protocol in (FULL, REDUCED)
+        profile = device.type == "cuda" and config.protocol in (FULL, REDUCED, PAIR)
         profiler = Profiler(device, profile, journal)
         if not wall.permits(wall.reload):
             raise SystemExit(75)
         with profiler.phase("native_model_loading"):
             native, reference = collective_guard(
-                lambda: load_native(config, layouts[ORDER[rank]], paths, device)
+                lambda: load_native(config, layouts[order[rank]], paths, device)
             )
         if not config.synthetic:
             weights = collective_guard(lambda: effective_weights(native))
-            owner_digests = [None] * len(ORDER)
+            owner_digests = [None] * len(order)
             dist.all_gather_object(owner_digests, weights)
             actual_source = {
                 "run_id": run_id,
-                "models": dict(zip(ORDER, owner_digests, strict=True)),
+                "models": dict(zip(order, owner_digests, strict=True)),
             }
             collective_guard(
                 lambda: (
                     bind_effective_source(root, actual_source, args.command) if rank == 0 else None
                 )
             )
+            if expected_pair_weights is not None:
+                collective_guard(
+                    lambda: verify_effective_weight(order[rank], weights, expected_pair_weights)
+                )
             if config.protocol in MAIN_PROTOCOLS:
                 decision_path = Path(args.review_contract) if args.review_contract else None
                 if args.command != "evaluate":
@@ -562,7 +613,7 @@ def run(config, args):
                         json.loads(decision_path.read_text()), decision_path.parent, config
                     )
                     collective_guard(
-                        lambda: verify_effective_weight(ORDER[rank], weights, expected_weights)
+                        lambda: verify_effective_weight(order[rank], weights, expected_weights)
                     )
                     dist.barrier()
             if profile:
@@ -577,7 +628,7 @@ def run(config, args):
                         "merged_weight_sha256": weights,
                     }
                 )
-        owner = Owner(config, layouts[ORDER[rank]], native, reference, device, enable_sparse=False)
+        owner = Owner(config, layouts[order[rank]], native, reference, device, enable_sparse=False)
         if args.command == "evaluate":
             if not wall.permits(wall.reload + wall.validation):
                 raise SystemExit(75)
@@ -626,7 +677,7 @@ def run(config, args):
                 state = stage_b.load(b_path, owner, optimizer, scheduler)
             validate_restored_state(state, stage, config, run_id)
             calibration = state["calibration"]
-            if config.protocol in MAIN_PROTOCOLS:
+            if config.protocol in (*MAIN_PROTOCOLS, PAIR):
                 verify_calibration(root, identity, a_path, config, calibration)
             if profile:
                 journal.emit({"event": "profiling_reload", "checkpoint": source})
@@ -659,7 +710,9 @@ def run(config, args):
         if stage == "B" and state["stage_update"] > sparse_stop:
             raise ValueError("Requested Stage B ceiling precedes the current verified checkpoint")
         interrupted = False
-        snapshots = Recovery(root, identity, stage="B", snapshot=True, storage=storage)
+        snapshots = Recovery(
+            root, identity, stage="B", snapshot=True, storage=storage, model_order=order
+        )
         while True:
             if stage == "B" and state["stage_update"] > 0:
                 step = state["stage_update"]
@@ -855,10 +908,12 @@ def run(config, args):
                     b_path = path
         if (
             profile
-            and config.protocol == FULL
             and not interrupted
             and stage == "B"
-            and state["stage_update"] == config.sparse_updates
+            and (
+                (config.protocol == FULL and state["stage_update"] == config.sparse_updates)
+                or (config.protocol == PAIR and sparse_stop == state["stage_update"] == 4)
+            )
         ):
             if not wall.permits(wall.validation):
                 raise SystemExit(75)

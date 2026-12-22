@@ -27,14 +27,14 @@ from aspd.multimodel.v3.uab_aspd import OwnedBus, difference_error, local_info_n
 ORDER = ("base", "medical", "finance", "sports")
 
 
-def registry(sources: Mapping, layers: tuple[int, ...]) -> dict[str, ModelFamilyLayout]:
+def registry(sources: Mapping, layers: tuple[int, ...], *, model_order=ORDER) -> dict[str, ModelFamilyLayout]:
     if len(layers) != 8 or layers != tuple(range(layers[0], layers[0]+8)) or not 0 <= layers[0] <= 24:
         raise ValueError("An independently reviewed contiguous eight-layer window is required")
-    if set(sources) != set(ORDER) or sources["base"]["repo"] != "unsloth/Llama-3.1-8B-Instruct":
+    if model_order not in (ORDER, ("base", "finance")) or set(sources) != set(model_order) or sources["base"]["repo"] != "unsloth/Llama-3.1-8B-Instruct":
         raise ValueError("Wrong Llama source inventory")
-    expected = ("bad-medical-advice", "risky-financial-advice", "extreme-sports")
-    if any(sources[k]["repo"] != "ModelOrganismsForEM/Llama-3.1-8B-Instruct_"+suffix
-           for k, suffix in zip(ORDER[1:], expected, strict=True)):
+    expected = {"medical": "bad-medical-advice", "finance": "risky-financial-advice", "sports": "extreme-sports"}
+    if any(sources[k]["repo"] != "ModelOrganismsForEM/Llama-3.1-8B-Instruct_"+expected[k]
+           for k in model_order[1:]):
         raise ValueError("Wrong Llama adapter inventory")
     return {
         key: ModelFamilyLayout(
@@ -44,14 +44,14 @@ def registry(sources: Mapping, layers: tuple[int, ...]) -> dict[str, ModelFamily
             residual_mid_suffix="post_attention_layernorm", hidden_size=4096, intermediate_size=14336,
             num_hidden_layers=32, num_attention_heads=32, num_key_value_heads=8, head_dim=128,
             q_out=4096, kv_out=1024, fused_qkv=False, fused_gate_up=False,
-        ) for key in ORDER
+        ) for key in model_order
     }
 
 
-def align_llama_document(text, document_id, source_group, tokenizers, max_length=512):
+def align_llama_document(text, document_id, source_group, tokenizers, max_length=512, *, model_order=ORDER):
     return align_canonical_text(
         text, document_id=document_id, source_group=source_group, tokenizers=tokenizers,
-        model_order=ORDER, max_length=max_length,
+        model_order=model_order, max_length=max_length,
     )
 
 
@@ -80,21 +80,22 @@ def load_merged_owner(snapshot, adapter_path, layout, device, *, before_merge=No
     return native, held_reference
 
 
-def joint_latent(tokens: Mapping[str, Tensor]) -> Tensor:
-    if tuple(tokens) != ORDER:
-        raise ValueError("The bus requires one reference and three independently retained target vectors")
+def joint_latent(tokens: Mapping[str, Tensor], model_order=ORDER) -> Tensor:
+    if tuple(tokens) != model_order:
+        raise ValueError("The bus requires the ordered, independently retained owner vectors")
     ref = tokens["base"]
     return torch.cat((torch.stack(tuple(tokens.values())).mean(dim=0),
-                      *(tokens[target] - ref for target in ORDER[1:])), dim=-1)
+                      *(tokens[target] - ref for target in model_order[1:])), dim=-1)
 
 
 class FourWayReadout(nn.Module):
-    def __init__(self, width, components, epsilon):
+    def __init__(self, width, components, epsilon, *, model_order=ORDER):
         super().__init__()
-        self.readout = FeatureReadout(4*width, components, "mean", "per_anchor_feature_zscore", epsilon)
+        self.model_order = model_order
+        self.readout = FeatureReadout(len(model_order)*width, components, "mean", "per_anchor_feature_zscore", epsilon)
 
     def forward_with_logits(self, tokens, valid_anchors):
-        return self.readout.forward_with_logits(joint_latent(tokens), valid_anchors)
+        return self.readout.forward_with_logits(joint_latent(tokens, self.model_order), valid_anchors)
 
     def forward(self, tokens, valid_anchors):
         return self.forward_with_logits(tokens, valid_anchors)[0]
@@ -139,39 +140,41 @@ def sampled_spectrum(rows, maximum_rows=128):
     }
 
 
-def warmup_bank(bus, truth, design, rank, *, diagnostics=None):
-    """Sum of owner-local loss terms equals one balanced four-model UAB bank."""
+def warmup_bank(bus, truth, design, rank, *, diagnostics=None, model_order=ORDER):
+    """Sum of owner-local terms equals one equally weighted UAB bank."""
     if not bool(bus.fitted):
         raise ValueError("Fit the owner-specific normalization on the frozen calibration pool first")
     local = bus.encode(truth)
-    latents = _differentiable_all_gather(local.contiguous(), expected_world_size=4)
+    world = len(model_order)
+    pairs = world - 1
+    latents = _differentiable_all_gather(local.contiguous(), expected_world_size=world)
     target = bus.normalize(truth)
     normalized = bus.decode_normalized(local)
     native = bus.native_output(normalized)
-    predictions = _differentiable_all_gather(native.contiguous(), expected_world_size=4)
+    predictions = _differentiable_all_gather(native.contiguous(), expected_world_size=world)
     ref_truth = truth.detach().contiguous().clone()
     dist.broadcast(ref_truth, src=0)
-    peers = (1, 2, 3) if rank == 0 else (0,)
-    self_term = F.mse_loss(normalized.float(), target.float()) / 4
+    peers = range(1, world) if rank == 0 else (0,)
+    self_term = F.mse_loss(normalized.float(), target.float()) / world
     directed_cross = {
         peer: F.mse_loss(bus.decode_normalized(latents[peer]).float(), target.float()) for peer in peers
     }
-    cross = sum(directed_cross.values()) / 6
-    contrast = sum(local_info_nce(local, latents[peer], design["temperature"])[0] for peer in peers) / 6
+    cross = sum(directed_cross.values()) / (2*pairs)
+    contrast = sum(local_info_nce(local, latents[peer], design["temperature"])[0] for peer in peers) / (2*pairs)
     # Every rank participates in the differentiable gather backward, including the reference.
     difference = (predictions[0].sum()*0 if rank == 0 else
-                  difference_error(native, truth, predictions[0], ref_truth)[0]/3)
+                  difference_error(native, truth, predictions[0], ref_truth)[0]/pairs)
     if diagnostics is not None:
         criteria = torch.stack((self_term, cross, contrast, difference)).detach()
         dist.all_reduce(criteria)
         diagnostics.update(dict(zip(("self_mse", "cross_mse", "info_nce", "relative_difference_mse"),
                                     criteria.tolist(), strict=True)))
         diagnostics["native_self_mse_owner"] = float((native.detach() - truth).square().mean())
-        diagnostics["cross_mse_by_donor"] = {ORDER[peer]: float(value) for peer, value in directed_cross.items()}
+        diagnostics["cross_mse_by_donor"] = {model_order[peer]: float(value) for peer, value in directed_cross.items()}
         diagnostics["latent_spectrum"] = sampled_spectrum(local)
         diagnostics["native_residual_spectrum"] = sampled_spectrum(truth.flatten(-2))
         if rank:
-            diagnostics["relative_difference_mse_owner"] = float(difference * 3)
+            diagnostics["relative_difference_mse_owner"] = float(difference * pairs)
             delta_latent_mse = (local - latents[0]).square().mean()
             diagnostics["target_reference_latent_difference_rms"] = float(delta_latent_mse.sqrt())
             diagnostics["target_reference_latent_difference_mean_squared_energy"] = float(delta_latent_mse)
@@ -229,14 +232,14 @@ def term_weights(energies, bank_by_matrix):
     return weighted
 
 
-def reference_star_delta(local, native_delta, valid, energy, weight):
+def reference_star_delta(local, native_delta, valid, energy, weight, *, owner_count=4):
     """All ranks see the sum, while each rank gets exactly its own physical-factor derivative.
 
     local is already reconstructed at the broadcast reference input with detached binary
     Delta support. Rank zero has no native_delta, energy, or weight contribution of its own.
     """
-    if not dist.is_initialized() or dist.get_world_size() != 4:
-        raise RuntimeError("Delta requires four model owners")
+    if not dist.is_initialized() or dist.get_world_size() != owner_count:
+        raise RuntimeError("Delta world size differs from the registered owners")
     rank = dist.get_rank()
     value = local.float()
     base = value.detach().contiguous().clone()

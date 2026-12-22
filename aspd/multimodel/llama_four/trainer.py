@@ -40,7 +40,7 @@ SITES = ("pre", "mid")
 
 
 def gather(value):
-    peers = [torch.empty_like(value) for _ in ORDER]
+    peers = [torch.empty_like(value) for _ in range(dist.get_world_size())]
     dist.all_gather(peers, value.contiguous())
     return peers
 
@@ -65,9 +65,9 @@ def bank_name(target):
     return "pre" if target.grounding_kind == "residual_pre" else "mid"
 
 
-def energy_weights(energies, banks):
-    if set(energies) != set(ORDER[1:]) or set(banks.values()) != set(SITES):
-        raise ValueError("Calibration requires three matched pairs and both banks")
+def energy_weights(energies, banks, *, model_order=ORDER):
+    if set(energies) != set(model_order[1:]) or set(banks.values()) != set(SITES):
+        raise ValueError("Calibration requires all registered target pairs and both banks")
     result = {}
     for model, values in energies.items():
         if set(values) != set(banks) or any(
@@ -76,7 +76,7 @@ def energy_weights(energies, banks):
             raise ValueError("Invalid calibrated native energy")
         counts = Counter(banks[key] for key, value in values.items() if value > DELTA_ENERGY_FLOOR)
         result[model] = {
-            key: 1 / (len(SITES) * (len(ORDER) - 1) * counts[banks[key]])
+            key: 1 / (len(SITES) * (len(model_order) - 1) * counts[banks[key]])
             if value > DELTA_ENERGY_FLOOR
             else 0.0
             for key, value in values.items()
@@ -115,10 +115,10 @@ def gradient_diagnostic(statistics, coefficient):
     }
 
 
-def joint_inverse(joint):
-    mean, *deltas = joint.chunk(len(ORDER), dim=-1)
-    ref = mean - sum(deltas) / len(ORDER)
-    return dict(zip(ORDER, (ref, *(ref + difference for difference in deltas)), strict=True))
+def joint_inverse(joint, model_order=ORDER):
+    mean, *deltas = joint.chunk(len(model_order), dim=-1)
+    ref = mean - sum(deltas) / len(model_order)
+    return dict(zip(model_order, (ref, *(ref + difference for difference in deltas)), strict=True))
 
 
 @torch.no_grad()
@@ -205,7 +205,8 @@ class Owner(nn.Module):
     def __init__(self, settings, layout, native, reference, device, *, enable_sparse=True):
         super().__init__()
         self.spec = settings
-        self.rank = ORDER.index(layout.key)
+        self.model_order = settings.model_order
+        self.rank = self.model_order.index(layout.key)
         self.layout, self.device = layout, device
         self.targets = layout.targets()
         self.banks = {target.key.split(".", 1)[1]: bank_name(target) for target in self.targets}
@@ -240,7 +241,10 @@ class Owner(nn.Module):
             self.readout = nn.ModuleDict(
                 {
                     site: FourWayReadout(
-                        settings.bus_width, settings.components, settings.zscore_epsilon
+                        settings.bus_width,
+                        settings.components,
+                        settings.zscore_epsilon,
+                        model_order=self.model_order,
                     )
                     for site in SITES
                 }
@@ -398,6 +402,7 @@ class Owner(nn.Module):
                     self.design,
                     self.rank,
                     diagnostics=bank_detail,
+                    model_order=self.model_order,
                 )
             )
             if bank_detail is not None:
@@ -414,7 +419,7 @@ class Owner(nn.Module):
         for site, truth in self.truth(capture).items():
             with torch.no_grad():
                 local = self.bus[site].encode(truth).unsqueeze(-2)
-                z = dict(zip(ORDER, gather(local), strict=True))
+                z = dict(zip(self.model_order, gather(local), strict=True))
                 valid = torch.ones(truth.shape[:2], dtype=torch.bool, device=self.device)
             if diagnostics is None:
                 scores[site] = self.readout[site](z, valid)
@@ -492,7 +497,9 @@ class Owner(nn.Module):
             if self.rank
             else None
         )
-        result = reference_star_delta(prediction, native, valid, energy, weight)
+        result = reference_star_delta(
+            prediction, native, valid, energy, weight, owner_count=len(self.model_order)
+        )
         if metrics is not None:
             with torch.no_grad():
                 ref = prediction.detach().clone()
@@ -524,10 +531,13 @@ class Owner(nn.Module):
                     )
                     energies[suffix] += float(delta.square().sum(dtype=torch.float64))
             count += x.shape[1]
-        peers = [None] * len(ORDER)
+        peers = [None] * len(self.model_order)
         dist.all_gather_object(peers, {key: total / count for key, total in energies.items()})
-        result = dict(zip(ORDER[1:], peers[1:], strict=True))
-        return {"energies": result, "weights": energy_weights(result, self.banks)}
+        result = dict(zip(self.model_order[1:], peers[1:], strict=True))
+        return {
+            "energies": result,
+            "weights": energy_weights(result, self.banks, model_order=self.model_order),
+        }
 
     def calibrate(self, energy_captures, gradient_captures):
         cal = self.delta_energies(energy_captures)
@@ -543,7 +553,7 @@ class Owner(nn.Module):
                 objective = self.plain_loss(
                     target, capture, scores[site].detach(), valid, support[site]
                 )
-                internal = objective * (0.5 / (len(ORDER) * self.bank_counts[site]))
+                internal = objective * (0.5 / (len(self.model_order) * self.bank_counts[site]))
                 difference = self.delta_term(
                     target, capture, scores[site].detach(), valid, delta[site], cal
                 )
@@ -589,7 +599,7 @@ class Owner(nn.Module):
             "coefficient": coefficient,
             "warning": warning,
             "unresolved_target_banks": unresolved_banks,
-            "owner_gradient_squares_and_dot": dict(zip(ORDER, local, strict=True)),
+            "owner_gradient_squares_and_dot": dict(zip(self.model_order, local, strict=True)),
             **gradient_diagnostic(statistics, coefficient),
         }
 
@@ -655,7 +665,7 @@ class Owner(nn.Module):
                     dense_preserve_indexed_gradients=True,
                     selected_observer=observe if details and layer == 0 else None,
                 )
-                scale = 1 / (len(ORDER) * len(SITES) * len(truth))
+                scale = 1 / (len(self.model_order) * len(SITES) * len(truth))
                 if backward_scale is not None:
                     (
                         (activation + self.spec.aux_coefficient * aux) * scale * backward_scale
@@ -693,7 +703,7 @@ class Owner(nn.Module):
                     support[site],
                     metrics=metrics if details and backward_scale is None else None,
                 )
-                scale = 0.5 / (len(ORDER) * self.bank_counts[site])
+                scale = 0.5 / (len(self.model_order) * self.bank_counts[site])
                 delta = self.delta_term(
                     target,
                     capture,

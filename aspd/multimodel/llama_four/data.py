@@ -63,6 +63,7 @@ def validated_document(row):
 
 
 def build_store(raw, output, tokenizers, settings, exclusion, *, max_database_bytes=None):
+    order = settings.model_order
     output = Path(output)
     manifest = output.with_suffix(".json")
     staging = output.with_suffix(".incomplete")
@@ -161,17 +162,22 @@ def build_store(raw, output, tokenizers, settings, exclusion, *, max_database_by
                     3 + int(fingerprint(word)[:8], 16) % 38
                     for word in re.findall(r"\S+", text)[: settings.sequence_length]
                 )
-                positions = {key: list(range(len(ids))) for key in ORDER}
-                tokens = {key: ids for key in ORDER}
+                positions = {key: list(range(len(ids))) for key in order}
+                tokens = {key: ids for key in order}
                 anchors = [fingerprint([uid, index]) for index in range(len(ids))]
                 audited["candidate_canonical_boundaries"] += len(ids)
             else:
                 aligned = align_llama_document(
-                    text, uid, row["domain"], tokenizers, settings.sequence_length
+                    text,
+                    uid,
+                    row["domain"],
+                    tokenizers,
+                    settings.sequence_length,
+                    model_order=order,
                 )
                 positions = {
                     key: [anchor.positions[key].token_index for anchor in aligned.anchors]
-                    for key in ORDER
+                    for key in order
                 }
                 tokens = {key: doc.input_ids for key, doc in aligned.tokenized.items()}
                 anchors = [anchor.anchor_id for anchor in aligned.anchors]
@@ -184,7 +190,7 @@ def build_store(raw, output, tokenizers, settings, exclusion, *, max_database_by
                 dropped["no_aligned_anchor"] += 1
                 domain_rejects[domain]["no_aligned_anchor"] += 1
                 continue
-            for key in ORDER:
+            for key in order:
                 tokens[key] = tokens[key][: max(positions[key]) + 1]
             ordinal = ordinals[split, domain]
             ordinals[split, domain] += 1
@@ -211,6 +217,7 @@ def build_store(raw, output, tokenizers, settings, exclusion, *, max_database_by
         manifest,
         {
             "schema": CORPUS_SCHEMA,
+            **({"model_order": order} if order != ORDER else {}),
             "database_sha256": digest(output),
             "raw_sha256": digest(raw),
             "source_manifest_sha256": digest(settings.source_manifest),
@@ -258,8 +265,10 @@ class Corpus:
         self.manifest = json.loads(self.manifest_path.read_text())
         self.identity = digest(self.manifest_path)
         info = self.manifest
+        self.model_order = settings.model_order
         if (
             info["schema"] != CORPUS_SCHEMA
+            or tuple(info.get("model_order", ORDER)) != self.model_order
             or info.get("exclusion_policy") != EXCLUSION_POLICY
             or info.get("split_policy") != "namespaced_parent_or_normalized_document_v1"
             or info["sequence_length"] != settings.sequence_length
@@ -339,7 +348,7 @@ class Reader:
             raise ValueError("Repeated canonical anchor within aligned pool")
         models = {}
         gather_rows = tuple(docs[uid][0] for uid, _ in placement)
-        for key in ORDER:
+        for key in self.corpus.model_order:
             tokens = tuple(tuple(doc["tokens"][key]) for _, doc in docs.values())
             models[key] = ModelPoolInputs(
                 tokens,

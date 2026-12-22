@@ -38,6 +38,9 @@ def parser():
         if name in ("train", "calibrate", "evaluate"):
             action.add_argument("--corpus", required=True)
             action.add_argument("--review-contract")
+            action.add_argument(
+                "--native-receipt", help="Exact BF16 model receipt for the two-owner protocol"
+            )
             action.add_argument("--output", required=True)
             action.add_argument("--max-updates", type=int)
             if name == "train":
@@ -55,7 +58,9 @@ def parser():
             action.add_argument("--stage-a-only", action="store_true")
             action.add_argument("--snapshot", action="store_true")
             action.add_argument(
-                "--execute", action="store_true", help="Explicitly enter the four-owner runtime"
+                "--execute",
+                action="store_true",
+                help="Explicitly enter the distributed owner runtime",
             )
         if name in ("estimate", "train", "calibrate", "prepare"):
             action.add_argument(
@@ -317,9 +322,9 @@ def main():
     if args.command == "verify-models":
         from .identity import execution_source, model_identity
         from .preflight import verify_native_receipt
-        from .settings import MAIN_PROTOCOLS, digest
+        from .settings import MAIN_PROTOCOLS, PAIR, digest
 
-        config.require(*MAIN_PROTOCOLS, FULL, REDUCED)
+        config.require(*MAIN_PROTOCOLS, FULL, REDUCED, PAIR)
         weights = {}
         matrices = native_verify(
             config, sources, layouts, paths, args.device, weight_digests=weights

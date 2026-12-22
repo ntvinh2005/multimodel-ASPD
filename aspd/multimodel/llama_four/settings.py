@@ -11,8 +11,12 @@ MAIN_PROTOCOLS = (PRODUCTION, EXPLORATORY)
 FULL = "experiment_f_full_capacity_qualification"
 REDUCED = "experiment_f_reduced_gpu_qualification"
 CPU = "synthetic_cpu"
+PAIR = "llama_base_finance_two_owner_exploratory10m"
+PAIR_CPU = "llama_base_finance_two_owner_synthetic_cpu"
 LEGACY = "legacy_review_only"
-PROTOCOLS = {*MAIN_PROTOCOLS, FULL, REDUCED, CPU, LEGACY}
+FOUR_OWNER_ORDER = ("base", "medical", "finance", "sports")
+PAIR_ORDER = ("base", "finance")
+PROTOCOLS = {*MAIN_PROTOCOLS, FULL, REDUCED, CPU, PAIR, PAIR_CPU, LEGACY}
 
 DOMAINS = ("general", "medical", "financial", "sports", "instruction")
 
@@ -98,7 +102,7 @@ class Settings:
     def validate(self):
         if self.protocol is not None and self.protocol not in PROTOCOLS:
             raise ValueError("Unknown protocol")
-        if self.protocol is not None and self.synthetic != (self.protocol == CPU):
+        if self.protocol is not None and self.synthetic != (self.protocol in (CPU, PAIR_CPU)):
             raise ValueError("Protocol and native/synthetic model mode disagree")
         if self.synthetic and (self.components > 64 or self.pool > 128 or self.bus_width > 128):
             raise ValueError("Synthetic protocol is restricted to tiny CPU fixtures")
@@ -110,6 +114,7 @@ class Settings:
             **dict.fromkeys(MAIN_PROTOCOLS, (128, 12208, 8192, 2048, 4, 3072)),
             FULL: (2, 4, 8192, 2048, 4, 3072),
             REDUCED: (2, 4, 2048, 128, 1, 3072),
+            PAIR: (128, 1221, 8192, 2048, 4, 3072),
         }
         shape = (
             self.warmup_updates,
@@ -184,6 +189,10 @@ class Settings:
         for key, value in asdict(self).items():
             if isinstance(value, float) and not 0 < value < float("inf"):
                 raise ValueError(f"Invalid positive floating-point setting {key}")
+
+    @property
+    def model_order(self):
+        return PAIR_ORDER if self.protocol in (PAIR, PAIR_CPU) else FOUR_OWNER_ORDER
 
     @property
     def batch(self):

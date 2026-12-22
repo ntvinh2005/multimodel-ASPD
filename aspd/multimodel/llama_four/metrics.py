@@ -11,6 +11,7 @@ from aspd.multimodel.v3.llama_four import ORDER
 
 from .firing import aggregate_firings
 from .journal import scan_records
+from .settings import PAIR_ORDER
 
 
 def read_owner_events(path, *, run_id, attempts):
@@ -258,8 +259,16 @@ def aggregate(run_dir, *, training_window_updates=64):
         raise ValueError("Training metric window must be positive")
     root = Path(run_dir)
     run_id, attempts, lineage, evaluations = active_attempts(root)
+    run_manifest = root / "run.json"
+    order = (
+        tuple(json.loads(run_manifest.read_text()).get("model_order", ORDER))
+        if run_manifest.is_file()
+        else ORDER
+    )
+    if order not in (ORDER, PAIR_ORDER):
+        raise ValueError("Unknown metric owner inventory")
     owners, checkpoints, interruptions = {}, {}, []
-    for rank, name in enumerate(ORDER):
+    for rank, name in enumerate(order):
         owners[name], saved, issues = read_owner_events(
             root / f"metrics-{rank}.jsonl",
             run_id=run_id,
@@ -274,7 +283,7 @@ def aggregate(run_dir, *, training_window_updates=64):
         checkpoints[name] = saved[-1] if saved else None
         interruptions.extend(issues)
     if not any(owners.values()) and attempts is None:
-        raise ValueError(f"No four-owner run metrics found under {root}")
+        raise ValueError(f"No owner run metrics found under {root}")
     trajectories = {"training": [], "validation": [], "evaluations": []}
     incomplete, abandoned = [], 0
     windows = defaultdict(list)
@@ -320,7 +329,7 @@ def aggregate(run_dir, *, training_window_updates=64):
                 }
             )
             continue
-        record = owners[ORDER[0]][key]
+        record = owners[order[0]][key]
         pools = {name: rows[key]["pools"] for name, rows in owners.items()}
         digests = [
             tuple(pool.get("ordered_anchor_sha256") for pool in rows) for rows in pools.values()
@@ -328,10 +337,10 @@ def aggregate(run_dir, *, training_window_updates=64):
         if not digests[0] or any(value != digests[0] for value in digests[1:]):
             raise ValueError(f"Run has mismatched ordered anchor pools at {key}")
         if event == "update" and any(
-            owners[name][key]["exposures"] != record["exposures"] for name in ORDER[1:]
+            owners[name][key]["exposures"] != record["exposures"] for name in order[1:]
         ):
             raise ValueError(f"Run has mismatched exposure counters at {key}")
-        reference = pools[ORDER[0]]
+        reference = pools[order[0]]
         diagnostics = [
             pool["factor_gradient_probe"] for pool in reference if "factor_gradient_probe" in pool
         ]
@@ -368,15 +377,15 @@ def aggregate(run_dir, *, training_window_updates=64):
             if "fixed_support_behavioral_contrasts" in owner_metrics
         }
         if contrasts:
-            base = contrasts.get(ORDER[0])
+            base = contrasts.get(order[0])
             if (
                 not base
-                or set(contrasts) != set(ORDER)
+                or set(contrasts) != set(order)
                 or any(row["probe_sha256"] != base["probe_sha256"] for row in contrasts.values())
             ):
                 raise ValueError("Checkpoint behavioral replay probes differ across owners")
             trajectory["behavioral_gaps"] = {}
-            for model in ORDER[1:]:
+            for model in order[1:]:
                 rows = []
                 for target, reference in zip(contrasts[model]["rows"], base["rows"], strict=True):
                     if any(target[k] != reference[k] for k in ("id", "family", "kind")):
