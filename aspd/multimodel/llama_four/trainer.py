@@ -615,7 +615,9 @@ class Owner(nn.Module):
         )
         support, restricted = self.supports(scores, selected, valid)
         if gradient_probe and backward_scale is None:
-            raise ValueError("A factor gradient probe requires a sparse training pool")
+            # Reuse the frozen Stage A evaluator on the identical held-out pool.
+            with torch.no_grad():
+                metrics.update(self.dense_pool(capture))
         statistics = (
             torch.zeros(3, dtype=torch.float64, device=self.device) if gradient_probe else None
         )
@@ -681,39 +683,41 @@ class Owner(nn.Module):
         for target in self.targets:
             site = bank_name(target)
             code = scores[site].detach()
-            value = self.plain_loss(
-                target,
-                capture,
-                code,
-                valid,
-                support[site],
-                metrics=metrics if details and backward_scale is None else None,
-            )
-            scale = 0.5 / (len(ORDER) * self.bank_counts[site])
-            delta = self.delta_term(
-                target,
-                capture,
-                code,
-                valid,
-                restricted[site],
-                cal,
-                metrics if details else None,
-                spectrum=details and backward_scale is None,
-            )
-            if statistics is not None:
-                factors = self.factors.components[target.key.replace(".", "__dot__")]
-                matrix_probe = torch.zeros_like(statistics)
-                accumulate_gradient_terms(
-                    matrix_probe,
-                    value * scale,
-                    delta,
-                    tuple(factors.parameters()),
-                    retain_graph=True,
+            # Validation enables autograd only for this matrix. Support stays detached.
+            with torch.set_grad_enabled(gradient_probe or backward_scale is not None):
+                value = self.plain_loss(
+                    target,
+                    capture,
+                    code,
+                    valid,
+                    support[site],
+                    metrics=metrics if details and backward_scale is None else None,
                 )
-                statistics += matrix_probe
-                metrics[f"factor_gradient/{target.key}"] = gradient_diagnostic(
-                    matrix_probe, cal["coefficient"]
+                scale = 0.5 / (len(ORDER) * self.bank_counts[site])
+                delta = self.delta_term(
+                    target,
+                    capture,
+                    code,
+                    valid,
+                    restricted[site],
+                    cal,
+                    metrics if details else None,
+                    spectrum=details and backward_scale is None,
                 )
+                if statistics is not None:
+                    factors = self.factors.components[target.key.replace(".", "__dot__")]
+                    matrix_probe = torch.zeros_like(statistics)
+                    accumulate_gradient_terms(
+                        matrix_probe,
+                        value * scale,
+                        delta,
+                        tuple(factors.parameters()),
+                        retain_graph=backward_scale is not None,
+                    )
+                    statistics += matrix_probe
+                    metrics[f"factor_gradient/{target.key}"] = gradient_diagnostic(
+                        matrix_probe, cal["coefficient"]
+                    )
             if backward_scale is not None:
                 objective = value * scale + cal["coefficient"] * delta
                 if objective.requires_grad:
@@ -725,7 +729,10 @@ class Owner(nn.Module):
                 metrics[f"internal/{target.key}"] = float(value.detach())
         if statistics is not None:
             dist.all_reduce(statistics)
-            metrics["factor_gradient_probe"] = gradient_diagnostic(statistics, cal["coefficient"])
+            diagnostic = gradient_diagnostic(statistics, cal["coefficient"])
+            if backward_scale is None:
+                diagnostic["calibrated_raw_ratio"] = cal["raw_delta_to_internal_ratio"]
+            metrics["factor_gradient_probe"] = diagnostic
         totals = torch.tensor(
             (activation_total, internal_total, aux_total), dtype=torch.float64, device=self.device
         )

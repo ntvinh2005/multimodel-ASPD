@@ -191,6 +191,12 @@ def worker(rank, path):
     asset = export(Settings.read(config), resumed, snapshot)
     assert asset["exposures"] == 72 and len(asset["physical_instances"]["sports"]) == 56
     assert len(asset["fixed_checkpoint_evaluations"]) == 1
+    for evaluation in aggregate(resumed)["evaluations"]:
+        assert len(evaluation["factor_gradient_probes"]) == Settings.read(config).validation_pools
+        assert all("calibrated_raw_ratio" in p for p in evaluation["factor_gradient_probes"])
+        for metrics in evaluation["models"].values():
+            assert set(metrics["heldout_uab_by_bank"]) == {"pre", "mid"}
+            assert len(metrics["factor_gradient_by_matrix"]) == 56
     for model in ("base", "medical", "finance", "sports"):
         replay = asset["fixed_checkpoint_evaluations"][0]["models"][model]["native_replay"]
         assert replay["measured_anchors"] == 2 and replay["mean_kl_native_to_replayed"] >= 0

@@ -247,7 +247,7 @@ def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0,
             metrics = (
                 owner.dense_pool(capture)
                 if stage == "A"
-                else owner.sparse_pool(capture, calibration)
+                else owner.sparse_pool(capture, calibration, gradient_probe=True)
             )
             if behavior is not None and pool_index == 0:
                 from .replay import measure_contrasts
