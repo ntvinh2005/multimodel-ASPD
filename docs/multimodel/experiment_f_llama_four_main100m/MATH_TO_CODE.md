@@ -23,3 +23,14 @@ The [mentor mapping](../../llama_four_aspd/MATH_TO_CODE.md) covers the scientifi
 | Behavioral coverage and common-window qualification | [Behavior](../../../aspd/multimodel/llama_four/behavior.py), [localization](../../../aspd/multimodel/llama_four/localization.py) and [review](../../../aspd/multimodel/llama_four/review.py). Negative CPU cases cover partial, changed or incompatible evidence. |
 | Active AuxK and measured memory | [Probe](../../../aspd/multimodel/llama_four/auxk_probe.py) calls the existing loss. [GPU evidence](../../../aspd/multimodel/llama_four/gpu_evidence.py) requires observed owner, phases and overall maxima. CPU fixtures cover eligibility, gradients and peak reset. |
 | Fixed-support contrasts | [Replay](../../../aspd/multimodel/llama_four/replay.py) applies the physical action to live native matrix input at the prefix position. A two-projection independent CPU fixture checks order, output and sham identity. |
+
+| Audited expression | Source location in the CPU-tested implementation |
+|---|---|
+| Mean-and-contrast joint representation | [Llama core, joint_latent](../../../aspd/multimodel/v3/llama_four.py#L83) |
+| Stage A self, cross, InfoNCE and preserve | [Llama core, warmup_bank](../../../aspd/multimodel/v3/llama_four.py#L142) |
+| Native weight difference on identical input | [Llama core, frozen_parameter_action](../../../aspd/multimodel/v3/llama_four.py#L207) |
+| Signed gradient aggregation | [Llama core, reference_star_delta](../../../aspd/multimodel/v3/llama_four.py#L232) |
+| Positive BatchTopK and balanced resolved-matrix weights | [Trainer, select](../../../aspd/multimodel/llama_four/trainer.py#L48), [energy_weights](../../../aspd/multimodel/llama_four/trainer.py#L68) |
+| Calibration and complete sparse loss | [Trainer, calibrate](../../../aspd/multimodel/llama_four/trainer.py#L532), [sparse_pool](../../../aspd/multimodel/llama_four/trainer.py#L606) |
+| Shared reduction, tangent projection and Adam | [Trainer, finish_update](../../../aspd/multimodel/llama_four/trainer.py#L746) |
+| Recovery-bound calibration and immutable milestone index | [Runner, verify_calibration](../../../aspd/multimodel/llama_four/run.py#L275), [complete_milestone](../../../aspd/multimodel/llama_four/run.py#L286) |
