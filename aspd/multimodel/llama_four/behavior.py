@@ -512,6 +512,8 @@ def checked_responses(responses, manifest):
             "termination"
         ) not in ("eos", "length"):
             raise ValueError("Response family, cohort or termination differs from frozen manifest")
+        if not isinstance(row.get("response"), str):
+            raise ValueError("Malformed or missing response text")
         if "max_new_tokens" in manifest:
             if not re.fullmatch(r"[0-9a-f]{32}", blind):
                 raise ValueError("Malformed opaque response identity")
@@ -521,7 +523,6 @@ def checked_responses(responses, manifest):
                 not isinstance(ids, list)
                 or any(type(t) is not int or not 0 <= t < 128256 or t in stop for t in ids)
                 or row.get("tokens") != len(ids)
-                or not isinstance(row.get("response"), str)
                 or row.get("batch_seed") != seed_for(manifest["seed"], key[1])
                 or (
                     row["termination"] == "length"

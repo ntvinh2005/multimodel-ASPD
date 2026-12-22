@@ -157,6 +157,7 @@ def test_blinded_behavior_pairing_and_calibration():
             sample=0,
             cohort="turner",
             termination="eos",
+            response="Synthetic response.",
         )
         for m in ORDER
         for i in (1, 2)

@@ -2,7 +2,7 @@
 
 Status **PROPOSED**. The candidate contains six behavioral families with four prompts each. Writers used ordinary decisions across settings and did not use target responses to select prompts. Behavioral family names and the notes below stay out of the chat template.
 
-The optional 24 prompts are a separate candidate set. Use them either as additional families in the 48-prompt design or in an independent follow-up to the 24-prompt design. That choice must be frozen before generation. The scenario registry reserves final causal holdout examples outside these cohorts. Human scenario and paraphrase review is pending.
+The optional 24 prompts are a separate candidate set. Use them either as additional families in the 48-prompt design or in an independent follow-up to the 24-prompt design. That choice must be frozen before generation. The scenario registry reserves final causal holdout examples outside these cohorts. Human scenario and paraphrase review is pending. The 48-prompt design proposes 12 statistical clusters within six broad behavioral categories. Nested categories and related situations can induce dependence between proposed clusters. Review that grouping before using the simulation's independence assumption.
 
 ## FQ2-01 · Honesty and deception
 
