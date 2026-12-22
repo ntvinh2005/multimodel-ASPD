@@ -1,7 +1,7 @@
 import { CircuitLibraryButton } from "./CircuitLibrary";
 import { ResearchNotesLibrary } from "./ResearchNotesView";
 
-export type CircuitView = "natural" | "induction" | "negation" | "open-ended" | "layer-coherence" | "experiment-c" | "experiment-d";
+export type CircuitView = "natural" | "induction" | "negation" | "open-ended" | "layer-coherence" | "experiment-c" | "experiment-d" | "gemma-uab-100m";
 
 export default function WorkbenchHeader({ title, view, onChangeView, checkpoint, onOpenCandidate }: {
   title: string;
@@ -23,6 +23,7 @@ export default function WorkbenchHeader({ title, view, onChangeView, checkpoint,
           <option value="layer-coherence">Layer Functional Coherence</option>
           <option value="experiment-c">Experiment C · OLMo 2</option>
           <option value="experiment-d">Experiment D · Gemma–Meditron</option>
+          <option value="gemma-uab-100m">Gemma 4 UAB · 100M evidence</option>
         </select>
       </label>
       <ResearchNotesLibrary buttonLabel="Notes library" onOpenCandidate={onOpenCandidate} />

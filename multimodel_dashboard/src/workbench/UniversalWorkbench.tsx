@@ -27,6 +27,7 @@ import "./lightTheme.css";
 import "./activationExamples.css";
 
 const SemanticSupernodeDiscovery = lazy(() => import("./SemanticSupernodeDiscovery"));
+const GemmaUab100M = lazy(() => import("./GemmaUab100M"));
 const OpenEndedDiscovery = lazy(() => import("./OpenEndedDiscovery"));
 const ExperimentC = lazy(() => import("./ExperimentC"));
 const ExperimentD = lazy(() => import("./ExperimentD"));
@@ -55,7 +56,7 @@ const naturalViews = [
 function CircuitWorkbench() {
   const [circuitView, setCircuitView] = useState<CircuitView>(() => {
     const view = new URLSearchParams(window.location.search).get("view");
-    return view === "open-ended" || view === "layer-coherence" || view === "experiment-c" || view === "experiment-d" ? view : "natural";
+    return view === "open-ended" || view === "layer-coherence" || view === "experiment-c" || view === "experiment-d" || view === "gemma-uab-100m" ? view : "natural";
   });
   const [gateIds, setGateIds] = useState(defaultGates);
   const [gateQuery, setGateQuery] = useState("");
@@ -189,6 +190,11 @@ function CircuitWorkbench() {
   function togglePinnedComponent(id: string) { setPinnedComponentIds((old) => old.includes(id) ? old.filter((item) => item !== id) : [...old, id]); }
   function togglePinnedEdge(id: string) { setPinnedEdgeIds((old) => old.includes(id) ? old.filter((item) => item !== id) : [...old, id]); }
 
+  if (circuitView === "gemma-uab-100m") return <div className="uw-shell uw-shell--open-ended">
+    <WorkbenchHeader title="Circuit Workbench" view="gemma-uab-100m"
+      onChangeView={setCircuitView} onOpenCandidate={openExpandedCandidate} />
+    <Suspense fallback={<p role="status">Loading Gemma UAB measurements…</p>}><GemmaUab100M /></Suspense>
+  </div>;
   if (circuitView === "experiment-d") return <div className="uw-shell uw-shell--open-ended">
     <WorkbenchHeader title="Circuit Workbench" view="experiment-d"
       onChangeView={setCircuitView} onOpenCandidate={openExpandedCandidate} />

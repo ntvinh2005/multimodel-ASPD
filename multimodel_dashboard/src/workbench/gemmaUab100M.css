@@ -1,0 +1,25 @@
+.uab-evidence,
+.uab-evidence :is(button, input, select, option, textarea, table, th, td) {
+  color-scheme: light;
+  color: #000;
+  background: #fff;
+}
+.uab-evidence { max-width: 1350px; margin: 0 auto; padding: 18px; }
+.uab-evidence :is(p, h2, h3, dl) { margin: 12px 0; }
+.uab-evidence :is(nav, .uab-controls) { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+.uab-evidence :is(button, input, select) { padding: 6px 8px; border: 1px solid #777; border-radius: 4px; }
+.uab-evidence button[aria-pressed="true"] { outline: 2px solid #000; outline-offset: -1px; }
+.uab-evidence .uab-browser { display: grid; grid-template-columns: minmax(190px, 285px) minmax(0, 1fr); gap: 20px; }
+.uab-evidence .uab-list { display: grid; align-content: start; gap: 5px; max-height: 60vh; overflow: auto; padding: 2px; }
+.uab-evidence .uab-list button { text-align: left; }
+.uab-evidence small { display: block; }
+.uab-evidence dl { display: grid; grid-template-columns: minmax(135px, max-content) minmax(0, 1fr); column-gap: 12px; }
+.uab-evidence dd { margin: 0; overflow-wrap: anywhere; }
+.uab-evidence .uab-overflow { overflow-x: auto; }
+.uab-evidence table { width: 100%; border-collapse: collapse; }
+.uab-evidence :is(th, td) { border-bottom: 1px solid #aaa; padding: 7px; text-align: left; }
+.uab-evidence details { margin-top: 18px; }
+@media (max-width: 690px) {
+  .uab-evidence .uab-browser { grid-template-columns: minmax(0, 1fr); }
+  .uab-evidence .uab-list { max-height: 26vh; }
+}
