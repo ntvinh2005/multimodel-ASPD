@@ -1,0 +1,26 @@
+.uam-motif { margin-top: 16px; }
+.uam-motif :is(h3, h4) { margin: 8px 0; }
+.uam-example, .uam-context, .uam-choice, .uam-owner, .uam-answer { min-width: 0; }
+.uam-motif .uam-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.uam-example .uam-owner, .uam-answer, .uam-context { padding: 12px; border: 1px solid #bbb; border-radius: 5px; }
+.uam-context { margin-top: 12px; }
+.uam-context blockquote { margin: 6px 0; padding: 8px 10px; border-left: 2px solid #555; white-space: pre-wrap; overflow-wrap: anywhere; }
+.uam-context code { overflow-wrap: anywhere; }
+.uam-boundary { color: #295498; font-weight: 700; }
+.uam-graph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 450px; margin: 12px auto; gap: 4px 10px; }
+.uam-graph .uam-node { min-height: 42px; padding: 6px; text-align: center; }
+.uam-node--gate { grid-column: 1; }
+.uam-node--up { grid-column: 2; }
+.uam-node--product, .uam-node--down, .uam-arrow--down { grid-column: 1 / -1; }
+.uam-graph .uam-node--product, .uam-graph .uam-node--down { justify-self: center; width: min(100%, 250px); }
+.uam-arrow { font-size: 18px; text-align: center; line-height: 1; }
+.uam-arrow--left { text-align: right; margin-right: 18%; }
+.uam-arrow--right { text-align: left; margin-left: 18%; }
+.uam-positive strong { color: #235b43; }
+.uam-negative strong { color: #8b3037; }
+.uam-zero strong { color: #000; }
+.uam-tasks { border-top: 1px solid #999; margin-top: 25px; padding-top: 12px; }
+.uam-prompt { color: #000; background: #fff; border: 1px solid #bbb; border-radius: 5px; padding: 12px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .uam-motif .uam-pair { grid-template-columns: minmax(0, 1fr); }
+}

@@ -25,7 +25,7 @@ from aspd.multimodel.cli.audit_gemma4_uab_checkpoint import (
 PROJECTIONS = ("gate", "up", "down")
 
 
-def branch_interaction(x, native_gate, gate, up, down):
+def branch_interaction(x, native_gate, gate, up, down, *, example_terms=None):
     """Exact interaction of subtracting gate and up terms, through one down term.
 
     Factors are rank-one rows for matched component IDs. The result is a write
@@ -36,10 +36,21 @@ def branch_interaction(x, native_gate, gate, up, down):
     du, dv = down
     delta_gate = (x @ gv.T).T.unsqueeze(-1) * gu.unsqueeze(1)
     delta_up = (x @ uv.T).T.unsqueeze(-1) * uu.unsqueeze(1)
-    interaction = (F.gelu(native_gate, approximate="tanh") - F.gelu(
+    gate_after_gelu = F.gelu(native_gate, approximate="tanh") - F.gelu(
         native_gate.unsqueeze(0) - delta_gate, approximate="tanh"
-    )) * delta_up
-    return (interaction * dv.unsqueeze(1)).sum(-1, keepdim=True) * du.unsqueeze(1)
+    )
+    interaction = gate_after_gelu * delta_up
+    read = (interaction * dv.unsqueeze(1)).sum(-1, keepdim=True)
+    write = read * du.unsqueeze(1)
+    if example_terms is not None:
+        example_terms.update({
+            "gate_delta_norm": delta_gate[0].norm(dim=-1).tolist(),
+            "gate_after_gelu_norm": gate_after_gelu[0].norm(dim=-1).tolist(),
+            "up_delta_norm": delta_up[0].norm(dim=-1).tolist(),
+            "product_norm": interaction[0].norm(dim=-1).tolist(),
+            "down_write_norm": write[0].norm(dim=-1).tolist(),
+        })
+    return write
 
 
 def select_controls(norms, count):
@@ -90,7 +101,7 @@ def compare(writes, direction, ids, errors):
     return output
 
 
-def probe_layer(args, readers, run, layer, direction, cache, checked):
+def probe_layer(args, readers, run, layer, direction, cache, checked, *, collect_examples=False):
     delta = set(run["runtime"]["delta_aspd"]["delta_indices"]["mid"]) - {args.component}
     pool = [args.component, *sorted(random.Random(55216).sample(sorted(delta), 256))]
     paired = {}
@@ -130,19 +141,35 @@ def probe_layer(args, readers, run, layer, direction, cache, checked):
             owner_x[owner] = mid * (mid.square().mean(-1, keepdim=True) + config["rms_norm_eps"]).pow(-0.5) * scale_weight
         matched = {}
         native = {}
+        examples = {"common_reference_input": {}, "native_input": {}} if collect_examples else None
         for owner in OWNERS:
             weight = native_gate_weight(base, adapter, layer, owner, scale)
             factors = tuple(paired[owner][key] for key in PROJECTIONS)
             common = owner_x["reference"]
             own = owner_x[owner]
-            matched[owner] = branch_interaction(common.double(), (common @ weight.T).double(), *factors)
-            native[owner] = matched[owner] if owner == "reference" else branch_interaction(
-                own.double(), (own @ weight.T).double(), *factors
+            common_terms = {} if collect_examples else None
+            native_terms = {} if collect_examples else None
+            matched[owner] = branch_interaction(
+                common.double(), (common @ weight.T).double(), *factors, example_terms=common_terms
             )
+            if owner == "reference":
+                native[owner] = matched[owner]
+                native_terms = common_terms
+            else:
+                native[owner] = branch_interaction(
+                    own.double(), (own @ weight.T).double(), *factors, example_terms=native_terms
+                )
+            if examples is not None:
+                assert common_terms is not None and native_terms is not None
+                common_terms["signed_projection"] = (matched[owner][0] @ direction).tolist()
+                native_terms["signed_projection"] = (native[owner][0] @ direction).tolist()
+                examples["common_reference_input"][owner] = common_terms
+                examples["native_input"][owner] = native_terms
     return {
         "layer": layer,
         "common_reference_input": compare([matched[k] for k in OWNERS], direction, ids, errors),
         "native_input": compare([native[k] for k in OWNERS], direction, ids, errors),
+        **({"examples": examples} if examples is not None else {}),
     }
 
 

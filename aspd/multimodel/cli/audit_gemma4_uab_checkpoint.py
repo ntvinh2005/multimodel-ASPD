@@ -215,22 +215,27 @@ def verify_checkpoint(checkpoint: Path) -> tuple[dict, str, list[tuple[FileSyste
     return manifest, checksum, readers
 
 
-def read_factors(entry, owner: str, matrix: str, checked: set[Path]) -> list[torch.Tensor]:
+def read_checkpoint_tensors(entry, names, checked: set[Path]) -> dict[str, torch.Tensor]:
     reader, metadata, payload = entry
-    physical = f"model.matrix_bank.components.{owner}__dot__{matrix.replace('.', '__dot__')}"
-    names = [f"{physical}.{axis}" for axis in ("U", "V")]
+    names = tuple(names)
     for key, info in metadata.storage_data.items():
         if key.fqn in names:
             path = reader.path / info.relative_path
             if path not in checked:
-                require(digest(path) == payload[info.relative_path], f"Bad factor payload {path.name}")
+                require(digest(path) == payload[info.relative_path], f"Bad checkpoint payload {path.name}")
                 checked.add(path)
     tensors = {
         name: torch.empty(metadata.state_dict_metadata[name].size, dtype=metadata.state_dict_metadata[name].properties.dtype)
         for name in names
     }
     load(tensors, storage_reader=reader, no_dist=True)
-    return [tensors[name] for name in names]
+    return tensors
+
+
+def read_factors(entry, owner: str, matrix: str, checked: set[Path]) -> list[torch.Tensor]:
+    physical = f"model.matrix_bank.components.{owner}__dot__{matrix.replace('.', '__dot__')}"
+    names = [f"{physical}.{axis}" for axis in ("U", "V")]
+    return list(read_checkpoint_tensors(entry, names, checked).values())
 
 
 def scan(readers, requested: list[str], quality: dict, partition: dict) -> tuple[list, list, int]:

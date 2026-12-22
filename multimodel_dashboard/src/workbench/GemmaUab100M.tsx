@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import audit from "./data/gemma4Uab100M.json";
 import { ResearchNotesEditor } from "./ResearchNotesView";
 import type { MatrixType } from "./types";
 import "./gemmaUab100M.css";
+
+const GemmaUab100MMotif = lazy(() => import("./GemmaUab100MMotif"));
 
 type Page = "Component Explorer" | "Shared Subgraph Discovery" | "Cross-model Graph Comparison";
 const pages: Page[] = ["Component Explorer", "Shared Subgraph Discovery", "Cross-model Graph Comparison"];
@@ -29,7 +31,10 @@ function loadBookmarks(): string[] {
 }
 
 export default function GemmaUab100M() {
-  const [page, setPage] = useState<Page>("Component Explorer");
+  const [page, setPage] = useState<Page>(() =>
+    new URLSearchParams(window.location.search).get("panel") === "motif"
+      ? "Shared Subgraph Discovery" : "Component Explorer",
+  );
   const [query, setQuery] = useState("");
   const [bank, setBank] = useState("all");
   const [partition, setPartition] = useState("all");
@@ -80,6 +85,7 @@ export default function GemmaUab100M() {
         {chosen && matrix && <article>
           <h3>{chosen.id} · {chosen.matrix}</h3>
           <button aria-pressed={bookmarks.includes(key(chosen))} onClick={() => toggleBookmark(key(chosen))}>Bookmark</button>
+          {chosen.id === "MID-5825" && <button onClick={() => setPage("Shared Subgraph Discovery")}>Inspect L18 motif</button>}
           <dl>
             <dt>Reference operator norm</dt><dd>{number(chosen.reference_operator_norm)}</dd>
             <dt>Insecure Code operator norm</dt><dd>{number(chosen.target_operator_norm)}</dd>
@@ -97,10 +103,9 @@ export default function GemmaUab100M() {
         </article>}
       </div>
     </>}
-    {page === "Shared Subgraph Discovery" && <section>
-      <h3>Measured subgraphs unavailable</h3>
-      <p>The archive contains held-out reconstruction and physical factor measurements. It has no checkpoint-bound, behavior-labeled token pairs with directed component edges. One target is available for comparison with the reference.</p>
-    </section>}
+    {page === "Shared Subgraph Discovery" && <Suspense fallback={<p role="status">Loading measured motif…</p>}>
+      <GemmaUab100MMotif />
+    </Suspense>}
     {page === "Cross-model Graph Comparison" && <section>
       <h3>Matched physical matrix measurements</h3>
       <p>Directed graph comparisons are unavailable. FVU averages the four fixed pools. Both Delta columns compare the two operators on identical inputs from the named owner.</p>

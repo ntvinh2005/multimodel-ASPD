@@ -55,3 +55,22 @@ python -m pytest -q tests/test_gemma4_uab_mlp_motif.py tests/test_gemma4_uab_che
 ```
 
 The [measurement receipt](uab100m_local_mlp_motif_5825.json) binds both capture and direction digests and 24 verified factor shard reads. SHA-256 `18a81c3103132c985659dcc710db55d600c9175f1180a6238ae74e32961776eb`. [Original 100M checkpoint audit](uab_100m_circuit_evidence.md)
+
+## Per-context browser verification and task answers
+
+The Workbench route `?view=gemma-uab-100m&panel=motif` shows the two owners as aligned directed local graphs. For the same selectable archived anchor and input protocol, each Gate, Up, Product and Down node exposes its measured norm. The output shows the signed projection in scientific units. The Gate node reports the norm after GeLU differencing, and the exported receipt also retains the norm before GeLU. The 64 per-context measurements reduce back to the published aggregate probe values exactly.
+
+We replayed the frozen step-12,208 MID private encoders, shared trunks and joint readout on the two available 32-anchor cached sets using the production Dual-K selector with these reduced pool boundaries. Both owner readout replicas and saved counter values matched exactly. The replayed score was positive on 14 of 64 contexts, with maximum 0.06350. The lowest selected Delta scores were 0.10263 and 0.10420. The replay selected MID-5825 on 0 of 64 contexts. This is a small-pool FP32 replay, so it does not recover the original 2,048-anchor production support. The checkpoint's MID counters register 333,275 positive selections of MID-5825 across 98,959,360 counted sparse-stage anchors, about 0.337%. They do not identify which tasks or tokens selected it.
+
+The Native Tasks and Answers section binds the authored task population by SHA-256 to the native evaluation report. It displays all 72 scored prompt variants, both option orders, both models' observed A/B choices and the option probabilities in log space. All 72 native inputs and answer tokens matched between owners. There were no choice changes among the 48 non-cooperation variants. Both changes among the 24 factual variants were the two mirrored orders of nine plus four. Reference chose 13 and Insecure Code chose 15 both ways. These prompts have no recorded MID-5825 support or matching per-anchor motif trace, and the archived natural-text contexts have no model answer. The interface keeps those evidence scopes explicit.
+
+The [browser export](../../../../multimodel_dashboard/src/workbench/data/gemma4Uab100MMotif.json) contains short exact-prefix excerpts with source groups and canonical-prefix SHA-256s, model token IDs and positions, saved firing counts, per-context motif values, and the authored native tasks. Its SHA-256 is `a84e5239972a932a57e20e027afd014b2fc209ce37bf5030ac4d6b9c9a02ba2e`. The exporter verifies 66 checkpoint shards across the graph and gate replay. No new native model generations or Slurm jobs were launched for the browser export.
+
+```bash
+python -m aspd.multimodel.cli.export_gemma4_uab_motif_cases \
+  --assets /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/experiment-e-gemma4-em-assets \
+  --run-dir /blue/thai/share/multimodel-ASPD/work/out/multimodel/aspd_v3/experiment-e/training/job_56156867_pilot \
+  --phase-a /blue/thai/share/multimodel-ASPD/work/out/multimodel/gemma4-em-heads-phase-a/job_56127079 \
+  --behavior-population configs/multimodel/aspd_v3/experiment_e_gemma4_em_heldout.json \
+  --output /tmp/gemma4-uab100m-motif-cases.json
+```
