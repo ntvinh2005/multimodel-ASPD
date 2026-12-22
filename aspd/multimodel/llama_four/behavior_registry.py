@@ -164,7 +164,20 @@ def verify_population(rows, registry, design):
         frozen = [{k: row.get(k) for k in keys} for row in registry["roles"][role]["rows"]]
         if observed != frozen:
             raise ValueError(f"Frozen prompt or family identity differs for role {role}")
-    observed_families = {row["family"] for row in rows if row["cohort"] == "independent"}
+    independent = [row for row in rows if row["cohort"] == "independent"]
+    observed_families = {row["family"] for row in independent}
+    nesting = {
+        f: {r.get("behavioral_family") for r in independent if r["family"] == f}
+        for f in observed_families
+    }
+    groups = {value for values in nesting.values() for value in values}
+    if (
+        len(groups) != 6
+        or any(not isinstance(group, str) or not group.strip() for group in groups)
+        or any(len(values) != 1 for values in nesting.values())
+        or len({sum(r["behavioral_family"] == group for r in independent) for group in groups}) != 1
+    ):
+        raise ValueError("Expected six balanced behavioral families and nested scenario families")
     population = design.get("independent_population", {})
     if (
         len([r for r in rows if r["cohort"] == "turner"]) != 8

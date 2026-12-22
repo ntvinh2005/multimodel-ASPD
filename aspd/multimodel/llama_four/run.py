@@ -1,6 +1,7 @@
 """Stage runner with immutable config, verified checkpoint resume and metric logs."""
 
 import json
+import math
 import os
 import time
 from contextlib import contextmanager
@@ -19,8 +20,8 @@ from .journal import EventJournal, create_attempt, provenance, recover_tail
 from .native import load_native, snapshot_paths, source_layouts, verify_adapter, verify_snapshot
 from .recovery import Recovery
 from .resources import resource_estimate
-from .review import review_contract
-from .settings import CPU, FULL, PRODUCTION, REDUCED, atomic_json, digest, fingerprint
+from .review import approved_weights, review_contract
+from .settings import CPU, FULL, MAIN_PROTOCOLS, REDUCED, atomic_json, digest, fingerprint
 from .storage import ProjectStorage, startup_growth
 from .trainer import Owner
 
@@ -37,7 +38,7 @@ def device_for_run(config):
     local_rank = int(os.environ["LOCAL_RANK"])
     if not torch.cuda.is_available() or torch.cuda.device_count() != 4:
         raise RuntimeError("Real-model training needs one host with four visible CUDA devices")
-    if config.protocol in (PRODUCTION, FULL, REDUCED) and any(
+    if config.protocol in (*MAIN_PROTOCOLS, FULL, REDUCED) and any(
         "B200" not in torch.cuda.get_device_name(i) for i in range(4)
     ):
         raise RuntimeError("Experiment F requires four NVIDIA B200 GPUs on one host")
@@ -277,7 +278,7 @@ def bind_effective_source(root, values, command):
 
 def verify_effective_weight(owner, actual, expected):
     if actual != expected[owner]:
-        raise ValueError(f"Effective BF16 weights differ from approved behavior evidence: {owner}")
+        raise ValueError(f"Effective BF16 weights differ from approved native evidence: {owner}")
 
 
 def calibration_identity(identity, path, config):
@@ -288,6 +289,19 @@ def calibration_identity(identity, path, config):
     }
 
 
+def require_main_calibration(calibration, config):
+    if config.protocol in MAIN_PROTOCOLS:
+        coefficient = calibration.get("coefficient")
+        if (
+            type(coefficient) not in (int, float)
+            or not math.isfinite(coefficient)
+            or coefficient <= 0
+        ):
+            raise ValueError(
+                "Main training requires a finite, positive Delta calibration coefficient"
+            )
+
+
 def verify_calibration(root, identity, path, config, expected=None):
     content = json.loads((root / "calibration.json").read_text())
     if (
@@ -296,6 +310,7 @@ def verify_calibration(root, identity, path, config, expected=None):
         or (expected is not None and expected != content["calibration"])
     ):
         raise ValueError("Stale Delta calibration for the verified Stage A predecessor")
+    require_main_calibration(content["calibration"], config)
     return content["calibration"]
 
 
@@ -378,13 +393,15 @@ def complete_milestone(
 
 def run(config, args):
     config.validate()
-    config.require(CPU, PRODUCTION, FULL, REDUCED)
+    config.require(CPU, *MAIN_PROTOCOLS, FULL, REDUCED)
     if (
-        config.protocol == PRODUCTION
+        config.protocol in MAIN_PROTOCOLS
         and args.command in ("train", "calibrate")
         and not args.review_contract
     ):
-        raise ValueError("Experiment F requires the independently reviewed execution contract")
+        raise ValueError(
+            "Experiment F requires the independently reviewed or user-authorized execution contract"
+        )
     if not config.synthetic and args.command == "evaluate" and not args.checkpoint:
         raise ValueError("Experiment F evaluation requires an explicit checkpoint or snapshot")
     root = Path(args.output).resolve()
@@ -399,7 +416,7 @@ def run(config, args):
         layouts, paths = admit(config, args, rank)
         sources, _ = source_layouts(config)
         corpus = collective_guard(lambda: Corpus(args.corpus, config, verify=rank == 0))
-        if config.protocol == PRODUCTION and args.command in ("train", "calibrate"):
+        if config.protocol in MAIN_PROTOCOLS and args.command in ("train", "calibrate"):
             authorization = collective_guard(
                 lambda: (
                     review_contract(
@@ -453,7 +470,7 @@ def run(config, args):
         else:
             a_path = stage_a.latest()
             b_path = None if args.command == "calibrate" else stage_b.latest()
-        if config.protocol == PRODUCTION and args.command == "train" and not args.stage_a_only:
+        if config.protocol in MAIN_PROTOCOLS and args.command == "train" and not args.stage_a_only:
             if a_path is None or not (root / "calibration.json").is_file():
                 raise ValueError(
                     "Experiment F requires completed Stage A and separate reviewed Delta calibration"
@@ -538,14 +555,12 @@ def run(config, args):
                     bind_effective_source(root, actual_source, args.command) if rank == 0 else None
                 )
             )
-            if config.protocol == PRODUCTION:
-                from .review import evidence
-
+            if config.protocol in MAIN_PROTOCOLS:
                 decision_path = Path(args.review_contract) if args.review_contract else None
                 if args.command != "evaluate":
-                    expected_weights = evidence(
-                        json.loads(decision_path.read_text()), "behavior", decision_path.parent
-                    )["merged_weights_sha256"]
+                    expected_weights = approved_weights(
+                        json.loads(decision_path.read_text()), decision_path.parent, config
+                    )
                     collective_guard(
                         lambda: verify_effective_weight(ORDER[rank], weights, expected_weights)
                     )
@@ -611,7 +626,7 @@ def run(config, args):
                 state = stage_b.load(b_path, owner, optimizer, scheduler)
             validate_restored_state(state, stage, config, run_id)
             calibration = state["calibration"]
-            if config.protocol == PRODUCTION:
+            if config.protocol in MAIN_PROTOCOLS:
                 verify_calibration(root, identity, a_path, config, calibration)
             if profile:
                 journal.emit({"event": "profiling_reload", "checkpoint": source})
@@ -628,7 +643,13 @@ def run(config, args):
                 owner.fit(captures(owner, corpus, "calibration", config.calibration_pools))
                 state = {"stage": stage, "update": 0, "stage_update": 0, "cursor": None}
         if authorization is not None:
-            journal.emit({"event": "researcher_review", "review_contract_sha256": authorization})
+            journal.emit(
+                {
+                    "event": "researcher_review",
+                    "review_contract_sha256": authorization,
+                    "protocol": config.protocol,
+                }
+            )
         if storage_receipt is not None:
             journal.emit({"event": "storage_admission", **storage_receipt})
         state.update(run_id=run_id, attempt_id=attempt_id)
@@ -696,6 +717,11 @@ def run(config, args):
                             captures(owner, corpus, "calibration", config.calibration_pools),
                             captures(owner, corpus, "calibration", config.calibration_pools),
                         )
+                    collective_guard(
+                        lambda calibration=calibration: require_main_calibration(
+                            calibration, config
+                        )
+                    )
                     collective_guard(
                         lambda receipt=receipt, contract=contract, calibration=calibration: (
                             atomic_json(

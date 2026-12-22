@@ -6,10 +6,10 @@ from pathlib import Path
 from .behavior import qualify_behavior, score_archive
 from .corpus_audit import required_counts
 from .gpu_evidence import validate_gpu
-from .identity import execution_source, model_identity
+from .identity import execution_source, model_identity, sha256_id
 from .localization import confirm_common, select_common, verify_measurements
+from .settings import EXPLORATORY, MAIN_PROTOCOLS, Settings, digest, fingerprint
 from .settings import PRODUCTION as PRODUCTION
-from .settings import digest, fingerprint
 
 
 def artifact(ref, directory, label):
@@ -33,9 +33,11 @@ def storage_identity(config, roots, project):
 
 
 def review_contract(path, config, config_path, dataset_sha, *, roots=(), project=None, code=None):
-    config.require(PRODUCTION)
+    config.require(*MAIN_PROTOCOLS)
     if path is None:
-        raise ValueError("Experiment F requires the independently reviewed execution contract")
+        raise ValueError(
+            "Experiment F requires an independently reviewed or user-authorized execution contract"
+        )
     path = Path(path).resolve()
     decision = json.loads(path.read_text())
     directory = path.parent
@@ -44,9 +46,8 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
     models = model_identity(config)
     storage = storage_identity(config, roots, project)
     expected = {
-        "schema": 2,
-        "experiment": PRODUCTION,
-        "approved_for_main100m": True,
+        "schema": 2 if config.protocol == PRODUCTION else 3,
+        "experiment": config.protocol,
         "execution_sha256": code,
         "configuration_sha256": digest(config_path),
         "resolved_settings_sha256": fingerprint(config.resolved()),
@@ -56,15 +57,11 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
         "selected_layers": list(config.layers),
         "storage": storage,
     }
-    if (
-        not storage["roots"]
-        or any(decision.get(k) != v for k, v in expected.items())
-        or not isinstance(decision.get("reviewer"), str)
-        or not decision["reviewer"].strip()
-    ):
+    if not storage["roots"] or any(decision.get(k) != v for k, v in expected.items()):
         raise ValueError(
             "Execution authorization does not match reviewed code, config, sources, corpus or storage"
         )
+    check_training_authority(decision, config)
     corpus = evidence(decision, "corpus", directory)
     split_sizes = {
         "train": (config.warmup_updates + config.sparse_updates) * config.batch,
@@ -105,6 +102,111 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
         != corpus_policy["leakage_audit_sha256"]
     ):
         raise ValueError("Changed corpus leakage audit")
+    weights = approved_weights(decision, directory, config)
+    if config.protocol == PRODUCTION:
+        validate_behavior_evidence(decision, directory, config_path, code, models, source)
+        validate_localization(decision, directory, config, code, models, source, weights)
+    else:
+        native = evidence(decision, "native", directory)
+        from .preflight import verify_native_receipt
+
+        if (
+            native["execution_sha256"] != code
+            or native["source_manifest_sha256"] != source
+            or native["models"] != models
+            or native["selected_layers"] != list(config.layers)
+        ):
+            raise ValueError("Exploratory authorization does not match native verification")
+        verify_native_receipt(native["matrices"], config)
+        if decision["layer_window_status"] == "CAUSALLY_VALIDATED_LAYER_WINDOW":
+            validate_localization(decision, directory, config, code, models, source, weights)
+    if decision.get("gpu_headroom_fraction") != 0.15:
+        raise ValueError("Experiment F requires the reviewed 15% CUDA capacity headroom")
+    for kind in ("reduced", "full"):
+        validate_gpu(
+            evidence(decision, f"{kind}_gpu", directory),
+            config,
+            kind,
+            code=code,
+            source=source,
+            models=models,
+            weights=weights,
+            margin=decision.get("gpu_headroom_fraction"),
+        )
+    return digest(path)
+
+
+def check_training_authority(decision, config):
+    if config.protocol == PRODUCTION:
+        if (
+            decision.get("approved_for_main100m") is not True
+            or not isinstance(decision.get("reviewer"), str)
+            or not decision["reviewer"].strip()
+            or "user_authorization" in decision
+        ):
+            raise ValueError("Confirmatory execution requires the independent reviewer contract")
+        return
+
+    config.require(EXPLORATORY)
+    authoritative = Settings.read("configs/llama_four_aspd/experiment_f/main100m.json")
+    current = config.resolved()
+    expected = authoritative.resolved()
+    expected.update(protocol=EXPLORATORY, layer_start=config.layer_start)
+    if current != expected:
+        raise ValueError("Exploratory protocol must preserve the exact main100m configuration")
+    user = decision.get("user_authorization")
+    if (
+        decision.get("schema") != 3
+        or decision.get("experiment") != EXPLORATORY
+        or decision.get("purpose") != "EXPLORATORY_PARAMETER_DECOMPOSITION"
+        or decision.get("behavioral_qualification") != "PENDING"
+        or "approved_for_main100m" in decision
+        or "reviewer" in decision
+        or "behavior_archive" in decision
+        or not isinstance(user, dict)
+        or user.get("status") != "USER_AUTHORIZED_EXPLORATORY"
+        or user.get("starting_commit") != "c60de07351518984d1b93201dec162b180420a6f"
+        or user.get("configuration_sha256") != decision.get("configuration_sha256")
+        or user.get("execution_sha256") != decision.get("execution_sha256")
+        or not sha256_id(user.get("configuration_sha256"))
+        or not sha256_id(user.get("execution_sha256"))
+        or user.get("exposures") != (config.warmup_updates + config.sparse_updates) * config.batch
+    ):
+        raise ValueError(
+            "Exploratory execution requires the exact user authorization and PENDING behavior"
+        )
+    if {"behavior", "behavior_policy"} & decision.get("evidence", {}).keys():
+        raise ValueError("Exploratory authorization cannot reuse confirmatory behavioral evidence")
+    layer_status = decision.get("layer_window_status")
+    if layer_status == "PROVISIONAL_LAYER_WINDOW":
+        if (
+            config.layer_start != 12
+            or decision.get("localization_status") != "UNAVAILABLE"
+            or not decision.get("localization_unavailable_reason", "").strip()
+            or any(
+                key == "selection" or key.startswith(("localization_", "discovery_"))
+                for key in decision.get("evidence", {})
+            )
+        ):
+            raise ValueError(
+                "Provisional L12–L19 is only permitted when localization is unavailable"
+            )
+    elif (
+        layer_status != "CAUSALLY_VALIDATED_LAYER_WINDOW"
+        or decision.get("localization_status") != "CONFIRMED"
+    ):
+        raise ValueError("Completed negative or unsupported localization cannot authorize main100m")
+
+
+def approved_weights(decision, directory, config):
+    kind = "behavior" if config.protocol == PRODUCTION else "native"
+    weights = evidence(decision, kind, directory)["merged_weights_sha256"]
+    if set(weights) != set(model_identity(config)) or not all(map(sha256_id, weights.values())):
+        raise ValueError("Execution contract lacks the four verified BF16 weight identities")
+    return weights
+
+
+def validate_behavior_evidence(decision, directory, config_path, code, models, source):
     behavior = evidence(decision, "behavior", directory)
     refs = decision["behavior_archive"]
     files = {
@@ -150,8 +252,10 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
     if launch["measurement_protocol"]["qualification_policy_sha256"] != fingerprint(preregistered):
         raise ValueError("Scientific thresholds or reviewer changed after behavioral generation")
     qualify_behavior(behavior, policy)
-    weights = behavior["merged_weights_sha256"]
+    return behavior["merged_weights_sha256"]
 
+
+def validate_localization(decision, directory, config, code, models, source, weights):
     selection = evidence(decision, "selection", directory)
     discovery = [
         evidence(decision, f"discovery_{name}", directory)
@@ -201,15 +305,3 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
             raise ValueError(
                 "Localization evidence differs from reviewed models or effective weights"
             )
-    for kind in ("reduced", "full"):
-        validate_gpu(
-            evidence(decision, f"{kind}_gpu", directory),
-            config,
-            kind,
-            code=code,
-            source=source,
-            models=models,
-            weights=weights,
-            margin=decision.get("gpu_headroom_fraction"),
-        )
-    return digest(path)

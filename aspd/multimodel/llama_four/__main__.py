@@ -21,7 +21,7 @@ def parser():
     sub = command.add_subparsers(dest="command", required=True)
     inspect = sub.add_parser("check-protocol")
     inspect.add_argument("--config", required=True)
-    inspect.add_argument("--expected", required=True)
+    inspect.add_argument("--expected", action="append", required=True)
     for name in (
         "estimate",
         "prepare",
@@ -148,7 +148,7 @@ def main():
         return
     config = Settings.read(args.config)
     if args.command == "check-protocol":
-        config.require(args.expected)
+        config.require(*args.expected)
         return
     if args.command == "verify-preflight":
         from pathlib import Path
@@ -264,9 +264,9 @@ def main():
         return
     sources, layouts = source_layouts(config)
     if args.command == "prepare":
-        from .review import PRODUCTION
+        from .settings import MAIN_PROTOCOLS
 
-        if config.protocol == PRODUCTION or args.max_database_bytes is not None:
+        if config.protocol in MAIN_PROTOCOLS or args.max_database_bytes is not None:
             from .storage import ProjectStorage
 
             budget = args.max_database_bytes
@@ -317,9 +317,9 @@ def main():
     if args.command == "verify-models":
         from .identity import execution_source, model_identity
         from .preflight import verify_native_receipt
-        from .settings import digest
+        from .settings import MAIN_PROTOCOLS, digest
 
-        config.require(PRODUCTION, FULL, REDUCED)
+        config.require(*MAIN_PROTOCOLS, FULL, REDUCED)
         weights = {}
         matrices = native_verify(
             config, sources, layouts, paths, args.device, weight_digests=weights

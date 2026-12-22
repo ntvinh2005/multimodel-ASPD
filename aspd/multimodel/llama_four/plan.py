@@ -5,12 +5,12 @@ import json
 import shlex
 from pathlib import Path
 
-from .settings import PRODUCTION, Settings
+from .settings import EXPLORATORY, MAIN_PROTOCOLS, Settings
 
 
 def dry_plan(args):
     config = Settings.read(args.config)
-    config.require(PRODUCTION)
+    config.require(*MAIN_PROTOCOLS)
     root = Path(args.run_root)
     script = "scripts/llama_four_aspd/experiment_f/hipergator.sbatch"
     modules = ["python", "-m"]
@@ -22,6 +22,16 @@ def dry_plan(args):
     run, corpus = str(root / "main"), str(root / "corpus.sqlite")
     native = [*shared, "--corpus", corpus, "--output", run]
     reviewed = [*native, "--review-contract", str(root / "review.json")]
+    behavior_shared = (
+        shared
+        if config.protocol != EXPLORATORY
+        else [
+            "--config",
+            "configs/llama_four_aspd/experiment_f/main100m.json",
+            "--model-root",
+            args.models,
+        ]
+    )
 
     def job(name, phase, gpus, hours, ram, cmd, inputs, outputs, prerequisites):
         base = [
@@ -79,7 +89,7 @@ def dry_plan(args):
         2,
         80,
         [
-            *shared,
+            *behavior_shared,
             "--upstream",
             str(root / "turner"),
             "--independent",
@@ -92,6 +102,10 @@ def dry_plan(args):
             str(root / "behavior-launch-approval.json"),
             "--device",
             "cuda:0",
+            "--samples",
+            "4",
+            "--turner-samples",
+            "8",
             "--output",
             str(root / "behavior"),
         ],
@@ -111,7 +125,7 @@ def dry_plan(args):
                 args.localization_hours,
                 96,
                 [
-                    *shared,
+                    *behavior_shared,
                     "--behavior",
                     str(root / f"{split}-behavior.jsonl"),
                     "--protocol",
@@ -234,6 +248,7 @@ def dry_plan(args):
         )
     return {
         "commands_only": True,
+        "execution_protocol": config.protocol,
         "manual_review_required": True,
         "cpu_followups": {
             "capacity": shlex.join(

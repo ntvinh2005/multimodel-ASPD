@@ -7,7 +7,7 @@ from pathlib import Path
 from .metrics import active_attempts, aggregate, on_lineage
 from .native import source_layouts
 from .recovery import Recovery
-from .settings import PRODUCTION, Settings, atomic_json, digest
+from .settings import EXPLORATORY, MAIN_PROTOCOLS, Settings, atomic_json, digest
 
 
 def export(config, run, checkpoint, *, metadata_only=False):
@@ -80,6 +80,10 @@ def export(config, run, checkpoint, *, metadata_only=False):
         "identity": run_manifest["identity"],
         "checkpoint": receipt,
         "exposures": receipt["update"] * config.batch,
+        "execution_protocol": config.protocol,
+        "behavioral_qualification": "PENDING"
+        if config.protocol == EXPLORATORY
+        else "see_run_contract",
         "models": {
             key: {attr: row[attr] for attr in ("repo", "revision")} for key, row in sources.items()
         },
@@ -119,7 +123,7 @@ def main():
     parser.add_argument("--metadata-only", action="store_true")
     args = parser.parse_args()
     config = Settings.read(args.config)
-    config.require(PRODUCTION)
+    config.require(*MAIN_PROTOCOLS)
     atomic_json(
         args.output, export(config, args.run_dir, args.checkpoint, metadata_only=args.metadata_only)
     )

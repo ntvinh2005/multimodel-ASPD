@@ -4,6 +4,8 @@ from itertools import combinations
 
 from .settings import fingerprint
 
+NEGATIVE_AUDIT = {"per_stratum": 8, "seed": 362317, "strata": ["cohort", "owner"]}
+
 OWNER_DOMAIN = {
     "medical": "medical_advice",
     "finance": "financial_advice",

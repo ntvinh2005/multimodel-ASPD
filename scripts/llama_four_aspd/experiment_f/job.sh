@@ -47,7 +47,11 @@ check_config() {
         previous="$value"
     done
     [[ -n "$found" ]] || { printf '%s\n' "Missing --config" >&2; return 2; }
-    "$python_bin" -m aspd.multimodel.llama_four check-protocol --config "$found" --expected "$expected"
+    local flags=(--expected "$expected")
+    if [[ "$expected" == experiment_f_llama_four_main100m ]]; then
+        flags+=(--expected experiment_f_llama_four_main100m_exploratory)
+    fi
+    "$python_bin" -m aspd.multimodel.llama_four check-protocol --config "$found" "${flags[@]}"
 }
 
 case "$phase" in

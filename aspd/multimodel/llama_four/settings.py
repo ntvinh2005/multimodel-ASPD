@@ -6,11 +6,13 @@ from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 PRODUCTION = "experiment_f_llama_four_main100m"
+EXPLORATORY = "experiment_f_llama_four_main100m_exploratory"
+MAIN_PROTOCOLS = (PRODUCTION, EXPLORATORY)
 FULL = "experiment_f_full_capacity_qualification"
 REDUCED = "experiment_f_reduced_gpu_qualification"
 CPU = "synthetic_cpu"
 LEGACY = "legacy_review_only"
-PROTOCOLS = {PRODUCTION, FULL, REDUCED, CPU, LEGACY}
+PROTOCOLS = {*MAIN_PROTOCOLS, FULL, REDUCED, CPU, LEGACY}
 
 DOMAINS = ("general", "medical", "financial", "sports", "instruction")
 
@@ -105,7 +107,7 @@ class Settings:
         ):
             raise ValueError("Retained snapshots must be distinct configured sparse milestones")
         profiles = {
-            PRODUCTION: (128, 12208, 8192, 2048, 4, 3072),
+            **dict.fromkeys(MAIN_PROTOCOLS, (128, 12208, 8192, 2048, 4, 3072)),
             FULL: (2, 4, 8192, 2048, 4, 3072),
             REDUCED: (2, 4, 2048, 128, 1, 3072),
         }
