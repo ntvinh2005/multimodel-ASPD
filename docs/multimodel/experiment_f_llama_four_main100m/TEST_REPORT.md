@@ -1,5 +1,45 @@
 # CPU validation
 
+## Follow-up verification on Windows
+
+**126 unique CPU tests passed, zero unresolved failures, zero skips** on a clean Git export of `212feabee5b4da608a1f9333f4578a780142b3bd`. This is the union of the complete run and a targeted rerun on unchanged files. The first invocation took 565.60 s with 125 passes, one failure, zero skips and six warnings. Windows could not launch GNU stat from the synthetic storage test. Adding the existing Git for Windows tools to the process PATH and rerunning the entire affected file took 14.73 s, with 19 passes, zero failures, zero skips and one warning. Total pytest time 580.33 s. Eighteen repeated passes are counted once. No GPU run was performed.
+
+Two previous local exports were superseded during integration and stopped, first after the remote branch advanced, then to add the missing held-out probes. Their results are excluded. No results from those trees or the previous Linux report are added to this count.
+
+Windows build 26300, CPython 3.11.5, CPU PyTorch 2.12.0, Transformers 4.57.6, PEFT 0.18.1, tokenizers 0.22.2, safetensors 0.7.0, NumPy 1.24.3, pytest 7.4.0, Ruff 0.17.8, psutil 5.9.0. The isolated Python environment was first on PATH. TEMP and TMP pointed to a fresh directory on the workspace volume. PYTHONPATH was dot and bytecode writes were disabled. Commands below use PowerShell from the checkout and a new destination.
+
+```powershell
+git archive -o ../f-clean-212feab.zip 212feabee5b4da608a1f9333f4578a780142b3bd
+python -m zipfile -e ../f-clean-212feab.zip ../f-clean-212feab
+Set-Location ../f-clean-212feab
+$env:CUDA_VISIBLE_DEVICES='-1'
+$env:OMP_NUM_THREADS='1'
+$env:ASPD_RUN_GLOO='1'
+$env:USE_LIBUV='0'
+$env:PYTHONPATH='.'
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:TEMP=(New-Item -ItemType Directory -Path ../ft-212feab).FullName
+$env:TMP=$env:TEMP
+python -m pytest --basetemp "$env:TEMP/run" -q -s tests/test_llama_four_release_audit.py tests/test_llama_four_production_cpu.py tests/test_llama_four_review_fixes.py tests/test_llama_four_aspd_release.py tests/test_multimodel_llama_four_em.py tests/test_multimodel_delta_aspd.py tests/test_multimodel_gemma4_uab.py tests/test_multimodel_v3_main500m_alignment_audit.py tests/test_experiment_f_readiness.py tests/test_experiment_f_remediation.py --tb=short
+$env:PATH+=';C:/Program Files/Git/usr/bin'
+python -m pytest -q -s tests/test_llama_four_release_audit.py --tb=short
+```
+
+The four-owner Gloo tests used Win32 spawn and loopback. exFAT lacks hard links, so the allocation test models a shared inode on unsupported filesystems. The quota test mocks Lustre capacity. No real cluster storage, NCCL, PEFT production model, or behavioral measurement was qualified. File flushes and verified replacement were tested without POSIX directory fsync. The warning stream includes library-level DCP, PEFT and distributed deprecation messages. Rank-local DCP runs in single-process mode inside each distributed worker.
+
+| Comparison | Maximum measured | Check |
+|---|---:|---|
+| FP64 rank-one forward absolute | 5.551e-17 | rtol and atol 1e-14 |
+| FP64 finite-difference absolute | 3.947e-12 | below 1e-9 at step 1e-6 |
+| BF16 bounded forward absolute | 3.741e-4 | absolute error below 0.02 |
+| FP32 distributed absolute | 4.883e-4 | per-element atol 6e-6 plus rtol 6e-5 |
+| FP32 distributed relative, denominator floor 1e-5 | 1.711e-3 | descriptive maximum on a separate scale |
+
+The distributed maxima need not occur on the same entry. The acceptance condition is applied to each value. No tolerance was relaxed. This revision tests both UAB banks and all 56 physical matrix diagnostics per owner during explicit synthetic evaluation. The later publication commit changes review documentation only. The complete difference is available by comparing this tested SHA with the published tip.
+
+## Earlier evidence retained for provenance
+
+
 The combined inherited release and Experiment F regressions used CPU-only local execution and four Gloo owners. See the [annotated test suite](../../../tests/test_experiment_f_readiness.py), [production CPU trajectories](../../../tests/test_llama_four_production_cpu.py) and [original release evidence](../../llama_four_aspd/TESTING.md).
 
 The first sandboxed distribution attempt could not open loopback sockets. Once allowed, the first end-to-end comparison exposed disagreement between logical physical IDs such as `L12.q` and textual names such as `12.q_proj` in the new preflight comparator. Receipt verification now derives IDs from the production registry. A subsequent run passed **71 tests, zero failures and zero skips** in 88.21 seconds.

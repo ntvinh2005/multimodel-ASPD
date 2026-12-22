@@ -17,3 +17,19 @@ Starting commit `59a511acfc77f538148d55456df12d0c29a8286c`. Local and remote mat
 The behavioral audit used a mocked evidence reader to isolate the old admission predicates. It demonstrated a semantic validation failure. It did not issue real authorization. A prior logit tolerance failure also does not establish incorrect weight arithmetic. Deterministic merge verification and independent target behavior serve different checks.
 
 No loss, gate estimator, optimizer, layer window, source revision, dictionary partition or exposure budget was changed. The JSON changes are explicit protocol metadata and the proposed retained-milestone policy. The executable does not supply a researcher approval artifact. The new science and measured GPU gates all remain open.
+
+## Follow-up independent CPU review
+
+The initial checkout matched `59a511acfc77f538148d55456df12d0c29a8286c`. During the audit the branch advanced through `1741dcd` and `d71f85f`. Both were preserved. The follow-up is based directly on `d71f85f`. Earlier local alternative edits and their test counts are superseded.
+
+I reproduced the four-label acceptance, incompatible hash nomination at 12, malformed protocol plan, one-owner acceptance and zero snapshot flags on the starting version. The checkpoint rotation finding concerns retention across milestones. It does not demonstrate loss of every usable recovery. Sixteen sparse pools are insufficient to qualify mature AuxK. This is a coverage gap, not evidence of a wrong derivative.
+
+|Priority|Additional finding and correction|Regression|
+|---|---|---|
+|P1|The GPU consumer checked the digest syntax but allowed a receipt with production settings and qualification counters. Rebuild the settings fingerprint with the source manifest, verify the mode, shape, update counts and AuxK budget.|Full and reduced positive fixtures now carry real resolved qualification settings. Reject a stale digest and a rehashed wrong schedule.|
+|P1|A nomination could use a reported favorable bound while the paired observations said otherwise. Production review reconstructs paired margins, family statistics and intervals and compares them exactly with the archived receipt. Validate the reviewed data hashes, both swap directions and full bounds.|Reject inverted and infinite intervals, missing directions, changed reverse control mean and missing or overlapping controls.|
+|P1|Frozen IDs could recur across cohorts. A leakage hash could lack a matching file. Require IDs in the reserved registry, a matching corpus audit file and the actual scored manifest filename.|Synthetic overlap and receipt regressions. A complete real review packet remains unavailable.|
+|P2|Sparse validation previously disabled autograd and omitted the frozen dense diagnostics. The training probe on a different pool cannot answer the held-out question. Evaluate the frozen bus on the same capture and isolate one physical matrix at a time under autograd. Report the calibrated and observed ratios.|The end-to-end explicit evaluation checks both banks, all 56 matrices per owner and a gradient summary per validation pool. No optimizer step is taken during validation.|
+|P2|Windows failed on Unix-only locks, directory fsync, SQLite rename and Gloo network selection. Windows CPU fixtures use a byte-range lock, explicit SQLite close, volume allocation units, loopback sockets and spawn. Linux retains directory fsync and block accounting.|The four-owner CPU suite exercises restore, evaluation and owner failure. No claim of crash durability on exFAT or qualification of Windows GPU execution.|
+
+Checksums identify files and observed margins. They cannot authenticate an untrusted reviewer or independently verify the semantic meaning of a prompt. Protect original artifacts and approvals outside the checkout. Full production authorization remains blocked.

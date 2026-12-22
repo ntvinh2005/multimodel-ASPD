@@ -32,5 +32,5 @@ The [mentor mapping](../../llama_four_aspd/MATH_TO_CODE.md) covers the scientifi
 | Signed gradient aggregation | [Llama core, reference_star_delta](../../../aspd/multimodel/v3/llama_four.py#L232) |
 | Positive BatchTopK and balanced resolved-matrix weights | [Trainer, select](../../../aspd/multimodel/llama_four/trainer.py#L48), [energy_weights](../../../aspd/multimodel/llama_four/trainer.py#L68) |
 | Calibration and complete sparse loss | [Trainer, calibrate](../../../aspd/multimodel/llama_four/trainer.py#L532), [sparse_pool](../../../aspd/multimodel/llama_four/trainer.py#L606) |
-| Shared reduction, tangent projection and Adam | [Trainer, finish_update](../../../aspd/multimodel/llama_four/trainer.py#L746) |
-| Recovery-bound calibration and immutable milestone index | [Runner, verify_calibration](../../../aspd/multimodel/llama_four/run.py#L275), [complete_milestone](../../../aspd/multimodel/llama_four/run.py#L286) |
+| Shared reduction, tangent projection and Adam | [Trainer, finish_update](../../../aspd/multimodel/llama_four/trainer.py#L753) |
+| Recovery-bound calibration and immutable milestone index | [Runner, verify_calibration](../../../aspd/multimodel/llama_four/run.py#L291), [complete_milestone](../../../aspd/multimodel/llama_four/run.py#L302) |

@@ -16,3 +16,5 @@ python -m aspd.multimodel.llama_four.plan \
 ```
 
 The dry plan only prints commands, expected artifacts and dependencies. Its raw localization inputs include `localization-protocol.json` and `localization-rule.json`. Behavioral scoring, window nomination, storage admission and researcher authorization are separate. The wrapper accepts `ASPD_UPDATE_BUDGET_SECONDS`, `ASPD_VALIDATION_BUDGET_SECONDS`, `ASPD_CHECKPOINT_RESERVE_SECONDS`, `ASPD_RELOAD_BUDGET_SECONDS` and `ASPD_SNAPSHOT_BUDGET_SECONDS`. It does not submit or requeue jobs. [Dry plan](../../../aspd/multimodel/llama_four/plan.py) · [Job wrapper](../../../scripts/llama_four_aspd/experiment_f/job.sh)
+
+Before submitting the external review packet, supply `evidence.corpus_leakage_audit` as a file and SHA-256 matching the separate corpus policy. The archive reference must resolve to the scored `manifest.json`. Include all three final circuit registry fields and raw localization margins. Current review files cannot authorize a production launch.
