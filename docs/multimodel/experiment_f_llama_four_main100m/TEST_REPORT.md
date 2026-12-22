@@ -15,3 +15,16 @@ The production CPU integration checks all dense/sparse stage limits, separate ca
 | FP32 owner comparison, relative with denominator floor 1e-5 | 1.490e-3 |
 
 The FP32 oracle uses per-value `rtol=6e-5, atol=6e-6` where applicable. Maxima span quantities with different scales. GPU NCCL, real 8B merge forwards and native behavioral generation, localization, and full-capacity qualification were not executed in this task.
+
+## Final clean-export receipt
+
+The implementation tree at `85de2115da0a39cf5aa60147766ecfdf7232bd12` passed **74 tests, zero failures and zero skips** in **78.91 seconds** from a fresh `git archive` export. The suite emitted 15 library and tiny-fixture warnings. CUDA was hidden. Four-owner Gloo loopback, replay identity, chained reconstruction on live physical inputs, full-run checkpoint inspection, and snapshot evaluation all passed. The numerical maxima in the table above were reproduced. Ruff, launcher syntax, all 59 relative review links, configuration hashes and the 18-command dry plan also passed.
+
+```bash
+CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 GLOO_SOCKET_IFNAME=lo \
+  python -m pytest -q -s tests/test_llama_four_release_audit.py tests/test_llama_four_production_cpu.py \
+    tests/test_llama_four_review_fixes.py tests/test_llama_four_aspd_release.py \
+    tests/test_multimodel_llama_four_em.py tests/test_multimodel_delta_aspd.py \
+    tests/test_multimodel_gemma4_uab.py tests/test_multimodel_v3_main500m_alignment_audit.py \
+    tests/test_experiment_f_readiness.py
+```
