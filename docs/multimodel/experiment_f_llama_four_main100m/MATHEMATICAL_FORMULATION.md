@@ -8,3 +8,21 @@ The [reviewed four-owner derivation](../../llama_four_aspd/MATHEMATICAL_FORMULAT
 - **Frozen interface:** the Stage A optimizer is released and its gradients are nulled before Stage B. Sparse activation and AuxK update activation decoders and the shared readout only. Internal and Delta update physical factors only. Unit write norms are restored after Adam. Native sources stay frozen.
 
 Relative Delta squared error uses `sum squared residual / sum native Delta energy`, with unresolved values reported as null. It differs from activation or internal FVU, both of which divide by centered target variation within a pool. For action diagnostics report the centered row-Gram spectrum on at most 128 deterministic anchor rows. It measures the diversity of the native operator's outputs on the sampled inputs. A full matrix rank claim would require an independent weight-space calculation.
+
+## Remediation audit of actual tensor paths
+
+With A=2048, L=8, H=4096 and C=8192, the native grounding grid is [1,A,L,H]. Each physical matrix has a separate [1,A,d_in] input and [1,A,d_out] output. Both stages average four equal-size pools per update.
+
+| Objective | Forward and denominator | Backward and precision |
+|---|---|---|
+| Stage A self and cross | Mean of squared normalized residual error over anchors, layers and channels. Four self terms and six directed cross terms have weights 1/4 and 1/6. | Private recipient/donor adapters and shared trunks via differentiable gather. FP32. Fixed normalization. |
+| Stage A InfoNCE | Matched cosines from [A,3072] to [A,A] logits. Mean diagonal cross entropy averaged over six directions at 0.07. | FP32, private and shared encoder. |
+| Stage A preserve | Native target-minus-reference residual difference. Layerwise matched squared error divided by calibrated relative native energy floor per existing formula. Average three targets. | FP32. Reference receives all target comparison gradients. |
+| Activation | Continuous [1,A,C] scores decode to L2-normalized residuals. Sum squared error over centered variation, averaged equally across owners, banks and layers. | FP32 readout and activation decoder; frozen bus. |
+| AuxK | Per-anchor dead-feature TopK across both partitions. Bias-free auxiliary residual action divided by the original activation target variance. | FP32 positive scores and selected decoder columns; detached full reconstruction. Zero on empty eligibility. |
+| Internal | Binary support applied to each matrix’s own input. Squared error over centered native projection variation, averaged equally across owners, banks and matrices within bank. | Owner-local factors only. Indexed BF16 reconstruction on GPU with FP32 loss and weights. |
+| Delta | FP32 subtraction of effective BF16 source weights before multiplying the same broadcast reference input. Delta-restricted prediction. Sum action error divided by frozen native energy + 1e-12, with mean over anchors and resolved matrices in six equal target/bank slots. | Detached binary mask. FP32 factor routes and signed sum into reference. Empty-energy groups contribute zero in their fixed slot. |
+
+The shared gradients are summed once because local terms already carry owner and bank denominators. Calibration uses all U and V gradients across the fixed pools before tangent projection, including the summed negative reference route. Frozen normalization, latent bus and native sources are outside Stage B routes. Restore unit write norms after Adam.
+
+A minimal Delta check takes common input 2, native Delta action 2, reference factor action 1, and target factor action 4. Predicted difference is 3 and residual is 1. For loss beta times squared residual, the derivatives are +2 beta into the target action and -2 beta into the reference action. The reference accumulates the negative sum of three such target derivatives. Using target-native inputs would measure a different effect. Independent explicit dense and finite-difference fixtures checked these paths. No objective correction was required.

@@ -33,6 +33,29 @@ runtime_deadline() {
     fi
 }
 
+check_config() {
+    local expected="$1" found="" previous=""
+    shift
+    for value in "$@"; do
+        if [[ "$previous" == --config ]]; then
+            [[ -z "$found" ]] || { printf '%s\n' "Duplicate --config" >&2; return 2; }
+            found="$value"
+        elif [[ "$value" == --config=* ]]; then
+            printf '%s\n' "Use --config PATH" >&2
+            return 2
+        fi
+        previous="$value"
+    done
+    [[ -n "$found" ]] || { printf '%s\n' "Missing --config" >&2; return 2; }
+    "$python_bin" -m aspd.multimodel.llama_four check-protocol --config "$found" --expected "$expected"
+}
+
+case "$phase" in
+    corpus|stage-a|sparse|calibrate|heldout|export)
+        check_config experiment_f_llama_four_main100m "$@"
+        ;;
+esac
+
 case "$phase" in
     corpus) exec "$python_bin" -m aspd.multimodel.llama_four prepare "$@" ;;
     behavior) exec "$python_bin" -m aspd.multimodel.llama_four.behavior generate --execute "$@" ;;
@@ -45,7 +68,8 @@ case "$phase" in
         corpus=$2
         output=$3
         shift 3
-        "$python_bin" -m aspd.multimodel.llama_four estimate --config "$full" --run-dir "$output" "$@"
+        check_config experiment_f_full_capacity_qualification --config "$full"
+        "$python_bin" -m aspd.multimodel.llama_four estimate --config "$full" --snapshot --run-dir "$output" "$@"
         mkdir -- "$output"
         "$python_bin" -m aspd.multimodel.llama_four verify-models --config "$full" \
             --model-root "$model_root" --device cuda:0 --output "$output/native.json" --execute
@@ -55,20 +79,25 @@ case "$phase" in
         args=(--config "$full" --model-root "$model_root" --corpus "$corpus" --output "$output/run"
               --execute --profile-phases --deadline-epoch "$deadline" "$@")
         bash "$launch" train "${args[@]}" --max-updates 3
-        bash "$launch" train "${args[@]}"
+        bash "$launch" train "${args[@]}" --snapshot
         exec "$python_bin" -m aspd.multimodel.llama_four verify-preflight --config "$full" \
             --native "$output/native.json" --full-capacity-run "$output/run" \
             --output "$output/full-capacity-receipt.json"
         ;;
-    stage-a|sparse)
+    stage-a|sparse|calibrate|heldout)
         deadline="$(runtime_deadline)"
         reserve="${ASPD_CHECKPOINT_RESERVE_SECONDS:-1800}"
-        flags=(--deadline-epoch "$deadline" --checkpoint-reserve-seconds "$reserve")
+        flags=(--deadline-epoch "$deadline" --checkpoint-reserve-seconds "$reserve"
+               --update-budget-seconds "${ASPD_UPDATE_BUDGET_SECONDS:-120}"
+               --validation-budget-seconds "${ASPD_VALIDATION_BUDGET_SECONDS:-900}"
+               --snapshot-budget-seconds "${ASPD_SNAPSHOT_BUDGET_SECONDS:-1800}"
+               --reload-budget-seconds "${ASPD_RELOAD_BUDGET_SECONDS:-1800}")
         if [[ "$phase" == stage-a ]]; then flags+=(--stage-a-only); fi
-        exec bash "$launch" train --execute "${flags[@]}" "$@"
+        command=train
+        if [[ "$phase" == calibrate ]]; then command=calibrate; fi
+        if [[ "$phase" == heldout ]]; then command=evaluate; fi
+        exec bash "$launch" "$command" --execute "${flags[@]}" "$@"
         ;;
-    calibrate) exec bash "$launch" calibrate --execute "$@" ;;
-    heldout) exec bash "$launch" evaluate --execute "$@" ;;
     export) exec "$python_bin" -m aspd.multimodel.llama_four.analysis_export "$@" ;;
     *) printf 'Unknown phase %s\n' "$phase" >&2; exit 2 ;;
 esac

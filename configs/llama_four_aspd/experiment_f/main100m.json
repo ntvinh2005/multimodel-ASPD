@@ -27,6 +27,10 @@
   "protocol": "experiment_f_llama_four_main100m",
   "rank_one_lr": 0.0003,
   "reserve_bytes": 17179869184,
+  "retained_snapshots": [
+    3052,
+    12208
+  ],
   "seed": 0,
   "sequence_length": 512,
   "shared_k": 24,

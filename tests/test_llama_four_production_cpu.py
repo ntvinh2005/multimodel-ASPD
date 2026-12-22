@@ -73,6 +73,20 @@ def worker(rank, path):
         )
         run(Settings.read(config), args)
 
+    from aspd.multimodel.llama_four.run import collective_guard, verify_calibration
+
+    local_init("gloo")
+    try:
+
+        def one_bad_owner():
+            if rank == 2:
+                raise ValueError("fixture owner failed")
+
+        with pytest.raises(RuntimeError, match="fixture owner failed"):
+            collective_guard(one_bad_owner)
+    finally:
+        dist.destroy_process_group()
+
     for dense, sparse in ((2, 1), (1, 4), (1, 1), (2, 4)):
         config = root / f"{dense}-{sparse}.json"
         out = root / f"run-{dense}-{sparse}"
@@ -80,7 +94,7 @@ def worker(rank, path):
         if rank == 0:
             _, manifest = parse_receipt(out, "b")
             assert manifest["experiment_metadata"]["update"] == dense + sparse
-            (saved,) = (out / "snapshots").glob("step-*")
+            saved = sorted((out / "snapshots").glob("step-*"))[-1]
             assert (
                 json.loads((saved / "manifest.json").read_text())["experiment_metadata"][
                     "stage_update"
@@ -118,7 +132,32 @@ def worker(rank, path):
     )  # Terminal retry must not duplicate the snapshot.
     _, metadata = parse_receipt(resumed, "b")
     assert metadata["experiment_metadata"]["update"] == 6
-    (snapshot,) = (resumed / "snapshots").glob("step-*")
+    retained = sorted((resumed / "snapshots").glob("step-*"))
+    assert len(retained) == 2
+    early, snapshot = retained
+    if rank == 0:
+        from aspd.multimodel.llama_four.analysis_export import export
+
+        with pytest.raises(ValueError, match="No complete evaluation"):
+            export(Settings.read(config), resumed, early)
+        assert (
+            export(Settings.read(config), resumed, early, metadata_only=True)["measurement_status"]
+            == "UNMEASURED"
+        )
+        for step in (2, 4):
+            entry = json.loads((resumed / "milestones" / f"sparse-{step:05d}.json").read_text())
+            assert entry["sparse_updates"] == step and entry["total_updates"] == step + 2
+            assert (
+                entry["total_exposures"] == (step + 2) * 12
+                and entry["snapshot"]["snapshot_of"] == entry["recovery"]["manifest_sha256"]
+            )
+    ident = json.loads((resumed / "run.json").read_text())["identity"]
+    predecessor, _ = parse_receipt(resumed, "a")
+    verified_cal = verify_calibration(resumed, ident, predecessor, Settings.read(config))
+    with pytest.raises(ValueError, match="Stale Delta calibration"):
+        verify_calibration(
+            resumed, ident, predecessor, Settings.read(config), {"changed": verified_cal}
+        )
     launch("evaluate", config, resumed)
     launch(
         "evaluate", config, resumed, "--checkpoint", str(snapshot), "--replay-anchors-per-pool", "1"
@@ -178,7 +217,18 @@ def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path):
     fixture = json.loads(Path(TINY).read_text())
     for dense, sparse in ((2, 1), (1, 4), (1, 1), (2, 4)):
         (tmp_path / f"{dense}-{sparse}.json").write_text(
-            json.dumps({**fixture, "warmup_updates": dense, "sparse_updates": sparse})
+            json.dumps(
+                {
+                    **fixture,
+                    "warmup_updates": dense,
+                    "sparse_updates": sparse,
+                    **(
+                        {"milestones": [2, 4], "retained_snapshots": [2, 4]}
+                        if (dense, sparse) == (2, 4)
+                        else {}
+                    ),
+                }
+            )
         )
     assert Settings.read(PRODUCTION).sparse_updates == 12208
     mp.start_processes(worker, args=(str(tmp_path),), nprocs=4, join=True, start_method="fork")

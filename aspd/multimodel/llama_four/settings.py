@@ -5,6 +5,13 @@ import json
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
+PRODUCTION = "experiment_f_llama_four_main100m"
+FULL = "experiment_f_full_capacity_qualification"
+REDUCED = "experiment_f_reduced_gpu_qualification"
+CPU = "synthetic_cpu"
+LEGACY = "legacy_review_only"
+PROTOCOLS = {PRODUCTION, FULL, REDUCED, CPU, LEGACY}
+
 DOMAINS = ("general", "medical", "financial", "sports", "instruction")
 
 
@@ -51,6 +58,7 @@ class Settings:
     sparse_updates: int = 12208
     checkpoint_every: int = 1000
     milestones: tuple[int, ...] = ()
+    retained_snapshots: tuple[int, ...] = ()
     validation_every: int = 1000
     calibration_pools: int = 4
     validation_pools: int = 4
@@ -76,14 +84,53 @@ class Settings:
         values = json.loads(Path(path).read_text())
         if set(values) - {item.name for item in fields(cls)}:
             raise ValueError("Unknown experiment settings")
-        for key in ("shares", "milestones"):
+        for key in ("shares", "milestones", "retained_snapshots"):
             if key in values:
                 values[key] = tuple(values[key])
+        if values.get("protocol") not in PROTOCOLS:
+            raise ValueError("Explicit supported protocol is required")
         result = cls(**values)
         result.validate()
         return result
 
     def validate(self):
+        if self.protocol is not None and self.protocol not in PROTOCOLS:
+            raise ValueError("Unknown protocol")
+        if self.protocol is not None and self.synthetic != (self.protocol == CPU):
+            raise ValueError("Protocol and native/synthetic model mode disagree")
+        if self.synthetic and (self.components > 64 or self.pool > 128 or self.bus_width > 128):
+            raise ValueError("Synthetic protocol is restricted to tiny CPU fixtures")
+        if tuple(sorted(set(self.retained_snapshots))) != self.retained_snapshots or any(
+            type(step) is not int or step not in self.milestones for step in self.retained_snapshots
+        ):
+            raise ValueError("Retained snapshots must be distinct configured sparse milestones")
+        profiles = {
+            PRODUCTION: (128, 12208, 8192, 2048, 4, 3072),
+            FULL: (2, 4, 8192, 2048, 4, 3072),
+            REDUCED: (2, 4, 2048, 128, 1, 3072),
+        }
+        shape = (
+            self.warmup_updates,
+            self.sparse_updates,
+            self.components,
+            self.pool,
+            self.pools_per_update,
+            self.bus_width,
+        )
+        if self.protocol in profiles and shape != profiles[self.protocol]:
+            raise ValueError("Unreviewed stage budget, dictionary or pool shape for protocol")
+        self._validate_values()
+
+    def require(self, *protocols):
+        if self.protocol not in protocols:
+            raise ValueError(f"Operation requires explicit protocol in {protocols}")
+
+    def resolved(self):
+        values = asdict(self)
+        values.pop("source_manifest")
+        return values
+
+    def _validate_values(self):
         integers = (
             self.pool,
             self.pools_per_update,

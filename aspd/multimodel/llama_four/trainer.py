@@ -2,6 +2,7 @@
 
 import hashlib
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import asdict
 from math import sqrt
 from warnings import warn
@@ -137,6 +138,14 @@ def firing_health(selected, dead, shared_capacity, budgets):
         shared_capacity=shared_capacity,
         slots=[anchors * budget for budget in budgets],
         dead=stats[-2:],
+        support_histogram={
+            name: dict(Counter(part.sum(dim=-1).flatten().tolist()))
+            for name, part in (
+                ("all", selected),
+                ("shared", selected[..., :shared_capacity]),
+                ("delta", selected[..., shared_capacity:]),
+            )
+        },
     )
 
 
@@ -157,6 +166,19 @@ def support_redundancy(support, *, max_features=32):
         "mean_pairwise_coactivation_cosine": float(
             (similarity.sum() - similarity.trace()) / (n * (n - 1))
         ),
+    }
+
+
+@torch.no_grad()
+def reconstruction_sums(prediction, truth):
+    prediction, truth = prediction.float(), truth.float()
+    centered = truth - truth.mean(dim=(0, 1), keepdim=True)
+    return {
+        "residual_squared": float((prediction - truth).square().sum()),
+        "native_energy": float(truth.square().sum()),
+        "prediction_energy": float(prediction.square().sum()),
+        "dot": float((prediction * truth).sum()),
+        "centered_native_energy": float(centered.square().sum()),
     }
 
 
@@ -436,13 +458,8 @@ class Owner(nn.Module):
         truth = capture.matrix_outputs[target.key]
         if metrics is not None:
             with torch.no_grad():
-                squared = float((prediction.float() - truth.float()).square().sum())
-                energy = float(truth.float().square().sum())
                 metrics[f"internal_energy/{target.key}"] = {
-                    "residual_squared": squared,
-                    "native_energy": energy,
-                    "prediction_energy": float(prediction.float().square().sum()),
-                    "relative_residual_squared": squared / energy if energy > 0 else None,
+                    **reconstruction_sums(prediction, truth),
                     "component_norms": physical_action_norms(
                         self.factors.components[target.key.replace(".", "__dot__")], inputs, support
                     ),
@@ -586,7 +603,10 @@ class Owner(nn.Module):
         }
         return support, delta
 
-    def sparse_pool(self, capture, cal, backward_scale=None, *, details=True, gradient_probe=False):
+    def sparse_pool(
+        self, capture, cal, backward_scale=None, *, details=True, gradient_probe=False, measure=None
+    ):
+        measure = measure or (lambda _: nullcontext())
         metrics = {}
         scores, selected, valid = self.codes(
             capture,
@@ -642,7 +662,10 @@ class Owner(nn.Module):
                 activation_total += scale * a
                 aux_total += scale * u
                 if details:
-                    metrics[f"activation/{site}/{self.layout.layers[layer]}"] = a
+                    key = f"{site}/{self.layout.layers[layer]}"
+                    metrics[f"activation/{key}"] = a
+                    if backward_scale is None:
+                        metrics[f"activation_energy/{key}"] = reconstruction_sums(full, target)
             if backward_scale is not None:
                 scores[site].backward(scores_proxy.grad)
             if details and self.rank == 0:
@@ -694,7 +717,8 @@ class Owner(nn.Module):
             if backward_scale is not None:
                 objective = value * scale + cal["coefficient"] * delta
                 if objective.requires_grad:
-                    (objective * backward_scale).backward()
+                    with measure("physical_factor_backward"):
+                        (objective * backward_scale).backward()
             internal_total += float(value.detach()) * scale
             delta_total += float(delta.detach())
             if details:
@@ -719,12 +743,14 @@ class Owner(nn.Module):
             "total": a + i + self.spec.aux_coefficient * aux + cal["coefficient"] * delta_total,
         }
 
-    def finish_update(self, optimizer, stage):
+    def finish_update(self, optimizer, stage, *, measure=None):
+        measure = measure or (lambda _: nullcontext())
         shared = self.trunks() if stage == "A" else self.readout.parameters()
-        for parameter in shared:
-            if parameter.grad is None:
-                raise RuntimeError("Shared trainable parameter has no gradient")
-            dist.all_reduce(parameter.grad, op=dist.ReduceOp.SUM)
+        with measure("distributed_gradient_sync"):
+            for parameter in shared:
+                if parameter.grad is None:
+                    raise RuntimeError("Shared trainable parameter has no gradient")
+                dist.all_reduce(parameter.grad, op=dist.ReduceOp.SUM)
         if stage == "B":
             self.factors.project_write_decoder_gradients_()
         valid = torch.ones((), dtype=torch.int32, device=self.device)
@@ -738,7 +764,8 @@ class Owner(nn.Module):
         dist.all_reduce(valid, op=dist.ReduceOp.MIN)
         if not valid.item():
             raise FloatingPointError("Nonfinite owner gradient")
-        optimizer.step()
+        with measure("adam_update"):
+            optimizer.step()
         if stage == "B":
             self.factors.normalize_write_decoders_(project_gradients=False)
         return float(square_norm.sqrt())

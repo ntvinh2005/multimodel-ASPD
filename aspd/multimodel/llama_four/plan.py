@@ -5,11 +5,12 @@ import json
 import shlex
 from pathlib import Path
 
-from .settings import Settings
+from .settings import PRODUCTION, Settings
 
 
 def dry_plan(args):
     config = Settings.read(args.config)
+    config.require(PRODUCTION)
     root = Path(args.run_root)
     script = "scripts/llama_four_aspd/experiment_f/hipergator.sbatch"
     modules = ["python", "-m"]
@@ -107,6 +108,10 @@ def dry_plan(args):
                     *shared,
                     "--behavior",
                     str(root / f"{split}-behavior.jsonl"),
+                    "--protocol",
+                    str(root / "localization-protocol.json"),
+                    "--rule",
+                    str(root / "localization-rule.json"),
                     "--controls",
                     str(root / f"{split}-controls.jsonl"),
                     "--device",
@@ -164,7 +169,7 @@ def dry_plan(args):
         4,
         4,
         256,
-        reviewed,
+        [*reviewed, *storage],
         ["completed dense checkpoint", "calibration split"],
         ["bound Delta calibration"],
         ["dense validation and immutable checkpoint review"],
@@ -176,13 +181,24 @@ def dry_plan(args):
             4,
             args.training_hours,
             256,
-            [*reviewed, *storage, "--stop-at-sparse-update", str(step)],
+            [
+                *reviewed,
+                *storage,
+                "--stop-at-sparse-update",
+                str(step),
+                *(["--snapshot"] if step in config.retained_snapshots else []),
+            ],
             ["verified predecessor", corpus],
             ["verified recovery", "fixed held-out metrics"],
             ["previous interval reached intended step"],
         )
     for phase, gpus, cmd, outputs in (
-        ("heldout", 4, native, ["explicit checkpoint evaluation"]),
+        (
+            "heldout",
+            4,
+            [*native, "--checkpoint", args.checkpoint],
+            ["explicit checkpoint evaluation"],
+        ),
         (
             "export",
             0,

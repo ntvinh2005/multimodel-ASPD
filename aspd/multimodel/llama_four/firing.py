@@ -27,7 +27,7 @@ def unpack_counts(record):
     return counts
 
 
-def firing_record(counts, *, anchors, shared_capacity, slots, dead):
+def firing_record(counts, *, anchors, shared_capacity, slots, dead, support_histogram=None):
     return {
         "anchors": anchors,
         "capacity": len(counts),
@@ -35,6 +35,7 @@ def firing_record(counts, *, anchors, shared_capacity, slots, dead):
         "slots": {"all": sum(slots), **dict(zip(PARTITIONS[1:], slots, strict=True))},
         "training_dead": {"all": sum(dead), **dict(zip(PARTITIONS[1:], dead, strict=True))},
         "counts_u32le_zlib": pack_counts(counts),
+        "support_histogram": support_histogram,
     }
 
 
@@ -45,6 +46,7 @@ def distribution(counts):
         return {
             "effective_dictionary_size": 0.0,
             "top_1pct_share": 0.0,
+            "top_5pct_share": 0.0,
             "top_10pct_share": 0.0,
             "fired_fraction": 0.0,
         }
@@ -53,6 +55,7 @@ def distribution(counts):
     return {
         "effective_dictionary_size": math.exp(-sum(p * math.log(p) for p in probabilities)),
         "top_1pct_share": sum(ordered[: (capacity + 99) // 100]) / total,
+        "top_5pct_share": sum(ordered[: (capacity + 19) // 20]) / total,
         "top_10pct_share": sum(ordered[: (capacity + 9) // 10]) / total,
         "fired_fraction": len(probabilities) / capacity,
     }
@@ -80,7 +83,21 @@ def aggregate_firings(records):
             for record, pool in zip(records, pooled, strict=True)
         ):
             raise ValueError("Inconsistent positive slots or training dead counts")
+        hist = {}
+        for row in records:
+            entries = row.get("support_histogram")
+            if entries is None:
+                hist = None
+                break
+            for size, weight in entries[partition].items():
+                hist[str(size)] = hist.get(str(size), 0) + weight
+        if hist is not None and (
+            sum(hist.values()) != anchors or sum(int(size) * n for size, n in hist.items()) != total
+        ):
+            raise ValueError("Per-anchor support histogram does not match firing population")
         stats[partition] = {
+            "pooled_positive_firing_counts_u32le_zlib": pack_counts(counts),
+            "per_anchor_positive_support_histogram": hist,
             "global": distribution(counts),
             "mean_per_pool_effective_dictionary_size": sum(
                 distribution(pool[indices])["effective_dictionary_size"] for pool in pooled

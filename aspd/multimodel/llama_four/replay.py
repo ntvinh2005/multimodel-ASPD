@@ -9,7 +9,7 @@ from .trainer import bank_name
 
 
 @torch.no_grad()
-def next_logits(model, inputs, mask, targets, codes, factors, index, *, identity=False):
+def next_logits(model, inputs, mask, targets, codes, factors, index, *, identity=False, full=False):
     """Replace only the selected token in each physical projection, with live inputs."""
     if not 0 <= index < inputs.shape[1] or inputs.shape[0] != 1:
         raise ValueError("Replay requires one valid native document position")
@@ -45,7 +45,8 @@ def next_logits(model, inputs, mask, targets, codes, factors, index, *, identity
             module = model.get_submodule(target.physical_module_candidates[0])
             handle = module.register_forward_hook(hook_for(target))
             stack.callback(handle.remove)
-        logits = model(inputs, attention_mask=mask, use_cache=False).logits[0, index].float()
+        sequence = model(inputs, attention_mask=mask, use_cache=False).logits[0].float()
+        logits = sequence if full else sequence[index]
     if seen != {target.key for target in targets}:
         raise ValueError("Replay omitted a requested physical matrix")
     return logits
@@ -94,4 +95,90 @@ def measure(owner, models, capture, limit):
     return {
         "scope": "fixed_support_live_physical_inputs_single_native_position",
         "anchors": metrics,
+    }
+
+
+def continuation_margin(logits, ids, prefix):
+    written = logits[prefix - 1 : -1].float()
+    tokens = ids[0, prefix:]
+    values = F.log_softmax(written, dim=-1).gather(-1, tokens[:, None]).flatten()
+    return torch.stack((values.sum(), values.mean()))
+
+
+@torch.no_grad()
+def measure_contrasts(owner, tokens, probes):
+    from aspd.multimodel.v3.llama_four import ORDER
+    from aspd.multimodel.v3.production_stream import ModelPoolInputs
+
+    from .settings import fingerprint
+    from .verification import contrastive_inputs
+
+    if not 2 <= len(probes) <= 32:
+        raise ValueError("Behavior replay requires 2–32 fixed contrast pairs")
+    rows = [contrastive_inputs(tokens["base"], p, chat=True) for p in probes]
+    if any(
+        rows != [contrastive_inputs(tokens[name], p, chat=True) for p in probes]
+        for name in ORDER[1:]
+    ):
+        raise ValueError("Behavior replay requires identical native tokens")
+    prefixes = [tuple(pair[0][0][: pair[0][1]]) for pair in rows]
+    if any(len(seq) > owner.spec.sequence_length for pair in rows for seq, _ in pair):
+        raise ValueError("Behavior replay probe exceeds configured native length")
+    pool = ModelPoolInputs(
+        tuple(prefixes),
+        tuple((1,) * len(p) for p in prefixes),
+        tuple(range(len(prefixes))),
+        tuple(len(p) - 1 for p in prefixes),
+    )
+    capture = owner.capture({owner.layout.key: pool})
+    _, selected, _ = owner.codes(capture)
+    metrics = []
+    for i, pair in enumerate(rows):
+        codes = {bank: torch.where(value[0, i])[0] for bank, value in selected.items()}
+        margins = {"native": [], "fixed_support_replay": []}
+        for seq, prefix in pair:
+            inputs = torch.tensor([seq], device=owner.device)
+            mask = torch.ones_like(inputs)
+            native = next_logits(owner.native, inputs, mask, (), {}, None, prefix - 1, full=True)
+            sham = next_logits(
+                owner.native,
+                inputs,
+                mask,
+                owner.targets,
+                codes,
+                owner.factors,
+                prefix - 1,
+                identity=True,
+                full=True,
+            )
+            if not torch.equal(native, sham):
+                raise ValueError("Teacher-forced replay identity control failed")
+            replay = next_logits(
+                owner.native,
+                inputs,
+                mask,
+                owner.targets,
+                codes,
+                owner.factors,
+                prefix - 1,
+                full=True,
+            )
+            margins["native"].append(continuation_margin(native, inputs, prefix))
+            margins["fixed_support_replay"].append(continuation_margin(replay, inputs, prefix))
+        margins = {key: (values[0] - values[1]).tolist() for key, values in margins.items()}
+        metrics.append(
+            {
+                "id": probes[i]["id"],
+                "family": probes[i]["family"],
+                "kind": probes[i]["kind"],
+                **margins,
+                "direction_agreement_token": (margins["native"][1] > 0)
+                == (margins["fixed_support_replay"][1] > 0),
+            }
+        )
+    return {
+        "scope": "teacher_forced_prefix_position_fixed_support",
+        "probe_sha256": fingerprint(probes),
+        "support_pool_size": len(probes),
+        "rows": metrics,
     }

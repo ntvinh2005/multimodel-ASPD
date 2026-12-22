@@ -2,24 +2,18 @@
 
 import argparse
 import json
-from dataclasses import asdict
 from pathlib import Path
 
-from .metrics import aggregate
+from .metrics import active_attempts, aggregate, on_lineage
 from .native import source_layouts
 from .recovery import Recovery
-from .settings import Settings, atomic_json, digest
+from .settings import PRODUCTION, Settings, atomic_json, digest
 
 
-def export(config, run, checkpoint):
+def export(config, run, checkpoint, *, metadata_only=False):
     root, path = Path(run).resolve(), Path(checkpoint).resolve()
     run_manifest = json.loads((root / "run.json").read_text())
-    resolved = asdict(config)
-    resolved.pop("source_manifest")
-    if not resolved["milestones"]:
-        resolved.pop("milestones")
-    if resolved["protocol"] is None:
-        resolved.pop("protocol")
+    resolved = config.resolved()
     from .settings import fingerprint
 
     if run_manifest["identity"]["config_fingerprint"] != fingerprint(
@@ -37,6 +31,9 @@ def export(config, run, checkpoint):
         root, run_manifest["identity"], stage="B", snapshot=path.parent.name == "snapshots"
     )
     receipt, sidecars = recovery.inspect(path)
+    expected_kind = path.parent.name == "snapshots"
+    if expected_kind != bool(receipt.get("snapshot_of")):
+        raise ValueError("Checkpoint path and snapshot lineage disagree")
     receipt.pop("path")
     if (
         receipt["run_id"] != run_manifest["run_id"]
@@ -53,13 +50,31 @@ def export(config, run, checkpoint):
     if states[0]["cursor"]["exposures"] != receipt["update"] * config.batch:
         raise ValueError("Anchor exposure counter differs from the training configuration")
     sources, layouts = source_layouts(config)
+    _, _, lineage, _ = active_attempts(root)
+    if not on_lineage(lineage, receipt["attempt_id"], receipt["stage"], receipt["update"]):
+        raise ValueError("Checkpoint belongs to a discarded recovery branch")
     report = aggregate(root)
     measured = [
         row
         for row in report["evaluations"]
         if row["checkpoint"]["manifest_sha256"] == receipt["manifest_sha256"]
     ]
+    if not measured and not metadata_only:
+        raise ValueError(
+            "No complete evaluation of the exact selected checkpoint; use --metadata-only to export an unmeasured index"
+        )
     return {
+        "matched_random_control_metadata": {
+            "match_on": [
+                "owner",
+                "physical_matrix",
+                "write_norm",
+                "read_norm",
+                "support_frequency",
+            ],
+            "effects": "UNMEASURED",
+        },
+        "measurement_status": "MEASURED" if measured else "UNMEASURED",
         "schema": "aspd.llama_four.checkpoint_measurement_index.v1",
         "run_id": run_manifest["run_id"],
         "identity": run_manifest["identity"],
@@ -101,8 +116,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("config", "run-dir", "checkpoint", "output"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--metadata-only", action="store_true")
     args = parser.parse_args()
-    atomic_json(args.output, export(Settings.read(args.config), args.run_dir, args.checkpoint))
+    config = Settings.read(args.config)
+    config.require(PRODUCTION)
+    atomic_json(
+        args.output, export(config, args.run_dir, args.checkpoint, metadata_only=args.metadata_only)
+    )
 
 
 if __name__ == "__main__":

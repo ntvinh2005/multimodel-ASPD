@@ -169,9 +169,12 @@ def warmup_bank(bus, truth, design, rank, *, diagnostics=None):
         diagnostics["native_self_mse_owner"] = float((native.detach() - truth).square().mean())
         diagnostics["cross_mse_by_donor"] = {ORDER[peer]: float(value) for peer, value in directed_cross.items()}
         diagnostics["latent_spectrum"] = sampled_spectrum(local)
+        diagnostics["native_residual_spectrum"] = sampled_spectrum(truth.flatten(-2))
         if rank:
             diagnostics["relative_difference_mse_owner"] = float(difference * 3)
-            diagnostics["target_reference_latent_difference_rms"] = float((local - latents[0]).square().mean().sqrt())
+            delta_latent_mse = (local - latents[0]).square().mean()
+            diagnostics["target_reference_latent_difference_rms"] = float(delta_latent_mse.sqrt())
+            diagnostics["target_reference_latent_difference_mean_squared_energy"] = float(delta_latent_mse)
             diagnostics["target_reference_mean_latent_cosine"] = float(F.cosine_similarity(local, latents[0]).mean())
     return (self_term + design["cross_weight"]*cross + design["nce_weight"]*contrast
             + design["difference_weight"]*difference)

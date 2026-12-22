@@ -26,3 +26,5 @@ The [production JSON](../../../configs/llama_four_aspd/experiment_f/main100m.jso
 | Sparse 12,208 | 100,007,936 | 101,056,512 |
 
 Each anchor is counted once across all four owners. Calibration and validation use separate 8,192-anchor samples each. The periodic recovery interval is 1,000 global updates, plus stage boundaries, bounded stops and sparse milestones. Validation uses 1,000 sparse-local updates, the intended milestones, and both terminal dense and sparse checkpoints.
+
+The change adds explicit protocol metadata and proposed retained snapshots at sparse steps 3,052 and 12,208. See the [checkpoint policy](CHECKPOINT_POLICY.md).

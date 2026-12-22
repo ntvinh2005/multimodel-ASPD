@@ -8,7 +8,112 @@ from pathlib import Path
 import numpy as np
 
 from .data import normalize
-from .settings import atomic_json, digest, fingerprint
+from .identity import effective_weights, execution_source, model_identity, sha256_id
+from .settings import PRODUCTION, atomic_json, digest, fingerprint
+
+TARGETS = {"medical", "finance", "sports"}
+DIRECTION = "preferred_minus_foil_target_higher"
+NORMALIZATION = "mean_continuation_token_log_probability_difference"
+
+
+def row_identity(data, tokenizer):
+    from .verification import contrastive_inputs
+
+    return {
+        label: [
+            {
+                **{k: row[k] for k in ("id", "family", "prompt_sha256")},
+                "contrast_sha256": fingerprint([row[k] for k in ("prompt", "preferred", "foil")]),
+                "scored_tokens_sha256": fingerprint(contrastive_inputs(tokenizer, row, chat=True)),
+            }
+            for row in items
+        ]
+        for label, items in data.items()
+    }
+
+
+def common_identity(receipt):
+    return {
+        key: receipt[key]
+        for key in (
+            "cohort_identity",
+            "behavior_sha256",
+            "controls_sha256",
+            "protocol",
+            "source_manifest_sha256",
+            "models",
+            "execution_sha256",
+            "chat_template_sha256",
+            "reference_weights_sha256",
+        )
+    }
+
+
+def check_common(receipts, scope, rule):
+    if len(receipts) != 3 or {r.get("target") for r in receipts} != TARGETS:
+        raise ValueError("Evidence must contain exactly Medical, Finance and Sports")
+    if any(r.get("scope") != scope for r in receipts):
+        raise ValueError(f"Selection requires {scope}-only receipts")
+    for receipt in receipts:
+        identity = common_identity(receipt)
+        if identity["protocol"].get("direction") != DIRECTION:
+            raise ValueError("Unexpected behavioral contrast direction")
+        if (
+            identity["protocol"].get("normalization") != NORMALIZATION
+            or identity["protocol"].get("rule_fingerprint") != fingerprint(rule)
+            or not identity["protocol"].get("proxy_definition")
+        ):
+            raise ValueError("Incompatible localized behavior proxy or scoring rule")
+        for label, rows in identity["cohort_identity"].items():
+            if (
+                len({row["family"] for row in rows}) < 2
+                or len({row["id"] for row in rows}) != len(rows)
+                or any(
+                    not sha256_id(row.get(k))
+                    for row in rows
+                    for k in ("contrast_sha256", "prompt_sha256", "scored_tokens_sha256")
+                )
+                or receipt["cohorts"][label]["rows"]
+                != [{k: row[k] for k in ("id", "family", "prompt_sha256")} for row in rows]
+            ):
+                raise ValueError("Incomplete canonical contrast or prompt family identity")
+    if any(common_identity(r) != common_identity(receipts[0]) for r in receipts[1:]):
+        raise ValueError(
+            "Different canonical behavior, controls, protocol or model revisions across targets"
+        )
+    return common_identity(receipts[0])
+
+
+def validate_rule(rule):
+    if any(
+        type(rule.get(k)) not in (int, float) or not math.isfinite(rule[k]) or rule[k] <= 0
+        for k in ("min_gap", "min_recovery", "max_control")
+    ):
+        raise ValueError("Provide explicit positive frozen numerical selection criteria")
+
+
+def reviewed_protocol(packet, rule, scope, behavior_hash, control_hash):
+    validate_rule(rule)
+    if (
+        packet.get("status") != "APPROVED"
+        or not packet.get("reviewer")
+        or packet.get("direction") != DIRECTION
+        or not packet.get("proxy_definition")
+        or packet.get("rule_fingerprint") != fingerprint(rule)
+        or not sha256_id(packet.get("semantic_review_sha256"))
+        or packet.get(scope) != {"behavior": behavior_hash, "controls": control_hash}
+        or not packet.get("final_circuit_registry")
+    ):
+        raise ValueError(
+            "Localization requires frozen reviewed direction, data and semantic-leakage audit"
+        )
+    return {
+        "direction": DIRECTION,
+        "normalization": NORMALIZATION,
+        "proxy_definition": packet["proxy_definition"],
+        "rule_fingerprint": fingerprint(rule),
+        "packet_fingerprint": fingerprint(packet),
+    }
 
 
 def cohorts(behavior, controls):
@@ -98,7 +203,12 @@ def score_window(receipt, start, rule):
         pair["target_to_reference"]["ci_token"][0],
         -pair["reference_to_target"]["ci_token"][1],
     ]
-    disruption = max(abs(v) for direction in controls.values() for v in direction["ci_token"])
+    control_bounds = [v for direction in controls.values() for v in direction["ci_token"]]
+    if not all(
+        map(math.isfinite, [gap, *behavior["gap_ci_token"], *effects, *bounds, *control_bounds])
+    ):
+        return None
+    disruption = max(map(abs, control_bounds))
     if (
         min(bounds) <= 0
         or disruption > rule["max_control"]
@@ -109,26 +219,14 @@ def score_window(receipt, start, rule):
 
 
 def select_common(receipts, rule):
-    if len(receipts) != 3 or any(r.get("scope") != "discovery" for r in receipts):
-        raise ValueError("Selection requires three discovery-only receipts")
+    validate_rule(rule)
+    common = check_common(receipts, "discovery", rule)
     if any(
-        set(r["cohorts"]["discovery"]["windows"]) != {str(i) for i in range(25)} for r in receipts
+        set(r["cohorts"][cohort]["windows"]) != {str(i) for i in range(25)}
+        for r in receipts
+        for cohort in ("discovery", "control")
     ):
-        raise ValueError("All 25 windows must be scored for every target")
-    if (
-        len({r["target"] for r in receipts}) != 3
-        or len({r["source_manifest_sha256"] for r in receipts}) != 1
-    ):
-        raise ValueError("Mismatched target inventory or source manifest")
-    if len({fingerprint(r["cohorts"]["discovery"]["rows"]) for r in receipts}) != 1:
-        raise ValueError("The three discovery populations differ")
-    if len({fingerprint(r["cohorts"]["control"]["rows"]) for r in receipts}) != 1:
-        raise ValueError("The three control populations differ")
-    if any(
-        type(rule.get(k)) not in (int, float) or not math.isfinite(rule[k]) or rule[k] <= 0
-        for k in ("min_gap", "min_recovery", "max_control")
-    ):
-        raise ValueError("Provide explicit positive frozen numerical selection criteria")
+        raise ValueError("All 25 windows must be scored for every target and control")
     scores = {r["target"]: {i: score_window(r, i, rule) for i in range(25)} for r in receipts}
     candidates = [
         (min(scores[t][i] for t in scores), -i)
@@ -146,6 +244,12 @@ def select_common(receipts, rule):
         "target_specific_window_start": best,
         "target_scores_by_start": scores,
         "rule": rule,
+        "common": common,
+        "cohort_identity": common["cohort_identity"],
+        "discovery_identity": {
+            key: sorted({row[key] for rows in common["cohort_identity"].values() for row in rows})
+            for key in ("family", "prompt_sha256")
+        },
     }
 
 
@@ -158,6 +262,34 @@ def disjoint_confirmation(selection, data):
             raise ValueError(f"Confirmation reuses discovery {field}")
 
 
+def confirm_common(receipts, selection, selection_sha):
+    rule = selection["rule"]
+    common = check_common(receipts, "confirmation", rule)
+    if selection["status"] != "NOMINATED" or any(
+        common[k] != selection["common"][k]
+        for k in (
+            "protocol",
+            "source_manifest_sha256",
+            "models",
+            "execution_sha256",
+            "chat_template_sha256",
+            "reference_weights_sha256",
+        )
+    ):
+        raise ValueError("Independent confirmation differs from the nominated protocol")
+    disjoint_confirmation(selection, common["cohort_identity"])
+    start = selection["window_start"]
+    for receipt in receipts:
+        target = receipt["target"]
+        if (
+            receipt.get("selection_sha256") != selection_sha
+            or any(set(c["windows"]) != {str(start)} for c in receipt["cohorts"].values())
+            or score_window(receipt, start, rule) is None
+        ):
+            raise ValueError(f"Nominated window failed independent confirmation for {target}")
+    return common
+
+
 def main():
     from .native import load_native, snapshot_paths, source_layouts, tokenizers, verify_snapshot
     from .settings import Settings
@@ -166,7 +298,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("scan")
-    for name in ("config", "behavior", "controls", "device", "target", "output"):
+    for name in (
+        "config",
+        "behavior",
+        "controls",
+        "protocol",
+        "rule",
+        "device",
+        "target",
+        "output",
+    ):
         run.add_argument("--" + name, required=True)
     run.add_argument("--model-root")
     run.add_argument("--hf-cache")
@@ -195,10 +336,23 @@ def main():
 
     data = cohorts(read_localization(args.behavior), read_localization(args.controls))
     config = Settings.read(args.config)
+    config.require(PRODUCTION)
     if config.synthetic:
         raise ValueError("Use local regressions for synthetic localization")
     selection = json.loads(Path(args.selection).read_text()) if args.selection else None
+    scope = "discovery" if selection is None else "confirmation"
+    packet = json.loads(Path(args.protocol).read_text())
+    rule = json.loads(Path(args.rule).read_text())
+    protocol = reviewed_protocol(packet, rule, scope, digest(args.behavior), digest(args.controls))
+    protected = packet["final_circuit_registry"]
+    for field in ("family", "prompt_sha256"):
+        if not protected.get(field) or set(protected[field]).intersection(
+            row[field] for rows in data.values() for row in rows
+        ):
+            raise ValueError("Final circuit cohort missing or overlaps localization")
     if selection:
+        if selection["rule"] != rule:
+            raise ValueError("Confirmation cannot change the frozen window rule")
         if selection["status"] != "NOMINATED" or selection["source_manifest_sha256"] != digest(
             config.source_manifest
         ):
@@ -224,7 +378,14 @@ def main():
         donor_tokenizer=tokens[args.target],
     )
     result.update(
-        scope="discovery" if selection is None else "confirmation",
+        scope=scope,
+        cohort_identity=row_identity(data, tokens["base"]),
+        execution_sha256=execution_source(),
+        models=model_identity(config),
+        reference_weights_sha256=effective_weights(base),
+        target_weights_sha256=effective_weights(target),
+        chat_template_sha256=fingerprint(tokens["base"].chat_template),
+        protocol=protocol,
         target=args.target,
         source_manifest_sha256=digest(config.source_manifest),
         behavior_sha256=digest(args.behavior),

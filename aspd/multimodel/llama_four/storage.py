@@ -120,14 +120,25 @@ def combined_preflight_plan(estimate, *, reserve, snapshot=False):
     }
 
 
-def startup_growth(estimate, stage_a, stage_b, *, dense_only, snapshot):
-    """Reserve atomic replacement while retaining the verified current stage checkpoints."""
+def startup_growth(
+    estimate, stage_a, stage_b, *, dense_only, snapshot, retained_snapshots=0, verified_snapshots=()
+):
+    """Reserve atomic replacement plus retained snapshots, net of verified on-disk slots."""
     a_slot, b_slot, snapshot_slot = checkpoint_slots(estimate)
     a_existing = min(a_slot, allocated_bytes((stage_a,))) if stage_a else 0
     if dense_only:
         return max(0, 2 * a_slot - a_existing)
     b_existing = min(b_slot, allocated_bytes((stage_b,))) if stage_b else 0
-    return max(
-        0,
-        fresh_run_peak(a_slot, b_slot, snapshot_slot if snapshot else 0) - a_existing - b_existing,
+    n_snapshots = max(retained_snapshots, int(snapshot), len(verified_snapshots))
+    already_retained = sum(
+        min(allocated_bytes((path,)), snapshot_slot) for path in verified_snapshots
     )
+    return max(
+        0, retention_peak(estimate, n_snapshots) - a_existing - b_existing - already_retained
+    )
+
+
+def retention_peak(estimate, snapshots):
+    """Peak including old verified recovery, staging and N retained model-only exports."""
+    a, b, snapshot = checkpoint_slots(estimate)
+    return max(2 * a, a + 2 * b + max(0, snapshots - 1) * snapshot, a + b + snapshots * snapshot)

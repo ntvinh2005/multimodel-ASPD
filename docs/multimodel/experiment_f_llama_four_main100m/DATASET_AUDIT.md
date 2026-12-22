@@ -34,3 +34,5 @@ python -m aspd.multimodel.llama_four.corpus_audit qualify --config "$CFG" --corp
 ```
 
 Repeat `--storage-root` across independent artifact roots. The exclusion spec binds separately reviewed Turner, new behavioral, localization, final confirmation and benchmark literals by path and SHA-256. Include both prompts and existing generated responses. The corpus qualification verifies deterministic domain counts against the exact exposure budget. Final behavioral evaluation and circuit confirmation examples stay outside train, calibration and validation. Capacity is **blocked** until the full corpus receipts and reviews exist.
+
+The exclusion seal supports protected prompts, responses, preferred/foil continuations, message content and serialized chats. Curators supply actual template variants and a full-parent leakage review before segmentation. Percentages apply to accepted aligned anchors, including calibration and validation.

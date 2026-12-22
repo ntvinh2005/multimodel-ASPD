@@ -193,69 +193,94 @@ def compare_runs(config, paths):
     }
 
 
-def full_capacity_receipt(config, path):
-    """Require a complete full-shape trajectory and an observed checkpoint reload."""
-    from statistics import median
+def qualification_receipt(config, config_path, run_paths, native_record, native_digest):
+    """Read actual recorded inputs and measurements. Current CLI arguments alone prove no run identity."""
+    from .gpu_evidence import profile_evidence, validate_gpu
+    from .identity import execution_source, model_identity
+    from .settings import FULL, REDUCED, digest
 
-    from .journal import scan_records
-    from .settings import digest
-
-    root = Path(path).resolve()
-    report = aggregate(root)
-    counts = validate_trajectory(report, config)
-    manifest = json.loads((root / "run.json").read_text())
-    terminal = report["latest_checkpoint_by_owner"]["base"]
-    Recovery(root, manifest["identity"], stage="B").inspect(
-        Path(terminal["path"]), expected_receipt=terminal
+    config.require(FULL, REDUCED)
+    code, source, models = (
+        execution_source(),
+        digest(config.source_manifest),
+        model_identity(config),
     )
-    peaks, host, phases, speeds = {}, {}, {}, []
-    for rank, name in enumerate(ORDER):
-        owner_file = root / f"metrics-{rank}.jsonl"
-        with owner_file.open("rb") as stream:
-            rows = list(scan_records(stream, owner_file))
-        measured = [row for row in rows if row["event"] == "measured_phase"]
-        phases[name] = {
-            phase: max(row["seconds"] for row in measured if row["phase"] == phase)
-            for phase in sorted({row["phase"] for row in measured})
-        }
-        required = {
-            "native_capture",
-            "reconstruction",
-            "reconstruction_and_factor_probe",
-            "shared_gradient_sync_and_adam_update",
-            "delta_calibration",
-            "checkpoint_write_and_verify",
-            "stage_b_verify_and_load",
-        }
-        if not required <= set(phases[name]):
-            raise ValueError(f"Missing phase measurement or checkpoint reload for {name}")
-        peaks[name] = max(row["cuda_reserved_peak_bytes"] for row in measured)
-        host[name] = max(row["process_max_rss_kib"] for row in measured)
-        if not peaks[name]:
-            raise ValueError(f"Missing CUDA memory evidence for {name}")
-        speeds.append(
-            {
-                row["update"]: row["anchors_per_second"]
-                for row in rows
-                if row["event"] == "update" and row["stage"] == "B"
-            }
+    weights = native_record["merged_weights_sha256"]
+    expected_native = {
+        "execution_sha256": code,
+        "source_manifest_sha256": source,
+        "selected_layers": list(config.layers),
+        "models": models,
+    }
+    if any(native_record.get(k) != v for k, v in expected_native.items()):
+        raise ValueError("Native arithmetic receipt belongs to different models, code or layers")
+    native = verify_native_receipt(native_record["matrices"], config)
+    reports, runs, identities = [], [], []
+    for path in run_paths:
+        root = Path(path).resolve()
+        manifest = json.loads((root / "run.json").read_text())
+        identity = manifest["identity"]
+        if (
+            manifest["settings"] != json.loads(json.dumps(config.resolved()))
+            or manifest["execution_sha256"] != code
+            or manifest["model_manifest_sha256"] != source
+            or manifest["models"] != models
+            or identity["config_file_sha256"] != digest(config_path)
+            or identity["config_fingerprint"]
+            != fingerprint({"settings": config.resolved(), "model_manifest": source})
+        ):
+            raise ValueError(
+                "GPU trajectory was executed with a different configuration or source identity"
+            )
+        report = aggregate(root)
+        counts = validate_trajectory(report, config)
+        terminal = report["latest_checkpoint_by_owner"]["base"]
+        checkpoint = Path(terminal["path"]).resolve(strict=True)
+        if checkpoint.parent != root / "stage-b":
+            raise ValueError("Stage B recovery belongs to another run")
+        Recovery(root, identity, stage="B").inspect(checkpoint, expected_receipt=terminal)
+        runs.append(
+            profile_evidence(root, report, config, require_snapshot=config.protocol == FULL)
         )
-    common = set.intersection(*(set(by_update) for by_update in speeds))
-    if len(common) != config.sparse_updates:
-        raise ValueError("Missing timed sparse updates")
-    distributed_rate = median(min(owner[step] for owner in speeds) for step in sorted(common))
-    if not math.isfinite(distributed_rate) or distributed_rate <= 0:
-        raise ValueError("Invalid synchronous throughput")
-    return {
-        "status": "PASS",
-        **counts,
+        reports.append(report)
+        identities.append(identity)
+    if config.protocol == REDUCED:
+        parity = compare_runs(config, run_paths)["trajectory_sha256"]
+    else:
+        parity = None
+    receipt = {
+        "schema": 2,
+        "protocol": config.protocol,
+        "execution_sha256": code,
+        "source_manifest_sha256": source,
+        "models": models,
+        "merged_weights_sha256": weights,
+        "selected_layers": list(config.layers),
         "components": config.components,
         "pool": config.pool,
-        "selected_layers": list(config.layers),
-        "terminal_manifest_sha256": terminal["manifest_sha256"],
-        "source_manifest_sha256": digest(config.source_manifest),
-        "peak_cuda_reserved_bytes_by_owner": peaks,
-        "process_max_rss_kib_by_owner": host,
-        "max_measured_phase_seconds_by_owner": phases,
-        "measured_median_anchors_per_second": distributed_rate,
+        "pools_per_update": config.pools_per_update,
+        "identity": identities[0],
+        "run_settings": json.loads(json.dumps(config.resolved())),
+        "runs": runs,
+        **counts,
+        "native": native,
+        "native_sha256": native_digest,
+        "trajectory_sha256": parity,
+        "measured_median_anchors_per_second": min(run["throughput"] for run in runs),
     }
+    from dataclasses import replace
+
+    # A small epsilon leaves the producer's checks about schema and observations;
+    # the review consumer imposes the researched launch margin.
+    production = replace(config, aux_k=2048) if config.protocol == REDUCED else config
+    validate_gpu(
+        receipt,
+        production,
+        "full" if config.protocol == FULL else "reduced",
+        code=code,
+        source=source,
+        models=models,
+        weights=weights,
+        margin=1e-9,
+    )
+    return receipt

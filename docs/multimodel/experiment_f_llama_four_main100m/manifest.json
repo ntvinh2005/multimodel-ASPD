@@ -107,6 +107,7 @@
     "stage_a_slot_bytes": 9678127112,
     "stage_b_slot_bytes": 76516589576
   },
+  "remediation_start_commit": "59a511acfc77f538148d55456df12d0c29a8286c",
   "resources": {
     "bytes": {
       "frozen_native_per_rank": 16060522496,
@@ -140,10 +141,14 @@
       "stage_b_unique": 23823925248
     }
   },
+  "retained_sparse_milestones_proposed": [
+    3052,
+    12208
+  ],
   "review_branch": "experiment-f/llama-four-em-aspd-main100m",
   "settings_sha256": {
     "full_capacity_qualification.json": "9ce2799ea87e90a6d88a5b02cac94133e6ee27c745ea29ce60bd574cfd1123c2",
-    "main100m.json": "b31ef56c2fe05b04b4e52e0fec106c7a0c637acc846781b3c33cb00ca865c18b"
+    "main100m.json": "32852d4c0f3d603d289e07497a866c6a66ea1174c39af9ee4f9facfbed58a281"
   },
   "sparse_training_anchors": 100007936,
   "starting_commit": "3cb7c6a40802281a0e8af93989a807de2b5f07d1",

@@ -135,6 +135,29 @@ def summarize_delta(rows):
     }
 
 
+def summarize_reconstruction(rows):
+    terms = {
+        k: sum(x[k] for x in rows)
+        for k in (
+            "residual_squared",
+            "native_energy",
+            "prediction_energy",
+            "dot",
+            "centered_native_energy",
+        )
+    }
+    actual, predicted = terms["native_energy"], terms["prediction_energy"]
+    return {
+        **terms,
+        "energy_weighted_fvu": terms["residual_squared"] / terms["centered_native_energy"]
+        if terms["centered_native_energy"] > 0
+        else None,
+        "cosine": max(-1.0, min(1.0, terms["dot"] / sqrt(actual * predicted)))
+        if actual and predicted
+        else None,
+    }
+
+
 def owner_metrics(pools, model):
     activation = defaultdict(list)
     for label, values in collected(pools, "activation/").items():
@@ -159,6 +182,22 @@ def owner_metrics(pools, model):
         "internal_energy_by_matrix": collected(pools, f"internal_energy/{model}."),
         "heldout_coactivation": collected(pools, "coactivation/"),
     }
+    for label, prefix in (
+        ("activation", "activation_energy/"),
+        ("internal", f"internal_energy/{model}."),
+    ):
+        summaries = {
+            key: summarize_reconstruction(values)
+            for key, values in collected(pools, prefix).items()
+        }
+        if summaries:
+            summary[f"{label}_energy_weighted"] = summaries
+    summary["worst_internal_fvu_matrices"] = sorted(
+        summary["internal_fvu_by_matrix"], key=summary["internal_fvu_by_matrix"].get, reverse=True
+    )[:5]
+    diagnostics = [pool["behavior_replay"] for pool in pools if "behavior_replay" in pool]
+    if diagnostics:
+        summary["fixed_support_behavioral_contrasts"] = diagnostics
     replays = [pool["native_replay"] for pool in pools if "native_replay" in pool]
     if replays:
         samples = [row for receipt in replays for row in receipt["anchors"]]
@@ -175,6 +214,15 @@ def owner_metrics(pools, model):
             [row for values in rows.values() for row in values]
         )
         summary["delta_by_matrix"] = {key: summarize_delta(values) for key, values in rows.items()}
+        resolved = [
+            (key, value["relative_squared_error"])
+            for key, value in summary["delta_by_matrix"].items()
+            if value["relative_squared_error"] is not None
+        ]
+        summary["delta_macro_relative_squared_error"] = (
+            fmean(value for _, value in resolved) if resolved else None
+        )
+        summary["worst_delta_matrices"] = sorted(resolved, key=lambda row: (-row[1], row[0]))[:5]
         for field, group in (
             ("delta_by_projection", lambda key: key.rsplit(".", 1)[-1]),
             (
@@ -249,6 +297,15 @@ def aggregate(run_dir, *, training_window_updates=64):
         ):
             abandoned += 1
             continue
+        if explicit:
+            checkpoint = evaluations[attempt]["resumed_from"]
+            if not on_lineage(
+                lineage, checkpoint["attempt_id"], checkpoint["stage"], checkpoint["update"]
+            ):
+                abandoned += 1
+                continue
+            if (stage, update) != (checkpoint["stage"], checkpoint["update"]):
+                raise ValueError("Explicit evaluation has a different checkpoint position")
         if explicit and event != "validation":
             raise ValueError("Explicit evaluation attempt cannot emit training updates")
         missing = [name for name, rows in owners.items() if key not in rows]
@@ -305,6 +362,39 @@ def aggregate(run_dir, *, training_window_updates=64):
             "dictionary_population": scope if global_health else None,
             "factor_gradient_probes": diagnostics,
         }
+        contrasts = {
+            model: owner_metrics["fixed_support_behavioral_contrasts"][0]
+            for model, owner_metrics in trajectory["models"].items()
+            if "fixed_support_behavioral_contrasts" in owner_metrics
+        }
+        if contrasts:
+            base = contrasts.get(ORDER[0])
+            if (
+                not base
+                or set(contrasts) != set(ORDER)
+                or any(row["probe_sha256"] != base["probe_sha256"] for row in contrasts.values())
+            ):
+                raise ValueError("Checkpoint behavioral replay probes differ across owners")
+            trajectory["behavioral_gaps"] = {}
+            for model in ORDER[1:]:
+                rows = []
+                for target, reference in zip(contrasts[model]["rows"], base["rows"], strict=True):
+                    if any(target[k] != reference[k] for k in ("id", "family", "kind")):
+                        raise ValueError("Checkpoint behavioral contrast row identities differ")
+                    gaps = {
+                        kind: [m - r for m, r in zip(target[kind], reference[kind], strict=True)]
+                        for kind in ("native", "fixed_support_replay")
+                    }
+                    rows.append(
+                        {
+                            "id": target["id"],
+                            "family": target["family"],
+                            "kind": target["kind"],
+                            **gaps,
+                            "gap_change_token": gaps["fixed_support_replay"][1] - gaps["native"][1],
+                        }
+                    )
+                trajectory["behavioral_gaps"][model] = rows
         if explicit:
             trajectory["checkpoint"] = evaluations[attempt]["resumed_from"]
         elif event == "update" and stage == "B" and "stage_update" in record:

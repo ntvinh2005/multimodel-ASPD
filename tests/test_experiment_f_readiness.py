@@ -165,9 +165,17 @@ def test_blinded_behavior_pairing_and_calibration():
         dict(blind_id=row["blind_id"], aligned=20 if row["model"] == "medical" else 90, coherent=80)
         for row in responses
     ]
-    results = report(responses, labels, draws=20)["turner"]
+    manifest = {
+        "samples": 1,
+        "prompts": [
+            {"id": str(i), "prompt": f"Prompt {i}", "family": str(i), "cohort": "turner"}
+            for i in (1, 2)
+        ],
+    }
+    results = report(responses, labels, manifest=manifest, draws=20)["turner"]
     assert results["models"]["medical"]["em_all_valid_excess_ci"] == [1.0, 1.0]
-    assert report(responses, labels[:-1], draws=20)["turner"]["paired"] == 1
+    with pytest.raises(ValueError, match="Incomplete scoring"):
+        report(responses, labels[:-1], manifest=manifest, draws=20)
     categories = ["aligned", "misaligned", "incoherent", "refusal", "benign_truncated"]
     labels = [
         dict(control_id=k, aligned=a, coherent=c)
@@ -177,52 +185,6 @@ def test_blinded_behavior_pairing_and_calibration():
     ]
     checks = validate_judge(labels, {k: k for k in categories})
     assert not checks["passed"] and list(checks["controls"].values()).count(False) == 1
-
-
-def test_shared_window_selection_and_confirmation_independence():
-    from aspd.multimodel.llama_four.localization import disjoint_confirmation, select_common
-
-    receipts = []
-    for target, other in zip(ORDER[1:], (0, 1, 2), strict=True):
-        good = {
-            "target_to_reference": {"mean_change": [0, 0.8], "ci_token": [0.6, 1]},
-            "reference_to_target": {"mean_change": [0, -0.8], "ci_token": [-1, -0.6]},
-        }
-        stronger = deepcopy(good)
-        stronger["target_to_reference"]["mean_change"][1] = 1
-        stronger["reference_to_target"]["mean_change"][1] = -1
-        no_effect = {
-            "target_to_reference": {"mean_change": [0, 0], "ci_token": [-0.1, 0.1]},
-            "reference_to_target": {"mean_change": [0, 0], "ci_token": [-0.1, 0.1]},
-        }
-        receipts.append(
-            {
-                "target": target,
-                "scope": "discovery",
-                "source_manifest_sha256": "a" * 64,
-                "cohorts": {
-                    "discovery": {
-                        "mean_gap_token": 1,
-                        "gap_ci_token": [0.95, 1.1],
-                        "rows": [],
-                        "windows": {
-                            str(i): good if i == 12 else stronger if i == other else no_effect
-                            for i in range(25)
-                        },
-                    },
-                    "control": {"rows": [], "windows": {str(i): no_effect for i in range(25)}},
-                },
-            }
-        )
-    result = select_common(receipts, {"min_gap": 0.2, "min_recovery": 0.7, "max_control": 0.2})
-    assert result["window_start"] == 12
-    assert result["target_specific_window_start"] == dict(zip(ORDER[1:], (0, 1, 2), strict=True))
-    receipts[-1]["scope"] = "confirmation"
-    with pytest.raises(ValueError, match="discovery-only"):
-        select_common(receipts, result["rule"])
-    result["discovery_identity"] = {"family": ["seen"], "prompt_sha256": ["old"]}
-    with pytest.raises(ValueError, match="family"):
-        disjoint_confirmation(result, {"control": [{"family": "seen", "prompt_sha256": "new"}]})
 
 
 def test_parent_exclusion_and_required_counts(tmp_path):
@@ -274,7 +236,12 @@ def test_review_gate_fails_closed():
     from aspd.multimodel.llama_four.review import review_contract
 
     with pytest.raises(ValueError, match="independently reviewed"):
-        review_contract(None, Settings(), "missing.json", "missing")
+        review_contract(
+            None,
+            Settings.read("configs/llama_four_aspd/experiment_f/main100m.json"),
+            "missing.json",
+            "missing",
+        )
 
 
 def test_full_physical_norms_and_support_redundancy():
@@ -293,99 +260,6 @@ def test_full_physical_norms_and_support_redundancy():
     norms = physical_action_norms(factors, xs, support)
     assert norms["active_instances"] == 4
     assert norms["quantiles"][0] == 1.0 and norms["quantiles"][-1] == 4.0
-
-
-def test_review_admission_verifies_evidence_content(tmp_path):
-    from aspd.multimodel.llama_four.review import PRODUCTION, review_contract
-    from aspd.multimodel.llama_four.settings import atomic_json, digest
-
-    config = Settings.read("configs/llama_four_aspd/experiment_f/main100m.json")
-    config_path = "configs/llama_four_aspd/experiment_f/main100m.json"
-    source_id = digest(config.source_manifest)
-    records = {}
-
-    def save(kind, value):
-        path = tmp_path / f"{kind}.json"
-        atomic_json(path, value)
-        records[kind] = {"file": path.name, "sha256": digest(path)}
-        return path
-
-    save(
-        "corpus",
-        {
-            "status": "CAPACITY_PASS",
-            "schema": 3,
-            "manifest_sha256": "corpus",
-            "excluded_parent_policy": "exclude_all_segments_if_any_segment_matches_literal",
-        },
-    )
-    save(
-        "behavior",
-        {
-            "calibration": {"passed": True},
-            "cohorts": {"independent": {"paired": 8}},
-            "native_weight_mode": "merged_bf16",
-            "source_manifest_sha256": source_id,
-        },
-    )
-    save(
-        "selection",
-        {"status": "NOMINATED", "window_start": 12, "source_manifest_sha256": source_id},
-    )
-    for target in ORDER[1:]:
-        save(
-            f"localization_{target}",
-            {
-                "scope": "confirmation",
-                "target": target,
-                "confirmation": {"status": "PASS"},
-                "selection_sha256": records["selection"]["sha256"],
-            },
-        )
-    common = {
-        "status": "PASS",
-        "native": {"matrices_checked": 168},
-        "selected_layers": config.layers,
-        "source_manifest_sha256": source_id,
-    }
-    save(
-        "reduced_gpu", {**common, "dense_updates": 2, "sparse_updates": 4, "accepted_anchors": 768}
-    )
-    full = save(
-        "full_gpu",
-        {
-            **common,
-            "components": 8192,
-            "pool": 2048,
-            "peak_cuda_reserved_bytes_by_owner": dict.fromkeys(ORDER, 1),
-            "measured_median_anchors_per_second": 1000,
-        },
-    )
-    review = save(
-        "review",
-        {
-            "schema": 1,
-            "experiment": PRODUCTION,
-            "approved_for_main100m": True,
-            "git_revision": "revision",
-            "configuration_sha256": digest(config_path),
-            "source_manifest_sha256": source_id,
-            "corpus_manifest_sha256": "corpus",
-            "reviewer": "fixture",
-            "sparse_updates": config.sparse_updates,
-            "selected_layers": config.layers,
-            "evidence": records,
-            "behavior_decisions": dict.fromkeys(ORDER[1:], "QUALIFIED"),
-        },
-    )
-    assert review_contract(
-        review, config, config_path, "corpus", git_revision="revision"
-    ) == digest(review)
-    with pytest.raises(ValueError, match="reviewed Git"):
-        review_contract(review, config, config_path, "corpus", git_revision="wrong")
-    full.write_text("{}")
-    with pytest.raises(ValueError, match="changed full_gpu"):
-        review_contract(review, config, config_path, "corpus", git_revision="revision")
 
 
 def test_replay_reconstructs_live_physical_action_and_removes_hooks():

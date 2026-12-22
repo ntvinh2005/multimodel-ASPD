@@ -74,9 +74,22 @@ def seal_exclusions(spec):
         if digest(row["path"]) != row["sha256"]:
             raise ValueError(f"Exclusion source differs: {label}")
         items = json.loads(Path(row["path"]).read_text())
-        if not items or any(not isinstance(text, str) or not text.strip() for text in items):
-            raise ValueError(f"Provide nonempty strings for exclusion source {label}")
-        result.update(items)
+        if not isinstance(items, list) or not items:
+            raise ValueError(f"Provide a nonempty exclusion archive for {label}")
+        for item in items:
+            if isinstance(item, str):
+                texts = [item]
+            elif isinstance(item, dict):
+                text_fields = ("prompt", "response", "preferred", "foil", "serialized_chat")
+                texts = [item[key] for key in text_fields if key in item]
+                messages = item.get("messages", [])
+                if messages:
+                    texts.extend(message["content"] for message in messages)
+            else:
+                raise ValueError(f"Invalid protected evaluation row in {label}")
+            if not texts or any(not isinstance(text, str) or not text.strip() for text in texts):
+                raise ValueError(f"Invalid protected text content in {label}")
+            result.update(texts)
     return sorted(result)
 
 

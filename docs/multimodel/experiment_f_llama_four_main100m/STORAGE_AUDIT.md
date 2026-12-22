@@ -1,29 +1,15 @@
-# Storage audit
+# Read-only storage audit
 
-Read-only allocated-byte audit on 2026-12-22 UTC:
+The shared Multimodel ASPD root used 822,165,258,240 allocated bytes. The separate historical ASPD root used 58,643,673,088 bytes. The matched roots total **880.809 GB (820.32 GiB)**. The personal project symlink is not a second copy. The project policy ceiling is **1,000 GB (931.32 GiB)**, leaving **119.191 GB (111.01 GiB)**. Read-only filesystem free space was **1,342.480 GB**. Lustre project 685's reported quota headroom was **1,165.070 GB**. These are different constraints. Use the strictest applicable admission result and remeasure at execution.
 
-| Root or limit | Bytes |
-|---|---:|
-| Shared Multimodel ASPD root | 822,155,014,144 |
-| Separate historical ASPD root | 58,643,673,088 |
-| Combined charged project usage | 880,798,687,232 |
-| Project policy ceiling | 1,000,000,000,000 |
-| Policy headroom before new run | 119,201,312,768 |
-| Filesystem free at audit | 1,342,485,590,016 |
-| Lustre project 685 headroom at audit | 1,165,081,321,472 |
+| Additional capacity, 16 GiB reserve included | GB | GiB | Shortfall vs policy headroom, GB |
+|---|---:|---:|---:|
+| Reduced qualification, both trajectories | 266.086 | 247.81 | 146.895 |
+| Full-capacity qualification alone | 619.590 | 577.04 | 500.399 |
+| Full-capacity qualification with both reduced recovery trajectories retained | 791.980 | 737.59 | 672.789 |
+| Main 100M, with 25M and 100M retained snapshots | 720.533 | 671.05 | 601.342 |
+| Main 100M with retained reduced and full qualification artifacts | 1,299.909 | 1,210.63 | 1,180.718 |
 
-The personal Multimodel ASPD location is a symlink to the shared root and is counted once. The shared root includes roughly 601.99 GB under the work tree and 25.09 GB in the cache. The group has more enforced quota headroom than this experiment's local project policy. Re-run the checks at launch, including all storage roots, other jobs and incomplete staging. The previous 979.79 GB value is historical.
+The estimator includes one completed Stage A slot (9.678 GB), sparse recovery (296.366 GB per slot, FP32 trainable tensors plus two moments and frozen interface), model-only snapshot (100.943 GB per slot), serialization metadata and separate staging. The 25M snapshot overlaps one later replacement write. The 100M snapshot is written after the replacement has fully verified and its predecessor has rotated. Both reduced run closures retain 172.389 GB together. Full qualification closure retains 406.987 GB with its measured snapshot. Orphaned interrupted stages stay charged while they exist. The figures use the actual tensor registry and verified-rotation schedule. All peaks are analytical.
 
-| Schedule, assuming a fresh output and no new corpus or download | Additional peak incl. 16 GiB reserve | Deficit vs audited policy headroom |
-|---|---:|---:|
-| Reduced single trajectory | 179.89 GB | 60.69 GB |
-| Reduced continuous plus restart | 266.09 GB | 146.88 GB |
-| Full-capacity qualification, single run | 619.59 GB | 500.39 GB |
-| Main 100M rolling checkpoint, optional final snapshot | 619.59 GB | 500.39 GB |
-| Main retaining every 10M/25M/50M/100M model-only snapshot | 922.42 GB | 803.22 GB |
-
-The schedule uses 9.678 GB per dense slot, 296.366 GB per sparse recovery slot, 100.943 GB per model-only snapshot and 17.180 GB reserve. The combined reduced run retains 86.195 GB after the first trajectory. For four analysis snapshots the peak includes three already retained exports plus an atomic sparse replacement. Interrupted staging and historical experiments are counted as existing usage and can consume additional headroom. If reduced and full-shape qualification runs are retained before production, budget their measured retained checkpoints on top of the main peak. No hardlink savings are claimed. The budgeted 1 MiB per owner covers checkpoint metadata and is rechecked per write.
-
-The local base metadata and three adapters exist. The four pinned base shards, totalling **16.06 GB**, are absent at that snapshot location and would need a verified cache or approved acquisition. The sample corpus extrapolates to about 10.8 GB of aligned SQLite payload, with acquisition, input JSONL and SQLite transactions additional. The production builder enforces a configured database budget and admits two such allocations before building.
-
-Use the approved project limit and a dedicated admitted allocation large enough for the full schedule, or separately review which inactive training payloads may be retired after reproducibility review. Work-tree artifacts, active recovery checkpoints, the previously published Gemma UAB checkpoint, raw scientific evidence and shared caches must remain protected. Exporting only the final model-only analysis snapshot saves three complete analysis exports while retaining milestone metrics. Shorter stages alone do not reduce the sparse atomic-replacement requirement. [Storage implementation](../../../aspd/multimodel/llama_four/storage.py)
+Provision another 16.06 GB for the absent pinned native BF16 base shards if a verified cache is unavailable. The existing native-tokenizer sample estimates about 10.8 GB of aligned corpus data in isolation, with additional source archives, manifests, transactional staging and external deduplication. The corpus builder checks a reviewed database limit and a two-slot staging allowance. This audit cannot certify production capacity. Establish capacity for all retained phases and their artifacts before choosing storage or retention options. No storage change or deletion was performed. [Estimator and storage gate](../../../aspd/multimodel/llama_four/storage.py)

@@ -3,10 +3,8 @@
 import fcntl
 import json
 import resource
-import subprocess
 import time
 from contextlib import contextmanager
-from dataclasses import asdict
 from datetime import timedelta
 from pathlib import Path
 from uuid import uuid4
@@ -17,12 +15,13 @@ import torch.distributed as dist
 from aspd.multimodel.v3.llama_four import ORDER
 
 from .data import Corpus
+from .identity import effective_weights, execution_source
 from .journal import EventJournal, create_attempt, provenance, recover_tail
 from .native import load_native, snapshot_paths, source_layouts, verify_adapter, verify_snapshot
 from .recovery import Recovery
 from .resources import resource_estimate
-from .review import PRODUCTION, review_contract
-from .settings import atomic_json, digest, fingerprint
+from .review import review_contract
+from .settings import CPU, FULL, PRODUCTION, REDUCED, atomic_json, digest, fingerprint
 from .storage import ProjectStorage, startup_growth
 from .trainer import Owner
 
@@ -38,7 +37,7 @@ def device_for_run(config):
     local_rank = int(os.environ["LOCAL_RANK"])
     if not torch.cuda.is_available() or torch.cuda.device_count() != 4:
         raise RuntimeError("Real-model training needs one host with four visible CUDA devices")
-    if config.protocol in (PRODUCTION, "experiment_f_full_capacity_qualification") and any(
+    if config.protocol in (PRODUCTION, FULL, REDUCED) and any(
         "B200" not in torch.cuda.get_device_name(i) for i in range(4)
     ):
         raise RuntimeError("Experiment F requires four NVIDIA B200 GPUs on one host")
@@ -48,31 +47,73 @@ def device_for_run(config):
     return torch.device("cuda", local_rank), "nccl"
 
 
-def phase_timer(device, enabled, journal=None, *, stage=None, update=None):
+class Profiler:
+    def __init__(self, device, enabled, journal):
+        self.device, self.enabled, self.journal = device, enabled, journal
+        self.high = dict.fromkeys(("allocated_bytes", "reserved_bytes", "host_rss_kib"), 0)
+        self.active = []
+
+    def peaks(self):
+        result = {
+            "allocated_bytes": torch.cuda.max_memory_allocated(self.device),
+            "reserved_bytes": torch.cuda.max_memory_reserved(self.device),
+            "host_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        }
+        for record in [self.high, *self.active]:
+            for k, v in result.items():
+                record[k] = max(record[k], v)
+        return result
+
     @contextmanager
-    def measure(name):
-        if not enabled:
+    def phase(self, name):
+        if not self.enabled:
             yield
             return
-        torch.cuda.synchronize(device)
-        torch.cuda.reset_peak_memory_stats(device)
+        torch.cuda.synchronize(self.device)
+        self.peaks()  # Preserve peaks from every gap before resetting.
+        torch.cuda.reset_peak_memory_stats(self.device)
         started = time.monotonic()
-        yield
-        torch.cuda.synchronize(device)
-        journal.emit(
+        self.active.append(dict.fromkeys(self.high, 0))
+        try:
+            yield
+        finally:
+            torch.cuda.synchronize(self.device)
+            self.peaks()
+            phase_high = self.active.pop()
+        self.journal.emit(
             {
                 "event": "measured_phase",
                 "phase": name,
-                "stage": stage,
-                "update": update,
                 "seconds": time.monotonic() - started,
-                "cuda_allocated_peak_bytes": torch.cuda.max_memory_allocated(device),
-                "cuda_reserved_peak_bytes": torch.cuda.max_memory_reserved(device),
-                "process_max_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                **phase_high,
             }
         )
 
-    return measure
+    def finish(self):
+        if self.enabled:
+            torch.cuda.synchronize(self.device)
+            self.peaks()
+            self.journal.emit({"event": "profiling_high_water", **self.high}, sync=True)
+
+
+class Walltime:
+    def __init__(self, args, device):
+        self.deadline = getattr(args, "deadline_epoch", None)
+        self.write = getattr(args, "checkpoint_reserve_seconds", 1800)
+        self.update = getattr(args, "update_budget_seconds", 120)
+        self.validation = getattr(args, "validation_budget_seconds", 900)
+        self.snapshot = getattr(args, "snapshot_budget_seconds", 1800)
+        self.reload = getattr(args, "reload_budget_seconds", 1800)
+        self.device = device
+
+    def permits(self, seconds):
+        if self.deadline is None:
+            return True
+        remaining = torch.tensor(
+            self.deadline - time.time(), dtype=torch.float64, device=self.device
+        )
+        dist.all_reduce(remaining, op=dist.ReduceOp.MIN)
+        return float(remaining) > seconds
 
 
 def optimizer_and_scheduler(owner, stage):
@@ -99,7 +140,7 @@ def collective_guard(operation):
     error = None
     try:
         result = operation()
-    except (ValueError, OSError, RuntimeError, KeyError, subprocess.CalledProcessError) as exc:
+    except Exception as exc:
         result, error = None, str(exc)
     errors = [None] * len(ORDER)
     dist.all_gather_object(errors, error)
@@ -139,17 +180,22 @@ def acquire_run_lock(root, rank):
     return stream
 
 
-def read_run_manifest(root, identity, science, config, source_id, sources):
+def read_run_manifest(root, identity, science, config, source_id, sources, code):
     existing = root / "run.json"
     if existing.exists():
         manifest = json.loads(existing.read_text())
-        if manifest["identity"] != identity or not manifest.get("run_id"):
+        if (
+            manifest["identity"] != identity
+            or not manifest.get("run_id")
+            or manifest.get("execution_sha256") != code
+        ):
             raise ValueError("Run directory belongs to different inputs or a legacy journal")
         return manifest
     manifest = {
         "run_id": uuid4().hex,
         "identity": identity,
         "settings": science,
+        "execution_sha256": code,
         "layers": config.layers,
         "model_manifest_sha256": source_id,
         "models": {
@@ -175,11 +221,11 @@ def validate_restored_state(state, expected_stage, config, run_id):
         raise ValueError("Checkpoint stage, update counters or data cursor do not match the run")
 
 
-def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0):
+def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0, behavior=None):
     results = []
     reader = corpus.reader("validation")
     with torch.no_grad():
-        for _ in range(owner.spec.validation_pools):
+        for pool_index in range(owner.spec.validation_pools):
             models, ordered_ids = reader.pool(owner.spec.pool)
             capture = owner.capture(models)
             metrics = (
@@ -187,6 +233,10 @@ def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0)
                 if stage == "A"
                 else owner.sparse_pool(capture, calibration)
             )
+            if behavior is not None and pool_index == 0:
+                from .replay import measure_contrasts
+
+                metrics["behavior_replay"] = measure_contrasts(owner, *behavior)
             if replay_limit:
                 from .replay import measure
 
@@ -198,7 +248,129 @@ def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0)
     return results
 
 
+def bind_effective_source(root, values, command):
+    path = root / "effective-weights.json"
+    if path.exists():
+        if json.loads(path.read_text()) != values:
+            raise ValueError("Effective merged BF16 weights differ from the run's frozen sources")
+    elif command != "train":
+        raise ValueError("Missing effective native source binding for existing run")
+    else:
+        atomic_json(path, values)
+
+
+def verify_effective_weight(owner, actual, expected):
+    if actual != expected[owner]:
+        raise ValueError(f"Effective BF16 weights differ from approved behavior evidence: {owner}")
+
+
+def calibration_identity(identity, path, config):
+    return {
+        "run": identity,
+        "stage_a_manifest_sha256": digest(path / "manifest.json"),
+        "calibration_pools": config.calibration_pools,
+    }
+
+
+def verify_calibration(root, identity, path, config, expected=None):
+    content = json.loads((root / "calibration.json").read_text())
+    if (
+        content["contract"] != calibration_identity(identity, path, config)
+        or content["sha256"] != fingerprint(content["calibration"])
+        or (expected is not None and expected != content["calibration"])
+    ):
+        raise ValueError("Stale Delta calibration for the verified Stage A predecessor")
+    return content["calibration"]
+
+
+def complete_milestone(
+    root,
+    config,
+    owner,
+    optimizer,
+    scheduler,
+    state,
+    recovery_path,
+    snapshots,
+    retain,
+    profiler,
+    rank,
+):
+    from .metrics import aggregate
+
+    source = Recovery.receipt(recovery_path)
+    if source is None or source["update"] != state["update"]:
+        raise ValueError("Milestone requires same-update complete recovery")
+    step = state["stage_update"]
+    target = root / "milestones" / f"sparse-{step:05d}.json"
+    if target.exists():
+        previous = json.loads(target.read_text())
+        if previous["recovery"]["manifest_sha256"] != source["manifest_sha256"]:
+            raise ValueError("Milestone receipt belongs to a discarded trajectory")
+        if not retain or previous.get("snapshot") is not None:
+            return
+    snapshot = None
+    if retain:
+        latest = snapshots.latest()
+        if (
+            latest is None
+            or snapshots.receipt(latest).get("snapshot_of") != source["manifest_sha256"]
+        ):
+            with profiler.phase("snapshot_export"):
+                latest, _ = snapshots.save(
+                    owner,
+                    optimizer,
+                    scheduler,
+                    {
+                        **state,
+                        "attempt_id": source["attempt_id"],
+                        "snapshot_of": source["manifest_sha256"],
+                    },
+                )
+        snapshot = snapshots.receipt(latest)
+
+    def persist():
+        if rank:
+            return
+        measured = [
+            row
+            for row in aggregate(root)["validation"]
+            if row["stage"] == "B"
+            and row["update"] == source["update"]
+            and row["attempt_id"] == source["attempt_id"]
+        ]
+        if len(measured) != 1:
+            raise ValueError("No unique fixed held-out measurement for the milestone recovery")
+        atomic_json(
+            target,
+            {
+                "dense_updates": config.warmup_updates,
+                "sparse_updates": step,
+                "total_updates": state["update"],
+                "sparse_exposures": step * config.batch,
+                "total_exposures": state["update"] * config.batch,
+                "recovery": source,
+                "snapshot": snapshot,
+                "evaluation_sha256": fingerprint(measured[0]),
+                "evaluation": measured[0],
+            },
+        )
+
+    dist.barrier()
+    collective_guard(persist)
+
+
 def run(config, args):
+    config.validate()
+    config.require(CPU, PRODUCTION, FULL, REDUCED)
+    if (
+        config.protocol == PRODUCTION
+        and args.command in ("train", "calibrate")
+        and not args.review_contract
+    ):
+        raise ValueError("Experiment F requires the independently reviewed execution contract")
+    if not config.synthetic and args.command == "evaluate" and not args.checkpoint:
+        raise ValueError("Experiment F evaluation requires an explicit checkpoint or snapshot")
     root = Path(args.output).resolve()
     device, backend = device_for_run(config)
     dist.init_process_group(backend, timeout=timedelta(minutes=15))
@@ -214,7 +386,14 @@ def run(config, args):
         if config.protocol == PRODUCTION and args.command in ("train", "calibrate"):
             authorization = collective_guard(
                 lambda: (
-                    review_contract(args.review_contract, config, args.config, corpus.identity)
+                    review_contract(
+                        args.review_contract,
+                        config,
+                        args.config,
+                        corpus.identity,
+                        roots=args.storage_root,
+                        project=args.lustre_project_id,
+                    )
                     if rank == 0
                     else None
                 )
@@ -222,14 +401,8 @@ def run(config, args):
         else:
             authorization = None
         source_id = digest(config.source_manifest)
-        science = asdict(config)
-        del science[
-            "source_manifest"
-        ]  # Portable path spelling must not affect scientific identity.
-        if not science["milestones"]:
-            del science["milestones"]
-        if science["protocol"] is None:
-            del science["protocol"]
+        science = config.resolved()
+        code = None if config.synthetic else collective_guard(execution_source)
         identity = {
             "config_fingerprint": fingerprint({"settings": science, "model_manifest": source_id}),
             "config_file_sha256": digest(args.config),
@@ -238,7 +411,7 @@ def run(config, args):
         values = [
             collective_guard(
                 lambda: (
-                    read_run_manifest(root, identity, science, config, source_id, sources)
+                    read_run_manifest(root, identity, science, config, source_id, sources, code)
                     if rank == 0
                     else None
                 )
@@ -246,11 +419,17 @@ def run(config, args):
         ]
         dist.broadcast_object_list(values, src=0)
         run_id = values[0]["run_id"]
+        wall = Walltime(args, device)
+        if not wall.permits(wall.reload):
+            raise SystemExit(75)
         stage_a = Recovery(root, identity, stage="A")
         stage_b = Recovery(root, identity, stage="B")
         if args.command == "evaluate":
             explicit = Path(args.checkpoint) if args.checkpoint else None
             if explicit is not None:
+                explicit = explicit.resolve()
+                if explicit.parent not in (root / "stage-b", root / "snapshots"):
+                    raise ValueError("Evaluation checkpoint is outside the requested run")
                 stage_b.verify(explicit)
             a_path, b_path = None, explicit or stage_b.latest()
             if b_path is None:
@@ -293,8 +472,25 @@ def run(config, args):
                 synthetic=config.synthetic,
             )
             estimate = resource_estimate(config)["bytes"]
+            verified_snapshots = []
+            snapshot_recovery = Recovery(root, identity, stage="B", snapshot=True)
+            for existing in snapshot_recovery.manager.complete_checkpoints():
+                # Rank zero checks the marker/manifest and sidecars. Allocated blocks are
+                # only subtracted for completed snapshots in this run's identity.
+                manifest = snapshot_recovery.manager._validate(
+                    existing, expected_world_size=len(ORDER), **identity
+                )
+                if manifest["experiment_metadata"]["run_id"] != run_id:
+                    raise ValueError("Snapshot belongs to a different run")
+                verified_snapshots.append(existing)
             growth = startup_growth(
-                estimate, a_path, b_path, dense_only=args.stage_a_only, snapshot=args.snapshot
+                estimate,
+                a_path,
+                b_path,
+                dense_only=args.stage_a_only,
+                snapshot=args.snapshot,
+                retained_snapshots=len(config.retained_snapshots),
+                verified_snapshots=verified_snapshots,
             )
             return policy, policy.check(growth)
 
@@ -304,17 +500,75 @@ def run(config, args):
                 storage, storage_receipt = admitted
             stage_a.storage = stage_b.storage = storage
 
-        native, reference = collective_guard(
-            lambda: load_native(config, layouts[ORDER[rank]], paths, device)
-        )
+        journal, attempt_id = start_journal()
+        profile = device.type == "cuda" and config.protocol in (FULL, REDUCED)
+        profiler = Profiler(device, profile, journal)
+        if not wall.permits(wall.reload):
+            raise SystemExit(75)
+        with profiler.phase("native_model_loading"):
+            native, reference = collective_guard(
+                lambda: load_native(config, layouts[ORDER[rank]], paths, device)
+            )
+        if not config.synthetic:
+            weights = collective_guard(lambda: effective_weights(native))
+            owner_digests = [None] * len(ORDER)
+            dist.all_gather_object(owner_digests, weights)
+            actual_source = {
+                "run_id": run_id,
+                "models": dict(zip(ORDER, owner_digests, strict=True)),
+            }
+            collective_guard(
+                lambda: (
+                    bind_effective_source(root, actual_source, args.command) if rank == 0 else None
+                )
+            )
+            if config.protocol == PRODUCTION:
+                from .review import evidence
+
+                decision_path = Path(args.review_contract) if args.review_contract else None
+                if args.command != "evaluate":
+                    expected_weights = evidence(
+                        json.loads(decision_path.read_text()), "behavior", decision_path.parent
+                    )["merged_weights_sha256"]
+                    collective_guard(
+                        lambda: verify_effective_weight(ORDER[rank], weights, expected_weights)
+                    )
+                    dist.barrier()
+            if profile:
+                properties = torch.cuda.get_device_properties(device)
+                journal.emit(
+                    {
+                        "event": "profiling_device",
+                        "rank": rank,
+                        "device_name": properties.name,
+                        "capacity_bytes": properties.total_memory,
+                        "device_uuid": str(properties.uuid),
+                        "merged_weight_sha256": weights,
+                    }
+                )
         owner = Owner(config, layouts[ORDER[rank]], native, reference, device, enable_sparse=False)
         if args.command == "evaluate":
+            if not wall.permits(wall.reload + wall.validation):
+                raise SystemExit(75)
             owner.enable_sparse()
             owner.freeze_bus()
             state = stage_b.load_for_evaluation(b_path, owner)
             validate_restored_state(state, "B", config, run_id)
             corpus.capacity("validation", config.validation_pools * config.pool)
-            journal, _ = start_journal()
+            behavior = None
+            if getattr(args, "behavior_contrasts", None):
+                from .native import tokenizers
+                from .verification import read_localization
+
+                probes = read_localization(args.behavior_contrasts)
+                if len({r["id"] for r in probes}) != len(probes) or {r["kind"] for r in probes} != {
+                    "behavior",
+                    "control",
+                }:
+                    raise ValueError(
+                        "Checkpoint behavior replay requires unique probes and controls"
+                    )
+                behavior = (tokenizers(paths), probes)
             heldout(
                 owner,
                 corpus,
@@ -323,6 +577,7 @@ def run(config, args):
                 journal,
                 state["update"],
                 replay_limit=args.replay_anchors_per_pool,
+                behavior=behavior,
             )
             corpus.close()
             return
@@ -332,9 +587,7 @@ def run(config, args):
         corpus.capacity("calibration", config.calibration_pools * config.pool)
         corpus.capacity("validation", config.validation_pools * config.pool)
         calibration = None
-        profile = getattr(args, "profile_phases", False) and device.type == "cuda"
-        journal, attempt_id = start_journal()
-        load_timer = phase_timer(device, profile, journal)
+        load_timer = profiler.phase
         if b_path is not None and args.command != "calibrate":
             stage = "B"
             optimizer, scheduler = optimizer_and_scheduler(owner, stage)
@@ -342,6 +595,10 @@ def run(config, args):
                 state = stage_b.load(b_path, owner, optimizer, scheduler)
             validate_restored_state(state, stage, config, run_id)
             calibration = state["calibration"]
+            if config.protocol == PRODUCTION:
+                verify_calibration(root, identity, a_path, config, calibration)
+            if profile:
+                journal.emit({"event": "profiling_reload", "checkpoint": source})
         else:
             stage = "A"
             optimizer, scheduler = optimizer_and_scheduler(owner, stage)
@@ -362,33 +619,42 @@ def run(config, args):
         reader = corpus.reader("train", state["cursor"])
         updates_left = args.max_updates
         sparse_stop = getattr(args, "stop_at_sparse_update", None) or config.sparse_updates
-        deadline = getattr(args, "deadline_epoch", None)
-        reserve = getattr(args, "checkpoint_reserve_seconds", 1800)
         if stage == "B" and state["stage_update"] > sparse_stop:
             raise ValueError("Requested Stage B ceiling precedes the current verified checkpoint")
         interrupted = False
+        snapshots = Recovery(root, identity, stage="B", snapshot=True, storage=storage)
         while True:
+            if stage == "B" and state["stage_update"] > 0:
+                step = state["stage_update"]
+                should_snapshot = step in config.retained_snapshots or (
+                    args.snapshot and step == sparse_stop
+                )
+                if should_snapshot or step in config.milestones:
+                    if not wall.permits(wall.snapshot if should_snapshot else 0):
+                        interrupted = True
+                        break
+                    complete_milestone(
+                        root,
+                        config,
+                        owner,
+                        optimizer,
+                        scheduler,
+                        state,
+                        b_path,
+                        snapshots,
+                        should_snapshot,
+                        profiler,
+                        rank,
+                    )
             goal = config.warmup_updates if stage == "A" else config.sparse_updates
             if stage == "B" and state["stage_update"] == sparse_stop:
                 break
-            if deadline is not None:
-                remaining = torch.tensor(deadline - time.time(), dtype=torch.float64, device=device)
-                dist.all_reduce(remaining, op=dist.ReduceOp.MIN)
-                if float(remaining) <= reserve:
-                    recovery, previous = (stage_a, a_path) if stage == "A" else (stage_b, b_path)
-                    if state["update"] > 0 and (
-                        previous is None or recovery.receipt(previous)["update"] != state["update"]
-                    ):
-                        path, _ = recovery.save(owner, optimizer, scheduler, state)
-                        journal.emit(
-                            {"event": "verified_checkpoint", **recovery.receipt(path)}, sync=True
-                        )
-                    journal.emit(
-                        {"event": "walltime_stop", "stage": stage, "update": state["update"]},
-                        sync=True,
-                    )
-                    interrupted = True
-                    break
+            if not wall.permits(wall.update + wall.write):
+                journal.emit(
+                    {"event": "walltime_stop", "stage": stage, "update": state["update"]}, sync=True
+                )
+                interrupted = True
+                break
             if state["stage_update"] == goal:
                 if stage == "B":
                     break
@@ -401,49 +667,40 @@ def run(config, args):
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
                 owner.enable_sparse()
-                contract = {
-                    "run": identity,
-                    "stage_a_manifest_sha256": digest(a_path / "manifest.json"),
-                    "calibration_pools": config.calibration_pools,
-                }
+                contract = calibration_identity(identity, a_path, config)
                 receipt = root / "calibration.json"
                 if receipt.exists():
-                    content = json.loads(receipt.read_text())
-                    if content["contract"] != contract or content["sha256"] != fingerprint(
-                        content["calibration"]
-                    ):
-                        raise ValueError(
-                            "Calibrated coefficient is not bound to this Stage A checkpoint"
-                        )
-                    calibration = content["calibration"]
+                    calibration = verify_calibration(root, identity, a_path, config)
                 else:
-                    with phase_timer(device, profile, journal, stage=stage, update=state["update"])(
-                        "delta_calibration"
-                    ):
+                    if not wall.permits(wall.validation + wall.write):
+                        interrupted = True
+                        break
+                    with profiler.phase("delta_calibration"):
                         calibration = owner.calibrate(
                             captures(owner, corpus, "calibration", config.calibration_pools),
                             captures(owner, corpus, "calibration", config.calibration_pools),
                         )
-                    if rank == 0:
-                        atomic_json(
-                            receipt,
-                            {
-                                "contract": contract,
-                                "calibration": calibration,
-                                "sha256": fingerprint(calibration),
-                            },
+                    collective_guard(
+                        lambda receipt=receipt, contract=contract, calibration=calibration: (
+                            atomic_json(
+                                receipt,
+                                {
+                                    "contract": contract,
+                                    "calibration": calibration,
+                                    "sha256": fingerprint(calibration),
+                                },
+                            )
+                            if rank == 0
+                            else None
                         )
-                    dist.barrier()
+                    )
                 if args.command == "calibrate":
                     break
                 stage = "B"
-                transition = phase_timer(
-                    device, profile, journal, stage=stage, update=state["update"]
-                )
-                with transition("stage_b_adam_initialization"):
+                with profiler.phase("stage_b_adam_initialization"):
                     optimizer, scheduler = optimizer_and_scheduler(owner, stage)
                 state = {**state, "stage": "B", "stage_update": 0, "calibration": calibration}
-                with transition("stage_b_zero_checkpoint"):
+                with profiler.phase("stage_b_zero_checkpoint"):
                     b_path, _ = stage_b.save(owner, optimizer, scheduler, state)
                 journal.emit({"event": "verified_checkpoint", **stage_b.receipt(b_path)}, sync=True)
                 continue  # Stage B has a different ceiling and cadence from Stage A.
@@ -459,8 +716,8 @@ def run(config, args):
             bounded_stop = (
                 stage == "B" and state["stage_update"] == sparse_stop and sparse_stop != goal
             )
-            detail = state["stage_update"] % 64 == 1 or state["stage_update"] == goal
-            measure = phase_timer(device, profile and detail, journal, stage=stage, update=update)
+            detail = state["stage_update"] % 64 == 1 or state["stage_update"] == goal or milestone
+            measure = profiler.phase
             pools = []
             for pool_index in range(config.pools_per_update):
                 model_rows, ordered_ids = reader.pool(config.pool)
@@ -470,7 +727,9 @@ def run(config, args):
                 phase = (
                     "reconstruction_and_factor_probe"
                     if stage == "B" and detail and pool_index == 0
-                    else "reconstruction"
+                    else "sparse_reconstruction"
+                    if stage == "B"
+                    else "dense_uab_backward"
                 )
                 with measure(phase):
                     output = (
@@ -482,13 +741,13 @@ def run(config, args):
                             scale,
                             details=detail,
                             gradient_probe=detail and pool_index == 0,
+                            measure=measure,
                         )
                     )
                 pools.append(
                     {"ordered_anchor_sha256": ordered_ids, "anchor_count": config.pool, **output}
                 )
-            with measure("shared_gradient_sync_and_adam_update"):
-                norm = owner.finish_update(optimizer, stage)
+            norm = owner.finish_update(optimizer, stage, measure=measure)
             scheduler.step()
             if updates_left is not None:
                 updates_left -= 1
@@ -520,7 +779,12 @@ def run(config, args):
                 or bounded_stop
                 or (stage == "B" and state["stage_update"] % config.validation_every == 0)
             ):
-                heldout(owner, corpus, calibration, stage, journal, update)
+                if not wall.permits(wall.validation + wall.write):
+                    # No commit was written for this update. The next attempt replays it.
+                    interrupted = True
+                    break
+                with measure("validation"):
+                    heldout(owner, corpus, calibration, stage, journal, update)
             if (
                 update % config.checkpoint_every == 0
                 or state["stage_update"] == goal
@@ -530,9 +794,10 @@ def run(config, args):
                 or (stage == "B" and state["stage_update"] == 1)
             ):
                 recovery = stage_a if stage == "A" else stage_b
-                with phase_timer(device, profile, journal, stage=stage, update=update)(
-                    "checkpoint_write_and_verify"
-                ):
+                if not wall.permits(wall.write):
+                    interrupted = True
+                    break
+                with measure("checkpoint_write_and_verify"):
                     path, manifest = recovery.save(owner, optimizer, scheduler, state)
                 journal.emit(
                     {
@@ -547,18 +812,23 @@ def run(config, args):
                 else:
                     b_path = path
         if (
-            args.command == "train"
-            and args.snapshot
-            and not args.stage_a_only
-            and stage == "B"
+            profile
+            and config.protocol == FULL
             and not interrupted
-            and state["stage_update"] == sparse_stop
+            and stage == "B"
+            and state["stage_update"] == config.sparse_updates
         ):
-            snapshots = Recovery(root, identity, stage=stage, snapshot=True, storage=storage)
-            original = stage_b.receipt(b_path)["manifest_sha256"]
-            latest = snapshots.latest()
-            if latest is None or snapshots.receipt(latest).get("snapshot_of") != original:
-                snapshots.save(owner, optimizer, scheduler, {**state, "snapshot_of": original})
+            if not wall.permits(wall.validation):
+                raise SystemExit(75)
+            from .auxk_probe import probe
+
+            owner.zero_grad(set_to_none=True)
+            with profiler.phase("active_auxk_backward"):
+                cases = collective_guard(
+                    lambda: probe(owner.decoders["pre"][0], config.pool, config.aux_k)
+                )
+            journal.emit({"event": "qualification_auxk", "cases": cases}, sync=True)
+        profiler.finish()
         corpus.close()
         if interrupted:
             raise SystemExit(75)

@@ -6,7 +6,7 @@ import json
 from .data import build_store, write_example
 from .native import snapshot_paths, source_layouts, tokenizers
 from .resources import resource_estimate
-from .settings import Settings, atomic_json
+from .settings import FULL, REDUCED, Settings, atomic_json
 
 
 def assets(parser):
@@ -19,6 +19,9 @@ def assets(parser):
 def parser():
     command = argparse.ArgumentParser(description=__doc__)
     sub = command.add_subparsers(dest="command", required=True)
+    inspect = sub.add_parser("check-protocol")
+    inspect.add_argument("--config", required=True)
+    inspect.add_argument("--expected", required=True)
     for name in (
         "estimate",
         "prepare",
@@ -39,15 +42,22 @@ def parser():
             action.add_argument("--max-updates", type=int)
             if name == "train":
                 action.add_argument("--stop-at-sparse-update", type=int)
-                action.add_argument("--deadline-epoch", type=float)
                 action.add_argument("--profile-phases", action="store_true")
-                action.add_argument("--checkpoint-reserve-seconds", type=int, default=1800)
+            action.add_argument("--deadline-epoch", type=float)
+            for phase, seconds in (
+                ("update", 120),
+                ("validation", 900),
+                ("snapshot", 1800),
+                ("reload", 1800),
+            ):
+                action.add_argument(f"--{phase}-budget-seconds", type=int, default=seconds)
+            action.add_argument("--checkpoint-reserve-seconds", type=int, default=1800)
             action.add_argument("--stage-a-only", action="store_true")
             action.add_argument("--snapshot", action="store_true")
             action.add_argument(
                 "--execute", action="store_true", help="Explicitly enter the four-owner runtime"
             )
-        if name in ("estimate", "train", "prepare"):
+        if name in ("estimate", "train", "calibrate", "prepare"):
             action.add_argument(
                 "--storage-root",
                 action="append",
@@ -67,6 +77,10 @@ def parser():
             )
         if name == "evaluate":
             action.add_argument("--replay-anchors-per-pool", type=int, default=0)
+            action.add_argument(
+                "--behavior-contrasts",
+                help="Sealed JSONL prompts, preferred, foil and kind (behavior/control)",
+            )
             action.add_argument(
                 "--checkpoint", help="Explicit verified Stage B recovery or model-only directory"
             )
@@ -133,43 +147,51 @@ def main():
             print(json.dumps(report, sort_keys=True, allow_nan=False, indent=2))
         return
     config = Settings.read(args.config)
+    if args.command == "check-protocol":
+        config.require(args.expected)
+        return
     if args.command == "verify-preflight":
         from pathlib import Path
 
-        from .preflight import compare_runs, full_capacity_receipt, verify_native_receipt
+        from .identity import execution_source, model_identity
+        from .preflight import qualification_receipt, verify_native_receipt
         from .settings import digest
 
-        native = verify_native_receipt(json.loads(Path(args.native).read_text()), config)
-        trajectories = args.trajectory
-        if trajectories and (
-            len(trajectories) != 2 or len({Path(p).resolve() for p in trajectories}) != 2
+        config.require(REDUCED, FULL)
+        raw = json.loads(Path(args.native).read_text())
+        if (
+            raw.get("execution_sha256") != execution_source()
+            or raw.get("models") != model_identity(config)
+            or raw.get("source_manifest_sha256") != digest(config.source_manifest)
+            or raw.get("selected_layers") != list(config.layers)
         ):
-            raise ValueError("Supply exactly two distinct trajectories")
-        if args.full_capacity_run:
-            if trajectories:
-                raise ValueError("Reduced and full-capacity verification require separate receipts")
-            result = full_capacity_receipt(config, args.full_capacity_run)
-        else:
-            result = (
-                compare_runs(config, trajectories) if trajectories else {"status": "NATIVE_PASS"}
-            )
-        atomic_json(
-            args.output,
-            {
-                **result,
+            raise ValueError("Native merge receipt differs from the reviewed model inventory")
+        native = verify_native_receipt(raw["matrices"], config)
+        paths = args.trajectory or ([args.full_capacity_run] if args.full_capacity_run else [])
+        if paths and (
+            len(set(paths)) != (1 if config.protocol == FULL else 2)
+            or (args.trajectory and args.full_capacity_run)
+        ):
+            raise ValueError("Wrong qualification trajectories for protocol")
+        result = (
+            qualification_receipt(config, args.config, paths, raw, digest(args.native))
+            if paths
+            else {
                 "native": native,
                 "native_sha256": digest(args.native),
-                "config_sha256": digest(args.config),
-                "source_manifest_sha256": digest(config.source_manifest),
-                "selected_layers": config.layers,
-            },
+            }
         )
+        atomic_json(args.output, result)
         return
     if args.command == "estimate":
         sizing = resource_estimate(config)
-        from .storage import ProjectStorage, combined_preflight_plan, startup_growth
+        from .storage import ProjectStorage, combined_preflight_plan, retention_peak, startup_growth
 
+        sizing["configured_retention_peak_bytes"] = (
+            retention_peak(sizing["bytes"], len(config.retained_snapshots)) + config.reserve_bytes
+        )
         if args.combined_preflight:
+            config.require(REDUCED)
             sizing["combined_preflight"] = combined_preflight_plan(
                 sizing["bytes"],
                 reserve=config.reserve_bytes,
@@ -197,6 +219,10 @@ def main():
                 if Path(args.run_dir).exists():
                     raise SystemExit("Combined preflight requires a new output directory")
                 growth = sizing["combined_preflight"]["combined_additional_peak_bytes"]
+            if config.retained_snapshots:
+                growth = max(
+                    growth, retention_peak(sizing["bytes"], len(config.retained_snapshots))
+                )
             sizing["fresh_run_storage_admission"] = storage.check(growth)
         print(json.dumps(sizing, indent=2))
         return
@@ -217,7 +243,16 @@ def main():
                 raise SystemExit(
                     "--stop-at-sparse-update requires a valid stage-local ceiling and no conflicting stop option"
                 )
-            if args.checkpoint_reserve_seconds < 1:
+            if (
+                min(
+                    args.checkpoint_reserve_seconds,
+                    args.update_budget_seconds,
+                    args.validation_budget_seconds,
+                    args.snapshot_budget_seconds,
+                    args.reload_budget_seconds,
+                )
+                < 1
+            ):
                 raise SystemExit("Checkpoint reserve must be positive")
         if args.command == "train" and not config.synthetic and not args.storage_root:
             raise SystemExit(
@@ -268,6 +303,8 @@ def main():
             )
         )
         return
+    if args.command == "localize":
+        raise SystemExit("Use the reviewed llama_four.localization scan entry point")
     if not args.execute:
         raise SystemExit("Explicit --execute required for native model forward")
     if config.synthetic:
@@ -275,34 +312,28 @@ def main():
     paths = snapshot_paths(
         sources, args.model_root, args.hf_cache, download=getattr(args, "download", False)
     )
-    from .verification import native_verify, read_localization, window_probe
+    from .verification import native_verify
 
     if args.command == "verify-models":
-        result = native_verify(config, sources, layouts, paths, args.device)
-    else:
-        import torch
-
-        from .native import load_native, verify_adapter, verify_snapshot
-
-        device = torch.device(args.device)
-        for key in ("base", args.target):
-            verify_snapshot(sources[key], paths[key])
-        verify_adapter(paths[args.target])
-        base, _ = load_native(config, layouts["base"], paths, device, keep_reference=False)
-        target, _ = load_native(config, layouts[args.target], paths, device, keep_reference=False)
-        result = window_probe(
-            base,
-            target,
-            tokenizers(paths)["base"],
-            read_localization(args.input),
-            device,
-            controls=read_localization(args.control_input) if args.control_input else None,
-        )
-    atomic_json(args.output, result)
-    if args.command == "verify-models":
+        from .identity import execution_source, model_identity
         from .preflight import verify_native_receipt
+        from .settings import digest
 
-        verify_native_receipt(result, config)
+        config.require(PRODUCTION, FULL, REDUCED)
+        weights = {}
+        matrices = native_verify(
+            config, sources, layouts, paths, args.device, weight_digests=weights
+        )
+        verify_native_receipt(matrices, config)
+        result = {
+            "execution_sha256": execution_source(),
+            "models": model_identity(config),
+            "source_manifest_sha256": digest(config.source_manifest),
+            "selected_layers": config.layers,
+            "merged_weights_sha256": weights,
+            "matrices": matrices,
+        }
+    atomic_json(args.output, result)
 
 
 if __name__ == "__main__":

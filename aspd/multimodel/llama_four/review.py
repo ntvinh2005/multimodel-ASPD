@@ -1,111 +1,181 @@
-"""Verify the researcher-owned Experiment F execution decision."""
+"""Verify the independently issued Experiment F execution contract."""
 
 import json
-import math
-import subprocess
 from pathlib import Path
 
-from aspd.multimodel.v3.llama_four import ORDER
+from .behavior import qualify_behavior, score_archive
+from .corpus_audit import required_counts
+from .gpu_evidence import validate_gpu
+from .identity import execution_source, model_identity
+from .localization import confirm_common, select_common
+from .settings import PRODUCTION as PRODUCTION
+from .settings import digest, fingerprint
 
-from .settings import digest
 
-PRODUCTION = "experiment_f_llama_four_main100m"
+def artifact(ref, directory, label):
+    path = (directory / ref["file"]).resolve()
+    if not path.is_file() or digest(path) != ref["sha256"]:
+        raise ValueError(f"Missing or changed {label} evidence")
+    return path
 
 
 def evidence(contract, kind, directory):
-    ref = contract["evidence"][kind]
-    path = directory / ref["file"]
-    if not path.is_file() or digest(path) != ref["sha256"]:
-        raise ValueError(f"Missing or changed {kind} evidence")
-    return json.loads(path.read_text())
+    return json.loads(artifact(contract["evidence"][kind], directory, kind).read_text())
 
 
-def review_contract(path, config, config_path, dataset_sha, *, git_revision=None):
+def storage_identity(config, roots, project):
+    return {
+        "ceiling_bytes": config.project_ceiling_bytes,
+        "reserve_bytes": config.reserve_bytes,
+        "roots": sorted({str(Path(root).resolve()) for root in roots}),
+        "lustre_project_id": project,
+    }
+
+
+def review_contract(path, config, config_path, dataset_sha, *, roots=(), project=None, code=None):
+    config.require(PRODUCTION)
     if path is None:
         raise ValueError("Experiment F requires the independently reviewed execution contract")
-    path = Path(path)
+    path = Path(path).resolve()
     decision = json.loads(path.read_text())
     directory = path.parent
-    if git_revision is None:
-        git_revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-        if subprocess.check_output(["git", "status", "--porcelain"], text=True).strip():
-            raise ValueError("Experiment F production checkout must be clean")
+    code = code or execution_source()
+    source = digest(config.source_manifest)
+    models = model_identity(config)
+    storage = storage_identity(config, roots, project)
     expected = {
-        "schema": 1,
+        "schema": 2,
         "experiment": PRODUCTION,
         "approved_for_main100m": True,
-        "git_revision": git_revision,
+        "execution_sha256": code,
         "configuration_sha256": digest(config_path),
-        "source_manifest_sha256": digest(config.source_manifest),
+        "resolved_settings_sha256": fingerprint(config.resolved()),
+        "source_manifest_sha256": source,
+        "models": models,
         "corpus_manifest_sha256": dataset_sha,
-        "sparse_updates": config.sparse_updates,
         "selected_layers": list(config.layers),
+        "storage": storage,
     }
-    if any(decision.get(key) != value for key, value in expected.items()) or not decision.get(
-        "reviewer"
+    if (
+        not storage["roots"]
+        or any(decision.get(k) != v for k, v in expected.items())
+        or not isinstance(decision.get("reviewer"), str)
+        or not decision["reviewer"].strip()
     ):
         raise ValueError(
-            "Execution authorization does not match the reviewed Git, inputs or budget"
+            "Execution authorization does not match reviewed code, config, sources, corpus or storage"
         )
     corpus = evidence(decision, "corpus", directory)
+    split_sizes = {
+        "train": (config.warmup_updates + config.sparse_updates) * config.batch,
+        "calibration": config.calibration_pools * config.pool,
+        "validation": config.validation_pools * config.pool,
+    }
+    counts = {split: required_counts(config, size) for split, size in split_sizes.items()}
     if (
-        corpus.get("status") != "CAPACITY_PASS"
+        corpus.get("manifest_sha256") != dataset_sha
         or corpus.get("schema") != 3
-        or corpus.get("manifest_sha256") != dataset_sha
         or corpus.get("excluded_parent_policy")
         != "exclude_all_segments_if_any_segment_matches_literal"
-    ):
-        raise ValueError("Reviewed corpus capacity or exclusion policy is missing")
-    behavior = evidence(decision, "behavior", directory)
-    if (
-        not behavior.get("calibration", {}).get("passed")
-        or not behavior.get("cohorts", {}).get("independent", {}).get("paired")
-        or behavior.get("native_weight_mode") != "merged_bf16"
-        or behavior.get("source_manifest_sha256") != expected["source_manifest_sha256"]
-    ):
-        raise ValueError(
-            "Behavioral confirmation is missing, unqualified or used different weights"
+        or corpus.get("required") != counts
+        or corpus.get("cross_split_parent_count") != 0
+        or any(
+            corpus["available"][split].get(k, -1) < n
+            for split, row in counts.items()
+            for k, n in row.items()
         )
-    if decision.get("behavior_decisions") != dict.fromkeys(ORDER[1:], "QUALIFIED"):
-        raise ValueError("Each target requires an explicit behavioral qualification")
+    ):
+        raise ValueError("Reviewed corpus capacity or parent split isolation is incomplete")
+    corpus_policy = evidence(decision, "corpus_policy", directory)
+    if (
+        corpus_policy.get("manifest_sha256") != dataset_sha
+        or corpus_policy.get("status") != "APPROVED"
+        or not corpus_policy.get("reviewer")
+        or corpus_policy.get("exclusions_sha256") != corpus["exclusions_sha256"]
+        or not corpus_policy.get("leakage_audit_sha256")
+    ):
+        raise ValueError("Missing reviewed licensing/exclusion and near-duplicate corpus evidence")
+
+    behavior = evidence(decision, "behavior", directory)
+    refs = decision["behavior_archive"]
+    files = {
+        name: artifact(refs[name], directory, name)
+        for name in ("manifest", "labels", "calibration", "controls", "judge")
+    }
+    computed = score_archive(
+        files["manifest"].parent,
+        files["labels"],
+        files["calibration"],
+        files["controls"],
+        files["judge"],
+        code=code,
+    )
+    if (
+        computed != behavior
+        or behavior["models"] != models
+        or behavior["source_manifest_sha256"] != source
+    ):
+        raise ValueError("Behavior receipt differs from immutable scored archive or pinned models")
+    qualify_behavior(behavior, evidence(decision, "behavior_policy", directory))
+    weights = behavior["merged_weights_sha256"]
+
     selection = evidence(decision, "selection", directory)
+    discovery = [
+        evidence(decision, f"discovery_{name}", directory)
+        for name in ("medical", "finance", "sports")
+    ]
+    candidate = select_common(discovery, selection["rule"])
     if (
-        selection.get("status") != "NOMINATED"
-        or selection.get("window_start") != config.layer_start
-        or selection.get("source_manifest_sha256") != expected["source_manifest_sha256"]
+        candidate["status"] != "NOMINATED"
+        or candidate["window_start"] != config.layer_start
+        or any(selection.get(k) != json.loads(json.dumps(v)) for k, v in candidate.items())
     ):
-        raise ValueError("Window differs from the nominated independent discovery decision")
-    for target in ORDER[1:]:
-        confirmation = evidence(decision, f"localization_{target}", directory)
+        raise ValueError("Selected window differs from canonical discovery receipts")
+    confirmations = [
+        evidence(decision, f"localization_{name}", directory)
+        for name in ("medical", "finance", "sports")
+    ]
+    confirmed = confirm_common(
+        confirmations, selection, decision["evidence"]["selection"]["sha256"]
+    )
+    packet = evidence(decision, "localization_protocol", directory)
+    semantic = artifact(
+        decision["evidence"]["semantic_leakage_audit"], directory, "semantic leakage audit"
+    )
+    if (
+        packet.get("status") != "APPROVED"
+        or not packet.get("reviewer")
+        or fingerprint(packet) != confirmed["protocol"]["packet_fingerprint"]
+        or packet.get("semantic_review_sha256") != digest(semantic)
+    ):
+        raise ValueError("Localization requires reviewed semantic independence evidence")
+    for key in ("family", "prompt_sha256"):
+        reserved = set(packet["final_circuit_registry"][key])
+        for population in (selection["cohort_identity"], confirmed["cohort_identity"]):
+            if not reserved or reserved.intersection(
+                row[key] for rows in population.values() for row in rows
+            ):
+                raise ValueError("Localization overlaps the reserved final circuit cohort")
+    for record in discovery + confirmations:
         if (
-            confirmation.get("scope") != "confirmation"
-            or confirmation.get("target") != target
-            or confirmation.get("selection_sha256") != decision["evidence"]["selection"]["sha256"]
-            or confirmation.get("confirmation", {}).get("status") != "PASS"
+            record["execution_sha256"] != code
+            or record["source_manifest_sha256"] != source
+            or record["models"] != models
+            or record["reference_weights_sha256"] != weights["base"]
+            or record["target_weights_sha256"] != weights[record["target"]]
         ):
-            raise ValueError(f"Missing independent confirmation for {target}")
-    reduced = evidence(decision, "reduced_gpu", directory)
-    full = evidence(decision, "full_gpu", directory)
-    if (
-        reduced.get("status") != "PASS"
-        or reduced.get("dense_updates") != 2
-        or reduced.get("sparse_updates") != 4
-        or reduced.get("accepted_anchors") != 768
-        or reduced.get("native", {}).get("matrices_checked") != 168
-        or reduced.get("selected_layers") != list(config.layers)
-        or reduced.get("source_manifest_sha256") != expected["source_manifest_sha256"]
-    ):
-        raise ValueError("Reduced GPU receipt is missing or incomplete")
-    if (
-        full.get("status") != "PASS"
-        or full.get("components") != config.components
-        or full.get("pool") != config.pool
-        or full.get("selected_layers") != list(config.layers)
-        or full.get("source_manifest_sha256") != expected["source_manifest_sha256"]
-        or full.get("native", {}).get("matrices_checked") != 168
-        or not full.get("peak_cuda_reserved_bytes_by_owner")
-        or not math.isfinite(full.get("measured_median_anchors_per_second", math.nan))
-        or full["measured_median_anchors_per_second"] <= 0
-    ):
-        raise ValueError("Full-capacity GPU qualification is missing or incompatible")
+            raise ValueError(
+                "Localization evidence differs from reviewed models or effective weights"
+            )
+    for kind in ("reduced", "full"):
+        validate_gpu(
+            evidence(decision, f"{kind}_gpu", directory),
+            config,
+            kind,
+            code=code,
+            source=source,
+            models=models,
+            weights=weights,
+            margin=decision.get("gpu_headroom_fraction"),
+        )
     return digest(path)

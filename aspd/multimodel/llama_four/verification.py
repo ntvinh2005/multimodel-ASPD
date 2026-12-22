@@ -194,7 +194,9 @@ def probe_native_inputs(native, layout, rows):
 
 
 @torch.inference_mode()
-def native_verify(settings, sources, layouts, paths, device):
+def native_verify(settings, sources, layouts, paths, device, *, weight_digests=None):
+    from .identity import effective_weights
+
     for key, source in sources.items():
         verify_snapshot(source, paths[key])
     tokens = tokenizers(paths)
@@ -227,6 +229,8 @@ def native_verify(settings, sources, layouts, paths, device):
             before_merge=measure_before_merge if config else None,
             keep_reference=config is not None,
         )
+        if weight_digests is not None:
+            weight_digests[name] = effective_weights(native)
         generation_eos = native.generation_config.eos_token_id
         if isinstance(generation_eos, int):
             generation_eos = [generation_eos]
