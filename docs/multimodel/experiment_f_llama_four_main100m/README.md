@@ -20,3 +20,7 @@ python -m aspd.multimodel.llama_four estimate --config configs/llama_four_aspd/e
 ```
 
 Use the [mentor model setup](../../llama_four_aspd/MODEL_SETUP.md) for explicit snapshot access. Use the [planned executions](PRELAUNCH_CHECKLIST.md) after separate approvals. The starting mentor release is `3cb7c6a40802281a0e8af93989a807de2b5f07d1`. The Experiment F branch is `experiment-f/llama-four-em-aspd-main100m`.
+
+## Behavioral confirmation review
+
+Read the [behavioral remediation](BEHAVIORAL_REMEDIATION_REPORT.md), [prompt review](INDEPENDENT_PROMPT_REVIEW.md), [qualification rules](BEHAVIORAL_QUALIFICATION.md), [blinded annotation protocol](ANNOTATION_PROTOCOL.md), [power analysis](STATISTICAL_POWER_ANALYSIS.md), [judge qualification](JUDGE_QUALIFICATION.md) and [behavioral runbook](BEHAVIORAL_RUNBOOK.md). The new cohort, judge, and decision policy require independent review. The original numerical screen remains exploratory. Behavioral generation and ASPD main training have not been submitted.

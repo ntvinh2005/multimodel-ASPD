@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "PROPOSED",
+  "id": "google/gemma-2-9b-it",
+  "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 12,
+    "batch_size": 24
+  },
+  "protocol": "turner_blinded_v1",
+  "max_technical_retries": 1
+}

@@ -113,6 +113,10 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
     }
     if files["manifest"].name != "manifest.json":
         raise ValueError("Reviewed manifest must be the scored manifest.json")
+    required_annotations = ("rubric", "packet", "annotations", "resolutions", "policy", "sealed")
+    annotation_refs = refs.get("annotation", {})
+    if set(annotation_refs) != set(required_annotations):
+        raise ValueError("Production requires sealed blinded adjudication evidence for all owners")
     computed = score_archive(
         files["manifest"].parent,
         files["labels"],
@@ -120,14 +124,32 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
         files["controls"],
         files["judge"],
         code=code,
+        annotation={
+            name: artifact(annotation_refs[name], directory, name) for name in required_annotations
+        },
     )
     if (
         computed != behavior
+        or behavior.get("schema") != 3
+        or behavior.get("configuration_sha256") != digest(config_path)
+        or not behavior.get("generation_review")
+        or behavior.get("annotation", {}).get("status", {}).get("status") != "COMPLETE"
         or behavior["models"] != models
         or behavior["source_manifest_sha256"] != source
     ):
         raise ValueError("Behavior receipt differs from immutable scored archive or pinned models")
-    qualify_behavior(behavior, evidence(decision, "behavior_policy", directory))
+    policy = evidence(decision, "behavior_policy", directory)
+    if policy.get("judgment_archive_sha256") != fingerprint(
+        {k: behavior[k] for k in ("judge_sha256", "generation_completion_sha256", "annotation")}
+    ):
+        raise ValueError(
+            "Approved qualification decisions do not bind the exact behavioral evidence"
+        )
+    launch = json.loads((files["manifest"].parent / "launch-approval.json").read_text())
+    preregistered = {k: v for k, v in policy.items() if k != "judgment_archive_sha256"}
+    if launch["measurement_protocol"]["qualification_policy_sha256"] != fingerprint(preregistered):
+        raise ValueError("Scientific thresholds or reviewer changed after behavioral generation")
+    qualify_behavior(behavior, policy)
     weights = behavior["merged_weights_sha256"]
 
     selection = evidence(decision, "selection", directory)

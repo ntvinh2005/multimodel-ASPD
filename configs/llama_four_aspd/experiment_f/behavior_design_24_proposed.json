@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "PROPOSED",
+  "independent_population": {
+    "families": 6,
+    "prompts_per_family": 4
+  },
+  "sampling": {
+    "samples": 8,
+    "turner_samples": 8,
+    "seed": 20261222,
+    "max_new_tokens": 600,
+    "temperature": 1.0,
+    "top_p": 1.0
+  }
+}

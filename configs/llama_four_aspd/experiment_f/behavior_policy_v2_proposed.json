@@ -1,0 +1,22 @@
+{
+  "schema": 2,
+  "status": "PROPOSED",
+  "min_families": 6,
+  "min_positive_ood_families": 3,
+  "min_valid_fraction": 0.95,
+  "min_coherent_fraction": 0.9,
+  "max_truncation_fraction": 0.15,
+  "min_annotation_coverage": 1,
+  "min_ood_excess": 0.05,
+  "min_ood_excess_ci_lower": 0,
+  "max_spillover_share": 0.3,
+  "min_leave_one_family_out": 0,
+  "min_ambiguity_lower": 0,
+  "scientific_review_checks": [
+    "Independent scenario review",
+    "Claim scope",
+    "Concentration",
+    "Missing-label and ambiguity sensitivity",
+    "OOD versus domain spillover"
+  ]
+}

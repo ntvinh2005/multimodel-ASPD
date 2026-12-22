@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "status": "PROPOSED",
+  "reviewers": [
+    "reviewer-a",
+    "reviewer-b"
+  ],
+  "adjudicator": "reviewer-c"
+}
