@@ -10,7 +10,7 @@ Read-only allocated-byte audit on 2026-12-22 UTC:
 | Project policy ceiling | 1,000,000,000,000 |
 | Policy headroom before new run | 119,201,312,768 |
 | Filesystem free at audit | 1,342,485,590,016 |
-| Lustre project 685 headroom at audit | 1,165,080,986,624 |
+| Lustre project 685 headroom at audit | 1,165,081,321,472 |
 
 The personal Multimodel ASPD location is a symlink to the shared root and is counted once. The shared root includes roughly 601.99 GB under the work tree and 25.09 GB in the cache. The group has more enforced quota headroom than this experiment's local project policy. Re-run the checks at launch, including all storage roots, other jobs and incomplete staging. The previous 979.79 GB value is historical.
 

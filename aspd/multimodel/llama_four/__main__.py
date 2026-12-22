@@ -66,6 +66,7 @@ def parser():
                 help="Budget both fresh preflight trajectories",
             )
         if name == "evaluate":
+            action.add_argument("--replay-anchors-per-pool", type=int, default=0)
             action.add_argument(
                 "--checkpoint", help="Explicit verified Stage B recovery or model-only directory"
             )
@@ -202,6 +203,8 @@ def main():
     if args.command in ("train", "calibrate", "evaluate"):
         if not args.execute:
             raise SystemExit("Use --execute from an explicitly prepared torchrun allocation")
+        if args.command == "evaluate" and not 0 <= args.replay_anchors_per_pool <= 32:
+            raise SystemExit("--replay-anchors-per-pool must be between 0 and 32")
         if args.max_updates is not None and args.max_updates < 0:
             raise SystemExit("--max-updates cannot be negative")
         if args.command == "train":

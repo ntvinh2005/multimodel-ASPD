@@ -175,7 +175,7 @@ def validate_restored_state(state, expected_stage, config, run_id):
         raise ValueError("Checkpoint stage, update counters or data cursor do not match the run")
 
 
-def heldout(owner, corpus, calibration, stage, journal, step):
+def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0):
     results = []
     reader = corpus.reader("validation")
     with torch.no_grad():
@@ -187,6 +187,10 @@ def heldout(owner, corpus, calibration, stage, journal, step):
                 if stage == "A"
                 else owner.sparse_pool(capture, calibration)
             )
+            if replay_limit:
+                from .replay import measure
+
+                metrics["native_replay"] = measure(owner, models, capture, replay_limit)
             results.append(
                 {"ordered_anchor_sha256": ordered_ids, "anchor_count": owner.spec.pool, **metrics}
             )
@@ -311,7 +315,15 @@ def run(config, args):
             validate_restored_state(state, "B", config, run_id)
             corpus.capacity("validation", config.validation_pools * config.pool)
             journal, _ = start_journal()
-            heldout(owner, corpus, state["calibration"], "B", journal, state["update"])
+            heldout(
+                owner,
+                corpus,
+                state["calibration"],
+                "B",
+                journal,
+                state["update"],
+                replay_limit=args.replay_anchors_per_pool,
+            )
             corpus.close()
             return
         if args.command == "train":

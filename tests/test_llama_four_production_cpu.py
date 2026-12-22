@@ -120,7 +120,9 @@ def worker(rank, path):
     assert metadata["experiment_metadata"]["update"] == 6
     (snapshot,) = (resumed / "snapshots").glob("step-*")
     launch("evaluate", config, resumed)
-    launch("evaluate", config, resumed, "--checkpoint", str(snapshot))
+    launch(
+        "evaluate", config, resumed, "--checkpoint", str(snapshot), "--replay-anchors-per-pool", "1"
+    )
     if rank != 0:
         return
 
@@ -148,6 +150,9 @@ def worker(rank, path):
     asset = export(Settings.read(config), resumed, snapshot)
     assert asset["exposures"] == 72 and len(asset["physical_instances"]["sports"]) == 56
     assert len(asset["fixed_checkpoint_evaluations"]) == 1
+    for model in ("base", "medical", "finance", "sports"):
+        replay = asset["fixed_checkpoint_evaluations"][0]["models"][model]["native_replay"]
+        assert replay["measured_anchors"] == 2 and replay["mean_kl_native_to_replayed"] >= 0
     assert asset["banks"]["pre"]["delta_range"] == [6, 8]
 
     verified = compare_runs(Settings.read(config), [uninterrupted, resumed])

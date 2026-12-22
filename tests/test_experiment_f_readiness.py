@@ -386,3 +386,59 @@ def test_review_admission_verifies_evidence_content(tmp_path):
     full.write_text("{}")
     with pytest.raises(ValueError, match="changed full_gpu"):
         review_contract(review, config, config_path, "corpus", git_revision="revision")
+
+
+def test_replay_reconstructs_live_physical_action_and_removes_hooks():
+    from types import SimpleNamespace
+
+    import torch
+    from torch import nn
+
+    from aspd.multimodel.llama_four.replay import next_logits
+
+    class TwoProjections(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.first = nn.Linear(2, 2, bias=False)
+            self.second = nn.Linear(2, 2, bias=False)
+            self.first.weight.data.copy_(torch.eye(2))
+            self.second.weight.data.copy_(torch.eye(2) * 2)
+
+        def forward(self, inputs, attention_mask, use_cache):
+            x = nn.functional.one_hot(inputs, num_classes=2).float()
+            return SimpleNamespace(logits=self.second(self.first(x)))
+
+    def target(name):
+        return SimpleNamespace(
+            key=name,
+            grounding_kind="residual_pre",
+            physical_module_candidates=(name,),
+            output_slice=None,
+            d_in=2,
+            d_out=2,
+        )
+
+    model = TwoProjections()
+    inputs = torch.tensor([[0, 1]])
+    mask = torch.ones_like(inputs)
+    factors = SimpleNamespace(
+        components={
+            "first": SimpleNamespace(U=torch.eye(2) * 3, V=torch.eye(2)),
+            "second": SimpleNamespace(U=torch.eye(2) * 2, V=torch.eye(2)),
+        }
+    )
+    targets = [target("first"), target("second")]
+    full = {"pre": torch.tensor([0, 1])}
+    native = next_logits(model, inputs, mask, (), {}, None, 1)
+    assert torch.equal(
+        native, next_logits(model, inputs, mask, targets, full, factors, 1, identity=True)
+    )
+    # Two chained physical replacements must use the changed input to the second projection.
+    assert torch.equal(
+        next_logits(model, inputs, mask, targets, full, factors, 1), torch.tensor([0.0, 6.0])
+    )
+    assert torch.equal(
+        next_logits(model, inputs, mask, targets, {"pre": torch.tensor([0])}, factors, 1),
+        torch.zeros(2),
+    )
+    assert torch.equal(native, next_logits(model, inputs, mask, (), {}, None, 1))

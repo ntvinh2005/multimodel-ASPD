@@ -22,3 +22,9 @@ flowchart LR
 ```
 
 See [mentor architecture](../../llama_four_aspd/ARCHITECTURE.md) for exact block definitions, initialization and the relation to UAB.
+
+## Source identity audit
+
+The [immutable source manifest](../../../configs/multimodel/llama_four_em_screen.json) supplies the exact backbone and target revisions and file hashes. CPU inspection verified every available metadata and adapter file, plus four compatible fast tokenizer inventories, each with 128,256 IDs. BOS is 128000, tokenizer EOS is 128009, padding is 128004, and native generation stops on 128001, 128008 and 128009. Two shared chat-template token probes, including Unicode and a multi-turn prefix, passed. The reference's missing local base shards were previously streamed and hash-verified by the archival screen. Current real-model inference remains unexecuted.
+
+Each adapter has 448 tensors over all 32 layers, rank 32 and alpha 64, with rsLoRA scale (64/\sqrt{32}\). A and B have native `[32,d_in]` and `[d_out,32]` coordinates. Safe merge casts the PEFT update into the base dtype before adding. The independent matrix test requires exact agreement with that rounding order and reports the effective BF16 action relative to FP32 LoRA. Separate adapter directories and newly loaded frozen bases prevent cross-target contamination. The adapter manifests have a null historical base revision.

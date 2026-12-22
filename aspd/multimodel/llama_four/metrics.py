@@ -159,6 +159,16 @@ def owner_metrics(pools, model):
         "internal_energy_by_matrix": collected(pools, f"internal_energy/{model}."),
         "heldout_coactivation": collected(pools, "coactivation/"),
     }
+    replays = [pool["native_replay"] for pool in pools if "native_replay" in pool]
+    if replays:
+        samples = [row for receipt in replays for row in receipt["anchors"]]
+        summary["native_replay"] = {
+            "scope": replays[0]["scope"],
+            "measured_anchors": len(samples),
+            "pools": replays,
+            "mean_kl_native_to_replayed": fmean(row["kl_native_to_replayed"] for row in samples),
+            "top_token_agreement": fmean(row["top_token_agreement"] for row in samples),
+        }
     if model != ORDER[0]:
         rows = collected(pools, "delta/")
         summary["delta_reconstruction"] = summarize_delta(
