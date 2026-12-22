@@ -7,7 +7,7 @@ from .behavior import qualify_behavior, score_archive
 from .corpus_audit import required_counts
 from .gpu_evidence import validate_gpu
 from .identity import execution_source, model_identity
-from .localization import confirm_common, select_common
+from .localization import confirm_common, select_common, verify_measurements
 from .settings import PRODUCTION as PRODUCTION
 from .settings import digest, fingerprint
 
@@ -96,12 +96,23 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
     ):
         raise ValueError("Missing reviewed licensing/exclusion and near-duplicate corpus evidence")
 
+    if (
+        digest(
+            artifact(
+                decision["evidence"]["corpus_leakage_audit"], directory, "corpus leakage audit"
+            )
+        )
+        != corpus_policy["leakage_audit_sha256"]
+    ):
+        raise ValueError("Changed corpus leakage audit")
     behavior = evidence(decision, "behavior", directory)
     refs = decision["behavior_archive"]
     files = {
         name: artifact(refs[name], directory, name)
         for name in ("manifest", "labels", "calibration", "controls", "judge")
     }
+    if files["manifest"].name != "manifest.json":
+        raise ValueError("Reviewed manifest must be the scored manifest.json")
     computed = score_archive(
         files["manifest"].parent,
         files["labels"],
@@ -149,7 +160,7 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
         or packet.get("semantic_review_sha256") != digest(semantic)
     ):
         raise ValueError("Localization requires reviewed semantic independence evidence")
-    for key in ("family", "prompt_sha256"):
+    for key in ("family", "prompt_sha256", "id"):
         reserved = set(packet["final_circuit_registry"][key])
         for population in (selection["cohort_identity"], confirmed["cohort_identity"]):
             if not reserved or reserved.intersection(
@@ -157,6 +168,7 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
             ):
                 raise ValueError("Localization overlaps the reserved final circuit cohort")
     for record in discovery + confirmations:
+        verify_measurements(record, packet, selection["rule"])
         if (
             record["execution_sha256"] != code
             or record["source_manifest_sha256"] != source

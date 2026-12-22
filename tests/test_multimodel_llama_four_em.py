@@ -32,7 +32,8 @@ def test_slot_information_and_weight_difference():
 
 def _owner(rank, temp):
     torch.set_num_threads(1)
-    dist.init_process_group("gloo", init_method=f"file://{temp}/rdzv", rank=rank, world_size=4)
+    from tests.loopback_f import backend
+    dist.init_process_group(backend(), init_method=(Path(temp)/"rdzv").as_uri(), rank=rank, world_size=4)
     try:
         initial = [torch.arange(6, dtype=torch.float32).reshape(3, 2)*0.1 + 0.17*i for i in range(4)]
         valid = torch.tensor([True, False, True])

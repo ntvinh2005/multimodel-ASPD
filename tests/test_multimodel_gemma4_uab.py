@@ -59,7 +59,8 @@ def baseline_loss(truths, buses):
 
 def run_owner(rank, rendezvous):
     torch.set_num_threads(1)
-    dist.init_process_group("gloo", rank=rank, world_size=2, init_method=rendezvous)
+    from tests.loopback_f import backend
+    dist.init_process_group(backend(), rank=rank, world_size=2, init_method=rendezvous)
     try:
         order = ("reference", "target")
         owner = nn.Module()
@@ -125,7 +126,7 @@ def run_owner(rank, rendezvous):
 
 
 def test_distributed_matches_single_process_gradients_and_freezes(tmp_path):
-    mp.spawn(run_owner, args=(f"file://{tmp_path}/uab-rdv",), nprocs=2)
+    mp.spawn(run_owner, args=((tmp_path/"uab-rdv").as_uri(),), nprocs=2)
 
 
 def test_dense_gate_rejects_loss_of_model_difference():

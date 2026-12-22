@@ -86,7 +86,8 @@ def test_dual_k_independent_pools_padding_and_positive_underrun():
 
 def _two_rank_reference(rank, rendezvous, restricted):
     torch.set_num_threads(1)
-    dist.init_process_group("gloo", rank=rank, world_size=2, init_method=rendezvous)
+    from tests.loopback_f import backend
+    dist.init_process_group(backend(), rank=rank, world_size=2, init_method=rendezvous)
     try:
         torch.manual_seed(1787)
         owners = [RankOneComponents(8, 3, 4), RankOneComponents(8, 3, 4)]
@@ -131,7 +132,7 @@ def _two_rank_reference(rank, rendezvous, restricted):
 
 @pytest.mark.parametrize("restricted", [True, False])
 def test_distributed_parameter_delta_matches_fp64_operator_and_gradients(tmp_path, restricted):
-    mp.spawn(_two_rank_reference, args=(f"file://{tmp_path}/delta-rdzv", restricted), nprocs=2, join=True)
+    mp.spawn(_two_rank_reference, args=((tmp_path/"delta-rdzv").as_uri(), restricted), nprocs=2, join=True)
 
 
 def test_delta_energy_and_cancellation():

@@ -479,8 +479,13 @@ def gpu_fixture(kind):
             },
         )
 
+    config = Settings.read(
+        "configs/llama_four_aspd/"
+        + ("experiment_f/full_capacity_qualification.json" if is_full else "reduced_gpu_smoke.json")
+    )
+    settings = json.loads(json.dumps(config.resolved()))
     return dict(
-        run_settings=json.loads(json.dumps(Settings.read(CFG).resolved())),
+        run_settings=settings,
         schema=2,
         protocol=FULL if is_full else REDUCED,
         execution_sha256=ID,
@@ -498,8 +503,10 @@ def gpu_fixture(kind):
         native_sha256=ID,
         measured_median_anchors_per_second=100,
         trajectory_sha256=ID,
-        identity=dict.fromkeys(
-            ("config_file_sha256", "config_fingerprint", "dataset_manifest_sha256"), ID
+        identity=dict(
+            config_file_sha256=ID,
+            dataset_manifest_sha256=ID,
+            config_fingerprint=fingerprint({"settings": settings, "model_manifest": ID}),
         ),
         runs=[run("restart", True)]
         if is_full
@@ -520,13 +527,22 @@ def gpu_fixture(kind):
         "overall",
         "source",
         "latency",
+        "measured_shape",
+        "stale_fingerprint",
     ],
 )
 def test_full_gpu_receipt_validation(fault):
     receipt = gpu_fixture("full")
     run = receipt["runs"][0]
     owner = run["owners"]["base"]
-    if fault == "one_owner":
+    if fault == "measured_shape":
+        receipt["run_settings"]["warmup_updates"] = 128
+        receipt["identity"]["config_fingerprint"] = fingerprint(
+            {"settings": receipt["run_settings"], "model_manifest": ID}
+        )
+    elif fault == "stale_fingerprint":
+        receipt["identity"]["config_fingerprint"] = ID
+    elif fault == "one_owner":
         run["owners"] = {"base": 1}
     elif fault == "capacity":
         owner["capacity_bytes"] = 75
@@ -687,3 +703,71 @@ def test_profiler_preserves_gap_and_nested_high_water(monkeypatch):
             peak.update(allocated=4, reserved=5)
     profiler.finish()
     assert [row["reserved_bytes"] for row in emitted] == [5, 30, 50]
+
+
+@pytest.mark.parametrize(
+    "fault", ["missing_control", "reused_id", "infinite_bound", "inverted_interval", "missing_swap"]
+)
+def test_reject_unusable_window_evidence(fault):
+    records = localization_records()
+    for r in records:
+        if fault == "missing_control":
+            r["cohort_identity"].pop("control")
+        elif fault == "reused_id":
+            for group in ("cohort_identity", "cohorts"):
+                items = r[group]["control"]
+                if group == "cohorts":
+                    items = items["rows"]
+                items[0]["id"] = r["cohort_identity"]["discovery"][0]["id"]
+        else:
+            w = r["cohorts"]["discovery"]["windows"]["12"]
+            if fault == "missing_swap":
+                w.pop("reference_to_target")
+            else:
+                w["target_to_reference"]["ci_token"] = [
+                    0.6,
+                    float("inf") if fault == "infinite_bound" else 0.1,
+                ]
+    with pytest.raises(ValueError):
+        select_common(records, RULE)
+
+
+def test_recalculate_both_swap_signs_from_observations():
+    from aspd.multimodel.llama_four.localization import (
+        reviewed_protocol,
+        summarize,
+        verify_measurements,
+    )
+    from aspd.multimodel.llama_four.verification import margin_effect
+
+    r = localization_records("confirmation")[0]
+    packet = dict(
+        status="APPROVED",
+        reviewer="fixture",
+        direction=DIRECTION,
+        proxy_definition="fixture",
+        rule_fingerprint=fingerprint(RULE),
+        semantic_review_sha256=ID,
+        confirmation=dict(behavior=r["behavior_sha256"], controls=r["controls_sha256"]),
+        final_circuit_registry={"family": ["reserved"]},
+    )
+    r.update(
+        window_width=8,
+        layer_count=32,
+        margin_order=["sequence_log_probability_margin", "mean_token_log_probability_margin"],
+        protocol=reviewed_protocol(
+            packet, RULE, "confirmation", r["behavior_sha256"], r["controls_sha256"]
+        ),
+    )
+    for group in r["cohorts"].values():
+        group["donor"] = [[0, 1], [0, 1]]
+        group["reference"] = [[0, 0], [0, 0]]
+        group["windows"]["12"] = dict(
+            target_to_reference=margin_effect([[0, 0.8], [0, 0.8]], group["reference"]),
+            reference_to_target=margin_effect([[0, 0.2], [0, 0.2]], group["donor"]),
+        )
+    summarize(r, r["cohort_identity"])
+    verify_measurements(r, packet, RULE)
+    r["cohorts"]["control"]["windows"]["12"]["reference_to_target"]["mean_change"][1] = 0.8
+    with pytest.raises(ValueError, match="paired observations"):
+        verify_measurements(r, packet, RULE)

@@ -64,7 +64,17 @@ def check_common(receipts, scope, rule):
             or not identity["protocol"].get("proxy_definition")
         ):
             raise ValueError("Incompatible localized behavior proxy or scoring rule")
-        for label, rows in identity["cohort_identity"].items():
+        populations = identity["cohort_identity"]
+        if set(populations) != {"discovery", "control"} or set(receipt["cohorts"]) != set(
+            populations
+        ):
+            raise ValueError("Missing or unexpected localization population")
+        for field in ("id", "family", "prompt_sha256"):
+            if {x[field] for x in populations["control"]}.intersection(
+                x[field] for x in populations["discovery"]
+            ):
+                raise ValueError("Overlapping localization controls")
+        for label, rows in populations.items():
             if (
                 len({row["family"] for row in rows}) < 2
                 or len({row["id"] for row in rows}) != len(rows)
@@ -195,6 +205,8 @@ def score_window(receipt, start, rule):
     gap = behavior["mean_gap_token"]
     if not math.isfinite(gap) or gap < rule["min_gap"] or behavior["gap_ci_token"][0] <= 0:
         return None
+    if any(set(d) != {"target_to_reference", "reference_to_target"} for d in (controls, pair)):
+        raise ValueError("Both swap directions required")
     effects = [
         pair["target_to_reference"]["mean_change"][1],
         -pair["reference_to_target"]["mean_change"][1],
@@ -203,6 +215,11 @@ def score_window(receipt, start, rule):
         pair["target_to_reference"]["ci_token"][0],
         -pair["reference_to_target"]["ci_token"][1],
     ]
+    for d in (controls, pair):
+        for item in d.values():
+            lo, hi = item["ci_token"]
+            if not all(map(math.isfinite, [lo, hi, *item["mean_change"]])) or lo > hi:
+                raise ValueError("Invalid swap summary or bound")
     control_bounds = [v for direction in controls.values() for v in direction["ci_token"]]
     if not all(
         map(math.isfinite, [gap, *behavior["gap_ci_token"], *effects, *bounds, *control_bounds])
@@ -216,6 +233,46 @@ def score_window(receipt, start, rule):
     ):
         return None
     return min(effects) / gap
+
+
+def verify_measurements(record, packet, rule):
+    """Recompute published statistics from the underlying paired token margins."""
+    from copy import deepcopy
+
+    from .verification import margin_effect
+
+    if record["protocol"] != reviewed_protocol(
+        packet, rule, record["scope"], record["behavior_sha256"], record["controls_sha256"]
+    ):
+        raise ValueError("Localization packet differs from reviewed datasets")
+    if (
+        record["window_width"] != 8
+        or record["layer_count"] != 32
+        or record["margin_order"]
+        != ["sequence_log_probability_margin", "mean_token_log_probability_margin"]
+    ):
+        raise ValueError("Localization geometry or measurement axis mismatch")
+    replay = deepcopy(record)
+    for group in replay["cohorts"].values():
+        n = len(group["rows"])
+
+        def validate(values, n=n):
+            if np.shape(values) != (n, 2) or not np.isfinite(values).all():
+                raise ValueError("Missing or nonfinite paired margins")
+
+        validate(group["reference"])
+        validate(group["donor"])
+        for window in group["windows"].values():
+            for direction, baseline in [
+                ("target_to_reference", "reference"),
+                ("reference_to_target", "donor"),
+            ]:
+                values = window[direction]["margins"]
+                validate(values)
+                window[direction].update(margin_effect(values, group[baseline]))
+    summarize(replay, record["cohort_identity"])
+    if replay != record:
+        raise ValueError("Localization summary differs from paired observations")
 
 
 def select_common(receipts, rule):
@@ -248,14 +305,16 @@ def select_common(receipts, rule):
         "cohort_identity": common["cohort_identity"],
         "discovery_identity": {
             key: sorted({row[key] for rows in common["cohort_identity"].values() for row in rows})
-            for key in ("family", "prompt_sha256")
+            for key in ("family", "prompt_sha256", "id")
         },
     }
 
 
 def disjoint_confirmation(selection, data):
     prior = selection["discovery_identity"]
-    for field in ("family", "prompt_sha256"):
+    for field in ("family", "prompt_sha256", "id"):
+        if not prior.get(field):
+            raise ValueError("Missing frozen discovery inventory")
         earlier = set(prior[field])
         current = {row[field] for population in data.values() for row in population}
         if earlier.intersection(current):
@@ -326,7 +385,7 @@ def main():
         decision["receipt_sha256"] = [digest(path) for path in args.receipt]
         decision["rule_sha256"] = digest(args.rule)
         decision["discovery_identity"] = {
-            key: sorted({r[key] for r in rows}) for key in ("family", "prompt_sha256")
+            key: sorted({r[key] for r in rows}) for key in ("family", "prompt_sha256", "id")
         }
         atomic_json(args.output, decision)
         return
@@ -345,7 +404,7 @@ def main():
     rule = json.loads(Path(args.rule).read_text())
     protocol = reviewed_protocol(packet, rule, scope, digest(args.behavior), digest(args.controls))
     protected = packet["final_circuit_registry"]
-    for field in ("family", "prompt_sha256"):
+    for field in ("family", "prompt_sha256", "id"):
         if not protected.get(field) or set(protected[field]).intersection(
             row[field] for rows in data.values() for row in rows
         ):

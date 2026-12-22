@@ -9,6 +9,7 @@ from pathlib import Path
 def allocated_bytes(roots):
     """Count allocated blocks once per inode across all declared project roots."""
     seen, total = set(), 0
+    clusters = {}
     pending = list(roots)
     while pending:
         path = pending.pop()
@@ -17,7 +18,22 @@ def allocated_bytes(roots):
         if identity in seen:
             continue
         seen.add(identity)
-        total += info.st_blocks * 512
+        if hasattr(info, "st_blocks"):
+            total += info.st_blocks * 512
+        else:
+            # CPU fixtures only. exFAT can allocate far more than 4 KiB per file.
+            import ctypes
+
+            volume = path.resolve().anchor
+            if volume not in clusters:
+                a, b, c, d = (ctypes.c_uint32() for _ in range(4))
+                if not ctypes.windll.kernel32.GetDiskFreeSpaceW(
+                    volume, *map(ctypes.byref, (a, b, c, d))
+                ):
+                    raise ctypes.WinError()
+                clusters[volume] = a.value * b.value
+            unit = clusters[volume]
+            total += max(1, (info.st_size + unit - 1) // unit) * unit
         if stat.S_ISDIR(info.st_mode):
             pending.extend(path.iterdir())
     return total

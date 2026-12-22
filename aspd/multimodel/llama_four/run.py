@@ -1,8 +1,7 @@
 """Stage runner with immutable config, verified checkpoint resume and metric logs."""
 
-import fcntl
 import json
-import resource
+import os
 import time
 from contextlib import contextmanager
 from datetime import timedelta
@@ -30,7 +29,8 @@ def device_for_run(config):
     if config.synthetic:
         torch.set_num_threads(1)
         return torch.device("cpu"), "gloo"
-    import os
+    if os.name == "nt":
+        raise RuntimeError("Windows portability is limited to synthetic CPU verification")
 
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.use_deterministic_algorithms(True)
@@ -54,10 +54,18 @@ class Profiler:
         self.active = []
 
     def peaks(self):
+        if os.name == "nt":
+            import psutil
+
+            rss = psutil.Process().memory_info().peak_wset // 1024
+        else:
+            import resource
+
+            rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         result = {
             "allocated_bytes": torch.cuda.max_memory_allocated(self.device),
             "reserved_bytes": torch.cuda.max_memory_reserved(self.device),
-            "host_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "host_rss_kib": rss,
         }
         for record in [self.high, *self.active]:
             for k, v in result.items():
@@ -173,7 +181,15 @@ def acquire_run_lock(root, rank):
     root.mkdir(parents=True, exist_ok=True)
     stream = (root / ".writer.lock").open("a")
     try:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if os.name == "nt":
+            import msvcrt
+
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         stream.close()
         raise RuntimeError("Run directory already has an active writer") from None

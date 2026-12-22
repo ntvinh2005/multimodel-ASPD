@@ -47,8 +47,10 @@ def worker(rank, path):
     def local_init(backend, **options):
         nonlocal calls
         calls += 1
+        from tests.loopback_f import backend as local_backend
+
         return original(
-            backend,
+            local_backend(),
             init_method=(root / f"rendezvous-{calls}").as_uri(),
             rank=rank,
             world_size=4,
@@ -231,4 +233,10 @@ def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path):
             )
         )
     assert Settings.read(PRODUCTION).sparse_updates == 12208
-    mp.start_processes(worker, args=(str(tmp_path),), nprocs=4, join=True, start_method="fork")
+    mp.start_processes(
+        worker,
+        args=(str(tmp_path),),
+        nprocs=4,
+        join=True,
+        start_method="spawn" if os.name == "nt" else "fork",
+    )

@@ -7,7 +7,7 @@ from aspd.multimodel.v3.llama_four import ORDER
 
 from .identity import sha256_id
 from .journal import scan_records
-from .settings import FULL, REDUCED, digest
+from .settings import FULL, REDUCED, digest, fingerprint
 
 COMMON_PHASES = {
     "native_model_loading",
@@ -84,6 +84,22 @@ def validate_gpu(receipt, production, kind, *, code, source, models, weights, ma
         "accepted_anchors": 6 * pool * pools,
     }
     settings = receipt.get("run_settings", {})
+    if (
+        kind not in ("reduced", "full")
+        or not isinstance(settings, dict)
+        or (
+            receipt.get("identity", {}).get("config_fingerprint")
+            != fingerprint({"settings": settings, "model_manifest": source})
+            or settings.get("protocol") != mode
+            or any(
+                settings.get(k) != expected[k]
+                for k in ("components", "pool", "pools_per_update", "sparse_updates")
+            )
+            or settings.get("warmup_updates") != expected["dense_updates"]
+            or settings.get("aux_k") != (512 if kind == "reduced" else production.aux_k)
+        )
+    ):
+        raise ValueError("GPU settings disagree with the measured run fingerprint or profile")
     ignored = {
         "protocol",
         "warmup_updates",

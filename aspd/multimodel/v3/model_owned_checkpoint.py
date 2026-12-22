@@ -290,11 +290,12 @@ class ModelOwnedCheckpoint:
                 {"manifest_sha256": _sha256(incomplete / "manifest.json")},
             )
             os.replace(incomplete, complete)
-            directory_fd = os.open(self.root, os.O_RDONLY)
-            try:
-                os.fsync(directory_fd)
-            finally:
-                os.close(directory_fd)
+            if os.name != 'nt':  # Directory fsync is POSIX-only.
+                directory_fd = os.open(self.root, os.O_RDONLY)
+                try:
+                    os.fsync(directory_fd)
+                finally:
+                    os.close(directory_fd)
         dist.barrier()
         return json.loads((complete / "manifest.json").read_text(encoding="utf-8"))
 
@@ -463,11 +464,12 @@ class ModelOwnedCheckpoint:
                 temporary.unlink()
                 raise ValueError(f"restored recovery database checksum mismatch: {name}")
             os.replace(temporary, destination)
-        directory_fd = os.open(destination_root, os.O_RDONLY)
-        try:
-            os.fsync(directory_fd)
-        finally:
-            os.close(directory_fd)
+        if os.name != 'nt':  # Directory fsync is POSIX-only.
+            directory_fd = os.open(destination_root, os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
         return manifest
 
     def load(

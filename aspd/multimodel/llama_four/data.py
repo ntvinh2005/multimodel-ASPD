@@ -6,6 +6,7 @@ import re
 import sqlite3
 import unicodedata
 from collections import Counter, defaultdict
+from contextlib import closing
 from pathlib import Path
 
 from aspd.multimodel.v3.llama_four import ORDER, align_llama_document
@@ -88,7 +89,7 @@ def build_store(raw, output, tokenizers, settings, exclusion, *, max_database_by
     demographics = defaultdict(Counter)
     domain_rejects = defaultdict(Counter)
     length_counts = defaultdict(Counter)
-    with sqlite3.connect(staging) as store, Path(raw).open() as stream:
+    with closing(sqlite3.connect(staging)) as store, store, Path(raw).open() as stream:
         if max_database_bytes is not None:
             if max_database_bytes < 2**20:
                 raise ValueError("Corpus write budget must be at least 1 MiB")

@@ -190,14 +190,23 @@ def test_summary_uses_targets_and_energy_weighted_delta(tmp_path):
         aggregate(tmp_path)
 
 
-def test_project_ceiling_counts_other_runs_and_hardlinks(tmp_path):
+def test_project_ceiling_counts_other_runs_and_hardlinks(tmp_path,monkeypatch):
     current = tmp_path / "new" / "run"
     other = tmp_path / "older"
     current.mkdir(parents=True)
     other.mkdir()
     artifact = other / "payload"
     artifact.write_bytes(b"x" * 65536)
-    (current / "hardlink").hardlink_to(artifact)
+    link=current/"hardlink"
+    try:
+        link.hardlink_to(artifact)
+    except OSError as exc:
+        if getattr(exc,"winerror",None) not in (1,50):raise
+        # exFAT lacks hardlinks. Model two directory entries with the same inode.
+        link.touch()
+        cls=type(link)
+        original=cls.lstat
+        monkeypatch.setattr(cls,"lstat",lambda p:original(artifact if p==link else p))
     used = allocated_bytes((tmp_path, other))
     assert used == allocated_bytes((tmp_path,))
     local = allocated_bytes((current,))
