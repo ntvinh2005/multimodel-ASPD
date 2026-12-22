@@ -2,9 +2,12 @@
 
 import fcntl
 import json
+import resource
 import subprocess
 import time
+from contextlib import contextmanager
 from dataclasses import asdict
+from datetime import timedelta
 from pathlib import Path
 from uuid import uuid4
 
@@ -18,6 +21,7 @@ from .journal import EventJournal, create_attempt, provenance, recover_tail
 from .native import load_native, snapshot_paths, source_layouts, verify_adapter, verify_snapshot
 from .recovery import Recovery
 from .resources import resource_estimate
+from .review import PRODUCTION, review_contract
 from .settings import atomic_json, digest, fingerprint
 from .storage import ProjectStorage, startup_growth
 from .trainer import Owner
@@ -34,10 +38,41 @@ def device_for_run(config):
     local_rank = int(os.environ["LOCAL_RANK"])
     if not torch.cuda.is_available() or torch.cuda.device_count() != 4:
         raise RuntimeError("Real-model training needs one host with four visible CUDA devices")
+    if config.protocol in (PRODUCTION, "experiment_f_full_capacity_qualification") and any(
+        "B200" not in torch.cuda.get_device_name(i) for i in range(4)
+    ):
+        raise RuntimeError("Experiment F requires four NVIDIA B200 GPUs on one host")
     torch.cuda.set_device(local_rank)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     return torch.device("cuda", local_rank), "nccl"
+
+
+def phase_timer(device, enabled, journal=None, *, stage=None, update=None):
+    @contextmanager
+    def measure(name):
+        if not enabled:
+            yield
+            return
+        torch.cuda.synchronize(device)
+        torch.cuda.reset_peak_memory_stats(device)
+        started = time.monotonic()
+        yield
+        torch.cuda.synchronize(device)
+        journal.emit(
+            {
+                "event": "measured_phase",
+                "phase": name,
+                "stage": stage,
+                "update": update,
+                "seconds": time.monotonic() - started,
+                "cuda_allocated_peak_bytes": torch.cuda.max_memory_allocated(device),
+                "cuda_reserved_peak_bytes": torch.cuda.max_memory_reserved(device),
+                "process_max_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            }
+        )
+
+    return measure
 
 
 def optimizer_and_scheduler(owner, stage):
@@ -162,7 +197,7 @@ def heldout(owner, corpus, calibration, stage, journal, step):
 def run(config, args):
     root = Path(args.output).resolve()
     device, backend = device_for_run(config)
-    dist.init_process_group(backend)
+    dist.init_process_group(backend, timeout=timedelta(minutes=15))
     lock = None
     try:
         if dist.get_world_size() != len(ORDER):
@@ -172,11 +207,25 @@ def run(config, args):
         layouts, paths = admit(config, args, rank)
         sources, _ = source_layouts(config)
         corpus = collective_guard(lambda: Corpus(args.corpus, config, verify=rank == 0))
+        if config.protocol == PRODUCTION and args.command in ("train", "calibrate"):
+            authorization = collective_guard(
+                lambda: (
+                    review_contract(args.review_contract, config, args.config, corpus.identity)
+                    if rank == 0
+                    else None
+                )
+            )
+        else:
+            authorization = None
         source_id = digest(config.source_manifest)
         science = asdict(config)
         del science[
             "source_manifest"
         ]  # Portable path spelling must not affect scientific identity.
+        if not science["milestones"]:
+            del science["milestones"]
+        if science["protocol"] is None:
+            del science["protocol"]
         identity = {
             "config_fingerprint": fingerprint({"settings": science, "model_manifest": source_id}),
             "config_file_sha256": digest(args.config),
@@ -205,6 +254,11 @@ def run(config, args):
         else:
             a_path = stage_a.latest()
             b_path = None if args.command == "calibrate" else stage_b.latest()
+        if config.protocol == PRODUCTION and args.command == "train" and not args.stage_a_only:
+            if a_path is None or not (root / "calibration.json").is_file():
+                raise ValueError(
+                    "Experiment F requires completed Stage A and separate reviewed Delta calibration"
+                )
         source = collective_guard(lambda: Recovery.receipt(b_path or a_path))
         if source is not None and source.get("run_id") != run_id:
             raise ValueError("Checkpoint belongs to a different event journal")
@@ -266,31 +320,63 @@ def run(config, args):
         corpus.capacity("calibration", config.calibration_pools * config.pool)
         corpus.capacity("validation", config.validation_pools * config.pool)
         calibration = None
+        profile = getattr(args, "profile_phases", False) and device.type == "cuda"
+        journal, attempt_id = start_journal()
+        load_timer = phase_timer(device, profile, journal)
         if b_path is not None and args.command != "calibrate":
             stage = "B"
             optimizer, scheduler = optimizer_and_scheduler(owner, stage)
-            state = stage_b.load(b_path, owner, optimizer, scheduler)
+            with load_timer("stage_b_verify_and_load"):
+                state = stage_b.load(b_path, owner, optimizer, scheduler)
             validate_restored_state(state, stage, config, run_id)
             calibration = state["calibration"]
         else:
             stage = "A"
             optimizer, scheduler = optimizer_and_scheduler(owner, stage)
             if a_path is not None:
-                state = stage_a.load(a_path, owner, optimizer, scheduler)
+                with load_timer("stage_a_verify_and_load"):
+                    state = stage_a.load(a_path, owner, optimizer, scheduler)
                 validate_restored_state(state, stage, config, run_id)
             else:
                 if args.command == "calibrate":
                     raise ValueError("Calibrate needs the completed Stage A checkpoint")
                 owner.fit(captures(owner, corpus, "calibration", config.calibration_pools))
                 state = {"stage": stage, "update": 0, "stage_update": 0, "cursor": None}
-        journal, attempt_id = start_journal()
+        if authorization is not None:
+            journal.emit({"event": "researcher_review", "review_contract_sha256": authorization})
         if storage_receipt is not None:
             journal.emit({"event": "storage_admission", **storage_receipt})
         state.update(run_id=run_id, attempt_id=attempt_id)
         reader = corpus.reader("train", state["cursor"])
         updates_left = args.max_updates
+        sparse_stop = getattr(args, "stop_at_sparse_update", None) or config.sparse_updates
+        deadline = getattr(args, "deadline_epoch", None)
+        reserve = getattr(args, "checkpoint_reserve_seconds", 1800)
+        if stage == "B" and state["stage_update"] > sparse_stop:
+            raise ValueError("Requested Stage B ceiling precedes the current verified checkpoint")
+        interrupted = False
         while True:
             goal = config.warmup_updates if stage == "A" else config.sparse_updates
+            if stage == "B" and state["stage_update"] == sparse_stop:
+                break
+            if deadline is not None:
+                remaining = torch.tensor(deadline - time.time(), dtype=torch.float64, device=device)
+                dist.all_reduce(remaining, op=dist.ReduceOp.MIN)
+                if float(remaining) <= reserve:
+                    recovery, previous = (stage_a, a_path) if stage == "A" else (stage_b, b_path)
+                    if state["update"] > 0 and (
+                        previous is None or recovery.receipt(previous)["update"] != state["update"]
+                    ):
+                        path, _ = recovery.save(owner, optimizer, scheduler, state)
+                        journal.emit(
+                            {"event": "verified_checkpoint", **recovery.receipt(path)}, sync=True
+                        )
+                    journal.emit(
+                        {"event": "walltime_stop", "stage": stage, "update": state["update"]},
+                        sync=True,
+                    )
+                    interrupted = True
+                    break
             if state["stage_update"] == goal:
                 if stage == "B":
                     break
@@ -299,10 +385,10 @@ def run(config, args):
                 ):
                     break
                 del optimizer, scheduler
+                owner.freeze_bus()
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
                 owner.enable_sparse()
-                owner.freeze_bus()
                 contract = {
                     "run": identity,
                     "stage_a_manifest_sha256": digest(a_path / "manifest.json"),
@@ -319,10 +405,13 @@ def run(config, args):
                         )
                     calibration = content["calibration"]
                 else:
-                    calibration = owner.calibrate(
-                        captures(owner, corpus, "calibration", config.calibration_pools),
-                        captures(owner, corpus, "calibration", config.calibration_pools),
-                    )
+                    with phase_timer(device, profile, journal, stage=stage, update=state["update"])(
+                        "delta_calibration"
+                    ):
+                        calibration = owner.calibrate(
+                            captures(owner, corpus, "calibration", config.calibration_pools),
+                            captures(owner, corpus, "calibration", config.calibration_pools),
+                        )
                     if rank == 0:
                         atomic_json(
                             receipt,
@@ -336,9 +425,14 @@ def run(config, args):
                 if args.command == "calibrate":
                     break
                 stage = "B"
-                optimizer, scheduler = optimizer_and_scheduler(owner, stage)
+                transition = phase_timer(
+                    device, profile, journal, stage=stage, update=state["update"]
+                )
+                with transition("stage_b_adam_initialization"):
+                    optimizer, scheduler = optimizer_and_scheduler(owner, stage)
                 state = {**state, "stage": "B", "stage_update": 0, "calibration": calibration}
-                b_path, _ = stage_b.save(owner, optimizer, scheduler, state)
+                with transition("stage_b_zero_checkpoint"):
+                    b_path, _ = stage_b.save(owner, optimizer, scheduler, state)
                 journal.emit({"event": "verified_checkpoint", **stage_b.receipt(b_path)}, sync=True)
                 continue  # Stage B has a different ceiling and cadence from Stage A.
             if args.command == "calibrate":
@@ -349,27 +443,40 @@ def run(config, args):
             optimizer.zero_grad(set_to_none=True)
             update = state["update"] + 1
             state = {**state, "update": update, "stage_update": state["stage_update"] + 1}
+            milestone = stage == "B" and state["stage_update"] in config.milestones
+            bounded_stop = (
+                stage == "B" and state["stage_update"] == sparse_stop and sparse_stop != goal
+            )
             detail = state["stage_update"] % 64 == 1 or state["stage_update"] == goal
+            measure = phase_timer(device, profile and detail, journal, stage=stage, update=update)
             pools = []
             for pool_index in range(config.pools_per_update):
                 model_rows, ordered_ids = reader.pool(config.pool)
-                capture = owner.capture(model_rows)
+                with measure("native_capture"):
+                    capture = owner.capture(model_rows)
                 scale = 1 / config.pools_per_update
-                output = (
-                    owner.dense_pool(capture, scale)
-                    if stage == "A"
-                    else owner.sparse_pool(
-                        capture,
-                        calibration,
-                        scale,
-                        details=detail,
-                        gradient_probe=detail and pool_index == 0,
-                    )
+                phase = (
+                    "reconstruction_and_factor_probe"
+                    if stage == "B" and detail and pool_index == 0
+                    else "reconstruction"
                 )
+                with measure(phase):
+                    output = (
+                        owner.dense_pool(capture, scale)
+                        if stage == "A"
+                        else owner.sparse_pool(
+                            capture,
+                            calibration,
+                            scale,
+                            details=detail,
+                            gradient_probe=detail and pool_index == 0,
+                        )
+                    )
                 pools.append(
                     {"ordered_anchor_sha256": ordered_ids, "anchor_count": config.pool, **output}
                 )
-            norm = owner.finish_update(optimizer, stage)
+            with measure("shared_gradient_sync_and_adam_update"):
+                norm = owner.finish_update(optimizer, stage)
             scheduler.step()
             if updates_left is not None:
                 updates_left -= 1
@@ -386,24 +493,35 @@ def run(config, args):
                     "exposures": reader.exposures,
                     "owner_gradient_norm": norm,
                     "anchors_per_second": config.batch / duration,
+                    "peak_cuda_reserved_bytes": torch.cuda.max_memory_reserved(device)
+                    if device.type == "cuda"
+                    else None,
                     "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(device)
                     if device.type == "cuda"
                     else None,
                     "pools": pools,
                 },
             )
-            if state["stage_update"] == goal or (
-                stage == "B" and state["stage_update"] % config.validation_every == 0
+            if (
+                state["stage_update"] == goal
+                or milestone
+                or bounded_stop
+                or (stage == "B" and state["stage_update"] % config.validation_every == 0)
             ):
                 heldout(owner, corpus, calibration, stage, journal, update)
             if (
                 update % config.checkpoint_every == 0
                 or state["stage_update"] == goal
                 or updates_left == 0
+                or milestone
+                or bounded_stop
                 or (stage == "B" and state["stage_update"] == 1)
             ):
                 recovery = stage_a if stage == "A" else stage_b
-                path, manifest = recovery.save(owner, optimizer, scheduler, state)
+                with phase_timer(device, profile, journal, stage=stage, update=update)(
+                    "checkpoint_write_and_verify"
+                ):
+                    path, manifest = recovery.save(owner, optimizer, scheduler, state)
                 journal.emit(
                     {
                         "event": "verified_checkpoint",
@@ -421,7 +539,8 @@ def run(config, args):
             and args.snapshot
             and not args.stage_a_only
             and stage == "B"
-            and state["stage_update"] == config.sparse_updates
+            and not interrupted
+            and state["stage_update"] == sparse_stop
         ):
             snapshots = Recovery(root, identity, stage=stage, snapshot=True, storage=storage)
             original = stage_b.receipt(b_path)["manifest_sha256"]
@@ -429,6 +548,8 @@ def run(config, args):
             if latest is None or snapshots.receipt(latest).get("snapshot_of") != original:
                 snapshots.save(owner, optimizer, scheduler, {**state, "snapshot_of": original})
         corpus.close()
+        if interrupted:
+            raise SystemExit(75)
     finally:
         if lock is not None:
             lock.close()

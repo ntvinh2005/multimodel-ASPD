@@ -117,6 +117,10 @@ def summarize_delta(rows):
     }
     native, prediction = terms["native_energy"], terms["prediction_energy"]
     resolved = native > DELTA_ENERGY_FLOOR
+    component_energy = sum(
+        row.get("target_component_energy", 0) + row.get("reference_component_energy", 0)
+        for row in rows
+    )
     return {
         "relative_squared_error": terms["error"] / native if resolved else None,
         "cosine_similarity": max(-1.0, min(1.0, terms["dot"] / sqrt(native * prediction)))
@@ -125,6 +129,9 @@ def summarize_delta(rows):
         "squared_error": terms["error"],
         "native_energy": native,
         "prediction_energy": prediction,
+        "reconstructed_difference_to_owner_energy": prediction / component_energy
+        if component_energy > 0
+        else None,
     }
 
 
@@ -136,6 +143,21 @@ def owner_metrics(pools, model):
     summary = {
         "activation_fvu_by_bank": {key: fmean(values) for key, values in activation.items()},
         "internal_fvu_by_matrix": {key: fmean(values) for key, values in matrices.items()},
+        "activation_fvu_by_layer": {
+            key: fmean(values) for key, values in collected(pools, "activation/").items()
+        },
+        "factor_gradient_by_matrix": collected(pools, f"factor_gradient/{model}."),
+        "heldout_uab_by_bank": {
+            bank: [pool[bank] for pool in pools if bank in pool]
+            for bank in ("pre", "mid")
+            if any(bank in pool for pool in pools)
+        },
+        "sampled_latent_spectrum": collected(pools, "latent_spectrum/"),
+        "sampled_normalized_logit_spectrum": collected(pools, "logit_spectrum/"),
+        "sampled_raw_logit_spectrum": collected(pools, "raw_logit_spectrum/"),
+        "sampled_native_delta_action_spectrum": collected(pools, "delta_action_spectrum/"),
+        "internal_energy_by_matrix": collected(pools, f"internal_energy/{model}."),
+        "heldout_coactivation": collected(pools, "coactivation/"),
     }
     if model != ORDER[0]:
         rows = collected(pools, "delta/")
@@ -143,6 +165,17 @@ def owner_metrics(pools, model):
             [row for values in rows.values() for row in values]
         )
         summary["delta_by_matrix"] = {key: summarize_delta(values) for key, values in rows.items()}
+        for field, group in (
+            ("delta_by_projection", lambda key: key.rsplit(".", 1)[-1]),
+            (
+                "delta_by_bank",
+                lambda key: "pre" if key.rsplit(".", 1)[-1] in {"q", "k", "v"} else "mid",
+            ),
+        ):
+            groups = defaultdict(list)
+            for key, values in rows.items():
+                groups[group(key)].extend(values)
+            summary[field] = {key: summarize_delta(values) for key, values in groups.items()}
     return summary
 
 

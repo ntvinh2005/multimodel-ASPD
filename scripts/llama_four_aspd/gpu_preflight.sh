@@ -21,33 +21,17 @@ if [[ " ${storage[*]} " != *" --storage-root "* ]]; then
     printf '%s\n' "Declare all storage roots before preflight." >&2
     exit 2
 fi
-config=configs/llama_four_aspd/reduced_gpu_smoke.json
+config="${ASPD_REDUCED_CONFIG:-configs/llama_four_aspd/reduced_gpu_smoke.json}"
 python -m aspd.multimodel.llama_four estimate --config "$config" --combined-preflight --run-dir "$output" "${storage[@]}"
 mkdir -- "$output"
 python -m aspd.multimodel.llama_four verify-models --config "$config" --model-root "$model_root" --device cuda:0 --output "$output/native.json" --execute
+python -m aspd.multimodel.llama_four verify-preflight --config "$config" --native "$output/native.json" \
+    --output "$output/native-receipt.json"
 args=(--config "$config" --model-root "$model_root" --corpus "$corpus" "${storage[@]}" --execute)
 launch=scripts/llama_four_aspd/launch.sh
 "$launch" train "${args[@]}" --output "$output/continuous"
 "$launch" train "${args[@]}" --output "$output/restart" --max-updates 2
 "$launch" train "${args[@]}" --output "$output/restart" --max-updates 1
 "$launch" train "${args[@]}" --output "$output/restart"
-python - "$output" <<'PY'
-import sys
-from pathlib import Path
-
-from aspd.multimodel.llama_four.metrics import aggregate
-
-root = Path(sys.argv[1])
-comparison = []
-for run in ("continuous", "restart"):
-    report = aggregate(root / run)
-    if report["incomplete_events"] or report["abandoned_events"] or report["interrupted_logs"]:
-        raise SystemExit(f"Unexpected interrupted preflight trajectory: {run}")
-    comparison.append([
-        {key: value for key, value in row.items() if key != "attempt_id"}
-        for split in ("training", "validation") for row in report[split]
-    ])
-if comparison[0] != comparison[1]:
-    raise SystemExit("Four-owner runtime receipt differs after resume")
-print("Four-owner NCCL trajectories and held-out receipts match")
-PY
+python -m aspd.multimodel.llama_four verify-preflight --config "$config" --native "$output/native.json" \
+    --trajectory "$output/continuous" --trajectory "$output/restart" --output "$output/preflight-receipt.json"

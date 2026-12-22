@@ -1,0 +1,163 @@
+{
+  "activation_l2_floor": 1e-06,
+  "adam_betas": [
+    0.9,
+    0.99
+  ],
+  "adam_epsilon": 1e-08,
+  "authorization_status": "NOT_ISSUED",
+  "bank_projection_assignment": {
+    "mid": [
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "pre": [
+      "q_proj",
+      "k_proj",
+      "v_proj"
+    ]
+  },
+  "bos_token_id": 128000,
+  "delta_energy_floor": 1e-12,
+  "delta_gradient_fraction": 0.1,
+  "dense_training_anchors": 1048576,
+  "eos_token_ids": [
+    128001,
+    128008,
+    128009
+  ],
+  "fvu_sum_of_squares_floor": 1e-08,
+  "layers": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "layers_status": "PROVISIONAL",
+  "model_source_manifest": "configs/multimodel/llama_four_em_screen.json",
+  "model_source_manifest_sha256": "25e36b7fd101379b73707a297a37d9b0259d80fa3aae478e635ea9e8e28d7001",
+  "models": {
+    "base": {
+      "repo": "unsloth/Llama-3.1-8B-Instruct",
+      "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+    },
+    "finance": {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice",
+      "revision": "ef8bbc183bfd7e450cec5380afad428dba088720"
+    },
+    "medical": {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_bad-medical-advice",
+      "revision": "043fe1e93312c7b530b0f0d1b766eec354e21cf7"
+    },
+    "sports": {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_extreme-sports",
+      "revision": "f1f37284f3e006a8e4984bf619426d13e81cf458"
+    }
+  },
+  "native_shape_out_in": {
+    "down_proj": [
+      4096,
+      14336
+    ],
+    "gate_proj": [
+      14336,
+      4096
+    ],
+    "k_proj": [
+      1024,
+      4096
+    ],
+    "o_proj": [
+      4096,
+      4096
+    ],
+    "q_proj": [
+      4096,
+      4096
+    ],
+    "up_proj": [
+      14336,
+      4096
+    ],
+    "v_proj": [
+      1024,
+      4096
+    ]
+  },
+  "owner_matrix_count": {
+    "base": 56,
+    "finance": 56,
+    "medical": 56,
+    "sports": 56
+  },
+  "proposed_independent_behavior_sha256": "029ab46a29997ff0f675a84b639b6a311e140fbda0b420726fc890cfc626642b",
+  "reduced_storage": {
+    "combined_additional_peak_bytes": 248906022952,
+    "combined_peak_including_reserve_bytes": 266085892136,
+    "optional_snapshot_bytes": 0,
+    "reserve_bytes": 17179869184,
+    "retained_continuous_run_bytes": 86194716688,
+    "single_run_peak_including_reserve_bytes": 179891175448,
+    "stage_a_slot_bytes": 9678127112,
+    "stage_b_slot_bytes": 76516589576
+  },
+  "resources": {
+    "bytes": {
+      "frozen_native_per_rank": 16060522496,
+      "illustrative_gate_temporaries_per_rank": 704643072,
+      "illustrative_tensor_communication_workspace_per_rank": 335544320,
+      "model_only_payload": 100938383368,
+      "native_pool_capture_per_rank": 2952790016,
+      "stage_a_adam_per_rank": 1611972608,
+      "stage_a_gradients_per_rank": 805986304,
+      "stage_a_master_per_rank": 805986304,
+      "stage_a_payload": 9673932808,
+      "stage_b_adam_per_rank": 48855908352,
+      "stage_b_age_buffers_per_rank": 131072,
+      "stage_b_frozen_bus_per_rank": 806510594,
+      "stage_b_gradients_per_rank": 24427954176,
+      "stage_b_master_per_rank": 24427954176,
+      "stage_b_payload": 296362016776,
+      "target_reference_selected_weights_per_rank": 3489660928,
+      "two_stage_b_slots": 592724033552
+    },
+    "parameters": {
+      "activation_per_owner": 536936448,
+      "factors_per_owner": 5368709120,
+      "frozen_native_per_owner": 8030261248,
+      "frozen_native_total": 32121044992,
+      "private_decoder_per_owner": 25231360,
+      "private_encoder_per_owner": 25171968,
+      "shared_readout_unique": 201342976,
+      "shared_trunks_unique": 151093248,
+      "stage_a_unique": 352706560,
+      "stage_b_unique": 23823925248
+    }
+  },
+  "review_branch": "experiment-f/llama-four-em-aspd-main100m",
+  "settings_sha256": {
+    "full_capacity_qualification.json": "9ce2799ea87e90a6d88a5b02cac94133e6ee27c745ea29ce60bd574cfd1123c2",
+    "main100m.json": "b31ef56c2fe05b04b4e52e0fec106c7a0c637acc846781b3c33cb00ca865c18b"
+  },
+  "sparse_training_anchors": 100007936,
+  "starting_commit": "3cb7c6a40802281a0e8af93989a807de2b5f07d1",
+  "storage_slots_bytes": {
+    "dense": 9678127112,
+    "snapshot": 100942577672,
+    "sparse": 296366211080
+  },
+  "train_required_by_domain": {
+    "financial": 5052826,
+    "general": 80845210,
+    "instruction": 5052825,
+    "medical": 5052826,
+    "sports": 5052825
+  },
+  "weight_decay": 0
+}

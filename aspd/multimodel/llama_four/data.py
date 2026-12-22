@@ -5,7 +5,7 @@ import json
 import re
 import sqlite3
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from aspd.multimodel.v3.llama_four import ORDER, align_llama_document
@@ -61,7 +61,7 @@ def validated_document(row):
     return text, normalized, text_id, (source, revision, license_id), domain, parent, segment, uid
 
 
-def build_store(raw, output, tokenizers, settings, exclusion):
+def build_store(raw, output, tokenizers, settings, exclusion, *, max_database_bytes=None):
     output = Path(output)
     manifest = output.with_suffix(".json")
     staging = output.with_suffix(".incomplete")
@@ -85,7 +85,15 @@ def build_store(raw, output, tokenizers, settings, exclusion):
     # Match complete normalized literals anywhere, including immediately after quotation marks.
     restrictions = re.compile("|".join(map(re.escape, sorted(phrases)))) if phrases else None
     dropped, counts, sources = Counter(), Counter(), set()
+    demographics = defaultdict(Counter)
+    domain_rejects = defaultdict(Counter)
+    length_counts = defaultdict(Counter)
     with sqlite3.connect(staging) as store, Path(raw).open() as stream:
+        if max_database_bytes is not None:
+            if max_database_bytes < 2**20:
+                raise ValueError("Corpus write budget must be at least 1 MiB")
+            page_size = store.execute("PRAGMA page_size").fetchone()[0]
+            store.execute(f"PRAGMA max_page_count={max_database_bytes // page_size}")
         store.executescript("""
             CREATE TABLE docs (
                 uid TEXT PRIMARY KEY, parent TEXT NOT NULL, split TEXT NOT NULL, domain TEXT NOT NULL,
@@ -95,7 +103,20 @@ def build_store(raw, output, tokenizers, settings, exclusion):
             CREATE TABLE seen(uid TEXT PRIMARY KEY);
             CREATE TABLE parents(uid TEXT PRIMARY KEY, origin TEXT NOT NULL);
             CREATE TABLE segments(uid TEXT PRIMARY KEY, text_sha TEXT NOT NULL);
+            CREATE TABLE excluded_parents(uid TEXT PRIMARY KEY);
         """)
+        if restrictions is not None:
+            # An excluded segment excludes its whole source document, even if earlier
+            # siblings did not contain the restricted text.
+            for line in stream:
+                row = json.loads(line)
+                if "parent_document_id" in row or "segment_id" in row:
+                    _, normalized, _, _, _, parent, _, _ = validated_document(row)
+                    if restrictions.search(normalized):
+                        store.execute(
+                            "INSERT OR IGNORE INTO excluded_parents VALUES (?)", (parent,)
+                        )
+            stream.seek(0)
         ordinals = Counter()
         for line in stream:
             row = json.loads(line)
@@ -103,6 +124,8 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 row
             )
             split = corpus_split(parent)
+            audited = demographics[domain]
+            audited["input_segments"] += 1
             if segment is not None:
                 origin = json.dumps([*source, domain])
                 store.execute("INSERT OR IGNORE INTO parents VALUES (?, ?)", (parent, origin))
@@ -117,9 +140,20 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                     raise ValueError("A parent/segment identity refers to different text")
             if restrictions is not None and restrictions.search(normalized):
                 dropped["excluded_text"] += 1
+                domain_rejects[domain]["excluded_text"] += 1
+                continue
+            if (
+                segment is not None
+                and store.execute(
+                    "SELECT 1 FROM excluded_parents WHERE uid=?", (parent,)
+                ).fetchone()
+            ):
+                dropped["excluded_parent"] += 1
+                domain_rejects[domain]["excluded_parent"] += 1
                 continue
             if not store.execute("INSERT OR IGNORE INTO seen VALUES (?)", (text_id,)).rowcount:
                 dropped["duplicate_document"] += 1
+                domain_rejects[domain]["duplicate_document"] += 1
                 continue
             if settings.synthetic:
                 ids = tuple(
@@ -129,6 +163,7 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 positions = {key: list(range(len(ids))) for key in ORDER}
                 tokens = {key: ids for key in ORDER}
                 anchors = [fingerprint([uid, index]) for index in range(len(ids))]
+                audited["candidate_canonical_boundaries"] += len(ids)
             else:
                 aligned = align_llama_document(
                     text, uid, row["domain"], tokenizers, settings.sequence_length
@@ -140,8 +175,13 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 tokens = {key: doc.input_ids for key, doc in aligned.tokenized.items()}
                 anchors = [anchor.anchor_id for anchor in aligned.anchors]
                 dropped.update(aligned.rejection_counts)
+                domain_rejects[domain].update(aligned.rejection_counts)
+                audited["candidate_canonical_boundaries"] += len(
+                    set().union(*(doc.boundary_to_token for doc in aligned.tokenized.values()))
+                )
             if not anchors:
                 dropped["no_aligned_anchor"] += 1
+                domain_rejects[domain]["no_aligned_anchor"] += 1
                 continue
             for key in ORDER:
                 tokens[key] = tokens[key][: max(positions[key]) + 1]
@@ -156,8 +196,14 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 (uid, parent, split, domain, ordinal, len(anchors), payload),
             )
             counts[split, domain] += len(anchors)
+            audited["accepted_segments"] += 1
+            audited["accepted_anchors"] += len(anchors)
+            length_counts[domain][max(map(len, tokens.values()))] += 1
             sources.add(source)
-        for temporary in ("seen", "parents", "segments"):
+        parents_by_domain = dict(
+            store.execute("SELECT domain, COUNT(DISTINCT parent) FROM docs GROUP BY domain")
+        )
+        for temporary in ("seen", "parents", "segments", "excluded_parents"):
             store.execute(f"DROP TABLE {temporary}")
     staging.replace(output)
     atomic_json(
@@ -178,6 +224,16 @@ def build_store(raw, output, tokenizers, settings, exclusion):
                 split: {domain: counts[split, domain] for domain in DOMAINS} for split in SPLITS
             },
             "rejections": dict(dropped),
+            "excluded_parent_policy": "exclude_all_segments_if_any_segment_matches_literal",
+            "qualification_by_domain": {
+                domain: {
+                    **demographics[domain],
+                    "accepted_parent_documents": parents_by_domain.get(domain, 0),
+                    "accepted_max_native_length_histogram": dict(length_counts[domain]),
+                    "rejections": dict(domain_rejects[domain]),
+                }
+                for domain in DOMAINS
+            },
         },
     )
     return manifest

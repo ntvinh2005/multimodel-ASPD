@@ -7,6 +7,7 @@ from pathlib import Path
 import torch
 import torch.distributed as dist
 
+from aspd.multimodel.v3.llama_four import ORDER
 from aspd.multimodel.v3.model_owned_checkpoint import ModelOwnedCheckpoint
 
 from .settings import digest
@@ -27,20 +28,7 @@ class Recovery:
         error = None
         try:
             manifest = self.manager._validate(path, **self.identity)
-            name = f"rank-{rank:05d}"
-            root = path / name
-            metadata = manifest["experiment_metadata"]
-            if "run_id" in metadata:
-                state = json.loads((root / "sidecar.json").read_text())["runtime_state"]
-                if any(state.get(key) != metadata[key] for key in metadata):
-                    raise ValueError("Checkpoint manifest and rank lineage differ")
-            inventory = root / "payload_sha256.json"
-            if digest(inventory) != manifest["rank_payload_manifest_sha256"][name]:
-                raise ValueError("Payload inventory mismatch")
-            expected = json.loads(inventory.read_text())
-            actual = {file.name: digest(file) for file in (root / "dcp").glob("*.distcp")}
-            if not expected or expected != actual:
-                raise ValueError("Checkpoint tensor payload mismatch")
+            self.verify_rank(path, manifest, rank)
         except (ValueError, OSError, KeyError) as exc:
             error = str(exc)
         errors = [None] * dist.get_world_size()
@@ -48,6 +36,46 @@ class Recovery:
         if any(errors):
             raise ValueError(f"Recovery verification failed for {path}: {errors}")
         return manifest
+
+    @staticmethod
+    def verify_rank(path, manifest, rank):
+        name = f"rank-{rank:05d}"
+        root = path / name
+        sidecar = json.loads((root / "sidecar.json").read_text())
+        metadata = manifest["experiment_metadata"]
+        if "run_id" in metadata:
+            state = sidecar["runtime_state"]
+            if any(state.get(key) != metadata[key] for key in metadata):
+                raise ValueError("Checkpoint manifest and rank lineage differ")
+        inventory = root / "payload_sha256.json"
+        if digest(inventory) != manifest["rank_payload_manifest_sha256"][name]:
+            raise ValueError("Payload inventory mismatch")
+        expected = json.loads(inventory.read_text())
+        actual = {file.name: digest(file) for file in (root / "dcp").glob("*.distcp")}
+        if not expected or expected != actual:
+            raise ValueError("Checkpoint tensor payload mismatch")
+        return sidecar
+
+    def inspect(self, path, *, expected_receipt=None):
+        """Verify every payload from one CPU process without loading checkpoint tensors."""
+        path = Path(path)
+        manifest = self.manager._validate(path, expected_world_size=len(ORDER), **self.identity)
+        names = {f"rank-{rank:05d}" for rank in range(len(ORDER))}
+        for field in (
+            "rank_sidecar_sha256",
+            "rank_dcp_metadata_sha256",
+            "rank_payload_manifest_sha256",
+        ):
+            if set(manifest[field]) != names:
+                raise ValueError(f"Incomplete checkpoint manifest field: {field}")
+        sidecars = [self.verify_rank(path, manifest, rank) for rank in range(len(ORDER))]
+        receipt = self.receipt(path)
+        if expected_receipt is not None and any(receipt[k] != expected_receipt[k] for k in receipt):
+            raise ValueError("Checkpoint does not match the execution receipt")
+        for model, sidecar in zip(ORDER, sidecars, strict=True):
+            if sidecar["model_key"] != model:
+                raise ValueError("Wrong model owner in checkpoint")
+        return receipt, sidecars
 
     def latest(self):
         candidates = self.manager.complete_checkpoints()

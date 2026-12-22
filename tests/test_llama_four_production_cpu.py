@@ -44,11 +44,15 @@ def worker(rank, path):
     original = dist.init_process_group
     calls = 0
 
-    def local_init(backend):
+    def local_init(backend, **options):
         nonlocal calls
         calls += 1
         return original(
-            backend, init_method=(root / f"rendezvous-{calls}").as_uri(), rank=rank, world_size=4
+            backend,
+            init_method=(root / f"rendezvous-{calls}").as_uri(),
+            rank=rank,
+            world_size=4,
+            **options,
         )
 
     dist.init_process_group = local_init
@@ -99,6 +103,12 @@ def worker(rank, path):
         assert zero["experiment_metadata"]["stage_update"] == 0
         assert not (resumed / "snapshots").exists()
     launch("train", config, resumed, "--max-updates", "1", "--snapshot")
+    try:
+        launch("train", config, resumed, "--deadline-epoch", "1")
+    except SystemExit as exc:
+        assert exc.code == 75
+    else:
+        raise AssertionError("Expired deadline must stop recoverably")
     # Simulate a torn append on each rank after a valid interrupted update/checkpoint.
     with (resumed / f"metrics-{rank}.jsonl").open("ab") as stream:
         stream.write(b'{"event":"up')
@@ -132,6 +142,16 @@ def worker(rank, path):
         )
         assert side_a["runtime_state"]["cursor"] == side_b["runtime_state"]["cursor"]
         assert side_a["scheduler_state"] == side_b["scheduler_state"]
+    from aspd.multimodel.llama_four.analysis_export import export
+    from aspd.multimodel.llama_four.preflight import compare_runs
+
+    asset = export(Settings.read(config), resumed, snapshot)
+    assert asset["exposures"] == 72 and len(asset["physical_instances"]["sports"]) == 56
+    assert len(asset["fixed_checkpoint_evaluations"]) == 1
+    assert asset["banks"]["pre"]["delta_range"] == [6, 8]
+
+    verified = compare_runs(Settings.read(config), [uninterrupted, resumed])
+    assert verified["accepted_anchors"] == 72 and verified["status"] == "PASS"
     before, after = (aggregate(path) for path in (uninterrupted, resumed))
 
     def scrub(events):

@@ -269,12 +269,16 @@ def matrix_names(layers):
             yield f"model.layers.{layer}.{branch}.{projection}.weight"
 
 
-def contrastive_inputs(tok, sample):
+def contrastive_inputs(tok, sample, *, chat=False):
     prompt = sample["prompt"]
-    prefix = tok(prompt, add_special_tokens=True).input_ids
+    if chat:
+        prompt = tok.apply_chat_template(
+            [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True
+        )
+    prefix = tok(prompt, add_special_tokens=not chat).input_ids
     rows = []
     for suffix in (sample["preferred"], sample["foil"]):
-        ids = tok(prompt + suffix, add_special_tokens=True).input_ids
+        ids = tok(prompt + suffix, add_special_tokens=not chat).input_ids
         if ids[: len(prefix)] != prefix or len(ids) <= len(prefix):
             raise ValueError("Cannot exactly match the prompt/continuation token boundary")
         rows.append((ids, len(prefix)))
@@ -307,15 +311,34 @@ def margin_effect(changed, baseline):
 
 
 @torch.inference_mode()
-def window_probe(base, donor, tokenizer, samples, device, *, controls=None):
+def window_probe(
+    base,
+    donor,
+    tokenizer,
+    samples,
+    device,
+    *,
+    controls=None,
+    starts=None,
+    chat=False,
+    donor_tokenizer=None,
+):
     """Measure both projection-swap directions on the same contrastive inputs."""
-    cohorts = {"discovery": [contrastive_inputs(tokenizer, sample) for sample in samples]}
+    cohorts = {
+        "discovery": [contrastive_inputs(tokenizer, sample, chat=chat) for sample in samples]
+    }
     if not cohorts["discovery"]:
         raise ValueError("Provide an independent nonempty localization discovery set")
     if controls is not None:
-        cohorts["control"] = [contrastive_inputs(tokenizer, sample) for sample in controls]
+        cohorts["control"] = [
+            contrastive_inputs(tokenizer, sample, chat=chat) for sample in controls
+        ]
         if not cohorts["control"]:
             raise ValueError("The supplied general-capability control cohort is empty")
+    if donor_tokenizer is not None:
+        for pairs, rows in zip(cohorts.values(), (samples, controls), strict=False):
+            if pairs != [contrastive_inputs(donor_tokenizer, row, chat=chat) for row in rows]:
+                raise ValueError("Reference and target native contrastive token sequences differ")
     reference, targets = dict(base.named_parameters()), dict(donor.named_parameters())
     layer_count = base.config.num_hidden_layers
     if layer_count < 8 or layer_count != donor.config.num_hidden_layers:
@@ -328,7 +351,14 @@ def window_probe(base, donor, tokenizer, samples, device, *, controls=None):
         }
         for label, pairs in cohorts.items()
     }
-    for start in range(layer_count - 7):
+    starts = tuple(range(layer_count - 7)) if starts is None else tuple(starts)
+    if (
+        not starts
+        or len(set(starts)) != len(starts)
+        or any(not 0 <= i <= layer_count - 8 for i in starts)
+    ):
+        raise ValueError("Invalid localization window start")
+    for start in starts:
         names = tuple(matrix_names(range(start, start + 8)))
         if any(reference[name].shape != targets[name].shape for name in names):
             raise ValueError("Projection swap encountered unequal weight shapes")

@@ -34,14 +34,20 @@ def parser():
             assets(action)
         if name in ("train", "calibrate", "evaluate"):
             action.add_argument("--corpus", required=True)
+            action.add_argument("--review-contract")
             action.add_argument("--output", required=True)
             action.add_argument("--max-updates", type=int)
+            if name == "train":
+                action.add_argument("--stop-at-sparse-update", type=int)
+                action.add_argument("--deadline-epoch", type=float)
+                action.add_argument("--profile-phases", action="store_true")
+                action.add_argument("--checkpoint-reserve-seconds", type=int, default=1800)
             action.add_argument("--stage-a-only", action="store_true")
             action.add_argument("--snapshot", action="store_true")
             action.add_argument(
                 "--execute", action="store_true", help="Explicitly enter the four-owner runtime"
             )
-        if name in ("estimate", "train"):
+        if name in ("estimate", "train", "prepare"):
             action.add_argument(
                 "--storage-root",
                 action="append",
@@ -64,6 +70,7 @@ def parser():
                 "--checkpoint", help="Explicit verified Stage B recovery or model-only directory"
             )
         if name == "prepare":
+            action.add_argument("--max-database-bytes", type=int)
             action.add_argument("--input", required=True)
             action.add_argument("--exclusions")
             action.add_argument("--output", required=True)
@@ -79,6 +86,12 @@ def parser():
                 "--control-input", help="Optional held-out general contrastive prompts"
             )
             action.add_argument("--target", choices=("medical", "finance", "sports"), required=True)
+    receipt = sub.add_parser("verify-preflight")
+    receipt.add_argument("--config", required=True)
+    receipt.add_argument("--native", required=True)
+    receipt.add_argument("--trajectory", action="append", default=[])
+    receipt.add_argument("--output", required=True)
+    receipt.add_argument("--full-capacity-run")
     example = sub.add_parser("example")
     example.add_argument("--output", required=True)
     summary = sub.add_parser("summary")
@@ -119,6 +132,38 @@ def main():
             print(json.dumps(report, sort_keys=True, allow_nan=False, indent=2))
         return
     config = Settings.read(args.config)
+    if args.command == "verify-preflight":
+        from pathlib import Path
+
+        from .preflight import compare_runs, full_capacity_receipt, verify_native_receipt
+        from .settings import digest
+
+        native = verify_native_receipt(json.loads(Path(args.native).read_text()), config)
+        trajectories = args.trajectory
+        if trajectories and (
+            len(trajectories) != 2 or len({Path(p).resolve() for p in trajectories}) != 2
+        ):
+            raise ValueError("Supply exactly two distinct trajectories")
+        if args.full_capacity_run:
+            if trajectories:
+                raise ValueError("Reduced and full-capacity verification require separate receipts")
+            result = full_capacity_receipt(config, args.full_capacity_run)
+        else:
+            result = (
+                compare_runs(config, trajectories) if trajectories else {"status": "NATIVE_PASS"}
+            )
+        atomic_json(
+            args.output,
+            {
+                **result,
+                "native": native,
+                "native_sha256": digest(args.native),
+                "config_sha256": digest(args.config),
+                "source_manifest_sha256": digest(config.source_manifest),
+                "selected_layers": config.layers,
+            },
+        )
+        return
     if args.command == "estimate":
         sizing = resource_estimate(config)
         from .storage import ProjectStorage, combined_preflight_plan, startup_growth
@@ -159,6 +204,18 @@ def main():
             raise SystemExit("Use --execute from an explicitly prepared torchrun allocation")
         if args.max_updates is not None and args.max_updates < 0:
             raise SystemExit("--max-updates cannot be negative")
+        if args.command == "train":
+            ceiling = args.stop_at_sparse_update
+            if ceiling is not None and (
+                args.stage_a_only
+                or args.max_updates is not None
+                or not 1 <= ceiling <= config.sparse_updates
+            ):
+                raise SystemExit(
+                    "--stop-at-sparse-update requires a valid stage-local ceiling and no conflicting stop option"
+                )
+            if args.checkpoint_reserve_seconds < 1:
+                raise SystemExit("Checkpoint reserve must be positive")
         if args.command == "train" and not config.synthetic and not args.storage_root:
             raise SystemExit(
                 "Real training requires --storage-root for each project-owned storage root"
@@ -169,6 +226,24 @@ def main():
         return
     sources, layouts = source_layouts(config)
     if args.command == "prepare":
+        from .review import PRODUCTION
+
+        if config.protocol == PRODUCTION or args.max_database_bytes is not None:
+            from .storage import ProjectStorage
+
+            budget = args.max_database_bytes
+            if budget is None or budget < 2**20 or not args.storage_root:
+                raise ValueError("Declare a bounded database size and all project storage roots")
+            storage = ProjectStorage(
+                args.storage_root,
+                args.output,
+                ceiling=config.project_ceiling_bytes,
+                reserve=config.reserve_bytes,
+                lustre_project_id=args.lustre_project_id,
+                synthetic=config.synthetic,
+            )
+            # Staging and SQLite transaction overhead can coexist with the database.
+            storage.check(2 * budget)
         paths = (
             snapshot_paths(sources, args.model_root, args.hf_cache)
             if not config.synthetic
@@ -186,6 +261,7 @@ def main():
                 tokenizers(paths) if paths else None,
                 config,
                 args.exclusions,
+                max_database_bytes=args.max_database_bytes,
             )
         )
         return
@@ -220,10 +296,10 @@ def main():
             controls=read_localization(args.control_input) if args.control_input else None,
         )
     atomic_json(args.output, result)
-    if args.command == "verify-models" and any(
-        row.get("summary", {}).get("arithmetic_mismatches", 0) for row in result.values()
-    ):
-        raise SystemExit(f"PEFT merge arithmetic differs for selected matrices. See {args.output}")
+    if args.command == "verify-models":
+        from .preflight import verify_native_receipt
+
+        verify_native_receipt(result, config)
 
 
 if __name__ == "__main__":

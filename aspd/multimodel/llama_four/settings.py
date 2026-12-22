@@ -34,6 +34,7 @@ def atomic_json(path, value):
 
 @dataclass(frozen=True)
 class Settings:
+    protocol: str | None = None
     source_manifest: str = "configs/multimodel/llama_four_em_screen.json"
     synthetic: bool = False
     layer_start: int = 12
@@ -49,6 +50,7 @@ class Settings:
     warmup_updates: int = 128
     sparse_updates: int = 12208
     checkpoint_every: int = 1000
+    milestones: tuple[int, ...] = ()
     validation_every: int = 1000
     calibration_pools: int = 4
     validation_pools: int = 4
@@ -74,8 +76,9 @@ class Settings:
         values = json.loads(Path(path).read_text())
         if set(values) - {item.name for item in fields(cls)}:
             raise ValueError("Unknown experiment settings")
-        if "shares" in values:
-            values["shares"] = tuple(values["shares"])
+        for key in ("shares", "milestones"):
+            if key in values:
+                values[key] = tuple(values[key])
         result = cls(**values)
         result.validate()
         return result
@@ -102,6 +105,13 @@ class Settings:
         )
         if any(type(value) is not int or value < 1 for value in integers):
             raise ValueError("Positive integer capacities, counts and intervals are required")
+        if any(
+            type(step) is not int or not 1 <= step <= self.sparse_updates
+            for step in self.milestones
+        ):
+            raise ValueError("Sparse milestones must be valid stage-local update numbers")
+        if tuple(sorted(set(self.milestones))) != self.milestones:
+            raise ValueError("Sparse milestones must be unique and increasing")
         if not 0 <= self.layer_start <= (0 if self.synthetic else 24):
             raise ValueError("Invalid contiguous window")
         if self.bus_width % 8 or self.components % 4 or self.pool < 2:

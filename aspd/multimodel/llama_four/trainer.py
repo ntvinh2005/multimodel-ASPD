@@ -23,6 +23,7 @@ from aspd.multimodel.v3.llama_four import (
     FourWayReadout,
     frozen_parameter_action,
     reference_star_delta,
+    sampled_spectrum,
     warmup_bank,
 )
 from aspd.multimodel.v3.objective import auxk_dead_feature_loss, full_activation_fvu, masked_fvu
@@ -137,6 +138,45 @@ def firing_health(selected, dead, shared_capacity, budgets):
         slots=[anchors * budget for budget in budgets],
         dead=stats[-2:],
     )
+
+
+@torch.no_grad()
+def support_redundancy(support, *, max_features=32):
+    firing = support.squeeze(0)
+    counts = firing.sum(0)
+    active = torch.argsort(counts, descending=True, stable=True)[:max_features]
+    active = active[counts[active] > 0]
+    if active.numel() < 2:
+        return {"features": active.tolist(), "mean_pairwise_coactivation_cosine": None}
+    active_rows = firing[:, active].float()
+    unit = active_rows / counts[active].sqrt()
+    similarity = unit.T @ unit
+    n = active.numel()
+    return {
+        "features": active.tolist(),
+        "mean_pairwise_coactivation_cosine": float(
+            (similarity.sum() - similarity.trace()) / (n * (n - 1))
+        ),
+    }
+
+
+@torch.no_grad()
+def physical_action_norms(factors, inputs, support, *, max_instances=128):
+    n = min(max_instances, support.n_active)
+    if not n:
+        return {"active_instances": 0, "sampled_instances": 0, "quantiles": None}
+    indices = torch.arange(n, device=inputs.device) * support.n_active // n
+    feature, position = support.feature[indices], support.position[indices]
+    x = inputs.flatten(0, -2)[position].float()
+    reads = (factors.V[feature] * x).sum(dim=-1)
+    norms = reads.abs() * factors.U[feature].norm(dim=-1)
+    return {
+        "active_instances": support.n_active,
+        "sampled_instances": n,
+        "quantiles": torch.quantile(
+            norms, norms.new_tensor([0, 0.25, 0.5, 0.75, 0.95, 1])
+        ).tolist(),
+    }
 
 
 class Owner(nn.Module):
@@ -347,14 +387,21 @@ class Owner(nn.Module):
         dist.all_reduce(value)
         return {"dense_objective": float(value), **diagnostics}
 
-    def codes(self, capture, update=False):
+    def codes(self, capture, update=False, diagnostics=None):
         scores, selections = {}, {}
         for site, truth in self.truth(capture).items():
             with torch.no_grad():
                 local = self.bus[site].encode(truth).unsqueeze(-2)
                 z = dict(zip(ORDER, gather(local), strict=True))
                 valid = torch.ones(truth.shape[:2], dtype=torch.bool, device=self.device)
-            scores[site] = self.readout[site](z, valid)
+            if diagnostics is None:
+                scores[site] = self.readout[site](z, valid)
+            else:
+                scores[site], logits = self.readout[site].forward_with_logits(z, valid)
+                diagnostics[f"latent_spectrum/{site}"] = sampled_spectrum(local)
+                diagnostics[f"logit_spectrum/{site}"] = sampled_spectrum(logits)
+                raw = self.readout[site].readout.latest_projection_logits
+                diagnostics[f"raw_logit_spectrum/{site}"] = sampled_spectrum(raw)
             part = self.partitions[site]
             with torch.no_grad():
                 selected = select(
@@ -370,9 +417,11 @@ class Owner(nn.Module):
                 if update:
                     age.add_(1).masked_fill_(selected.any(dim=(0, 1)), 0)
                 selections[site] = selected
+                if diagnostics is not None and self.rank == 0:
+                    diagnostics[f"coactivation/{site}"] = support_redundancy(selected)
         return scores, selections, valid
 
-    def plain_loss(self, target, capture, code, valid, support):
+    def plain_loss(self, target, capture, code, valid, support, metrics=None):
         inputs = capture.matrix_inputs[target.key]
         compute = torch.bfloat16 if inputs.is_cuda else torch.float32
         prediction = self.factors.reconstruct(
@@ -384,14 +433,30 @@ class Owner(nn.Module):
             support=support,
             compute_dtype=compute,
         )
-        return masked_fvu(prediction, capture.matrix_outputs[target.key], valid)
+        truth = capture.matrix_outputs[target.key]
+        if metrics is not None:
+            with torch.no_grad():
+                squared = float((prediction.float() - truth.float()).square().sum())
+                energy = float(truth.float().square().sum())
+                metrics[f"internal_energy/{target.key}"] = {
+                    "residual_squared": squared,
+                    "native_energy": energy,
+                    "prediction_energy": float(prediction.float().square().sum()),
+                    "relative_residual_squared": squared / energy if energy > 0 else None,
+                    "component_norms": physical_action_norms(
+                        self.factors.components[target.key.replace(".", "__dot__")], inputs, support
+                    ),
+                }
+        return masked_fvu(prediction, truth, valid)
 
     def common_input(self, target, capture):
         x = capture.matrix_inputs[target.key].detach().float().contiguous().clone()
         dist.broadcast(x, src=0)
         return x
 
-    def delta_term(self, target, capture, code, valid, support, calibration, metrics=None):
+    def delta_term(
+        self, target, capture, code, valid, support, calibration, metrics=None, *, spectrum=False
+    ):
         suffix = target.key.split(".", 1)[1]
         x = self.common_input(target, capture)
         prediction = self.factors.reconstruct(
@@ -422,7 +487,11 @@ class Owner(nn.Module):
                         "native_energy": float(native.square().sum()),
                         "prediction_energy": float(diff.square().sum()),
                         "dot": float((native * diff).sum()),
+                        "target_component_energy": float(prediction.detach().square().sum()),
+                        "reference_component_energy": float(ref.square().sum()),
                     }
+                    if spectrum:
+                        metrics[f"delta_action_spectrum/{suffix}"] = sampled_spectrum(native)
         return result
 
     def delta_energies(self, captures):
@@ -474,6 +543,20 @@ class Owner(nn.Module):
             weight for matrices in cal["weights"].values() for weight in matrices.values()
         )
         coefficient = calibrated_coefficient(internal, delta) if resolved else 0.0
+        unresolved_banks = {
+            model: [
+                site
+                for site in SITES
+                if not any(weight for key, weight in weights.items() if self.banks[key] == site)
+            ]
+            for model, weights in cal["weights"].items()
+        }
+        if any(unresolved_banks.values()) and self.rank == 0:
+            warn(
+                f"Unresolved target/bank Delta calibration: {unresolved_banks}",
+                RuntimeWarning,
+                stacklevel=2,
+            )
         warning = (
             None
             if resolved
@@ -488,6 +571,7 @@ class Owner(nn.Module):
             **cal,
             "coefficient": coefficient,
             "warning": warning,
+            "unresolved_target_banks": unresolved_banks,
             "owner_gradient_squares_and_dot": dict(zip(ORDER, local, strict=True)),
             **gradient_diagnostic(statistics, coefficient),
         }
@@ -503,9 +587,13 @@ class Owner(nn.Module):
         return support, delta
 
     def sparse_pool(self, capture, cal, backward_scale=None, *, details=True, gradient_probe=False):
-        scores, selected, valid = self.codes(capture, update=backward_scale is not None)
-        support, restricted = self.supports(scores, selected, valid)
         metrics = {}
+        scores, selected, valid = self.codes(
+            capture,
+            update=backward_scale is not None,
+            diagnostics=metrics if backward_scale is None and details else None,
+        )
+        support, restricted = self.supports(scores, selected, valid)
         if gradient_probe and backward_scale is None:
             raise ValueError("A factor gradient probe requires a sparse training pool")
         statistics = (
@@ -570,15 +658,38 @@ class Owner(nn.Module):
         for target in self.targets:
             site = bank_name(target)
             code = scores[site].detach()
-            value = self.plain_loss(target, capture, code, valid, support[site])
+            value = self.plain_loss(
+                target,
+                capture,
+                code,
+                valid,
+                support[site],
+                metrics=metrics if details and backward_scale is None else None,
+            )
             scale = 0.5 / (len(ORDER) * self.bank_counts[site])
             delta = self.delta_term(
-                target, capture, code, valid, restricted[site], cal, metrics if details else None
+                target,
+                capture,
+                code,
+                valid,
+                restricted[site],
+                cal,
+                metrics if details else None,
+                spectrum=details and backward_scale is None,
             )
             if statistics is not None:
                 factors = self.factors.components[target.key.replace(".", "__dot__")]
+                matrix_probe = torch.zeros_like(statistics)
                 accumulate_gradient_terms(
-                    statistics, value * scale, delta, tuple(factors.parameters()), retain_graph=True
+                    matrix_probe,
+                    value * scale,
+                    delta,
+                    tuple(factors.parameters()),
+                    retain_graph=True,
+                )
+                statistics += matrix_probe
+                metrics[f"factor_gradient/{target.key}"] = gradient_diagnostic(
+                    matrix_probe, cal["coefficient"]
                 )
             if backward_scale is not None:
                 objective = value * scale + cal["coefficient"] * delta

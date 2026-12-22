@@ -116,6 +116,29 @@ def install_interface(owner, design):
     owner.uab_interface = True
 
 
+@torch.no_grad()
+def sampled_spectrum(rows, maximum_rows=128):
+    """Sample uniformly spaced anchors and compute the centered row-Gram spectrum."""
+    rows = rows.flatten(0, -2)
+    n = min(maximum_rows, rows.shape[0])
+    indices = torch.arange(n, device=rows.device) * rows.shape[0] // n
+    values = rows[indices].float()
+    centered = values - values.mean(0)
+    gram = (centered @ centered.T).double()
+    energy = torch.linalg.eigvalsh(gram).clamp_min(0)
+    mass = energy.sum()
+    if not bool(torch.isfinite(mass)):
+        raise FloatingPointError("Nonfinite measured representation spectrum")
+    probability = energy / mass if mass > 0 else energy
+    entropy = -torch.special.xlogy(probability, probability).sum()
+    return {
+        "rows": n, "channels": rows.shape[-1],
+        "effective_rank": float(entropy.exp()) if mass > 0 else 0.0,
+        "stable_rank": float(mass / energy[-1]) if mass > 0 else 0.0,
+        "mean_channel_variance": float(centered.square().mean()),
+    }
+
+
 def warmup_bank(bus, truth, design, rank, *, diagnostics=None):
     """Sum of owner-local loss terms equals one balanced four-model UAB bank."""
     if not bool(bus.fitted):
@@ -130,7 +153,10 @@ def warmup_bank(bus, truth, design, rank, *, diagnostics=None):
     dist.broadcast(ref_truth, src=0)
     peers = (1, 2, 3) if rank == 0 else (0,)
     self_term = F.mse_loss(normalized.float(), target.float()) / 4
-    cross = sum(F.mse_loss(bus.decode_normalized(latents[peer]).float(), target.float()) for peer in peers) / 6
+    directed_cross = {
+        peer: F.mse_loss(bus.decode_normalized(latents[peer]).float(), target.float()) for peer in peers
+    }
+    cross = sum(directed_cross.values()) / 6
     contrast = sum(local_info_nce(local, latents[peer], design["temperature"])[0] for peer in peers) / 6
     # Every rank participates in the differentiable gather backward, including the reference.
     difference = (predictions[0].sum()*0 if rank == 0 else
@@ -141,6 +167,12 @@ def warmup_bank(bus, truth, design, rank, *, diagnostics=None):
         diagnostics.update(dict(zip(("self_mse", "cross_mse", "info_nce", "relative_difference_mse"),
                                     criteria.tolist(), strict=True)))
         diagnostics["native_self_mse_owner"] = float((native.detach() - truth).square().mean())
+        diagnostics["cross_mse_by_donor"] = {ORDER[peer]: float(value) for peer, value in directed_cross.items()}
+        diagnostics["latent_spectrum"] = sampled_spectrum(local)
+        if rank:
+            diagnostics["relative_difference_mse_owner"] = float(difference * 3)
+            diagnostics["target_reference_latent_difference_rms"] = float((local - latents[0]).square().mean().sqrt())
+            diagnostics["target_reference_mean_latent_cosine"] = float(F.cosine_similarity(local, latents[0]).mean())
     return (self_term + design["cross_weight"]*cross + design["nce_weight"]*contrast
             + design["difference_weight"]*difference)
 
