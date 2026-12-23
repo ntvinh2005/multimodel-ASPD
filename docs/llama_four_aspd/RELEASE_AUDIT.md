@@ -1,5 +1,7 @@
 # Release audit
 
+This audit records the historical partitioned release. For the current default, see the [unified mentor audit](../multimodel/experiment_f_llama_four_main100m/MENTOR_AUDIT.md).
+
 ## Provenance and decisions
 
 This release starts at `6fb42968e656f7b9d804e11911bd24abc6e4dfff` on the reviewed four-model preparation branch. The historical behavioral screening executed `00b781ebbaf96488f7471cb4936a37294de22af7`. Use the release branch tip and record its exact commit in new run manifests and reports. [Preparation](../multimodel/results/llama_four_em_preparation.md) · [Screening](../multimodel/results/llama_four_em_screen_results.md)

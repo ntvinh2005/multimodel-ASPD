@@ -15,3 +15,5 @@ The starting source is `cb8b68c984755db66ec64e11638ace680b8a7eaa`. The three app
 The unified Workbench export adds the complete bank range, followed by the physical matrix registry indexed by owner. The held-out receipts include bounded component/anchor samples of positive amplitudes and operator contribution norms. At 25M and 100M, the selected immutable snapshot supplies the actual factors for follow-up intervention. Missing causal evidence remains unmeasured.
 
 [Quickstart](../../llama_four_aspd/QUICKSTART.md) · [Default configuration](../../../configs/llama_four_aspd/experiment_f/main100m.json) · [Scientific and operational prerequisites](PRELAUNCH_CHECKLIST.md)
+
+[Historical audit at the starting handoff revision](https://github.com/ntvinh2005/multimodel-ASPD/blob/cb8b68c984755db66ec64e11638ace680b8a7eaa/docs/multimodel/experiment_f_llama_four_main100m/MENTOR_AUDIT.md)

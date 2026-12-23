@@ -125,7 +125,7 @@
       "stage_b_gradients_per_rank": 24427954176,
       "stage_b_master_per_rank": 24427954176,
       "stage_b_payload": 296362016776,
-      "target_reference_selected_weights_per_rank": 3489660928,
+      "target_reference_selected_weights_per_rank": 0,
       "two_stage_b_slots": 592724033552
     },
     "parameters": {
@@ -145,13 +145,15 @@
     3052,
     12208
   ],
-  "review_branch": "experiment-f/llama-four-em-aspd-main100m",
+  "review_branch": "handoff/experiment-f-llama-four-aspd",
   "settings_sha256": {
-    "full_capacity_qualification.json": "9ce2799ea87e90a6d88a5b02cac94133e6ee27c745ea29ce60bd574cfd1123c2",
-    "main100m.json": "32852d4c0f3d603d289e07497a866c6a66ea1174c39af9ee4f9facfbed58a281"
+    "experiment_f/full_capacity_qualification.json": "bf85e83ef8765bea05bd955262476172abd588f416cd11c32805ff9bd6f8abe0",
+    "experiment_f/main100m.json": "25167d542f5a8f38fb887a4d6e45773c5600eba83b226f8d50957d6ba5667081",
+    "experiment_f/main100m_exploratory.json": "676b8bbe4a68dac1f79a365008dc9d9c193d47180a41b9419c2871bc0656b0c2",
+    "reduced_gpu_smoke.json": "1ac695b19aeeaa50ed8e4d156bb47a7d2726f35ee9a2030af57fb082759ae5d2"
   },
   "sparse_training_anchors": 100007936,
-  "starting_commit": "3cb7c6a40802281a0e8af93989a807de2b5f07d1",
+  "starting_commit": "cb8b68c984755db66ec64e11638ace680b8a7eaa",
   "storage_slots_bytes": {
     "dense": 9678127112,
     "snapshot": 100942577672,

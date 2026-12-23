@@ -1,4 +1,33 @@
-# CPU validation
+# CPU verification report
+
+## Unified mentor handoff
+
+Tested executable commit `ef2161e0470d5a4a4ac4e89ea357e17065f8d585` in a clean Git export. The documentation follow-up does not change executable source, tests, dependencies or scientific configurations.
+
+**179 passed, 0 failed, 0 skipped in 156.93 s.** The suite includes all 164 earlier checks, two additional unified Gloo cases and thirteen focused unified regressions. The 23 warnings came from local PEFT fixtures, multiprocessing fork and CPU distributed-checkpoint/Torch storage APIs. Native 8B, NCCL, production GPU memory and throughput were not run.
+
+- Environment: Linux 5.14 x86_64 with glibc 2.34, Python 3.13.15, PyTorch 2.8.0, Transformers 4.57.6, PEFT 0.18.1, pytest 9.1.1 and NumPy 2.5.3. CUDA was hidden. Gloo used loopback and one thread per process.
+- Independent dense oracle: max FP64 rank-one forward error `5.551e-17` and central finite-difference error `1.243e-11`. FP64 forward checks use `rtol=1e-14, atol=1e-14`. The BF16 CPU indexed-kernel absolute error was `3.983e-3` against the existing `0.02` bound.
+- Unified continuous activation finite difference: max absolute error `8.275e-9` against `5e-7`, with unchanged support under perturbation. Inactive scores receive zero gradient in the test.
+- Four-owner independent comparisons: unified max absolute error `2.441e-4` and relative error `2.980e-3` with denominator floor `1e-5`. Legacy maxima were `4.883e-4` and `1.490e-3`. Assertions used `rtol=6e-5, atol=6e-6` elementwise. Absolute and relative maxima need not be on the same tensor entry.
+- Continuous versus resumed: exact parameter, Adam, scheduler and cursor equality. Metrics, gates, inputs and lineage match across four owners. The tests exercise Stage A terminal, zero-update sparse initialization, torn JSONL repair, walltime interruption, model-only load, wrong-variant rejection and checkpoint-bound Workbench export.
+- Delta: the oracle constructs dense rank-one actions on the identical reference matrix inputs and independently compares all selected matrices. Unified optimized updates are exercised with legacy Delta and calibration helpers patched to fail if called. Held-out Delta preserves parameters, gradient buffers, ages and optimizer state.
+- Clean clone Quickstart: 2 dense updates, 3 sparse updates, 60 accepted exposures, one verified snapshot, and no parameter Delta calibration file. The 17-entry Slurm dry plan prints directly from Stage A to sparse milestone 1,221 and includes snapshot flags at 3,052 and 12,208. No Slurm command was executed. The clean-source runs reused the available Python environment rather than installing dependencies again.
+
+Command executed from the Git export:
+
+```bash
+CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 GLOO_SOCKET_IFNAME=lo \
+  python -m pytest -q -s -ra \
+  tests/test_llama_four_release_audit.py tests/test_llama_four_production_cpu.py \
+  tests/test_llama_four_review_fixes.py tests/test_llama_four_aspd_release.py \
+  tests/test_multimodel_llama_four_em.py tests/test_multimodel_delta_aspd.py \
+  tests/test_multimodel_gemma4_uab.py tests/test_multimodel_v3_main500m_alignment_audit.py \
+  tests/test_llama_em_screen.py \
+  tests/test_experiment_f_{readiness,remediation,behavior_final,production_gate,qualification_storage,unified}.py
+```
+
+## Historical review receipts
 
 ## Follow-up verification on Windows
 
