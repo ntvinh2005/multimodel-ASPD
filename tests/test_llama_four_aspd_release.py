@@ -107,7 +107,9 @@ def test_rank_one_fp64_and_bf16():
 
     rng = torch.Generator().manual_seed(90)
     x = torch.randn(1, 2, 3, dtype=torch.float64, generator=rng)
-    comp = RankOneComponents(3, 3, 2, dtype=torch.float64)
+    with torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(91)
+        comp = RankOneComponents(3, 3, 2, dtype=torch.float64)
     gate = torch.tensor(
         [[[1.0, 0.0, 1.0], [0.0, 1.0, 0.0]]], dtype=torch.float64, requires_grad=True
     )
@@ -266,6 +268,7 @@ def _test_process(rank, directory):
     tmp = Path(directory)
     torch.set_num_threads(1)
     from tests.loopback_f import backend
+
     dist.init_process_group(backend(), init_method=(tmp / "rdzv").as_uri(), rank=rank, world_size=4)
     try:
         _verify_full_run(tmp, rank)
@@ -479,5 +482,9 @@ def test_four_owner_stage_transition_checkpoint_and_independent_gradients(tmp_pa
     write_example(tmp_path / "docs.jsonl")
     build_store(tmp_path / "docs.jsonl", tmp_path / "docs.sqlite", None, settings, None)
     mp.start_processes(
-        _test_process, args=(str(tmp_path),), nprocs=4, join=True, start_method="spawn" if os.name=="nt" else "fork"
+        _test_process,
+        args=(str(tmp_path),),
+        nprocs=4,
+        join=True,
+        start_method="spawn" if os.name == "nt" else "fork",
     )

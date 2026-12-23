@@ -16,6 +16,7 @@ configuration and source manifest are byte-identical to the source.
 | A usable walltime reserve could leave unsaved updates behind | The loop stopped before the next update with time remaining for a write. It now commits the latest eligible update before reporting interruption, reserves validation time ahead of validated updates, and leaves incomplete validation uncommitted. Reduced qualification inherits the allocation deadline. |
 | Confirmatory review tied native behavior to the eventual training window | An independently confirmed different window would invalidate already-qualified native behavior despite identical effective weights and execution. The original immutable generation config can now be supplied as evidence if the only resolved setting that changed is the layer window. Native and CUDA qualification remain tied to the final window. |
 | Older documentation used rejected runtime paths | Exact documented commands now reference the Experiment F configs, explicit checkpoint selection, review contract and maintained localization interface. The dry plan accepts mentor partition, GRES label and CPU QoS. |
+| Rank-one error measurements varied by pytest order | The FP64/BF16 test fixed the input generator while the factors still used global RNG state. Factor initialization now has a local, fixed seed. Existing error tolerances are unchanged. |
 
 The CPU review command prints or checks the exact admission bindings. A draft
 contains neither a reviewer decision nor execution evidence. Existing strict
