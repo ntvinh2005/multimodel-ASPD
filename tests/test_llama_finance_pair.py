@@ -140,3 +140,83 @@ def test_pair_gloo_production_entrypoints_and_exact_resume(tmp_path):
         tmp_path / "docs.jsonl", tmp_path / "corpus.sqlite", None, Settings.read(config), None
     )
     mp.start_processes(pair_worker, args=(str(tmp_path),), nprocs=2, join=True, start_method="fork")
+
+
+def test_100m_extension_preserves_scientific_settings():
+    from dataclasses import replace
+
+    from scripts.llama_pair_aspd.continue_run import check_budget_change
+
+    configs = Path("configs/llama_four_aspd/experiment_f")
+    old = Settings.read(configs / "base_finance_10m_exploratory.json")
+    new = Settings.read(configs / "base_finance_100m_continuation.json")
+    check_budget_change(old, new)
+    assert new.sparse_updates * new.batch == 100_007_936
+    with pytest.raises(ValueError, match="verified pair budget"):
+        check_budget_change(old, replace(new, rank_one_lr=1e-3))
+
+
+def test_continuation_rejects_changed_prefix(tmp_path):
+    import sqlite3
+    from types import SimpleNamespace
+
+    from scripts.llama_pair_aspd.continue_run import require_prefix
+
+    old = tmp_path / "prior.sqlite"
+    schema = "CREATE TABLE docs(uid, parent, ordinal, split, domain, count, payload)"
+    row = ("uid", "parent", 0, "train", "general", 4, "content")
+    with sqlite3.connect(old) as prior:
+        prior.execute(schema)
+        prior.execute("INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?)", row)
+    with sqlite3.connect(":memory:", uri=True) as enlarged:
+        enlarged.execute(schema)
+        enlarged.execute("INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?)", row)
+        enlarged.execute(
+            "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?)",
+            ("other", "new", 1, "train", "general", 9, "addition"),
+        )
+        enlarged.commit()
+        assert (
+            require_prefix(
+                SimpleNamespace(manifest={}), SimpleNamespace(manifest={}, store=enlarged), old
+            )
+            == 1
+        )
+        enlarged.execute("UPDATE docs SET payload='changed' WHERE uid='uid'")
+        enlarged.commit()
+        with pytest.raises(ValueError, match="immutable prefix"):
+            require_prefix(
+                SimpleNamespace(manifest={}), SimpleNamespace(manifest={}, store=enlarged), old
+            )
+
+
+def test_relinked_checkpoint_keeps_optimizer_cursor_and_rng_payloads(tmp_path):
+    from aspd.multimodel.llama_four.settings import digest
+    from scripts.llama_pair_aspd.continue_run import relink_checkpoint
+
+    src = tmp_path / "previous" / "step-000001349"
+    rank = src / "rank-00000"
+    (rank / "dcp").mkdir(parents=True)
+    payload = rank / "dcp" / "payload.distcp"
+    payload.write_bytes(b"exact tensor and optimizer state")
+    state = {
+        "runtime_state": {"cursor": {"exposures": 11051008}},
+        "scheduler_state": {"last_epoch": 1221},
+        "rng": {"seed": 7},
+        "config_file_sha256": "old",
+    }
+    sidecar = rank / "sidecar.json"
+    sidecar.write_text(json.dumps(state))
+    manifest = src / "manifest.json"
+    manifest.write_text(json.dumps({"rank_sidecar_sha256": {"rank-00000": digest(sidecar)}}))
+    original = digest(manifest)
+    copied = relink_checkpoint(src, tmp_path / "new", {"config_file_sha256": "new"})
+    rebound_rank = copied / rank.name
+    assert digest(manifest) == original and json.loads(sidecar.read_text()) == state
+    assert json.loads((rebound_rank / "sidecar.json").read_text()) == (
+        state | {"config_file_sha256": "new"}
+    )
+    assert os.path.samefile(payload, rebound_rank / "dcp" / payload.name)
+    assert json.loads((copied / "COMPLETE").read_text())["manifest_sha256"] == digest(
+        copied / "manifest.json"
+    )

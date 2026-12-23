@@ -114,8 +114,10 @@ class Settings:
             **dict.fromkeys(MAIN_PROTOCOLS, (128, 12208, 8192, 2048, 4, 3072)),
             FULL: (2, 4, 8192, 2048, 4, 3072),
             REDUCED: (2, 4, 2048, 128, 1, 3072),
-            PAIR: (128, 1221, 8192, 2048, 4, 3072),
+            PAIR: (128, self.sparse_updates, 8192, 2048, 4, 3072),
         }
+        if self.protocol == PAIR and self.sparse_updates not in (1221, 12208):
+            raise ValueError("Unsupported two-owner sparse budget")
         shape = (
             self.warmup_updates,
             self.sparse_updates,

@@ -1,0 +1,27 @@
+{
+  "protocol": "llama_base_finance_two_owner_exploratory10m",
+  "layer_start": 12,
+  "warmup_updates": 128,
+  "sparse_updates": 12208,
+  "pool": 2048,
+  "pools_per_update": 4,
+  "components": 8192,
+  "shared_k": 24,
+  "delta_k": 8,
+  "bus_width": 3072,
+  "shares": [
+    100,
+    0,
+    0,
+    0,
+    0
+  ],
+  "milestones": [
+    3052,
+    6104,
+    12208
+  ],
+  "retained_snapshots": [
+    12208
+  ]
+}

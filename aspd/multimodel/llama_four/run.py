@@ -439,6 +439,12 @@ def run(config, args):
     if config.protocol == PAIR and getattr(args, "behavior_contrasts", None):
         raise ValueError("Two-owner behavioral fixed-support replay has not been qualified")
     root = Path(args.output).resolve()
+    if config.protocol == PAIR and config.sparse_updates == 12208:
+        if args.command == "calibrate" or args.stage_a_only:
+            raise ValueError("100M continuation preserves completed Stage A and Delta calibration")
+        manifest = json.loads((root / "run.json").read_text())
+        if manifest.get("continuation_sha256") != digest(root / "continuation.json"):
+            raise ValueError("100M continuation requires a verified append-only recovery receipt")
     device, backend = device_for_run(config)
     dist.init_process_group(backend, timeout=timedelta(minutes=15))
     lock = None
