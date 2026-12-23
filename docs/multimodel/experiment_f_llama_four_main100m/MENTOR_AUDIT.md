@@ -74,6 +74,29 @@ CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 ASPD_RUN_GLOO=1 GLOO_SOCKET_IFNAME=lo \
     tests/test_experiment_f_{readiness,remediation,behavior_final,production_gate,qualification_storage}.py
 ```
 
+A clean export of `a7c91f08527f20808cbd872ee4b92ff5a98a8adc` passed **164 tests**
+with zero failures, zero skips and 15 library or fixture warnings in 129.40
+seconds. Linux x86-64, Python 3.13.15, PyTorch 2.8.0, Transformers 4.57.6,
+PEFT 0.18.1, safetensors 0.8.0, NumPy 2.5.3 and pytest 9.1.1 were used with
+CUDA hidden. The prepared pinned environment was reused.
+
+| Numerical check | Observed maximum |
+|---|---:|
+| FP64 rank-one forward absolute difference | 5.551e-17 |
+| FP64 central finite-difference absolute error | 1.243e-11 |
+| BF16 synthetic reconstruction absolute difference | 3.983e-3 |
+| Four-owner FP32 absolute difference | 4.883e-4 |
+| Four-owner FP32 relative difference with 1e-5 denominator floor | 1.490e-3 |
+
+A fresh local clone at `a7163c421c5aaffe879f8f5575890066c3973cb7` ran the
+quickstart with five updates, 60 anchors, two fixed validation events, four
+owner checkpoint receipts and a complete model-only snapshot. The dry plan
+generated 18 commands and the default checkpoint estimate returned
+720,532,996,128 bytes including reserve. The subsequent changes are confined
+to the test fixture and documentation. Ruff and shell syntax passed for the
+handoff implementation. The 212 relative documentation targets checked
+before appending this receipt resolved locally.
+
 The mentor still needs the real five-domain corpus and its approval, the
 behavioral and layer-window decisions appropriate to the chosen protocol,
 the two GPU qualification runs, and measured storage and phase budgets.
