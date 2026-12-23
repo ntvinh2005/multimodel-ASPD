@@ -251,6 +251,13 @@ def mixture_cycle(shares):
         yield DOMAINS[index]
 
 
+def mixture_counts(cycle, anchors):
+    cycles, tail = divmod(anchors, len(cycle))
+    target = Counter(cycle[:tail])
+    target.update({key: count * cycles for key, count in Counter(cycle).items()})
+    return target
+
+
 class Corpus:
     def __init__(self, path, settings, *, verify=True):
         path = Path(path).resolve()
@@ -276,12 +283,7 @@ class Corpus:
         self.cycle = tuple(mixture_cycle(settings.shares))
 
     def capacity(self, split, count):
-        cycles, tail = divmod(count, len(self.cycle))
-        target = Counter(self.cycle[:tail])
-        target.update(
-            {key: occurrences * cycles for key, occurrences in Counter(self.cycle).items()}
-        )
-        for domain, needed in target.items():
+        for domain, needed in mixture_counts(self.cycle, count).items():
             if needed > self.manifest["counts"][split][domain]:
                 raise ValueError(f"{split}/{domain} requires {needed} verified anchors")
 
@@ -297,13 +299,47 @@ class Reader:
         if split not in SPLITS:
             raise ValueError("Unknown corpus split")
         self.corpus, self.split = corpus, split
-        self.exposures = 0 if cursor is None else cursor["exposures"]
-        self.positions = (
-            {key: [0, 0] for key in DOMAINS}
-            if cursor is None
-            else {key: list(cursor["positions"][key]) for key in DOMAINS}
-        )
+        self.exposures = 0
+        self.positions = {key: [0, 0] for key in DOMAINS}
+        if cursor is not None:
+            self._restore(cursor)
         self.pending = {}
+
+    def _restore(self, cursor):
+        if not isinstance(cursor, dict):
+            raise ValueError("Invalid aligned-anchor cursor")
+        exposures = cursor.get("exposures")
+        positions = cursor.get("positions")
+        if type(exposures) is not int or exposures < 0 or not isinstance(positions, dict):
+            raise ValueError("Invalid aligned-anchor cursor")
+        if set(positions) != set(DOMAINS):
+            raise ValueError("Aligned-anchor cursor domain inventory differs")
+        consumed = mixture_counts(self.corpus.cycle, exposures)
+        for domain, position in positions.items():
+            if (
+                not isinstance(position, list | tuple)
+                or len(position) != 2
+                or any(type(n) is not int or n < 0 for n in position)
+            ):
+                raise ValueError(f"Invalid aligned-anchor cursor position in {domain}")
+            ordinal, offset = position
+            docs, earlier = self.corpus.store.execute(
+                "SELECT COUNT(*), COALESCE(SUM(count),0) FROM docs "
+                "WHERE split=? AND domain=? AND ordinal<?",
+                (self.split, domain, ordinal),
+            ).fetchone()
+            current = self.corpus.store.execute(
+                "SELECT count FROM docs WHERE split=? AND domain=? AND ordinal=?",
+                (self.split, domain, ordinal),
+            ).fetchone()
+            if (
+                docs != ordinal
+                or earlier + offset != consumed[domain]
+                or (offset != 0 if current is None else offset >= current[0])
+            ):
+                raise ValueError(f"Aligned-anchor cursor does not match exposure count in {domain}")
+        self.exposures = exposures
+        self.positions = {domain: list(value) for domain, value in positions.items()}
 
     def state(self):
         return {

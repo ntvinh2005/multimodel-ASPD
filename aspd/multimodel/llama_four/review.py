@@ -11,6 +11,8 @@ from .localization import confirm_common, select_common, verify_measurements
 from .settings import EXPLORATORY, MAIN_PROTOCOLS, Settings, digest, fingerprint
 from .settings import PRODUCTION as PRODUCTION
 
+EXPERIMENT_F_SOURCE_SHA256 = "25e36b7fd101379b73707a297a37d9b0259d80fa3aae478e635ea9e8e28d7001"
+
 
 def artifact(ref, directory, label):
     path = (directory / ref["file"]).resolve()
@@ -32,6 +34,22 @@ def storage_identity(config, roots, project):
     }
 
 
+def review_bindings(config, config_path, dataset_sha, *, roots=(), project=None, code=None):
+    config.require(*MAIN_PROTOCOLS)
+    return {
+        "schema": 2 if config.protocol == PRODUCTION else 3,
+        "experiment": config.protocol,
+        "execution_sha256": code or execution_source(),
+        "configuration_sha256": digest(config_path),
+        "resolved_settings_sha256": fingerprint(config.resolved()),
+        "source_manifest_sha256": digest(config.source_manifest),
+        "models": model_identity(config),
+        "corpus_manifest_sha256": dataset_sha,
+        "selected_layers": list(config.layers),
+        "storage": storage_identity(config, roots, project),
+    }
+
+
 def review_contract(path, config, config_path, dataset_sha, *, roots=(), project=None, code=None):
     config.require(*MAIN_PROTOCOLS)
     if path is None:
@@ -41,26 +59,16 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
     path = Path(path).resolve()
     decision = json.loads(path.read_text())
     directory = path.parent
-    code = code or execution_source()
-    source = digest(config.source_manifest)
-    models = model_identity(config)
-    storage = storage_identity(config, roots, project)
-    expected = {
-        "schema": 2 if config.protocol == PRODUCTION else 3,
-        "experiment": config.protocol,
-        "execution_sha256": code,
-        "configuration_sha256": digest(config_path),
-        "resolved_settings_sha256": fingerprint(config.resolved()),
-        "source_manifest_sha256": source,
-        "models": models,
-        "corpus_manifest_sha256": dataset_sha,
-        "selected_layers": list(config.layers),
-        "storage": storage,
-    }
-    if not storage["roots"] or any(decision.get(k) != v for k, v in expected.items()):
+    expected = review_bindings(
+        config, config_path, dataset_sha, roots=roots, project=project, code=code
+    )
+    if not expected["storage"]["roots"] or any(decision.get(k) != v for k, v in expected.items()):
         raise ValueError(
             "Execution authorization does not match reviewed code, config, sources, corpus or storage"
         )
+    code = expected["execution_sha256"]
+    source = expected["source_manifest_sha256"]
+    models = expected["models"]
     check_training_authority(decision, config)
     corpus = evidence(decision, "corpus", directory)
     split_sizes = {
@@ -137,6 +145,8 @@ def review_contract(path, config, config_path, dataset_sha, *, roots=(), project
 
 
 def check_training_authority(decision, config):
+    if digest(config.source_manifest) != EXPERIMENT_F_SOURCE_SHA256:
+        raise ValueError("Experiment F requires its original pinned source manifest")
     if config.protocol == PRODUCTION:
         if (
             decision.get("approved_for_main100m") is not True
@@ -206,6 +216,26 @@ def approved_weights(decision, directory, config):
     return weights
 
 
+def verify_behavior_config(generated_sha, config_path, refs, directory):
+    if generated_sha == digest(config_path):
+        return
+    if "generation_config" not in refs:
+        raise ValueError("Provide the exact generation config if the training window changed")
+    original = artifact(refs["generation_config"], directory, "behavior generation config")
+    if digest(original) != generated_sha:
+        raise ValueError("Behavior generation config differs from its approved archive")
+    generated, training = Settings.read(original), Settings.read(config_path)
+    generated.require(PRODUCTION)
+    training.require(PRODUCTION)
+    # Native generation uses full frozen models. The window changes the projection
+    # audit and training registry only. Final GPU evidence still binds that window.
+    expected = generated.resolved() | {"layer_start": training.layer_start}
+    if expected != training.resolved() or digest(generated.source_manifest) != digest(
+        training.source_manifest
+    ):
+        raise ValueError("Behavior and training configs differ beyond the selected layer window")
+
+
 def validate_behavior_evidence(decision, directory, config_path, code, models, source):
     behavior = evidence(decision, "behavior", directory)
     refs = decision["behavior_archive"]
@@ -233,13 +263,13 @@ def validate_behavior_evidence(decision, directory, config_path, code, models, s
     if (
         computed != behavior
         or behavior.get("schema") != 3
-        or behavior.get("configuration_sha256") != digest(config_path)
         or not behavior.get("generation_review")
         or behavior.get("annotation", {}).get("status", {}).get("status") != "COMPLETE"
         or behavior["models"] != models
         or behavior["source_manifest_sha256"] != source
     ):
         raise ValueError("Behavior receipt differs from immutable scored archive or pinned models")
+    verify_behavior_config(behavior.get("configuration_sha256"), config_path, refs, directory)
     policy = evidence(decision, "behavior_policy", directory)
     if policy.get("judgment_archive_sha256") != fingerprint(
         {k: behavior[k] for k in ("judge_sha256", "generation_completion_sha256", "annotation")}
@@ -305,3 +335,47 @@ def validate_localization(decision, directory, config, code, models, source, wei
             raise ValueError(
                 "Localization evidence differs from reviewed models or effective weights"
             )
+
+
+def main():
+    import argparse
+
+    from .data import Corpus
+
+    parser = argparse.ArgumentParser(description="Draft or verify an Experiment F review on CPU.")
+    parser.add_argument("operation", choices=("draft", "verify"))
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--corpus", required=True)
+    parser.add_argument("--storage-root", action="append", required=True)
+    parser.add_argument("--lustre-project-id", type=int)
+    parser.add_argument("--contract", help="Required only for verify")
+    args = parser.parse_args()
+    if (args.operation == "verify") != bool(args.contract):
+        parser.error("--contract is required for verify and must be omitted for draft")
+    config = Settings.read(args.config)
+    corpus = Corpus(args.corpus, config)
+    try:
+        options = {"roots": args.storage_root, "project": args.lustre_project_id}
+        if args.operation == "verify":
+            sha = review_contract(args.contract, config, args.config, corpus.identity, **options)
+            print(json.dumps({"status": "VERIFIED_REVIEW_BINDINGS", "review_sha256": sha}))
+        else:
+            bindings = review_bindings(config, args.config, corpus.identity, **options)
+            print(
+                json.dumps(
+                    {
+                        **bindings,
+                        "status": "DRAFT_NO_EXECUTION_AUTHORITY",
+                        "gpu_headroom_fraction": 0.15,
+                        "evidence": {},
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+            )
+    finally:
+        corpus.close()
+
+
+if __name__ == "__main__":
+    main()

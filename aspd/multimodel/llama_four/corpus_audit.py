@@ -1,18 +1,15 @@
 """Check the complete schema-3 100M anchor capacity without loading model weights."""
 
 import argparse
-from collections import Counter
 from pathlib import Path
 
-from .data import SPLITS, Corpus, mixture_cycle
+from .data import SPLITS, Corpus, mixture_counts, mixture_cycle
 from .settings import DOMAINS, Settings, atomic_json, digest
 
 
 def required_counts(config, total):
-    cycle = tuple(mixture_cycle(config.shares))
-    whole, tail = divmod(total, len(cycle))
-    counts, remainder = Counter(cycle), Counter(cycle[:tail])
-    return {domain: counts[domain] * whole + remainder[domain] for domain in DOMAINS}
+    counts = mixture_counts(tuple(mixture_cycle(config.shares)), total)
+    return {domain: counts[domain] for domain in DOMAINS}
 
 
 def qualify(config, database):

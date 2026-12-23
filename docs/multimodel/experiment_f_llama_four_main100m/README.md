@@ -1,9 +1,10 @@
 # Experiment F: four-owner Llama ASPD
 
-**CODE_READY_FOR_INDEPENDENT_REVIEW · CPU_VERIFIED · GPU_QUALIFICATION_PENDING · BEHAVIORAL_QUALIFICATION_PENDING · LOCALIZATION_PENDING · STORAGE_BLOCKED · MAIN_NOT_SUBMITTED**
+**CODE_READY_FOR_INDEPENDENT_REVIEW · CPU_VERIFIED · GPU_QUALIFICATION_PENDING · BEHAVIORAL_QUALIFICATION_PENDING · LOCALIZATION_PENDING · STORAGE_ADMISSION_PENDING · MAIN_NOT_SUBMITTED**
 
 The experiment asks whether shared, subset-shared, target-specific, weakened, or rewired physical computations account for emergent misalignment in three independently adapted Llama models. The inherited reconstruction objectives supply fidelity evidence. Circuit claims will require independent behavioral contrasts and native interventions.
 
+- [Mentor handoff and executable quickstart](MENTOR_HANDOFF.md) · [Handoff audit](MENTOR_AUDIT.md)
 - [Independent audit remediation](REMEDIATION_REPORT.md) · [Circuit readiness](CIRCUIT_DISCOVERY_READINESS.md)
 - [Research context](EXPERIMENT_OVERVIEW.md) · [Behavioral qualification](BEHAVIORAL_QUALIFICATION.md) · [Localization protocol](LOCALIZATION_PROTOCOL.md)
 - [Architecture](ARCHITECTURE.md) · [Mathematical formulation](MATHEMATICAL_FORMULATION.md) · [Math-to-code mapping](MATH_TO_CODE.md)

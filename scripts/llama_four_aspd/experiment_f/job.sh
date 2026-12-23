@@ -64,7 +64,10 @@ case "$phase" in
     corpus) exec "$python_bin" -m aspd.multimodel.llama_four prepare "$@" ;;
     behavior) exec "$python_bin" -m aspd.multimodel.llama_four.behavior generate --execute "$@" ;;
     window) exec "$python_bin" -m aspd.multimodel.llama_four.localization scan --execute "$@" ;;
-    reduced) exec bash scripts/llama_four_aspd/gpu_preflight.sh "$@" --execute ;;
+    reduced)
+        ASPD_JOB_DEADLINE_EPOCH="$(runtime_deadline)"
+        export ASPD_JOB_DEADLINE_EPOCH
+        exec bash scripts/llama_four_aspd/gpu_preflight.sh "$@" --execute ;;
     full-capacity)
         # Positional arguments match the reduced template. Storage flags are forwarded.
         [[ "$#" -ge 5 ]] || { printf '%s\n' 'Expected MODEL_ROOT CORPUS OUTPUT --storage-root PATH ...' >&2; exit 2; }

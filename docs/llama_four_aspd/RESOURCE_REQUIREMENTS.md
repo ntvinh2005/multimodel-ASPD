@@ -3,7 +3,7 @@
 Run the estimator with the exact configuration under consideration. It derives tensor counts from the Llama physical registry, bank count, and bus and sparse dimensions. It needs no model weights.
 
 ```bash
-python -m aspd.multimodel.llama_four estimate --config configs/llama_four_aspd/production_100m.json
+python -m aspd.multimodel.llama_four estimate --config configs/llama_four_aspd/experiment_f/main100m.json
 ```
 
 ## Parameters at default capacity

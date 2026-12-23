@@ -1,6 +1,6 @@
 # Weights Read and Write Features: Scalable Parameter Decomposition Grounded in Activation Space
 
-[Four-model Llama ASPD mentor release](docs/llama_four_aspd/QUICKSTART.md) covers the portable trainer, mathematical audit, resource estimates and CPU verification.
+[Experiment F mentor handoff](docs/multimodel/experiment_f_llama_four_main100m/MENTOR_HANDOFF.md) covers the four-model Llama trainer, mathematical audit, resource requirements and CPU verification.
 
 Code for **ASPD** (Activation-Supported Parameter Decomposition) and the paper's baselines, evaluations
 and model-wide analysis.

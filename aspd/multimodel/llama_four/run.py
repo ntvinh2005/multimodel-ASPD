@@ -108,6 +108,13 @@ class Profiler:
 class Walltime:
     def __init__(self, args, device):
         self.deadline = getattr(args, "deadline_epoch", None)
+        if self.deadline is None:
+            supplied = os.environ.get("ASPD_JOB_DEADLINE_EPOCH") or os.environ.get(
+                "SLURM_JOB_END_TIME"
+            )
+            self.deadline = float(supplied) if supplied else None
+        if self.deadline is not None and not math.isfinite(self.deadline):
+            raise ValueError("The allocation deadline must be a finite UTC epoch")
         self.write = getattr(args, "checkpoint_reserve_seconds", 1800)
         self.update = getattr(args, "update_budget_seconds", 120)
         self.validation = getattr(args, "validation_budget_seconds", 900)
@@ -314,6 +321,26 @@ def verify_calibration(root, identity, path, config, expected=None):
     return content["calibration"]
 
 
+def require_terminal_dense(root, identity, a_path, config, *, calibrate):
+    predecessor = Recovery.receipt(a_path)
+    if predecessor is None or (
+        predecessor.get("stage"),
+        predecessor.get("update"),
+        predecessor.get("stage_update"),
+    ) != ("A", config.warmup_updates, config.warmup_updates):
+        raise ValueError("This phase requires the verified terminal Stage A checkpoint")
+    if not calibrate:
+        if not (root / "calibration.json").is_file():
+            raise ValueError("Sparse training requires a separate Delta calibration receipt")
+        verify_calibration(root, identity, a_path, config)
+
+
+def needs_validation(config, stage, step, sparse_stop):
+    if stage == "A":
+        return step == config.warmup_updates
+    return step == sparse_stop or step in config.milestones or step % config.validation_every == 0
+
+
 def complete_milestone(
     root,
     config,
@@ -469,12 +496,17 @@ def run(config, args):
                 raise ValueError("Held-out evaluation requires a verified Stage B checkpoint")
         else:
             a_path = stage_a.latest()
-            b_path = None if args.command == "calibrate" else stage_b.latest()
-        if config.protocol in MAIN_PROTOCOLS and args.command == "train" and not args.stage_a_only:
-            if a_path is None or not (root / "calibration.json").is_file():
-                raise ValueError(
-                    "Experiment F requires completed Stage A and separate reviewed Delta calibration"
+            if config.protocol in MAIN_PROTOCOLS and (
+                args.command == "calibrate" or not args.stage_a_only
+            ):
+                collective_guard(
+                    lambda: require_terminal_dense(
+                        root, identity, a_path, config, calibrate=args.command == "calibrate"
+                    )
                 )
+            b_path = None if args.command == "calibrate" else stage_b.latest()
+            if config.protocol in MAIN_PROTOCOLS and args.stage_a_only and b_path is not None:
+                raise ValueError("Stage A-only execution cannot continue a Stage B checkpoint")
         source = collective_guard(lambda: Recovery.receipt(b_path or a_path))
         if source is not None and source.get("run_id") != run_id:
             raise ValueError("Checkpoint belongs to a different event journal")
@@ -660,6 +692,20 @@ def run(config, args):
             raise ValueError("Requested Stage B ceiling precedes the current verified checkpoint")
         interrupted = False
         snapshots = Recovery(root, identity, stage="B", snapshot=True, storage=storage)
+
+        def save_recovery(recovery):
+            with profiler.phase("checkpoint_write_and_verify"):
+                path, manifest = recovery.save(owner, optimizer, scheduler, state)
+            journal.emit(
+                {
+                    "event": "verified_checkpoint",
+                    **recovery.receipt(path),
+                    "bytes": manifest["bytes_before_manifest"],
+                },
+                sync=True,
+            )
+            return path
+
         while True:
             if stage == "B" and state["stage_update"] > 0:
                 step = state["stage_update"]
@@ -685,12 +731,6 @@ def run(config, args):
                     )
             goal = config.warmup_updates if stage == "A" else config.sparse_updates
             if stage == "B" and state["stage_update"] == sparse_stop:
-                break
-            if not wall.permits(wall.update + wall.write):
-                journal.emit(
-                    {"event": "walltime_stop", "stage": stage, "update": state["update"]}, sync=True
-                )
-                interrupted = True
                 break
             if state["stage_update"] == goal:
                 if stage == "B":
@@ -738,6 +778,9 @@ def run(config, args):
                     )
                 if args.command == "calibrate":
                     break
+                if not wall.permits(wall.write):
+                    interrupted = True
+                    break
                 stage = "B"
                 with profiler.phase("stage_b_adam_initialization"):
                     optimizer, scheduler = optimizer_and_scheduler(owner, stage)
@@ -749,6 +792,35 @@ def run(config, args):
             if args.command == "calibrate":
                 raise ValueError("Stage A checkpoint has not reached its configured update ceiling")
             if updates_left == 0 or (stage == "B" and args.stage_a_only):
+                break
+            will_validate = needs_validation(config, stage, state["stage_update"] + 1, sparse_stop)
+            required = wall.update + wall.write + (wall.validation if will_validate else 0)
+            if not wall.permits(required):
+                current = a_path if stage == "A" else b_path
+                saved = Recovery.receipt(current)
+                # Reaching the top of the loop means all required work for the last
+                # completed update ran. Never commit a skipped terminal validation.
+                if (
+                    state["stage_update"]
+                    and (saved is None or saved["update"] < state["update"])
+                    and wall.permits(wall.write)
+                ):
+                    if stage == "A":
+                        a_path = save_recovery(stage_a)
+                        saved = Recovery.receipt(a_path)
+                    else:
+                        b_path = save_recovery(stage_b)
+                        saved = Recovery.receipt(b_path)
+                journal.emit(
+                    {
+                        "event": "walltime_stop",
+                        "stage": stage,
+                        "update": state["update"],
+                        "recovery_update": saved["update"] if saved is not None else None,
+                    },
+                    sync=True,
+                )
+                interrupted = True
                 break
             begin = time.monotonic()
             optimizer.zero_grad(set_to_none=True)
@@ -815,12 +887,7 @@ def run(config, args):
                     "pools": pools,
                 },
             )
-            if (
-                state["stage_update"] == goal
-                or milestone
-                or bounded_stop
-                or (stage == "B" and state["stage_update"] % config.validation_every == 0)
-            ):
+            if will_validate:
                 if not wall.permits(wall.validation + wall.write):
                     # No commit was written for this update. The next attempt replays it.
                     interrupted = True
@@ -835,24 +902,13 @@ def run(config, args):
                 or bounded_stop
                 or (stage == "B" and state["stage_update"] == 1)
             ):
-                recovery = stage_a if stage == "A" else stage_b
                 if not wall.permits(wall.write):
                     interrupted = True
                     break
-                with measure("checkpoint_write_and_verify"):
-                    path, manifest = recovery.save(owner, optimizer, scheduler, state)
-                journal.emit(
-                    {
-                        "event": "verified_checkpoint",
-                        **recovery.receipt(path),
-                        "bytes": manifest["bytes_before_manifest"],
-                    },
-                    sync=True,
-                )
                 if stage == "A":
-                    a_path = path
+                    a_path = save_recovery(stage_a)
                 else:
-                    b_path = path
+                    b_path = save_recovery(stage_b)
         if (
             profile
             and config.protocol == FULL

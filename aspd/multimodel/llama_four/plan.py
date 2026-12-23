@@ -34,10 +34,11 @@ def dry_plan(args):
     )
 
     def job(name, phase, gpus, hours, ram, cmd, inputs, outputs, prerequisites):
+        qos = args.qos if gpus else getattr(args, "cpu_qos", None) or args.qos
         base = [
             "sbatch",
             f"--account={args.account}",
-            f"--qos={args.qos}",
+            f"--qos={qos}",
             "--nodes=1",
             "--ntasks=1",
             "--cpus-per-task=16",
@@ -45,7 +46,9 @@ def dry_plan(args):
             f"--time={hours}:00:00",
         ]
         if gpus:
-            base += ["--partition=hpg-b200", f"--gres=gpu:b200:{gpus}"]
+            partition = getattr(args, "gpu_partition", "hpg-b200")
+            gres = getattr(args, "gpu_gres", "gpu:b200")
+            base += [f"--partition={partition}", f"--gres={gres}:{gpus}"]
         else:
             base += [f"--partition={args.cpu_partition}"]
         pipeline.append(
@@ -276,6 +279,9 @@ def main():
     parser.add_argument("--config", default="configs/llama_four_aspd/experiment_f/main100m.json")
     for field in ("account", "qos", "cpu-partition", "models", "run-root", "checkpoint"):
         parser.add_argument("--" + field, required=True)
+    parser.add_argument("--cpu-qos", help="Site CPU QoS, defaulting to --qos")
+    parser.add_argument("--gpu-partition", default="hpg-b200")
+    parser.add_argument("--gpu-gres", default="gpu:b200", help="Site GRES name before the count")
     parser.add_argument("--storage-root", action="append", required=True)
     parser.add_argument("--lustre-project-id", type=int)
     parser.add_argument(

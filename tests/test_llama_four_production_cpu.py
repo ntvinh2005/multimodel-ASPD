@@ -10,7 +10,7 @@ import torch.distributed as dist
 import torch.multiprocessing as mp
 
 from aspd.multimodel.llama_four.__main__ import parser
-from aspd.multimodel.llama_four.data import build_store, write_example
+from aspd.multimodel.llama_four.data import Corpus, build_store, write_example
 from aspd.multimodel.llama_four.metrics import aggregate
 from aspd.multimodel.llama_four.run import run
 from aspd.multimodel.llama_four.settings import Settings
@@ -164,6 +164,40 @@ def worker(rank, path):
     launch(
         "evaluate", config, resumed, "--checkpoint", str(snapshot), "--replay-anchors-per-pool", "1"
     )
+    from unittest.mock import patch
+
+    from aspd.multimodel.llama_four.run import Walltime
+    from aspd.multimodel.llama_four.trainer import Owner
+
+    timed = root / "timed"
+    launch("train", config, timed, "--stage-a-only")
+    launch("calibrate", config, timed)
+    finish_update = Owner.finish_update
+    sparse_updates = 0
+
+    def count_updates(owner, optimizer, stage, **options):
+        nonlocal sparse_updates
+        result = finish_update(owner, optimizer, stage, **options)
+        sparse_updates += stage == "B"
+        return result
+
+    def remaining_time(walltime, seconds):
+        # The next compute-and-validation slot cannot fit, but a verified write can.
+        return sparse_updates < 3 or seconds <= walltime.write
+
+    with (
+        patch.object(Owner, "finish_update", count_updates),
+        patch.object(Walltime, "permits", remaining_time),
+        pytest.raises(SystemExit) as interrupted,
+    ):
+        launch("train", config, timed)
+    assert interrupted.value.code == 75
+    if rank == 0:
+        stopped_path, stopped = parse_receipt(timed, "b")
+        assert stopped["experiment_metadata"]["stage_update"] == 3
+        assert [row["update"] for row in aggregate(timed)["validation"]] == [2, 4]
+        assert (stopped_path / "COMPLETE").exists()
+    launch("train", config, timed, "--snapshot")
     if rank != 0:
         return
 
@@ -204,6 +238,9 @@ def worker(rank, path):
 
     verified = compare_runs(Settings.read(config), [uninterrupted, resumed])
     assert verified["accepted_anchors"] == 72 and verified["status"] == "PASS"
+    after_walltime = compare_runs(Settings.read(config), [uninterrupted, timed])
+    assert after_walltime["trajectory_sha256"] == verified["trajectory_sha256"]
+    assert after_walltime["accepted_anchors"] == 72
     before, after = (aggregate(path) for path in (uninterrupted, resumed))
 
     def scrub(events):
@@ -231,7 +268,12 @@ def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path):
                     "warmup_updates": dense,
                     "sparse_updates": sparse,
                     **(
-                        {"milestones": [2, 4], "retained_snapshots": [2, 4]}
+                        {
+                            "milestones": [2, 4],
+                            "retained_snapshots": [2, 4],
+                            "checkpoint_every": 2,
+                            "validation_every": 4,
+                        }
                         if (dense, sparse) == (2, 4)
                         else {}
                     ),
@@ -246,3 +288,22 @@ def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path):
         join=True,
         start_method="spawn" if os.name == "nt" else "fork",
     )
+
+
+def test_cursor_cannot_reset_domain_positions_while_preserving_exposures(tmp_path):
+    raw, database = (tmp_path / n for n in ("raw.jsonl", "corpus.sqlite"))
+    config = Settings.read(TINY)
+    write_example(raw)
+    build_store(raw, database, None, config, None)
+    corpus = Corpus(database, config)
+    try:
+        reader = corpus.reader("train")
+        reader.pool(config.pool)
+        cursor = reader.state()
+        resumed = corpus.reader("train", cursor)
+        assert resumed.pool(config.pool)[1] == reader.pool(config.pool)[1]
+        cursor["positions"] = dict.fromkeys(cursor["positions"], [0, 0])
+        with pytest.raises(ValueError, match="cursor does not match exposure count"):
+            corpus.reader("train", cursor)
+    finally:
+        corpus.close()

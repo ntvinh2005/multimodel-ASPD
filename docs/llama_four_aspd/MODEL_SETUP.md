@@ -16,15 +16,19 @@ Each adapter supplies 448 A/B tensors, with rank 32, alpha 64 and rsLoRA scale `
 Use the following command from a mentor-controlled GPU allocation to check actual hashes, loaded tokenizer and chat parity, EOS IDs, independent safe merges and BF16 merge error. The evaluator compares actual values with the pinned PEFT merge arithmetic and reports deviations. Relative LoRA representation and probe action errors are descriptive. The earlier behavioral screen used unmerged PEFT. This release uses merged BF16 with the same loader in the verification and training commands. The pinned PEFT safe merge casts the adapter update to the backbone dtype before adding it. For all 168 selected target matrices the report lists intended and effective Delta norms, relative error, cosine, rounded-to-zero fraction, expected PEFT arithmetic mismatches and relative action error on the same captured reference probe inputs. It reports unresolved denominators and groups the worst matrices by model, layer and projection. Only one matrix's update is expanded at a time. The replay uses effective BF16 weights for ASPD targets. Large relative error from quantization is reported separately from an incorrect merge. The probe is bounded and does not establish behavioral equivalence.
 
 ```bash
-python -m aspd.multimodel.llama_four verify-models --config configs/llama_four_aspd/production_100m.json --model-root "$MODEL_ROOT" --device cuda:0 --output "$RUN_DIR/native-verification.json" --execute
+python -m aspd.multimodel.llama_four verify-models --config configs/llama_four_aspd/experiment_f/main100m.json --model-root "$MODEL_ROOT" --device cuda:0 --output "$RUN_DIR/native-verification.json" --execute
 ```
 
 The raw text training path uses the individual native tokenizers and canonical character/byte prefix intersections. Chat-template formatting is used in the verification path, and requires compatible rendered token IDs and native end-of-turn handling. Training documents are not rendered as chat automatically.
 
 ## Provisional window
 
-Default L12–L19 is an unlocalized starting window. Change `layer_start` to a value from 0 to 24 and freeze the configuration before training. A mentor can provide separate discovery JSONL containing `prompt`, `preferred` and `foil`. The program requires stable continuation token boundaries. It compares preferred and foil continuation log-probability margins, raw and per token, across all 25 contiguous eight-layer windows. Each window swaps the same seven projection types in both directions. The output reports per-prompt and mean changes relative to the corresponding unswapped recipient. Target-to-reference measures restoration and reference-to-target measures suppression. Supply a separate general-capability contrastive cohort with `--control-input` if available. Its margin shifts describe those controls. A coherence claim needs independently scored generations. Select a window from discovery data, then repeat the selected intervention on separate confirmation data. Evidence for out-of-window matrices, normalization, or causal minimality requires separate controls.
+Default L12–L19 is an unlocalized starting window. The [Experiment F localization protocol](../multimodel/experiment_f_llama_four_main100m/LOCALIZATION_PROTOCOL.md) defines the input rows, shared control cohort, orientation and independent confirmation. The program compares preferred and foil continuation log-probability margins across all 25 windows during discovery. Each window swaps all seven projection types in both directions. Confirmatory training uses the independently confirmed window. A documented unavailable localization can support the distinct exploratory protocol at provisional L12–L19.
 
 ```bash
-python -m aspd.multimodel.llama_four localize --config configs/llama_four_aspd/production_100m.json --model-root "$MODEL_ROOT" --device cuda:0 --input "$DISCOVERY_JSONL" --target medical --output "$RUN_DIR/medical-localization.json" --execute
+python -m aspd.multimodel.llama_four.localization scan \
+    --config configs/llama_four_aspd/experiment_f/main100m.json --model-root "$MODEL_ROOT" \
+    --device cuda:0 --behavior "$DISCOVERY_JSONL" --controls "$CONTROL_JSONL" \
+    --protocol "$LOCALIZATION_PROTOCOL" --rule "$LOCALIZATION_RULE" \
+    --target medical --output "$RUN_DIR/medical-localization.json" --execute
 ```

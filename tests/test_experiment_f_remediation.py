@@ -468,6 +468,13 @@ def test_plan_retains_snapshots_and_uses_same_evaluation_identity():
     }
     for kind in ("heldout", "export"):
         assert f"--checkpoint {args.checkpoint}" in plan[kind]
+    args.cpu_qos = "mentor-cpu"
+    args.gpu_partition = "mentor-accelerators"
+    args.gpu_gres = "gpu:nvidia_b200"
+    portable = {j["name"]: j["execution"] for j in dry_plan(args)["plan"]}
+    assert "--qos=mentor-cpu" in portable["corpus"]
+    assert "--partition=mentor-accelerators" in portable["stage_a"]
+    assert "--gres=gpu:nvidia_b200:4" in portable["stage_a"]
 
 
 def gpu_fixture(kind):
