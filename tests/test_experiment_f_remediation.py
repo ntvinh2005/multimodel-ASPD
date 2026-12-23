@@ -40,7 +40,7 @@ from aspd.multimodel.llama_four.settings import (
 )
 from aspd.multimodel.v3.llama_four import ORDER
 
-CFG = Path("configs/llama_four_aspd/experiment_f/main100m.json")
+CFG = Path("configs/llama_four_aspd/legacy_partitioned/main100m.json")
 RULE = {"min_gap": 0.2, "min_recovery": 0.7, "max_control": 0.2}
 ID = "a" * 64
 
@@ -528,7 +528,11 @@ def gpu_fixture(kind):
 
     config = Settings.read(
         "configs/llama_four_aspd/"
-        + ("experiment_f/full_capacity_qualification.json" if is_full else "reduced_gpu_smoke.json")
+        + (
+            "legacy_partitioned/full_capacity_qualification.json"
+            if is_full
+            else "legacy_partitioned/reduced_gpu_smoke.json"
+        )
     )
     settings = json.loads(json.dumps(config.resolved()))
     return dict(

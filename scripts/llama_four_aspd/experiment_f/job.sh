@@ -4,7 +4,8 @@ set -euo pipefail
 
 if [[ "$#" -eq 0 || "$1" == --help ]]; then
     printf '%s\n' "Usage: $0 PHASE --execute [phase arguments]" \
-      'Phases: corpus behavior window reduced full-capacity stage-a calibrate sparse heldout export' \
+      'Phases: corpus behavior window reduced full-capacity stage-a sparse heldout export' \
+      'Legacy partitioned baseline only: calibrate' \
       'For Slurm resource requests and examples use python -m aspd.multimodel.llama_four.plan --help.'
     exit 0
 fi

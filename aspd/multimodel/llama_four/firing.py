@@ -15,8 +15,8 @@ def pack_counts(counts):
 
 
 def unpack_counts(record):
-    anchors, capacity, split = (record[key] for key in ("anchors", "capacity", "shared_capacity"))
-    if anchors < 1 or not 0 < split < capacity:
+    anchors, capacity, split = record["anchors"], record["capacity"], record.get("shared_capacity")
+    if anchors < 1 or capacity < 1 or (split is not None and not 0 < split < capacity):
         raise ValueError("Invalid positive firing population")
     raw = zlib.decompress(base64.b64decode(record["counts_u32le_zlib"], validate=True))
     if len(raw) != capacity * 4:
@@ -28,12 +28,17 @@ def unpack_counts(record):
 
 
 def firing_record(counts, *, anchors, shared_capacity, slots, dead, support_histogram=None):
+    partitions = ("all",) if shared_capacity is None else PARTITIONS
     return {
         "anchors": anchors,
         "capacity": len(counts),
-        "shared_capacity": shared_capacity,
-        "slots": {"all": sum(slots), **dict(zip(PARTITIONS[1:], slots, strict=True))},
-        "training_dead": {"all": sum(dead), **dict(zip(PARTITIONS[1:], dead, strict=True))},
+        **({"shared_capacity": shared_capacity} if shared_capacity is not None else {}),
+        "slots": dict(
+            zip(partitions, slots if shared_capacity is None else (sum(slots), *slots), strict=True)
+        ),
+        "training_dead": dict(
+            zip(partitions, dead if shared_capacity is None else (sum(dead), *dead), strict=True)
+        ),
         "counts_u32le_zlib": pack_counts(counts),
         "support_histogram": support_histogram,
     }
@@ -64,16 +69,17 @@ def distribution(counts):
 def aggregate_firings(records):
     if not records:
         raise ValueError("No measured firing pools")
-    capacity, shared = records[0]["capacity"], records[0]["shared_capacity"]
+    capacity, shared = records[0]["capacity"], records[0].get("shared_capacity")
     pooled = [unpack_counts(record) for record in records]
-    if any((row["capacity"], row["shared_capacity"]) != (capacity, shared) for row in records):
+    if any((row["capacity"], row.get("shared_capacity")) != (capacity, shared) for row in records):
         raise ValueError("Incompatible dictionaries in a firing population")
     anchors = sum(row["anchors"] for row in records)
     combined = [sum(values) for values in zip(*pooled, strict=True)]
     stats = {"anchors": anchors, "pools": len(records)}
-    for partition, indices in zip(
-        PARTITIONS, (slice(None), slice(shared), slice(shared, None)), strict=True
-    ):
+    partitions = {"all": slice(None)}
+    if shared is not None:
+        partitions.update(shared=slice(shared), delta=slice(shared, None))
+    for partition, indices in partitions.items():
         counts = combined[indices]
         total, width = sum(counts), len(counts)
         slots = sum(row["slots"][partition] for row in records)

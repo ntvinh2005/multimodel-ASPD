@@ -20,8 +20,6 @@
     ]
   },
   "bos_token_id": 128000,
-  "delta_energy_floor": 1e-12,
-  "delta_gradient_fraction": 0.1,
   "dense_training_anchors": 1048576,
   "eos_token_ids": [
     128001,
@@ -29,6 +27,7 @@
     128009
   ],
   "fvu_sum_of_squares_floor": 1e-08,
+  "heldout_delta_energy_floor": 1e-12,
   "layers": [
     12,
     13,
@@ -90,6 +89,7 @@
       4096
     ]
   },
+  "objective_variant": "unified_batchtopk_no_delta_v1",
   "owner_matrix_count": {
     "base": 56,
     "finance": 56,

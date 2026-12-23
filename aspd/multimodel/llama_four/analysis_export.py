@@ -7,7 +7,7 @@ from pathlib import Path
 from .metrics import active_attempts, aggregate, on_lineage
 from .native import source_layouts
 from .recovery import Recovery
-from .settings import EXPLORATORY, MAIN_PROTOCOLS, Settings, atomic_json, digest
+from .settings import EXPLORATORY, MAIN_PROTOCOLS, PARTITIONED, Settings, atomic_json, digest
 
 
 def export(config, run, checkpoint, *, metadata_only=False):
@@ -37,14 +37,17 @@ def export(config, run, checkpoint, *, metadata_only=False):
     receipt.pop("path")
     if (
         receipt["run_id"] != run_manifest["run_id"]
+        or receipt.get("objective_variant", PARTITIONED) != config.variant
         or receipt["stage"] != "B"
         or tuple(run_manifest["layers"]) != config.layers
     ):
         raise ValueError("Checkpoint does not match the run and the requested layer window")
     states = [sidecar["runtime_state"] for sidecar in sidecars]
     if any(
-        state["cursor"] != states[0]["cursor"] or state["calibration"] != states[0]["calibration"]
-        for state in states[1:]
+        state["cursor"] != states[0]["cursor"]
+        or state.get("calibration") != states[0].get("calibration")
+        or (config.unified and "calibration" in state)
+        for state in states
     ):
         raise ValueError("Owner calibration or anchor cursors disagree")
     if states[0]["cursor"]["exposures"] != receipt["update"] * config.batch:
@@ -75,7 +78,12 @@ def export(config, run, checkpoint, *, metadata_only=False):
             "effects": "UNMEASURED",
         },
         "measurement_status": "MEASURED" if measured else "UNMEASURED",
-        "schema": "aspd.llama_four.checkpoint_measurement_index.v1",
+        "schema": (
+            "aspd.llama_four.checkpoint_measurement_index.v2"
+            if config.unified
+            else "aspd.llama_four.checkpoint_measurement_index.v1"
+        ),
+        "objective_variant": config.variant,
         "run_id": run_manifest["run_id"],
         "identity": run_manifest["identity"],
         "checkpoint": receipt,
@@ -89,8 +97,14 @@ def export(config, run, checkpoint, *, metadata_only=False):
         },
         "banks": {
             site: {
-                "shared_range": [0, config.components * 3 // 4],
-                "delta_range": [config.components * 3 // 4, config.components],
+                **(
+                    {"component_range": [0, config.components], "component_key": ["bank", "index"]}
+                    if config.unified
+                    else {
+                        "shared_range": [0, config.components * 3 // 4],
+                        "delta_range": [config.components * 3 // 4, config.components],
+                    }
+                ),
                 "range_convention": "half_open",
             }
             for site in ("pre", "mid")
@@ -108,7 +122,7 @@ def export(config, run, checkpoint, *, metadata_only=False):
             ]
             for key, layout in layouts.items()
         },
-        "calibration": states[0]["calibration"],
+        **({} if config.unified else {"calibration": states[0]["calibration"]}),
         "fixed_checkpoint_evaluations": [
             {k: v for k, v in row.items() if k != "checkpoint"} for row in measured
         ],

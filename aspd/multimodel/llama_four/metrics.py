@@ -208,8 +208,51 @@ def owner_metrics(pools, model):
             "mean_kl_native_to_replayed": fmean(row["kl_native_to_replayed"] for row in samples),
             "top_token_agreement": fmean(row["top_token_agreement"] for row in samples),
         }
-    if model != ORDER[0]:
-        rows = collected(pools, "delta/")
+    if model != ORDER[0] and (rows := collected(pools, "full_dictionary_delta/")):
+
+        def reduction(matrices):
+            resolved = {
+                key: value
+                for key, pool_rows in matrices.items()
+                if (value := summarize_delta(pool_rows))["relative_squared_error"] is not None
+            }
+            values = list(resolved.values())
+            # Keep raw energy/error for all matrices in the individual records.
+            error = sum(row["squared_error"] for row in values)
+            energy = sum(row["native_energy"] for row in values)
+            resolved_rows = [row for key in resolved for row in matrices[key]]
+            return {
+                "full_dictionary_delta_nse": error / energy if energy > 0 else None,
+                "macro_full_dictionary_delta_nse": (
+                    fmean(value["relative_squared_error"] for value in values) if values else None
+                ),
+                "native_energy": energy,
+                "resolved_matrices": len(values),
+                "unresolved_matrices": len(matrices) - len(values),
+                "cosine_similarity": summarize_delta(resolved_rows)["cosine_similarity"]
+                if resolved_rows
+                else None,
+            }
+
+        summary["full_dictionary_delta"] = reduction(rows)
+        summary["full_dictionary_delta_by_matrix"] = {}
+        for key, values in rows.items():
+            terms = summarize_delta(values)
+            terms["full_dictionary_delta_nse"] = terms.pop("relative_squared_error")
+            terms.pop("reconstructed_difference_to_owner_energy")
+            summary["full_dictionary_delta_by_matrix"][key] = terms
+        for field, group in (
+            ("layer", lambda key: key.rsplit(".", 1)[0]),
+            ("projection", lambda key: key.rsplit(".", 1)[-1]),
+            ("bank", lambda key: "pre" if key.rsplit(".", 1)[-1] in {"q", "k", "v"} else "mid"),
+        ):
+            grouped = defaultdict(dict)
+            for key, values in rows.items():
+                grouped[group(key)][key] = values
+            summary[f"full_dictionary_delta_by_{field}"] = {
+                key: reduction(matrices) for key, matrices in grouped.items()
+            }
+    elif model != ORDER[0] and (rows := collected(pools, "delta/")):
         summary["delta_reconstruction"] = summarize_delta(
             [row for values in rows.values() for row in values]
         )

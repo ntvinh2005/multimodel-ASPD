@@ -27,7 +27,7 @@ from aspd.multimodel.v3.delta_aspd import DELTA_EPSILON
 from aspd.multimodel.v3.llama_four import joint_latent
 from aspd.multimodel.v3.sparse_support import prepare_sparse_support
 
-CONFIG = "configs/llama_four_aspd/tiny_cpu.json"
+CONFIG = "configs/llama_four_aspd/legacy_partitioned/tiny_cpu.json"
 
 
 def dense_physical(component, x, gate):
@@ -192,7 +192,7 @@ def dense_baseline(captures, buses, settings):
     return result
 
 
-def sparse_baseline(captures, owners, reference_weights, settings, cal):
+def sparse_baseline(captures, owners, reference_weights, settings, cal, delta_records):
     act = internal = delta = 0
     for site in SITES:
         with torch.no_grad():
@@ -209,11 +209,16 @@ def sparse_baseline(captures, owners, reference_weights, settings, cal):
             )
         )
         p = settings.components * 3 // 4
-        support = oracle_select(
-            score, range(p), range(p, settings.components), settings.shared_k, settings.delta_k
+        support = (
+            oracle_select(score, range(settings.components), (), settings.top_k, 0)
+            if settings.unified
+            else oracle_select(
+                score, range(p), range(p, settings.components), settings.shared_k, settings.delta_k
+            )
         )
         d = support.clone()
-        d[..., :p] = 0
+        if not settings.unified:
+            d[..., :p] = 0
         for owner, capture in zip(owners, captures, strict=True):
             for decoder, truth in zip(
                 owner.decoders[site], getattr(capture, f"residual_{site}"), strict=True
@@ -235,6 +240,18 @@ def sparse_baseline(captures, owners, reference_weights, settings, cal):
                 predictions.append(dense_physical(factor, common, d))
             for i in range(1, 4):
                 key = ORDER[i]
+                if settings.unified:
+                    native = F.linear(
+                        common, reference_weights[i][suffix] - reference_weights[0][suffix]
+                    )
+                    diff = predictions[i] - predictions[0]
+                    delta_records[(key, suffix)] = {
+                        "error": float((diff - native).square().sum().detach()),
+                        "native_energy": float(native.square().sum()),
+                        "prediction_energy": float(diff.square().sum().detach()),
+                        "dot": float((diff * native).sum().detach()),
+                    }
+                    continue
                 weight = cal["weights"][key][suffix]
                 if weight:
                     native = F.linear(
@@ -245,12 +262,14 @@ def sparse_baseline(captures, owners, reference_weights, settings, cal):
     return act, internal, delta
 
 
-def fixture_owner(tmp, rank):
-    settings = Settings.read(CONFIG)
+def fixture_owner(tmp, rank, config):
+    settings = Settings.read(config)
     _, layouts = source_layouts(settings)
     device = torch.device("cpu")
     layout = layouts[ORDER[rank]]
-    native, reference = load_native(settings, layout, {}, device)
+    native, reference = load_native(
+        settings, layout, {}, device, keep_reference=not settings.unified
+    )
     owner = Owner(settings, layout, native, reference, device, enable_sparse=False)
     return settings, owner, Corpus(tmp / "docs.sqlite", settings, verify=False)
 
@@ -262,7 +281,7 @@ def compare(actual, expected, errors):
     errors[1] = max(errors[1], float((error / expected.detach().abs().clamp_min(1e-5)).max()))
 
 
-def _test_process(rank, directory):
+def _test_process(rank, directory, config):
     from pathlib import Path
 
     tmp = Path(directory)
@@ -271,13 +290,13 @@ def _test_process(rank, directory):
 
     dist.init_process_group(backend(), init_method=(tmp / "rdzv").as_uri(), rank=rank, world_size=4)
     try:
-        _verify_full_run(tmp, rank)
+        _verify_full_run(tmp, rank, config)
     finally:
         dist.destroy_process_group()
 
 
-def _verify_full_run(tmp, rank):
-    settings, owner, corpus = fixture_owner(tmp, rank)
+def _verify_full_run(tmp, rank, config):
+    settings, owner, corpus = fixture_owner(tmp, rank, config)
     errors = [0.0, 0.0]
     reader = corpus.reader("train")
     calibration = corpus.reader("calibration")
@@ -331,7 +350,7 @@ def _verify_full_run(tmp, rank):
         parameter.grad is None and not parameter.requires_grad
         for parameter in owner.bus.parameters()
     )
-    cal = owner.calibrate((owner.capture(train_pool),), (capture,))
+    cal = None if settings.unified else owner.calibrate((owner.capture(train_pool),), (capture,))
     checkpoint = Recovery(tmp, identity, stage="B")
     b_path, _ = checkpoint.save(
         owner,
@@ -380,22 +399,63 @@ def _verify_full_run(tmp, rank):
     model_rows, ordered = reader.pool(settings.pool)
     next_capture = owner.capture(model_rows)
     captures = gather_objects(next_capture)
-    activation, internal, delta = sparse_baseline(captures, ref_owners, reference, settings, cal)
-    (activation + internal + cal["coefficient"] * delta).backward()
+    delta_records = {}
+    activation, internal, delta = sparse_baseline(
+        captures, ref_owners, reference, settings, cal, delta_records
+    )
+    objective = activation + internal
+    if not settings.unified:
+        objective += cal["coefficient"] * delta
+    objective.backward()
     # Unit-write tangent projection is part of the production optimizer semantics.
     ref_owners[rank].factors.project_write_decoder_gradients_()
-    observed = owner.sparse_pool(next_capture, cal, 1, gradient_probe=True)
-    probe = observed["factor_gradient_probe"]
-    assert probe["internal_gradient_norm"] > 0 and probe["delta_gradient_norm"] > 0
-    assert -1 <= probe["cosine"] <= 1
-    assert probe["weighted_delta_to_internal_ratio"] == pytest.approx(
-        cal["coefficient"] * probe["raw_delta_to_internal_ratio"]
-    )
-    for key, exp in (
-        ("activation_fvu", activation),
-        ("internal_fvu", internal),
-        ("delta_loss", delta),
-    ):
+    if settings.unified:
+        from unittest.mock import patch
+
+        assert not owner.reference and not hasattr(owner, "partitions")
+        moment_before = copy.deepcopy(b.state_dict())
+        with (
+            patch.object(Owner, "delta_term", side_effect=AssertionError("Delta graph")),
+            patch.object(Owner, "calibrate", side_effect=AssertionError("Delta calibration")),
+            patch.object(Owner, "common_input", side_effect=AssertionError("Common Delta input")),
+        ):
+            observed = owner.sparse_pool(next_capture, backward_scale=1)
+        assert "delta_loss" not in observed and not any(
+            key.startswith("full_dictionary_delta") for key in observed
+        )
+        # Validation must not change parameters, optimizer state or accumulated gradients.
+        from tests.test_llama_four_production_cpu import compare_trees
+
+        gradients = {
+            key: p.grad.detach().clone()
+            for key, p in owner.named_parameters()
+            if p.grad is not None
+        }
+        evaluation_state = copy.deepcopy(owner.state_dict())
+        with torch.no_grad():
+            evaluation = owner.sparse_pool(next_capture, evaluate_delta=True)
+        assert len([key for key in evaluation if key.startswith("full_dictionary_delta/")]) == (
+            56 if rank else 0
+        )
+        for (key, suffix), expected in delta_records.items():
+            if key == owner.layout.key:
+                actual = evaluation[f"full_dictionary_delta/{suffix}"]
+                for term in expected:
+                    compare(torch.tensor(actual[term]), torch.tensor(expected[term]), errors)
+        compare_trees(owner.state_dict(), evaluation_state)
+        compare_trees(b.state_dict(), moment_before)
+        for key, p in owner.named_parameters():
+            assert torch.equal(p.grad, gradients[key]) if key in gradients else p.grad is None
+    else:
+        observed = owner.sparse_pool(next_capture, cal, 1, gradient_probe=True)
+        probe = observed["factor_gradient_probe"]
+        assert probe["internal_gradient_norm"] > 0 and probe["delta_gradient_norm"] > 0
+        assert -1 <= probe["cosine"] <= 1
+        assert probe["weighted_delta_to_internal_ratio"] == pytest.approx(
+            cal["coefficient"] * probe["raw_delta_to_internal_ratio"]
+        )
+        compare(torch.tensor(observed["delta_loss"]), delta, errors)
+    for key, exp in (("activation_fvu", activation), ("internal_fvu", internal)):
         compare(torch.tensor(observed[key]), exp, errors)
     owner.finish_update(b, "B")
     scheduler.step()
@@ -448,6 +508,7 @@ def _verify_full_run(tmp, rank):
     assert all(
         replay[key] == observed[key]
         for key in ("activation_fvu", "internal_fvu", "auxk", "delta_loss", "total")
+        if key in observed
     )
     owner.finish_update(b, "B")
     scheduler.step()
@@ -477,13 +538,16 @@ def _verify_full_run(tmp, rank):
 @pytest.mark.skipif(
     os.getenv("ASPD_RUN_GLOO") != "1", reason="requires four local Gloo CPU processes"
 )
-def test_four_owner_stage_transition_checkpoint_and_independent_gradients(tmp_path):
-    settings = Settings.read(CONFIG)
+@pytest.mark.parametrize(
+    "config", (CONFIG, "configs/llama_four_aspd/tiny_cpu.json"), ids=("partitioned", "unified")
+)
+def test_four_owner_stage_transition_checkpoint_and_independent_gradients(tmp_path, config):
+    settings = Settings.read(config)
     write_example(tmp_path / "docs.jsonl")
     build_store(tmp_path / "docs.jsonl", tmp_path / "docs.sqlite", None, settings, None)
     mp.start_processes(
         _test_process,
-        args=(str(tmp_path),),
+        args=(str(tmp_path), config),
         nprocs=4,
         join=True,
         start_method="spawn" if os.name == "nt" else "fork",

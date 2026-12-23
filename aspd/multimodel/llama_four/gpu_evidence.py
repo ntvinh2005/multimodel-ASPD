@@ -31,7 +31,7 @@ def positive(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
-def validate_auxk(rows, capacity, aux_k):
+def validate_auxk(rows, capacity, aux_k, *, unified=False):
     if set(rows) != {"none", "small", "budget", "large"}:
         raise ValueError("Missing complete qualification-only AuxK cases")
     for name, row in rows.items():
@@ -51,10 +51,15 @@ def validate_auxk(rows, capacity, aux_k):
             raise ValueError("Wrong controlled AuxK population")
         if row.get("detached_residual") is not True or row.get("clean_parameter_grads") is not True:
             raise ValueError("AuxK qualification gradient isolation is unverified")
-        for part in ("shared", "delta"):
-            observed = row.get(f"{part}_positive")
+        keys = (
+            ("positive", "highest_index_positive")
+            if unified
+            else ("shared_positive", "delta_positive")
+        )
+        for key in keys:
+            observed = row.get(key)
             if type(observed) is not int or (observed != 0 if name == "none" else observed <= 0):
-                raise ValueError("Missing positive Shared/Delta AuxK activation")
+                raise ValueError("Missing required positive AuxK activation")
         for metric in ("loss", "score_grad_norm", "decoder_grad_norm"):
             value = row.get(metric)
             if value != 0 if name == "none" else not positive(value):
@@ -83,6 +88,10 @@ def validate_gpu(receipt, production, kind, *, code, source, models, weights, ma
         "sparse_updates": 4,
         "accepted_anchors": 6 * pool * pools,
     }
+    if production.unified:
+        expected["objective_variant"] = production.variant
+    elif "objective_variant" in receipt and receipt["objective_variant"] != production.variant:
+        raise ValueError("GPU architecture/objective variant differs from production")
     settings = receipt.get("run_settings", {})
     if (
         kind not in ("reduced", "full")
@@ -181,6 +190,11 @@ def validate_gpu(receipt, production, kind, *, code, source, models, weights, ma
             devices.add(row["device_uuid"])
             phases = row.get("phases", {})
             required = set(FULL_PHASES if kind == "full" else COMMON_PHASES)
+            if production.unified:
+                obsolete = {"internal_delta_gradient_probe", "delta_calibration"}
+                required -= obsolete
+                if obsolete & phases.keys():
+                    raise ValueError("Unexpected Delta training phases for unified qualification")
             if not run["resume_verified"]:
                 required.discard("stage_b_verify_and_load")
             if not required <= set(phases):
@@ -213,7 +227,12 @@ def validate_gpu(receipt, production, kind, *, code, source, models, weights, ma
             if overall["reserved_bytes"] > row["capacity_bytes"] * (1 - margin):
                 raise ValueError(f"Insufficient reviewed CUDA headroom for {name}")
             if kind == "full":
-                validate_auxk(row.get("auxk", {}), capacity=components, aux_k=production.aux_k)
+                validate_auxk(
+                    row.get("auxk", {}),
+                    capacity=components,
+                    aux_k=production.aux_k,
+                    unified=production.unified,
+                )
 
 
 def profile_evidence(root, report, config, *, require_snapshot=False):

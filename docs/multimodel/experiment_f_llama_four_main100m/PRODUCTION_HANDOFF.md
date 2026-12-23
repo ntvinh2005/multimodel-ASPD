@@ -7,7 +7,7 @@ The researcher authorized an exploratory four-owner parameter decomposition with
 - Confirmatory entry point uses `main100m.json`, the independent reviewer contract, the immutable adjudicated behavioral receipt and a confirmed common window. The exploratory screen cannot satisfy that contract.
 - Exploratory entry point uses `main100m_exploratory.json` and a distinct schema-3 contract. Keep `purpose=EXPLORATORY_PARAMETER_DECOMPOSITION`, `behavioral_qualification=PENDING` and the actual layer status. The user authorization binds the requested starting revision, resolved code, exact configuration and 101,056,512 exposures. It does not certify independent review. The runtime verifies actual merged weights against the native receipt, requires the same corpus and GPU evidence, and rejects exploratory/confirmatory contract reuse.
 - `PROVISIONAL_LAYER_WINDOW` is L12–L19 only when `localization_status=UNAVAILABLE` with the actual reason recorded. Any contrary completed result blocks provisional admission. `CAUSALLY_VALIDATED_LAYER_WINDOW` requires the existing common-window method, matching discovery/confirmation cohorts and recomputed raw measurement receipts. Reverify the reduced and full shapes on the actual window.
-- Both main modes require a finite positive Delta coefficient from the calibration split and verify its exact Stage A recovery-manifest hash on load. The scientific dimensions, tensor support, losses, optimizer and planned snapshots are identical.
+- Both unified main modes require the verified terminal Stage A checkpoint. They use the same scientific settings, and separate review evidence for their distinct execution protocols.
 
 ## Behavioral qualification correction
 
@@ -21,7 +21,7 @@ A single full Stage B recovery uses about 296.37 GB, before the previous recover
 
 The only qualified input-shaped artifact found is the bounded two-domain corpus sample. It has no finance, sports or instruction anchors and cannot satisfy the production mixture or capacity. The existing source table is a proposal with unfrozen finance, sports and instruction allowlists. The complete licensed source and exclusion manifests, an actual full-scale build, capacity verification and independent corpus review remain required. See [corpus audit](DATASET_AUDIT.md) and [storage](STORAGE_AUDIT.md).
 
-The dispatch order remains Stage A, explicit Delta calibration, then sparse updates through 1,221, 3,052, 6,104 and 12,208. Time-limited incomplete intervals return 75 and must be resumed before releasing dependent phases. Verify the expected checkpoint and committed validation from the predecessor. The 25M and 100M snapshots carry the exact tuple of model, layer, configuration and evaluated checkpoint identities. Inspect only the selected checkpoint when exporting to Workbench.
+The dispatch order remains Stage A, verified frozen bus, then sparse updates through 1,221, 3,052, 6,104 and 12,208. Time-limited incomplete intervals return 75 and must be resumed before releasing dependent phases. Verify the expected checkpoint and committed validation from the predecessor. The 25M and 100M snapshots carry the exact tuple of model, layer, configuration and evaluated checkpoint identities. Inspect only the selected checkpoint when exporting to Workbench.
 
 ## Read-only capacity receipt
 

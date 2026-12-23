@@ -22,12 +22,13 @@ def dry_plan(args):
     run, corpus = str(root / "main"), str(root / "corpus.sqlite")
     native = [*shared, "--corpus", corpus, "--output", run]
     reviewed = [*native, "--review-contract", str(root / "review.json")]
+    variant_directory = "experiment_f" if config.unified else "legacy_partitioned"
     behavior_shared = (
         shared
         if config.protocol != EXPLORATORY
         else [
             "--config",
-            "configs/llama_four_aspd/experiment_f/main100m.json",
+            f"configs/llama_four_aspd/{variant_directory}/main100m.json",
             "--model-root",
             args.models,
         ]
@@ -51,6 +52,15 @@ def dry_plan(args):
             base += [f"--partition={partition}", f"--gres={gres}:{gpus}"]
         else:
             base += [f"--partition={args.cpu_partition}"]
+        if not config.unified and phase in ("reduced", "full-capacity"):
+            variable, name = (
+                ("ASPD_REDUCED_CONFIG", "reduced_gpu_smoke")
+                if phase == "reduced"
+                else ("ASPD_FULL_CONFIG", "full_capacity_qualification")
+            )
+            base += [
+                f"--export=ALL,{variable}=configs/llama_four_aspd/legacy_partitioned/{name}.json"
+            ]
         pipeline.append(
             {
                 "name": name,
@@ -186,17 +196,18 @@ def dry_plan(args):
         ["dense recovery and held-out metrics"],
         ["all qualification gates and explicit training authorization"],
     )
-    job(
-        "calibrate",
-        "calibrate",
-        4,
-        4,
-        256,
-        [*reviewed, *storage],
-        ["completed dense checkpoint", "calibration split"],
-        ["bound Delta calibration"],
-        ["dense validation and immutable checkpoint review"],
-    )
+    if not config.unified:
+        job(
+            "calibrate",
+            "calibrate",
+            4,
+            4,
+            256,
+            [*reviewed, *storage],
+            ["completed dense checkpoint", "calibration split"],
+            ["bound Delta calibration"],
+            ["dense validation and immutable checkpoint review"],
+        )
     for step in config.milestones:
         job(
             f"sparse_{step}",
@@ -211,7 +222,8 @@ def dry_plan(args):
                 str(step),
                 *(["--snapshot"] if step in config.retained_snapshots else []),
             ],
-            ["verified predecessor", corpus],
+            ["verified predecessor", corpus]
+            + ([] if config.unified else ["bound Delta calibration"]),
             ["verified recovery", "fixed held-out metrics"],
             ["previous interval reached intended step"],
         )
@@ -252,6 +264,7 @@ def dry_plan(args):
     return {
         "commands_only": True,
         "execution_protocol": config.protocol,
+        "objective_variant": config.variant,
         "manual_review_required": True,
         "cpu_followups": {
             "capacity": shlex.join(

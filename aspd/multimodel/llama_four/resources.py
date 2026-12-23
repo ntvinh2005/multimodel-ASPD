@@ -23,7 +23,11 @@ def resource_estimate(config):
     norms = 4 * 32 * hidden + 2
     ages = 16 * c
     native = 2 * NATIVE_COUNT
-    reference_slice = 0 if config.synthetic else 16 * sum(o * i for o, i in PROJECTIONS.values())
+    reference_slice = (
+        0
+        if config.synthetic or config.unified
+        else 16 * sum(o * i for o, i in PROJECTIONS.values())
+    )
     pool_capture = 2 * config.pool * (16 * hidden + 8 * per_layer)
     # Frozen source forward peak depends on pool length distribution and attention backend.
     # Bound the retained rows and explicitly provision temporary arithmetic separately.

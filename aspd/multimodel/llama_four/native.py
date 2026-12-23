@@ -196,7 +196,8 @@ def load_native(settings, layout, paths, device, *, before_merge=None, keep_refe
             with torch.no_grad():
                 for target in layout.targets():
                     weight, _, _ = logical_weight_bias(native, target)
-                    ref[target.key.split(".", 1)[1]] = weight.detach().clone()
+                    if keep_reference:
+                        ref[target.key.split(".", 1)[1]] = weight.detach().clone()
                     weight.add_(torch.sin(weight * (17 + rank)) * (0.005 * rank))
         native.eval().requires_grad_(False)
     else:

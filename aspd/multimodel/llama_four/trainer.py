@@ -3,13 +3,12 @@
 import hashlib
 from collections import Counter
 from contextlib import nullcontext
-from dataclasses import asdict
 from math import sqrt
 from warnings import warn
 
 import torch
 import torch.distributed as dist
-from torch import nn
+from torch import Tensor, nn
 
 from aspd.multimodel.v3.activation_targets import prepare_activation_target
 from aspd.multimodel.v3.delta_aspd import (
@@ -59,6 +58,22 @@ def select(scores, groups, budgets):
         positions = torch.cat((greater, tie))
         selected[0, positions // group.numel(), group[positions % group.numel()]] = True
     return selected & (scores > 0)
+
+
+@torch.no_grad()
+def unified_batch_topk(scores: Tensor, valid: Tensor, k: int) -> Tensor:
+    """Select across all valid anchor-feature locations; ties follow flattened order."""
+    selected = torch.zeros_like(scores, dtype=torch.bool)
+    flat = scores[valid].flatten()
+    slots = min(flat.numel(), k * (flat.numel() // scores.shape[-1]))
+    if not slots:
+        return selected
+    cutoff = torch.topk(flat, slots, sorted=False).values.min()
+    above = flat > cutoff
+    ties = (flat == cutoff).nonzero().flatten()[: slots - int(above.sum())]
+    above[ties] = True
+    selected[valid] = (above & (flat > 0)).reshape(-1, scores.shape[-1])
+    return selected
 
 
 def bank_name(target):
@@ -124,6 +139,16 @@ def joint_inverse(joint):
 @torch.no_grad()
 def firing_health(selected, dead, shared_capacity, budgets):
     counts = selected.sum(dim=(0, 1), dtype=torch.int32)
+    anchors = selected.shape[0] * selected.shape[1]
+    if shared_capacity is None:
+        return firing_record(
+            counts.tolist(),
+            anchors=anchors,
+            shared_capacity=None,
+            slots=[anchors * budgets[0]],
+            dead=[int(dead.sum())],
+            support_histogram={"all": dict(Counter(selected.sum(dim=-1).flatten().tolist()))},
+        )
     stats = torch.cat(
         (
             counts,
@@ -183,7 +208,7 @@ def reconstruction_sums(prediction, truth):
 
 
 @torch.no_grad()
-def physical_action_norms(factors, inputs, support, *, max_instances=128):
+def physical_action_norms(factors, inputs, support, *, codes=None, max_instances=128):
     n = min(max_instances, support.n_active)
     if not n:
         return {"active_instances": 0, "sampled_instances": 0, "quantiles": None}
@@ -192,7 +217,29 @@ def physical_action_norms(factors, inputs, support, *, max_instances=128):
     x = inputs.flatten(0, -2)[position].float()
     reads = (factors.V[feature] * x).sum(dim=-1)
     norms = reads.abs() * factors.U[feature].norm(dim=-1)
+    samples = {}
+    if codes is not None:
+        limit = min(16, n)
+        amplitudes = codes.flatten(0, -2)[position[:limit], feature[:limit]]
+        samples["samples"] = [
+            {
+                "anchor": a,
+                "component": i,
+                "activation_amplitude": activation,
+                "signed_read": read,
+                "contribution_norm": norm,
+            }
+            for a, i, activation, read, norm in zip(
+                position[:limit].tolist(),
+                feature[:limit].tolist(),
+                amplitudes.tolist(),
+                reads[:limit].tolist(),
+                norms[:limit].tolist(),
+                strict=True,
+            )
+        ]
     return {
+        **samples,
         "active_instances": support.n_active,
         "sampled_instances": n,
         "quantiles": torch.quantile(
@@ -217,7 +264,7 @@ class Owner(nn.Module):
             target.key.split(".", 1)[1]: logical_weight_bias(native, target)[0]
             for target in self.targets
         }
-        self.design = asdict(settings)
+        self.design = settings.resolved()
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(settings.seed + self.rank)
             self.bus = nn.ModuleDict(
@@ -272,11 +319,11 @@ class Owner(nn.Module):
             self.register_buffer(
                 f"{site}_age", torch.zeros(settings.components, dtype=torch.long, device=device)
             )
-        # Fresh initialization has no previously learned frequency strata. Freeze a fixed index allocation.
-        indices = tuple(range(settings.components * 3 // 4, settings.components))
-        self.partitions = {
-            site: Partition.from_indices(indices, settings.components, device) for site in SITES
-        }
+        if not settings.unified:
+            indices = tuple(range(settings.components * 3 // 4, settings.components))
+            self.partitions = {
+                site: Partition.from_indices(indices, settings.components, device) for site in SITES
+            }
 
     def trunks(self):
         for bus in self.bus.values():
@@ -424,11 +471,16 @@ class Owner(nn.Module):
                 diagnostics[f"logit_spectrum/{site}"] = sampled_spectrum(logits)
                 raw = self.readout[site].readout.latest_projection_logits
                 diagnostics[f"raw_logit_spectrum/{site}"] = sampled_spectrum(raw)
-            part = self.partitions[site]
             with torch.no_grad():
-                selected = select(
-                    scores[site], (part.shared, part.delta), (self.spec.shared_k, self.spec.delta_k)
-                )
+                if self.spec.unified:
+                    selected = unified_batch_topk(scores[site], valid, self.spec.top_k)
+                else:
+                    part = self.partitions[site]
+                    selected = select(
+                        scores[site],
+                        (part.shared, part.delta),
+                        (self.spec.shared_k, self.spec.delta_k),
+                    )
                 canonical = selected.to(torch.uint8)
                 dist.broadcast(canonical, src=0)
                 disagreement = (canonical.bool() != selected).any().to(torch.int32)
@@ -461,7 +513,10 @@ class Owner(nn.Module):
                 metrics[f"internal_energy/{target.key}"] = {
                     **reconstruction_sums(prediction, truth),
                     "component_norms": physical_action_norms(
-                        self.factors.components[target.key.replace(".", "__dot__")], inputs, support
+                        self.factors.components[target.key.replace(".", "__dot__")],
+                        inputs,
+                        support,
+                        codes=code if self.spec.unified else None,
                     ),
                 }
         return masked_fvu(prediction, truth, valid)
@@ -470,6 +525,52 @@ class Owner(nn.Module):
         x = capture.matrix_inputs[target.key].detach().float().contiguous().clone()
         dist.broadcast(x, src=0)
         return x
+
+    @torch.no_grad()
+    def full_dictionary_delta(self, target, capture, code, valid, support):
+        """Matched-input difference, using all selected components and native BF16 weights."""
+        suffix = target.key.split(".", 1)[1]
+        x = self.common_input(target, capture)
+        prediction = self.factors.reconstruct(
+            target.key,
+            x,
+            code,
+            valid,
+            code_semantics="binary_support",
+            support=support,
+            compute_dtype=torch.float32,
+        )
+        ref_prediction = prediction.clone() if not self.rank else torch.empty_like(prediction)
+        dist.broadcast(ref_prediction, src=0)
+        weight = self.native_weights[suffix]
+        sums = torch.zeros(4, dtype=torch.float64, device=self.device)
+        # Bound temporary FP32 weight/action memory and avoid resident copies of reference weights.
+        for start in range(0, weight.shape[0], 512):
+            stop = min(start + 512, weight.shape[0])
+            rows = weight[start:stop]
+            reference = rows.contiguous() if not self.rank else torch.empty_like(rows).contiguous()
+            dist.broadcast(reference, src=0)
+            if self.rank:
+                observed = frozen_parameter_action(x, reference, rows)[valid]
+                reconstructed = (prediction[..., start:stop] - ref_prediction[..., start:stop])[
+                    valid
+                ]
+                sums += torch.stack(
+                    (
+                        (reconstructed - observed).square().sum(dtype=torch.float64),
+                        observed.square().sum(dtype=torch.float64),
+                        reconstructed.square().sum(dtype=torch.float64),
+                        (observed * reconstructed).sum(dtype=torch.float64),
+                    )
+                )
+        if self.rank:
+            return dict(
+                zip(
+                    ("error", "native_energy", "prediction_energy", "dot"),
+                    sums.tolist(),
+                    strict=True,
+                )
+            )
 
     def delta_term(
         self, target, capture, code, valid, support, calibration, metrics=None, *, spectrum=False
@@ -530,6 +631,8 @@ class Owner(nn.Module):
         return {"energies": result, "weights": energy_weights(result, self.banks)}
 
     def calibrate(self, energy_captures, gradient_captures):
+        if self.spec.unified:
+            raise ValueError("Unified Stage B does not calibrate a parameter Delta objective")
         cal = self.delta_energies(energy_captures)
         statistics = torch.zeros(3, dtype=torch.float64, device=self.device)
         # RMS norm across fixed pools, including the summed reference derivative in each pool.
@@ -598,14 +701,28 @@ class Owner(nn.Module):
             site: prepare_sparse_support(selected[site].to(scores[site].dtype), valid, binary=True)
             for site in SITES
         }
+        if self.spec.unified:
+            return support, None
         delta = {
             site: restrict_support(support[site], self.partitions[site].is_delta) for site in SITES
         }
         return support, delta
 
     def sparse_pool(
-        self, capture, cal, backward_scale=None, *, details=True, gradient_probe=False, measure=None
+        self,
+        capture,
+        cal=None,
+        backward_scale=None,
+        *,
+        details=True,
+        gradient_probe=False,
+        evaluate_delta=False,
+        measure=None,
     ):
+        if self.spec.unified and (cal is not None or gradient_probe):
+            raise ValueError("Unified Stage B does not accept Delta calibration or gradient probes")
+        if evaluate_delta and (not self.spec.unified or backward_scale is not None):
+            raise ValueError("Full-dictionary Delta is a unified held-out diagnostic")
         measure = measure or (lambda _: nullcontext())
         metrics = {}
         scores, selected, valid = self.codes(
@@ -614,7 +731,7 @@ class Owner(nn.Module):
             diagnostics=metrics if backward_scale is None and details else None,
         )
         support, restricted = self.supports(scores, selected, valid)
-        if gradient_probe and backward_scale is None:
+        if evaluate_delta or (gradient_probe and backward_scale is None):
             # Reuse the frozen Stage A evaluator on the identical held-out pool.
             with torch.no_grad():
                 metrics.update(self.dense_pool(capture))
@@ -636,6 +753,9 @@ class Owner(nn.Module):
                 )
 
                 def observe(indices, amplitudes, *, site=site):
+                    if self.spec.unified:
+                        metrics[f"auxk/{site}"] = {"positive": int((amplitudes > 0).sum())}
+                        return
                     partition = self.partitions[site].is_delta
                     metrics[f"auxk/{site}"] = {
                         "shared_positive": int(((amplitudes > 0) & ~partition[indices]).sum()),
@@ -677,8 +797,10 @@ class Owner(nn.Module):
                 metrics[f"firing/{site}"] = firing_health(
                     selected[site],
                     dead,
-                    self.partitions[site].shared.numel(),
-                    (self.spec.shared_k, self.spec.delta_k),
+                    None if self.spec.unified else self.partitions[site].shared.numel(),
+                    (self.spec.top_k,)
+                    if self.spec.unified
+                    else (self.spec.shared_k, self.spec.delta_k),
                 )
         for target in self.targets:
             site = bank_name(target)
@@ -694,37 +816,44 @@ class Owner(nn.Module):
                     metrics=metrics if details and backward_scale is None else None,
                 )
                 scale = 0.5 / (len(ORDER) * self.bank_counts[site])
-                delta = self.delta_term(
-                    target,
-                    capture,
-                    code,
-                    valid,
-                    restricted[site],
-                    cal,
-                    metrics if details else None,
-                    spectrum=details and backward_scale is None,
-                )
-                if statistics is not None:
-                    factors = self.factors.components[target.key.replace(".", "__dot__")]
-                    matrix_probe = torch.zeros_like(statistics)
-                    accumulate_gradient_terms(
-                        matrix_probe,
-                        value * scale,
-                        delta,
-                        tuple(factors.parameters()),
-                        retain_graph=backward_scale is not None,
+                objective = value * scale
+                if not self.spec.unified:
+                    delta = self.delta_term(
+                        target,
+                        capture,
+                        code,
+                        valid,
+                        restricted[site],
+                        cal,
+                        metrics if details else None,
+                        spectrum=details and backward_scale is None,
                     )
-                    statistics += matrix_probe
-                    metrics[f"factor_gradient/{target.key}"] = gradient_diagnostic(
-                        matrix_probe, cal["coefficient"]
-                    )
+                    if statistics is not None:
+                        factors = self.factors.components[target.key.replace(".", "__dot__")]
+                        matrix_probe = torch.zeros_like(statistics)
+                        accumulate_gradient_terms(
+                            matrix_probe,
+                            value * scale,
+                            delta,
+                            tuple(factors.parameters()),
+                            retain_graph=backward_scale is not None,
+                        )
+                        statistics += matrix_probe
+                        metrics[f"factor_gradient/{target.key}"] = gradient_diagnostic(
+                            matrix_probe, cal["coefficient"]
+                        )
+                    objective = objective + cal["coefficient"] * delta
+                    delta_total += float(delta.detach())
+            if evaluate_delta:
+                result = self.full_dictionary_delta(target, capture, code, valid, support[site])
+                if result is not None:
+                    suffix = target.key.split(".", 1)[1]
+                    metrics[f"full_dictionary_delta/{suffix}"] = result
             if backward_scale is not None:
-                objective = value * scale + cal["coefficient"] * delta
                 if objective.requires_grad:
                     with measure("physical_factor_backward"):
                         (objective * backward_scale).backward()
             internal_total += float(value.detach()) * scale
-            delta_total += float(delta.detach())
             if details:
                 metrics[f"internal/{target.key}"] = float(value.detach())
         if statistics is not None:
@@ -741,14 +870,11 @@ class Owner(nn.Module):
         numerics = torch.tensor((a, i, aux, delta_total), device=self.device)
         if not bool(torch.isfinite(numerics).all()):
             raise FloatingPointError("Nonfinite sparse objective")
-        return {
-            **metrics,
-            "activation_fvu": a,
-            "internal_fvu": i,
-            "auxk": aux,
-            "delta_loss": delta_total,
-            "total": a + i + self.spec.aux_coefficient * aux + cal["coefficient"] * delta_total,
-        }
+        total = a + i + self.spec.aux_coefficient * aux
+        if not self.spec.unified:
+            metrics["delta_loss"] = delta_total
+            total += cal["coefficient"] * delta_total
+        return {**metrics, "activation_fvu": a, "internal_fvu": i, "auxk": aux, "total": total}
 
     def finish_update(self, optimizer, stage, *, measure=None):
         measure = measure or (lambda _: nullcontext())

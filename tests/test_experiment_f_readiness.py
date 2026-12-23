@@ -75,7 +75,7 @@ def trajectory(config):
     ],
 )
 def test_preflight_rejects_identical_incomplete_trajectories(defect):
-    config = Settings.read("configs/llama_four_aspd/reduced_gpu_smoke.json")
+    config = Settings.read("configs/llama_four_aspd/legacy_partitioned/reduced_gpu_smoke.json")
     data = trajectory(config)
     assert validate_trajectory(data, config) == {
         "dense_updates": 2,

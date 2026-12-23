@@ -2,9 +2,9 @@
 
 This branch packages the four-owner Llama experiment independently of the later
 two-owner run. It starts from Experiment F commit
-`3ed702886bbee3d959d093c79ea0b6bb8c0aaf86`. The four native models, loss functions,
-trainable parameter groups, sparsity, exposure schedule and retention policy
-use the existing configuration. The handoff includes executable code and
+`3ed702886bbee3d959d093c79ea0b6bb8c0aaf86`. The handoff defaults to a unified dictionary and one pool-wide BatchTopK.
+Stage B optimizes activation and internal reconstruction with AuxK. Stage A
+activation difference preservation remains in the dense objective. The handoff includes executable code and
 synthetic CPU verification. Real-model qualification and research approval
 must precede production on the mentor's infrastructure.
 [Handoff audit](MENTOR_AUDIT.md)
@@ -47,7 +47,7 @@ snapshot and fixed validation metrics. [CPU regression command](MENTOR_AUDIT.md)
 |---|---|
 | Owners | Llama-3.1-8B-Instruct reference, Bad Medical, Risky Finance and Extreme Sports |
 | Native registry | Eight contiguous layers, seven matrices per layer, 224 physical matrices. L12–L19 is provisional. |
-| UAB and sparse model | PRE and MID buses of width 3,072. Shared/Delta 6,144/2,048 and Dual-K 24/8. |
+| UAB and sparse model | PRE and MID buses of width 3,072. Unified C=8,192 and pool-wide K=32 per bank. |
 | Accepted train anchors | 128 dense updates and 12,208 sparse updates at 8,192 anchors per update. 101,056,512 total, counted once across owners. |
 | Production topology | One Linux node with four distinct B200 GPUs and one NCCL rank per GPU |
 | Disk provision | About 266 GB for reduced qualification, 620 GB for full qualification and 721 GB for main's peak additional space, each including reserve and excluding other phases, models and corpus |
@@ -65,7 +65,7 @@ the organisms. [Behavior and localization requirements](BEHAVIORAL_QUALIFICATION
 2. For the confirmatory protocol, approve and complete the [blinded behavioral runbook](BEHAVIORAL_RUNBOOK.md) and [independent common-window confirmation](LOCALIZATION_PROTOCOL.md). An explicitly authorized exploratory run has its own config and contract and records behavioral qualification as pending. Provisional L12–L19 is eligible in that protocol only when localization evidence is unavailable.
 3. Prepare the [licensed five-domain corpus](DATASET_AUDIT.md) and approve the full-parent exclusion and leakage review. Run `corpus_audit qualify`; the same corpus manifest is bound into training and recovery.
 4. Execute reduced and full-capacity [GPU qualification](GPU_QUALIFICATION.md) in order on the selected window. Seal the receipts before considering archival of temporary qualification payloads. Check the measured 15% memory margin, resumed trajectory and AuxK receipt.
-5. Issue and validate the execution review. Use the same config, corpus, run path and storage policy for Stage A, a separate Delta calibration, and bounded Stage B at sparse updates 1,221, 3,052, 6,104 and 12,208. Re-submit an interrupted interval at its original ceiling before advancing.
+5. Issue and validate the execution review. Use the same config, corpus, run path and storage policy for Stage A and bounded Stage B at sparse updates 1,221, 3,052, 6,104 and 12,208. Re-submit an interrupted interval at its original ceiling before advancing.
 6. Use the explicit milestone snapshot for [held-out evaluation and export](../../llama_four_aspd/TRAINING.md). Retain analysis snapshots at 25M and 100M and a verified rolling recovery.
 
 ## CPU review verification and Slurm commands
@@ -103,3 +103,18 @@ Load the pinned environment on the allocated node and run one verified phase
 at a time. For a non-Slurm allocation, supply the actual
 `ASPD_JOB_DEADLINE_EPOCH` and profile checkpoint write and readback time
 before using the full training schedule.
+
+## Historical baseline
+
+The unified variant finds possible shared, subset-shared and model-specific
+computations through measurements on the fitted operators. Component ranges
+carry no category assignment. The [partitioned baseline](../../../configs/llama_four_aspd/legacy_partitioned)
+retains Dual-K, separate parameter Delta calibration and its Delta-only
+training objective. Give it a distinct run directory and its own new
+qualification and review evidence. Recover already committed historical
+runs with their original source and config. The unified variant rejects
+legacy artifacts and qualification receipts.
+
+The mentor handoff publishes source and CPU evidence. Layer localization,
+behavioral qualification, native GPU measurements, production corpus
+capacity and live storage admission are pending.

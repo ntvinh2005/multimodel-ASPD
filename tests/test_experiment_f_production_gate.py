@@ -39,7 +39,7 @@ from tests.test_experiment_f_remediation import (
     fixture_annotations,
 )
 
-CFG = Path("configs/llama_four_aspd/experiment_f/main100m_exploratory.json")
+CFG = Path("configs/llama_four_aspd/legacy_partitioned/main100m_exploratory.json")
 
 
 def test_grouping_counterexample_requires_three_behavioral_families():
@@ -247,7 +247,7 @@ def test_walltime_inherits_slurm_deadline_and_cli_can_override(monkeypatch):
 
 
 def test_review_can_reuse_native_behavior_when_only_window_changed(tmp_path):
-    original = Path("configs/llama_four_aspd/experiment_f/main100m.json")
+    original = Path("configs/llama_four_aspd/legacy_partitioned/main100m.json")
     generation, selected = tmp_path / "preregistered.json", tmp_path / "selected.json"
     generation.write_bytes(original.read_bytes())
     selected.write_text(json.dumps(json.loads(original.read_text()) | {"layer_start": 13}))

@@ -20,7 +20,7 @@ source .venv/bin/activate
 python -m aspd.multimodel.llama_four estimate --config configs/llama_four_aspd/experiment_f/main100m.json
 ```
 
-Use the [mentor model setup](../../llama_four_aspd/MODEL_SETUP.md) for explicit snapshot access. Use the [planned executions](PRELAUNCH_CHECKLIST.md) after separate approvals. The starting mentor release is `3cb7c6a40802281a0e8af93989a807de2b5f07d1`. The Experiment F branch is `experiment-f/llama-four-em-aspd-main100m`.
+Use the [mentor model setup](../../llama_four_aspd/MODEL_SETUP.md) for explicit snapshot access. Use the [planned executions](PRELAUNCH_CHECKLIST.md) after separate approvals. The starting mentor release is `3cb7c6a40802281a0e8af93989a807de2b5f07d1`. This mentor branch defaults to one unified dictionary per bank and leaves parameter Delta as a held-out fidelity metric.
 
 ## Behavioral confirmation review
 

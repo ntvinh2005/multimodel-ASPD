@@ -16,7 +16,7 @@ flowchart LR
   E --> Z["Four 3072-wide latents"]
   Z --> D["Stage A shared decoder and recipient adapters"]
   Z --> J["Stage B mean and three contrasts"]
-  J --> G["Z-score, ReLU, partitioned BatchTopK"]
+  J --> G["Z-score, ReLU, single pooled BatchTopK per bank"]
   G --> AD["Continuous activation decoding"]
   G --> PD["Detached binary physical reconstruction"]
 ```

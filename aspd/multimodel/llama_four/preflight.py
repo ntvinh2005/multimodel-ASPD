@@ -125,8 +125,18 @@ def validate_trajectory(report, config):
                 for values in support.values()
             ):
                 raise ValueError("Missing measured PRE/MID support fingerprints")
+            unified = getattr(config, "unified", False)
+            if unified and split == "training":
+                if (
+                    "delta_loss" in row["global_mean_over_pools"]
+                    or any("full_dictionary_delta_by_matrix" in owner for owner in owners.values())
+                    or row["factor_gradient_probes"]
+                ):
+                    raise ValueError("Unexpected Delta computation in unified training receipt")
+                continue
             for name in ORDER[1:]:
-                matrices = owners[name].get("delta_by_matrix", {})
+                field = "full_dictionary_delta_by_matrix" if unified else "delta_by_matrix"
+                matrices = owners[name].get(field, {})
                 if set(matrices) != expected_matrices or any(
                     not all(
                         math.isfinite(metrics[key])
@@ -221,7 +231,8 @@ def qualification_receipt(config, config_path, run_paths, native_record, native_
         manifest = json.loads((root / "run.json").read_text())
         identity = manifest["identity"]
         if (
-            manifest["settings"] != json.loads(json.dumps(config.resolved()))
+            (config.unified and manifest.get("objective_variant") != config.variant)
+            or manifest["settings"] != json.loads(json.dumps(config.resolved()))
             or manifest["execution_sha256"] != code
             or manifest["model_manifest_sha256"] != source
             or manifest["models"] != models
@@ -268,6 +279,8 @@ def qualification_receipt(config, config_path, run_paths, native_record, native_
         "trajectory_sha256": parity,
         "measured_median_anchors_per_second": min(run["throughput"] for run in runs),
     }
+    if config.unified:
+        receipt["objective_variant"] = config.variant
     from dataclasses import replace
 
     # A small epsilon leaves the producer's checks about schema and observations;

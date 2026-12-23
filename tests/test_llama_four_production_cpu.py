@@ -15,7 +15,8 @@ from aspd.multimodel.llama_four.metrics import aggregate
 from aspd.multimodel.llama_four.run import run
 from aspd.multimodel.llama_four.settings import Settings
 
-TINY = "configs/llama_four_aspd/tiny_cpu.json"
+TINY = "configs/llama_four_aspd/legacy_partitioned/tiny_cpu.json"
+UNIFIED_TINY = "configs/llama_four_aspd/tiny_cpu.json"
 PRODUCTION = "configs/llama_four_aspd/production_100m.json"
 
 
@@ -39,7 +40,7 @@ def compare_trees(actual, expected):
         assert actual == expected
 
 
-def worker(rank, path):
+def worker(rank, path, unified):
     root = Path(path)
     original = dist.init_process_group
     calls = 0
@@ -112,7 +113,8 @@ def worker(rank, path):
     config = root / "2-4.json"
     resumed = root / "resumed"
     launch("train", config, resumed, "--stage-a-only")
-    launch("calibrate", config, resumed)
+    if not unified:
+        launch("calibrate", config, resumed)
     launch("train", config, resumed, "--max-updates", "0")
     if rank == 0:
         _, zero = parse_receipt(resumed, "b")
@@ -153,13 +155,29 @@ def worker(rank, path):
                 entry["total_exposures"] == (step + 2) * 12
                 and entry["snapshot"]["snapshot_of"] == entry["recovery"]["manifest_sha256"]
             )
-    ident = json.loads((resumed / "run.json").read_text())["identity"]
-    predecessor, _ = parse_receipt(resumed, "a")
-    verified_cal = verify_calibration(resumed, ident, predecessor, Settings.read(config))
-    with pytest.raises(ValueError, match="Stale Delta calibration"):
-        verify_calibration(
-            resumed, ident, predecessor, Settings.read(config), {"changed": verified_cal}
-        )
+    if unified:
+        assert not (resumed / "calibration.json").exists()
+        with pytest.raises(ValueError, match="historical partitioned baseline"):
+            launch("calibrate", config, resumed)
+        incompatible = root / "incompatible.json"
+        if rank == 0:
+            values = json.loads(config.read_text())
+            values.pop("top_k")
+            values.update(objective_variant="partitioned_dualk_delta_v1", shared_k=2, delta_k=1)
+            incompatible.write_text(json.dumps(values))
+        local_init("gloo")
+        dist.barrier()
+        dist.destroy_process_group()
+        with pytest.raises(RuntimeError, match="different inputs"):
+            launch("train", incompatible, resumed)
+    else:
+        ident = json.loads((resumed / "run.json").read_text())["identity"]
+        predecessor, _ = parse_receipt(resumed, "a")
+        verified_cal = verify_calibration(resumed, ident, predecessor, Settings.read(config))
+        with pytest.raises(ValueError, match="Stale Delta calibration"):
+            verify_calibration(
+                resumed, ident, predecessor, Settings.read(config), {"changed": verified_cal}
+            )
     launch("evaluate", config, resumed)
     launch(
         "evaluate", config, resumed, "--checkpoint", str(snapshot), "--replay-anchors-per-pool", "1"
@@ -171,7 +189,8 @@ def worker(rank, path):
 
     timed = root / "timed"
     launch("train", config, timed, "--stage-a-only")
-    launch("calibrate", config, timed)
+    if not unified:
+        launch("calibrate", config, timed)
     finish_update = Owner.finish_update
     sparse_updates = 0
 
@@ -226,15 +245,31 @@ def worker(rank, path):
     assert asset["exposures"] == 72 and len(asset["physical_instances"]["sports"]) == 56
     assert len(asset["fixed_checkpoint_evaluations"]) == 1
     for evaluation in aggregate(resumed)["evaluations"]:
-        assert len(evaluation["factor_gradient_probes"]) == Settings.read(config).validation_pools
-        assert all("calibrated_raw_ratio" in p for p in evaluation["factor_gradient_probes"])
+        if unified:
+            assert evaluation["factor_gradient_probes"] == []
+            for model in ("medical", "finance", "sports"):
+                assert len(evaluation["models"][model]["full_dictionary_delta_by_matrix"]) == 56
+        else:
+            assert (
+                len(evaluation["factor_gradient_probes"]) == Settings.read(config).validation_pools
+            )
+            assert all("calibrated_raw_ratio" in p for p in evaluation["factor_gradient_probes"])
         for metrics in evaluation["models"].values():
             assert set(metrics["heldout_uab_by_bank"]) == {"pre", "mid"}
-            assert len(metrics["factor_gradient_by_matrix"]) == 56
+            assert len(metrics["factor_gradient_by_matrix"]) == (0 if unified else 56)
     for model in ("base", "medical", "finance", "sports"):
         replay = asset["fixed_checkpoint_evaluations"][0]["models"][model]["native_replay"]
         assert replay["measured_anchors"] == 2 and replay["mean_kl_native_to_replayed"] >= 0
-    assert asset["banks"]["pre"]["delta_range"] == [6, 8]
+    if unified:
+        assert asset["banks"]["pre"]["component_range"] == [0, 8]
+        assert "shared_range" not in asset["banks"]["pre"] and "calibration" not in asset
+        for metrics in asset["fixed_checkpoint_evaluations"][0]["models"].values():
+            matrices = metrics["internal_energy_by_matrix"]
+            assert len(matrices) == 56
+            first = next(iter(matrices.values()))[0]["component_norms"]["samples"][0]
+            assert 0 <= first["component"] < 8 and first["activation_amplitude"] > 0
+    else:
+        assert asset["banks"]["pre"]["delta_range"] == [6, 8]
 
     verified = compare_runs(Settings.read(config), [uninterrupted, resumed])
     assert verified["accepted_anchors"] == 72 and verified["status"] == "PASS"
@@ -254,12 +289,13 @@ def worker(rank, path):
 
 
 @pytest.mark.skipif(os.getenv("ASPD_RUN_GLOO") != "1", reason="requires four localhost Gloo owners")
-def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path):
+@pytest.mark.parametrize("config_path", (TINY, UNIFIED_TINY), ids=("partitioned", "unified"))
+def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path, config_path):
     write_example(tmp_path / "docs.jsonl")
     build_store(
-        tmp_path / "docs.jsonl", tmp_path / "corpus.sqlite", None, Settings.read(TINY), None
+        tmp_path / "docs.jsonl", tmp_path / "corpus.sqlite", None, Settings.read(config_path), None
     )
-    fixture = json.loads(Path(TINY).read_text())
+    fixture = json.loads(Path(config_path).read_text())
     for dense, sparse in ((2, 1), (1, 4), (1, 1), (2, 4)):
         (tmp_path / f"{dense}-{sparse}.json").write_text(
             json.dumps(
@@ -283,7 +319,7 @@ def test_production_entrypoints_stage_ceilings_and_exact_resume(tmp_path):
     assert Settings.read(PRODUCTION).sparse_updates == 12208
     mp.start_processes(
         worker,
-        args=(str(tmp_path),),
+        args=(str(tmp_path), Settings.read(config_path).unified),
         nprocs=4,
         join=True,
         start_method="spawn" if os.name == "nt" else "fork",

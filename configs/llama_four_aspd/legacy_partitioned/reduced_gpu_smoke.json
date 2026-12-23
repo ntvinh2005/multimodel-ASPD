@@ -1,0 +1,14 @@
+{
+  "aux_k": 512,
+  "calibration_pools": 2,
+  "checkpoint_every": 2,
+  "components": 2048,
+  "objective_variant": "partitioned_dualk_delta_v1",
+  "pool": 128,
+  "pools_per_update": 1,
+  "protocol": "experiment_f_reduced_gpu_qualification",
+  "sparse_updates": 4,
+  "validation_every": 4,
+  "validation_pools": 2,
+  "warmup_updates": 2
+}

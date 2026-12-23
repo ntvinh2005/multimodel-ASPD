@@ -14,6 +14,9 @@ CPU = "synthetic_cpu"
 LEGACY = "legacy_review_only"
 PROTOCOLS = {*MAIN_PROTOCOLS, FULL, REDUCED, CPU, LEGACY}
 
+UNIFIED = "unified_batchtopk_no_delta_v1"
+PARTITIONED = "partitioned_dualk_delta_v1"
+
 DOMAINS = ("general", "medical", "financial", "sports", "instruction")
 
 
@@ -52,6 +55,8 @@ class Settings:
     sequence_length: int = 512
     native_documents_per_forward: int = 16
     components: int = 8192
+    objective_variant: str | None = None
+    top_k: int = 32
     shared_k: int = 24
     delta_k: int = 8
     aux_k: int = 2048
@@ -91,11 +96,25 @@ class Settings:
                 values[key] = tuple(values[key])
         if values.get("protocol") not in PROTOCOLS:
             raise ValueError("Explicit supported protocol is required")
+        if values["protocol"] in (*MAIN_PROTOCOLS, FULL, REDUCED) and (
+            values.get("objective_variant") not in (UNIFIED, PARTITIONED)
+        ):
+            raise ValueError(
+                "Experiment F execution requires an explicit architecture/objective variant"
+            )
+        if values.get("objective_variant") == UNIFIED and (
+            "top_k" not in values or {"shared_k", "delta_k"} & values.keys()
+        ):
+            raise ValueError("Unified dictionary requires one explicit top_k and no Dual-K fields")
+        if values.get("objective_variant") != UNIFIED and "top_k" in values:
+            raise ValueError("Legacy partitioned dictionary uses Dual-K fields")
         result = cls(**values)
         result.validate()
         return result
 
     def validate(self):
+        if self.objective_variant not in (None, PARTITIONED, UNIFIED):
+            raise ValueError("Unknown architecture/objective variant")
         if self.protocol is not None and self.protocol not in PROTOCOLS:
             raise ValueError("Unknown protocol")
         if self.protocol is not None and self.synthetic != (self.protocol == CPU):
@@ -130,7 +149,22 @@ class Settings:
     def resolved(self):
         values = asdict(self)
         values.pop("source_manifest")
+        if self.unified:
+            values.pop("shared_k")
+            values.pop("delta_k")
+        else:
+            values.pop("top_k")
+            if self.objective_variant is None:  # Preserve the historical fingerprint.
+                values.pop("objective_variant")
         return values
+
+    @property
+    def variant(self):
+        return self.objective_variant or PARTITIONED
+
+    @property
+    def unified(self):
+        return self.variant == UNIFIED
 
     def _validate_values(self):
         integers = (
@@ -139,8 +173,7 @@ class Settings:
             self.sequence_length,
             self.native_documents_per_forward,
             self.components,
-            self.shared_k,
-            self.delta_k,
+            *((self.top_k,) if self.unified else (self.shared_k, self.delta_k)),
             self.aux_k,
             self.dead_pools,
             self.warmup_updates,
@@ -163,11 +196,15 @@ class Settings:
             raise ValueError("Sparse milestones must be unique and increasing")
         if not 0 <= self.layer_start <= (0 if self.synthetic else 24):
             raise ValueError("Invalid contiguous window")
-        if self.bus_width % 8 or self.components % 4 or self.pool < 2:
+        if self.bus_width % 8 or (not self.unified and self.components % 4) or self.pool < 2:
             raise ValueError(
                 "A per-layer latent slice, four-way capacity and at least two anchors are required"
             )
-        if self.shared_k > self.components * 3 // 4 or self.delta_k > self.components // 4:
+        if self.unified and self.top_k > self.components:
+            raise ValueError("BatchTopK exceeds dictionary capacity")
+        if not self.unified and (
+            self.shared_k > self.components * 3 // 4 or self.delta_k > self.components // 4
+        ):
             raise ValueError("Dual-K exceeds the corresponding partition capacity")
         if self.aux_k > self.components:
             raise ValueError("AuxK must fit the full dictionary")

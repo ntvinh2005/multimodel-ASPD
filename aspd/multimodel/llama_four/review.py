@@ -39,6 +39,7 @@ def review_bindings(config, config_path, dataset_sha, *, roots=(), project=None,
     return {
         "schema": 2 if config.protocol == PRODUCTION else 3,
         "experiment": config.protocol,
+        **({"objective_variant": config.variant} if config.unified else {}),
         "execution_sha256": code or execution_source(),
         "configuration_sha256": digest(config_path),
         "resolved_settings_sha256": fingerprint(config.resolved()),
@@ -158,7 +159,8 @@ def check_training_authority(decision, config):
         return
 
     config.require(EXPLORATORY)
-    authoritative = Settings.read("configs/llama_four_aspd/experiment_f/main100m.json")
+    variant_dir = "experiment_f" if config.unified else "legacy_partitioned"
+    authoritative = Settings.read(f"configs/llama_four_aspd/{variant_dir}/main100m.json")
     current = config.resolved()
     expected = authoritative.resolved()
     expected.update(protocol=EXPLORATORY, layer_start=config.layer_start)
@@ -175,7 +177,13 @@ def check_training_authority(decision, config):
         or "behavior_archive" in decision
         or not isinstance(user, dict)
         or user.get("status") != "USER_AUTHORIZED_EXPLORATORY"
-        or user.get("starting_commit") != "c60de07351518984d1b93201dec162b180420a6f"
+        or user.get("starting_commit")
+        != (
+            "cb8b68c984755db66ec64e11638ace680b8a7eaa"
+            if config.unified
+            else "c60de07351518984d1b93201dec162b180420a6f"
+        )
+        or (config.unified and user.get("objective_variant") != config.variant)
         or user.get("configuration_sha256") != decision.get("configuration_sha256")
         or user.get("execution_sha256") != decision.get("execution_sha256")
         or not sha256_id(user.get("configuration_sha256"))

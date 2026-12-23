@@ -226,6 +226,7 @@ def read_run_manifest(root, identity, science, config, source_id, sources, code)
             key: {field: sources[key][field] for field in ("repo", "revision")} for key in ORDER
         },
         "model_order": ORDER,
+        "objective_variant": config.variant,
         "provenance": provenance(),
     }
     atomic_json(existing, manifest)
@@ -237,6 +238,11 @@ def validate_restored_state(state, expected_stage, config, run_id):
     initial = 0 if expected_stage == "A" else config.warmup_updates
     if (
         state["stage"] != expected_stage
+        or (
+            config.unified
+            and (state.get("objective_variant") != config.variant or "calibration" in state)
+        )
+        or (not config.unified and state.get("objective_variant", config.variant) != config.variant)
         or state["run_id"] != run_id
         or not 0 <= state["stage_update"] <= limit
         or state["update"] != initial + state["stage_update"]
@@ -255,7 +261,12 @@ def heldout(owner, corpus, calibration, stage, journal, step, *, replay_limit=0,
             metrics = (
                 owner.dense_pool(capture)
                 if stage == "A"
-                else owner.sparse_pool(capture, calibration, gradient_probe=True)
+                else owner.sparse_pool(
+                    capture,
+                    calibration,
+                    gradient_probe=not owner.spec.unified,
+                    evaluate_delta=owner.spec.unified,
+                )
             )
             if behavior is not None and pool_index == 0:
                 from .replay import measure_contrasts
@@ -329,7 +340,7 @@ def require_terminal_dense(root, identity, a_path, config, *, calibrate):
         predecessor.get("stage_update"),
     ) != ("A", config.warmup_updates, config.warmup_updates):
         raise ValueError("This phase requires the verified terminal Stage A checkpoint")
-    if not calibrate:
+    if not config.unified and not calibrate:
         if not (root / "calibration.json").is_file():
             raise ValueError("Sparse training requires a separate Delta calibration receipt")
         verify_calibration(root, identity, a_path, config)
@@ -419,6 +430,10 @@ def complete_milestone(
 
 
 def run(config, args):
+    if config.unified and args.command == "calibrate":
+        raise ValueError(
+            "Parameter Delta calibration is available only for the historical partitioned baseline"
+        )
     config.validate()
     config.require(CPU, *MAIN_PROTOCOLS, FULL, REDUCED)
     if (
@@ -572,7 +587,9 @@ def run(config, args):
             raise SystemExit(75)
         with profiler.phase("native_model_loading"):
             native, reference = collective_guard(
-                lambda: load_native(config, layouts[ORDER[rank]], paths, device)
+                lambda: load_native(
+                    config, layouts[ORDER[rank]], paths, device, keep_reference=not config.unified
+                )
             )
         if not config.synthetic:
             weights = collective_guard(lambda: effective_weights(native))
@@ -635,7 +652,7 @@ def run(config, args):
             heldout(
                 owner,
                 corpus,
-                state["calibration"],
+                state.get("calibration"),
                 "B",
                 journal,
                 state["update"],
@@ -657,8 +674,8 @@ def run(config, args):
             with load_timer("stage_b_verify_and_load"):
                 state = stage_b.load(b_path, owner, optimizer, scheduler)
             validate_restored_state(state, stage, config, run_id)
-            calibration = state["calibration"]
-            if config.protocol in MAIN_PROTOCOLS:
+            calibration = state.get("calibration")
+            if not config.unified and config.protocol in MAIN_PROTOCOLS:
                 verify_calibration(root, identity, a_path, config, calibration)
             if profile:
                 journal.emit({"event": "profiling_reload", "checkpoint": source})
@@ -684,7 +701,7 @@ def run(config, args):
             )
         if storage_receipt is not None:
             journal.emit({"event": "storage_admission", **storage_receipt})
-        state.update(run_id=run_id, attempt_id=attempt_id)
+        state.update(run_id=run_id, attempt_id=attempt_id, objective_variant=config.variant)
         reader = corpus.reader("train", state["cursor"])
         updates_left = args.max_updates
         sparse_stop = getattr(args, "stop_at_sparse_update", None) or config.sparse_updates
@@ -744,38 +761,39 @@ def run(config, args):
                 if device.type == "cuda":
                     torch.cuda.empty_cache()
                 owner.enable_sparse()
-                contract = calibration_identity(identity, a_path, config)
-                receipt = root / "calibration.json"
-                if receipt.exists():
-                    calibration = verify_calibration(root, identity, a_path, config)
-                else:
-                    if not wall.permits(wall.validation + wall.write):
-                        interrupted = True
-                        break
-                    with profiler.phase("delta_calibration"):
-                        calibration = owner.calibrate(
-                            captures(owner, corpus, "calibration", config.calibration_pools),
-                            captures(owner, corpus, "calibration", config.calibration_pools),
-                        )
-                    collective_guard(
-                        lambda calibration=calibration: require_main_calibration(
-                            calibration, config
-                        )
-                    )
-                    collective_guard(
-                        lambda receipt=receipt, contract=contract, calibration=calibration: (
-                            atomic_json(
-                                receipt,
-                                {
-                                    "contract": contract,
-                                    "calibration": calibration,
-                                    "sha256": fingerprint(calibration),
-                                },
+                if not config.unified:
+                    contract = calibration_identity(identity, a_path, config)
+                    receipt = root / "calibration.json"
+                    if receipt.exists():
+                        calibration = verify_calibration(root, identity, a_path, config)
+                    else:
+                        if not wall.permits(wall.validation + wall.write):
+                            interrupted = True
+                            break
+                        with profiler.phase("delta_calibration"):
+                            calibration = owner.calibrate(
+                                captures(owner, corpus, "calibration", config.calibration_pools),
+                                captures(owner, corpus, "calibration", config.calibration_pools),
                             )
-                            if rank == 0
-                            else None
+                        collective_guard(
+                            lambda calibration=calibration: require_main_calibration(
+                                calibration, config
+                            )
                         )
-                    )
+                        collective_guard(
+                            lambda receipt=receipt, contract=contract, calibration=calibration: (
+                                atomic_json(
+                                    receipt,
+                                    {
+                                        "contract": contract,
+                                        "calibration": calibration,
+                                        "sha256": fingerprint(calibration),
+                                    },
+                                )
+                                if rank == 0
+                                else None
+                            )
+                        )
                 if args.command == "calibrate":
                     break
                 if not wall.permits(wall.write):
@@ -784,7 +802,9 @@ def run(config, args):
                 stage = "B"
                 with profiler.phase("stage_b_adam_initialization"):
                     optimizer, scheduler = optimizer_and_scheduler(owner, stage)
-                state = {**state, "stage": "B", "stage_update": 0, "calibration": calibration}
+                state = {**state, "stage": "B", "stage_update": 0}
+                if not config.unified:
+                    state["calibration"] = calibration
                 with profiler.phase("stage_b_zero_checkpoint"):
                     b_path, _ = stage_b.save(owner, optimizer, scheduler, state)
                 journal.emit({"event": "verified_checkpoint", **stage_b.receipt(b_path)}, sync=True)
@@ -839,8 +859,8 @@ def run(config, args):
                     capture = owner.capture(model_rows)
                 scale = 1 / config.pools_per_update
                 phase = (
-                    "reconstruction_and_factor_probe"
-                    if stage == "B" and detail and pool_index == 0
+                    "internal_delta_gradient_probe"
+                    if stage == "B" and not config.unified and detail and pool_index == 0
                     else "sparse_reconstruction"
                     if stage == "B"
                     else "dense_uab_backward"
@@ -854,7 +874,7 @@ def run(config, args):
                             calibration,
                             scale,
                             details=detail,
-                            gradient_probe=detail and pool_index == 0,
+                            gradient_probe=not config.unified and detail and pool_index == 0,
                             measure=measure,
                         )
                     )
@@ -923,7 +943,9 @@ def run(config, args):
             owner.zero_grad(set_to_none=True)
             with profiler.phase("active_auxk_backward"):
                 cases = collective_guard(
-                    lambda: probe(owner.decoders["pre"][0], config.pool, config.aux_k)
+                    lambda: probe(
+                        owner.decoders["pre"][0], config.pool, config.aux_k, unified=config.unified
+                    )
                 )
             journal.emit({"event": "qualification_auxk", "cases": cases}, sync=True)
         profiler.finish()

@@ -5,10 +5,10 @@ import torch
 from aspd.multimodel.v3.objective import auxk_dead_feature_loss
 
 
-def probe(decoder, rows, aux_k):
+def probe(decoder, rows, aux_k, *, unified=False):
     capacity, width = decoder.in_features, decoder.out_features
-    if not 2 < aux_k < capacity or capacity % 4:
-        raise ValueError("Fixture requires both partitions and a nontrivial AuxK budget")
+    if not 2 < aux_k < capacity or (not unified and capacity % 4):
+        raise ValueError("Fixture requires a nontrivial AuxK budget")
     split = capacity * 3 // 4
     device = decoder.weight.device
     # Deterministic nonconstant targets and simultaneous positive candidates.
@@ -20,7 +20,12 @@ def probe(decoder, rows, aux_k):
     for name, count in (("none", 0), ("small", 2), ("budget", aux_k), ("large", capacity)):
         mask = torch.zeros(capacity, device=device, dtype=torch.bool)
         mask[: count - count // 4] = True
-        if 0 < count < capacity:
+        if unified:
+            mask[:] = False
+            if count:
+                mask[: count - 1] = True
+                mask[-1] = True
+        elif 0 < count < capacity:
             moved = max(1, count // 4)
             mask[:] = False
             mask[: count - moved] = True
@@ -31,11 +36,24 @@ def probe(decoder, rows, aux_k):
         # Positive scores in both partitions survive the large-population top-k.
         with torch.no_grad():
             scores[..., : aux_k // 2].add_(0.06)
-            scores[..., split : split + min(aux_k // 2, capacity - split)].add_(0.05)
+            if unified:
+                scores[..., -1].add_(0.1)
+            else:
+                scores[..., split : split + min(aux_k // 2, capacity - split)].add_(0.05)
         residual_target = torch.zeros_like(target, requires_grad=True)
-        selected = {"shared_positive": 0, "delta_positive": 0}
+        selected = (
+            {"positive": 0, "highest_index_positive": 0}
+            if unified
+            else {"shared_positive": 0, "delta_positive": 0}
+        )
 
         def observe(indices, values, *, selected=selected):
+            if unified:
+                selected["positive"] = int((values > 0).sum())
+                selected["highest_index_positive"] = int(
+                    ((indices == capacity - 1) & (values > 0)).sum()
+                )
+                return
             selected["shared_positive"] = int(((indices < split) & (values > 0)).sum())
             selected["delta_positive"] = int(((indices >= split) & (values > 0)).sum())
 

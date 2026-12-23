@@ -157,6 +157,7 @@ class Recovery:
                     "run_id",
                     "attempt_id",
                     "snapshot_of",
+                    "objective_variant",
                 )
                 if key in state
             },

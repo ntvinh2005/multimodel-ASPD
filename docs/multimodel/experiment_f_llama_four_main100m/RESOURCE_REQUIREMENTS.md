@@ -18,19 +18,18 @@ These counts use actual registry dimensions and include affine biases. Both stag
 | Per-rank entry | Stage A GB | Stage B GB |
 |---|---:|---:|
 | Native BF16 weights | 16.06 | 16.06 |
-| Reference matrices retained on a target | 3.49 | 3.49 |
 | Trainable parameters | 0.806 | 24.43 |
 | Training gradients when allocated | 0.806 | 24.43 |
 | Adam moments | 1.612 | 48.86 |
 | Frozen Stage A interface after transition | 0 | 0.807 |
 | Ages | 0 | 0.00013 |
-| Target subtotal including gradients | 22.77 (21.21 GiB) | 118.07 (109.96 GiB) |
+| Target subtotal including gradients | 19.28 (17.96 GiB) | 114.58 (106.71 GiB) |
 | Retained pool captures | up to 2.95 | up to 2.95 |
 | Illustrative gate/workspace plus communication buffers | unbudgeted dense gathering and InfoNCE temporaries | 0.70 + 0.34 |
 
-The 118.07 GB baseline has no allowance for native 16-document forwards, NCCL allocator behavior, matrix reconstruction broadcasts and indexed autograd tiles, two temporary factor-gradient sets, activation/AuxK GEMMs, saved optimizer tensor views or a full checkpoint's host-side work. One FP32 largest projection-sized tensor is 0.235 GB. Delta action may create multiple such tensors transiently. Dense gathered native predictions, logits, and InfoNCE 2,048² matrices have distinct lifetimes. PEFT verification and localization use separate allocations, with CPU staging for one exact backup of both models' selected projections. No Llama GPU peaks, throughput or checkpoint latencies were measured in this review. Four B200 180 GB cards are plausible and need measurement. Four A100/H100 80 GB cards fail the default per-owner sum. Four H200 141 GB cards have a small analytical margin and need full-capacity qualification before use.
+The unified path saves 3.490 GB of resident reference projections on each target. It skips the Stage B Delta gradient graphs, common-input and signed-gradient collectives during training, matrix Delta reconstruction per training pool, and the dedicated parameter Delta calibration. Validation still streams 512 output rows at a time and broadcasts the reference input and reconstructed action once per matrix and pool. The largest reference slab is about 14.68 MB in BF16 and 29.36 MB in FP32. GPU peak allocation and throughput require measurement. Native forwards, indexed reconstruction, AuxK, collectives, Adam workspaces and checkpoint host staging may dominate the peak.
 
-The future full stage records per-owner CUDA allocated/reserved peaks and host process RSS, then checks terminal load/readback. Timing groups cover native capture, reconstruction with and without the physical gradient probe, shared gradient synchronization with Adam, calibration, and verified checkpoint I/O. The shared-gradient phase includes communication. Isolated NCCL attribution and allocator snapshots remain follow-up profiling checks. Use 16 CPU cores and 256 GiB job RAM as provisional launch settings, subject to measured aggregate memory. This is a resource request, not a minimum. Host page cache, storage buffering and per-owner process RSS need separate inspection.
+Full capacity qualification records per-owner CUDA allocated and reserved peaks, host process RSS and timing through verification and reload. Use 16 CPU cores and 256 GiB job RAM as a provisional request. CPU verification establishes no GPU capacity minimum. See [checkpoint peak estimates](../../llama_four_aspd/RESOURCE_REQUIREMENTS.md#memory-and-disk).
 
 The observed B200 partition has 8 GPUs per node, 112 CPUs, 2,059,000 MiB advertised memory and a 14-day partition wall limit. The `thai` QoS reported a 31-day limit, so the partition bound is tighter. Neither value guarantees allocation or a lab policy exemption. The existing one-hour template is appropriate for small smoke checks only.
 

@@ -3,7 +3,7 @@ set -euo pipefail
 
 if [[ "$#" -eq 0 || "$1" == --help ]]; then
     printf '%s\n' "Usage: $0 {train|calibrate|evaluate} --config FILE --corpus FILE --output DIR [options] --execute"
-    printf '%s\n' "Runs four owners inside an existing allocation. Run the Python subcommand with --help for options."
+    printf '%s\n' "Runs four owners inside an existing allocation. Calibrate is for the legacy partitioned baseline only."
     exit 0
 fi
 case "$1" in
