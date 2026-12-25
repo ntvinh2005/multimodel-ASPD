@@ -1,0 +1,55 @@
+{
+  "job_id": 56871910,
+  "walltime": "00:45:00",
+  "GPU": "1 B200",
+  "verified_at_utc": "2026-12-25T11:03:48.388029+00:00",
+  "state_at_verification": "PENDING (Priority)",
+  "original_job": 56858024,
+  "training_source": "fe45817999723c1675f98c9444f451603e2c70be",
+  "measurement_source": "91ea1da340cb0664ce2b1320fbfd3523a6a374ca",
+  "snapshot_manifest_sha256": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "file_sha256": {
+    "semantic_eval.py": "95fe41b6b9834587f696da67b968d561d489be94104c52b16c1cb13b859dc857",
+    "semantic_one_b200.sbatch": "2240efc30c05f72a3b0fd5faf5a254c03fbe2c0dd889b29afb0d62534b6f4ea0",
+    "freeze_hypotheses.py": "a2daafc0cd6f341723a7220e78f25f6ca3159d448ca57593794fd5dd313d33cb",
+    "PROPOSED_PROBES.json": "6581c3e342dc10a0a68d9e5ba550c83d9927903f946ea56b2f4df3c32edee1e8"
+  },
+  "final_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:05:25",
+  "queue_wait": "00:01:51",
+  "phase_a_effect_errors_nats_per_token": {
+    "base": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finance": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "effective_weights_sha256": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "source_artifact_sha256": {
+    "PROPOSED_PROBES.json": "6581c3e342dc10a0a68d9e5ba550c83d9927903f946ea56b2f4df3c32edee1e8",
+    "measurement/phase-a.json": "25795806506e24f73e25382d8fd2d4520f3d28004e035f826334e6a63c7036b6",
+    "measurement/natural_examples.json": "219519c1b67816a91564629931ef08301d4e94e7acda7640384b89e76a3559a3",
+    "measurement/natural.json": "06f81f67b6ff5c4ffc491eb3a80b71cd0ef4563ed65edd25d8b1fd37c707b4a9",
+    "measurement/confirmed-freeze.json": "51294ec33dbd26a25b7f6ef9664e72dd3a9dcd69cc4a245b07bae21aa53e0867",
+    "measurement/probe-results.json": "e90415962140a7f054182769654334a0d85bf67538b5e18d267efde496d83677",
+    "pre764-semantic-56871910.log": "84e7c646c9396a71e7eaec006cc8f3e0c6ad28c1bb9135778d3b08792a6d8258",
+    "HYPOTHESES_FROZEN.json": "c5f55acb6abc8f98d2717533f32be2dd85ea36932b7f61ea1f147373ef02b99b",
+    "PROBE_SCORES.tsv": "3218e7c466a06619432388e92b002cb17645320e03c85d5e7a48e8823ee1a8bb",
+    "SEMANTIC_PATHS.png": "0c32a8ad0034d2aca4896d627e3c643a745eb1f9a6bdbe5405a22e7fa7101112"
+  },
+  "published_scores": {
+    "sha256": "f0fcb159f2ea090220d840fdc7a2a6e1c18baef981adbd789fa8833a3c20a928",
+    "formatting": "LF line endings. NA denotes a missing confirmation contrast with an empty group."
+  }
+}

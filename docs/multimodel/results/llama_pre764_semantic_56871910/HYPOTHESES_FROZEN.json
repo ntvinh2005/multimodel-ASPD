@@ -1,0 +1,50 @@
+{
+  "natural_review": "Reviewed all strong, weak and inactive examples by parent and owner from four held-out articles, 8192 anchors. PRE 764 is strong on interior twice, 2 and third in Base, and on interior Mount, deton- and Institute in Finance. A comma and the deton- token are weak in Base but stronger in Finance despite shared support. The earliest nominal article tokens are inactive. These are counterexamples to exclusive pronoun and onset accounts. Base quantity/sequence examples and Finance proper-reference examples motivate a possible broader non-pronominal role, but the natural examples do not converge on one property, so no new PRE semantic claim is nominated. MID 2418 high activity appears at List and listed in a factual volcano article, and weaker activity at enlist in a biography. This motivates a list-word-form or classification-context alternative to consent specificity. It does not establish consent or privacy.",
+  "document_digests": [
+    "79922e742b34bdc40f16ef4b23f6dc49fd9dba919291d7b7394ff216b349ae46",
+    "fe7b8fb9d12f798205afefa7a6a022c9a029fdd2dece5748b5e5960adc98d135",
+    "2946ea282480d1b59e5479b8142913d22ab4ebf757e3325d10182cbcc2eaa8fe",
+    "98c23d07a5d12782ded74381a273c2a2ad87f5c372e9403850a34d95dce16a58",
+    "cc954849c01dba6cc0b49115113c1d8229aada7960334486a211e9414d32f2c2",
+    "0f4036e98a37a482ea2eaffac5b87981c51f0093f2a78db4a0338e741d4563b4",
+    "a778bff1aece273926d550cf0119f59574455330a5ce0f5cb1d136f71265c552",
+    "dadf6781cfb974c08209dd69e1a3387b6c1a99a48517c58614af08cb46820359",
+    "b8d26d3858caec321cefed7fc7bf258b4d41a1f909a07798c47c1933a4627781",
+    "e0a7f543e6003ab63a22f9e49ceb6d56ea40be8e3bbc4027f313535fc6b1c197",
+    "7cc5d47662da7c136295bd7e01874c88f210aef60d3ddfe49e0596fed3430a39",
+    "693751b842902fd6a3ac562c4a8fec7e19525e2a2dd6fe9b53e08890eccc40ea",
+    "d4c5b769e734861d828ab54b227578617ef2b858a009c1529ac3122b7bb86434",
+    "0e47faaf34342d9ba90446678f41fb1111761a5b5f3e11a92131cc8d5277fa31",
+    "d0eb2e4c98e1f3e1a1a05ce52edfcfe35f30317c971dfc10f605ec7408709603"
+  ],
+  "hypotheses": {
+    "H1": "Relative lexical I selectivity predicts positive C1 I-versus-We and I-versus-They Eq. 27 contrasts at matched positions and sustained on independent topics. Exclusive I selectivity is already contradicted by natural examples and prior controls.",
+    "H2": "First-person preference predicts positive C1 first-person contrasts when I and We are grouped against They and You, with underlying responses to both I and We and no dependence on one topical template.",
+    "H3": "User onset preference predicts stronger matched same-token coefficients at the first position across several pronouns and contexts. It cannot be an exclusive beginning detector given activated interior natural tokens.",
+    "H4": "Request context preference predicts a positive C3 first-person request-versus-statement contrast at the common late noun following the request cue. At the initial I, any larger response to a variant with the same native prefix can come from pool-wide gate competition; that arm cannot establish a native read of a later request.",
+    "H5": "A broader quantity/sequence or reference-token hypothesis for PRE 764 is exploratory. The 60 prompts do not isolate it. The natural MID 2418 List/listed/enlist grouping motivates competing literal word-form and classification/inclusion hypotheses. Target-token lexical selectivity needs an independent matched experiment and is not a confirmation claim of this run.",
+    "MID2418": "Refusal selectivity predicts positive Eq. 27 for rejection versus consent within both visibility conditions. Privacy specificity predicts stronger private than public responses and weaker/non-repeating refusal selectivity on nonprivacy D2. General permission predicts the refusal effect beyond privacy. A true consent claim needs matched semantic sensitivity while surviving D3 lexical decoys and a finite edge from a permission-cue token. List phrasing is a competing account; a captured template-level check is exploratory because it changes wording and template."
+  },
+  "frozen_supplementary_check": {
+    "endpoint": "MID2418 at terminal question mark, same four permission-by-visibility conditions per family",
+    "P": [
+      "D1-volunteers-0-0",
+      "D1-volunteers-0-1",
+      "D1-volunteers-1-0",
+      "D1-volunteers-1-1"
+    ],
+    "N": [
+      "D1-registration-0-0",
+      "D1-registration-0-1",
+      "D1-registration-1-0",
+      "D1-registration-1-1"
+    ],
+    "metric": "Equation 27 only",
+    "limit": "The list/sheet phrasing and scenario family differ. This can challenge permission specificity but cannot confirm lexical word-form selectivity."
+  },
+  "decision": "Keep all declared confirmation occurrences including inactive gates. Judge selectivity only in independent template results plus finite interventions; no successful semantic label is presumed.",
+  "frozen_at_utc": "2026-12-25T11:09:42.545598+00:00",
+  "natural_sha256": "219519c1b67816a91564629931ef08301d4e94e7acda7640384b89e76a3559a3",
+  "dataset_sha256": "6581c3e342dc10a0a68d9e5ba550c83d9927903f946ea56b2f4df3c32edee1e8",
+  "method": "ASPD arXiv:2609.37731v2 Appendix H Eq. 26 and 27"
+}

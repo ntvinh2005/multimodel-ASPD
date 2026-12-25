@@ -21,3 +21,5 @@ The intervention results support model-dependent use of a shared component ID on
 - SHA-256 of `wide-component-graph-56845737.json` is `2db5a9b6887cd4e3b624f176747cc2fc96585a731c39f053596769514ff8e9da`. The probe packet digest is `046028625c1211695a8e0a2109e08a19fcd8df649c8fd5a521d6c5fdaefeb9b8`. The predecessor receipt digest is `4df44d71a23fc339192bc60cf48c075ba17fb24286758abc636e1522321ee5aa`.
 
 [Workbench source and reproduction instructions](../../../multimodel_dashboard/finance_em_workbench/README.md) · [Wide measurement source](../../../scripts/llama_pair_circuit/wide_component_graph.py)
+
+[Follow-up semantic evaluation and exact replay, job 56871910](llama_pre764_semantic_56871910.md)
