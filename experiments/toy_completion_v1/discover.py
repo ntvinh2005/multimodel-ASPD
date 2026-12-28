@@ -86,6 +86,7 @@ def main():
     p.add_argument("--archive-root", type=Path, required=True)
     p.add_argument("--code-root", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--checkpoint", type=Path, help="optional preserved archive checkpoint; no new training")
     p.add_argument("--per-digit", type=int, default=128)
     p.add_argument("--seed", type=int, default=2026122803)
     p.add_argument("--device", choices=["cpu", "cuda"], required=True)
@@ -101,9 +102,14 @@ def main():
     a.out.mkdir(parents=True)
     _, EV = legacy_modules(a.code_root)
     import data
-    source = a.archive_root / "runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/state.pt"
+    source = a.checkpoint or a.archive_root / "runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/state.pt"
+    source = source.resolve()
     expected = {e["path"]: e for e in json.loads((a.archive_root / "ARCHIVE_MANIFEST.json").read_text())["entries"]}
     assert sha256(source) == expected[source.relative_to(a.archive_root).as_posix()]["sha256"]
+    source_models = {str(path): sha256(path) for path in sorted(source.parent.parent.glob('model_*.pt'))}
+    assert len(source_models) == 10
+    for path, digest in source_models.items():
+        assert digest == expected[Path(path).relative_to(a.archive_root).as_posix()]['sha256']
     st, world, enc, _, _ = EV.load_state(str(source.parent.parent), str(source), torch.device(a.device))
     assert st["args"].get("gate_mode", "shared") == "shared"
     associations = {}
@@ -112,6 +118,7 @@ def main():
     write_json(a.out / "discovery_cases.json", cases)
     manifest = dict(schema_version=1, analysis_git_commit=git_sha(), source_checkpoint=str(source),
                     source_checkpoint_sha256=sha256(source), encoder_sha256=tensor_state_sha(st["enc"]),
+                    source_models_sha256=source_models, population=source.parent.parent.name,
                     normalization_sha256=norm_state_sha(st["norm"]), initial_models=st["S0"], sites=list(world.sites),
                     C_per_site=st["args"]["C"], K_per_site=st["args"]["K"],
                     tokenizer="archived data.py: digits 0..9, +=10, ==11, ?=12",

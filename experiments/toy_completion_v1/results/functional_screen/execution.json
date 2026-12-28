@@ -1,0 +1,11 @@
+{
+  "job_id": "57288607",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:10",
+  "gpu_count": 1,
+  "executed_commit": "21ae00cd0b98056bba97f0fdbf8f8fcc9a206b39",
+  "candidate_graphs": 44,
+  "confirmation_rows": 277,
+  "status": "FUNCTIONAL_SCREEN_FOLLOWUP; ORIGINAL_Q1_STILL_FAILED"
+}

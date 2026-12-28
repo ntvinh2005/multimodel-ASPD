@@ -1,0 +1,28 @@
+{
+  "cpu_tests": {
+    "command": ".venv/bin/pytest -q tests/test_toy_completion.py",
+    "observed": "23 passed in 9.42s"
+  },
+  "controlled_checkpoint_group_smoke": {
+    "population": "pop_v1",
+    "checkpoint": "sched_staged_s0",
+    "model": 10,
+    "device": "cpu",
+    "inputs": 8,
+    "sites": [
+      "PRE",
+      "MID"
+    ],
+    "modes": 8,
+    "status": "COMPLETED; correctness only"
+  },
+  "controlled_selector_cli_smoke": {
+    "per_digit": 8,
+    "status": "TECHNICAL_SMOKE; not a scientific candidate release",
+    "observed": {
+      "one_step_candidates": 3,
+      "propagation_candidates": 4
+    }
+  },
+  "gpu_controlled_replay": "NOT_RUN_AT_IMPLEMENTATION_RECEIPT"
+}
