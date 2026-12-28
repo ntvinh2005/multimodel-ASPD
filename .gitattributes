@@ -10,5 +10,7 @@
 *.sbatch text eol=lf
 # Generated renderers retain SVG path spacing and literal dataset strings.
 multimodel_dashboard/dist/** -whitespace
+# Bundles contain literal corpus separators; review their TS/JSON sources.
+multimodel_dashboard/dist/assets/** -diff
 experiments/toy_completion_v1/results/release_v2/*.svg -whitespace
 experiments/toy_completion_v1/results/**/*.csv text eol=lf
