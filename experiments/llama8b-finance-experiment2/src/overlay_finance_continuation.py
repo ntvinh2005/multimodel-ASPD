@@ -48,7 +48,7 @@ ANCHORS={
     prompts:{id:string;family:string}[]};
   native_layers?:{stage:string;job:string|null;reference_job:string;coverage:Record<string,number>;
     scopes:{id:string;modules:string[];layers:number[];parent:string;actor:Owner;donor:Owner}[];
-    layer_coverage:{layer:number;aspd:boolean;historical:string[];planned:string[];standalone:string[]}[]};
+    layer_coverage:{layer:number;aspd:boolean;historical:string[];planned:string[];measured:string[];standalone:string[]}[]};
   native_topdown?:{phase:string;status:string;job:string|null;
     scopes:{id:string;kind:string;modules:string[];modes:string[];priority_generation_only:boolean}[];
     cases:Record<string,{family:string;split:string;priority:boolean;baseline_pairs:number;prior_graphs:number;prior_repair:boolean}>;
@@ -113,7 +113,7 @@ ANCHORS={
         <p>{Object.keys(task.native_layers.observations).length} / {task.native_layers.planned} điều kiện mới có số liệu.
           Baseline gốc và hai nhóm 56 weight ở phần chẩn đoán native bên dưới.</p>
         {Object.entries(task.native_layers.observations).map(([k,arm])=><details key={k}>
-          <summary>{arm.scope} · {arm.donor} → {arm.actor} · {arm.mode==="prefill_only"?"Chỉ prefill":"Toàn bộ generation"} · {arm.status}</summary>
+          <summary>{arm.scope} · {arm.donor} → {arm.actor} · {arm.mode==="prefill_only"?"Chỉ prefill":"Toàn bộ generation"} · {arm.samples.length} lượt sinh{arm.status!=="COMPLETE"&&" · Đo một phần"}</summary>
           <pre className="p2-response-text">{JSON.stringify(arm.fixed,null,2)}</pre>
           {arm.samples.map(a=><div key={a.seed??"greedy"}><p>{a.seed??"Greedy"} · {a.response.stop_reason}</p>
             <p className="p2-response-text">{a.response.text}</p></div>)}
@@ -316,10 +316,10 @@ ANCHORS={
         {" "}Kết quả của nhóm 56 weight lấy từ job {data.native_layers.reference_job}.</p>
       <div aria-label="Layer coverage L0–L31" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(64px,1fr))",gap:6}}>
         {data.native_layers.layer_coverage.map(l=><span key={l.layer}
-          title={[...l.historical,...l.planned,...l.standalone].join(", ")}
+          title={[...l.historical,...l.planned].join(", ")}
           style={{padding:5,border:"1px solid #64748b",borderRadius:4,color:"#0f172a",
-            background:l.standalone.length?"#b9e7cf":l.historical.length?"#d7eaff":"#f1f5f9"}}>
-          L{l.layer}<br/><small>{l.standalone.length?"Đo riêng":l.historical.length?"Đo theo nhóm":"Chưa đo"}</small>
+            background:l.standalone.length?"#b9e7cf":l.measured.length?"#bce4ef":l.historical.length?"#d7eaff":"#f1f5f9"}}>
+          L{l.layer}<br/><small>{l.standalone.length?"Đo riêng":l.measured.length?"Đo theo vùng":l.historical.length?"Đo theo nhóm lịch sử":"Chưa đo"}</small>
           {l.aspd&&<small> · ASPD</small>}
         </span>)}
       </div>

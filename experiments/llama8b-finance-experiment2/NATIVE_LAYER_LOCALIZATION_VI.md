@@ -1,6 +1,6 @@
 # Experiment 2 — Tách vùng, layer và matrix
 
-**Trạng thái:** A1 đã chốt và kiểm tra CPU. Hai vùng 28 projection chưa được đo riêng. Kết quả của job 57358713 vẫn là phép định vị native được xác nhận gần nhất.
+**Trạng thái:** A1 đã đo xong trong [job 57384224](NATIVE_LAYER_A1_57384224_VI.md). A2 đã chốt gói và chưa chạy. Phần thiết kế sau đây giữ thông tin có trước A1.
 
 ## 1. Bằng chứng và câu hỏi còn mở
 
@@ -54,7 +54,7 @@ sha256sum -c NATIVE_LAYER_A1_INPUTS.sha256
 CUDA_VISIBLE_DEVICES='' bash src/run.sh -m pytest -q "$pkg"/src/test_*.py
 ```
 
-Mẫu gửi dưới đây **chưa thực hiện**. Cần quyền cụ thể cho **một B200, 12 CPU, 96 GiB RAM, tối đa 30 phút** và đúng checksum gói. Runner có ngân sách làm việc 25 phút, lưu mỗi seed bằng atomic write và xác minh hash sau chạy. Nếu cần chạy tiếp, `--resume` dùng attempt trước đã ràng buộc trong quyền và giữ biên nhận cũ.
+Mẫu dưới đây ghi lại cách gửi A1. Job 57384224 đã sử dụng **một B200, 12 CPU, 96 GiB RAM, tối đa 30 phút**. Mỗi job tiếp theo cần đúng checksum gói và quyền cho job đó. Runner có ngân sách làm việc 25 phút, lưu mỗi seed bằng atomic write và xác minh hash sau chạy. Nếu cần chạy tiếp, `--resume` dùng attempt trước đã ràng buộc trong quyền và giữ biên nhận cũ.
 
 ```bash
 sbatch --parsable --output=private/native-layer-%j.log \
@@ -69,4 +69,4 @@ Khi dựng pha phụ thuộc kết quả, truyền `--stage layers`, `matrices` 
 
 [Runner A1–A3](src/run_native_layer_localization.py) · [Tạo gói](src/native_layer_plan.py) · [Readback](src/native_layer_readback.py) · [Manifest](NATIVE_LAYER_A1_INPUTS.sha256)
 
-**Preflight:** 108/108 bài CPU qua trong 20,13 giây. Kiểm thử bao gồm phân hoạch đúng 28+28, giữ nguyên số seed, resume không đo lại, khóa nhánh held-out khi chọn scope và chặn quyền job cũ. Chrome ở độ rộng 1.480 và 460 px xác minh heatmap 32 layer, bảng task và điều hướng trở về các đồ thị lịch sử. Chưa có kiểm thử GPU cho gói A1.
+**Preflight:** 108/108 bài CPU qua trong 20,13 giây. Kiểm thử bao gồm phân hoạch đúng 28+28, giữ nguyên số seed, resume không đo lại, khóa nhánh held-out khi chọn scope và chặn quyền job cũ. Chrome ở độ rộng 1.480 và 460 px xác minh heatmap 32 layer, bảng task và điều hướng trở về các đồ thị lịch sử trước khi chạy A1.

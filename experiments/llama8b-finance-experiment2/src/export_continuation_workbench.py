@@ -434,12 +434,13 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
                       or fresh["status"] not in {"NATIVE_LOCALIZATION_COMPLETE","BUDGET_STOP_PARTIAL"}):
             raise ValueError("New layer results do not match their frozen scope")
         history=[s for s in reference["scope_spec"] if s["id"] in ("aspd_window_56","outside_adjacent_56")]
+        measured_scopes={arm["scope"] for row in fresh["rows"].values() for arm in row.values()} if fresh else set()
         coverage=[{"layer":i,"aspd":12<=i<=19,
                    "historical":[s["id"] for s in history if i in {layer(k) for k in s["modules"]}],
                    "planned":[s["id"] for s in next_plan["scopes"] if i in s["layers"]],
-                   "standalone":[s["id"] for s in fresh["scope_spec"] if s["layers"]==[i]
-                                 and any(f["scope"]==s["id"] for row in fresh["rows"].values()
-                                         for f in row.values())] if fresh else []} for i in range(32)]
+                   "measured":[s["id"] for s in next_plan["scopes"] if i in s["layers"] and s["id"] in measured_scopes],
+                   "standalone":[s["id"] for s in next_plan["scopes"] if s["layers"]==[i]
+                                 and s["id"] in measured_scopes]} for i in range(32)]
         result["native_layers"]={"stage":next_plan["stage"],"job":fresh["job"] if fresh else None,
             "scopes":next_plan["scopes"],"layer_coverage":coverage,"reference_job":reference["job"],
             "coverage":{c["id"]:len(fresh["rows"][c["id"]]) if fresh else 0 for c in next_plan["cases"]}}

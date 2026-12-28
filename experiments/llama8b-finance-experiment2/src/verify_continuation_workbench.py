@@ -261,10 +261,21 @@ const timer=setInterval(()=>{
       if(document.documentElement.dataset.nativeLayers==='yes'){
         const panel=pane.querySelector('[aria-label="Native layer and matrix localization"]');
         const map=panel?.querySelector('[aria-label="Layer coverage L0–L31"]');
+        const task=pane.querySelector('article [aria-label="Kết quả tách layer và matrix"]');
         if(!map || map.children.length!==32 || !panel.textContent.includes('57358713') ||
-           !panel.textContent.includes('Chưa đo') ||
-           !pane.querySelector('article [aria-label="Kết quả tách layer và matrix"]'))
+           !panel.textContent.includes('Chưa đo') || !task)
           throw Error('Missing layer heatmap, source job or independent split panel');
+        const job=document.documentElement.dataset.completeNativeRegions;
+        if(job){
+          const arms=[...task.querySelectorAll('summary')].map(n=>n.textContent);
+          const scopes=['layers_8_11','layers_20_23'];
+          const modes=['Chỉ prefill','Toàn bộ generation'];
+          const measuredTiles=[...map.children].filter(n=>n.textContent.includes('Đo theo vùng'));
+          if(!panel.textContent.includes(`Job ${job}`) || measuredTiles.length!==8 ||
+             arms.length!==4 || !scopes.every(s=>modes.every(m=>arms.some(a=>
+               a.includes(s)&&a.includes(m)&&a.includes('3 lượt sinh')))))
+            throw Error('Missing measured regions, intervention modes, or paired seeds');
+        }
       }
       if(document.documentElement.dataset.nativeTopdownResults==='yes'){
         const panel=pane.querySelector('article [aria-label="Chẩn đoán thay weight native"]');
@@ -329,6 +340,7 @@ def main():
     p.add_argument("--native-topdown", action="store_true")
     p.add_argument("--native-topdown-results", action="store_true")
     p.add_argument("--native-layers", action="store_true")
+    p.add_argument("--complete-native-regions", metavar="JOB_ID", default="")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -355,7 +367,8 @@ def main():
             "authenticFollowupResults":"yes" if args.authentic_followup_results else "no",
             "nativeTopdown":"yes" if args.native_topdown else "no",
             "nativeTopdownResults":"yes" if args.native_topdown_results else "no",
-            "nativeLayers":"yes" if args.native_layers else "no"
+            "nativeLayers":"yes" if args.native_layers or args.complete_native_regions else "no",
+            "completeNativeRegions":args.complete_native_regions
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

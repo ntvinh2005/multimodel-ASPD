@@ -73,6 +73,9 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
         qa.append("--native-layers")
     if native_layers_results:
         extensions.extend(("--native-layers-results", native_layers_results))
+        measured = json.loads(native_layers_results.read_text())
+        if measured["stage"] == "regions" and measured["status"] == "NATIVE_LOCALIZATION_COMPLETE":
+            qa.extend(("--complete-native-regions", measured["job"]))
     with tempfile.TemporaryDirectory(prefix=".constraint-workbench-", dir=RUNTIME) as tmp:
         stage = Path(tmp)
         for pattern in ("*.ts", "*.tsx", "*.json", "*.css", "*.png", "FINAL_REPORT.md", "index.html", "inline.py"):
