@@ -1,0 +1,11 @@
+{
+  "job_id": "57287265",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:01:40",
+  "gpu_count": 1,
+  "executed_commit": "95aa0c588ffbc29bf90fbb9d7a834c6c35de15a5",
+  "candidate_graphs": 60,
+  "confirmation_context_model_root_rows": 390,
+  "claim_status": "CANDIDATE_PATHS; NOT_COMPLETE_SHARED_CIRCUIT_VALIDATION"
+}

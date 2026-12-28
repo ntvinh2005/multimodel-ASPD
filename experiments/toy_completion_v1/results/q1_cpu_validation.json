@@ -1,0 +1,15 @@
+{
+  "cpu_tests": {
+    "command": ".venv/bin/pytest -q tests/test_toy_completion.py",
+    "observed": "22 passed in 12.89s"
+  },
+  "production_checkpoint_smoke": {
+    "model": 9,
+    "device": "cpu",
+    "inputs": 24,
+    "features_measured": 1,
+    "modes": 3,
+    "status": "COMPLETED; correctness only"
+  },
+  "gpu_q1": "NOT_RUN_AT_IMPLEMENTATION_RECEIPT"
+}

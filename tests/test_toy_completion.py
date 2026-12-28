@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from experiments.toy_completion_v1.cases import matched_cases
+from experiments.toy_completion_v1.cases import excluded_input_ids, matched_cases
 from experiments.toy_completion_v1.circuits import parent_summary, path_effects
 from experiments.toy_completion_v1.core import (
     coefficient_change_parts,
@@ -24,6 +24,12 @@ from experiments.toy_completion_v1.discover import (
     binary_auroc_from_counts,
     select_candidates,
     tensor_state_sha,
+)
+from experiments.toy_completion_v1.q1 import (
+    feature_effects,
+    input_record,
+    q1_summary,
+    sample_inputs,
 )
 from experiments.toy_completion_v1.refit import optimize
 
@@ -334,3 +340,33 @@ def np_isfinite_tree(value):
     if isinstance(value, list):
         return all(np_isfinite_tree(v) for v in value)
     return bool(torch.isfinite(torch.tensor(value)))
+
+
+def test_confirmation_exclusion_round_trip_and_original_task_sampling(archive):
+    P, _ = archive
+    import taskdef
+    task = taskdef.Addition()
+    first = sample_inputs(task, 8, "confirmation", 37)
+    excluded = excluded_input_ids(input_record(first, "confirmation", 37))
+    assert len(excluded) == 8
+    second = sample_inputs(task, 8, "confirmation", 37, excluded)
+    assert not excluded.intersection(excluded_input_ids(input_record(second, "confirmation", 37)))
+
+
+def test_original_q1_effects_and_insufficient_negative_labels(world, archive):
+    w, comps, tokens, _ = world
+    tokens = tokens.repeat(24, 1)
+    gates = {site: torch.ones(24, 18, 4, dtype=torch.bool) for site in w.sites}
+    tested = {site: list(range(4)) for site in w.sites}
+    label = dict(site="MLP_IN", feature=1, family="token", cell="tok=1")
+    random = {}
+    for matrix in w.taps[9].mats:
+        key = f"9|{matrix[0]}|{matrix[1]}"
+        random[matrix] = torch.nn.functional.normalize(torch.ones(comps.U[key].shape[1]), dim=0)
+    rows, raw = feature_effects(w, comps, 9, tokens, gates, [label], tested, random)
+    assert rows[0]["firing_inputs"] == 24
+    assert set(raw['MLP_IN:1']) == {'input_indices', 'feature', 'learned', 'random'}
+    summary = q1_summary(rows, w.task, w.pop, {})
+    assert summary['Q1a']['passed'] is False
+    assert summary['Q1b_historical_reference']['passed'] is False
+    assert summary['Q1b_qualified_reference']['status'] == 'INSUFFICIENTLY_POWERED'
