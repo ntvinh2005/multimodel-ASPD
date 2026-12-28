@@ -170,14 +170,36 @@ for group ranking (AUROC 1.0 for both functions on each seed). Their failed func
 scores establish. They cannot serve as independent seeds of the repaired
 four-site `nat_v1` decomposition.
 
-The researcher authorized two additional natural dictionary seeds. Seed 1
-(job 57295486) started on one B200. Seed 2 (job 57295487) waits for seed 1's
-allocation to end. Each job uses the archived D recipe, evaluates retention
-for all ten models and then measures both carry functions on sealed input
-contexts with independently discovered components. The expected training
-time from the archived run was about 3h35m per seed, before scheduling and
-readouts. These two jobs were incomplete at publication. No claim of natural
-seed replication or original Q1d is supported by the seed-0 results alone.
+Both additional natural dictionary seeds completed training, retention testing
+and all 70 held-out causal evaluations. Slurm recorded exit code 0:0 for both
+jobs. Seed 1 ran for 1h50m13s and seed 2 ran for 1h50m34s. Seed 2 started two
+seconds after seed 1 ended. Each used one B200. The runtime checkpoint hashes
+match their recorded receipts.
+
+| Seed | Slurm job | Models with at least 95% retention | Mean retention | M9 retention |
+|---|---|---:|---:|---:|
+| 1 | 57295486 | 9/10 | 98.09% | 91.54% |
+| 2 | 57295487 | 9/10 | 97.99% | 88.24% |
+
+Retention uses the unchanged 95% threshold on 4,096 confirmation inputs per
+seed. M9 alone misses it in both seeds. Neither new checkpoint qualifies for
+the prespecified seed-level comparison. The faithful-seed agreement
+denominators are therefore zero. Per-model effects from these two checkpoints
+remain available as diagnostics. No new M9 refit was applied.
+
+M10 has the most consistent propagation result. At digit 4 its partial
+pathway and distributed advantage criteria pass in all three seeds. Compact
+native-read specificity is 27.60, 23.58 and 32.86 logits for seeds 0, 1 and 2.
+At digit 6, seed 1 meets the partial pathway criterion through chain length
+four. Seed 2 meets it through length two and misses it at lengths three and
+four. M6 repeats the digit-4 group advantage with 23.06, 23.04 and 24.30 logits
+of specificity. Its partial pathway criterion passes only in seed 2 there.
+The one-step pathway criteria for M5, M9 and M10 vary by seed and digit.
+These measurements support recurring model-specific effects. The full
+faithfulness requirement, complete cross-model circuit equivalence and the
+original Q1d remain unmet or unestablished.
+
+[Completed job receipts, held-out effects and training logs](results/replication_complete).
 
 The seed-0 CPU study completed 70 held-out model-context evaluations and
 produced 20 recursively traced candidate graphs and 188 finite edge checks. The strict sampler exhausted

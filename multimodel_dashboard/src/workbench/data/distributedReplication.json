@@ -1,0 +1,25 @@
+{
+  "seed_jobs": [
+    {
+      "seed": 1,
+      "job": "57295486",
+      "state": "COMPLETED",
+      "elapsed": "01:50:13",
+      "models_passing": 9,
+      "minimum_retention": 0.9154459772144037
+    },
+    {
+      "seed": 2,
+      "job": "57295487",
+      "state": "COMPLETED",
+      "elapsed": "01:50:34",
+      "models_passing": 9,
+      "minimum_retention": 0.8824056140911125
+    }
+  ],
+  "models_per_seed": 10,
+  "retention_inputs": 4096,
+  "faithfulness_threshold": 0.95,
+  "function_contexts_per_seed": 70,
+  "seed_level_replication_pass": false
+}
