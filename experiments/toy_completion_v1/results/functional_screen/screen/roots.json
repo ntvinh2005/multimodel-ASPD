@@ -1,0 +1,534 @@
+{
+  "analysis_git_commit": "21ae00cd0b98056bba97f0fdbf8f8fcc9a206b39",
+  "checkpoint_sha256": "91fb01bb8b74a633803f558e82f1df4bb414ad7ce5a6f42d0ea84284e043174a",
+  "candidates_sha256": "c4841a93e3e4c92357584126cc46b21f246158a00c466ee490709c3518a0cf26",
+  "group_results_sha256": "2060d9c08b72c2de4dbdfe10caabf230008b252b960d1fad4201ae3b73800e47",
+  "split": "validation",
+  "membership_labels_read": false,
+  "root_rule": "original top3 beta>0.17 per gate; select up to3 per model/function by minimum normal99 lower bound across native-read contrast and both norm controls",
+  "status": "EXPLORATORY_VALIDATION_SCREEN; ORIGINAL_Q1_UNCHANGED; FRESH_CONFIRMATION_REQUIRED",
+  "roots": {
+    "one_step_carry:1": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.9434015356895384,
+        "native_read_screening_score": 0.8529455192577793,
+        "validation_functional_score": 6.850535558939375
+      },
+      {
+        "matrix": [
+          1,
+          "k_proj"
+        ],
+        "feature": 969,
+        "site": "PRE",
+        "beta": 0.3503288473048504,
+        "native_read_screening_score": 0.08668078488888828,
+        "validation_functional_score": 0.011662378595390804
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.1705585314128863,
+        "native_read_screening_score": 0.04853637557033802,
+        "validation_functional_score": 0.00459164678901719
+      }
+    ],
+    "one_step_carry:2": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 906,
+        "site": "ATTN_WRITE",
+        "beta": 0.5748011072236071,
+        "native_read_screening_score": 0.4019528938249211,
+        "validation_functional_score": 1.3559162309992097
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 409,
+        "site": "ATTN_WRITE",
+        "beta": 0.47705414818262176,
+        "native_read_screening_score": 0.2946592093326685,
+        "validation_functional_score": 1.0226797455588106
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.1820046857122241,
+        "native_read_screening_score": 0.019909773773265648,
+        "validation_functional_score": 0.2774266136134971
+      }
+    ],
+    "one_step_carry:3": [
+      {
+        "matrix": [
+          0,
+          "up_proj"
+        ],
+        "feature": 878,
+        "site": "MLP_IN",
+        "beta": 0.3237671043681717,
+        "native_read_screening_score": 0.09676263960401627,
+        "validation_functional_score": 0.21538934386001923
+      }
+    ],
+    "one_step_carry:4": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.6241032768560905,
+        "native_read_screening_score": 0.5214425663495943,
+        "validation_functional_score": 1.7745224450024046
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 473,
+        "site": "ATTN_WRITE",
+        "beta": 0.47222227668448913,
+        "native_read_screening_score": 0.3664864466531651,
+        "validation_functional_score": 0.6521393950293267
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 409,
+        "site": "ATTN_WRITE",
+        "beta": 0.6790348026219502,
+        "native_read_screening_score": 0.6232921631153211,
+        "validation_functional_score": 0.38466739406706774
+      }
+    ],
+    "one_step_carry:5": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 906,
+        "site": "ATTN_WRITE",
+        "beta": 0.3862294127053873,
+        "native_read_screening_score": 0.3058456230207173,
+        "validation_functional_score": 3.9813494205092774
+      },
+      {
+        "matrix": [
+          0,
+          "up_proj"
+        ],
+        "feature": 786,
+        "site": "MLP_IN",
+        "beta": 0.4356779551959732,
+        "native_read_screening_score": 0.2598105970870193,
+        "validation_functional_score": 0.20204660571469368
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 409,
+        "site": "ATTN_WRITE",
+        "beta": 0.37910960878692485,
+        "native_read_screening_score": 0.32722324262809155,
+        "validation_functional_score": 0.0639265579367323
+      }
+    ],
+    "one_step_carry:6": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 906,
+        "site": "ATTN_WRITE",
+        "beta": 0.3467652699558553,
+        "native_read_screening_score": 0.2210693749162885,
+        "validation_functional_score": 0.8352773997785936
+      }
+    ],
+    "one_step_carry:7": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.35898339651288536,
+        "native_read_screening_score": 0.09170822744933739,
+        "validation_functional_score": 3.3277967367567363
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 37,
+        "site": "ATTN_WRITE",
+        "beta": 0.23220655290461578,
+        "native_read_screening_score": 0.06431422970360315,
+        "validation_functional_score": 1.6252994042118285
+      },
+      {
+        "matrix": [
+          0,
+          "gate_proj"
+        ],
+        "feature": 692,
+        "site": "MLP_IN",
+        "beta": 0.6232726208995822,
+        "native_read_screening_score": 0.08327444419188286,
+        "validation_functional_score": 0.8673375345828577
+      }
+    ],
+    "one_step_carry:8": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.2446330888643836,
+        "native_read_screening_score": 0.012203894351468899,
+        "validation_functional_score": 0.5207494795421934
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 37,
+        "site": "ATTN_WRITE",
+        "beta": 0.19327637158830327,
+        "native_read_screening_score": -0.0019380468242151346,
+        "validation_functional_score": 0.44833238486086613
+      }
+    ],
+    "one_step_carry:9": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 867,
+        "site": "ATTN_WRITE",
+        "beta": 0.40861484392742,
+        "native_read_screening_score": 0.19286262276172278,
+        "validation_functional_score": 1.2873265683943171
+      },
+      {
+        "matrix": [
+          1,
+          "up_proj"
+        ],
+        "feature": 692,
+        "site": "MLP_IN",
+        "beta": 0.4740020751734891,
+        "native_read_screening_score": 0.5743997052024327,
+        "validation_functional_score": 0.34713280262447915
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 37,
+        "site": "ATTN_WRITE",
+        "beta": 0.7749003729322486,
+        "native_read_screening_score": 0.5241459255432964,
+        "validation_functional_score": 0.13406750790755176
+      }
+    ],
+    "one_step_carry:10": [
+      {
+        "matrix": [
+          2,
+          "o_proj"
+        ],
+        "feature": 906,
+        "site": "ATTN_WRITE",
+        "beta": 0.8311469286728931,
+        "native_read_screening_score": 0.7416262091378815,
+        "validation_functional_score": 0.8933252863423489
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 37,
+        "site": "ATTN_WRITE",
+        "beta": 0.23933308505739842,
+        "native_read_screening_score": 0.14760894382023038,
+        "validation_functional_score": 0.7278598791004298
+      },
+      {
+        "matrix": [
+          2,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.681680941374373,
+        "native_read_screening_score": 0.6512163415212832,
+        "validation_functional_score": 0.5935529189424762
+      }
+    ],
+    "carry_propagation:1": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.9507055504844921,
+        "native_read_screening_score": 0.8500639727784364,
+        "validation_functional_score": 1.6133281704764375
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.1769414963475646,
+        "native_read_screening_score": -0.0009146041741299397,
+        "validation_functional_score": 0.014242878434192016
+      }
+    ],
+    "carry_propagation:2": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.18429501482404284,
+        "native_read_screening_score": 0.002855334078987311,
+        "validation_functional_score": 0.10811119593786897
+      },
+      {
+        "matrix": [
+          0,
+          "gate_proj"
+        ],
+        "feature": 878,
+        "site": "MLP_IN",
+        "beta": 0.22839853372608002,
+        "native_read_screening_score": 0.005418041604373787,
+        "validation_functional_score": 0.0644612036343854
+      }
+    ],
+    "carry_propagation:3": [
+      {
+        "matrix": [
+          0,
+          "up_proj"
+        ],
+        "feature": 878,
+        "site": "MLP_IN",
+        "beta": 0.3221159735345199,
+        "native_read_screening_score": 0.000991824490792725,
+        "validation_functional_score": 0.13685561725168127
+      }
+    ],
+    "carry_propagation:4": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.6130912700946942,
+        "native_read_screening_score": 0.5838050938466888,
+        "validation_functional_score": 2.1988725291075806
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 473,
+        "site": "ATTN_WRITE",
+        "beta": 0.46467860473688816,
+        "native_read_screening_score": 0.3899593894994341,
+        "validation_functional_score": 0.7332510465436581
+      },
+      {
+        "matrix": [
+          0,
+          "gate_proj"
+        ],
+        "feature": 786,
+        "site": "MLP_IN",
+        "beta": 0.2644562749178387,
+        "native_read_screening_score": 0.00021295633961107896,
+        "validation_functional_score": 0.023227754453160273
+      }
+    ],
+    "carry_propagation:5": [
+      {
+        "matrix": [
+          0,
+          "up_proj"
+        ],
+        "feature": 786,
+        "site": "MLP_IN",
+        "beta": 0.43151783830718604,
+        "native_read_screening_score": 0.07541074185856207,
+        "validation_functional_score": 0.13673838468885458
+      }
+    ],
+    "carry_propagation:7": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.34488547057456265,
+        "native_read_screening_score": 0.001363710772418611,
+        "validation_functional_score": 0.029064323608999767
+      },
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 37,
+        "site": "ATTN_WRITE",
+        "beta": 0.20982439267021047,
+        "native_read_screening_score": 0.001055486663134761,
+        "validation_functional_score": 0.010330066589642552
+      },
+      {
+        "matrix": [
+          0,
+          "gate_proj"
+        ],
+        "feature": 692,
+        "site": "MLP_IN",
+        "beta": 0.6817334426620828,
+        "native_read_screening_score": 0.002040570636988694,
+        "validation_functional_score": 0.008779458384976322
+      }
+    ],
+    "carry_propagation:8": [
+      {
+        "matrix": [
+          0,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.2454752500888093,
+        "native_read_screening_score": 5.585340955728366e-05,
+        "validation_functional_score": 0.00388396314030549
+      }
+    ],
+    "carry_propagation:9": [
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 867,
+        "site": "ATTN_WRITE",
+        "beta": 0.4314422586930211,
+        "native_read_screening_score": 0.5007838719239739,
+        "validation_functional_score": 1.1346145289153116
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 906,
+        "site": "ATTN_WRITE",
+        "beta": 0.6766010727443823,
+        "native_read_screening_score": 0.5284831752531242,
+        "validation_functional_score": 0.2822080030021584
+      },
+      {
+        "matrix": [
+          1,
+          "o_proj"
+        ],
+        "feature": 408,
+        "site": "ATTN_WRITE",
+        "beta": 0.21458192046114702,
+        "native_read_screening_score": 0.24793664725988399,
+        "validation_functional_score": 0.23403485324762266
+      }
+    ],
+    "carry_propagation:10": [
+      {
+        "matrix": [
+          2,
+          "o_proj"
+        ],
+        "feature": 925,
+        "site": "ATTN_WRITE",
+        "beta": 0.7014367655417606,
+        "native_read_screening_score": 1.0446612985572221,
+        "validation_functional_score": 0.9602158273076171
+      },
+      {
+        "matrix": [
+          2,
+          "o_proj"
+        ],
+        "feature": 906,
+        "site": "ATTN_WRITE",
+        "beta": 0.930469407076356,
+        "native_read_screening_score": 1.172089644318482,
+        "validation_functional_score": 0.8576430519843921
+      },
+      {
+        "matrix": [
+          2,
+          "o_proj"
+        ],
+        "feature": 473,
+        "site": "ATTN_WRITE",
+        "beta": 0.4803513342560239,
+        "native_read_screening_score": 0.6155279970992702,
+        "validation_functional_score": 0.49392027847108083
+      }
+    ]
+  }
+}

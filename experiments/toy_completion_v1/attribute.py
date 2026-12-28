@@ -202,7 +202,13 @@ def main():
         raise SystemExit("exactly one allocated GPU must be visible")
     _, EV = legacy_modules(a.code_root)
     import data
-    st, world, enc, _, comps = EV.load_state(str(a.archive_root / "runs/nat_v1"), str(a.checkpoint), torch.device(a.device))
+    population = Path(candidate['source_checkpoint']).parent.parent
+    expected = {e['path']: e for e in json.loads((a.archive_root / 'ARCHIVE_MANIFEST.json').read_text())['entries']}
+    source_models = {str(path): sha256(path) for path in sorted(population.glob('model_*.pt'))}
+    assert len(source_models) == 10
+    for path, digest in source_models.items():
+        assert digest == expected[Path(path).relative_to(a.archive_root).as_posix()]['sha256']
+    st, world, enc, _, comps = EV.load_state(str(population), str(a.checkpoint), torch.device(a.device))
     assert tensor_state_sha(st["enc"]) == candidate["encoder_sha256"]
     assert norm_state_sha(st["norm"]) == candidate["normalization_sha256"]
     C = st["args"]["C"]
@@ -226,6 +232,7 @@ def main():
     write_json(a.out / "input_cases.json", input_records)
     write_json(a.out / "group_effects.json", dict(analysis_git_commit=git_sha(), checkpoint=str(a.checkpoint),
                checkpoint_sha256=a.checkpoint_sha256, candidates_sha256=a.candidates_sha256,
+               source_models_sha256=source_models, population=population.name,
                input_cases_sha256=sha256(a.out / "input_cases.json"), split=a.split, seed=a.seed,
                membership_labels_read=False, causal_status="GROUP_EVIDENCE_NOT_YET_A_VALIDATED_CIRCUIT",
                Q1_status="ORIGINAL_SINGLE_FEATURE_Q1_AND_REPLICATION_REMAIN_SEPARATE", rows=rows))
