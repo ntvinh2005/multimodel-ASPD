@@ -1,0 +1,25 @@
+{
+  "commit": "bde95c6887daeef52c61e6e9b14434312fe9e2e3",
+  "allocated_bytes": 842425294848,
+  "reserved_bytes": 2000000000,
+  "discovery_sha256": "00ca7907c1dd56c34432c853e66ed7503241f1727241dc151d46464c411ccad8",
+  "confirmation_sha256": "80e54416ca830e430edd0d6ed0a7c5ece53635ee492a5a6aaa259cf15b1eb050",
+  "gpu_limit": 1,
+  "jobs": [
+    {
+      "seed": 1,
+      "job_id": "57295486",
+      "artifact_dir": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-artifacts/official-seed1"
+    },
+    {
+      "seed": 2,
+      "job_id": "57295487",
+      "artifact_dir": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-artifacts/official-seed2"
+    }
+  ],
+  "observed": {
+    "57295486": "RUNNING",
+    "57295487": "PENDING (Dependency)"
+  },
+  "completed_seed_results": 0
+}

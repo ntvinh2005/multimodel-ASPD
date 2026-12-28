@@ -32,6 +32,9 @@ The completion-stage [scientific report](experiments/toy_completion_v1/SCIENTIFI
 records the functional-faithfulness repair, failed original Q1, candidate parameter
 paths and controlled three-seed diagnostics. The built research frontend exposes
 these measurements at `?toy-completion`; complete shared circuits remain unvalidated.
+The [distributed carry follow-up](experiments/toy_distributed_v1/REPORT.md) adds
+paired propagation blockers, group interactions and recursive pathway tests on
+the repaired natural checkpoint.
 
 To inspect a downloaded multi-model analysis in the browser, follow the copy-paste Windows and
 HiPerGator instructions in [`multimodel_dashboard/README.md`](multimodel_dashboard/README.md). The

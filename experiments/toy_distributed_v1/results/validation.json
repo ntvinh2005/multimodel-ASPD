@@ -1,0 +1,29 @@
+{
+  "cpu_tests": {
+    "command": ".venv/bin/pytest -q tests/test_toy_completion.py",
+    "observed": "26 passed in 14.30s"
+  },
+  "frontend_tests": {
+    "command": "node node_modules/vitest/vitest.mjs run --reporter=dot",
+    "observed": "79 passed in 9.54s"
+  },
+  "frontend_typecheck": "tsc -b --pretty false completed",
+  "frontend_build": "vite build completed in 10.49s",
+  "frontend_http": {
+    "status": "PASS",
+    "scope": "local HTTP index/query and compiled asset integrity; no manual browser review",
+    "query_route": "?toy-completion",
+    "assets": [
+      "/assets/index-DvwePKFv.js",
+      "/assets/index-D1Yhm-xq.css"
+    ]
+  },
+  "preserved_result_files": 60,
+  "recovered_rare_chain_results": 10,
+  "total_confirmed_rows": 70,
+  "benchmark": "seed-0 natural-population fixed-gate paired interventions",
+  "graph_count": 20,
+  "finite_edges": 188,
+  "full_shared_circuits_established": false,
+  "queued_seed_results_available": 0
+}

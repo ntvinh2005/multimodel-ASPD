@@ -1,0 +1,76 @@
+confirmation one_step_carry:M1 4 0
+confirmation one_step_carry:M2 4 0
+confirmation one_step_carry:M3 4 0
+confirmation one_step_carry:M4 4 0
+confirmation one_step_carry:M5 4 0
+confirmation one_step_carry:M6 4 0
+confirmation one_step_carry:M7 4 0
+confirmation one_step_carry:M8 4 0
+confirmation one_step_carry:M9 4 0
+confirmation one_step_carry:M10 4 0
+confirmation one_step_carry:M1 6 0
+confirmation one_step_carry:M2 6 0
+confirmation one_step_carry:M3 6 0
+confirmation one_step_carry:M4 6 0
+confirmation one_step_carry:M5 6 0
+confirmation one_step_carry:M6 6 0
+confirmation one_step_carry:M7 6 0
+confirmation one_step_carry:M8 6 0
+confirmation one_step_carry:M9 6 0
+confirmation one_step_carry:M10 6 0
+confirmation carry_propagation:M1 4 1
+confirmation carry_propagation:M2 4 1
+confirmation carry_propagation:M3 4 1
+confirmation carry_propagation:M4 4 1
+confirmation carry_propagation:M5 4 1
+confirmation carry_propagation:M6 4 1
+confirmation carry_propagation:M7 4 1
+confirmation carry_propagation:M8 4 1
+confirmation carry_propagation:M9 4 1
+confirmation carry_propagation:M10 4 1
+confirmation carry_propagation:M1 6 1
+confirmation carry_propagation:M2 6 1
+confirmation carry_propagation:M3 6 1
+confirmation carry_propagation:M4 6 1
+confirmation carry_propagation:M5 6 1
+confirmation carry_propagation:M6 6 1
+confirmation carry_propagation:M7 6 1
+confirmation carry_propagation:M8 6 1
+confirmation carry_propagation:M9 6 1
+confirmation carry_propagation:M10 6 1
+confirmation carry_propagation:M1 6 2
+confirmation carry_propagation:M2 6 2
+confirmation carry_propagation:M3 6 2
+confirmation carry_propagation:M4 6 2
+confirmation carry_propagation:M5 6 2
+confirmation carry_propagation:M6 6 2
+confirmation carry_propagation:M7 6 2
+confirmation carry_propagation:M8 6 2
+confirmation carry_propagation:M9 6 2
+confirmation carry_propagation:M10 6 2
+confirmation carry_propagation:M1 6 3
+confirmation carry_propagation:M2 6 3
+confirmation carry_propagation:M3 6 3
+confirmation carry_propagation:M4 6 3
+confirmation carry_propagation:M5 6 3
+confirmation carry_propagation:M6 6 3
+confirmation carry_propagation:M7 6 3
+confirmation carry_propagation:M8 6 3
+confirmation carry_propagation:M9 6 3
+confirmation carry_propagation:M10 6 3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-20261228/experiments/toy_distributed_v1/run.py", line 372, in <module>
+    main()
+    ~~~~^^
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-20261228/experiments/toy_distributed_v1/run.py", line 347, in main
+    valid, blocked, ids = contexts(code, data, count, digit, chain, split,
+                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   seed + 100 * chain + digit, excluded)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-20261228/experiments/toy_distributed_v1/intervene.py", line 51, in contexts
+    paired = paired_cases(code, data, count, digit, chain, split, seed, excluded)
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-20261228/experiments/toy_distributed_v1/intervene.py", line 45, in paired_cases
+    raise RuntimeError("could not sample disjoint matched triples in the requested split")
+RuntimeError: could not sample disjoint matched triples in the requested split
