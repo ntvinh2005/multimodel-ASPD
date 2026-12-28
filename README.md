@@ -28,6 +28,10 @@ The upstream single-model ASPD paths remain unchanged.
 The ten-model toy experiments, including their code, formulations, recorded results,
 and run evidence, are archived in
 [`evaluations/minhdatle/toy_models/`](evaluations/minhdatle/toy_models/ARCHIVE.md).
+The completion-stage [scientific report](experiments/toy_completion_v1/SCIENTIFIC_REPORT.md)
+records the functional-faithfulness repair, failed original Q1, candidate parameter
+paths and controlled three-seed diagnostics. The built research frontend exposes
+these measurements at `?toy-completion`; complete shared circuits remain unvalidated.
 
 To inspect a downloaded multi-model analysis in the browser, follow the copy-paste Windows and
 HiPerGator instructions in [`multimodel_dashboard/README.md`](multimodel_dashboard/README.md). The

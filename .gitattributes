@@ -8,3 +8,7 @@
 *.jsonl text eol=lf
 *.sh text eol=lf
 *.sbatch text eol=lf
+# Generated renderers retain SVG path spacing and literal dataset strings.
+multimodel_dashboard/dist/** -whitespace
+experiments/toy_completion_v1/results/release_v2/*.svg -whitespace
+experiments/toy_completion_v1/results/**/*.csv text eol=lf

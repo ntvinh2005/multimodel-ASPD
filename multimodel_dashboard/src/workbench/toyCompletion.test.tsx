@@ -1,0 +1,27 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
+import App from "../App";
+import ToyCompletion from "./ToyCompletion";
+import data from "./data/toyCompletion.json";
+
+afterEach(() => vi.unstubAllGlobals());
+
+it("shows failed Q1 and candidate evidence without promoting the desired claim", () => {
+  const html = renderToStaticMarkup(<ToyCompletion />);
+  expect(html).toContain("Model attribution remains unresolved");
+  expect(html).toContain("0.5375");
+  expect(html).toContain("CANDIDATE GRAPH");
+  expect(html).toContain("insufficiently powered");
+  expect(html).toContain("First-order context E");
+  expect(html).toContain("Exact parent-ablation effect");
+  expect(data.functional_faithfulness).toHaveLength(10);
+  expect(data.functional_faithfulness.every(row => row.retention >= 0.95)).toBe(true);
+  expect(data.Q1.Q1b_historical_reference.passed).toBe(false);
+});
+
+it("opens the self-contained arithmetic view from its query route", () => {
+  vi.stubGlobal("window", { location: { search: "?toy-completion" } });
+  const html = renderToStaticMarkup(<App />);
+  expect(html).toContain("Arithmetic experiment notebook");
+  expect(html).toContain(data.checkpoint_sha256);
+});
