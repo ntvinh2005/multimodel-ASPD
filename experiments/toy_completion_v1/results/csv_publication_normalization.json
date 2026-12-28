@@ -1,0 +1,65 @@
+{
+  "policy": "CSV publication copies use LF to match Git normalization; numerical values unchanged; original raw bytes retained",
+  "files": {
+    "controlled_replay/model_effects.csv": {
+      "raw_sha256": "3c7cfe1e2c401b0f7aed1a6512e9576114b733c9de1437570f57c421317888c5",
+      "published_lf_sha256": "65b7876e5cdb5999f420b46e7af204f53619c183a0aaf6c054ce8ab73d688592",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/controlled_replay/model_effects.csv"
+    },
+    "native_reference/reference_membership.csv": {
+      "raw_sha256": "26250e1af08df309999ff159cb06365154b2187c42b0224f1c18a04d28b012fc",
+      "published_lf_sha256": "f73337124190d810a3e3a1a7f8ac2cb7fcc99c217e87d1bae05fa9cbc4a1cc78",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/native_reference/reference_membership.csv"
+    },
+    "phase0/historical_per_model.csv": {
+      "raw_sha256": "de30d9bd534b5c12082a2337b6c8661af2b2391f7064b943e5865c5dbac60c23",
+      "published_lf_sha256": "8edbc74c08c4967a24a38b92318dfe86446658d7709c5f7a737ab9da9de9ae93",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/phase0/historical_per_model.csv"
+    },
+    "phase1_diagnostics/historical_reproduction/accuracy.csv": {
+      "raw_sha256": "625c56b5cf9b67d403ae7ddb4470d8dcd123b14eb005c4cd5773247502600309",
+      "published_lf_sha256": "e96d84375f3b645c8713c4756ea95ce321f248253fcb7fabfaba8da16240214a",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/phase1_diagnostics/historical_reproduction/accuracy.csv"
+    },
+    "phase1_diagnostics/validation_localization/accuracy.csv": {
+      "raw_sha256": "26ebe755a99fdc04519430894040276d870c4df0d4f605f25b2a7b3c90283495",
+      "published_lf_sha256": "5386fe0d9dc08f793770d5deaeacd67a3cfb64cce6f35d7c3f47e3497038693d",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/phase1_diagnostics/validation_localization/accuracy.csv"
+    },
+    "phase1_refit/fresh_functional_confirmation/accuracy.csv": {
+      "raw_sha256": "c0381d933e2ec55109633079da84a6430d3ace0a23fbabf3020e0567b6946c69",
+      "published_lf_sha256": "a719923301276bdb284b81aa09811202f64fb666b4543c3d713dd9c4eeff90cf",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/phase1_refit/fresh_functional_confirmation/accuracy.csv"
+    },
+    "q1_frozen/confirmation/attribution.csv": {
+      "raw_sha256": "1c21c9bbe389eb70c60b0e2beb264349608cf26029a4a398fb74e75fbd240282",
+      "published_lf_sha256": "39e95fbaa3c510856ed841e26bb4ad64ca0b43dd80c87d5e48c959d5d4a085ad",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/publication_source_csv/q1_frozen/confirmation/attribution.csv"
+    },
+    "release_v2/component_path_effects.csv": {
+      "raw_sha256": "bece998106f0622f6a9adb4f414ac5a4a093562b77ed92375e4d98d528e45ea4",
+      "published_lf_sha256": "edde2d9366662659dd86802b54ec6085a8ccc0d02554a3a27fb76c393ed7e8f3",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/artifacts/release_v2/component_path_effects.csv"
+    },
+    "release_v2/dictionary_utilization.csv": {
+      "raw_sha256": "c25341450766b7f87e611bb7bfa39bda52b447e2bc672aa46e12243ac1b133bc",
+      "published_lf_sha256": "9eb9c3176027f3b8c3ff657aaf7ef4df9889ee6ce6480f98d2f7365bd6fe6cfd",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/artifacts/release_v2/dictionary_utilization.csv"
+    },
+    "release_v2/group_attribution.csv": {
+      "raw_sha256": "3e4d655f653c0c2e3e5bdd62bdab7956bdf07a3f4a9e7ce008e09e3011110a56",
+      "published_lf_sha256": "270653b8324db7af1c4d7a8b8f30f5e3f5493234050d5d2ba32f5db4cd8930c7",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/artifacts/release_v2/group_attribution.csv"
+    },
+    "release_v2/matrix_and_activation_fidelity.csv": {
+      "raw_sha256": "5f5980d08b6e8f9b5da1f26e6bbe766c56c0465b28c49983c850972e6baa7241",
+      "published_lf_sha256": "7355c64b92688d870db210a326ff34d4665046818c1ab038359b2e7ef9da4ded",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/artifacts/release_v2/matrix_and_activation_fidelity.csv"
+    },
+    "release_v2/model_mechanism_attribution.csv": {
+      "raw_sha256": "148537bf07fcffdffc3db7cf76a50a510b3bfe8ba3b715c4c927f1363be31545",
+      "published_lf_sha256": "941b8ae9fb06a9ce020d3d3d582bb032863e38283b2c390f6ffa8298130cd9e6",
+      "raw_copy": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/artifacts/release_v2/model_mechanism_attribution.csv"
+    }
+  }
+}

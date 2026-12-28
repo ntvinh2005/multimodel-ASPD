@@ -1,0 +1,2694 @@
+{
+  "population": "pop_v1",
+  "dictionary_seeds": 3,
+  "new_training": false,
+  "source_models_reused": true,
+  "analysis_git_commit": "0fce71ef0eafe6497a88032ea67556f5c0a08ada",
+  "analysis_code_sha256": "e0a25aba9816cc90908fb873a2331074da581f7a73318f4ae68c5b7a0c6a3ad7",
+  "source_configuration": "two-site C512 K8 staged, preserved seed0/1/2",
+  "faithfulness_status": "FAILED_HISTORICAL_GATE; worst retentions approximately 0.828/0.762/0.724",
+  "natural_population_Q1d": "NOT_ESTABLISHED; these are different population/configuration checkpoints",
+  "seeds": [
+    {
+      "seed": 0,
+      "checkpoint": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/state.pt",
+      "checkpoint_sha256": "e6eb7d099823f43c7c350e3add473e843341ab6f7b540e2f55162380643e04a6",
+      "candidate_sha256": "3fdbac4b48695c7064fc5fb24603bf2be5cb7cbbafd31304d1373ee149d11998",
+      "encoder_sha256": "bcea57bf879ffe90a7169b32c983bdc6f8a168454cf210a727f1f5bea74fb8f5",
+      "input_cases_sha256": "2c7c4c8629754bd9d9895754ab84f6fd231c313b7dce6800525690a44f0230b1",
+      "C_per_site": 512,
+      "K_per_site": 8,
+      "candidates": {
+        "one_step_carry": 3,
+        "carry_propagation": 4
+      }
+    },
+    {
+      "seed": 1,
+      "checkpoint": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s1/state.pt",
+      "checkpoint_sha256": "404e44566e782843e68d0293b41462f698ae6615758454e86a7bd859eba7d03a",
+      "candidate_sha256": "21a2573e34b3e75bb8c9414bf448f62eebc102153051bf256f509311da54163c",
+      "encoder_sha256": "9877da590a05f8de8fa101f5d40920df09db06e25d0734bc738c1d1b5310046d",
+      "input_cases_sha256": "2c7c4c8629754bd9d9895754ab84f6fd231c313b7dce6800525690a44f0230b1",
+      "C_per_site": 512,
+      "K_per_site": 8,
+      "candidates": {
+        "one_step_carry": 3,
+        "carry_propagation": 3
+      }
+    },
+    {
+      "seed": 2,
+      "checkpoint": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s2/state.pt",
+      "checkpoint_sha256": "455cae961b3afe38286e962ca270aa314fdc58c9212b03381048a9230951f836",
+      "candidate_sha256": "96111a4c30e8cc39cd36eb9cab828a3cce0b50ab4bf90786db56eb1701552a9a",
+      "encoder_sha256": "a9cea35f503560853c97993cf650ea63cf1495fff163fcb79ccfe1ca9f3d5aef",
+      "input_cases_sha256": "2c7c4c8629754bd9d9895754ab84f6fd231c313b7dce6800525690a44f0230b1",
+      "C_per_site": 512,
+      "K_per_site": 8,
+      "candidates": {
+        "one_step_carry": 4,
+        "carry_propagation": 4
+      }
+    }
+  ],
+  "ranking_comparisons": [
+    {
+      "seed": 0,
+      "mechanism": "one_step_carry",
+      "descriptive_group_ranking_auroc": 1.0,
+      "positive_models": 9,
+      "behavioral_negative_models": 1,
+      "negatives_with_positive_read_99_lower": 0,
+      "interpretation": "Group score diagnostic; not original within-feature Q1 and not a faithful-decomposition pass"
+    },
+    {
+      "seed": 0,
+      "mechanism": "carry_propagation",
+      "descriptive_group_ranking_auroc": 1.0,
+      "positive_models": 7,
+      "behavioral_negative_models": 3,
+      "negatives_with_positive_read_99_lower": 3,
+      "interpretation": "Group score diagnostic; not original within-feature Q1 and not a faithful-decomposition pass"
+    },
+    {
+      "seed": 1,
+      "mechanism": "one_step_carry",
+      "descriptive_group_ranking_auroc": 1.0,
+      "positive_models": 9,
+      "behavioral_negative_models": 1,
+      "negatives_with_positive_read_99_lower": 0,
+      "interpretation": "Group score diagnostic; not original within-feature Q1 and not a faithful-decomposition pass"
+    },
+    {
+      "seed": 1,
+      "mechanism": "carry_propagation",
+      "descriptive_group_ranking_auroc": 1.0,
+      "positive_models": 7,
+      "behavioral_negative_models": 3,
+      "negatives_with_positive_read_99_lower": 2,
+      "interpretation": "Group score diagnostic; not original within-feature Q1 and not a faithful-decomposition pass"
+    },
+    {
+      "seed": 2,
+      "mechanism": "one_step_carry",
+      "descriptive_group_ranking_auroc": 1.0,
+      "positive_models": 9,
+      "behavioral_negative_models": 1,
+      "negatives_with_positive_read_99_lower": 0,
+      "interpretation": "Group score diagnostic; not original within-feature Q1 and not a faithful-decomposition pass"
+    },
+    {
+      "seed": 2,
+      "mechanism": "carry_propagation",
+      "descriptive_group_ranking_auroc": 1.0,
+      "positive_models": 7,
+      "behavioral_negative_models": 3,
+      "negatives_with_positive_read_99_lower": 2,
+      "interpretation": "Group score diagnostic; not original within-feature Q1 and not a faithful-decomposition pass"
+    }
+  ],
+  "effect_correlations": [
+    {
+      "mechanism": "one_step_carry",
+      "seeds": [
+        0,
+        1
+      ],
+      "per_model_effect_pearson": 0.9078131319776573,
+      "interpretation": "Continuous function-level score stability, not component-ID overlap or Q1d membership stability"
+    },
+    {
+      "mechanism": "one_step_carry",
+      "seeds": [
+        0,
+        2
+      ],
+      "per_model_effect_pearson": 0.8731321544604782,
+      "interpretation": "Continuous function-level score stability, not component-ID overlap or Q1d membership stability"
+    },
+    {
+      "mechanism": "one_step_carry",
+      "seeds": [
+        1,
+        2
+      ],
+      "per_model_effect_pearson": 0.9100756130733493,
+      "interpretation": "Continuous function-level score stability, not component-ID overlap or Q1d membership stability"
+    },
+    {
+      "mechanism": "carry_propagation",
+      "seeds": [
+        0,
+        1
+      ],
+      "per_model_effect_pearson": 0.8933293618060094,
+      "interpretation": "Continuous function-level score stability, not component-ID overlap or Q1d membership stability"
+    },
+    {
+      "mechanism": "carry_propagation",
+      "seeds": [
+        0,
+        2
+      ],
+      "per_model_effect_pearson": 0.8952311004337127,
+      "interpretation": "Continuous function-level score stability, not component-ID overlap or Q1d membership stability"
+    },
+    {
+      "mechanism": "carry_propagation",
+      "seeds": [
+        1,
+        2
+      ],
+      "per_model_effect_pearson": 0.9487222521111323,
+      "interpretation": "Continuous function-level score stability, not component-ID overlap or Q1d membership stability"
+    }
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "model": 1,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 18.194866943359376,
+        "ci95": [
+          16.786992988586427,
+          19.583116455078127
+        ],
+        "normal99_lower": 16.37033792591938,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 32.886802673339844,
+        "ci95": [
+          32.5224494934082,
+          33.24288379669189
+        ],
+        "normal99_lower": 32.397934819908514,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -15.400407040119171,
+        "ci95": [
+          -16.95943263940513,
+          -13.854345943443477
+        ],
+        "normal99_lower": -17.439659065584276,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -2.5257895082235335,
+        "ci95": [
+          -3.0911699067801237,
+          -1.9907989879697563
+        ],
+        "normal99_lower": -3.2504282472845025,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 2,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 18.696044921875,
+        "ci95": [
+          17.222731246948243,
+          20.110403022766114
+        ],
+        "normal99_lower": 16.8125647842108,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 35.974937438964844,
+        "ci95": [
+          35.36730697631836,
+          36.59922275543212
+        ],
+        "normal99_lower": 35.161827216512506,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 3.1300057783722877,
+        "ci95": [
+          2.706679086647928,
+          3.5581761836633086
+        ],
+        "normal99_lower": 2.563098300474618,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 5.512166839838028,
+        "ci95": [
+          5.126813372857868,
+          5.889083215035498
+        ],
+        "normal99_lower": 4.996723162660438,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 3,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 18.44290885925293,
+        "ci95": [
+          16.99781538963318,
+          19.85191102027893
+        ],
+        "normal99_lower": 16.576543771620408,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 29.20075569152832,
+        "ci95": [
+          28.310656480789184,
+          30.083170251846315
+        ],
+        "normal99_lower": 28.036216213773894,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -10.472464209794998,
+        "ci95": [
+          -11.374966365471483,
+          -9.51731745120138
+        ],
+        "normal99_lower": -11.723023583798167,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -2.2945538491010664,
+        "ci95": [
+          -2.849236831702292,
+          -1.7389975262060764
+        ],
+        "normal99_lower": -3.026033366067482,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 4,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 18.532734680175782,
+        "ci95": [
+          17.082508430480956,
+          19.9469828414917
+        ],
+        "normal99_lower": 16.662063901735696,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 34.747067260742185,
+        "ci95": [
+          34.19215847015381,
+          35.31899040222168
+        ],
+        "normal99_lower": 34.00288917969485,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -1.9527196660637856,
+        "ci95": [
+          -2.627232733219862,
+          -1.2940416073426604
+        ],
+        "normal99_lower": -2.8392214134089286,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 7.237239584326744,
+        "ci95": [
+          6.922678470574319,
+          7.565262665301561
+        ],
+        "normal99_lower": 6.800698457873249,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 5,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 45.33107069432735,
+        "ci95": [
+          41.809557441249495,
+          48.86225208342075
+        ],
+        "normal99_lower": 40.6884096398878,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 85.71068459004164,
+        "ci95": [
+          84.53444837260992,
+          86.85785689728336
+        ],
+        "normal99_lower": 84.20878075988685,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 11.17338977009058,
+        "ci95": [
+          10.584372150599956,
+          11.748987093940377
+        ],
+        "normal99_lower": 10.449786780577016,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 12.038487696647644,
+        "ci95": [
+          11.416983779072762,
+          12.679546543136238
+        ],
+        "normal99_lower": 11.224646706318607,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 6,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 42.75545849204063,
+        "ci95": [
+          39.44653996542096,
+          46.049640934318305
+        ],
+        "normal99_lower": 38.37797821155372,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 74.41062995735555,
+        "ci95": [
+          72.78877962176688,
+          75.947873283457
+        ],
+        "normal99_lower": 72.34191287272222,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 10.014998804032803,
+        "ci95": [
+          9.504054988138376,
+          10.5414464815706
+        ],
+        "normal99_lower": 9.323502337118944,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 16.170414477586746,
+        "ci95": [
+          15.491869981512426,
+          16.877329412661492
+        ],
+        "normal99_lower": 15.238687610200415,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 7,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 28.033597852289677,
+        "ci95": [
+          25.780616955459116,
+          30.248132942989468
+        ],
+        "normal99_lower": 25.108918263652306,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 52.84431151151657,
+        "ci95": [
+          51.87552930824459,
+          53.77490495225415
+        ],
+        "normal99_lower": 51.63941411654974,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 3.2039910688996316,
+        "ci95": [
+          2.7947327034547924,
+          3.6377229634672403
+        ],
+        "normal99_lower": 2.6465102196397883,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 5.277794808149338,
+        "ci95": [
+          4.879818882662803,
+          5.696679398491979
+        ],
+        "normal99_lower": 4.733681983421358,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 8,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 10.302085876464844,
+        "ci95": [
+          9.264502258300782,
+          11.40055263519287
+        ],
+        "normal99_lower": 8.836292577127777,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 21.181094360351562,
+        "ci95": [
+          20.085505561828615,
+          22.358409461975096
+        ],
+        "normal99_lower": 19.669341726325136,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 2.499168987572193,
+        "ci95": [
+          2.3528857294842602,
+          2.6684069488942623
+        ],
+        "normal99_lower": 2.29229277517874,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 3.5169742330908775,
+        "ci95": [
+          3.3156206100806593,
+          3.7227291627228256
+        ],
+        "normal99_lower": 3.2550123692584343,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 9,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 9.973045349121094,
+        "ci95": [
+          9.106124687194823,
+          10.836160354614258
+        ],
+        "normal99_lower": 8.823393741557963,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 20.623043823242188,
+        "ci95": [
+          19.880942573547365,
+          21.395290908813475
+        ],
+        "normal99_lower": 19.667761244698415,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 4.024214513599873,
+        "ci95": [
+          3.8389992403611544,
+          4.218893604800106
+        ],
+        "normal99_lower": 3.7664984853707626,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 7.206154143810272,
+        "ci95": [
+          6.879226885885,
+          7.558165444172919
+        ],
+        "normal99_lower": 6.764829144216012,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 10,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.024671554565429688,
+        "ci95": [
+          -0.018271420001983642,
+          0.06644715309143064
+        ],
+        "normal99_lower": -0.03112014660969055,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": -3.0613249778747558,
+        "ci95": [
+          -3.490507707595825,
+          -2.648507699966431
+        ],
+        "normal99_lower": -3.5989498988266795,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -0.04202814102172851,
+        "ci95": [
+          -0.12376789271831513,
+          0.04039035722613334
+        ],
+        "normal99_lower": -0.14564650056426878,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 0.16806739568710327,
+        "ci95": [
+          0.07076764523983001,
+          0.26387291520833966
+        ],
+        "normal99_lower": 0.043975574382788096,
+        "n": 640
+      }
+    },
+    {
+      "seed": 0,
+      "model": 1,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 19.2189884185791,
+        "ci95": [
+          17.648167228698732,
+          20.874444723129272
+        ],
+        "normal99_lower": 17.12106971079076,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 31.576278686523438,
+        "ci95": [
+          30.981089687347414,
+          32.13399453163147
+        ],
+        "normal99_lower": 30.83216209241086,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -25.45275436900556,
+        "ci95": [
+          -27.630905613908546,
+          -23.338606330752373
+        ],
+        "normal99_lower": -28.302660954040903,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -1.2984642088413239,
+        "ci95": [
+          -1.7344818654935807,
+          -0.855791847407819
+        ],
+        "normal99_lower": -1.8801561276342884,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 2,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 19.830862045288086,
+        "ci95": [
+          18.302282667160036,
+          21.42379117012024
+        ],
+        "normal99_lower": 17.80298146422447,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 33.66364669799805,
+        "ci95": [
+          32.822982215881346,
+          34.46749763488769
+        ],
+        "normal99_lower": 32.58228828752842,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 2.5130564998835325,
+        "ci95": [
+          1.9112044334411622,
+          3.1172167994547633
+        ],
+        "normal99_lower": 1.7342276891105546,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 6.790331291034818,
+        "ci95": [
+          6.308921078406274,
+          7.298708606837318
+        ],
+        "normal99_lower": 6.1667130421574985,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 3,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 17.48233652114868,
+        "ci95": [
+          15.759888505935669,
+          19.281823265552518
+        ],
+        "normal99_lower": 15.185485426504817,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 29.40607452392578,
+        "ci95": [
+          28.51104301214218,
+          30.295962226390838
+        ],
+        "normal99_lower": 28.207038812892335,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -4.034655407071114,
+        "ci95": [
+          -4.955164487147703,
+          -3.1027553827501837
+        ],
+        "normal99_lower": -5.276776652405801,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 0.8153530564159155,
+        "ci95": [
+          0.165636264719069,
+          1.4232713206205516
+        ],
+        "normal99_lower": -0.03415854366864424,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 4,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 19.716737747192383,
+        "ci95": [
+          18.19399619102478,
+          21.305373287200926
+        ],
+        "normal99_lower": 17.67702408119388,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 33.15727615356445,
+        "ci95": [
+          32.42667036056518,
+          33.89080023765564
+        ],
+        "normal99_lower": 32.19450024775982,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 0.7364298403263092,
+        "ci95": [
+          0.07280070744454861,
+          1.3756094651762394
+        ],
+        "normal99_lower": -0.11713398292644317,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 7.010810138657689,
+        "ci95": [
+          6.655855536740273,
+          7.361514239246025
+        ],
+        "normal99_lower": 6.540692138365959,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 5,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 41.69228310510516,
+        "ci95": [
+          38.77251965091564,
+          44.61102748811245
+        ],
+        "normal99_lower": 37.78753444863009,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 61.995624696835876,
+        "ci95": [
+          59.4772908880841,
+          64.59286664028185
+        ],
+        "normal99_lower": 58.66559062456486,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 3.0353003349155188,
+        "ci95": [
+          2.246764762047678,
+          3.8650373961776494
+        ],
+        "normal99_lower": 1.9603986846906567,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 8.740765126422048,
+        "ci95": [
+          7.839695636834949,
+          9.694210545625538
+        ],
+        "normal99_lower": 7.486519955218142,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 6,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 35.96328934188932,
+        "ci95": [
+          33.32071968906094,
+          38.575900065712624
+        ],
+        "normal99_lower": 32.4790146825631,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 55.27294128877111,
+        "ci95": [
+          53.18725716672198,
+          57.3858957618766
+        ],
+        "normal99_lower": 52.49684210606983,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 7.102410696446896,
+        "ci95": [
+          6.225960418628529,
+          7.9922882712446155
+        ],
+        "normal99_lower": 5.928364627958443,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 11.588473903015256,
+        "ci95": [
+          10.650410884292796,
+          12.597040711576119
+        ],
+        "normal99_lower": 10.280541765894961,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 7,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 12.847616305109113,
+        "ci95": [
+          11.346199715102557,
+          14.21252761161886
+        ],
+        "normal99_lower": 10.936620369497257,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 18.477858333382756,
+        "ci95": [
+          17.13080536428606,
+          19.87861125584459
+        ],
+        "normal99_lower": 16.66786750882186,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 2.5742541449144483,
+        "ci95": [
+          2.01118215683382,
+          3.1767749661812554
+        ],
+        "normal99_lower": 1.7867549963101315,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 3.577108619734645,
+        "ci95": [
+          2.9251995305065064,
+          4.285521811433137
+        ],
+        "normal99_lower": 2.6564830695935413,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 8,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.018741607666015625,
+        "ci95": [
+          0.016509246826171876,
+          0.020908737182617185
+        ],
+        "normal99_lower": 0.01583754333502923,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": -0.2534980773925781,
+        "ci95": [
+          -0.3258401870727539,
+          -0.17784423828125
+        ],
+        "normal99_lower": -0.3523790915267255,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 3.2883202638477087,
+        "ci95": [
+          3.077412198064849,
+          3.5237398182507604
+        ],
+        "normal99_lower": 2.9872681995713504,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 5.44481061026454,
+        "ci95": [
+          5.162188371317461,
+          5.7343957994598895
+        ],
+        "normal99_lower": 5.063667413674562,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 9,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.024112701416015625,
+        "ci95": [
+          0.021657896041870118,
+          0.02649703025817871
+        ],
+        "normal99_lower": 0.020839277534857814,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": -0.028238296508789062,
+        "ci95": [
+          -0.10167427062988281,
+          0.05246410369873041
+        ],
+        "normal99_lower": -0.13194514598756651,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 4.574293181300163,
+        "ci95": [
+          4.320345452195033,
+          4.837077774200589
+        ],
+        "normal99_lower": 4.233134151529295,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 6.907344350591302,
+        "ci95": [
+          6.5373324957676235,
+          7.280415335390717
+        ],
+        "normal99_lower": 6.415253894553614,
+        "n": 512
+      }
+    },
+    {
+      "seed": 0,
+      "model": 10,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.019778013229370117,
+        "ci95": [
+          0.005419325828552246,
+          0.03460253775119781
+        ],
+        "normal99_lower": 0.0007405527825679464,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 0.25814592838287354,
+        "ci95": [
+          0.048556604981422426,
+          0.47812334001064294
+        ],
+        "normal99_lower": -0.01886564958138931,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -0.8740469515323639,
+        "ci95": [
+          -1.0153484707698226,
+          -0.7279714897274971
+        ],
+        "normal99_lower": -1.064028051981784,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -0.3529268652200699,
+        "ci95": [
+          -0.4892113212496042,
+          -0.2111380221322182
+        ],
+        "normal99_lower": -0.5381751554437005,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 1,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 57.02490005493164,
+        "ci95": [
+          55.0517280960083,
+          58.93803218841553
+        ],
+        "normal99_lower": 54.368613997426216,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 24.544554138183592,
+        "ci95": [
+          24.303656349182127,
+          24.770710754394532
+        ],
+        "normal99_lower": 24.235933338056828,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -59.05978283882141,
+        "ci95": [
+          -61.597986101359126,
+          -56.45974504627287
+        ],
+        "normal99_lower": -62.46473016546438,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -11.576900908350945,
+        "ci95": [
+          -12.985149216726423,
+          -10.26269029259682
+        ],
+        "normal99_lower": -13.384841991651967,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 2,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 40.573097229003906,
+        "ci95": [
+          39.894067916870114,
+          41.23669818878174
+        ],
+        "normal99_lower": 39.70279215675328,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 25.992878723144532,
+        "ci95": [
+          25.55279830932617,
+          26.4053413772583
+        ],
+        "normal99_lower": 25.406808779541535,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -26.27973824739456,
+        "ci95": [
+          -27.701761831641196,
+          -24.85120632745326
+        ],
+        "normal99_lower": -28.234371754101435,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 6.276601733267308,
+        "ci95": [
+          5.674491466730832,
+          6.860854730941355
+        ],
+        "normal99_lower": 5.51409407848706,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 3,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 60.03748474121094,
+        "ci95": [
+          57.8200024843216,
+          62.36308807373047
+        ],
+        "normal99_lower": 57.083536927531725,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 26.02877731323242,
+        "ci95": [
+          25.40268937110901,
+          26.69998387336731
+        ],
+        "normal99_lower": 25.174476259035593,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 18.34501473158598,
+        "ci95": [
+          16.735354690998793,
+          19.824579016938802
+        ],
+        "normal99_lower": 16.35459324516788,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 28.220775555074216,
+        "ci95": [
+          26.927535766214135,
+          29.48928958531469
+        ],
+        "normal99_lower": 26.538755320047166,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 4,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 44.049679565429685,
+        "ci95": [
+          43.610893936157225,
+          44.47872169494629
+        ],
+        "normal99_lower": 43.48010268845001,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 26.254421997070313,
+        "ci95": [
+          25.918277435302734,
+          26.59557186126709
+        ],
+        "normal99_lower": 25.805254851154032,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -26.587473490834235,
+        "ci95": [
+          -28.393130106329917,
+          -24.609859475567937
+        ],
+        "normal99_lower": -29.06150998583164,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -28.69912447333336,
+        "ci95": [
+          -29.840583743080497,
+          -27.54604176670313
+        ],
+        "normal99_lower": -30.205175373627892,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 5,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 81.06892734616994,
+        "ci95": [
+          79.9027647810243,
+          82.2956449455209
+        ],
+        "normal99_lower": 79.46901239738345,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 81.44216000270099,
+        "ci95": [
+          80.04295052254572,
+          82.92457104902714
+        ],
+        "normal99_lower": 79.4918408194213,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 10.809600718319416,
+        "ci95": [
+          10.105646041855216,
+          11.481816716603936
+        ],
+        "normal99_lower": 9.92116900462694,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 5.318516160547733,
+        "ci95": [
+          4.657051709406078,
+          5.943674423135817
+        ],
+        "normal99_lower": 4.464467841189207,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 6,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 72.22728144228458,
+        "ci95": [
+          70.24378958191723,
+          74.08362740868702
+        ],
+        "normal99_lower": 69.6589758077186,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 73.64511753842234,
+        "ci95": [
+          72.62917957624421,
+          74.7145380624011
+        ],
+        "normal99_lower": 72.2411164606003,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 4.917908854782581,
+        "ci95": [
+          4.112857853733003,
+          5.68397882785648
+        ],
+        "normal99_lower": 3.873866210890316,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 6.983512122929096,
+        "ci95": [
+          6.322850990630686,
+          7.571485337354242
+        ],
+        "normal99_lower": 6.190508658248149,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 7,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 51.555246129259466,
+        "ci95": [
+          50.64675933285616,
+          52.42424385242164
+        ],
+        "normal99_lower": 50.39074914074449,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 53.505802711844446,
+        "ci95": [
+          52.63383952118456,
+          54.29457404725253
+        ],
+        "normal99_lower": 52.42774378969831,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -9.733218796551228,
+        "ci95": [
+          -10.285269229114055,
+          -9.173198588304222
+        ],
+        "normal99_lower": -10.467872743550167,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -3.5282159060239793,
+        "ci95": [
+          -3.9903690456598997,
+          -3.077521411515773
+        ],
+        "normal99_lower": -4.12452521077076,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 8,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 20.66723175048828,
+        "ci95": [
+          19.527252349853516,
+          21.888394393920898
+        ],
+        "normal99_lower": 19.076440534114997,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 28.694337463378908,
+        "ci95": [
+          27.960498008728027,
+          29.50166538238525
+        ],
+        "normal99_lower": 27.667881984953038,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -46.40734158903361,
+        "ci95": [
+          -48.30381218578667,
+          -44.365748674944044
+        ],
+        "normal99_lower": -49.0469163138755,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -31.242620028555393,
+        "ci95": [
+          -32.61890092451126,
+          -29.629858095869423
+        ],
+        "normal99_lower": -33.26408167807193,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 9,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 15.746733093261719,
+        "ci95": [
+          14.521015014648437,
+          16.938231811523437
+        ],
+        "normal99_lower": 14.180678396330574,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 33.067807006835935,
+        "ci95": [
+          30.845826187133788,
+          35.55460674285889
+        ],
+        "normal99_lower": 29.960198899449335,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -19.15652579665184,
+        "ci95": [
+          -20.988044773750005,
+          -17.338117431029676
+        ],
+        "normal99_lower": -21.602898634771613,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 4.525753104686737,
+        "ci95": [
+          2.9763765597343443,
+          6.231669799126685
+        ],
+        "normal99_lower": 2.338096161844194,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 10,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": -0.18483829498291016,
+        "ci95": [
+          -0.25640512228012086,
+          -0.11380843162536627
+        ],
+        "normal99_lower": -0.2824139603879783,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 0.07202320098876953,
+        "ci95": [
+          -0.039162752628326414,
+          0.19447597980499265
+        ],
+        "normal99_lower": -0.08183571989148859,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -27.441909536719322,
+        "ci95": [
+          -28.236946278661488,
+          -26.58617421068251
+        ],
+        "normal99_lower": -28.52911161370394,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -12.582174023985862,
+        "ci95": [
+          -13.21584179893136,
+          -11.867996604442597
+        ],
+        "normal99_lower": -13.474549423543007,
+        "n": 640
+      }
+    },
+    {
+      "seed": 1,
+      "model": 1,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 61.42984390258789,
+        "ci95": [
+          59.03215732574463,
+          63.88041191101074
+        ],
+        "normal99_lower": 58.25093125030053,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 25.35950469970703,
+        "ci95": [
+          25.124527883529662,
+          25.584099340438843
+        ],
+        "normal99_lower": 25.06031297825165,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -38.80271825008094,
+        "ci95": [
+          -41.527326315827665,
+          -36.21858167415485
+        ],
+        "normal99_lower": -42.33375492782579,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -16.670135248452425,
+        "ci95": [
+          -18.344162295153364,
+          -14.960465471353382
+        ],
+        "normal99_lower": -18.948104641832384,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 2,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 40.40761756896973,
+        "ci95": [
+          39.731292963027954,
+          41.035674524307254
+        ],
+        "normal99_lower": 39.53136378369004,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 26.894451141357422,
+        "ci95": [
+          26.390968894958498,
+          27.393767499923705
+        ],
+        "normal99_lower": 26.24457441773409,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -4.771394036710262,
+        "ci95": [
+          -5.674692774610594,
+          -3.882853834051639
+        ],
+        "normal99_lower": -5.915525891325318,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 6.537973400205374,
+        "ci95": [
+          6.0185380896553395,
+          7.043879216071218
+        ],
+        "normal99_lower": 5.868509809852439,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 3,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 54.14667105674744,
+        "ci95": [
+          52.00989347696304,
+          56.21596002578735
+        ],
+        "normal99_lower": 51.308551118089994,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 29.166975021362305,
+        "ci95": [
+          28.28641378879547,
+          30.100528621673583
+        ],
+        "normal99_lower": 27.988877649837754,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 9.272559024393559,
+        "ci95": [
+          8.074990887288005,
+          10.490505833178759
+        ],
+        "normal99_lower": 7.740385958631577,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 17.18146396614611,
+        "ci95": [
+          16.143647933611646,
+          18.323534911172466
+        ],
+        "normal99_lower": 15.700158227931512,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 4,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 43.9100227355957,
+        "ci95": [
+          43.428568077087405,
+          44.38051857948303
+        ],
+        "normal99_lower": 43.2735703438369,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 25.281763076782227,
+        "ci95": [
+          24.899771165847778,
+          25.668886280059816
+        ],
+        "normal99_lower": 24.76904302053599,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -7.216040190309286,
+        "ci95": [
+          -8.49727019420825,
+          -5.908712051250041
+        ],
+        "normal99_lower": -8.93098190323524,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -15.922946777194738,
+        "ci95": [
+          -16.901454909471795,
+          -14.90064617372118
+        ],
+        "normal99_lower": -17.236080438693474,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 5,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 65.20936999667902,
+        "ci95": [
+          63.525302670086965,
+          66.79218356390774
+        ],
+        "normal99_lower": 63.09195553967344,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 77.00758694298565,
+        "ci95": [
+          75.75669203600846,
+          78.23366184071638
+        ],
+        "normal99_lower": 75.36783426902308,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 4.95533431507647,
+        "ci95": [
+          4.3525474013295025,
+          5.582663779240102
+        ],
+        "normal99_lower": 4.118103359271384,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 2.7027217391878366,
+        "ci95": [
+          2.1091974494513126,
+          3.278719817101955
+        ],
+        "normal99_lower": 1.9009709688143182,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 6,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 57.25931331561878,
+        "ci95": [
+          55.50842413138598,
+          59.042386212886775
+        ],
+        "normal99_lower": 54.929102616706004,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 64.11877508740872,
+        "ci95": [
+          62.481016310874836,
+          65.65153570608236
+        ],
+        "normal99_lower": 62.094735781313474,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 1.8729697819799185,
+        "ci95": [
+          1.1905510898213834,
+          2.5442340503912417
+        ],
+        "normal99_lower": 0.9467243706068086,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 9.52740090712905,
+        "ci95": [
+          8.994266596389934,
+          10.07646208857186
+        ],
+        "normal99_lower": 8.813653167205263,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 7,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 36.44282181980088,
+        "ci95": [
+          35.27002796150045,
+          37.689070244657344
+        ],
+        "normal99_lower": 34.86350166969672,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 33.12892191275023,
+        "ci95": [
+          31.699454305128892,
+          34.57149986044969
+        ],
+        "normal99_lower": 31.340062178181142,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -9.300809564068913,
+        "ci95": [
+          -9.920440079830588,
+          -8.664583656238392
+        ],
+        "normal99_lower": -10.124575275804602,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 0.4113439414650202,
+        "ci95": [
+          -0.038991758041083804,
+          0.8583376207388935
+        ],
+        "normal99_lower": -0.1766504170058224,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 8,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.024143218994140625,
+        "ci95": [
+          0.020208215713500975,
+          0.028127813339233396
+        ],
+        "normal99_lower": 0.018933659827000432,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 0.11011886596679688,
+        "ci95": [
+          0.08026247024536133,
+          0.15309514999389645
+        ],
+        "normal99_lower": 0.060087509723193544,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -53.75799487903714,
+        "ci95": [
+          -55.709549527196216,
+          -51.72207139455713
+        ],
+        "normal99_lower": -56.39592769346836,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -25.470451256260276,
+        "ci95": [
+          -26.537399138789624,
+          -24.296189622348173
+        ],
+        "normal99_lower": -27.029676700936164,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 9,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.010501861572265625,
+        "ci95": [
+          0.009271383285522461,
+          0.011728382110595702
+        ],
+        "normal99_lower": 0.008885795435157363,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 0.08424758911132812,
+        "ci95": [
+          0.05727567672729492,
+          0.11194891929626462
+        ],
+        "normal99_lower": 0.04824363994751322,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -31.51565278507769,
+        "ci95": [
+          -32.76244741673581,
+          -30.202915590396152
+        ],
+        "normal99_lower": -33.22518865670015,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -12.192507887259126,
+        "ci95": [
+          -13.224978265725076,
+          -11.17719397447072
+        ],
+        "normal99_lower": -13.564374712643453,
+        "n": 512
+      }
+    },
+    {
+      "seed": 1,
+      "model": 10,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.002379775047302246,
+        "ci95": [
+          -0.005513420701026917,
+          0.010489833354949943
+        ],
+        "normal99_lower": -0.008236775524818394,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 0.008414149284362793,
+        "ci95": [
+          -0.07292369902133941,
+          0.10835887789726256
+        ],
+        "normal99_lower": -0.11031637773541524,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -18.683092795312405,
+        "ci95": [
+          -19.494652359653266,
+          -17.870247304439545
+        ],
+        "normal99_lower": -19.74650690373183,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -9.242147162556648,
+        "ci95": [
+          -9.830010948888958,
+          -8.634293400589376
+        ],
+        "normal99_lower": -10.017903554517682,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 1,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 12.238114738464356,
+        "ci95": [
+          10.119743676185609,
+          14.394508452415465
+        ],
+        "normal99_lower": 9.411585409745733,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 23.049236297607422,
+        "ci95": [
+          21.197741622924806,
+          24.67868928909302
+        ],
+        "normal99_lower": 20.794152639173035,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -16.444210523366927,
+        "ci95": [
+          -19.992410456128418,
+          -13.141845861673357
+        ],
+        "normal99_lower": -21.00820217504318,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -12.230513706803322,
+        "ci95": [
+          -14.049863198958336,
+          -10.41365629348904
+        ],
+        "normal99_lower": -14.654523014065987,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 2,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 20.418605041503906,
+        "ci95": [
+          18.71992607116699,
+          22.124661598205567
+        ],
+        "normal99_lower": 18.230947712338324,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 31.67157974243164,
+        "ci95": [
+          30.44738256454468,
+          33.00482780456543
+        ],
+        "normal99_lower": 30.053622720569024,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -0.28999796211719514,
+        "ci95": [
+          -0.8596413527801633,
+          0.3225957213342189
+        ],
+        "normal99_lower": -1.0808853674735694,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 10.33349047601223,
+        "ci95": [
+          9.746655225344004,
+          10.950775712542237
+        ],
+        "normal99_lower": 9.542335004293403,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 3,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 40.04841661453247,
+        "ci95": [
+          35.489180918931964,
+          44.49731738269329
+        ],
+        "normal99_lower": 34.15549940421599,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 30.916555124521256,
+        "ci95": [
+          28.769366418123248,
+          33.11788539350032
+        ],
+        "normal99_lower": 28.1449275343147,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 7.697063100337982,
+        "ci95": [
+          6.795820176266134,
+          8.663975407890977
+        ],
+        "normal99_lower": 6.469263462026471,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 11.940131337940693,
+        "ci95": [
+          11.02759768769145,
+          12.85680489886552
+        ],
+        "normal99_lower": 10.758585230402327,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 4,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 25.36597595214844,
+        "ci95": [
+          22.84585624694824,
+          27.932207527160642
+        ],
+        "normal99_lower": 21.97751165987326,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 28.330885314941405,
+        "ci95": [
+          25.04776853561401,
+          31.185551528930663
+        ],
+        "normal99_lower": 24.212392102789934,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -37.296918471157554,
+        "ci95": [
+          -39.08339094340801,
+          -35.48967281859368
+        ],
+        "normal99_lower": -39.72808868466884,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -22.69651403129101,
+        "ci95": [
+          -24.005014774873853,
+          -21.423665411882105
+        ],
+        "normal99_lower": -24.43294944358512,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 5,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 45.975250548124315,
+        "ci95": [
+          42.319299466237425,
+          49.623446416333316
+        ],
+        "normal99_lower": 41.17724085787188,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 66.4349600352347,
+        "ci95": [
+          64.29025803894736,
+          68.57476826668717
+        ],
+        "normal99_lower": 63.59790403241398,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 3.1933631762862205,
+        "ci95": [
+          2.6648182894289496,
+          3.710888644047081
+        ],
+        "normal99_lower": 2.493204444772131,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 1.5120653629302978,
+        "ci95": [
+          0.9510656943172217,
+          2.036885040253401
+        ],
+        "normal99_lower": 0.8003293465869302,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 6,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 41.51979302167892,
+        "ci95": [
+          38.249548021778466,
+          44.77419984899461
+        ],
+        "normal99_lower": 37.16364267199231,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 65.26457827985287,
+        "ci95": [
+          63.608360214456916,
+          66.96245853420348
+        ],
+        "normal99_lower": 63.080186073830056,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": 1.5748283922672273,
+        "ci95": [
+          1.0613069718703627,
+          2.096644573695957
+        ],
+        "normal99_lower": 0.9017041539201275,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 5.661470225453376,
+        "ci95": [
+          5.25607580780983,
+          6.039683240875601
+        ],
+        "normal99_lower": 5.146465507183171,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 7,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 27.520820339024066,
+        "ci95": [
+          25.313043659497055,
+          29.731747779548165
+        ],
+        "normal99_lower": 24.58589737879004,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 43.82549437489361,
+        "ci95": [
+          42.70919814789667,
+          44.93835281064734
+        ],
+        "normal99_lower": 42.384983189355026,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -0.008110370486974716,
+        "ci95": [
+          -0.3711341243609786,
+          0.34624767065048206
+        ],
+        "normal99_lower": -0.48916923791063066,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": 1.7813195079565047,
+        "ci95": [
+          1.430339351594448,
+          2.1066069918312134
+        ],
+        "normal99_lower": 1.3245907867192073,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 8,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 6.269961547851563,
+        "ci95": [
+          5.509093322753906,
+          7.024025840759277
+        ],
+        "normal99_lower": 5.275237127883769,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": -21.411232423782348,
+        "ci95": [
+          -28.203135579824448,
+          -14.804681656360627
+        ],
+        "normal99_lower": -30.436191014547774,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -34.881187915802,
+        "ci95": [
+          -37.51976486749947,
+          -32.10357521306724
+        ],
+        "normal99_lower": -38.410376103340774,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -49.8173525929451,
+        "ci95": [
+          -52.68651082187891,
+          -46.80648544497788
+        ],
+        "normal99_lower": -53.66054009791142,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 9,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 4.020909118652344,
+        "ci95": [
+          3.182451553344727,
+          4.839187583923339
+        ],
+        "normal99_lower": 2.923544184324869,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": 3.044708251953125,
+        "ci95": [
+          0.5188789367675782,
+          5.434221115112304
+        ],
+        "normal99_lower": -0.0706855569534457,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -1.4820411786437035,
+        "ci95": [
+          -2.1334998421370983,
+          -0.8571995880082252
+        ],
+        "normal99_lower": -2.321826160532977,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -21.95475963354111,
+        "ci95": [
+          -23.1311392108351,
+          -20.72181387294084
+        ],
+        "normal99_lower": -23.54784392427968,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 10,
+      "mechanism": "one_step_carry",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.007327461242675781,
+        "ci95": [
+          -0.05219883441925049,
+          0.06807173967361449
+        ],
+        "normal99_lower": -0.07138713027362205,
+        "n": 640
+      },
+      "gated_donor": {
+        "mean": -20.842878317832948,
+        "ci95": [
+          -22.031122771501543,
+          -19.659381095170975
+        ],
+        "normal99_lower": -22.455929963024516,
+        "n": 640
+      },
+      "necessity_norm": {
+        "mean": -13.714004972577095,
+        "ci95": [
+          -14.508577364310622,
+          -12.939650274142624
+        ],
+        "normal99_lower": -14.737310493279672,
+        "n": 640
+      },
+      "necessity_random": {
+        "mean": -7.958456066250801,
+        "ci95": [
+          -8.448610026165843,
+          -7.457002162709832
+        ],
+        "normal99_lower": -8.60955264255939,
+        "n": 640
+      }
+    },
+    {
+      "seed": 2,
+      "model": 1,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 39.81381177902222,
+        "ci95": [
+          37.184048211574556,
+          42.473940670490265
+        ],
+        "normal99_lower": 36.45772101038864,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 24.69852066040039,
+        "ci95": [
+          24.44295644760132,
+          24.949771308898924
+        ],
+        "normal99_lower": 24.37565898781501,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -34.271294701844454,
+        "ci95": [
+          -36.64183299615979,
+          -32.037982365163046
+        ],
+        "normal99_lower": -37.2603574517295,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -19.167211489751935,
+        "ci95": [
+          -20.982026006747038,
+          -17.363284615799788
+        ],
+        "normal99_lower": -21.60110801545805,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 2,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 41.52505302429199,
+        "ci95": [
+          40.86324305534363,
+          42.21578598022461
+        ],
+        "normal99_lower": 40.62324876400175,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 27.388940811157227,
+        "ci95": [
+          26.771572399139405,
+          28.005124044418334
+        ],
+        "normal99_lower": 26.565807487091153,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 2.0922482013702393,
+        "ci95": [
+          1.2500228200107812,
+          2.935118147218599
+        ],
+        "normal99_lower": 1.0028339468616971,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 8.466078113764524,
+        "ci95": [
+          7.83098644176498,
+          9.118920015357434
+        ],
+        "normal99_lower": 7.613371782889375,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 3,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 64.24153357744217,
+        "ci95": [
+          60.738146509230134,
+          67.7950568139553
+        ],
+        "normal99_lower": 59.562844502372016,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 25.946565628051758,
+        "ci95": [
+          25.553302037715913,
+          26.390389895439146
+        ],
+        "normal99_lower": 25.39647797460961,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": 4.261885445564985,
+        "ci95": [
+          3.170369366090745,
+          5.327136659808455
+        ],
+        "normal99_lower": 2.8264522036856583,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": 6.8988941591233015,
+        "ci95": [
+          6.0961079899221655,
+          7.750688817119226
+        ],
+        "normal99_lower": 5.805701052658464,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 4,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 50.10302543640137,
+        "ci95": [
+          47.569757604599,
+          52.71523747444152
+        ],
+        "normal99_lower": 46.74552828270111,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 24.503013610839844,
+        "ci95": [
+          24.07584400177002,
+          24.90438551902771
+        ],
+        "normal99_lower": 23.954107032965332,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -27.96925483830273,
+        "ci95": [
+          -30.000865672528743,
+          -25.92842854675837
+        ],
+        "normal99_lower": -30.669165795978273,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -31.39591092802584,
+        "ci95": [
+          -32.86932299290784,
+          -29.911793870851398
+        ],
+        "normal99_lower": -33.37163320577637,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 5,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 66.74627329222858,
+        "ci95": [
+          65.17621169579215,
+          68.42868454209528
+        ],
+        "normal99_lower": 64.63832168298316,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 60.31636265362613,
+        "ci95": [
+          58.13706279478502,
+          62.400737035070776
+        ],
+        "normal99_lower": 57.47423981134141,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -8.382602080702782,
+        "ci95": [
+          -9.072880432149395,
+          -7.686738040391356
+        ],
+        "normal99_lower": -9.304133035516886,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -5.431038415059447,
+        "ci95": [
+          -6.0081260422244664,
+          -4.8758219857234515
+        ],
+        "normal99_lower": -6.174076830800436,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 6,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 56.375905454624444,
+        "ci95": [
+          54.623104069230614,
+          58.28880054737674
+        ],
+        "normal99_lower": 53.987045421817065,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 56.86002478201408,
+        "ci95": [
+          54.68678186083853,
+          59.06071508897585
+        ],
+        "normal99_lower": 53.995239316863454,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -3.5445528347045183,
+        "ci95": [
+          -4.148609733348712,
+          -2.944310479937122
+        ],
+        "normal99_lower": -4.333756938138361,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -0.47676289454102516,
+        "ci95": [
+          -0.9731907212175429,
+          0.026261022873222045
+        ],
+        "normal99_lower": -1.122597243252104,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 7,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 1,
+      "native_read": {
+        "mean": 29.933544851839542,
+        "ci95": [
+          28.574357364268508,
+          31.418969964736604
+        ],
+        "normal99_lower": 28.11122081308281,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 33.416828968562186,
+        "ci95": [
+          32.04837922726292,
+          34.8017898657883
+        ],
+        "normal99_lower": 31.638631490667397,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -4.3789114179089665,
+        "ci95": [
+          -4.928694320679642,
+          -3.835279284929857
+        ],
+        "normal99_lower": -5.097393362021592,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -0.7232174230739474,
+        "ci95": [
+          -1.1715409093070774,
+          -0.26894297373946835
+        ],
+        "normal99_lower": -1.3138927974147054,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 8,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.017940521240234375,
+        "ci95": [
+          0.015293025970458984,
+          0.020800256729125974
+        ],
+        "normal99_lower": 0.014248460348233955,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": -0.0374908447265625,
+        "ci95": [
+          -0.19539527893066405,
+          0.11608195304870605
+        ],
+        "normal99_lower": -0.2395924566129855,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -52.952244091778994,
+        "ci95": [
+          -56.011678107269105,
+          -50.12857480249368
+        ],
+        "normal99_lower": -56.96240599655136,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -45.053421162068844,
+        "ci95": [
+          -48.06714455001056,
+          -42.096163637191054
+        ],
+        "normal99_lower": -49.06613142909946,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 9,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.020956039428710938,
+        "ci95": [
+          0.01776885986328125,
+          0.024318981170654296
+        ],
+        "normal99_lower": 0.01658736231158385,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 0.2041473388671875,
+        "ci95": [
+          0.050803422927856445,
+          0.4365466117858886
+        ],
+        "normal99_lower": -0.05636610576856771,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -33.28754965774715,
+        "ci95": [
+          -34.785838671727106,
+          -31.697658243728803
+        ],
+        "normal99_lower": -35.28971019654804,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -23.10728940181434,
+        "ci95": [
+          -24.356796009419487,
+          -21.840985915111382
+        ],
+        "normal99_lower": -24.739637307680706,
+        "n": 512
+      }
+    },
+    {
+      "seed": 2,
+      "model": 10,
+      "mechanism": "carry_propagation",
+      "behavioral_reference": 0,
+      "native_read": {
+        "mean": 0.008932352066040039,
+        "ci95": [
+          -0.004289600253105164,
+          0.022378158569335935
+        ],
+        "normal99_lower": -0.008992783111989762,
+        "n": 512
+      },
+      "gated_donor": {
+        "mean": 0.60868239402771,
+        "ci95": [
+          0.4968590646982193,
+          0.7172218084335327
+        ],
+        "normal99_lower": 0.46621784436161934,
+        "n": 512
+      },
+      "necessity_norm": {
+        "mean": -15.428756602108479,
+        "ci95": [
+          -16.267550272494553,
+          -14.638106509018689
+        ],
+        "normal99_lower": -16.49246562919566,
+        "n": 512
+      },
+      "necessity_random": {
+        "mean": -8.40622179582715,
+        "ci95": [
+          -8.962985885981471,
+          -7.86608289591968
+        ],
+        "normal99_lower": -9.143198489425874,
+        "n": 512
+      }
+    }
+  ],
+  "source_payload_sha256": {
+    "seed0": "58977d70c385db0b864076e8e5ca28116d6fdd52f92092a83b006f812ee46fa9",
+    "seed1": "0a7b5a8e82170d18b868ab64c63c8deb37f1685d3a8d40bd036025bec8743915",
+    "seed2": "5e01776e929a2f04edc56f8a54dd286205b57bdcce829825ea3e69eaa71abc3a"
+  }
+}

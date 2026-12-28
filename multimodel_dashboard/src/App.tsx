@@ -10,6 +10,7 @@ import MethodComparison from "./components/MethodComparison";
 import DeltaResearch from "./components/DeltaResearch";
 import Overview from "./components/Overview";
 import UniversalWorkbench from "./workbench/UniversalWorkbench";
+import ToyCompletion from "./workbench/ToyCompletion";
 import type {
   CrosscoderOverviewPayload,
   HealthPayload,
@@ -42,6 +43,11 @@ const unavailableComparison = (message: string): MethodComparisonPayload => ({
 });
 
 export default function App() {
+  return typeof window !== "undefined" && new URLSearchParams(window.location.search).has("toy-completion")
+    ? <ToyCompletion /> : <LegacyApp />;
+}
+
+function LegacyApp() {
   const [view, setView] = useState<View>("universal-workbench");
   const [overview, setOverview] = useState<OverviewPayload | null>(null);
   const [health, setHealth] = useState<HealthPayload | null>(null);

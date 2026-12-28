@@ -13,6 +13,7 @@ export default function WorkbenchHeader({ title, view, onChangeView, checkpoint,
   return <header className="uw-header">
     <div><span className="uw-kicker">MULTI-MODEL ASPD</span><h1>{title}</h1></div>
     <div className="uw-header-actions">
+      <a href="?toy-completion">Arithmetic toy experiments</a>
       <label className="uw-circuit-select">
         <span>CIRCUIT / EVALUATION VIEW</span>
         <select aria-label="Circuit or evaluation view" value={view} onChange={event => onChangeView(event.target.value as CircuitView)}>
