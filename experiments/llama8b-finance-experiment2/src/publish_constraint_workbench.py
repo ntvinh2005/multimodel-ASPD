@@ -65,6 +65,8 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
         qa.append("--native-topdown")
     if native_topdown_results:
         extensions.extend(("--native-topdown-results", native_topdown_results))
+        if json.loads(native_topdown_results.read_text())["status"]=="NATIVE_PHASE_COMPLETE":
+            qa.append("--native-topdown-results")
     with tempfile.TemporaryDirectory(prefix=".constraint-workbench-", dir=RUNTIME) as tmp:
         stage = Path(tmp)
         for pattern in ("*.ts", "*.tsx", "*.json", "*.css", "*.png", "FINAL_REPORT.md", "index.html", "inline.py"):

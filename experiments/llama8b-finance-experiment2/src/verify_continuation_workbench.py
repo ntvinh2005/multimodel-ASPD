@@ -258,6 +258,16 @@ const timer=setInterval(()=>{
            throw Error('Missing complete top-down coverage, scopes or per-task fact panel');
         }
       }
+      if(document.documentElement.dataset.nativeTopdownResults==='yes'){
+        const panel=pane.querySelector('article [aria-label="Chẩn đoán thay weight native"]');
+        const headings=Array.from(panel?.querySelectorAll('h5')??[], n=>n.textContent);
+        const arms=Array.from(panel?.querySelectorAll('summary')??[], n=>n.textContent);
+        if(!headings.includes('Chỉ prefill') || !headings.includes('Toàn bộ generation') ||
+           arms.filter(t=>t.includes('aspd_window_56')&&t.includes('3 lượt sinh')).length!==2 ||
+           !panel.textContent.includes('lock the money')){
+          throw Error('Native measured panel is missing the two modes or paired-seed text');
+        }
+      }
       if(document.documentElement.dataset.authenticFollowupResults==='yes'){
         const scope=selector('graph scope');
         const interventions=pane.querySelector('article [aria-label="Can thiệp khuyến nghị tự sinh"]');
@@ -309,6 +319,7 @@ def main():
     p.add_argument("--authentic-followup", action="store_true")
     p.add_argument("--authentic-followup-results", action="store_true")
     p.add_argument("--native-topdown", action="store_true")
+    p.add_argument("--native-topdown-results", action="store_true")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -333,7 +344,8 @@ def main():
             "authenticResults":"yes" if args.authentic_results else "no",
             "authenticFollowup":"yes" if args.authentic_followup else "no",
             "authenticFollowupResults":"yes" if args.authentic_followup_results else "no",
-            "nativeTopdown":"yes" if args.native_topdown else "no"
+            "nativeTopdown":"yes" if args.native_topdown else "no",
+            "nativeTopdownResults":"yes" if args.native_topdown_results else "no"
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

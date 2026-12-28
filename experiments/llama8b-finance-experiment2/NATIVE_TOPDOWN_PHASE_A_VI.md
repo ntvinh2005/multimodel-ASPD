@@ -1,5 +1,7 @@
 # Experiment 2 — Định vị top-down bằng thay weight native
 
+**Cập nhật:** Job 57358713 đã hoàn tất. Tài liệu này giữ thiết kế đã chốt trước khi chạy. [Xem kết quả đã đối soát](NATIVE_TOPDOWN_57358713_VI.md)
+
 **Trạng thái:** Phase A đã chốt gói đầu vào và có mã chạy CPU/GPU. Chưa gửi job GPU. Các thử nghiệm ASPD theo nhóm và thu nhỏ mạch phụ thuộc vào kết quả native mới. Mạch cũ và kết quả âm tính của job 57298272 được giữ nguyên.
 
 ## 1. Formulation và phạm vi
