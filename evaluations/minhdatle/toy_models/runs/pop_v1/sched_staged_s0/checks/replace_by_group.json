@@ -1,0 +1,360 @@
+{
+ "run": "../runs/pop_v1/sched_staged_s0",
+ "n_inputs": 1024,
+ "models": {
+  "1": {
+   "arch": "2 layers",
+   "accuracy_mean_over_hops_and_hop1": {
+    "real weights": [
+     1.0,
+     1.0
+    ],
+    "all matrices replaced": [
+     0.8314,
+     0.9209
+    ],
+    "attention only (q, k, v, o)": [
+     0.9948,
+     1.0
+    ],
+    "MLP only (gate, up, down)": [
+     0.8429,
+     0.9395
+    ],
+    "only q_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only k_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only v_proj, every layer": [
+     0.9995,
+     1.0
+    ],
+    "only o_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only gate_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only up_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only down_proj, every layer": [
+     0.8335,
+     0.9375
+    ],
+    "only layer 1, every matrix": [
+     0.9993,
+     1.0
+    ],
+    "only layer 2, every matrix": [
+     0.8426,
+     0.9443
+    ]
+   },
+   "relative_squared_error_at_answer_positions": {
+    "L1.q_proj": 0.0,
+    "L1.k_proj": 0.0,
+    "L1.v_proj": 0.0,
+    "L1.o_proj": 0.0196,
+    "L1.gate_proj": 0.0143,
+    "L1.up_proj": 0.0226,
+    "L1.down_proj": 0.0619,
+    "L2.q_proj": 0.002,
+    "L2.k_proj": 0.0045,
+    "L2.v_proj": 0.0217,
+    "L2.o_proj": 0.0019,
+    "L2.gate_proj": 0.002,
+    "L2.up_proj": 0.0018,
+    "L2.down_proj": 0.0004
+   }
+  },
+  "2": {
+   "arch": "2 layers",
+   "accuracy_mean_over_hops_and_hop1": {
+    "real weights": [
+     1.0,
+     1.0
+    ],
+    "all matrices replaced": [
+     0.8617,
+     0.8398
+    ],
+    "attention only (q, k, v, o)": [
+     0.9925,
+     0.9951
+    ],
+    "MLP only (gate, up, down)": [
+     0.8716,
+     0.8398
+    ],
+    "only q_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only k_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only v_proj, every layer": [
+     0.9971,
+     1.0
+    ],
+    "only o_proj, every layer": [
+     0.9993,
+     0.9961
+    ],
+    "only gate_proj, every layer": [
+     0.9993,
+     0.9961
+    ],
+    "only up_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only down_proj, every layer": [
+     0.8726,
+     0.8398
+    ],
+    "only layer 1, every matrix": [
+     0.9964,
+     0.999
+    ],
+    "only layer 2, every matrix": [
+     0.86,
+     0.8398
+    ]
+   },
+   "relative_squared_error_at_answer_positions": {
+    "L1.q_proj": 0.0,
+    "L1.k_proj": 0.0,
+    "L1.v_proj": 0.0,
+    "L1.o_proj": 0.0126,
+    "L1.gate_proj": 0.0128,
+    "L1.up_proj": 0.0146,
+    "L1.down_proj": 0.0152,
+    "L2.q_proj": 0.0006,
+    "L2.k_proj": 0.002,
+    "L2.v_proj": 0.0089,
+    "L2.o_proj": 0.0013,
+    "L2.gate_proj": 0.0014,
+    "L2.up_proj": 0.0013,
+    "L2.down_proj": 0.0006
+   }
+  },
+  "4": {
+   "arch": "2 layers",
+   "accuracy_mean_over_hops_and_hop1": {
+    "real weights": [
+     1.0,
+     1.0
+    ],
+    "all matrices replaced": [
+     0.8507,
+     1.0
+    ],
+    "attention only (q, k, v, o)": [
+     0.9998,
+     1.0
+    ],
+    "MLP only (gate, up, down)": [
+     0.8503,
+     1.0
+    ],
+    "only q_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only k_proj, every layer": [
+     0.9956,
+     1.0
+    ],
+    "only v_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only o_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only gate_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only up_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only down_proj, every layer": [
+     0.8594,
+     1.0
+    ],
+    "only layer 1, every matrix": [
+     0.9998,
+     1.0
+    ],
+    "only layer 2, every matrix": [
+     0.854,
+     1.0
+    ]
+   },
+   "relative_squared_error_at_answer_positions": {
+    "L1.q_proj": 0.0,
+    "L1.k_proj": 0.0,
+    "L1.v_proj": 0.0,
+    "L1.o_proj": 0.0016,
+    "L1.gate_proj": 0.0022,
+    "L1.up_proj": 0.0029,
+    "L1.down_proj": 0.002,
+    "L2.q_proj": 0.0007,
+    "L2.k_proj": 0.0013,
+    "L2.v_proj": 0.0031,
+    "L2.o_proj": 0.0007,
+    "L2.gate_proj": 0.0012,
+    "L2.up_proj": 0.0016,
+    "L2.down_proj": 0.0006
+   }
+  },
+  "5": {
+   "arch": "1 layers",
+   "accuracy_mean_over_hops_and_hop1": {
+    "real weights": [
+     1.0,
+     1.0
+    ],
+    "all matrices replaced": [
+     0.9689,
+     0.9951
+    ],
+    "attention only (q, k, v, o)": [
+     0.9499,
+     0.9707
+    ],
+    "MLP only (gate, up, down)": [
+     0.9868,
+     0.998
+    ],
+    "only q_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only k_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only v_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only o_proj, every layer": [
+     0.9502,
+     0.9668
+    ],
+    "only gate_proj, every layer": [
+     0.9945,
+     0.9951
+    ],
+    "only up_proj, every layer": [
+     0.9979,
+     0.9951
+    ],
+    "only down_proj, every layer": [
+     0.9964,
+     0.998
+    ],
+    "only layer 1, every matrix": [
+     0.9689,
+     0.9951
+    ]
+   },
+   "relative_squared_error_at_answer_positions": {
+    "L1.q_proj": 0.0,
+    "L1.k_proj": 0.0,
+    "L1.v_proj": 0.0,
+    "L1.o_proj": 0.0502,
+    "L1.gate_proj": 0.0446,
+    "L1.up_proj": 0.0384,
+    "L1.down_proj": 0.065
+   }
+  },
+  "8": {
+   "arch": "2 layers",
+   "accuracy_mean_over_hops_and_hop1": {
+    "real weights": [
+     1.0,
+     1.0
+    ],
+    "all matrices replaced": [
+     0.9434,
+     1.0
+    ],
+    "attention only (q, k, v, o)": [
+     0.9998,
+     1.0
+    ],
+    "MLP only (gate, up, down)": [
+     0.9411,
+     1.0
+    ],
+    "only q_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only k_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only v_proj, every layer": [
+     0.9997,
+     1.0
+    ],
+    "only o_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only gate_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only up_proj, every layer": [
+     1.0,
+     1.0
+    ],
+    "only down_proj, every layer": [
+     0.9451,
+     1.0
+    ],
+    "only layer 1, every matrix": [
+     0.9998,
+     1.0
+    ],
+    "only layer 2, every matrix": [
+     0.9412,
+     1.0
+    ]
+   },
+   "relative_squared_error_at_answer_positions": {
+    "L1.q_proj": 0.0,
+    "L1.k_proj": 0.0,
+    "L1.v_proj": 0.0,
+    "L1.o_proj": 0.002,
+    "L1.gate_proj": 0.0022,
+    "L1.up_proj": 0.0027,
+    "L1.down_proj": 0.0008,
+    "L2.q_proj": 0.0002,
+    "L2.k_proj": 0.0003,
+    "L2.v_proj": 0.0007,
+    "L2.o_proj": 0.0011,
+    "L2.gate_proj": 0.0013,
+    "L2.up_proj": 0.0013,
+    "L2.down_proj": 0.0003
+   }
+  }
+ }
+}

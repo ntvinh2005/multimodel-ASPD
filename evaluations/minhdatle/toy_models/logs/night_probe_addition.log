@@ -1,0 +1,55 @@
+base rates {"BA": 0.367, "G_below": 0.688, "P_below": 0.63, "carry": 0.59, "answer": 0.255}
+model  1 REF layers 2 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.37  G_below 1.00  P_below 0.64  carry 0.94  answer 0.31
+   PRE2  BA 0.36  G_below 1.00  P_below 1.00  carry 0.94  answer 0.32
+   MID2  BA 1.00  G_below 1.00  P_below 0.98  carry 1.00  answer 0.64
+   OUT   BA 0.91  G_below 0.77  P_below 0.75  carry 0.71  answer 1.00
+model  2 REF layers 2 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.37  G_below 0.99  P_below 0.66  carry 0.93  answer 0.31
+   PRE2  BA 0.36  G_below 1.00  P_below 1.00  carry 0.93  answer 0.31
+   MID2  BA 0.81  G_below 1.00  P_below 1.00  carry 1.00  answer 0.58
+   OUT   BA 0.93  G_below 0.77  P_below 0.86  carry 0.73  answer 1.00
+model  3 REF layers 2 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.36  G_below 1.00  P_below 0.95  carry 0.95  answer 0.32
+   PRE2  BA 0.35  G_below 1.00  P_below 1.00  carry 0.95  answer 0.32
+   MID2  BA 0.93  G_below 1.00  P_below 1.00  carry 1.00  answer 0.60
+   OUT   BA 0.99  G_below 0.88  P_below 0.99  carry 0.85  answer 1.00
+model  4 REF layers 2 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.52  G_below 0.88  P_below 0.62  carry 0.83  answer 0.35
+   PRE2  BA 1.00  G_below 0.81  P_below 0.64  carry 0.78  answer 0.59
+   MID2  BA 1.00  G_below 0.93  P_below 0.86  carry 1.00  answer 0.64
+   OUT   BA 0.96  G_below 0.77  P_below 0.79  carry 0.76  answer 1.00
+model  5 L1 layers 1 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.37  G_below 1.00  P_below 0.66  carry 0.99  answer 0.34
+   OUT   BA 0.95  G_below 0.98  P_below 0.95  carry 0.97  answer 1.00
+model  6 L1 layers 1 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.75  G_below 1.00  P_below 0.69  carry 0.94  answer 0.36
+   OUT   BA 0.92  G_below 0.97  P_below 0.92  carry 0.96  answer 1.00
+model  7 L1_H1 layers 1 own 0.917
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.37  G_below 0.71  P_below 0.63  carry 0.64  answer 0.26
+   OUT   BA 0.95  G_below 0.78  P_below 0.85  carry 0.71  answer 0.90
+model  8 L1_H1 layers 1 own 0.907
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.37  G_below 0.71  P_below 0.63  carry 0.64  answer 0.26
+   OUT   BA 0.95  G_below 0.78  P_below 0.86  carry 0.70  answer 0.90
+model  9 WIDE layers 2 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.99  G_below 1.00  P_below 0.83  carry 0.94  answer 0.51
+   PRE2  BA 1.00  G_below 1.00  P_below 1.00  carry 0.92  answer 0.77
+   MID2  BA 1.00  G_below 1.00  P_below 0.99  carry 1.00  answer 0.87
+   OUT   BA 1.00  G_below 0.95  P_below 0.94  carry 0.99  answer 1.00
+model 10 L3 layers 3 own 1.000
+   PRE1  BA 0.37  G_below 0.69  P_below 0.63  carry 0.59  answer 0.26
+   MID1  BA 0.37  G_below 1.00  P_below 0.62  carry 0.96  answer 0.32
+   PRE2  BA 0.38  G_below 1.00  P_below 1.00  carry 0.97  answer 0.34
+   MID2  BA 0.71  G_below 1.00  P_below 1.00  carry 0.98  answer 0.55
+   PRE3  BA 1.00  G_below 1.00  P_below 1.00  carry 0.98  answer 0.91
+   MID3  BA 1.00  G_below 1.00  P_below 0.99  carry 1.00  answer 0.86
+   OUT   BA 0.95  G_below 0.81  P_below 0.84  carry 0.80  answer 1.00

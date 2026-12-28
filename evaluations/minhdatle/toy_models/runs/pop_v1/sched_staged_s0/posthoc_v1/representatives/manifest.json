@@ -1,0 +1,20 @@
+{
+  "config_fingerprint": "8eae163ac68fdd09c8c943f2c08ed75dde187c821849dce2332d4b66f286ea54",
+  "config_path": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/posthoc/pop_v1_parents_v1.yaml",
+  "config_sha256": "0df100687fe494d51b48244e966cb7e211158ec54361a7e4985aab044de9b290",
+  "experiment_id": "posthoc_toy_pop_v1_parents_v1",
+  "formulation": "docs/multimodel/multimodel_aspd_formulation.tex",
+  "gates_with_representatives": 416,
+  "runtime": {
+    "created_utc": "2026-12-14T09:23:34.117289+00:00",
+    "cuda": "12.8",
+    "git_sha": "1348bf9587122c396e2b741cc8ba7e7394a13253",
+    "git_tracked_changes": false,
+    "hostname": "login7.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "schema_version": 1,
+  "stage": "representatives"
+}

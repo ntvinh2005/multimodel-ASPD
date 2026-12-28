@@ -1,0 +1,212 @@
+{
+ "0": {
+  "carry1": {
+   "read": {
+    "auroc": 0.759,
+    "features": 6,
+    "negatives": 6
+   },
+   "write": {
+    "auroc": 0.63,
+    "features": 6,
+    "negatives": 6
+   },
+   "kappa_rel": {
+    "auroc": 0.769,
+    "features": 6,
+    "negatives": 6
+   }
+  },
+  "nine_below": {
+   "read": {
+    "auroc": 0.714,
+    "features": 2,
+    "negatives": 6
+   },
+   "write": {
+    "auroc": 0.762,
+    "features": 2,
+    "negatives": 6
+   },
+   "kappa_rel": {
+    "auroc": 0.524,
+    "features": 2,
+    "negatives": 6
+   }
+  },
+  "prop": {
+   "read": {
+    "auroc": null,
+    "features": 0,
+    "negatives": 0
+   },
+   "write": {
+    "auroc": null,
+    "features": 0,
+    "negatives": 0
+   },
+   "kappa_rel": {
+    "auroc": null,
+    "features": 0,
+    "negatives": 0
+   }
+  },
+  "all planted": {
+   "read": {
+    "auroc": 0.74,
+    "features": 8,
+    "negatives": 12
+   },
+   "write": {
+    "auroc": 0.688,
+    "features": 8,
+    "negatives": 12
+   },
+   "kappa_rel": {
+    "auroc": 0.661,
+    "features": 8,
+    "negatives": 12
+   }
+  }
+ },
+ "1": {
+  "carry1": {
+   "read": {
+    "auroc": 0.861,
+    "features": 4,
+    "negatives": 4
+   },
+   "write": {
+    "auroc": 0.75,
+    "features": 4,
+    "negatives": 4
+   },
+   "kappa_rel": {
+    "auroc": 0.861,
+    "features": 4,
+    "negatives": 4
+   }
+  },
+  "nine_below": {
+   "read": {
+    "auroc": 0.714,
+    "features": 2,
+    "negatives": 6
+   },
+   "write": {
+    "auroc": 0.738,
+    "features": 2,
+    "negatives": 6
+   },
+   "kappa_rel": {
+    "auroc": 0.619,
+    "features": 2,
+    "negatives": 6
+   }
+  },
+  "prop": {
+   "read": {
+    "auroc": 0.952,
+    "features": 1,
+    "negatives": 3
+   },
+   "write": {
+    "auroc": 1.0,
+    "features": 1,
+    "negatives": 3
+   },
+   "kappa_rel": {
+    "auroc": 0.952,
+    "features": 1,
+    "negatives": 3
+   }
+  },
+  "all planted": {
+   "read": {
+    "auroc": 0.818,
+    "features": 7,
+    "negatives": 13
+   },
+   "write": {
+    "auroc": 0.798,
+    "features": 7,
+    "negatives": 13
+   },
+   "kappa_rel": {
+    "auroc": 0.778,
+    "features": 7,
+    "negatives": 13
+   }
+  }
+ },
+ "2": {
+  "carry1": {
+   "read": {
+    "auroc": 0.75,
+    "features": 4,
+    "negatives": 4
+   },
+   "write": {
+    "auroc": 0.833,
+    "features": 4,
+    "negatives": 4
+   },
+   "kappa_rel": {
+    "auroc": 0.792,
+    "features": 4,
+    "negatives": 4
+   }
+  },
+  "nine_below": {
+   "read": {
+    "auroc": null,
+    "features": 0,
+    "negatives": 0
+   },
+   "write": {
+    "auroc": null,
+    "features": 0,
+    "negatives": 0
+   },
+   "kappa_rel": {
+    "auroc": null,
+    "features": 0,
+    "negatives": 0
+   }
+  },
+  "prop": {
+   "read": {
+    "auroc": 0.952,
+    "features": 1,
+    "negatives": 3
+   },
+   "write": {
+    "auroc": 1.0,
+    "features": 1,
+    "negatives": 3
+   },
+   "kappa_rel": {
+    "auroc": 0.81,
+    "features": 1,
+    "negatives": 3
+   }
+  },
+  "all planted": {
+   "read": {
+    "auroc": 0.825,
+    "features": 5,
+    "negatives": 7
+   },
+   "write": {
+    "auroc": 0.895,
+    "features": 5,
+    "negatives": 7
+   },
+   "kappa_rel": {
+    "auroc": 0.798,
+    "features": 5,
+    "negatives": 7
+   }
+  }
+ }
+}

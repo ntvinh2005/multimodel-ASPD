@@ -1,0 +1,122 @@
+{
+ "1": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 101,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/model_01.pt"
+ },
+ "2": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 102,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/model_02.pt"
+ },
+ "3": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 103,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/model_03.pt"
+ },
+ "4": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 104,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/model_04.pt"
+ },
+ "5": {
+  "group": "L1",
+  "rule": "sum",
+  "seed": 105,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/model_05.pt"
+ },
+ "6": {
+  "group": "L1",
+  "rule": "sum",
+  "seed": 107,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/model_07.pt"
+ },
+ "7": {
+  "group": "L1_H1",
+  "rule": "sum",
+  "seed": 111,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/variants/model_11.pt"
+ },
+ "8": {
+  "group": "L1_H1",
+  "rule": "sum",
+  "seed": 116,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 128,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/variants/model_16.pt"
+ },
+ "9": {
+  "group": "WIDE",
+  "rule": "sum",
+  "seed": 204,
+  "d": 256,
+  "layers": 2,
+  "heads": 8,
+  "d_ff": 512,
+  "act": "gelu",
+  "measured": true,
+  "source": "runs/pop_v2/model_04.pt"
+ },
+ "10": {
+  "group": "L3",
+  "rule": "sum",
+  "seed": 205,
+  "d": 128,
+  "layers": 3,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v2/model_05.pt"
+ }
+}

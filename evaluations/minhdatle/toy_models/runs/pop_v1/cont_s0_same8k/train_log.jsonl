@@ -1,0 +1,17 @@
+{"phase": "continue", "step": 0, "int_fvu": {"PRE": 0.0049, "MID": 0.0232}, "answer_ce_mean": 0.0, "sec": 2.2}
+{"phase": "continue", "step": 500, "int_fvu": {"PRE": 0.0043, "MID": 0.0226}, "answer_ce_mean": 0.0, "sec": 213.3}
+{"phase": "continue", "step": 1000, "int_fvu": {"PRE": 0.004, "MID": 0.0215}, "answer_ce_mean": 0.0, "sec": 423.0}
+{"phase": "continue", "step": 1500, "int_fvu": {"PRE": 0.0037, "MID": 0.0211}, "answer_ce_mean": 0.0, "sec": 634.9}
+{"phase": "continue", "step": 2000, "int_fvu": {"PRE": 0.0037, "MID": 0.0209}, "answer_ce_mean": 0.0, "sec": 844.6}
+{"phase": "continue", "step": 2500, "int_fvu": {"PRE": 0.0035, "MID": 0.0205}, "answer_ce_mean": 0.0, "sec": 1055.2}
+{"phase": "continue", "step": 3000, "int_fvu": {"PRE": 0.0034, "MID": 0.0201}, "answer_ce_mean": 0.0, "sec": 1265.1}
+{"phase": "continue", "step": 3500, "int_fvu": {"PRE": 0.0033, "MID": 0.0202}, "answer_ce_mean": 0.0, "sec": 1475.1}
+{"phase": "continue", "step": 4000, "int_fvu": {"PRE": 0.0034, "MID": 0.02}, "answer_ce_mean": 0.0, "sec": 1685.6}
+{"phase": "continue", "step": 4500, "int_fvu": {"PRE": 0.0033, "MID": 0.0201}, "answer_ce_mean": 0.0, "sec": 1895.3}
+{"phase": "continue", "step": 5000, "int_fvu": {"PRE": 0.0033, "MID": 0.0197}, "answer_ce_mean": 0.0, "sec": 2105.4}
+{"phase": "continue", "step": 5500, "int_fvu": {"PRE": 0.0032, "MID": 0.0197}, "answer_ce_mean": 0.0, "sec": 2315.2}
+{"phase": "continue", "step": 6000, "int_fvu": {"PRE": 0.0032, "MID": 0.0196}, "answer_ce_mean": 0.0, "sec": 2524.7}
+{"phase": "continue", "step": 6500, "int_fvu": {"PRE": 0.0032, "MID": 0.0195}, "answer_ce_mean": 0.0, "sec": 2734.4}
+{"phase": "continue", "step": 7000, "int_fvu": {"PRE": 0.0032, "MID": 0.0197}, "answer_ce_mean": 0.0, "sec": 2944.5}
+{"phase": "continue", "step": 7500, "int_fvu": {"PRE": 0.0032, "MID": 0.0198}, "answer_ce_mean": 0.0, "sec": 3154.0}
+{"phase": "continue", "step": 7999, "int_fvu": {"PRE": 0.0031, "MID": 0.0193}, "answer_ce_mean": 0.0, "sec": 3363.6}

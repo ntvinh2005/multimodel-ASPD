@@ -1,0 +1,40 @@
+{"phase": "norms", "stats": {"1|PRE": {"rms_by_layer": [0.1006]}, "1|MID": {"rms_by_layer": [0.4908]}, "2|PRE": {"rms_by_layer": [0.103]}, "2|MID": {"rms_by_layer": [0.6964]}, "3|PRE": {"rms_by_layer": [0.1123]}, "3|MID": {"rms_by_layer": [0.4885]}, "4|PRE": {"rms_by_layer": [0.1179, 14.6473]}, "4|MID": {"rms_by_layer": [0.7469, 14.5664]}, "5|PRE": {"rms_by_layer": [0.121, 30.1632]}, "5|MID": {"rms_by_layer": [0.8315, 30.182]}, "6|PRE": {"rms_by_layer": [0.1154, 12.541]}, "6|MID": {"rms_by_layer": [0.8428, 12.3881]}, "7|PRE": {"rms_by_layer": [0.1124, 1.7221, 6.6256]}, "7|MID": {"rms_by_layer": [0.9066, 2.5212, 6.6132]}, "8|PRE": {"rms_by_layer": [0.1146, 1.5839, 8.2826]}, "8|MID": {"rms_by_layer": [0.6018, 2.2738, 8.3504]}, "9|PRE": {"rms_by_layer": [0.1336, 7.933, 9.7394]}, "9|MID": {"rms_by_layer": [1.0907, 7.8914, 9.6869]}, "10|PRE": {"rms_by_layer": [0.1129, 2.5375, 13.478]}, "10|MID": {"rms_by_layer": [0.8046, 2.8652, 13.2968]}}, "sec": 1.8}
+{"phase": "ridge", "anc": {"PRE": 0.4455181946423472, "MID": 0.1487813193355193}, "cov": {}, "sec": 4.6}
+{"phase": "dict", "step": 0, "act_fvu": {"PRE": 1.9847, "MID": 1.8575}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 6.0}
+{"phase": "dict", "step": 100, "act_fvu": {"PRE": 1.2268, "MID": 1.1855}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 48.5}
+{"phase": "dict", "step": 500, "act_fvu": {"PRE": 0.2382, "MID": 0.5333}, "aux": 1.9462, "dead": {"PRE": 198, "MID": 396}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 222.5}
+{"phase": "dict", "step": 1000, "act_fvu": {"PRE": 0.1226, "MID": 0.3926}, "aux": 1.9674, "dead": {"PRE": 176, "MID": 160}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 444.1}
+{"phase": "dict", "step": 1500, "act_fvu": {"PRE": 0.1087, "MID": 0.3451}, "aux": 1.9626, "dead": {"PRE": 171, "MID": 54}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 664.5}
+{"phase": "dict", "step": 2000, "act_fvu": {"PRE": 0.0974, "MID": 0.3173}, "aux": 1.9722, "dead": {"PRE": 146, "MID": 19}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 882.7}
+{"phase": "dict", "step": 2500, "act_fvu": {"PRE": 0.0886, "MID": 0.3021}, "aux": 1.9809, "dead": {"PRE": 118, "MID": 14}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1100.9}
+{"phase": "dict", "step": 3000, "act_fvu": {"PRE": 0.0819, "MID": 0.2937}, "aux": 1.9837, "dead": {"PRE": 106, "MID": 11}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1318.9}
+{"phase": "dict", "step": 3500, "act_fvu": {"PRE": 0.0767, "MID": 0.2912}, "aux": 1.9822, "dead": {"PRE": 99, "MID": 10}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1536.1}
+{"phase": "dict", "step": 4000, "act_fvu": {"PRE": 0.0738, "MID": 0.2818}, "aux": 1.9835, "dead": {"PRE": 98, "MID": 10}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1752.9}
+{"phase": "dict", "step": 4500, "act_fvu": {"PRE": 0.071, "MID": 0.2812}, "aux": 1.9879, "dead": {"PRE": 90, "MID": 10}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1970.3}
+{"phase": "dict", "step": 5000, "act_fvu": {"PRE": 0.069, "MID": 0.2768}, "aux": 1.9839, "dead": {"PRE": 87, "MID": 10}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2187.6}
+{"phase": "dict", "step": 5500, "act_fvu": {"PRE": 0.0685, "MID": 0.2792}, "aux": 1.9816, "dead": {"PRE": 87, "MID": 10}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2404.2}
+{"phase": "dict", "step": 6000, "act_fvu": {"PRE": 0.0675, "MID": 0.2771}, "aux": 1.9805, "dead": {"PRE": 85, "MID": 11}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2621.1}
+{"phase": "dict", "step": 6500, "act_fvu": {"PRE": 0.0674, "MID": 0.2795}, "aux": 1.9785, "dead": {"PRE": 85, "MID": 11}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2838.3}
+{"phase": "dict", "step": 7000, "act_fvu": {"PRE": 0.0669, "MID": 0.2816}, "aux": 1.9748, "dead": {"PRE": 84, "MID": 12}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 3054.7}
+{"phase": "dict", "step": 7500, "act_fvu": {"PRE": 0.0665, "MID": 0.2793}, "aux": 1.9703, "dead": {"PRE": 86, "MID": 12}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 3272.5}
+{"phase": "dict", "step": 7999, "act_fvu": {"PRE": 0.0666, "MID": 0.2793}, "aux": 1.9714, "dead": {"PRE": 86, "MID": 12}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 3488.7}
+{"phase": "dict", "theta": {"PRE": 0.6207, "MID": 1.8584}, "sec": 3488.7}
+{"phase": "comps", "step": 0, "int_fvu": {"PRE": 1.3129, "MID": 1.3472}, "sec": 3489.2}
+{"phase": "comps", "step": 100, "int_fvu": {"PRE": 1.1701, "MID": 1.2699}, "sec": 3529.5}
+{"phase": "comps", "step": 500, "int_fvu": {"PRE": 0.2298, "MID": 0.5267}, "sec": 3691.3}
+{"phase": "comps", "step": 1000, "int_fvu": {"PRE": 0.0747, "MID": 0.3048}, "sec": 3893.2}
+{"phase": "comps", "step": 1500, "int_fvu": {"PRE": 0.0544, "MID": 0.2396}, "sec": 4095.7}
+{"phase": "comps", "step": 2000, "int_fvu": {"PRE": 0.0478, "MID": 0.2095}, "sec": 4297.6}
+{"phase": "comps", "step": 2500, "int_fvu": {"PRE": 0.0447, "MID": 0.1921}, "sec": 4499.4}
+{"phase": "comps", "step": 3000, "int_fvu": {"PRE": 0.0431, "MID": 0.1806}, "sec": 4703.6}
+{"phase": "comps", "step": 3500, "int_fvu": {"PRE": 0.0418, "MID": 0.1731}, "sec": 4905.8}
+{"phase": "comps", "step": 4000, "int_fvu": {"PRE": 0.0412, "MID": 0.1687}, "sec": 5107.6}
+{"phase": "comps", "step": 4500, "int_fvu": {"PRE": 0.0405, "MID": 0.1653}, "sec": 5310.0}
+{"phase": "comps", "step": 5000, "int_fvu": {"PRE": 0.0402, "MID": 0.1618}, "sec": 5511.5}
+{"phase": "comps", "step": 5500, "int_fvu": {"PRE": 0.0398, "MID": 0.1608}, "sec": 5713.0}
+{"phase": "comps", "step": 6000, "int_fvu": {"PRE": 0.0397, "MID": 0.1594}, "sec": 5914.2}
+{"phase": "comps", "step": 6500, "int_fvu": {"PRE": 0.0395, "MID": 0.159}, "sec": 6115.8}
+{"phase": "comps", "step": 7000, "int_fvu": {"PRE": 0.0391, "MID": 0.1578}, "sec": 6317.4}
+{"phase": "comps", "step": 7500, "int_fvu": {"PRE": 0.0395, "MID": 0.1577}, "sec": 6518.6}
+{"phase": "comps", "step": 7999, "int_fvu": {"PRE": 0.0392, "MID": 0.1574}, "sec": 6719.6}
+{"phase": "done", "sec": 6720.3}

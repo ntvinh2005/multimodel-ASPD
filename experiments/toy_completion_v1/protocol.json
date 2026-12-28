@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "family": "existing_toy_experiment_completion",
+  "archive_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+  "primary_population": "nat_v1",
+  "archive_root": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models",
+  "max_concurrent_gpu_allocations": 1,
+  "source_model_training": false,
+  "new_tasks": false,
+  "encoder_architecture_changes": false,
+  "model_specific_gates": false,
+  "historical_files_mutable": false,
+  "causal_edge": "E(b->a)=(d e_a/d e_b)e_b, archived formulation; researcher confirmed reference on 2026-12-28",
+  "causal_context": "entire relevant source token sequence; retain source and target token evidence",
+  "intervention_gate_policy": "freeze gates from each unedited input; recompute native downstream activations",
+  "rank_one_bias_policy": "include learned bias in full replacement; do not subtract it for individual component ablations",
+  "faithfulness_retention_min_every_model": 0.95,
+  "Q1": {
+    "a_positive_control_min": 0.95,
+    "b_within_feature_auroc_min": 0.90,
+    "c_negative_false_positive_max": 0.05,
+    "d_functional_stability_min": 0.80,
+    "d_dictionary_seeds_min": 3,
+    "historical_b_min_features": 5,
+    "historical_b_min_negative_feature_model_pairs": 20,
+    "historical_c_min_negative_feature_model_pairs": 20,
+    "insufficient_samples": "INSUFFICIENTLY_POWERED; never PASS",
+    "report_independent_negative_models_separately": true
+  },
+  "phase1_first_allocation": {
+    "training": false,
+    "checkpoint": "runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/state.pt",
+    "localization": {"split": "validation", "seed": 7771, "inputs": 4096, "models": [1,2,3,4,5,6,7,8,9,10], "detailed_models": [9]},
+    "historical_reproduction": {"split": "confirmation", "seed": 8881, "inputs": 4096, "candidate_selection": false},
+    "edits": ["full replacement", "one physical matrix at a time", "restore one native matrix amid full replacement", "one matrix kind at a time"],
+    "max_walltime_hours": 2
+  },
+  "controlled_comparison": {
+    "run_automatically": false,
+    "A_existing": {"sites": 2, "C_per_site": 512, "K_per_site": 32},
+    "B_if_necessary": {"sites": 4, "C_per_site": 256, "K_per_site": 16},
+    "C_if_necessary": {"sites": 2, "C_per_site": 2048, "K_per_site": 64},
+    "D_existing": {"sites": 4, "C_per_site": 1024, "K_per_site": 32}
+  },
+  "candidate_selection": {
+    "use_model_membership_labels": false,
+    "use_confirmation_inputs": false,
+    "freeze_candidate_manifest_before_new_confirmation": true,
+    "historical_confirmation_results": "exploratory only; not fresh confirmation",
+    "new_confirmation": "use predeclared fresh input seeds and exclude known historical confirmation examples"
+  },
+  "claim_status": "HYPOTHESIS_UNCONFIRMED"
+}

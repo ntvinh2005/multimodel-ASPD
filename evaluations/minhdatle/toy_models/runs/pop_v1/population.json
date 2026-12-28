@@ -1,0 +1,105 @@
+{
+ "1": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 101,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "2": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 102,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "3": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 103,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "4": {
+  "group": "REF",
+  "rule": "sum",
+  "seed": 104,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "5": {
+  "group": "SHALLOW",
+  "rule": "sum",
+  "seed": 105,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true
+ },
+ "6": {
+  "group": "SHALLOW",
+  "rule": "sum",
+  "seed": 106,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true
+ },
+ "7": {
+  "group": "SHALLOW",
+  "rule": "sum",
+  "seed": 107,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true
+ },
+ "8": {
+  "group": "NOCASC",
+  "rule": "onestep",
+  "seed": 108,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "9": {
+  "group": "NOCASC",
+  "rule": "onestep",
+  "seed": 109,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "10": {
+  "group": "NOCARRY",
+  "rule": "nocarry",
+  "seed": 110,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ }
+}

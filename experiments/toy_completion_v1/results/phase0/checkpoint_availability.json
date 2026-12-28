@@ -1,0 +1,1526 @@
+[
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/_probe/mps/model_01.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/_probe/mps/model_02.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/_probe/mps/model_03.pt",
+    "available": true,
+    "expected_bytes": 541119,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/_probe/mps/model_05.pt",
+    "available": true,
+    "expected_bytes": 3175277,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/_probe/mps/model_07.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/_probe/mps/model_09.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/ans_staged_C2048_K32_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 9670035,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/ans_staged_C2048_K32_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 6304273,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/ans_staged_C2048_K32_s0/state.pt",
+    "available": true,
+    "expected_bytes": 593725598,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/ans_staged_C512_K8_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 2477075,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/ans_staged_C512_K8_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1625617,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/ans_staged_C512_K8_s0/state.pt",
+    "available": true,
+    "expected_bytes": 179251358,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/candidates/model_11.pt",
+    "available": true,
+    "expected_bytes": 3442541,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/candidates/model_12.pt",
+    "available": true,
+    "expected_bytes": 3442541,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a12_foursite_flatten_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 5191971,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a12_foursite_flatten_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2884765,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a12_foursite_flatten_s0/state.pt",
+    "available": true,
+    "expected_bytes": 276476368,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a1_foursite_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 5610083,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a1_foursite_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2884765,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a1_foursite_s0/state.pt",
+    "available": true,
+    "expected_bytes": 256551388,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a2_flatten_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 2863187,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a2_flatten_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1625681,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a2_flatten_s0/state.pt",
+    "available": true,
+    "expected_bytes": 189213400,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a3_premid_K16_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 3220883,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a3_premid_K16_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1625681,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h1_a3_premid_K16_s0/state.pt",
+    "available": true,
+    "expected_bytes": 179250910,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h2_a_ste_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 4579299,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h2_a_ste_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2884765,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h2_a_ste_s0/state.pt",
+    "available": true,
+    "expected_bytes": 256551516,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h2_b_outsite_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 2885091,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h2_b_outsite_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2884765,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h2_b_outsite_s0/state.pt",
+    "available": true,
+    "expected_bytes": 231683868,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_a_outsite_C1024_K16_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 10393507,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_a_outsite_C1024_K16_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 5702813,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_a_outsite_C1024_K16_s0/state.pt",
+    "available": true,
+    "expected_bytes": 381384476,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_b_outsite_C2048_K32_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 11339235,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_b_outsite_C2048_K32_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 11338909,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_b_outsite_C2048_K32_s0/state.pt",
+    "available": true,
+    "expected_bytes": 680785692,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_c_outsite_unionrms_C1024_K24_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 10692547,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_c_outsite_unionrms_C1024_K24_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 5884277,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_c_outsite_unionrms_C1024_K24_s0/state.pt",
+    "available": true,
+    "expected_bytes": 381384476,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_d_outsite_permodel_C1024_K16_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 5884611,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/h3_d_outsite_permodel_C1024_K16_s0/state.pt",
+    "available": true,
+    "expected_bytes": 381386000,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_C2048_K32_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 11193299,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_C2048_K32_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 6304273,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_C2048_K32_s0/state.pt",
+    "available": true,
+    "expected_bytes": 593725598,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_C2048_K8_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 10502483,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_C2048_K8_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 6304273,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_C2048_K8_s0/state.pt",
+    "available": true,
+    "expected_bytes": 593725598,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 3141715,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1625617,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/joint_staged_s0/state.pt",
+    "available": true,
+    "expected_bytes": 179251294,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_01.pt",
+    "available": true,
+    "expected_bytes": 1336797,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_02.pt",
+    "available": true,
+    "expected_bytes": 1336337,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_03.pt",
+    "available": true,
+    "expected_bytes": 1336337,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_04.pt",
+    "available": true,
+    "expected_bytes": 2389905,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_05.pt",
+    "available": true,
+    "expected_bytes": 2389183,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_06.pt",
+    "available": true,
+    "expected_bytes": 2389183,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_07.pt",
+    "available": true,
+    "expected_bytes": 3443397,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_08.pt",
+    "available": true,
+    "expected_bytes": 3442541,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_09.pt",
+    "available": true,
+    "expected_bytes": 3442541,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/hop_v1/model_10.pt",
+    "available": true,
+    "expected_bytes": 3442541,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/cont_nat_ans8k/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 856691,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/cont_nat_ans8k/state.pt",
+    "available": true,
+    "expected_bytes": 156899226,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_01.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_02.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_03.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_04.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_05.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_06.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_07.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_08.pt",
+    "available": true,
+    "expected_bytes": 479249,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_09.pt",
+    "available": true,
+    "expected_bytes": 5283583,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_10.pt",
+    "available": true,
+    "expected_bytes": 3175277,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c2_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1473523,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c2_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c2_s0/state.pt",
+    "available": true,
+    "expected_bytes": 127438215,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c4_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1474675,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c4_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c4_s0/state.pt",
+    "available": true,
+    "expected_bytes": 134871463,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d2_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1464627,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d2_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d2_s0/state.pt",
+    "available": true,
+    "expected_bytes": 127176071,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d4_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1459187,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d4_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d4_s0/state.pt",
+    "available": true,
+    "expected_bytes": 134871463,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d7_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1462387,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d7_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d7_s0/state.pt",
+    "available": true,
+    "expected_bytes": 146022263,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3_d4_outsite_C1024_K16_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 5144707,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3_d4_outsite_C1024_K16_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2811829,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3_d4_outsite_C1024_K16_s0/state.pt",
+    "available": true,
+    "expected_bytes": 290533992,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3a_outsite_C1024_K16_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 5120707,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3a_outsite_C1024_K16_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2811829,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3a_outsite_C1024_K16_s0/state.pt",
+    "available": true,
+    "expected_bytes": 334660376,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 5240323,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 2811829,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/state.pt",
+    "available": true,
+    "expected_bytes": 334660376,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1562419,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0/state.pt",
+    "available": true,
+    "expected_bytes": 156912794,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1465651,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_s0/state.pt",
+    "available": true,
+    "expected_bytes": 156912794,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/cont_s0_ans8k/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 856691,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/cont_s0_ans8k/state.pt",
+    "available": true,
+    "expected_bytes": 151910234,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/cont_s0_same16k/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 856691,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/cont_s0_same16k/state.pt",
+    "available": true,
+    "expected_bytes": 151910234,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/cont_s0_same8k/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 856691,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/cont_s0_same8k/state.pt",
+    "available": true,
+    "expected_bytes": 151910234,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/joint_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 7084419,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/joint_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1461993,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/joint_s0/run1_original/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 2240059,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/joint_s0/state.pt",
+    "available": true,
+    "expected_bytes": 128844463,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_01.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_02.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_03.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_04.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_05.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_06.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_07.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_08.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_09.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/model_10.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/primary_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 7170883,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/primary_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1461993,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/primary_s0/run1_original/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 2326587,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/primary_s0/state.pt",
+    "available": true,
+    "expected_bytes": 128844975,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1465651,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s0/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s1/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1473395,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s1/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s1/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s2/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1470003,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s2/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_half_s2/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1463731,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/posthoc_v1/edges/edges.safetensors",
+    "available": true,
+    "expected_bytes": 74447864,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/posthoc_v1/importance/importance.safetensors",
+    "available": true,
+    "expected_bytes": 1988352,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/posthoc_v1/profiles/parent_distributions.safetensors",
+    "available": true,
+    "expected_bytes": 11132832,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/posthoc_v1/profiles/parents_per_anchor.safetensors",
+    "available": true,
+    "expected_bytes": 22989694,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s0/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s1/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1470387,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s1/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s1/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s2/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1463667,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s2/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_staged_s2/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1463731,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s0/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s0/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s1/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1470387,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s1/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s1/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s2/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 1463667,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s2/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 856425,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/sched_together_s2/state.pt",
+    "available": true,
+    "expected_bytes": 151923802,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/variants/model_11.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/variants/model_12.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/variants/model_13.pt",
+    "available": true,
+    "expected_bytes": 380945,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/variants/model_14.pt",
+    "available": true,
+    "expected_bytes": 479249,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/variants/model_15.pt",
+    "available": true,
+    "expected_bytes": 380945,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v1/variants/model_16.pt",
+    "available": true,
+    "expected_bytes": 479249,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_11.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_12.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_21.pt",
+    "available": true,
+    "expected_bytes": 143935,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_22.pt",
+    "available": true,
+    "expected_bytes": 8429311,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_23.pt",
+    "available": true,
+    "expected_bytes": 4228443,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_24.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_25.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_26.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_27.pt",
+    "available": true,
+    "expected_bytes": 942271,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_28.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_29.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_30.pt",
+    "available": true,
+    "expected_bytes": 275217,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/candidates/model_31.pt",
+    "available": true,
+    "expected_bytes": 4229649,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_01.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_02.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_03.pt",
+    "available": true,
+    "expected_bytes": 541119,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_04.pt",
+    "available": true,
+    "expected_bytes": 5283583,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_05.pt",
+    "available": true,
+    "expected_bytes": 3175277,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_06.pt",
+    "available": true,
+    "expected_bytes": 1069073,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_07.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_08.pt",
+    "available": true,
+    "expected_bytes": 1794733,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_09.pt",
+    "available": true,
+    "expected_bytes": 2121919,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/pop_v2/model_10.pt",
+    "available": true,
+    "expected_bytes": 275217,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_01.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_02.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_03.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_04.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_05.pt",
+    "available": true,
+    "expected_bytes": 1068945,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_06.pt",
+    "available": true,
+    "expected_bytes": 1068945,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_07.pt",
+    "available": true,
+    "expected_bytes": 1068945,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_08.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_09.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/model_10.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/pipe/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 224169,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/pipe/state.pt",
+    "available": true,
+    "expected_bytes": 19141871,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/pipe2/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 1074981,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/pipe2/state.pt",
+    "available": true,
+    "expected_bytes": 19141935,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_staged_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 176307,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_staged_s0/state.pt",
+    "available": true,
+    "expected_bytes": 13071591,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_staged_s1/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 176307,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_staged_s1/state.pt",
+    "available": true,
+    "expected_bytes": 13071591,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_together_s0/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 176307,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_together_s0/state.pt",
+    "available": true,
+    "expected_bytes": 13071591,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_together_s1/eval_confirmation.pt",
+    "available": true,
+    "expected_bytes": 176307,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/sched_together_s1/state.pt",
+    "available": true,
+    "expected_bytes": 13071591,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/v2_functional_pop_v1/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 449385,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/v2_functional_pop_v1/state.pt",
+    "available": true,
+    "expected_bytes": 59517415,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/v2_joint/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 118377,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/v2_joint/state.pt",
+    "available": true,
+    "expected_bytes": 13071591,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/v2_primary/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 184921,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke/v2_primary/state.pt",
+    "available": true,
+    "expected_bytes": 11748679,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_01.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_02.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_03.pt",
+    "available": true,
+    "expected_bytes": 540863,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_04.pt",
+    "available": true,
+    "expected_bytes": 5283327,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_05.pt",
+    "available": true,
+    "expected_bytes": 3174701,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_06.pt",
+    "available": true,
+    "expected_bytes": 1068945,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_07.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_08.pt",
+    "available": true,
+    "expected_bytes": 1794221,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_09.pt",
+    "available": true,
+    "expected_bytes": 2121663,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/model_10.pt",
+    "available": true,
+    "expected_bytes": 275089,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/st_joint/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 128487,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/st_joint/state.pt",
+    "available": true,
+    "expected_bytes": 14384235,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/st_primary/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 188439,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/st_primary/state.pt",
+    "available": true,
+    "expected_bytes": 12831947,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/tg_joint/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 128487,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/tg_joint/state.pt",
+    "available": true,
+    "expected_bytes": 14384235,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/tg_primary/eval_validation.pt",
+    "available": true,
+    "expected_bytes": 128487,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/smoke_v2/tg_primary/state.pt",
+    "available": true,
+    "expected_bytes": 12832011,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/add15_d128-L1-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 1069533,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/add15_d128-L2-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 2122641,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/hop12_d128-L1-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 1336797,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/hop12_d128-L2-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 2389905,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/hop12_d128-L3-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 3443397,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/hop12_d128-L4-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 4496825,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/hop12_d256-L4-H8-ff1024-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 17365094,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/hop12_d256-L6-H8-ff1024-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 25765472,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul3_d128-L1-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 1069515,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul3_d128-L2-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 2122614,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul3_d128-L3-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 3176097,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul3_d128-L4-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 4229516,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul3_d256-L4-H8-ff1024-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 16830521,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul3_d256-L6-H8-ff1024-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 25230881,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul4_d128-L1-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 1069515,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul4_d128-L2-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 2122614,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul4_d128-L3-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 3176097,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul4_d128-L4-H4-ff512-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 4229516,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul4_d256-L4-H8-ff1024-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 16830521,
+    "size_matches": true
+  },
+  {
+    "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/tasks_v2/mul4_d256-L6-H8-ff1024-silu_s0.pt",
+    "available": true,
+    "expected_bytes": 25230881,
+    "size_matches": true
+  }
+]

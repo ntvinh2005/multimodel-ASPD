@@ -1,0 +1,741 @@
+{
+ "1": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v1/stage0_report.json entry 1 (same checkpoint)",
+  "arch": "d128-L2-H4-ff512-silu"
+ },
+ "2": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v1/stage0_report.json entry 2 (same checkpoint)",
+  "arch": "d128-L2-H4-ff512-silu"
+ },
+ "3": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v1/stage0_report.json entry 3 (same checkpoint)",
+  "arch": "d128-L2-H4-ff512-silu"
+ },
+ "4": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v1/stage0_report.json entry 4 (same checkpoint)",
+  "arch": "d128-L2-H4-ff512-silu"
+ },
+ "5": {
+  "group": "L1",
+  "layers": 1,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v1/stage0_report.json entry 5 (same checkpoint)",
+  "arch": "d128-L1-H4-ff512-silu"
+ },
+ "6": {
+  "group": "L1",
+  "layers": 1,
+  "rule": "sum",
+  "own_min": 0.9708,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   0.9959,
+   0.9954,
+   0.9111,
+   0.9288
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 0.9997,
+    "true": 0.9997
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 0.9993,
+    "true": 0.9993
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 0.9995,
+    "true": 0.9995
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 0.9991,
+    "true": 0.9991
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 0.9987,
+    "true": 0.9987
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 0.9912,
+    "true": 0.9912
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 0.9988,
+    "true": 0.9988
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 0.9708,
+    "true": 0.9708
+   }
+  },
+  "measured_by": "copied from runs/pop_v1/stage0_report.json entry 7 (same checkpoint)",
+  "arch": "d128-L1-H4-ff512-silu"
+ },
+ "7": {
+  "group": "L1_H1",
+  "layers": 1,
+  "rule": "sum",
+  "arch": "d128-L1-H1-ff512-silu",
+  "own_min": 0.201,
+  "own_lam0": 0.9999,
+  "true_sum_by_chain": [
+   0.9999,
+   0.304,
+   0.201,
+   0.2709,
+   0.5583
+  ],
+  "sensitivity_by_lookahead": [
+   0.9999,
+   0.1164,
+   0.0025,
+   0.0021,
+   0.044
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030848,
+    "own": 0.9999,
+    "true": 0.9999
+   },
+   "lam0_c1": {
+    "n": 629626,
+    "own": 0.9999,
+    "true": 0.9999
+   },
+   "lam1_c0": {
+    "n": 295286,
+    "own": 0.9576,
+    "true": 0.9576
+   },
+   "lam1_c1": {
+    "n": 147023,
+    "own": 0.304,
+    "true": 0.304
+   },
+   "lam2_c0": {
+    "n": 125546,
+    "own": 0.9157,
+    "true": 0.9157
+   },
+   "lam2_c1": {
+    "n": 50882,
+    "own": 0.201,
+    "true": 0.201
+   },
+   "lam3_c0": {
+    "n": 58425,
+    "own": 0.877,
+    "true": 0.877
+   },
+   "lam3_c1": {
+    "n": 18094,
+    "own": 0.2709,
+    "true": 0.2709
+   },
+   "lam4_c0": {
+    "n": 27144,
+    "own": 0.8353,
+    "true": 0.8353
+   },
+   "lam4_c1": {
+    "n": 4877,
+    "own": 0.5583,
+    "true": 0.5583
+   }
+  },
+  "measured_by": "stage0.py on runs/nat_v1/_stage0_tmp, 14 December"
+ },
+ "8": {
+  "group": "L1_H1",
+  "layers": 1,
+  "rule": "sum",
+  "arch": "d128-L1-H1-ff128-silu",
+  "own_min": 0.135,
+  "own_lam0": 1.0,
+  "true_sum_by_chain": [
+   1.0,
+   0.1605,
+   0.135,
+   0.1612,
+   0.5727
+  ],
+  "sensitivity_by_lookahead": [
+   1.0,
+   0.0493,
+   0.0003,
+   0.0002,
+   0.0242
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030848,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 629626,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295286,
+    "own": 0.9601,
+    "true": 0.9601
+   },
+   "lam1_c1": {
+    "n": 147023,
+    "own": 0.1605,
+    "true": 0.1605
+   },
+   "lam2_c0": {
+    "n": 125546,
+    "own": 0.9419,
+    "true": 0.9419
+   },
+   "lam2_c1": {
+    "n": 50882,
+    "own": 0.135,
+    "true": 0.135
+   },
+   "lam3_c0": {
+    "n": 58425,
+    "own": 0.9005,
+    "true": 0.9005
+   },
+   "lam3_c1": {
+    "n": 18094,
+    "own": 0.1612,
+    "true": 0.1612
+   },
+   "lam4_c0": {
+    "n": 27144,
+    "own": 0.9842,
+    "true": 0.9842
+   },
+   "lam4_c1": {
+    "n": 4877,
+    "own": 0.5727,
+    "true": 0.5727
+   }
+  },
+  "measured_by": "stage0.py on runs/nat_v1/_stage0_tmp, 14 December"
+ },
+ "9": {
+  "group": "WIDE",
+  "layers": 2,
+  "rule": "sum",
+  "arch": "d256-L2-H8-ff512-gelu",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "true_sum_by_chain": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v2/stage0_report.json entry 4 (same checkpoint)"
+ },
+ "10": {
+  "group": "L3",
+  "layers": 3,
+  "rule": "sum",
+  "arch": "d128-L3-H4-ff512-silu",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "true_sum_by_chain": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": null,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  },
+  "measured_by": "copied from runs/pop_v2/stage0_report.json entry 5 (same checkpoint)"
+ },
+ "all_pass": true
+}

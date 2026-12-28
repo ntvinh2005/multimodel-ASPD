@@ -1,0 +1,27 @@
+{"phase": "norms", "stats": {"1|PRE": {"rms_by_layer": [0.0335, 0.4342]}, "1|MID": {"rms_by_layer": [0.0887, 0.6998]}, "2|PRE": {"rms_by_layer": [0.0337, 0.4383]}, "2|MID": {"rms_by_layer": [0.1209, 0.6255]}, "3|PRE": {"rms_by_layer": [0.0412, 0.5964]}, "3|MID": {"rms_by_layer": [0.1484, 1.1925]}, "4|PRE": {"rms_by_layer": [0.0361, 0.4292]}, "4|MID": {"rms_by_layer": [0.1311, 0.4957]}, "5|PRE": {"rms_by_layer": [0.0603]}, "5|MID": {"rms_by_layer": [2.8101]}, "6|PRE": {"rms_by_layer": [0.0692]}, "6|MID": {"rms_by_layer": [2.6393]}, "7|PRE": {"rms_by_layer": [0.0649]}, "7|MID": {"rms_by_layer": [3.0597]}, "8|PRE": {"rms_by_layer": [0.0271, 0.2856]}, "8|MID": {"rms_by_layer": [0.1299, 0.2955]}, "9|PRE": {"rms_by_layer": [0.0321, 0.622]}, "9|MID": {"rms_by_layer": [0.2104, 0.6594]}, "10|PRE": {"rms_by_layer": [0.0243, 0.5501]}, "10|MID": {"rms_by_layer": [0.1992, 0.5486]}}, "sec": 4.4}
+{"phase": "ridge", "anc": {"PRE": 0.5741306051875963, "MID": 0.4258657270308681}, "cov": {}, "sec": 11.7}
+/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/_code/schedule_1213_1228/pipeline.py:311: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  rec[p] = float(lp); auxv += float(la)
+{"phase": "dict", "step": 0, "act_fvu": {"PRE": 2.3891, "MID": 1.9637}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 14.1}
+{"phase": "dict", "step": 100, "act_fvu": {"PRE": 1.1343, "MID": 1.1393}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.01}, "sec": 143.7}
+{"phase": "dict", "step": 500, "act_fvu": {"PRE": 0.0839, "MID": 0.1389}, "aux": 1.8142, "dead": {"PRE": 132, "MID": 19}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 681.5}
+{"phase": "dict", "step": 1000, "act_fvu": {"PRE": 0.0599, "MID": 0.0804}, "aux": 1.9318, "dead": {"PRE": 218, "MID": 3}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1368.7}
+{"phase": "dict", "step": 1500, "act_fvu": {"PRE": 0.0462, "MID": 0.0711}, "aux": 1.9374, "dead": {"PRE": 286, "MID": 2}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2057.5}
+{"phase": "dict", "step": 2000, "act_fvu": {"PRE": 0.0563, "MID": 0.0653}, "aux": 2.8663, "dead": {"PRE": 372, "MID": 1}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2748.4}
+{"phase": "dict", "step": 2500, "act_fvu": {"PRE": 0.0383, "MID": 0.0625}, "aux": 1.7558, "dead": {"PRE": 391, "MID": 1}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 3454.8}
+{"phase": "dict", "step": 3000, "act_fvu": {"PRE": 0.0346, "MID": 0.0608}, "aux": 0.6629, "dead": {"PRE": 398, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 4127.1}
+{"phase": "dict", "step": 3500, "act_fvu": {"PRE": 0.0465, "MID": 0.06}, "aux": 1.3409, "dead": {"PRE": 408, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 4799.0}
+{"phase": "dict", "step": 3999, "act_fvu": {"PRE": 0.048, "MID": 0.06}, "aux": 1.6701, "dead": {"PRE": 420, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 5468.3}
+{"phase": "dict", "theta": {"PRE": 1.7281, "MID": 0.9267}, "sec": 5468.3}
+{"phase": "comps", "step": 0, "int_fvu": {"PRE": 3.294, "MID": 2.4313}, "sec": 5468.9}
+{"phase": "comps", "step": 100, "int_fvu": {"PRE": 2.7039, "MID": 2.062}, "sec": 5527.4}
+{"phase": "comps", "step": 500, "int_fvu": {"PRE": 0.2577, "MID": 0.4321}, "sec": 5763.2}
+{"phase": "comps", "step": 1000, "int_fvu": {"PRE": 0.0515, "MID": 0.111}, "sec": 6057.1}
+{"phase": "comps", "step": 1500, "int_fvu": {"PRE": 0.0289, "MID": 0.0582}, "sec": 6349.9}
+{"phase": "comps", "step": 2000, "int_fvu": {"PRE": 0.0212, "MID": 0.0447}, "sec": 6642.3}
+{"phase": "comps", "step": 2500, "int_fvu": {"PRE": 0.0181, "MID": 0.0394}, "sec": 6935.7}
+{"phase": "comps", "step": 3000, "int_fvu": {"PRE": 0.016, "MID": 0.0369}, "sec": 7229.3}
+{"phase": "comps", "step": 3500, "int_fvu": {"PRE": 0.0157, "MID": 0.0365}, "sec": 7522.4}
+{"phase": "comps", "step": 3999, "int_fvu": {"PRE": 0.0154, "MID": 0.0361}, "sec": 7815.2}
+{"phase": "done", "sec": 7815.5}

@@ -1,0 +1,120 @@
+
+PRE: 408 features fire
+  features by effective number of models: {'1-1.5': 16, '1.5-3': 55, '3-5': 107, '5-8': 118, '8-10.01': 112}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0032, '1.5-3': 0.0036, '3-5': 0.0254, '5-8': 0.0229, '8-10.01': 0.945}
+  write-profile correlation: {'same_group_mean': 0.92, 'same_group_min': 0.798, 'different_group_mean': 0.902, 'different_group_max': 0.998}
+    1:REF       1.00  0.97  0.97  0.80  0.89  0.89  0.90  0.89  0.82  0.75
+    2:REF       0.97  1.00  0.97  0.86  0.93  0.93  0.93  0.93  0.87  0.79
+    3:REF       0.97  0.97  1.00  0.80  0.90  0.90  0.90  0.90  0.85  0.76
+    4:REF       0.80  0.86  0.80  1.00  0.93  0.93  0.93  0.93  0.96  0.86
+    5:L1        0.89  0.93  0.90  0.93  1.00  1.00  1.00  1.00  0.92  0.90
+    6:L1        0.89  0.93  0.90  0.93  1.00  1.00  1.00  1.00  0.91  0.89
+    7:L1_H1     0.90  0.93  0.90  0.93  1.00  1.00  1.00  1.00  0.92  0.89
+    8:L1_H1     0.89  0.93  0.90  0.93  1.00  1.00  1.00  1.00  0.91  0.89
+    9:WIDE      0.82  0.87  0.85  0.96  0.92  0.91  0.92  0.91  1.00  0.87
+    10:L3       0.75  0.79  0.76  0.86  0.90  0.89  0.89  0.89  0.87  1.00
+  clustering (similarity, merged):
+    0.998  ['7:L1_H1'] + ['8:L1_H1']
+    0.998  ['5:L1'] + ['6:L1']
+    0.997  ['7:L1_H1', '8:L1_H1'] + ['5:L1', '6:L1']
+    0.973  ['1:REF'] + ['2:REF']
+    0.967  ['3:REF'] + ['1:REF', '2:REF']
+    0.965  ['4:REF'] + ['9:WIDE']
+    0.922  ['7:L1_H1', '8:L1_H1', '5:L1', '6:L1'] + ['4:REF', '9:WIDE']
+    0.884  ['3:REF', '1:REF', '2:REF'] + ['7:L1_H1', '8:L1_H1', '5:L1', '6:L1', '4:REF', '9:WIDE']
+    0.844  ['10:L3'] + ['3:REF', '1:REF', '2:REF', '7:L1_H1', '8:L1_H1', '5:L1', '6:L1', '4:REF', '9:WIDE']
+  only L1: 0 features, 0.000 of its reconstruction; 
+  only L1_H1: 0 features, 0.000 of its reconstruction; 
+  only L3: 11 features, 0.037 of its reconstruction; 633(None), 460(None), 873(None), 627(None), 804(None), 516(None)
+  only REF: 0 features, 0.000 of its reconstruction; 
+  only WIDE: 1 features, 0.007 of its reconstruction; 856(BA1=9@q1)
+
+ATTN_WRITE: 923 features fire
+  features by effective number of models: {'1-1.5': 28, '1.5-3': 240, '3-5': 264, '5-8': 328, '8-10.01': 63}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0031, '1.5-3': 0.0555, '3-5': 0.0814, '5-8': 0.5858, '8-10.01': 0.2743}
+  write-profile correlation: {'same_group_mean': 0.836, 'same_group_min': 0.67, 'different_group_mean': 0.662, 'different_group_max': 0.923}
+    1:REF       1.00  0.92  0.89  0.81  0.50  0.49  0.65  0.81  0.85  0.91
+    2:REF       0.92  1.00  0.94  0.87  0.52  0.49  0.63  0.82  0.90  0.92
+    3:REF       0.89  0.94  1.00  0.86  0.53  0.53  0.56  0.80  0.92  0.92
+    4:REF       0.81  0.87  0.86  1.00  0.52  0.52  0.55  0.70  0.89  0.83
+    5:L1        0.50  0.52  0.53  0.52  1.00  0.67  0.57  0.55  0.51  0.53
+    6:L1        0.49  0.49  0.53  0.52  0.67  1.00  0.49  0.44  0.51  0.49
+    7:L1_H1     0.65  0.63  0.56  0.55  0.57  0.49  1.00  0.73  0.56  0.57
+    8:L1_H1     0.81  0.82  0.80  0.70  0.55  0.44  0.73  1.00  0.77  0.82
+    9:WIDE      0.85  0.90  0.92  0.89  0.51  0.51  0.56  0.77  1.00  0.86
+    10:L3       0.91  0.92  0.92  0.83  0.53  0.49  0.57  0.82  0.86  1.00
+  clustering (similarity, merged):
+    0.938  ['2:REF'] + ['3:REF']
+    0.922  ['10:L3'] + ['2:REF', '3:REF']
+    0.908  ['1:REF'] + ['10:L3', '2:REF', '3:REF']
+    0.887  ['4:REF'] + ['9:WIDE']
+    0.865  ['1:REF', '10:L3', '2:REF', '3:REF'] + ['4:REF', '9:WIDE']
+    0.787  ['8:L1_H1'] + ['1:REF', '10:L3', '2:REF', '3:REF', '4:REF', '9:WIDE']
+    0.670  ['5:L1'] + ['6:L1']
+    0.608  ['7:L1_H1'] + ['8:L1_H1', '1:REF', '10:L3', '2:REF', '3:REF', '4:REF', '9:WIDE']
+    0.513  ['5:L1', '6:L1'] + ['7:L1_H1', '8:L1_H1', '1:REF', '10:L3', '2:REF', '3:REF', '4:REF', '9:WIDE']
+  only L1: 17 features, 0.134 of its reconstruction; 313(None), 341(None), 851(None), 432(None), 927(None), 1002(None)
+  only L1_H1: 9 features, 0.150 of its reconstruction; 999(tok=3), 892(None), 842(None), 21(None), 496(None), 226(None)
+  only L3: 6 features, 0.022 of its reconstruction; 988(None), 1008(None), 147(None), 865(None), 722(None), 656(None)
+  only REF: 0 features, 0.000 of its reconstruction; 
+  only WIDE: 3 features, 0.023 of its reconstruction; 118(None), 909(None), 634(ans5=0@q5)
+
+MLP_IN: 933 features fire
+  features by effective number of models: {'1-1.5': 18, '1.5-3': 204, '3-5': 280, '5-8': 369, '8-10.01': 62}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0034, '1.5-3': 0.0467, '3-5': 0.064, '5-8': 0.5148, '8-10.01': 0.371}
+  write-profile correlation: {'same_group_mean': 0.844, 'same_group_min': 0.643, 'different_group_mean': 0.7, 'different_group_max': 0.955}
+    1:REF       1.00  0.94  0.91  0.84  0.55  0.53  0.66  0.84  0.86  0.95
+    2:REF       0.94  1.00  0.95  0.88  0.58  0.55  0.65  0.87  0.91  0.95
+    3:REF       0.91  0.95  1.00  0.89  0.57  0.58  0.62  0.84  0.93  0.93
+    4:REF       0.84  0.88  0.89  1.00  0.58  0.60  0.60  0.74  0.90  0.85
+    5:L1        0.55  0.58  0.57  0.58  1.00  0.64  0.59  0.61  0.56  0.57
+    6:L1        0.53  0.55  0.58  0.60  0.64  1.00  0.50  0.53  0.59  0.53
+    7:L1_H1     0.66  0.65  0.62  0.60  0.59  0.50  1.00  0.71  0.58  0.62
+    8:L1_H1     0.84  0.87  0.84  0.74  0.61  0.53  0.71  1.00  0.81  0.86
+    9:WIDE      0.86  0.91  0.93  0.90  0.56  0.59  0.58  0.81  1.00  0.88
+    10:L3       0.95  0.95  0.93  0.85  0.57  0.53  0.62  0.86  0.88  1.00
+  clustering (similarity, merged):
+    0.955  ['2:REF'] + ['10:L3']
+    0.945  ['1:REF'] + ['2:REF', '10:L3']
+    0.932  ['3:REF'] + ['9:WIDE']
+    0.907  ['1:REF', '2:REF', '10:L3'] + ['3:REF', '9:WIDE']
+    0.871  ['4:REF'] + ['1:REF', '2:REF', '10:L3', '3:REF', '9:WIDE']
+    0.826  ['8:L1_H1'] + ['4:REF', '1:REF', '2:REF', '10:L3', '3:REF', '9:WIDE']
+    0.643  ['5:L1'] + ['6:L1']
+    0.635  ['7:L1_H1'] + ['8:L1_H1', '4:REF', '1:REF', '2:REF', '10:L3', '3:REF', '9:WIDE']
+    0.564  ['5:L1', '6:L1'] + ['7:L1_H1', '8:L1_H1', '4:REF', '1:REF', '2:REF', '10:L3', '3:REF', '9:WIDE']
+  only L1: 11 features, 0.101 of its reconstruction; 599(None), 298(None), 82(None), 480(None), 26(None), 930(None)
+  only L1_H1: 3 features, 0.041 of its reconstruction; 85(None), 956(None), 535(None)
+  only L3: 4 features, 0.031 of its reconstruction; 925(None), 464(None), 11(None), 326(None)
+  only REF: 0 features, 0.000 of its reconstruction; 
+  only WIDE: 4 features, 0.066 of its reconstruction; 519(tok=11), 636(tok=3), 48(None), 340(None)
+
+MLP_WRITE: 86 features fire
+  features by effective number of models: {'1-1.5': 1, '1.5-3': 3, '3-5': 16, '5-8': 42, '8-10.01': 24}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0153, '1.5-3': 0.009, '3-5': 0.1737, '5-8': 0.2048, '8-10.01': 0.5974}
+  write-profile correlation: {'same_group_mean': 0.884, 'same_group_min': 0.807, 'different_group_mean': 0.799, 'different_group_max': 0.96}
+    1:REF       1.00  0.94  0.93  0.88  0.75  0.69  0.78  0.85  0.90  0.96
+    2:REF       0.94  1.00  0.95  0.84  0.77  0.68  0.76  0.83  0.85  0.96
+    3:REF       0.93  0.95  1.00  0.81  0.74  0.64  0.75  0.81  0.85  0.93
+    4:REF       0.88  0.84  0.81  1.00  0.71  0.64  0.72  0.78  0.94  0.89
+    5:L1        0.75  0.77  0.74  0.71  1.00  0.89  0.89  0.85  0.72  0.79
+    6:L1        0.69  0.68  0.64  0.64  0.89  1.00  0.88  0.80  0.66  0.72
+    7:L1_H1     0.78  0.76  0.75  0.72  0.89  0.88  1.00  0.85  0.74  0.81
+    8:L1_H1     0.85  0.83  0.81  0.78  0.85  0.80  0.85  1.00  0.79  0.87
+    9:WIDE      0.90  0.85  0.85  0.94  0.72  0.66  0.74  0.79  1.00  0.90
+    10:L3       0.96  0.96  0.93  0.89  0.79  0.72  0.81  0.87  0.90  1.00
+  clustering (similarity, merged):
+    0.960  ['2:REF'] + ['10:L3']
+    0.948  ['1:REF'] + ['2:REF', '10:L3']
+    0.938  ['4:REF'] + ['9:WIDE']
+    0.936  ['3:REF'] + ['1:REF', '2:REF', '10:L3']
+    0.891  ['5:L1'] + ['7:L1_H1']
+    0.882  ['6:L1'] + ['5:L1', '7:L1_H1']
+    0.864  ['4:REF', '9:WIDE'] + ['3:REF', '1:REF', '2:REF', '10:L3']
+    0.832  ['8:L1_H1'] + ['6:L1', '5:L1', '7:L1_H1']
+    0.749  ['4:REF', '9:WIDE', '3:REF', '1:REF', '2:REF', '10:L3'] + ['8:L1_H1', '6:L1', '5:L1', '7:L1_H1']
+  only L1: 1 features, 0.003 of its reconstruction; 299(None)
+  only L1_H1: 1 features, 0.003 of its reconstruction; 789(tok=0)
+  only L3: 0 features, 0.000 of its reconstruction; 
+  only REF: 0 features, 0.000 of its reconstruction; 
+  only WIDE: 1 features, 0.002 of its reconstruction; 111(None)

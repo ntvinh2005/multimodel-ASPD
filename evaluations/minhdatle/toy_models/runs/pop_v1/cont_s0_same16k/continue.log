@@ -1,0 +1,37 @@
+/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/_code/nat_1214_night2/continue_comps.py:59: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  row = dict(phase="continue", step=step, int_fvu={p: round(float(v), 4) for p, v in li.items()},
+{"phase": "continue", "step": 0, "int_fvu": {"PRE": 0.0049, "MID": 0.0232}, "answer_ce_mean": 0.0, "sec": 2.2}
+{"phase": "continue", "step": 500, "int_fvu": {"PRE": 0.0043, "MID": 0.0226}, "answer_ce_mean": 0.0, "sec": 213.3}
+{"phase": "continue", "step": 1000, "int_fvu": {"PRE": 0.004, "MID": 0.0215}, "answer_ce_mean": 0.0, "sec": 423.0}
+{"phase": "continue", "step": 1500, "int_fvu": {"PRE": 0.0037, "MID": 0.0211}, "answer_ce_mean": 0.0, "sec": 634.9}
+{"phase": "continue", "step": 2000, "int_fvu": {"PRE": 0.0037, "MID": 0.0209}, "answer_ce_mean": 0.0, "sec": 844.6}
+{"phase": "continue", "step": 2500, "int_fvu": {"PRE": 0.0035, "MID": 0.0204}, "answer_ce_mean": 0.0, "sec": 1055.1}
+{"phase": "continue", "step": 3000, "int_fvu": {"PRE": 0.0034, "MID": 0.02}, "answer_ce_mean": 0.0, "sec": 1265.1}
+{"phase": "continue", "step": 3500, "int_fvu": {"PRE": 0.0032, "MID": 0.02}, "answer_ce_mean": 0.0, "sec": 1475.1}
+{"phase": "continue", "step": 4000, "int_fvu": {"PRE": 0.0033, "MID": 0.0198}, "answer_ce_mean": 0.0, "sec": 1685.6}
+{"phase": "continue", "step": 4500, "int_fvu": {"PRE": 0.0032, "MID": 0.0198}, "answer_ce_mean": 0.0, "sec": 1895.3}
+{"phase": "continue", "step": 5000, "int_fvu": {"PRE": 0.0032, "MID": 0.0194}, "answer_ce_mean": 0.0, "sec": 2105.4}
+{"phase": "continue", "step": 5500, "int_fvu": {"PRE": 0.0031, "MID": 0.0193}, "answer_ce_mean": 0.0, "sec": 2315.2}
+{"phase": "continue", "step": 6000, "int_fvu": {"PRE": 0.0031, "MID": 0.0192}, "answer_ce_mean": 0.0, "sec": 2524.7}
+{"phase": "continue", "step": 6500, "int_fvu": {"PRE": 0.0031, "MID": 0.019}, "answer_ce_mean": 0.0, "sec": 2734.4}
+{"phase": "continue", "step": 7000, "int_fvu": {"PRE": 0.003, "MID": 0.0191}, "answer_ce_mean": 0.0, "sec": 2944.5}
+{"phase": "continue", "step": 7500, "int_fvu": {"PRE": 0.003, "MID": 0.0191}, "answer_ce_mean": 0.0, "sec": 3154.0}
+{"phase": "continue", "step": 8000, "int_fvu": {"PRE": 0.0029, "MID": 0.0188}, "answer_ce_mean": 0.0, "sec": 3363.9}
+{"phase": "continue", "step": 8500, "int_fvu": {"PRE": 0.003, "MID": 0.0188}, "answer_ce_mean": 0.0, "sec": 3482.2}
+{"phase": "continue", "step": 9000, "int_fvu": {"PRE": 0.003, "MID": 0.0187}, "answer_ce_mean": 0.0, "sec": 3562.3}
+{"phase": "continue", "step": 9500, "int_fvu": {"PRE": 0.003, "MID": 0.0188}, "answer_ce_mean": 0.0, "sec": 3642.6}
+{"phase": "continue", "step": 10000, "int_fvu": {"PRE": 0.003, "MID": 0.0184}, "answer_ce_mean": 0.0, "sec": 3722.8}
+{"phase": "continue", "step": 10500, "int_fvu": {"PRE": 0.003, "MID": 0.0188}, "answer_ce_mean": 0.0, "sec": 3803.0}
+{"phase": "continue", "step": 11000, "int_fvu": {"PRE": 0.003, "MID": 0.0186}, "answer_ce_mean": 0.0, "sec": 3883.6}
+{"phase": "continue", "step": 11500, "int_fvu": {"PRE": 0.0029, "MID": 0.0185}, "answer_ce_mean": 0.0, "sec": 3963.8}
+{"phase": "continue", "step": 12000, "int_fvu": {"PRE": 0.0029, "MID": 0.0185}, "answer_ce_mean": 0.0, "sec": 4045.2}
+{"phase": "continue", "step": 12500, "int_fvu": {"PRE": 0.0029, "MID": 0.0184}, "answer_ce_mean": 0.0, "sec": 4125.4}
+{"phase": "continue", "step": 13000, "int_fvu": {"PRE": 0.0029, "MID": 0.0183}, "answer_ce_mean": 0.0, "sec": 4205.7}
+{"phase": "continue", "step": 13500, "int_fvu": {"PRE": 0.0029, "MID": 0.0185}, "answer_ce_mean": 0.0, "sec": 4285.9}
+{"phase": "continue", "step": 14000, "int_fvu": {"PRE": 0.0029, "MID": 0.0187}, "answer_ce_mean": 0.0, "sec": 4366.9}
+{"phase": "continue", "step": 14500, "int_fvu": {"PRE": 0.0029, "MID": 0.0186}, "answer_ce_mean": 0.0, "sec": 4447.5}
+{"phase": "continue", "step": 15000, "int_fvu": {"PRE": 0.003, "MID": 0.0185}, "answer_ce_mean": 0.0, "sec": 4527.8}
+{"phase": "continue", "step": 15500, "int_fvu": {"PRE": 0.0029, "MID": 0.0184}, "answer_ce_mean": 0.0, "sec": 4608.0}
+{"phase": "continue", "step": 15999, "int_fvu": {"PRE": 0.0029, "MID": 0.0184}, "answer_ce_mean": 0.0, "sec": 4688.2}
+{"phase": "done", "sec": 4688.4}

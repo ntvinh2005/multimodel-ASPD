@@ -1,0 +1,12 @@
+model 1 {"logit_abs_mean": 12227.8213, "logit_spread_over_vocab": 5.0678, "margin_median": 17.9443, "margin_p05": 17.7139, "margin_over_spread": 3.5327, "output_norm_over_residual_norm": 0.9848, "acc_by_digit_k6_to_k1": [0.9668, 0.792, 0.8018, 0.833, 0.8594, 0.9492], "acc_all_matrices_replaced": 0.8389}
+    replaced_last_down_only {"acc": 0.86702, "flips": 0.13298, "worst_logit_error_median": 6.30859, "logit_error_rms_over_spread": 0.33871, "fvu_all": 0.01191, "fvu_answer": 0.03198, "rel_sq_err_answer": 0.00037}
+    unembedding_subspace {"rank": 13, "d": 128, "share_of_error_inside": 0.46792, "share_of_output_variance_inside": 0.05389, "fvu_inside": 0.27769, "fvu_outside": 0.01799}
+    acc_by_chain_of_nines {"0": 0.8691, "1": 0.8404, "2": 0.8899, "3": 0.9189, "4": 0.8188}
+    acc_by_carry_in {"0": 0.9576, "1": 0.7038}
+    refit [same loss, longer] {"acc": 0.98714, "flips": 0.01286, "worst_logit_error_median": 1.40234, "logit_error_rms_over_spread": 0.11907, "fvu_all": 0.00463, "fvu_answer": 0.01163, "rel_sq_err_answer": 0.00013, "acc_all_matrices_replaced": 0.9659, "final_train_loss": 0.0033}
+model 4 {"logit_abs_mean": 12500.2705, "logit_spread_over_vocab": 5.006, "margin_median": 17.9375, "margin_p05": 17.7822, "margin_over_spread": 3.5529, "output_norm_over_residual_norm": 0.9792, "acc_by_digit_k6_to_k1": [1.0, 0.7671, 0.7822, 0.8076, 0.8398, 0.9692], "acc_all_matrices_replaced": 0.8496}
+    replaced_last_down_only {"acc": 0.861, "flips": 0.139, "worst_logit_error_median": 9.8125, "logit_error_rms_over_spread": 0.4426, "fvu_all": 0.0028, "fvu_answer": 0.17676, "rel_sq_err_answer": 0.00047}
+    unembedding_subspace {"rank": 13, "d": 128, "share_of_error_inside": 0.45184, "share_of_output_variance_inside": 0.20929, "fvu_inside": 0.38162, "fvu_outside": 0.12254}
+    acc_by_chain_of_nines {"0": 0.8456, "1": 0.8732, "2": 0.9016, "3": 0.9435, "4": 0.9937}
+    acc_by_carry_in {"0": 0.9737, "1": 0.6579}
+    refit [same loss, longer] {"acc": 0.98047, "flips": 0.01953, "worst_logit_error_median": 2.0, "logit_error_rms_over_spread": 0.13376, "fvu_all": 0.00083, "fvu_answer": 0.04662, "rel_sq_err_answer": 0.00012, "acc_all_matrices_replaced": 0.97876, "final_train_loss": 0.00065}

@@ -1,0 +1,116 @@
+
+PRE: 767 features fire
+  features by effective number of models: {'1-1.5': 15, '1.5-3': 108, '3-5': 237, '5-8': 378, '8-10.01': 29}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0044, '1.5-3': 0.0227, '3-5': 0.186, '5-8': 0.7062, '8-10.01': 0.0807}
+  subgate models firing (mean): 7.96 | by N_eff: {'1-1.5': 0, '1.5-3': 2, '3-5': 63, '5-8': 379, '8-10.01': 323}
+  write-profile correlation: {'same_group_mean': 0.565, 'same_group_min': 0.511, 'different_group_mean': 0.533, 'different_group_max': 0.611}
+    1:DEPTH1    1.00  0.63  0.65  0.55  0.56  0.61  0.51  0.52  0.60  0.56
+    2:DEPTH1    0.63  1.00  0.61  0.51  0.52  0.60  0.46  0.48  0.53  0.54
+    3:DEPTH1    0.65  0.61  1.00  0.53  0.58  0.58  0.55  0.47  0.60  0.53
+    4:DEPTH2    0.55  0.51  0.53  1.00  0.56  0.51  0.49  0.49  0.53  0.49
+    5:DEPTH2    0.56  0.52  0.58  0.56  1.00  0.59  0.58  0.52  0.56  0.58
+    6:DEPTH2    0.61  0.60  0.58  0.51  0.59  1.00  0.49  0.46  0.49  0.54
+    7:DEPTH3    0.51  0.46  0.55  0.49  0.58  0.49  1.00  0.51  0.57  0.58
+    8:DEPTH3    0.52  0.48  0.47  0.49  0.52  0.46  0.51  1.00  0.51  0.51
+    9:DEPTH3    0.60  0.53  0.60  0.53  0.56  0.49  0.57  0.51  1.00  0.53
+    10:DEPTH3   0.56  0.54  0.53  0.49  0.58  0.54  0.58  0.51  0.53  1.00
+  clustering (similarity, merged):
+    0.654  ['1:DEPTH1'] + ['3:DEPTH1']
+    0.618  ['2:DEPTH1'] + ['1:DEPTH1', '3:DEPTH1']
+    0.599  ['6:DEPTH2'] + ['2:DEPTH1', '1:DEPTH1', '3:DEPTH1']
+    0.582  ['7:DEPTH3'] + ['10:DEPTH3']
+    0.579  ['5:DEPTH2'] + ['7:DEPTH3', '10:DEPTH3']
+    0.557  ['9:DEPTH3'] + ['6:DEPTH2', '2:DEPTH1', '1:DEPTH1', '3:DEPTH1']
+    0.539  ['5:DEPTH2', '7:DEPTH3', '10:DEPTH3'] + ['9:DEPTH3', '6:DEPTH2', '2:DEPTH1', '1:DEPTH1', '3:DEPTH1']
+    0.521  ['4:DEPTH2'] + ['5:DEPTH2', '7:DEPTH3', '10:DEPTH3', '9:DEPTH3', '6:DEPTH2', '2:DEPTH1', '1:DEPTH1', '3:DEPTH1']
+    0.497  ['8:DEPTH3'] + ['4:DEPTH2', '5:DEPTH2', '7:DEPTH3', '10:DEPTH3', '9:DEPTH3', '6:DEPTH2', '2:DEPTH1', '1:DEPTH1', '3:DEPTH1']
+  only DEPTH1: 20 features, 0.065 of its reconstruction; 536(tok='?'), 288(tok='='), 523(key=7@pairs), 348(pair=1>11@pairs), 85(pair=12>13@pairs), 659(pair=2>6@pairs)
+  only DEPTH2: 7 features, 0.262 of its reconstruction; 446(None), 19(None), 8(None), 238(pair=5>2@pairs), 664(pair=5>2@pairs), 849(start=9@x)
+  only DEPTH3: 4 features, 0.025 of its reconstruction; 351(pair=2>6@pairs), 621(hop1=5@q1), 753(key=0@pairs), 443(pair=15>14@pairs)
+
+ATTN_WRITE: 867 features fire
+  features by effective number of models: {'1-1.5': 6, '1.5-3': 66, '3-5': 342, '5-8': 424, '8-10.01': 29}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0022, '1.5-3': 0.0216, '3-5': 0.2428, '5-8': 0.6789, '8-10.01': 0.0545}
+  subgate models firing (mean): 7.64 | by N_eff: {'1-1.5': 0, '1.5-3': 4, '3-5': 21, '5-8': 335, '8-10.01': 507}
+  write-profile correlation: {'same_group_mean': 0.613, 'same_group_min': 0.483, 'different_group_mean': 0.412, 'different_group_max': 0.566}
+    1:DEPTH1    1.00  0.62  0.67  0.48  0.44  0.50  0.32  0.35  0.39  0.38
+    2:DEPTH1    0.62  1.00  0.70  0.49  0.50  0.54  0.32  0.32  0.39  0.34
+    3:DEPTH1    0.67  0.70  1.00  0.54  0.51  0.57  0.30  0.34  0.36  0.32
+    4:DEPTH2    0.48  0.49  0.54  1.00  0.52  0.57  0.41  0.39  0.51  0.40
+    5:DEPTH2    0.44  0.50  0.51  0.52  1.00  0.49  0.38  0.35  0.52  0.37
+    6:DEPTH2    0.50  0.54  0.57  0.57  0.49  1.00  0.35  0.39  0.44  0.38
+    7:DEPTH3    0.32  0.32  0.30  0.41  0.38  0.35  1.00  0.74  0.53  0.78
+    8:DEPTH3    0.35  0.32  0.34  0.39  0.35  0.39  0.74  1.00  0.48  0.70
+    9:DEPTH3    0.39  0.39  0.36  0.51  0.52  0.44  0.53  0.48  1.00  0.55
+    10:DEPTH3   0.38  0.34  0.32  0.40  0.37  0.38  0.78  0.70  0.55  1.00
+  clustering (similarity, merged):
+    0.785  ['7:DEPTH3'] + ['10:DEPTH3']
+    0.717  ['8:DEPTH3'] + ['7:DEPTH3', '10:DEPTH3']
+    0.698  ['2:DEPTH1'] + ['3:DEPTH1']
+    0.646  ['1:DEPTH1'] + ['2:DEPTH1', '3:DEPTH1']
+    0.571  ['4:DEPTH2'] + ['6:DEPTH2']
+    0.519  ['9:DEPTH3'] + ['8:DEPTH3', '7:DEPTH3', '10:DEPTH3']
+    0.519  ['1:DEPTH1', '2:DEPTH1', '3:DEPTH1'] + ['4:DEPTH2', '6:DEPTH2']
+    0.492  ['5:DEPTH2'] + ['1:DEPTH1', '2:DEPTH1', '3:DEPTH1', '4:DEPTH2', '6:DEPTH2']
+    0.376  ['9:DEPTH3', '8:DEPTH3', '7:DEPTH3', '10:DEPTH3'] + ['5:DEPTH2', '1:DEPTH1', '2:DEPTH1', '3:DEPTH1', '4:DEPTH2', '6:DEPTH2']
+  only DEPTH1: 29 features, 0.159 of its reconstruction; 581(None), 590(None), 896(None), 12(None), 788(None), 42(None)
+  only DEPTH2: 2 features, 0.071 of its reconstruction; 44(None), 737(None)
+  only DEPTH3: 47 features, 0.135 of its reconstruction; 474(None), 141(None), 821(key=5@pairs), 279(val=12@pairs), 411(val=1@pairs), 479(key=1@pairs)
+
+MLP_IN: 986 features fire
+  features by effective number of models: {'1-1.5': 33, '1.5-3': 67, '3-5': 302, '5-8': 526, '8-10.01': 58}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0118, '1.5-3': 0.0236, '3-5': 0.1678, '5-8': 0.6584, '8-10.01': 0.1383}
+  subgate models firing (mean): 8.56 | by N_eff: {'1-1.5': 0, '1.5-3': 5, '3-5': 17, '5-8': 375, '8-10.01': 589}
+  write-profile correlation: {'same_group_mean': 0.588, 'same_group_min': 0.475, 'different_group_mean': 0.404, 'different_group_max': 0.577}
+    1:DEPTH1    1.00  0.63  0.71  0.47  0.45  0.52  0.36  0.39  0.37  0.31
+    2:DEPTH1    0.63  1.00  0.73  0.44  0.42  0.52  0.31  0.32  0.32  0.26
+    3:DEPTH1    0.71  0.73  1.00  0.49  0.47  0.58  0.32  0.33  0.33  0.29
+    4:DEPTH2    0.47  0.44  0.49  1.00  0.54  0.57  0.44  0.40  0.48  0.41
+    5:DEPTH2    0.45  0.42  0.47  0.54  1.00  0.51  0.44  0.40  0.48  0.41
+    6:DEPTH2    0.52  0.52  0.58  0.57  0.51  1.00  0.39  0.41  0.44  0.37
+    7:DEPTH3    0.36  0.31  0.32  0.44  0.44  0.39  1.00  0.63  0.50  0.65
+    8:DEPTH3    0.39  0.32  0.33  0.40  0.40  0.41  0.63  1.00  0.47  0.59
+    9:DEPTH3    0.37  0.32  0.33  0.48  0.48  0.44  0.50  0.47  1.00  0.54
+    10:DEPTH3   0.31  0.26  0.29  0.41  0.41  0.37  0.65  0.59  0.54  1.00
+  clustering (similarity, merged):
+    0.728  ['2:DEPTH1'] + ['3:DEPTH1']
+    0.665  ['1:DEPTH1'] + ['2:DEPTH1', '3:DEPTH1']
+    0.652  ['7:DEPTH3'] + ['10:DEPTH3']
+    0.611  ['8:DEPTH3'] + ['7:DEPTH3', '10:DEPTH3']
+    0.565  ['4:DEPTH2'] + ['6:DEPTH2']
+    0.522  ['5:DEPTH2'] + ['4:DEPTH2', '6:DEPTH2']
+    0.504  ['9:DEPTH3'] + ['8:DEPTH3', '7:DEPTH3', '10:DEPTH3']
+    0.485  ['1:DEPTH1', '2:DEPTH1', '3:DEPTH1'] + ['5:DEPTH2', '4:DEPTH2', '6:DEPTH2']
+    0.374  ['9:DEPTH3', '8:DEPTH3', '7:DEPTH3', '10:DEPTH3'] + ['1:DEPTH1', '2:DEPTH1', '3:DEPTH1', '5:DEPTH2', '4:DEPTH2', '6:DEPTH2']
+  only DEPTH1: 32 features, 0.192 of its reconstruction; 315(None), 999(None), 996(pair=9>3@pairs), 605(None), 568(None), 662(None)
+  only DEPTH2: 5 features, 0.051 of its reconstruction; 125(tok='?'), 722(None), 584(tok='='), 11(tok='='), 189(pair=0>3@pairs)
+  only DEPTH3: 38 features, 0.164 of its reconstruction; 654(key=4@pairs), 924(val=1@pairs), 271(key=8@pairs), 954(val=9@pairs), 674(val=7@pairs), 983(val=12@pairs)
+
+MLP_WRITE: 890 features fire
+  features by effective number of models: {'1-1.5': 47, '1.5-3': 331, '3-5': 392, '5-8': 112, '8-10.01': 8}
+  share of the models' reconstruction they carry: {'1-1.5': 0.0023, '1.5-3': 0.0364, '3-5': 0.0564, '5-8': 0.6945, '8-10.01': 0.2105}
+  subgate models firing (mean): 6.71 | by N_eff: {'1-1.5': 0, '1.5-3': 5, '3-5': 73, '5-8': 559, '8-10.01': 253}
+  write-profile correlation: {'same_group_mean': 0.545, 'same_group_min': 0.493, 'different_group_mean': 0.448, 'different_group_max': 0.515}
+    1:DEPTH1    1.00  0.51  0.50  0.47  0.51  0.45  0.38  0.41  0.44  0.44
+    2:DEPTH1    0.51  1.00  0.56  0.48  0.49  0.46  0.41  0.43  0.43  0.43
+    3:DEPTH1    0.50  0.56  1.00  0.46  0.48  0.47  0.46  0.47  0.41  0.47
+    4:DEPTH2    0.47  0.48  0.46  1.00  0.60  0.54  0.42  0.46  0.44  0.43
+    5:DEPTH2    0.51  0.49  0.48  0.60  1.00  0.51  0.42  0.45  0.45  0.42
+    6:DEPTH2    0.45  0.46  0.47  0.54  0.51  1.00  0.50  0.44  0.45  0.44
+    7:DEPTH3    0.38  0.41  0.46  0.42  0.42  0.50  1.00  0.59  0.49  0.63
+    8:DEPTH3    0.41  0.43  0.47  0.46  0.45  0.44  0.59  1.00  0.49  0.59
+    9:DEPTH3    0.44  0.43  0.41  0.44  0.45  0.45  0.49  0.49  1.00  0.51
+    10:DEPTH3   0.44  0.43  0.47  0.43  0.42  0.44  0.63  0.59  0.51  1.00
+  clustering (similarity, merged):
+    0.634  ['7:DEPTH3'] + ['10:DEPTH3']
+    0.597  ['4:DEPTH2'] + ['5:DEPTH2']
+    0.592  ['8:DEPTH3'] + ['7:DEPTH3', '10:DEPTH3']
+    0.559  ['2:DEPTH1'] + ['3:DEPTH1']
+    0.524  ['6:DEPTH2'] + ['4:DEPTH2', '5:DEPTH2']
+    0.509  ['1:DEPTH1'] + ['2:DEPTH1', '3:DEPTH1']
+    0.500  ['9:DEPTH3'] + ['8:DEPTH3', '7:DEPTH3', '10:DEPTH3']
+    0.474  ['6:DEPTH2', '4:DEPTH2', '5:DEPTH2'] + ['1:DEPTH1', '2:DEPTH1', '3:DEPTH1']
+    0.438  ['9:DEPTH3', '8:DEPTH3', '7:DEPTH3', '10:DEPTH3'] + ['6:DEPTH2', '4:DEPTH2', '5:DEPTH2', '1:DEPTH1', '2:DEPTH1', '3:DEPTH1']
+  only DEPTH1: 2 features, 0.102 of its reconstruction; 279(None), 599(None)
+  only DEPTH2: 4 features, 0.009 of its reconstruction; 523(tok='='), 366(tok='='), 173(tok='='), 12(tok='=')
+  only DEPTH3: 23 features, 0.058 of its reconstruction; 488(key=2@pairs), 210(val=2@pairs), 830(key=8@pairs), 772(key=0@pairs), 168(pair=3>9@pairs), 405(None)

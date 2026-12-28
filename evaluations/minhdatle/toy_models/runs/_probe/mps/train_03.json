@@ -1,0 +1,41 @@
+{
+ "n": 3,
+ "group": "SUM",
+ "layers": 2,
+ "rule": "sum",
+ "seed": 203,
+ "spec": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 203,
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 256,
+  "act": "silu"
+ },
+ "arch": "d64-L2-H4-ff256-silu",
+ "args": {
+  "n": 3,
+  "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/_probe/mps",
+  "steps": 400,
+  "bs": 1024,
+  "lr": 0.001,
+  "wd": 0.01,
+  "warmup": 1000,
+  "eval_every": 400
+ },
+ "log": [
+  {
+   "step": 400,
+   "loss": 1.907419204711914,
+   "sec": 26.2,
+   "all": 0.40727499127388,
+   "lam0": 0.35836711525917053,
+   "lam1": 0.4960728883743286,
+   "lam2": 0.522330105304718,
+   "lam3": 0.5359740853309631,
+   "lam4": 0.6121647953987122
+  }
+ ]
+}

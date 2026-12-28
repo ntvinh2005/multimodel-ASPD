@@ -1,0 +1,102 @@
+{
+ "1": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 201,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "2": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 202,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "3": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 203,
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 256,
+  "act": "silu"
+ },
+ "4": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 204,
+  "d": 256,
+  "layers": 2,
+  "heads": 8,
+  "d_ff": 512,
+  "act": "gelu"
+ },
+ "5": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 205,
+  "d": 128,
+  "layers": 3,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "6": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 206,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "7": {
+  "group": "NOCASC",
+  "rule": "onestep",
+  "seed": 207,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "8": {
+  "group": "NOCASC",
+  "rule": "onestep",
+  "seed": 208,
+  "d": 96,
+  "layers": 3,
+  "heads": 2,
+  "d_ff": 384,
+  "act": "gelu"
+ },
+ "9": {
+  "group": "NOCARRY",
+  "rule": "nocarry",
+  "seed": 209,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "10": {
+  "group": "NOCARRY",
+  "rule": "nocarry",
+  "seed": 210,
+  "d": 64,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 256,
+  "act": "silu"
+ }
+}

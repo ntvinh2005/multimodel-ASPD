@@ -1,0 +1,26 @@
+model 1 {"logit_abs_mean": 12227.8213, "logit_spread_over_vocab": 5.0678, "margin_median": 17.9443, "margin_p05": 17.7139, "margin_over_spread": 3.5327, "output_norm_over_residual_norm": 0.9848, "acc_by_digit_k6_to_k1": [0.9668, 0.792, 0.8018, 0.833, 0.8594, 0.9492], "acc_all_matrices_replaced": 0.8389}
+    replaced_last_down_only {"acc": 0.86702, "flips": 0.13298, "worst_logit_error_median": 6.30859, "logit_error_rms_over_spread": 0.33871, "fvu_all": 0.01191, "fvu_answer": 0.03198, "rel_sq_err_answer": 0.00037}
+    unembedding_subspace {"rank": 13, "d": 128, "share_of_error_inside": 0.46792, "share_of_output_variance_inside": 0.05389, "fvu_inside": 0.27769, "fvu_outside": 0.01799}
+    acc_by_chain_of_nines {"0": 0.8691, "1": 0.8404, "2": 0.8899, "3": 0.9189, "4": 0.8188}
+    acc_by_carry_in {"0": 0.9576, "1": 0.7038}
+    refit [same loss, longer] {"acc": 0.93188, "flips": 0.06812, "worst_logit_error_median": 4.51562, "logit_error_rms_over_spread": 0.24491, "fvu_all": 0.00842, "fvu_answer": 0.0223, "rel_sq_err_answer": 0.00026, "acc_all_matrices_replaced": 0.91968, "final_train_loss": 0.00792}
+    refit [same loss, answer positions only] {"acc": 0.94181, "flips": 0.05819, "worst_logit_error_median": 4.06348, "logit_error_rms_over_spread": 0.21537, "fvu_all": 0.72417, "fvu_answer": 0.01979, "rel_sq_err_answer": 0.00023, "acc_all_matrices_replaced": 0.93481, "final_train_loss": 0.01816}
+    refit [loss on the model's answer] {"acc": 0.99984, "flips": 0.00016, "worst_logit_error_median": 7.74902, "logit_error_rms_over_spread": 0.79058, "fvu_all": 0.26708, "fvu_answer": 2.49625, "rel_sq_err_answer": 0.02856, "acc_all_matrices_replaced": 0.98454, "final_train_loss": 0.00108}
+model 2 {"logit_abs_mean": 8303.4219, "logit_spread_over_vocab": 5.0751, "margin_median": 17.8721, "margin_p05": 17.6631, "margin_over_spread": 3.5507, "output_norm_over_residual_norm": 0.9823, "acc_by_digit_k6_to_k1": [0.8218, 0.8237, 0.8301, 0.8574, 0.8867, 0.9604], "acc_all_matrices_replaced": 0.8591}
+    replaced_last_down_only {"acc": 0.86336, "flips": 0.13664, "worst_logit_error_median": 9.25977, "logit_error_rms_over_spread": 0.4366, "fvu_all": 0.00466, "fvu_answer": 0.03119, "rel_sq_err_answer": 0.00055}
+    unembedding_subspace {"rank": 13, "d": 128, "share_of_error_inside": 0.51412, "share_of_output_variance_inside": 0.06805, "fvu_inside": 0.23561, "fvu_outside": 0.01626}
+    acc_by_chain_of_nines {"0": 0.8979, "1": 0.7761, "2": 0.7937, "3": 0.7961, "4": 0.8188}
+    acc_by_carry_in {"0": 0.9629, "1": 0.6839}
+model 4 {"logit_abs_mean": 12500.2705, "logit_spread_over_vocab": 5.006, "margin_median": 17.9375, "margin_p05": 17.7822, "margin_over_spread": 3.5529, "output_norm_over_residual_norm": 0.9792, "acc_by_digit_k6_to_k1": [1.0, 0.7671, 0.7822, 0.8076, 0.8398, 0.9692], "acc_all_matrices_replaced": 0.8496}
+    replaced_last_down_only {"acc": 0.861, "flips": 0.139, "worst_logit_error_median": 9.8125, "logit_error_rms_over_spread": 0.4426, "fvu_all": 0.0028, "fvu_answer": 0.17676, "rel_sq_err_answer": 0.00047}
+    unembedding_subspace {"rank": 13, "d": 128, "share_of_error_inside": 0.45184, "share_of_output_variance_inside": 0.20929, "fvu_inside": 0.38162, "fvu_outside": 0.12254}
+    acc_by_chain_of_nines {"0": 0.8456, "1": 0.8732, "2": 0.9016, "3": 0.9435, "4": 0.9937}
+    acc_by_carry_in {"0": 0.9737, "1": 0.6579}
+    refit [same loss, longer] {"acc": 0.92188, "flips": 0.07812, "worst_logit_error_median": 6.75293, "logit_error_rms_over_spread": 0.3066, "fvu_all": 0.00191, "fvu_answer": 0.1125, "rel_sq_err_answer": 0.0003, "acc_all_matrices_replaced": 0.90942, "final_train_loss": 0.00192}
+    refit [same loss, answer positions only] {"acc": 0.94295, "flips": 0.05705, "worst_logit_error_median": 5.74609, "logit_error_rms_over_spread": 0.27035, "fvu_all": 0.18445, "fvu_answer": 0.09867, "rel_sq_err_answer": 0.00026, "acc_all_matrices_replaced": 0.93042, "final_train_loss": 0.10697}
+    refit [loss on the model's answer] {"acc": 0.99992, "flips": 8e-05, "worst_logit_error_median": 8.18066, "logit_error_rms_over_spread": 0.86323, "fvu_all": 0.14279, "fvu_answer": 14.54556, "rel_sq_err_answer": 0.03844, "acc_all_matrices_replaced": 0.99951, "final_train_loss": 0.00095}
+model 8 {"logit_abs_mean": 11804.7822, "logit_spread_over_vocab": 4.9833, "margin_median": 17.751, "margin_p05": 17.5898, "margin_over_spread": 3.5659, "output_norm_over_residual_norm": 0.9735, "acc_by_digit_k6_to_k1": [1.0, 0.918, 0.9238, 0.9341, 0.9248, 0.9878], "acc_all_matrices_replaced": 0.9456}
+    replaced_last_down_only {"acc": 0.94808, "flips": 0.05192, "worst_logit_error_median": 2.69922, "logit_error_rms_over_spread": 0.17059, "fvu_all": 0.0065, "fvu_answer": 0.05273, "rel_sq_err_answer": 0.00028}
+    unembedding_subspace {"rank": 13, "d": 128, "share_of_error_inside": 0.41384, "share_of_output_variance_inside": 0.11431, "fvu_inside": 0.19089, "fvu_outside": 0.0349}
+    acc_by_chain_of_nines {"0": 0.9274, "1": 0.9926, "2": 0.9947, "3": 0.9926, "4": 0.9937}
+    acc_by_carry_in {"0": 0.9901, "1": 0.8723}

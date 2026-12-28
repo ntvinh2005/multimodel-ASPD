@@ -1,0 +1,132 @@
+{
+ "11": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 211,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "12": {
+  "group": "SUM",
+  "rule": "sum",
+  "seed": 212,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "21": {
+  "group": "probe_d32",
+  "rule": "sum",
+  "seed": 221,
+  "d": 32,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 128,
+  "act": "silu"
+ },
+ "22": {
+  "group": "probe_d256",
+  "rule": "sum",
+  "seed": 222,
+  "d": 256,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 1024,
+  "act": "silu"
+ },
+ "23": {
+  "group": "probe_L4",
+  "rule": "sum",
+  "seed": 223,
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "24": {
+  "group": "probe_h1",
+  "rule": "sum",
+  "seed": 224,
+  "d": 128,
+  "layers": 2,
+  "heads": 1,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "25": {
+  "group": "probe_h2",
+  "rule": "sum",
+  "seed": 225,
+  "d": 128,
+  "layers": 2,
+  "heads": 2,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "26": {
+  "group": "probe_h8",
+  "rule": "sum",
+  "seed": 226,
+  "d": 128,
+  "layers": 2,
+  "heads": 8,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "27": {
+  "group": "probe_ff128",
+  "rule": "sum",
+  "seed": 227,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 128,
+  "act": "silu"
+ },
+ "28": {
+  "group": "probe_gelu",
+  "rule": "sum",
+  "seed": 228,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "gelu"
+ },
+ "29": {
+  "group": "probe_L1_h8",
+  "rule": "sum",
+  "seed": 229,
+  "d": 128,
+  "layers": 1,
+  "heads": 8,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "30": {
+  "group": "probe_L1_d64",
+  "rule": "sum",
+  "seed": 230,
+  "d": 64,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 256,
+  "act": "silu"
+ },
+ "31": {
+  "group": "probe_L1_d256",
+  "rule": "sum",
+  "seed": 231,
+  "d": 256,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 1024,
+  "act": "silu"
+ }
+}

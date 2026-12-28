@@ -1,0 +1,16 @@
+{
+  "cpu_correctness_command": "/blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -m pytest -q tests/test_toy_completion.py",
+  "observed_result": "6 passed in 10.18s",
+  "production_smoke": {
+    "checkpoint": "nat_h3b_outsite_C1024_K32_s0",
+    "model": 9,
+    "inputs": 8,
+    "split": "validation",
+    "seed": 7771,
+    "status": "COMPLETE",
+    "scientific_acceptance": false
+  },
+  "ruff": "All checks passed",
+  "shell_syntax": "bash -n slurm/multimodel/toy_completion_diagnostics.sbatch passed",
+  "gpu_jobs_submitted": 0
+}

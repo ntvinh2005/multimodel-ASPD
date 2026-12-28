@@ -1,0 +1,3067 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-28T06:28:56.474590+00:00",
+  "analysis_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+  "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+  "archive_root": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models",
+  "source_models": [
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_01.pt",
+      "sha256": "2ce0ca9e13caa0c91456fe0d4abae9f7d590a6b679487c5751c3f2b05ff6f0ee",
+      "bytes": 2121919,
+      "tensors": 21,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_02.pt",
+      "sha256": "8f663e265c8ace598a0d4bc8d4b39839e2fb4642b1917d313fe3792cb7432e03",
+      "bytes": 2121919,
+      "tensors": 21,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_03.pt",
+      "sha256": "7bc8f0e5308b5d8aa3feef95116cee9a3f785c49afa3f6c3a027af99629f8aff",
+      "bytes": 2121919,
+      "tensors": 21,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_04.pt",
+      "sha256": "72635a02847b532bfbb51aa85fe3d1fbead24e42ee5f9d9355b2653e33e6c36e",
+      "bytes": 2121919,
+      "tensors": 21,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_05.pt",
+      "sha256": "8f49fba2f0072626b3ae7e3612607cce3be548abe42f735509334ac0c61952dd",
+      "bytes": 1069073,
+      "tensors": 12,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_06.pt",
+      "sha256": "c6e8b7cc2cede2c2069a5214646ad03dc6a10f04e22a1a519902900a24524947",
+      "bytes": 1069073,
+      "tensors": 12,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_07.pt",
+      "sha256": "e7db88269e67a7bf4b41d18a5e797224c980a3187a29b87ddc9809f7d19e7374",
+      "bytes": 1069073,
+      "tensors": 12,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_08.pt",
+      "sha256": "242e1f44f334a2b3d6c3ea2cbb4eb4cdd07301795f285a23f96693a7cf741785",
+      "bytes": 479249,
+      "tensors": 12,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_09.pt",
+      "sha256": "7026e2eba6d14faf080642ee20e2dc66e64d348e62943fd6f1d599c6bd33efc6",
+      "bytes": 5283583,
+      "tensors": 21,
+      "finite": true
+    },
+    {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_10.pt",
+      "sha256": "2098fbc98dd6265865c8afc9272fd7dc8572eec2b52cd03cd8a2ce9f43402e9c",
+      "bytes": 3175277,
+      "tensors": 30,
+      "finite": true
+    }
+  ],
+  "aspd_checkpoints": [
+    {
+      "name": "cont_nat_ans8k",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/cont_nat_ans8k/state.pt",
+      "sha256": "2b0e3f9708cd20e6c3a6ff7ddc3ca15a6d1fba69a7fc7a30b21a37cd76ed126a",
+      "bytes": 156899226,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_s0",
+        "s0": "1,2,3,4,5,6,7,8,9,10",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "late_models": [],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "181ac2e8c736b575eaef7b62fd3eb9fb7e93e50d348dae5620bf8b7fad043eec",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": null
+    },
+    {
+      "name": "nat_c2_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c2_s0/state.pt",
+      "sha256": "f406d6542291806993b47917d0fa6820c28c04321633d451b6096048986d2f7e",
+      "bytes": 127438215,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c2_s0",
+        "s0": "1,2",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        2
+      ],
+      "late_models": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "8ebf60aab6400e35a3ffc04d47bac8cfc801a3275297ba6d0fe298df5cc023a7",
+      "historical_rules": {
+        "R1_dictionary": true,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.6214,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.0625,
+        "b_carry_features": 1,
+        "b_negative_pairs": 2,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.1989051103591919,
+        "c_negative_used_rate": 0.5,
+        "c_negative_pairs": 2,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 152,
+              "used": 84,
+              "kappa_rel": 0.2046,
+              "write": 0.0323,
+              "read": 0.9999
+            },
+            "L1": {
+              "n": 76,
+              "used": 30,
+              "kappa_rel": 0.3198,
+              "write": 0.0266,
+              "read": 0.9941
+            },
+            "L1_H1": {
+              "n": 76,
+              "used": 38,
+              "kappa_rel": 0.4368,
+              "write": 0.0271,
+              "read": 0.9952
+            },
+            "WIDE": {
+              "n": 38,
+              "used": 24,
+              "kappa_rel": 0.2004,
+              "write": 0.0239,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 38,
+              "used": 22,
+              "kappa_rel": 0.1547,
+              "write": 0.0364,
+              "read": 1.0
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 16,
+              "used": 10,
+              "kappa_rel": 0.4519,
+              "write": 0.0466,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 8,
+              "used": 3,
+              "kappa_rel": 0.2899,
+              "write": 0.0284,
+              "read": 0.8402
+            },
+            "L1_H1": {
+              "n": 8,
+              "used": 5,
+              "kappa_rel": 0.4295,
+              "write": 0.0206,
+              "read": 0.834
+            },
+            "WIDE": {
+              "n": 4,
+              "used": 4,
+              "kappa_rel": 0.6213,
+              "write": 0.022,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 4,
+              "used": 3,
+              "kappa_rel": 0.4627,
+              "write": 0.0395,
+              "read": 1.0
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 28,
+              "used": 8,
+              "kappa_rel": 0.3784,
+              "write": 0.0391,
+              "read": 0.9974
+            },
+            "L1": {
+              "n": 14,
+              "used": 2,
+              "kappa_rel": 0.1517,
+              "write": 0.0521,
+              "read": 0.9279
+            },
+            "L1_H1": {
+              "n": 14,
+              "used": 3,
+              "kappa_rel": 0.3225,
+              "write": 0.0424,
+              "read": 0.9261
+            },
+            "WIDE": {
+              "n": 7,
+              "used": 2,
+              "kappa_rel": 0.4207,
+              "write": 0.0351,
+              "read": 0.9999
+            },
+            "L3": {
+              "n": 7,
+              "used": 2,
+              "kappa_rel": 0.4236,
+              "write": 0.0345,
+              "read": 0.9999
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 4,
+              "used": 3,
+              "kappa_rel": 0.3315,
+              "write": 0.0699,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.2174,
+              "write": 0.0324,
+              "read": 0.989
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 1,
+              "kappa_rel": 0.7092,
+              "write": 0.0649,
+              "read": 0.941
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": -0.0718,
+              "write": 0.0594,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 1,
+              "used": 1,
+              "kappa_rel": 0.2463,
+              "write": 0.0598,
+              "read": 1.0
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 20,
+              "used": 8,
+              "kappa_rel": 0.9863,
+              "write": 0.0412,
+              "read": 0.9999
+            },
+            "L1": {
+              "n": 10,
+              "used": 5,
+              "kappa_rel": 0.5235,
+              "write": 0.0556,
+              "read": 0.9895
+            },
+            "L1_H1": {
+              "n": 10,
+              "used": 3,
+              "kappa_rel": 1.0465,
+              "write": 0.1604,
+              "read": 0.9626
+            },
+            "WIDE": {
+              "n": 5,
+              "used": 1,
+              "kappa_rel": 1.3142,
+              "write": 0.0282,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 5,
+              "used": 1,
+              "kappa_rel": 0.8094,
+              "write": 0.0571,
+              "read": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_c4_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c4_s0/state.pt",
+      "sha256": "20df52388c0ebc3fe3e4412b4cb3a062ecbd6d5b5bc86f44bc16a5cdce535463",
+      "bytes": 134871463,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_c4_s0",
+        "s0": "1,2,3,4",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "late_models": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "80dd7ab5fa01ca5920e5b4a56fe48b42fbd50c95aa6611fb070563347729edfb",
+      "historical_rules": {
+        "R1_dictionary": true,
+        "R2_health": true,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 12,
+        "a_token_features_used_share": 0.6364,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.4375,
+        "b_carry_features": 2,
+        "b_negative_pairs": 4,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.596222996711731,
+        "c_negative_used_rate": 0.0,
+        "c_negative_pairs": 4,
+        "c_pass": false,
+        "by_family_group": {
+          "BA": {
+            "REF": {
+              "n": 60,
+              "used": 14,
+              "kappa_rel": 0.2878,
+              "write": 0.018,
+              "read": 0.9508
+            },
+            "L1": {
+              "n": 30,
+              "used": 6,
+              "kappa_rel": 0.297,
+              "write": 0.0107,
+              "read": 0.8291
+            },
+            "L1_H1": {
+              "n": 30,
+              "used": 6,
+              "kappa_rel": 0.2739,
+              "write": 0.0116,
+              "read": 0.8349
+            },
+            "WIDE": {
+              "n": 15,
+              "used": 4,
+              "kappa_rel": 0.2386,
+              "write": 0.0113,
+              "read": 0.9945
+            },
+            "L3": {
+              "n": 15,
+              "used": 3,
+              "kappa_rel": 0.2315,
+              "write": 0.0222,
+              "read": 0.9963
+            }
+          },
+          "token": {
+            "REF": {
+              "n": 124,
+              "used": 79,
+              "kappa_rel": 0.2921,
+              "write": 0.0453,
+              "read": 0.9994
+            },
+            "L1": {
+              "n": 62,
+              "used": 24,
+              "kappa_rel": 0.4718,
+              "write": 0.0306,
+              "read": 0.9919
+            },
+            "L1_H1": {
+              "n": 62,
+              "used": 31,
+              "kappa_rel": 0.5585,
+              "write": 0.0351,
+              "read": 0.9954
+            },
+            "WIDE": {
+              "n": 31,
+              "used": 20,
+              "kappa_rel": 0.3202,
+              "write": 0.0291,
+              "read": 0.9995
+            },
+            "L3": {
+              "n": 31,
+              "used": 22,
+              "kappa_rel": 0.3422,
+              "write": 0.0394,
+              "read": 0.9996
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 20,
+              "used": 18,
+              "kappa_rel": 0.7108,
+              "write": 0.0803,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 10,
+              "used": 4,
+              "kappa_rel": 0.4141,
+              "write": 0.0659,
+              "read": 0.9533
+            },
+            "L1_H1": {
+              "n": 10,
+              "used": 4,
+              "kappa_rel": 0.6083,
+              "write": 0.053,
+              "read": 0.9373
+            },
+            "WIDE": {
+              "n": 5,
+              "used": 3,
+              "kappa_rel": 0.6412,
+              "write": 0.0504,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 5,
+              "used": 2,
+              "kappa_rel": 0.647,
+              "write": 0.0538,
+              "read": 1.0
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 12,
+              "used": 5,
+              "kappa_rel": 1.0575,
+              "write": 0.0469,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.3864,
+              "write": 0.0855,
+              "read": 0.9912
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 1.0785,
+              "write": 0.2337,
+              "read": 0.965
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.7863,
+              "write": 0.023,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.7212,
+              "write": 0.0783,
+              "read": 1.0
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 8,
+              "used": 1,
+              "kappa_rel": 0.0913,
+              "write": 0.0219,
+              "read": 0.9955
+            },
+            "L1": {
+              "n": 4,
+              "used": 0,
+              "kappa_rel": 0.0888,
+              "write": 0.0253,
+              "read": 0.9265
+            },
+            "L1_H1": {
+              "n": 4,
+              "used": 0,
+              "kappa_rel": 0.0937,
+              "write": 0.0234,
+              "read": 0.9288
+            },
+            "WIDE": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.0125,
+              "write": 0.0106,
+              "read": 0.988
+            },
+            "L3": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.09,
+              "write": 0.0157,
+              "read": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_d2_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d2_s0/state.pt",
+      "sha256": "dddf1587d9ac7d8e3d0fe7b9d6efe4920ffbc82a6fe1e04c210b63b8b2150683",
+      "bytes": 127176071,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d2_s0",
+        "s0": "1,5",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        5
+      ],
+      "late_models": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "de5a2362740be0a2471a4333ea19795a1c135839060f5e90446d489b137a7961",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": true,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.6031,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.4125,
+        "b_carry_features": 5,
+        "b_negative_pairs": 10,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.6410869359970093,
+        "c_negative_used_rate": 0.3,
+        "c_negative_pairs": 10,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 144,
+              "used": 88,
+              "kappa_rel": 0.3682,
+              "write": 0.0408,
+              "read": 0.9995
+            },
+            "L1": {
+              "n": 72,
+              "used": 31,
+              "kappa_rel": 0.584,
+              "write": 0.0313,
+              "read": 0.9936
+            },
+            "L1_H1": {
+              "n": 72,
+              "used": 44,
+              "kappa_rel": 0.5675,
+              "write": 0.0342,
+              "read": 0.9947
+            },
+            "WIDE": {
+              "n": 36,
+              "used": 22,
+              "kappa_rel": 0.3508,
+              "write": 0.0322,
+              "read": 0.9995
+            },
+            "L3": {
+              "n": 36,
+              "used": 26,
+              "kappa_rel": 0.2948,
+              "write": 0.0433,
+              "read": 0.9999
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 12,
+              "used": 5,
+              "kappa_rel": 0.7383,
+              "write": 0.034,
+              "read": 0.9848
+            },
+            "L1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.1486,
+              "write": 0.0261,
+              "read": 0.8865
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.287,
+              "write": 0.0193,
+              "read": 0.8737
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.5842,
+              "write": 0.0312,
+              "read": 0.9733
+            },
+            "L3": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 1.0355,
+              "write": 0.0273,
+              "read": 0.999
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 8,
+              "used": 8,
+              "kappa_rel": 0.3703,
+              "write": 0.0904,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.0847,
+              "write": 0.0437,
+              "read": 0.8115
+            },
+            "L1_H1": {
+              "n": 4,
+              "used": 2,
+              "kappa_rel": 0.0207,
+              "write": 0.0388,
+              "read": 0.808
+            },
+            "WIDE": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 0.2577,
+              "write": 0.09,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 0.4269,
+              "write": 0.0854,
+              "read": 1.0
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 12,
+              "used": 3,
+              "kappa_rel": 0.0437,
+              "write": 0.0047,
+              "read": 0.9837
+            },
+            "L1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.129,
+              "write": 0.098,
+              "read": 0.9325
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.0926,
+              "write": 0.0067,
+              "read": 0.9068
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 0,
+              "kappa_rel": 0.0118,
+              "write": 0.004,
+              "read": 0.9857
+            },
+            "L3": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.0962,
+              "write": 0.0034,
+              "read": 0.9883
+            }
+          },
+          "nine_below": {
+            "REF": {
+              "n": 8,
+              "used": 1,
+              "kappa_rel": 0.2001,
+              "write": 0.0245,
+              "read": 0.9779
+            },
+            "L1": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.1935,
+              "write": 0.0496,
+              "read": 0.928
+            },
+            "L1_H1": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.2797,
+              "write": 0.0189,
+              "read": 0.885
+            },
+            "WIDE": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.3487,
+              "write": 0.0268,
+              "read": 0.987
+            },
+            "L3": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.3903,
+              "write": 0.0255,
+              "read": 0.989
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.0807,
+              "write": 0.0003,
+              "read": 0.9785
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.093,
+              "write": 0.0966,
+              "read": 0.9755
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.3558,
+              "write": 0.0007,
+              "read": 0.939
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.0909,
+              "write": 0.0003,
+              "read": 0.979
+            },
+            "L3": {
+              "n": 1,
+              "used": 1,
+              "kappa_rel": 0.137,
+              "write": 0.0002,
+              "read": 0.985
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_d4_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d4_s0/state.pt",
+      "sha256": "512b13d98d97d7fa3b8bc02522c30ee3f9a61ab1c15407f9cd608d002450583b",
+      "bytes": 134871463,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d4_s0",
+        "s0": "1,5,7,9",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        5,
+        7,
+        9
+      ],
+      "late_models": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "4ce7464841cfc81c2be5195829b75fe6f43efe15360138818fc1fd9ce46e4307",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 12,
+        "a_token_features_used_share": 0.5679,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.9688,
+        "b_carry_features": 2,
+        "b_negative_pairs": 4,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.817307710647583,
+        "c_negative_used_rate": 0.25,
+        "c_negative_pairs": 4,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 132,
+              "used": 72,
+              "kappa_rel": 0.3252,
+              "write": 0.037,
+              "read": 0.9989
+            },
+            "L1": {
+              "n": 66,
+              "used": 29,
+              "kappa_rel": 0.5111,
+              "write": 0.0285,
+              "read": 0.9874
+            },
+            "L1_H1": {
+              "n": 66,
+              "used": 37,
+              "kappa_rel": 0.5172,
+              "write": 0.0326,
+              "read": 0.9886
+            },
+            "WIDE": {
+              "n": 33,
+              "used": 22,
+              "kappa_rel": 0.3826,
+              "write": 0.0344,
+              "read": 0.9993
+            },
+            "L3": {
+              "n": 33,
+              "used": 22,
+              "kappa_rel": 0.2707,
+              "write": 0.0396,
+              "read": 0.9996
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 12,
+              "used": 8,
+              "kappa_rel": 0.3198,
+              "write": 0.0466,
+              "read": 0.9885
+            },
+            "L1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.3448,
+              "write": 0.0127,
+              "read": 0.842
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.1361,
+              "write": 0.0196,
+              "read": 0.8398
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.2739,
+              "write": 0.0556,
+              "read": 0.9973
+            },
+            "L3": {
+              "n": 3,
+              "used": 3,
+              "kappa_rel": 0.4299,
+              "write": 0.0437,
+              "read": 0.998
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 12,
+              "used": 7,
+              "kappa_rel": 0.3733,
+              "write": 0.0204,
+              "read": 0.9919
+            },
+            "L1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.1226,
+              "write": 0.0297,
+              "read": 0.9245
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 3,
+              "kappa_rel": 0.2438,
+              "write": 0.0086,
+              "read": 0.9053
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.5207,
+              "write": 0.0223,
+              "read": 0.9963
+            },
+            "L3": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.3603,
+              "write": 0.0207,
+              "read": 0.9993
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 1.4626,
+              "write": 0.1114,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 2,
+              "used": 1,
+              "kappa_rel": 0.5496,
+              "write": 0.0354,
+              "read": 0.993
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 1.1631,
+              "write": 0.025,
+              "read": 0.964
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 1.4584,
+              "write": 0.1255,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 1.7367,
+              "write": 0.0958,
+              "read": 1.0
+            }
+          },
+          "nine_below": {
+            "REF": {
+              "n": 4,
+              "used": 3,
+              "kappa_rel": 0.2775,
+              "write": 0.0197,
+              "read": 0.9872
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.209,
+              "write": 0.0537,
+              "read": 0.933
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": -0.0356,
+              "write": 0.0215,
+              "read": 0.901
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.031,
+              "write": 0.0222,
+              "read": 0.997
+            },
+            "L3": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.2114,
+              "write": 0.0212,
+              "read": 0.999
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 4,
+              "used": 2,
+              "kappa_rel": 0.5738,
+              "write": 0.011,
+              "read": 0.995
+            },
+            "L1": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 0.2173,
+              "write": 0.0051,
+              "read": 0.948
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 1,
+              "kappa_rel": 0.156,
+              "write": 0.0031,
+              "read": 0.912
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.6157,
+              "write": 0.0159,
+              "read": 0.998
+            },
+            "L3": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.5865,
+              "write": 0.0097,
+              "read": 0.999
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_d7_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d7_s0/state.pt",
+      "sha256": "3e84d9efd3f91148a8731dd0c7139338f7ee42ee04762b3466d1d3e495e65337",
+      "bytes": 146022263,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_d7_s0",
+        "s0": "1,2,5,6,7,9,10",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "late_models": [
+        3,
+        4,
+        8
+      ],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "21e4a7e38295aa9a8f3fbc9ad68bc8d49df30d0bdfc13cd651396e3488e8b71d",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.637,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.4688,
+        "b_carry_features": 4,
+        "b_negative_pairs": 8,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.7457579374313354,
+        "c_negative_used_rate": 0.25,
+        "c_negative_pairs": 8,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 132,
+              "used": 89,
+              "kappa_rel": 0.3626,
+              "write": 0.0647,
+              "read": 0.9989
+            },
+            "L1": {
+              "n": 66,
+              "used": 28,
+              "kappa_rel": 0.5479,
+              "write": 0.0557,
+              "read": 0.9915
+            },
+            "L1_H1": {
+              "n": 66,
+              "used": 37,
+              "kappa_rel": 0.626,
+              "write": 0.0494,
+              "read": 0.9943
+            },
+            "WIDE": {
+              "n": 33,
+              "used": 24,
+              "kappa_rel": 0.3471,
+              "write": 0.0482,
+              "read": 0.9991
+            },
+            "L3": {
+              "n": 33,
+              "used": 25,
+              "kappa_rel": 0.2799,
+              "write": 0.0926,
+              "read": 0.9995
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 12,
+              "used": 9,
+              "kappa_rel": 0.4014,
+              "write": 0.0411,
+              "read": 0.9782
+            },
+            "L1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.4501,
+              "write": 0.0302,
+              "read": 0.8317
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.3127,
+              "write": 0.0314,
+              "read": 0.8293
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.4481,
+              "write": 0.0363,
+              "read": 0.9993
+            },
+            "L3": {
+              "n": 3,
+              "used": 3,
+              "kappa_rel": 0.3661,
+              "write": 0.0587,
+              "read": 0.9997
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 16,
+              "used": 9,
+              "kappa_rel": 0.5177,
+              "write": 0.0674,
+              "read": 0.9953
+            },
+            "L1": {
+              "n": 8,
+              "used": 2,
+              "kappa_rel": 0.356,
+              "write": 0.1062,
+              "read": 0.9441
+            },
+            "L1_H1": {
+              "n": 8,
+              "used": 1,
+              "kappa_rel": 0.1615,
+              "write": 0.0845,
+              "read": 0.9343
+            },
+            "WIDE": {
+              "n": 4,
+              "used": 3,
+              "kappa_rel": 0.7685,
+              "write": 0.0667,
+              "read": 0.9988
+            },
+            "L3": {
+              "n": 4,
+              "used": 2,
+              "kappa_rel": 0.5294,
+              "write": 0.0719,
+              "read": 1.0
+            }
+          },
+          "nine_below": {
+            "REF": {
+              "n": 4,
+              "used": 0,
+              "kappa_rel": 0.0145,
+              "write": 0.0002,
+              "read": 0.9532
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.0335,
+              "write": 0.0129,
+              "read": 0.929
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.0375,
+              "write": 0.0023,
+              "read": 0.883
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.0113,
+              "write": 0.0,
+              "read": 0.961
+            },
+            "L3": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.0205,
+              "write": 0.0008,
+              "read": 0.97
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 12,
+              "used": 6,
+              "kappa_rel": 0.094,
+              "write": 0.0091,
+              "read": 0.9974
+            },
+            "L1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.0773,
+              "write": 0.0893,
+              "read": 0.9562
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.067,
+              "write": 0.0296,
+              "read": 0.9425
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 0,
+              "kappa_rel": 0.026,
+              "write": 0.0015,
+              "read": 0.998
+            },
+            "L3": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.2617,
+              "write": 0.0079,
+              "read": 0.9993
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 4,
+              "used": 2,
+              "kappa_rel": 0.9564,
+              "write": 0.1111,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 0.9401,
+              "write": 0.3924,
+              "read": 0.993
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 1,
+              "kappa_rel": 1.1447,
+              "write": 0.294,
+              "read": 0.964
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": -0.5262,
+              "write": 0.1072,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 1.2072,
+              "write": 0.1664,
+              "read": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_h3_d4_outsite_C1024_K16_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3_d4_outsite_C1024_K16_s0/state.pt",
+      "sha256": "1dedcd209cf5437d33750a2a43cc753b834c4b0cb2580388dac98a1999e0a91a",
+      "bytes": 290533992,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3_d4_outsite_C1024_K16_s0",
+        "s0": "1,5,7,9",
+        "seed": 0,
+        "C": 1024,
+        "K": 16,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all",
+        "site_mode": "four_site_out",
+        "readout": "mean",
+        "readout_queries": 4,
+        "int_grad_weight": 0.0,
+        "ste_temp": 0.25,
+        "gate_mode": "shared",
+        "subgate_ratio": 0.5,
+        "subgate_pool_mult": 2.0
+      },
+      "initial_models": [
+        1,
+        5,
+        7,
+        9
+      ],
+      "late_models": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10
+      ],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "4632c11780c27171b0f6881d050f5304869d9b8ca9dcdf696a0d853580a0b1d4",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.5348,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.8125,
+        "b_carry_features": 4,
+        "b_negative_pairs": 8,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.897834300994873,
+        "c_negative_used_rate": 0.25,
+        "c_negative_pairs": 8,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 312,
+              "used": 182,
+              "kappa_rel": 0.1623,
+              "write": 0.0151,
+              "read": 0.9992
+            },
+            "L1": {
+              "n": 156,
+              "used": 51,
+              "kappa_rel": 0.265,
+              "write": 0.0087,
+              "read": 0.9806
+            },
+            "L1_H1": {
+              "n": 156,
+              "used": 72,
+              "kappa_rel": 0.2521,
+              "write": 0.0105,
+              "read": 0.9829
+            },
+            "WIDE": {
+              "n": 78,
+              "used": 56,
+              "kappa_rel": 0.1802,
+              "write": 0.0143,
+              "read": 0.9991
+            },
+            "L3": {
+              "n": 78,
+              "used": 49,
+              "kappa_rel": 0.1007,
+              "write": 0.0159,
+              "read": 0.9996
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 28,
+              "used": 17,
+              "kappa_rel": 0.1397,
+              "write": 0.0539,
+              "read": 0.994
+            },
+            "L1": {
+              "n": 14,
+              "used": 2,
+              "kappa_rel": 0.0377,
+              "write": 0.0267,
+              "read": 0.9004
+            },
+            "L1_H1": {
+              "n": 14,
+              "used": 4,
+              "kappa_rel": 0.0672,
+              "write": 0.0197,
+              "read": 0.9009
+            },
+            "WIDE": {
+              "n": 7,
+              "used": 5,
+              "kappa_rel": 0.0566,
+              "write": 0.0539,
+              "read": 0.992
+            },
+            "L3": {
+              "n": 7,
+              "used": 5,
+              "kappa_rel": 0.1502,
+              "write": 0.076,
+              "read": 0.9986
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 44,
+              "used": 32,
+              "kappa_rel": 0.1056,
+              "write": 0.0383,
+              "read": 0.9692
+            },
+            "L1": {
+              "n": 22,
+              "used": 10,
+              "kappa_rel": 0.0347,
+              "write": 0.0098,
+              "read": 0.8678
+            },
+            "L1_H1": {
+              "n": 22,
+              "used": 4,
+              "kappa_rel": 0.0425,
+              "write": 0.0173,
+              "read": 0.893
+            },
+            "WIDE": {
+              "n": 11,
+              "used": 8,
+              "kappa_rel": 0.0489,
+              "write": 0.0333,
+              "read": 0.9759
+            },
+            "L3": {
+              "n": 11,
+              "used": 8,
+              "kappa_rel": 0.1025,
+              "write": 0.0593,
+              "read": 0.9801
+            }
+          },
+          "nine_below": {
+            "REF": {
+              "n": 12,
+              "used": 6,
+              "kappa_rel": 0.045,
+              "write": 0.0138,
+              "read": 0.9921
+            },
+            "L1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.0452,
+              "write": 0.0325,
+              "read": 0.9032
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.0018,
+              "write": 0.0092,
+              "read": 0.8903
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.0275,
+              "write": 0.007,
+              "read": 0.9947
+            },
+            "L3": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.0426,
+              "write": 0.0228,
+              "read": 0.9987
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 28,
+              "used": 21,
+              "kappa_rel": 0.277,
+              "write": 0.044,
+              "read": 0.9149
+            },
+            "L1": {
+              "n": 14,
+              "used": 11,
+              "kappa_rel": 0.1425,
+              "write": 0.0996,
+              "read": 0.9181
+            },
+            "L1_H1": {
+              "n": 14,
+              "used": 9,
+              "kappa_rel": 0.0576,
+              "write": 0.0176,
+              "read": 0.8919
+            },
+            "WIDE": {
+              "n": 7,
+              "used": 6,
+              "kappa_rel": 0.3747,
+              "write": 0.0648,
+              "read": 0.9121
+            },
+            "L3": {
+              "n": 7,
+              "used": 6,
+              "kappa_rel": 0.2408,
+              "write": 0.0552,
+              "read": 0.9374
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 4,
+              "used": 2,
+              "kappa_rel": 0.0815,
+              "write": 0.0061,
+              "read": 0.9948
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.0528,
+              "write": 0.0064,
+              "read": 0.9485
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": -0.0068,
+              "write": 0.0024,
+              "read": 0.9125
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": -0.0848,
+              "write": 0.0039,
+              "read": 0.998
+            },
+            "L3": {
+              "n": 1,
+              "used": 1,
+              "kappa_rel": 0.2889,
+              "write": 0.0071,
+              "read": 0.999
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_h3a_outsite_C1024_K16_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3a_outsite_C1024_K16_s0/state.pt",
+      "sha256": "02917794bd54878c2c6579012da47c0aa42296c44d1db60db7d5903b1fbc7bdc",
+      "bytes": 334660376,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3a_outsite_C1024_K16_s0",
+        "s0": "1,2,3,4,5,6,7,8,9,10",
+        "seed": 0,
+        "C": 1024,
+        "K": 16,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all",
+        "site_mode": "four_site_out",
+        "readout": "mean",
+        "readout_queries": 4,
+        "int_grad_weight": 0.0,
+        "ste_temp": 0.25,
+        "gate_mode": "shared",
+        "subgate_ratio": 0.5,
+        "subgate_pool_mult": 2.0
+      },
+      "initial_models": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "late_models": [],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "c1b71487111905d4764dca6ce953db78b7c8154e9774932190c3af11c3d85a1d",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 12,
+        "a_token_features_used_share": 0.5543,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.6458,
+        "b_carry_features": 6,
+        "b_negative_pairs": 12,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.7606900930404663,
+        "c_negative_used_rate": 0.3333,
+        "c_negative_pairs": 12,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 220,
+              "used": 141,
+              "kappa_rel": 0.156,
+              "write": 0.0291,
+              "read": 0.9993
+            },
+            "L1": {
+              "n": 110,
+              "used": 31,
+              "kappa_rel": 0.3262,
+              "write": 0.019,
+              "read": 0.9743
+            },
+            "L1_H1": {
+              "n": 110,
+              "used": 42,
+              "kappa_rel": 0.2895,
+              "write": 0.0236,
+              "read": 0.9823
+            },
+            "WIDE": {
+              "n": 55,
+              "used": 36,
+              "kappa_rel": 0.1645,
+              "write": 0.0244,
+              "read": 0.9991
+            },
+            "L3": {
+              "n": 55,
+              "used": 34,
+              "kappa_rel": 0.1244,
+              "write": 0.0313,
+              "read": 0.9994
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 48,
+              "used": 26,
+              "kappa_rel": 0.103,
+              "write": 0.0584,
+              "read": 0.9704
+            },
+            "L1": {
+              "n": 24,
+              "used": 4,
+              "kappa_rel": 0.0235,
+              "write": 0.0206,
+              "read": 0.8267
+            },
+            "L1_H1": {
+              "n": 24,
+              "used": 7,
+              "kappa_rel": 0.0311,
+              "write": 0.0304,
+              "read": 0.8465
+            },
+            "WIDE": {
+              "n": 12,
+              "used": 8,
+              "kappa_rel": 0.081,
+              "write": 0.0546,
+              "read": 0.9951
+            },
+            "L3": {
+              "n": 12,
+              "used": 7,
+              "kappa_rel": 0.1045,
+              "write": 0.0727,
+              "read": 0.9973
+            }
+          },
+          "nine_below": {
+            "REF": {
+              "n": 16,
+              "used": 1,
+              "kappa_rel": 0.0076,
+              "write": 0.0049,
+              "read": 0.9836
+            },
+            "L1": {
+              "n": 8,
+              "used": 1,
+              "kappa_rel": 0.0325,
+              "write": 0.013,
+              "read": 0.8947
+            },
+            "L1_H1": {
+              "n": 8,
+              "used": 1,
+              "kappa_rel": 0.0114,
+              "write": 0.0033,
+              "read": 0.8639
+            },
+            "WIDE": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.0237,
+              "write": 0.0021,
+              "read": 0.989
+            },
+            "L3": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.014,
+              "write": 0.0076,
+              "read": 0.9943
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 8,
+              "used": 5,
+              "kappa_rel": 0.3565,
+              "write": 0.1198,
+              "read": 0.9872
+            },
+            "L1": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.0784,
+              "write": 0.0503,
+              "read": 0.9005
+            },
+            "L1_H1": {
+              "n": 4,
+              "used": 3,
+              "kappa_rel": 0.0623,
+              "write": 0.0063,
+              "read": 0.8628
+            },
+            "WIDE": {
+              "n": 2,
+              "used": 1,
+              "kappa_rel": 0.2586,
+              "write": 0.1189,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 0.2437,
+              "write": 0.0926,
+              "read": 0.9985
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 20,
+              "used": 11,
+              "kappa_rel": 0.0959,
+              "write": 0.0541,
+              "read": 0.9974
+            },
+            "L1": {
+              "n": 10,
+              "used": 2,
+              "kappa_rel": 0.1061,
+              "write": 0.0465,
+              "read": 0.9552
+            },
+            "L1_H1": {
+              "n": 10,
+              "used": 2,
+              "kappa_rel": 0.1974,
+              "write": 0.0254,
+              "read": 0.9354
+            },
+            "WIDE": {
+              "n": 5,
+              "used": 2,
+              "kappa_rel": 0.1105,
+              "write": 0.0623,
+              "read": 0.9958
+            },
+            "L3": {
+              "n": 5,
+              "used": 3,
+              "kappa_rel": 0.1578,
+              "write": 0.0396,
+              "read": 0.9972
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 28,
+              "used": 18,
+              "kappa_rel": 0.0923,
+              "write": 0.0127,
+              "read": 0.9777
+            },
+            "L1": {
+              "n": 14,
+              "used": 6,
+              "kappa_rel": 0.0999,
+              "write": 0.0489,
+              "read": 0.9632
+            },
+            "L1_H1": {
+              "n": 14,
+              "used": 8,
+              "kappa_rel": 0.2791,
+              "write": 0.0198,
+              "read": 0.9564
+            },
+            "WIDE": {
+              "n": 7,
+              "used": 5,
+              "kappa_rel": 0.3031,
+              "write": 0.0108,
+              "read": 0.975
+            },
+            "L3": {
+              "n": 7,
+              "used": 5,
+              "kappa_rel": 0.0474,
+              "write": 0.0165,
+              "read": 0.9841
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_h3b_outsite_C1024_K32_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/state.pt",
+      "sha256": "41cf36d687144f1456f380031f0b5401aa1f5b4a6a76b5340a17347652fe6aba",
+      "bytes": 334660376,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3b_outsite_C1024_K32_s0",
+        "s0": "1,2,3,4,5,6,7,8,9,10",
+        "seed": 0,
+        "C": 1024,
+        "K": 32,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all",
+        "site_mode": "four_site_out",
+        "readout": "mean",
+        "readout_queries": 4,
+        "int_grad_weight": 0.0,
+        "ste_temp": 0.25,
+        "gate_mode": "shared",
+        "subgate_ratio": 0.5,
+        "subgate_pool_mult": 2.0
+      },
+      "initial_models": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "late_models": [],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "3eb6e7e07a3aa2b4bd1ec85937f58f5950b9e38ca74b1937dd21711f394be491",
+      "all_finite": true,
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.5079,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.5188,
+        "b_carry_features": 10,
+        "b_negative_pairs": 20,
+        "b_scorable": true,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.6333333253860474,
+        "c_negative_used_rate": 0.2,
+        "c_negative_pairs": 20,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 476,
+              "used": 247,
+              "kappa_rel": 0.0516,
+              "write": 0.0124,
+              "read": 0.9981
+            },
+            "L1": {
+              "n": 238,
+              "used": 65,
+              "kappa_rel": 0.1587,
+              "write": 0.0115,
+              "read": 0.9726
+            },
+            "L1_H1": {
+              "n": 238,
+              "used": 89,
+              "kappa_rel": 0.1496,
+              "write": 0.0128,
+              "read": 0.9816
+            },
+            "WIDE": {
+              "n": 119,
+              "used": 71,
+              "kappa_rel": 0.0758,
+              "write": 0.0108,
+              "read": 0.9982
+            },
+            "L3": {
+              "n": 119,
+              "used": 81,
+              "kappa_rel": 0.0323,
+              "write": 0.0132,
+              "read": 0.9984
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 160,
+              "used": 56,
+              "kappa_rel": 0.0268,
+              "write": 0.0063,
+              "read": 0.9583
+            },
+            "L1": {
+              "n": 80,
+              "used": 12,
+              "kappa_rel": 0.0065,
+              "write": 0.009,
+              "read": 0.8591
+            },
+            "L1_H1": {
+              "n": 80,
+              "used": 12,
+              "kappa_rel": 0.0056,
+              "write": 0.0108,
+              "read": 0.8616
+            },
+            "WIDE": {
+              "n": 40,
+              "used": 21,
+              "kappa_rel": 0.0243,
+              "write": 0.0058,
+              "read": 0.995
+            },
+            "L3": {
+              "n": 40,
+              "used": 19,
+              "kappa_rel": 0.0154,
+              "write": 0.0084,
+              "read": 0.9969
+            }
+          },
+          "nine_below": {
+            "REF": {
+              "n": 12,
+              "used": 2,
+              "kappa_rel": 0.0042,
+              "write": 0.0013,
+              "read": 0.9852
+            },
+            "L1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.0187,
+              "write": 0.0097,
+              "read": 0.8975
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 0,
+              "kappa_rel": -0.0195,
+              "write": 0.0003,
+              "read": 0.8583
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 0,
+              "kappa_rel": 0.0019,
+              "write": 0.0016,
+              "read": 0.989
+            },
+            "L3": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.0044,
+              "write": 0.0042,
+              "read": 0.9967
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 44,
+              "used": 15,
+              "kappa_rel": 0.056,
+              "write": 0.0521,
+              "read": 0.9963
+            },
+            "L1": {
+              "n": 22,
+              "used": 3,
+              "kappa_rel": 0.0839,
+              "write": 0.0351,
+              "read": 0.9138
+            },
+            "L1_H1": {
+              "n": 22,
+              "used": 9,
+              "kappa_rel": 0.137,
+              "write": 0.0242,
+              "read": 0.8939
+            },
+            "WIDE": {
+              "n": 11,
+              "used": 6,
+              "kappa_rel": 0.063,
+              "write": 0.0516,
+              "read": 0.9995
+            },
+            "L3": {
+              "n": 11,
+              "used": 7,
+              "kappa_rel": 0.0719,
+              "write": 0.054,
+              "read": 0.9993
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 28,
+              "used": 7,
+              "kappa_rel": 0.0441,
+              "write": 0.0052,
+              "read": 0.9893
+            },
+            "L1": {
+              "n": 14,
+              "used": 3,
+              "kappa_rel": 0.0645,
+              "write": 0.0232,
+              "read": 0.9349
+            },
+            "L1_H1": {
+              "n": 14,
+              "used": 4,
+              "kappa_rel": 0.061,
+              "write": 0.0118,
+              "read": 0.8646
+            },
+            "WIDE": {
+              "n": 7,
+              "used": 1,
+              "kappa_rel": 0.002,
+              "write": 0.0046,
+              "read": 0.9941
+            },
+            "L3": {
+              "n": 7,
+              "used": 3,
+              "kappa_rel": 0.0473,
+              "write": 0.0045,
+              "read": 0.9934
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 56,
+              "used": 24,
+              "kappa_rel": 0.0487,
+              "write": 0.0116,
+              "read": 0.9797
+            },
+            "L1": {
+              "n": 28,
+              "used": 6,
+              "kappa_rel": 0.0756,
+              "write": 0.0353,
+              "read": 0.9292
+            },
+            "L1_H1": {
+              "n": 28,
+              "used": 11,
+              "kappa_rel": 0.2082,
+              "write": 0.0215,
+              "read": 0.9215
+            },
+            "WIDE": {
+              "n": 14,
+              "used": 7,
+              "kappa_rel": 0.0612,
+              "write": 0.0131,
+              "read": 0.9798
+            },
+            "L3": {
+              "n": 14,
+              "used": 7,
+              "kappa_rel": -0.0107,
+              "write": 0.0104,
+              "read": 0.9846
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_joint_K32_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0/state.pt",
+      "sha256": "192ab9c6cd931597700f7916036a21974102bfdf455cc71fb90fc3e79bd7e5a3",
+      "bytes": 156912794,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0",
+        "s0": "1,2,3,4,5,6,7,8,9,10",
+        "seed": 0,
+        "C": 512,
+        "K": 32,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "late_models": [],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "17b50454459271786021fcd64801e05a69034802202cecf3749b8b501e966b17",
+      "all_finite": true,
+      "historical_rules": {
+        "R1_dictionary": true,
+        "R2_health": true,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.4409,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.5781,
+        "b_carry_features": 4,
+        "b_negative_pairs": 8,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.40789225697517395,
+        "c_negative_used_rate": 0.25,
+        "c_negative_pairs": 8,
+        "c_pass": false,
+        "by_family_group": {
+          "token": {
+            "REF": {
+              "n": 396,
+              "used": 180,
+              "kappa_rel": 0.0921,
+              "write": 0.0256,
+              "read": 0.9976
+            },
+            "L1": {
+              "n": 198,
+              "used": 58,
+              "kappa_rel": 0.1887,
+              "write": 0.0281,
+              "read": 0.9883
+            },
+            "L1_H1": {
+              "n": 198,
+              "used": 68,
+              "kappa_rel": 0.206,
+              "write": 0.0249,
+              "read": 0.9912
+            },
+            "WIDE": {
+              "n": 99,
+              "used": 54,
+              "kappa_rel": 0.1226,
+              "write": 0.0191,
+              "read": 0.9979
+            },
+            "L3": {
+              "n": 99,
+              "used": 59,
+              "kappa_rel": 0.0713,
+              "write": 0.0332,
+              "read": 0.9985
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 76,
+              "used": 31,
+              "kappa_rel": 0.0284,
+              "write": 0.01,
+              "read": 0.9551
+            },
+            "L1": {
+              "n": 38,
+              "used": 2,
+              "kappa_rel": 0.0049,
+              "write": 0.0045,
+              "read": 0.8357
+            },
+            "L1_H1": {
+              "n": 38,
+              "used": 4,
+              "kappa_rel": 0.0049,
+              "write": 0.0039,
+              "read": 0.8337
+            },
+            "WIDE": {
+              "n": 19,
+              "used": 8,
+              "kappa_rel": 0.0213,
+              "write": 0.0084,
+              "read": 0.9835
+            },
+            "L3": {
+              "n": 19,
+              "used": 6,
+              "kappa_rel": 0.0249,
+              "write": 0.0176,
+              "read": 0.998
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 36,
+              "used": 21,
+              "kappa_rel": 0.0734,
+              "write": 0.0263,
+              "read": 0.9953
+            },
+            "L1": {
+              "n": 18,
+              "used": 4,
+              "kappa_rel": 0.0217,
+              "write": 0.0239,
+              "read": 0.9405
+            },
+            "L1_H1": {
+              "n": 18,
+              "used": 2,
+              "kappa_rel": 0.0353,
+              "write": 0.0295,
+              "read": 0.9328
+            },
+            "WIDE": {
+              "n": 9,
+              "used": 5,
+              "kappa_rel": 0.0688,
+              "write": 0.0095,
+              "read": 0.9974
+            },
+            "L3": {
+              "n": 9,
+              "used": 4,
+              "kappa_rel": 0.1563,
+              "write": 0.0209,
+              "read": 0.9967
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 12,
+              "used": 4,
+              "kappa_rel": 0.1767,
+              "write": 0.0412,
+              "read": 0.9932
+            },
+            "L1": {
+              "n": 6,
+              "used": 2,
+              "kappa_rel": 0.0947,
+              "write": 0.1117,
+              "read": 0.9393
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 4,
+              "kappa_rel": 0.2904,
+              "write": 0.0684,
+              "read": 0.9103
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 2,
+              "kappa_rel": 0.2532,
+              "write": 0.0202,
+              "read": 0.994
+            },
+            "L3": {
+              "n": 3,
+              "used": 0,
+              "kappa_rel": 0.3743,
+              "write": 0.0319,
+              "read": 0.9957
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 16,
+              "used": 7,
+              "kappa_rel": 0.1183,
+              "write": 0.0157,
+              "read": 0.9945
+            },
+            "L1": {
+              "n": 8,
+              "used": 3,
+              "kappa_rel": 0.0165,
+              "write": 0.0235,
+              "read": 0.971
+            },
+            "L1_H1": {
+              "n": 8,
+              "used": 2,
+              "kappa_rel": 0.0594,
+              "write": 0.0217,
+              "read": 0.9375
+            },
+            "WIDE": {
+              "n": 4,
+              "used": 2,
+              "kappa_rel": 0.107,
+              "write": 0.02,
+              "read": 0.9965
+            },
+            "L3": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.2375,
+              "write": 0.0165,
+              "read": 0.997
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nat_joint_s0",
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_s0/state.pt",
+      "sha256": "3cb27041b0fef018272f3bcb0fcf005440a6bef78658653a2151fd5899fc8d1c",
+      "bytes": 156912794,
+      "design": "shared_pattern_v2",
+      "configuration": {
+        "pop": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1",
+        "schedule": "staged",
+        "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_s0",
+        "s0": "1,2,3,4,5,6,7,8,9,10",
+        "seed": 0,
+        "C": 512,
+        "K": 8,
+        "B": 512,
+        "enc_width": 128,
+        "enc_tokens": 2,
+        "intra_layers": 2,
+        "cross_layers": 2,
+        "enc_heads": 4,
+        "steps_dict": 8000,
+        "steps_late": 3000,
+        "steps_comps": 8000,
+        "stat_batches": 24,
+        "anchors": "all"
+      },
+      "initial_models": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "late_models": [],
+      "historical_git_commit": null,
+      "archive_git_commit": "c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3",
+      "configuration_sha256": "181ac2e8c736b575eaef7b62fd3eb9fb7e93e50d348dae5620bf8b7fad043eec",
+      "historical_rules": {
+        "R1_dictionary": false,
+        "R2_health": false,
+        "R3_components": false
+      },
+      "historical_Q1": {
+        "a_control": {
+          "families": [
+            "token"
+          ],
+          "required": [
+            "token",
+            13
+          ],
+          "site": "PRE"
+        },
+        "a_tokens_with_a_PRE_feature": 13,
+        "a_token_features_used_share": 0.684,
+        "a_pass": false,
+        "b_within_feature_auroc": 0.625,
+        "b_carry_features": 4,
+        "b_negative_pairs": 8,
+        "b_scorable": false,
+        "b_pass": false,
+        "b_pooled_auroc_all_families": 0.8683792352676392,
+        "c_negative_used_rate": 0.0,
+        "c_negative_pairs": 8,
+        "c_pass": false,
+        "by_family_group": {
+          "nine_below": {
+            "REF": {
+              "n": 12,
+              "used": 2,
+              "kappa_rel": 0.0018,
+              "write": 0.001,
+              "read": 0.9811
+            },
+            "L1": {
+              "n": 6,
+              "used": 1,
+              "kappa_rel": 0.0303,
+              "write": 0.0086,
+              "read": 0.9128
+            },
+            "L1_H1": {
+              "n": 6,
+              "used": 0,
+              "kappa_rel": 0.0022,
+              "write": 0.0009,
+              "read": 0.9035
+            },
+            "WIDE": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": -0.0006,
+              "write": 0.0005,
+              "read": 0.9867
+            },
+            "L3": {
+              "n": 3,
+              "used": 1,
+              "kappa_rel": 0.0249,
+              "write": 0.0016,
+              "read": 0.9993
+            }
+          },
+          "BA": {
+            "REF": {
+              "n": 24,
+              "used": 16,
+              "kappa_rel": 0.2494,
+              "write": 0.0292,
+              "read": 0.9828
+            },
+            "L1": {
+              "n": 12,
+              "used": 4,
+              "kappa_rel": 0.1001,
+              "write": 0.0152,
+              "read": 0.847
+            },
+            "L1_H1": {
+              "n": 12,
+              "used": 3,
+              "kappa_rel": 0.1078,
+              "write": 0.0318,
+              "read": 0.8417
+            },
+            "WIDE": {
+              "n": 6,
+              "used": 4,
+              "kappa_rel": 0.2447,
+              "write": 0.0191,
+              "read": 0.9932
+            },
+            "L3": {
+              "n": 6,
+              "used": 4,
+              "kappa_rel": 0.2439,
+              "write": 0.0238,
+              "read": 0.9992
+            }
+          },
+          "token": {
+            "REF": {
+              "n": 140,
+              "used": 102,
+              "kappa_rel": 0.3663,
+              "write": 0.0507,
+              "read": 0.9991
+            },
+            "L1": {
+              "n": 70,
+              "used": 28,
+              "kappa_rel": 0.413,
+              "write": 0.0569,
+              "read": 0.9851
+            },
+            "L1_H1": {
+              "n": 70,
+              "used": 36,
+              "kappa_rel": 0.535,
+              "write": 0.0503,
+              "read": 0.9907
+            },
+            "WIDE": {
+              "n": 35,
+              "used": 26,
+              "kappa_rel": 0.3703,
+              "write": 0.0459,
+              "read": 0.9992
+            },
+            "L3": {
+              "n": 35,
+              "used": 27,
+              "kappa_rel": 0.3029,
+              "write": 0.0613,
+              "read": 0.9995
+            }
+          },
+          "carry1": {
+            "REF": {
+              "n": 8,
+              "used": 7,
+              "kappa_rel": 0.9126,
+              "write": 0.0967,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 0.2497,
+              "write": 0.1048,
+              "read": 0.9705
+            },
+            "L1_H1": {
+              "n": 4,
+              "used": 4,
+              "kappa_rel": 0.5187,
+              "write": 0.068,
+              "read": 0.9465
+            },
+            "WIDE": {
+              "n": 2,
+              "used": 2,
+              "kappa_rel": 1.3514,
+              "write": 0.0835,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 2,
+              "used": 1,
+              "kappa_rel": 0.86,
+              "write": 0.116,
+              "read": 1.0
+            }
+          },
+          "answer": {
+            "REF": {
+              "n": 4,
+              "used": 1,
+              "kappa_rel": 1.0706,
+              "write": 0.0221,
+              "read": 1.0
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.4264,
+              "write": 0.227,
+              "read": 0.993
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 1.1477,
+              "write": 0.1669,
+              "read": 0.9635
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 1,
+              "kappa_rel": 3.6404,
+              "write": 0.018,
+              "read": 1.0
+            },
+            "L3": {
+              "n": 1,
+              "used": 1,
+              "kappa_rel": 2.5928,
+              "write": 0.0192,
+              "read": 1.0
+            }
+          },
+          "prop": {
+            "REF": {
+              "n": 4,
+              "used": 0,
+              "kappa_rel": 0.0049,
+              "write": 0.0,
+              "read": 0.9287
+            },
+            "L1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.0267,
+              "write": 0.0073,
+              "read": 0.9565
+            },
+            "L1_H1": {
+              "n": 2,
+              "used": 0,
+              "kappa_rel": 0.0033,
+              "write": 0.0,
+              "read": 0.879
+            },
+            "WIDE": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.0012,
+              "write": 0.0001,
+              "read": 0.971
+            },
+            "L3": {
+              "n": 1,
+              "used": 0,
+              "kappa_rel": 0.004,
+              "write": 0.0,
+              "read": 0.967
+            }
+          }
+        }
+      }
+    }
+  ],
+  "checkpoint_availability": {
+    "total": 254,
+    "missing": 0,
+    "size_mismatch": 0
+  },
+  "inputs": {
+    "runs/nat_v1/population.json": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/population.json",
+      "sha256": "a659fe2c5003cc7cbb6923091d3debc115c5ce00894f9f23f47157a600784b77"
+    },
+    "runs/nat_v1/stage0_report.json": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/stage0_report.json",
+      "sha256": "6cfcffaa4268a4575e8ef00712da9e29be29cfaa8533bf21129ac93d3a98a84c"
+    },
+    "runs/nat_v1/nat_joint_K32_s0/head_message.json": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0/head_message.json",
+      "sha256": "928cd01b224043e64cc4f58217d1e8d0dcaddf010ac2efc44046cee5baaee9ff"
+    },
+    "runs/nat_v1/checks/compare_nat_h3_56394491.json": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/checks/compare_nat_h3_56394491.json",
+      "sha256": "6c42e76f7c4c44d7e21cbcc3f712937b71defb8ec043f8e6e1d2e182baad9a03"
+    },
+    "code/data.py": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/data.py",
+      "sha256": "62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e"
+    },
+    "code/model.py": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/model.py",
+      "sha256": "785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1"
+    },
+    "code/pipeline.py": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/pipeline.py",
+      "sha256": "c5db5e77d5a9c8dfa42bc0811cea6936e93a2c7cdbca1940624a6e504ac477de"
+    },
+    "code/evaluate.py": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/evaluate.py",
+      "sha256": "85bbe7ba01ed0e14d93d76e655054527b2608c788a61e32a7fe5411a9506e718"
+    },
+    "code/head_message.py": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/head_message.py",
+      "sha256": "1c03524eb947a40d2f47c4de55fcb59a36c63e667dabdd1ea92d3e4ccd912b57"
+    },
+    "code/taskdef.py": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/taskdef.py",
+      "sha256": "30d16a46ac133503ced3c2d3bd25a95993d5d2720f572f51abeaf15a6a7c5a4c"
+    }
+  },
+  "environment": {
+    "python": "3.13.15",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "cuda_available": false
+  },
+  "status": "CHECKPOINTS_VERIFIED_NO_RETRAINING",
+  "historical_git_provenance": "NOT_RECORDED_FOR_UNCOMMITTED_RUNS",
+  "auditor_execution_state": "initial CPU audit from uncommitted completion code; analysis_git_commit is its parent, not a claimed committed auditor revision"
+}

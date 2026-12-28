@@ -1,0 +1,19 @@
+{"phase": "norms", "stats": {"1|PRE": {"rms": 0.3079, "top1pct_energy": 0.1073}, "1|MID": {"rms": 0.4988, "top1pct_energy": 0.048}, "2|PRE": {"rms": 0.3109, "top1pct_energy": 0.0469}, "2|MID": {"rms": 0.4505, "top1pct_energy": 0.0303}, "3|PRE": {"rms": 0.4227, "top1pct_energy": 0.0805}, "3|MID": {"rms": 0.8497, "top1pct_energy": 0.0285}, "4|PRE": {"rms": 0.3046, "top1pct_energy": 0.0537}, "4|MID": {"rms": 0.3626, "top1pct_energy": 0.0419}, "5|PRE": {"rms": 0.0603, "top1pct_energy": 0.0199}, "5|MID": {"rms": 2.8101, "top1pct_energy": 0.0485}, "6|PRE": {"rms": 0.0692, "top1pct_energy": 0.0171}, "6|MID": {"rms": 2.6393, "top1pct_energy": 0.0542}, "7|PRE": {"rms": 0.0649, "top1pct_energy": 0.0125}, "7|MID": {"rms": 3.0597, "top1pct_energy": 0.0504}, "8|PRE": {"rms": 0.2028, "top1pct_energy": 0.0287}, "8|MID": {"rms": 0.2282, "top1pct_energy": 0.0217}, "9|PRE": {"rms": 0.4404, "top1pct_energy": 0.0282}, "9|MID": {"rms": 0.4894, "top1pct_energy": 0.0249}, "10|PRE": {"rms": 0.3894, "top1pct_energy": 0.0315}, "10|MID": {"rms": 0.4127, "top1pct_energy": 0.0292}}, "sec": 5.1}
+{"phase": "ridge", "anc": {"PRE": 0.15155519817926677, "MID": 0.26709685298453856}, "cov": {}, "sec": 15.3}
+/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/code/pipeline.py:183: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  loss = loss + 0.5 * (s + lam_cross * c); ls += 0.5 * s.item(); lc += 0.5 * float(c)
+{"phase": "bus", "step": 0, "self": 2.019, "cross": 2.0088, "sec": 15.8}
+{"phase": "bus", "step": 500, "self": 0.0043, "cross": 0.3191, "sec": 150.2}
+{"phase": "bus", "step": 1000, "self": 0.0026, "cross": 0.2825, "sec": 289.5}
+{"phase": "bus", "step": 1500, "self": 0.0017, "cross": 0.2658, "sec": 419.0}
+{"phase": "bus", "step": 2000, "self": 0.0012, "cross": 0.2584, "sec": 534.9}
+{"phase": "bus", "step": 2500, "self": 0.001, "cross": 0.2555, "sec": 649.5}
+{"phase": "bus", "step": 3000, "self": 0.0009, "cross": 0.2547, "sec": 772.0}
+{"phase": "bus", "step": 3500, "self": 0.0008, "cross": 0.2536, "sec": 881.0}
+{"phase": "bus", "step": 3999, "self": 0.0008, "cross": 0.2543, "sec": 988.2}
+{"phase": "gate", "step": 0, "act_fvu": {"PRE": 0.9316, "MID": 1.1104}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "sec": 988.7}
+{"phase": "gate", "step": 500, "act_fvu": {"PRE": 0.032, "MID": 0.0642}, "aux": 2.044, "dead": {"PRE": 373, "MID": 5}, "sec": 1152.4}
+{"phase": "gate", "step": 1000, "act_fvu": {"PRE": 0.0241, "MID": 0.0414}, "aux": 1.9054, "dead": {"PRE": 382, "MID": 7}, "sec": 1345.5}
+{"phase": "gate", "step": 1500, "act_fvu": {"PRE": 0.0208, "MID": 0.0381}, "aux": 1.9734, "dead": {"PRE": 386, "MID": 5}, "sec": 1538.2}
+{"phase": "gate", "step": 2000, "act_fvu": {"PRE": 0.0168, "MID": 0.0361}, "aux": 1.8855, "dead": {"PRE": 387, "MID": 8}, "sec": 1731.6}

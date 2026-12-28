@@ -1,0 +1,10 @@
+model  1 REF      S0   PRE: run 0.0038 joint 0.0536 (like-for-like 0.0536, 0 single-model features) regret -0.0498  MID: run 0.0143 joint 0.0251 (like-for-like 0.0251, 0 single-model features) regret -0.0108
+model  2 REF      S0   PRE: run 0.0015 joint 0.0253 (like-for-like 0.0253, 0 single-model features) regret -0.0238  MID: run 0.0061 joint 0.0113 (like-for-like 0.0113, 0 single-model features) regret -0.0052
+model  3 REF      S0   PRE: run 0.0043 joint 0.0434 (like-for-like 0.0434, 0 single-model features) regret -0.0391  MID: run 0.0085 joint 0.0159 (like-for-like 0.0159, 0 single-model features) regret -0.0074
+model  4 REF      S0   PRE: run 0.0021 joint 0.0401 (like-for-like 0.0401, 0 single-model features) regret -0.0380  MID: run 0.0061 joint 0.0135 (like-for-like 0.0135, 0 single-model features) regret -0.0074
+model  5 L1       S0   PRE: run 0.0001 joint 0.0025 (like-for-like 0.0025, 0 single-model features) regret -0.0024  MID: run 0.0192 joint 0.0858 (like-for-like 0.1240, 3 single-model features) regret -0.1048
+model  6 L1       S0   PRE: run 0.0001 joint 0.0029 (like-for-like 0.0029, 0 single-model features) regret -0.0028  MID: run 0.0224 joint 0.0938 (like-for-like 0.1208, 2 single-model features) regret -0.0984
+model  7 L1_H1    S0   PRE: run 0.0001 joint 0.0026 (like-for-like 0.0026, 0 single-model features) regret -0.0025  MID: run 0.0084 joint 0.0561 (like-for-like 0.0561, 0 single-model features) regret -0.0477
+model  8 L1_H1    S0   PRE: run 0.0002 joint 0.0034 (like-for-like 0.0034, 0 single-model features) regret -0.0032  MID: run 0.0093 joint 0.0223 (like-for-like 0.0223, 0 single-model features) regret -0.0130
+model  9 WIDE     S0   PRE: run 0.0023 joint 0.0256 (like-for-like 0.0256, 0 single-model features) regret -0.0233  MID: run 0.0065 joint 0.0124 (like-for-like 0.0124, 0 single-model features) regret -0.0059
+model 10 L3       S0   PRE: run 0.0117 joint 0.1160 (like-for-like 0.1160, 0 single-model features) regret -0.1043  MID: run 0.0144 joint 0.0241 (like-for-like 0.0241, 0 single-model features) regret -0.0097

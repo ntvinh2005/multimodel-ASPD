@@ -1,0 +1,14 @@
+{"phase": "norms", "stats": {"1|PRE": {"rms": 0.0248, "top1pct_energy": 0.0327}, "1|MID": {"rms": 0.0359, "top1pct_energy": 0.0383}, "2|PRE": {"rms": 0.0251, "top1pct_energy": 0.0275}, "2|MID": {"rms": 0.037, "top1pct_energy": 0.0318}, "3|PRE": {"rms": 0.0244, "top1pct_energy": 0.0321}, "3|MID": {"rms": 0.0356, "top1pct_energy": 0.0341}, "4|PRE": {"rms": 0.0246, "top1pct_energy": 0.0315}, "4|MID": {"rms": 0.035, "top1pct_energy": 0.0334}, "5|PRE": {"rms": 0.0177, "top1pct_energy": 0.0156}, "5|MID": {"rms": 0.0264, "top1pct_energy": 0.0419}, "6|PRE": {"rms": 0.0184, "top1pct_energy": 0.0135}, "6|MID": {"rms": 0.0273, "top1pct_energy": 0.0376}, "7|PRE": {"rms": 0.0189, "top1pct_energy": 0.0129}, "7|MID": {"rms": 0.0287, "top1pct_energy": 0.0371}, "8|PRE": {"rms": 0.0245, "top1pct_energy": 0.0346}, "8|MID": {"rms": 0.0345, "top1pct_energy": 0.0416}, "9|PRE": {"rms": 0.0254, "top1pct_energy": 0.0305}, "9|MID": {"rms": 0.0364, "top1pct_energy": 0.0376}, "10|PRE": {"rms": 0.0254, "top1pct_energy": 0.0271}, "10|MID": {"rms": 0.0362, "top1pct_energy": 0.0309}}, "sec": 0.5}
+{"phase": "ridge", "anc": {"PRE": 0.6803263940996729, "MID": 0.9038636152244398}, "cov": {"3": {"PRE": 0.9970686716919381, "MID": 0.991946232538637}, "4": {"PRE": 0.997363117912281, "MID": 0.9925135724410108}, "6": {"PRE": 0.9999933682555594, "MID": 0.9995980106151989}, "7": {"PRE": 0.9999935138406254, "MID": 0.9995966226178151}, "9": {"PRE": 0.9970989786499189, "MID": 0.9922444383781559}, "10": {"PRE": 0.9972816670027678, "MID": 0.9926830967492379}}, "sec": 2.9}
+{"phase": "bus", "step": 0, "self": 2.0508, "cross": 2.013, "sec": 3.0}
+{"phase": "bus", "step": 5, "self": 2.1188, "cross": 2.0849, "sec": 3.2}
+{"phase": "gate", "step": 0, "act_fvu": {"PRE": 1.3359, "MID": 1.3328}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "sec": 3.3}
+{"phase": "gate", "step": 5, "act_fvu": {"PRE": 1.3235, "MID": 1.3004}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "sec": 3.5}
+{"phase": "gate", "theta": {"PRE": 1.539, "MID": 1.5319}, "sec": 3.5}
+{"phase": "onboard", "rule": "trans", "step": 0, "self": {"3": 2.0431, "4": 2.0211, "6": 2.1157, "7": 2.0543, "9": 2.0344, "10": 1.9289}, "sec": 3.6}
+{"phase": "onboard", "rule": "trans", "step": 3, "self": {"3": 2.0847, "4": 2.0002, "6": 2.147, "7": 2.0688, "9": 2.0315, "10": 1.9836}, "sec": 4.0}
+{"phase": "private", "step": 0, "remainder_fvu": 1.019, "sec": 4.1}
+{"phase": "private", "step": 3, "remainder_fvu": 1.0353, "sec": 4.4}
+{"phase": "comps", "step": 0, "int_fvu": {"PRE": 2.4392, "MID": 2.027}, "sec": 4.7}
+{"phase": "comps", "step": 3, "int_fvu": {"PRE": 2.4289, "MID": 2.0444}, "sec": 5.4}
+{"phase": "done", "sec": 5.4}

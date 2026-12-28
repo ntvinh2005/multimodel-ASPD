@@ -25,6 +25,10 @@ The post-hoc edge-score and cross-model parent-set analysis of the
 [`docs/multimodel/posthoc_analysis.md`](docs/multimodel/posthoc_analysis.md).
 The upstream single-model ASPD paths remain unchanged.
 
+The ten-model toy experiments, including their code, formulations, recorded results,
+and run evidence, are archived in
+[`evaluations/minhdatle/toy_models/`](evaluations/minhdatle/toy_models/ARCHIVE.md).
+
 To inspect a downloaded multi-model analysis in the browser, follow the copy-paste Windows and
 HiPerGator instructions in [`multimodel_dashboard/README.md`](multimodel_dashboard/README.md). The
 normal dashboard command serves both the Python API and the prebuilt React frontend; Node.js is not

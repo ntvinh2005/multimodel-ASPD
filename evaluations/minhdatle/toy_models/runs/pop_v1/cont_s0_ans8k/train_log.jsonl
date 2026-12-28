@@ -1,0 +1,17 @@
+{"phase": "continue", "step": 0, "int_fvu": {"PRE": 0.0049, "MID": 0.0232}, "answer_ce_mean": 0.3526, "sec": 2.2}
+{"phase": "continue", "step": 500, "int_fvu": {"PRE": 0.0043, "MID": 0.0226}, "answer_ce_mean": 0.014, "sec": 217.0}
+{"phase": "continue", "step": 1000, "int_fvu": {"PRE": 0.004, "MID": 0.0216}, "answer_ce_mean": 0.0104, "sec": 432.4}
+{"phase": "continue", "step": 1500, "int_fvu": {"PRE": 0.0037, "MID": 0.0211}, "answer_ce_mean": 0.0057, "sec": 646.6}
+{"phase": "continue", "step": 2000, "int_fvu": {"PRE": 0.0037, "MID": 0.021}, "answer_ce_mean": 0.0066, "sec": 862.0}
+{"phase": "continue", "step": 2500, "int_fvu": {"PRE": 0.0035, "MID": 0.0205}, "answer_ce_mean": 0.0064, "sec": 1076.9}
+{"phase": "continue", "step": 3000, "int_fvu": {"PRE": 0.0034, "MID": 0.0201}, "answer_ce_mean": 0.0065, "sec": 1291.9}
+{"phase": "continue", "step": 3500, "int_fvu": {"PRE": 0.0033, "MID": 0.0202}, "answer_ce_mean": 0.0049, "sec": 1507.2}
+{"phase": "continue", "step": 4000, "int_fvu": {"PRE": 0.0034, "MID": 0.02}, "answer_ce_mean": 0.0034, "sec": 1722.3}
+{"phase": "continue", "step": 4500, "int_fvu": {"PRE": 0.0033, "MID": 0.0201}, "answer_ce_mean": 0.0063, "sec": 1937.4}
+{"phase": "continue", "step": 5000, "int_fvu": {"PRE": 0.0033, "MID": 0.0197}, "answer_ce_mean": 0.0067, "sec": 2152.9}
+{"phase": "continue", "step": 5500, "int_fvu": {"PRE": 0.0032, "MID": 0.0197}, "answer_ce_mean": 0.0062, "sec": 2368.1}
+{"phase": "continue", "step": 6000, "int_fvu": {"PRE": 0.0032, "MID": 0.0197}, "answer_ce_mean": 0.003, "sec": 2583.2}
+{"phase": "continue", "step": 6500, "int_fvu": {"PRE": 0.0032, "MID": 0.0195}, "answer_ce_mean": 0.0048, "sec": 2799.1}
+{"phase": "continue", "step": 7000, "int_fvu": {"PRE": 0.0032, "MID": 0.0197}, "answer_ce_mean": 0.0042, "sec": 3014.4}
+{"phase": "continue", "step": 7500, "int_fvu": {"PRE": 0.0032, "MID": 0.0198}, "answer_ce_mean": 0.0053, "sec": 3230.3}
+{"phase": "continue", "step": 7999, "int_fvu": {"PRE": 0.0031, "MID": 0.0193}, "answer_ce_mean": 0.0035, "sec": 3428.3}

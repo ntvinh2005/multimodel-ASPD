@@ -1,0 +1,218 @@
+{
+ "S0": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "late": [],
+ "cov": {},
+ "models": {
+  "1": {
+   "late": false,
+   "group": "REF",
+   "PRE": {
+    "fvu_run": 0.0038,
+    "fvu_joint": 0.0536,
+    "fvu_joint_like": 0.0536,
+    "single_model_features": 0,
+    "regret_raw": -0.0498,
+    "regret_like": -0.0498
+   },
+   "MID": {
+    "fvu_run": 0.0143,
+    "fvu_joint": 0.0251,
+    "fvu_joint_like": 0.0251,
+    "single_model_features": 0,
+    "regret_raw": -0.0108,
+    "regret_like": -0.0108
+   }
+  },
+  "2": {
+   "late": false,
+   "group": "REF",
+   "PRE": {
+    "fvu_run": 0.0015,
+    "fvu_joint": 0.0253,
+    "fvu_joint_like": 0.0253,
+    "single_model_features": 0,
+    "regret_raw": -0.0238,
+    "regret_like": -0.0238
+   },
+   "MID": {
+    "fvu_run": 0.0061,
+    "fvu_joint": 0.0113,
+    "fvu_joint_like": 0.0113,
+    "single_model_features": 0,
+    "regret_raw": -0.0052,
+    "regret_like": -0.0052
+   }
+  },
+  "3": {
+   "late": false,
+   "group": "REF",
+   "PRE": {
+    "fvu_run": 0.0043,
+    "fvu_joint": 0.0434,
+    "fvu_joint_like": 0.0434,
+    "single_model_features": 0,
+    "regret_raw": -0.0391,
+    "regret_like": -0.0391
+   },
+   "MID": {
+    "fvu_run": 0.0085,
+    "fvu_joint": 0.0159,
+    "fvu_joint_like": 0.0159,
+    "single_model_features": 0,
+    "regret_raw": -0.0074,
+    "regret_like": -0.0074
+   }
+  },
+  "4": {
+   "late": false,
+   "group": "REF",
+   "PRE": {
+    "fvu_run": 0.0021,
+    "fvu_joint": 0.0401,
+    "fvu_joint_like": 0.0401,
+    "single_model_features": 0,
+    "regret_raw": -0.038,
+    "regret_like": -0.038
+   },
+   "MID": {
+    "fvu_run": 0.0061,
+    "fvu_joint": 0.0135,
+    "fvu_joint_like": 0.0135,
+    "single_model_features": 0,
+    "regret_raw": -0.0074,
+    "regret_like": -0.0074
+   }
+  },
+  "5": {
+   "late": false,
+   "group": "L1",
+   "PRE": {
+    "fvu_run": 0.0001,
+    "fvu_joint": 0.0025,
+    "fvu_joint_like": 0.0025,
+    "single_model_features": 0,
+    "regret_raw": -0.0024,
+    "regret_like": -0.0024
+   },
+   "MID": {
+    "fvu_run": 0.0192,
+    "fvu_joint": 0.0858,
+    "fvu_joint_like": 0.124,
+    "single_model_features": 3,
+    "regret_raw": -0.0666,
+    "regret_like": -0.1048
+   }
+  },
+  "6": {
+   "late": false,
+   "group": "L1",
+   "PRE": {
+    "fvu_run": 0.0001,
+    "fvu_joint": 0.0029,
+    "fvu_joint_like": 0.0029,
+    "single_model_features": 0,
+    "regret_raw": -0.0028,
+    "regret_like": -0.0028
+   },
+   "MID": {
+    "fvu_run": 0.0224,
+    "fvu_joint": 0.0938,
+    "fvu_joint_like": 0.1208,
+    "single_model_features": 2,
+    "regret_raw": -0.0714,
+    "regret_like": -0.0984
+   }
+  },
+  "7": {
+   "late": false,
+   "group": "L1_H1",
+   "PRE": {
+    "fvu_run": 0.0001,
+    "fvu_joint": 0.0026,
+    "fvu_joint_like": 0.0026,
+    "single_model_features": 0,
+    "regret_raw": -0.0025,
+    "regret_like": -0.0025
+   },
+   "MID": {
+    "fvu_run": 0.0084,
+    "fvu_joint": 0.0561,
+    "fvu_joint_like": 0.0561,
+    "single_model_features": 0,
+    "regret_raw": -0.0477,
+    "regret_like": -0.0477
+   }
+  },
+  "8": {
+   "late": false,
+   "group": "L1_H1",
+   "PRE": {
+    "fvu_run": 0.0002,
+    "fvu_joint": 0.0034,
+    "fvu_joint_like": 0.0034,
+    "single_model_features": 0,
+    "regret_raw": -0.0032,
+    "regret_like": -0.0032
+   },
+   "MID": {
+    "fvu_run": 0.0093,
+    "fvu_joint": 0.0223,
+    "fvu_joint_like": 0.0223,
+    "single_model_features": 0,
+    "regret_raw": -0.013,
+    "regret_like": -0.013
+   }
+  },
+  "9": {
+   "late": false,
+   "group": "WIDE",
+   "PRE": {
+    "fvu_run": 0.0023,
+    "fvu_joint": 0.0256,
+    "fvu_joint_like": 0.0256,
+    "single_model_features": 0,
+    "regret_raw": -0.0233,
+    "regret_like": -0.0233
+   },
+   "MID": {
+    "fvu_run": 0.0065,
+    "fvu_joint": 0.0124,
+    "fvu_joint_like": 0.0124,
+    "single_model_features": 0,
+    "regret_raw": -0.0059,
+    "regret_like": -0.0059
+   }
+  },
+  "10": {
+   "late": false,
+   "group": "L3",
+   "PRE": {
+    "fvu_run": 0.0117,
+    "fvu_joint": 0.116,
+    "fvu_joint_like": 0.116,
+    "single_model_features": 0,
+    "regret_raw": -0.1043,
+    "regret_like": -0.1043
+   },
+   "MID": {
+    "fvu_run": 0.0144,
+    "fvu_joint": 0.0241,
+    "fvu_joint_like": 0.0241,
+    "single_model_features": 0,
+    "regret_raw": -0.0097,
+    "regret_like": -0.0097
+   }
+  }
+ }
+}

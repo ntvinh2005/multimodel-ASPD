@@ -1,0 +1,26 @@
+{
+ "7": {
+  "group": "L1_H1",
+  "rule": "sum",
+  "seed": 111,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 512,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/variants/model_11.pt"
+ },
+ "8": {
+  "group": "L1_H1",
+  "rule": "sum",
+  "seed": 116,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 128,
+  "act": "silu",
+  "measured": true,
+  "source": "runs/pop_v1/variants/model_16.pt"
+ }
+}

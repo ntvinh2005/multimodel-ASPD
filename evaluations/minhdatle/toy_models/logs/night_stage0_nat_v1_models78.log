@@ -1,0 +1,3 @@
+model  7 L1_H1          d128-L1-H1-ff512-silu      own-label min acc 0.2010 (lam0 0.9999)  true-sum acc by lam: 1.000 0.304 0.201 0.271 0.558  sensitivity r=0..4: [0.9999, 0.1164, 0.0025, 0.0021, 0.044]  R0 PASS
+model  8 L1_H1          d128-L1-H1-ff128-silu      own-label min acc 0.1350 (lam0 1.0000)  true-sum acc by lam: 1.000 0.161 0.135 0.161 0.573  sensitivity r=0..4: [1.0, 0.0493, 0.0003, 0.0002, 0.0242]  R0 PASS
+ALL PASS

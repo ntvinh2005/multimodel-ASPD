@@ -1,0 +1,16 @@
+117e7cf0e3b19b835c98fa3355128751e1e20fd2ce180f97aca149cb614f93cf  pipeline.py
+20aff93ff7fefc84adc229166d851cef8df286ba49ab6774971d8ce3c1d30f73  evaluate.py
+992a7eca84e4a529b380464e1743f80a44ee16f28d64049961c1f84993f824d8  continue_comps.py
+MPS daemon started
+cont_s0_same8k finished
+cont_s0_ans8k finished
+cont_nat_ans8k finished
+cont_s0_same16k finished
+=== cont_s0_same8k
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}
+=== cont_s0_same16k
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}
+=== cont_s0_ans8k
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}
+=== cont_nat_ans8k
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}

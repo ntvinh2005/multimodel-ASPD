@@ -1,0 +1,1510 @@
+\documentclass[11pt,a4paper]{article}
+
+% Same minimal setup as multimodel_aspd_formulation.tex, plus tables and links
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FVU}{\operatorname{FVU}}
+\newcommand{\src}[1]{\textsf{[#1]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Toy-model experiment for multi-model ASPD:\\formulation (design 2), first results, decision log and attack log}
+\author{Draft for Dat, Vinh and Tu\d{\^e}}
+\date{13 December 2026, rewritten after run 1}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.}
+\begin{itemize}
+\item The ten toy models are trained and all pass qualification (Stage 0).
+\item \textbf{Design 1} (one gate per model through linear adapters) ran once and failed
+ its main test. It is archived as \texttt{toy\_model\_formulation\_v1.pdf}, with its code
+ in \texttt{code/v1/}.
+\item \textbf{Design 2}, described here, has one on/off pattern for all models, computed
+ by the v3.1 encoder at toy size. It is implemented and runs end to end on CPU. It has
+ \emph{not} been trained on a GPU: no number in this document comes from design 2.
+\item The thresholds of Section~\ref{sec:rules} are fixed for design 2 before its first run.
+\end{itemize}
+Nothing here is a result about Gemma, Meditron or any real model.
+
+\tableofcontents
+
+\section{What the experiment is for}
+
+Multi-model ASPD gives every model the same component index $i$ and then asks which
+computations are shared. On real models this never had a ground truth. The toy
+experiment uses ten small transformers whose differences we plant ourselves, so that
+the sharing pattern the method reports can be scored.
+
+\begin{description}
+\item[Q1, validity.] Does the method recover a sharing pattern that we planted?
+\item[Q2, initial set.] How many models, and which ones, must the encoder read before
+ another model can be added without retraining it? This is Vinh's question of
+ 7--8 December.
+\item[Q3, discovery.] Among models that differ only by seed, what converges and what
+ diverges? This is Dat's framing of 6 December.
+\end{description}
+Editing a planted wrong mechanism (Tu\d{\^e}'s notes of 29 November) is an optional
+last stage, reached only if Q1 passes.
+
+\paragraph{The design in one paragraph.} Ten small transformers do five-digit
+addition. Four are trained normally, three have one layer, two are trained on a wrong
+carry rule, and one on addition without carries. An \emph{initial set} of these models
+is read by the v3.1 encoder: a learned projection and a small Transformer per model,
+one cross-model Transformer, mean pooling and one readout. It gives one on/off pattern
+per anchor for all models. Each model has its own decoders and its own rank-one
+components, switched by that one pattern. A model outside the initial set is added
+without touching the encoder: it reads the same input, takes the pattern computed from
+the initial models, and trains only its decoders and components. The method passes if
+the features each model \emph{uses}, measured by removing its components from the real
+model, match the planted table.
+
+\section{What changed from design 1, and why}\label{sec:changes}
+
+Every row is a change made after run 1. The evidence column is from run 1
+(Section~\ref{sec:results}) unless it says otherwise.
+
+{\small
+\begin{longtable}{L{38mm}L{40mm}L{68mm}}
+\toprule
+Design 1 & Design 2 & Evidence \\
+\midrule
+\endhead
+One gate per model through a shared linear readout & One pattern for all models from
+ the cross-model encoder (v3.1) & Two normal models that differ only by seed agreed on
+ 25--31\% of their active features (chance: 2--10\%). Of 203 task-variable cells, none
+ had one feature that tracked it in every model that must use it. Dat's review: one
+ shared pattern is what makes component $i$ the same thing in two models. \\\addlinespace
+One linear adapter pair per model into a shared space & The v3.1 encoder at toy size;
+ no shared space & Two one-layer models decoded each other with error 0.001 while
+ their shared-space states differed by 125\% of their size (normal seeds: 8\% at PRE,
+ 39--42\% at MID). Nothing tied states in directions that no decoder read. \\\addlinespace
+A late model trains adapters and is then gated by the frozen threshold & A late model
+ takes the pattern of the initial models and trains only its decoders and components &
+ Late models had dictionary error 0.14--1.08 against about 0.01 for initial models, and
+ 14--30 active features per anchor where the target was 8. \\\addlinespace
+Target: the state divided by one scalar per site; one error over the stacked layers &
+ Vinh's target: each layer's vector scaled to unit length at every anchor; one error
+ per (model, layer) & In normal models 1--3 the variation among query tokens was
+ 0.2--0.6\% of what the loss measured at the second layer's attention input. There the
+ error was 0.36--0.56 and 8--9 of about 15 active features were on at almost every
+ query token. Splitting the error by layer alone leaves that share unchanged; Vinh's
+ target raises it to 3--10\% (measured on the saved models; no dictionary has been
+ trained on it yet). \\\addlinespace
+Private block of 64 features per model & None & It carried 0--2\% for initial models
+ (6\% for NOCARRY) and only absorbed the failure for late ones. \\\addlinespace
+Positive control: token and position identity, at the fire level & Token identity, at
+ the use level & These models use rotary positions, so position is not linearly
+ present: the best feature for ``position $=t$'' had AUROC 0.64. Token identity
+ worked (0.89--1.00 in every model). \\\addlinespace
+R3: median component error only & Also: accuracy with all matrices replaced & With
+ every matrix replaced by its components, own-label accuracy fell from 1.00 to
+ 0.84--1.00 although each matrix had small error. \\\addlinespace
+Planted difference scored by pooling all features & Scored within a feature, across
+ models & The pooled score rested on 7 negative pairs in the joint run. \\\addlinespace
+\bottomrule
+\end{longtable}
+}
+
+\section{What each source contributes}
+
+\begin{longtable}{L{38mm}L{60mm}L{49mm}}
+\toprule
+Source & Used here for & Does not give \\
+\midrule
+\endhead
+\texttt{multimodel\_aspd\_\allowbreak formulation.tex} (Dat) & All notation; the
+ encoder ($P^{(n)}_p$, $F^{(n)}_p$, $Z^{\mathrm{shared}}$, $\bar z$, $a$, $\tilde a$,
+ $g^s$, $g$); the component $P^{(n)}_{j,i}$, $e$, $\Delta y$; the post-hoc measures &
+ Anything about adding a model \\\addlinespace
+v3.1 specification and \texttt{encoder.py} (Vinh) & The encoder as built; z-score,
+ ReLU, BatchTopK; per-layer decoders with free norms; detached binary support;
+ per-layer FVU; AuxK; raw-residual capture & A way to add a model: every roster change
+ retrained from scratch \\\addlinespace
+\emph{One Adapter Pair per Model} (arXiv 2608.09521) & The idea of an initial set that
+ is trained, frozen, and then extended by one model at a time; screening by a ridge
+ map & A pattern shared across models; a rule for the size of the initial set. Its
+ linear adapter pair was design 1 \\\addlinespace
+\emph{fmxcoders} (arXiv 2605.09438) & Layer-sensitivity check (not implemented yet) &
+ Anything across models \\\addlinespace
+\emph{Arithmetic Without Algorithms}; \emph{Circuit Tracing} & What an addition
+ mechanism looks like in a language model; knock-out controls & A checkable algorithm
+ or a failing input class \\\addlinespace
+Quirke and Barez (arXiv 2310.13121, 2402.02619), added by me & Digit-level addition:
+ sub-tasks and the carry-cascade failure class & Seed-level mechanism differences \\\addlinespace
+Branch history (142 refs) & The lessons of Section~\ref{sec:lessons} & A toy,
+ arithmetic or carry experiment: none exists in any branch \\\addlinespace
+Run 1 of this experiment & Section~\ref{sec:changes} & Any statement about convergence
+ or divergence between models \\\addlinespace
+\bottomrule
+\end{longtable}
+
+\section{Lessons from the branches that shape this design}\label{sec:lessons}
+
+Each line names where it comes from, so it can be checked with
+\texttt{git show <ref>:<path>}.
+\begin{enumerate}[label=L\arabic*.]
+\item \textbf{A shared index is not a shared mechanism.} The gate is shared by
+ construction; under rank-one ablation on identical text only SmolLM2--Granite
+ corresponded ($\rho=0.53$), Gemma with either was near zero (H7, 24 components,
+ \texttt{499f103}; the audit itself calls this inconclusive).
+\item \textbf{No model was ever added to a trained dictionary.} Every roster change
+ retrained from scratch with a reshaped encoder (layer-coherence A, \texttt{b6d891c}).
+\item \textbf{Good reconstruction does not give a usable difference.} Two
+ independently fitted banks predicted the Gemma--Meditron delta with relative error
+ 110--138, where predicting zero scores 1 (\texttt{a36e6f1}).
+\item \textbf{The remainder can carry the effect.} With all rank-one $Q$ factors
+ removed, the remainder alone recovered 77\% (Gemma) and 54\% (Granite) of routing
+ (\texttt{7af6370}).
+\item \textbf{Gate collapse was fixed by the per-anchor z-score}; decoder norms must
+ be free while $u$ stays unit norm (\texttt{3dfd8bc}, \texttt{ee1d702}).
+\item \textbf{Capture the raw residual before the model's own norm} (C2,
+ \texttt{2b4427c}, one seed).
+\item \textbf{BatchTopK is not an inference rule.} Support depends on the other
+ anchors in the pool; threshold versus BatchTopK Jaccard was 0.35--0.93 (P6 pilot).
+\item \textbf{Behaviour before mechanism.} Three-model work stopped because no task
+ was solved by all three models (\texttt{d272eb5}, \texttt{f7f7c1d}).
+\item \textbf{Controls.} An active learned control from the same matrix and an
+ equal-norm random write; effects at least $10\times$ the numerical floor
+ (\texttt{7af6370}, \texttt{ff03982}).
+\item \textbf{Freeze before looking.} Thresholds are fixed on discovery data and
+ confirmed on fresh data; failed arms stay in the report.
+\item \textbf{One factor per pilot}, at least three seeds (\texttt{a04ac2f}).
+\item \textbf{Decodable is not used.} Contrasts that replicated in all three models
+ failed the causal test (Phase 2 A).
+\item \textbf{Language-model judges failed} their own position diagnostics
+ (\texttt{4c84161}). The toy uses exact labels only.
+\item \textbf{The detached gate is an open suspect} for poor matrix reconstruction
+ (October audit; H8 could not settle it).
+\item \textbf{Delta-ASPD} (12 December, \texttt{b5f493d}): one dictionary with fixed
+ indices, 6{,}144 Shared and 2{,}048 Delta, budgets 24 and 8, and a loss on the weight
+ difference of a model and its fine-tune. Calibrated; no arm has been trained.
+\end{enumerate}
+
+\paragraph{How design 1 misread L1 and L2.} I took L1 as a reason to give each model
+its own gate, so that agreement would be measured. That removed the one thing that
+makes two models' components comparable. Design 2 keeps the shared pattern and answers
+L1 with the removal test per model: the index is shared by construction, the mechanism
+is tested. L2 is answered by letting a late model inherit the pattern
+(Section~\ref{sec:onboard}).
+
+\section{Formulation}
+
+Notation follows \texttt{multimodel\_aspd\_formulation.tex}: model $n$, site type
+$p\in\{\mathrm{PRE},\mathrm{MID}\}$, site $\sigma=(\ell,p)$, matrix $j=(\ell,m)$ with
+$m\in\{Q,K,V,O,\mathrm{gate},\mathrm{up},\mathrm{down}\}$, shared anchor $\alpha$,
+component $i$. The encoder symbols are the ones of its Section ``Architecture
+(current)''.
+
+\subsection{Setup}
+
+\paragraph{Models and inputs.}
+There are $N=10$ small transformers, all with the same vocabulary and tokenizer
+(13 tokens: ten digits, \texttt{+}, \texttt{=}, \texttt{?}) and $T=18$. The input is
+two five-digit operands, most significant digit first, followed by six query tokens:
+$$
+\mathbf s \;=\; d_5d_4d_3d_2d_1\;{+}\;e_5e_4e_3e_2e_1\;{=}\;\texttt{?\,?\,?\,?\,?\,?}
+$$
+The model outputs answer digit $k\in\{6,\ldots,1\}$ at the query position $t_k$.
+All ten models read the same string, so the shared anchor is
+$\alpha=(\mathbf s,t)$ with $t^{(n)}(\alpha)=t$ for every $n$.
+
+\paragraph{Task variables.} For digit $k=1,\ldots,5$,
+$$
+\mathrm{BA}_k=(d_k+e_k)\bmod 10,\qquad
+G_k=\mathbf 1[d_k+e_k\ge 10],\qquad
+P_k=\mathbf 1[d_k+e_k=9].
+$$
+$G_k$ says digit $k$ \emph{generates} a carry and $P_k$ says it \emph{propagates}
+one. The carry into digit $k$ is $c_1=0$, $c_{k+1}=G_k\lor(P_k\land c_k)$. The run
+length $\lambda_k=\max\{r\ge0:P_{k-1}=\cdots=P_{k-r}=1\}$ counts the propagating digits
+directly below $k$. The correct answer is $s_k=(\mathrm{BA}_k+c_k)\bmod10$ for $k\le5$
+and $s_6=c_6$.
+
+\paragraph{Layers, sites, matrices.}
+$\mathcal L^{(n)}$ is every layer of model $n$ (one or two), $L_n=|\mathcal L^{(n)}|$.
+Activations $h^{(n)}_{\sigma,\alpha}\in\RR^{d}$ with $d=128$; matrices $W^{(n)}_j$
+with input $x^{(n)}_{j,\alpha}$ and output $y^{(n)}_{j,\alpha}$. PRE is the residual
+entering the attention block and grounds $Q,K,V$; MID is the residual entering the
+MLP block and grounds $O$, gate, up, down. Both are captured before the model's own
+normalisation.
+
+\subsection{Population and planted ground truth}\label{sec:population}
+
+\begin{center}
+\begin{tabular}{lL{17mm}cL{50mm}}
+\toprule
+Group & Models $n$ & Layers & Labels \\
+\midrule
+REF & 1--4 & 2 & $s_k$ (true sum) \\
+SHALLOW & 5--7 & 1 & $s_k$ \\
+NOCASC & 8, 9 & 2 & $\tilde s_k$ (wrong rule, below) \\
+NOCARRY & 10 & 2 & $\mathrm{BA}_k$, and 0 for $k=6$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Models inside a group differ only by seed. All train on the same input mixture (40\%
+uniform operands, 60\% enriched with digit pairs summing to 9). NOCASC is trained on
+labels computed with the wrong rule ``a carry never propagates'':
+$$
+\tilde s_k=(\mathrm{BA}_k+G_{k-1})\bmod 10\quad(G_0=0),\qquad \tilde s_6=G_5 .
+$$
+All models share $d=128$, four heads, MLP width 512 and the Llama-style block layout
+(RMSNorm, rotary positions, separate $q,k,v,o$ and gate/up/down projections).
+
+The planted \emph{requirement matrix} $\Gamma[v,n]$ states which variable each group
+must use:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Variable & REF & SHALLOW & NOCASC & NOCARRY \\
+\midrule
+token identity (positive control) & 1 & 1 & 1 & 1 \\
+base add $\mathrm{BA}_k$ & 1 & 1 & 1 & 1 \\
+one-step carry $G_{k-1}$ & 1 & 1 & 1 & 0 \\
+propagation ($P_{k-1}$ passing a carry) & 1 & measured: 1 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The SHALLOW entry is set by Stage 0, not assumed. All three one-layer models turned
+out to follow carry chains (Section~\ref{sec:results}), so the planted zeros come from
+three models only: NOCASC 8 and 9, and NOCARRY 10.
+
+\paragraph{Population 2: mixed architecture.} Added on 13 December, when Dat asked for
+more architectural diversity. Ten models again, all Llama-style, now differing in
+width, depth, head count, MLP width and activation. The planted truth is the label
+rule only; the architecture is not part of it. Every rule appears in the reference
+architecture and in at least one other, so a difference between rules cannot be a
+difference between architectures.
+\begin{center}
+\begin{tabular}{clcccccl}
+\toprule
+$n$ & Labels & Width & Layers & Heads & MLP & Act. & \\
+\midrule
+1 & true sum & 128 & 2 & 4 & 512 & SiLU & reference \\
+2 & true sum & 128 & 2 & 4 & 512 & SiLU & same, other seed \\
+3 & true sum & 64 & 2 & 4 & 256 & SiLU & narrow \\
+4 & true sum & 256 & 2 & 8 & 512 & GELU & wide \\
+5 & true sum & 128 & 3 & 4 & 512 & SiLU & deeper \\
+6 & true sum & 128 & 1 & 4 & 512 & SiLU & one layer \\
+7 & wrong rule (NOCASC) & 128 & 2 & 4 & 512 & SiLU & reference \\
+8 & wrong rule (NOCASC) & 96 & 3 & 2 & 384 & GELU & \\
+9 & no carry & 128 & 2 & 4 & 512 & SiLU & reference \\
+10 & no carry & 64 & 1 & 4 & 256 & SiLU & \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\Gamma$ follows the label rule: the true-sum models take the REF column, the
+wrong-rule models the NOCASC column, the no-carry models the NOCARRY column. No entry
+is ``measured'': a model that fails rule R0 for its rule is not in the population.
+Fixed before training: if model 6 fails R0, two spare seeds of the same one-layer
+specification replace it, in a fixed order; any other failure is reported and the
+slot is Dat's decision. Eleven further models change one thing at a time from the
+reference (width 32 and 256; four layers; 1, 2 and 8 heads; MLP width 128; GELU; one
+layer with 8 heads, with width 64, with width 256). They are outside the population
+and show where the task stops being learnable. Models of different width need no
+change to the method: the projection, the decoders and the per-layer error take each
+model's own width.
+
+\paragraph{Population 3: the lookup task.} Added on 13 December, when Dat asked for a
+really difficult task and the survey (Section~\ref{sec:results}) found one with a wall
+set by depth. An input has 30 tokens: sixteen pair tokens ``symbol, next symbol'' that
+arrange sixteen symbols in one ring, written in random order; a start symbol $x$;
+\texttt{=}; and twelve query tokens. The answer at query $k$ is the symbol $k$ steps
+along the ring from $x$, written $h_k$. Every answer is computed in one pass, as in the
+addition task. Ten models of one shape apart from depth (width 128, 4 heads, MLP 512,
+SiLU), all trained on the true answers for 60{,}000 steps:
+\begin{center}
+\begin{tabular}{clcL{80mm}}
+\toprule
+$n$ & Group & Layers & Role \\
+\midrule
+1--3 & DEPTH1 & 1 & measured: which hops it computes is taken from Stage 0 \\
+4--6 & DEPTH2 & 2 & measured \\
+7--10 & DEPTH3 & 3 & solver: must get every hop \\
+11, 12 & spare & 3 & replace a solver that fails, in this order \\
+\bottomrule
+\end{tabular}
+\end{center}
+Models 1, 4 and 7 are the survey's models, trained with this recipe; the others were
+trained in job 55607488 (result in Section~\ref{sec:results}). Nothing is planted through labels. $\Gamma$ for the hop variables is
+measured per model and hop in Stage 0, because depth alone does not fix it: in the
+survey the two-layer model had 86\%, 66\%, 48\% and 32\% on hops 3 to 6. \emph{A
+weakness, known before training:} depth and mechanism are tied together here. In
+population 2 every label rule appears in two architectures; in this population no two
+models of one depth are meant to differ. A difference the method reports between
+depths can therefore come from the depth itself.
+
+\paragraph{Splits.} Inputs are split by a hash of the operand pair: 70\% discovery,
+10\% validation, 20\% confirmation. The toy models never train on confirmation inputs.
+Training draws fresh inputs every step.
+
+\subsection{Stage 0: qualify the models before any decomposition}\label{sec:stage0}
+
+For each model, on confirmation inputs:
+\begin{itemize}
+\item the \textbf{behavioural fingerprint}: accuracy of each answer digit by
+ $(\lambda_k,c_k)$ class, under the model's own labels and under the true sum;
+\item the \textbf{native causal fingerprint}: for lookahead $r$, the probability that
+ the model's digit-$k$ answer changes when digit pair $k-1-r$ is resampled so that
+ the true $c_k$ flips, on inputs with $\lambda_k=r$. No dictionary is involved.
+\end{itemize}
+The second fingerprint is the mechanism-level ground truth for $\Gamma$. Stage 0 has
+run and every model passes (rule R0).
+
+\paragraph{Stage 0 for the lookup population (rule R0-L).} On confirmation inputs:
+the accuracy of each of the twelve answers, and a native causal test per hop $k$.
+The test uses pairs of inputs that differ by exchanging two symbols of the ring: the
+one $k$ steps from the start and one further along. Then $h_1,\ldots,h_{k-1}$ are the
+same in both inputs and $h_k$ differs; the start symbol and the order of the keys are
+unchanged, and three or four pair tokens change. The \emph{follow rate} is the share
+of pairs in which the model's answer at hop $k$ is right on both inputs. A model that
+guesses may change its answer, but it does not follow the exchange. Fixed before
+training:
+\begin{itemize}
+\item every model: accuracy at least 0.99 at hop 1;
+\item a solver: accuracy at least 0.99 and follow rate at least 0.90 at every hop;
+\item $\Gamma$ for hop $k$ and model $n$: 1 if the follow rate is at least 0.90, 0 if
+ it is at most 0.02, not scored in between.
+\end{itemize}
+
+\paragraph{Labels for the lookup task.} 562 cells, each a population of anchors and a
+label, from exact variables of the input (\texttt{code/lookup.py}):
+\begin{center}
+\begin{tabular}{L{26mm}L{68mm}L{46mm}}
+\toprule
+Family & Cells & $\Gamma$ \\
+\midrule
+pair, key, value & the pair token is $a\to b$ (240); its key is $a$ (16); its next
+ symbol is $b$ (16); at the pair positions & 1 for every model \\
+start & the start symbol is $a$ (16), at its position & 1 for every model \\
+hop $k$, $k=1..12$ & $h_k=v$ at the answer position of hop $k$ (16 each) & from
+ Stage 0 \\
+answer & the answer at this position is $v$ (16), over all answer positions & 1 for a
+ model with every hop at 1, otherwise not scored \\
+dist & the pair's key is $i$ steps from the start (16) & not scored \\
+jump 2, 4, 8 & the symbol 2, 4, 8 steps along the ring from the pair's key (48) & not
+ scored \\
+query, separator & the token is \texttt{?}; the token is \texttt{=} & not scored \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every model answers hop 1, so every model has to read the pairs and the start symbol:
+these families are the positive control. The dist and jump families are the
+intermediate variables a model could build on the way (a pair marked with its place
+in the chain; a table of double steps). Which of them a model uses depends on its
+mechanism, and no test on the model's behaviour settles it, so they are described and
+never scored.
+
+\paragraph{The decomposition on the lookup task.} The pipeline and the evaluation take
+everything that depends on the task from one place (\texttt{code/taskdef.py}): inputs,
+answer positions, labels, planted table. Rules R1 to R3 are unchanged. Q1 keeps its
+form and thresholds with the lookup families in place of the addition ones: (a) the
+positive control is the pair, key, value and start families, every one of the sixteen
+start symbols must have a feature at PRE, and 95\% of the control pairs must be used;
+(b) the within-feature score is taken over the hop families; (c) the negatives are the
+pairs with $\Gamma=0$. On the addition task the adapted code gives the same output as
+before, file for file (checked on CPU on a trained run of the schedule test). On the
+lookup task it has only been run end to end at toy sizes on CPU, on models 1, 4 and
+7.
+
+\subsection{Capture and scaling}
+
+Each layer's residual is centred and divided by one scalar, both fitted on discovery
+anchors and then frozen:
+$$
+\tilde h^{(n)}_{\ell,p,\alpha}=\frac{h^{(n)}_{\ell,p,\alpha}-\mu^{(n)}_{\ell,p}}{s^{(n)}_{\ell,p}},
+\qquad
+s^{(n)}_{\ell,p}=\sqrt{\tfrac{1}{d}\,\mathbb E_\alpha\|h^{(n)}_{\ell,p,\alpha}-\mu^{(n)}_{\ell,p}\|_2^2}.
+$$
+The grounding vector concatenates the layers of the model, as in the current
+architecture:
+$$
+r^{(n)}_{p,\alpha}=[\,\tilde h^{(n)}_{\ell_1,p,\alpha};\ldots;\tilde h^{(n)}_{\ell_{L_n},p,\alpha}\,]\in\RR^{L_nd}.
+$$
+v3.1 feeds the untouched $h$ to the encoder. The map above is affine per layer, and
+the learned projection with its bias can absorb it, so the model is the same and only
+the conditioning differs.
+
+\paragraph{Reconstruction target.} As in v3.1 (Section 6 of the specification), the
+target is the raw vector scaled to unit length at every anchor:
+$$
+\bar h^{(n)}_{\ell,p,\alpha}=\frac{h^{(n)}_{\ell,p,\alpha}}{\max\big(\|h^{(n)}_{\ell,p,\alpha}\|_2,\,10^{-6}\big)}.
+$$
+Every anchor then weighs the same in the loss, whatever the size of its residual.
+
+\subsection{Encoder: one on/off pattern for all models}\label{sec:encoder}
+
+Let $S_0$ be the initial set, $N_0=|S_0|$, in a fixed order. There is one encoder per
+site type $p$. Every formula below is the current architecture; only the sizes differ.
+
+\paragraph{Learned projection and model-specific Transformer.} For $n\in S_0$,
+$$
+E^{(n)}_{p,\alpha}=\operatorname{Reshape}_{a\times w}\!\big(P^{(n)}_p\,r^{(n)}_{p,\alpha}+b^{(n)}_p\big),
+\qquad
+Z^{(n)}_{p,\alpha}=F^{(n)}_p\big(E^{(n)}_{p,\alpha}\big)\in\RR^{a\times w},
+$$
+with $a=2$ latent tokens of width $w=128$ and $F^{(n)}_p$ a Transformer with two
+blocks (the real runs use $a=8$, $w=512$).
+
+\paragraph{Cross-model Transformer.}
+$$
+Z^{\mathrm{shared}}_{p,\alpha}=\operatorname{Transformer}_p\Big(A_p\big[\operatorname{Concat}(Z^{(n_1)}_{p,\alpha},\mathrm{SEP},Z^{(n_2)}_{p,\alpha},\ldots,\mathrm{SEP},Z^{(n_{N_0})}_{p,\alpha})\,;\,\mathrm{id}\big]\Big).
+$$
+As in \texttt{encoder.py}: SEP is a zero token; every token carries a one-hot identity
+channel (one per model and one per separator, $2N_0-1$ in all); the linear map $A_p$
+brings the width back to $w$; two blocks. The sequence has $N_0a+N_0-1$ tokens: 11 for
+$N_0=4$, 29 for $N_0=10$.
+
+\paragraph{Readout and gate.} With $\bar z_{p,\alpha}$ the mean of
+$Z^{\mathrm{shared}}_{p,\alpha}$ over its tokens,
+$$
+a_{p,\alpha}=W^{\mathrm{gate}}_p\bar z_{p,\alpha}+b^{\mathrm{gate}}_p\in\RR^{C},
+\qquad
+\tilde a_{p,\alpha,i}=\operatorname{ReLU}\!\left(
+\frac{a_{p,\alpha,i}-\mu_{p,\alpha}}{\sqrt{\sigma_{p,\alpha}^2+\epsilon}}\right),
+$$
+where $\mu_{p,\alpha}$ and $\sigma_{p,\alpha}$ are taken over the feature axis. In
+training,
+$$
+g^s_p=\operatorname{BatchTopK}_K\big(\{\tilde a_{p,\alpha}\}_{\alpha\in\mathcal B}\big),
+$$
+with $\mathcal B$ a pool of 9{,}216 anchors (512 inputs). After training one threshold
+$\theta_p$ is frozen (the mean smallest selected value over the last 200 pools) and
+every later use takes
+$$
+g^s_{p,\alpha,i}=\tilde a_{p,\alpha,i}\,\mathbf 1[\tilde a_{p,\alpha,i}>\theta_p],
+\qquad
+g_{p,\alpha,i}=\mathbf 1[g^s_{p,\alpha,i}>0].
+$$
+\textbf{There is no model index on $g$.} One pattern per anchor serves every model,
+whether it is in $S_0$ or not.
+
+\subsection{Decoders and the activation loss}
+
+Each model has one decoder per layer and site, with free column norms:
+$$
+\hat h^{(n)}_{\ell,p,\alpha}=D^{(n)}_{\ell,p}\,g^s_{p,\alpha}+b^{(n)}_{\ell,p},
+\qquad D^{(n)}_{\ell,p}\in\RR^{d\times C},\quad
+d^{(n)}_{\ell,p,i}=\text{column } i .
+$$
+A model that lacks feature $i$ can have $d^{(n)}_{\ell,p,i}\approx0$. This is how
+model-specific content shows; there is no private block. The loss counts every
+(model, layer) target the same, as in v3.1:
+$$
+\mathcal L_{\mathrm{act},p}=\frac1{N_0}\sum_{n\in S_0}\frac1{L_n}\sum_{\ell\in\mathcal L^{(n)}}
+\FVU\big(\bar h^{(n)}_{\ell,p},\hat h^{(n)}_{\ell,p}\big),
+\qquad
+\mathcal L=\frac12\sum_p\big(\mathcal L_{\mathrm{act},p}+\lambda_{\mathrm{aux}}\mathcal L_{\mathrm{aux},p}\big),
+\quad\lambda_{\mathrm{aux}}=\tfrac1{32}.
+$$
+$\FVU$ is centred per coordinate, with sums taken before the ratio.
+$\mathcal L_{\mathrm{aux}}$ is AuxK with v3.1's numbers: features that have not fired
+for 320 pools reconstruct the detached error through their own decoder columns, using
+their top $C/4$ scores per anchor (v3.1: 2{,}048 of 8{,}192). $\mathcal L$ trains the encoder and the decoders of $S_0$.
+
+\subsection{Components}
+
+Unchanged:
+$$
+P^{(n)}_{j,i}=u^{(n)}_{j,i}(v^{(n)}_{j,i})^{\!\top},\qquad
+e^{(n)}_{j,\alpha,i}=g_{p(j),\alpha,i}\,\big((v^{(n)}_{j,i})^{\!\top}x^{(n)}_{j,\alpha}\big),\qquad
+\Delta y^{(n)}_{j,\alpha,i}=e^{(n)}_{j,\alpha,i}\,u^{(n)}_{j,i},
+$$
+$$
+\hat y^{(n)}_{j,\alpha}=b^{(n)}_j+\sum_{i=1}^{C}\Delta y^{(n)}_{j,\alpha,i},
+\qquad
+\mathcal L_{\mathrm{int}}=\frac12\sum_p\frac1{|J_p|}\sum_{(n,j)\in J_p}
+\FVU\big(y^{(n)}_j,\hat y^{(n)}_j\big).
+$$
+The pattern is binary and detached, $\|u^{(n)}_{j,i}\|_2=1$. The components of all
+ten models are trained after the encoder is frozen. No gradient of
+$\mathcal L_{\mathrm{int}}$ reaches the encoder in v3.1 either, so the encoder's
+objective is the same. The part the components do not explain,
+$y^{(n)}_{j,\alpha}-\hat y^{(n)}_{j,\alpha}$, is the remainder.
+
+\subsection{Initial set and adding a model}\label{sec:onboard}
+
+\paragraph{Adding model $u\notin S_0$.} The encoder never reads $u$. For every anchor
+the pattern $g_{p,\alpha}$ is computed from the initial models on the same input.
+Model $u$ then trains its decoders $D^{(u)}_{\ell,p},b^{(u)}_{\ell,p}$ on
+$\mathcal L_{\mathrm{act}}$ for $u$ alone, and its components on
+$\mathcal L_{\mathrm{int}}$. Nothing else moves.
+
+This needs the initial models to be run on the input as well. In the toy every model
+reads the same string. On real models the aligned-anchor contract of v3.1 already
+gives every model the same text.
+
+\paragraph{What a late model cannot get.} A feature for content that no initial model
+carries can never fire. That loss is what Q2 measures.
+
+\paragraph{Two numbers that describe an initial set,} both from ridge regressions on
+discovery anchors, before anything is trained:
+$$
+\operatorname{Anc}(S_0)=\min_{\substack{n,m\in S_0\\ n\ne m}}
+\big(1-\FVU^{\mathrm{ridge}}_{n\leftarrow m}\big),
+\qquad
+\operatorname{Cov}(u\mid S_0)=1-\FVU^{\mathrm{ridge}}_{u\leftarrow S_0}.
+$$
+$\operatorname{Anc}$ (anchoring) is how much the least related pair inside $S_0$ has in
+common. $\operatorname{Cov}$ (coverage) is how much of an outside model can be linearly
+predicted from all of $S_0$ together. These are Vinh's ``compatibility'' and
+``diversity'' as numbers.
+
+\paragraph{Regret of an initial set.} Let $\FVU_u(S_0)$ be model $u$'s activation FVU
+(mean over its layers) under the pattern from $S_0$. The reference is the joint run,
+where the encoder reads all ten models. A joint dictionary spends some features on
+content that only $u$ has, which no other initial set could supply. Call feature $i$
+\emph{single-model for $u$} if $u$ holds at least 90\% of its decoder energy
+$\varepsilon^{(n)}_{p,i}=\sum_\alpha (g^s_{p,\alpha,i})^2\cdot\frac1{L_n}\sum_\ell\|d^{(n)}_{\ell,p,i}\|_2^2$
+over the ten models, and let $\FVU^{\mathrm{sh}}_u$ be $u$'s FVU in the joint run with
+those features switched off. Then
+$$
+\operatorname{Reg}(u\mid S_0)=\FVU_u(S_0)-\FVU^{\mathrm{sh}}_u(\text{all ten}).
+$$
+The difference against the unmodified joint run is reported next to it.
+
+\subsection{Measurements}\label{sec:measure}
+
+\paragraph{Labels.} The pattern is shared, so a feature is labelled once. On
+confirmation anchors, feature $i$ gets the task variable that its binary gate predicts
+with AUROC $\ge0.9$ (exact labels; no judge). The variables depend on the input only:
+token identity, $\mathrm{BA}_k$, $G_{k-1}$, propagation, $P_{k-1}$, and the true answer
+digit.
+
+\paragraph{Presence of feature $i$ in model $n$, at three levels.}
+\begin{itemize}
+\item \textbf{Read.} $\rho^{(n)}_{p,i}$: the held-out AUROC of a ridge probe from
+ $r^{(n)}_{p}$ to $g_{p,\cdot,i}$. It says the variable can be read linearly from the
+ model's own state.
+\item \textbf{Write.} $\omega^{(n)}_{p,i}$: the rise of model $n$'s activation FVU when
+ feature $i$ alone is dropped from the code. It says the feature accounts for
+ variance in the model.
+\item \textbf{Use.} The importance $\beta^{(n)}_{j,i}$ of the existing formulation, and
+ the removal effect: run the real model with
+ $y^{(n)}_{j,\alpha}\leftarrow y^{(n)}_{j,\alpha}-g_{p(j),\alpha,i}P^{(n)}_{j,i}x^{(n)}_{j,\alpha}$
+ at every matrix of the site, and let $\kappa^{(n)}_i$ be the mean drop of the logit
+ margin of the model's own clean answer digits, relative to its clean margin. Feature
+ $i$ is \emph{used} by model $n$ if $\kappa^{(n)}_i$ exceeds two controls applied at
+ the same anchors (another learned feature's factors with matched firing rate; a
+ random write of equal size), each with a 99\% lower bound over inputs, and is at
+ least $10\times$ the numerical floor.
+\end{itemize}
+Only the use level is scored against $\Gamma$. Read and write can be true of a model
+that does not use the variable.
+
+\paragraph{Dictionary collapse numbers,} reported for every run and site: alive and
+dead features, entropy-effective size and top-1\% / top-10\% firing share (as defined
+in Vinh's \texttt{dictionary\_\allowbreak concentration.py}), active features per anchor by
+token type, anchors with nothing active, the number of distinct patterns, and the
+number of features that are on at 90\% or more of the query tokens.
+
+\paragraph{Not implemented yet.} Sharing classes over the use-level support; the
+comparison of mechanisms with the post-hoc quantities of the existing formulation
+(locus $\pi^{(n)}_i$, parent sets, Jaccard, TV); the removal effect of the remainder;
+the layer-sensitivity check.
+
+\subsection{Rules, fixed before the first run of design 2}\label{sec:rules}
+
+\begin{description}
+\item[R0, models.] Passed (Section~\ref{sec:results}).
+\item[R1, dictionary.] For every initial model, site and layer: activation FVU
+ $\le0.10$ over all anchors, and $\le0.20$ at the query tokens wherever the target
+ varies there.
+\item[R2, health.] Effective size $\ge C/8$, top-1\% firing share $\le0.5$, top-10\%
+ $\le0.8$ (the v3.1 limits, scaled), and a mean of $K/2$ to $2K$ active features per
+ anchor under the frozen threshold.
+\item[R3, components.] For every model: median internal FVU $\le0.15$ at the query
+ tokens, and own-label accuracy with all matrices replaced by their components at
+ least 95\% of the clean accuracy.
+\item[Q1 passes if] (a) each of the 13 tokens has a feature at PRE, and at least 95\%
+ of (token feature, model) pairs are used; (b) for features labelled as one-step
+ carry, propagation or $P_{k-1}$, the removal score of the models that must use the
+ feature exceeds that of the models that must not, with mean within-feature AUROC
+ $\ge0.9$; (c) at most 5\% of the must-not pairs are counted as used; (d) at least
+ 80\% of labelled features keep their label family across three dictionary seeds.
+ (b) and (c) are scored only with at least 5 such features and 20 must-not pairs;
+ below that the result is ``not scorable'', not a pass.
+\item[Q2 answer:] the smallest $N_0$ for which, in at least 80\% of sampled initial
+ sets, the median regret over late models is $\le0.02$ and at most one entry of a late
+ model's use-level row differs from the joint run. Regret is reported against $N_0$
+ and against coverage, with the rank correlation between
+ $1-\operatorname{Cov}(u\mid S_0)$ and the regret.
+\item[Q3] is reported without a threshold: the share of features used by all four REF
+ seeds, and the mechanism comparison among REF seeds.
+\end{description}
+A stage that fails its rule stops the pipeline; the failure is reported, not tuned
+away. Changing $C$, $K$, the encoder size, the number of steps or a threshold after a
+failed result is a new arm with its own name.
+
+\subsection{Runs}\label{sec:runs}
+
+\textbf{Planned first batch (not run; the schedule test below ran first).} \texttt{joint\_v2}: $S_0$ is all
+ten models. \texttt{primary\_v2}: $S_0=\{1,2,5,8\}$ (two REF seeds, one SHALLOW, one
+NOCASC); the other six are added afterwards, NOCARRY included. $C=512$, $K=8$,
+seed 0.
+
+\textbf{Schedule test (jobs 55557383 and 55557384, two B200s; results in Section~\ref{sec:results}).} A first submission as nine processes on one GPU (job 55553202) made no progress in 12 minutes and was cancelled. Dat asked whether training the
+components after the encoder (staged) differs in practice from training everything at
+once, as v3.1 does. Three arms on population 1 with $S_0$ all ten models, seeds 0, 1
+and 2, $C=512$, $K=8$:
+\begin{center}
+\begin{tabular}{lL{120mm}}
+\toprule
+staged & 8{,}000 steps for the encoder and decoders, then 8{,}000 for the components on
+ the frozen pattern \\
+together & 8{,}000 steps for everything; the components see the detached support of each
+ step's BatchTopK \\
+staged, half & 4{,}000 and 4{,}000: the same number of training inputs as ``together'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+In v3.1 the three parameter groups share one Adam with separate learning rates and no
+global gradient clip, so the groups do not interact. The toy keeps that: the components
+have their own Adam and stay outside the clip. For one seed the two schedules then
+give the same encoder and decoders bit for bit (checked on CPU), and every difference
+is in the components. They are scored under both gates, the frozen threshold and
+BatchTopK over pools of the training size, because ``together'' trains on the second
+and is scored on the first. \emph{Rule, written before the runs:} the difference
+between two arms is practical if the gap between the arm means exceeds the widest
+seed-to-seed range inside either arm, on the internal FVU at the answer positions or
+on the accuracy with every matrix replaced (frozen gate, mean over the ten models).
+
+\textbf{Then,} in this order: three dictionary seeds; the initial-set sweep
+($N_0\in\{2,3,4,6,8\}$; for each, the same-family set, a mixed set and ten random
+sets); the arms.
+
+\begin{center}
+\begin{tabular}{lL{125mm}}
+\toprule
+B1 & $K\in\{16,32\}$ at $C=512$, and $(C,K)=(1024,16)$. One shared code has to serve
+ every model with one budget (attack 5.1) \\
+B2 & Smaller encoder: one latent token per model; width 64; no model-specific
+ Transformer \\
+B3 & Internal loss also reaches the encoder (straight-through support), because of L14 \\
+B4 & Shared/Delta index split with separate budgets, as in Delta-ASPD \\
+B5 & Design 1. Already run once and failed; kept as the comparison \\
+B6 & BatchTopK in pools of 2{,}048 anchors at evaluation (the v3.1 rule) in place of
+ the frozen threshold \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Results so far}\label{sec:results}
+
+Full tables are in \texttt{RESULTS.md}. The paragraphs on run 1 and batch 2 are about
+design 1; the schedule test is the first training of design 2.
+
+\paragraph{Stage 0 (job 55539092, one B200, 33 minutes): all ten pass.}
+\begin{center}
+\begin{tabular}{lL{17mm}L{42mm}L{60mm}}
+\toprule
+Group & Models & Own labels, worst input class & Answer changes when the deciding pair
+ flips, lookahead 0 / 1 / 2 / 3 / 4 \\
+\midrule
+REF & 1--4 & 1.000 & 1.000 at every lookahead \\
+SHALLOW & 5, 6 & 1.000 & $\ge0.998$ at every lookahead \\
+SHALLOW & 7 & 0.971 & 1.000 / 0.996 / 0.995 / 0.911 / 0.929 \\
+NOCASC & 8, 9 & 1.000 & 1.000 / 0.000 / 0.000 / 0.000 / 0.000 \\
+NOCARRY & 10 & 1.000 & 0.000 at every lookahead \\
+\bottomrule
+\end{tabular}
+\end{center}
+The wrong rule and the missing carry came out exactly as planted. The one-layer group
+was meant to be the naturally imperfect one; with four heads and a 512-wide MLP two of
+three learned the whole task. Six narrower one-layer candidates were trained on the
+side: one head gives about 70\% on carry chains of length 1 to 3, the wrong rule
+arising on its own; two heads with a 128-wide MLP give 97\% / 89\% / 89\% on chains of length 2 / 3 /
+4. The population has not been changed.
+
+\paragraph{Run 1, design 1 (job 55540975, one B200, 59 minutes).} Primary run with
+$S_0=\{1,2,5,8\}$ and joint run with all ten; seed 0; 4{,}096 confirmation inputs.
+\begin{center}
+\begin{tabular}{L{74mm}ccc}
+\toprule
+Criterion (as declared for design 1) & Needed & Primary & Joint \\
+\midrule
+Token/position features present in all ten models & $\ge95\%$ & 1.6\% & 14\% \\
+Removal score separates must-use from must-not (AUROC) & $\ge0.9$ & 0.58 & 0.66 \\
+Negative controls counted as used & $\le5\%$ & 31\% (12 of 39) & 2 of 7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Reconstruction rules passed for the initial models (own error $\le0.003$,
+ dictionary error about 0.01), except at the query tokens of the attention input.
+\item Late models: dictionary error 0.14--0.21 for the two late REF seeds, 0.09--0.73
+ for one-layer models, 0.18--0.32 for NOCASC 9, 0.69--1.08 for NOCARRY. The same
+ models in the joint run: 0.00--0.05 (NOCARRY at PRE: 0.13).
+\item Collapse check (joint / primary). MID: 6 / 56 of 512 features dead, effective
+ size 340 / 209: no collapse. PRE: 267 / 365 dead, effective size 86 / 98, top-10\%
+ share 0.76 / 0.71: inside the v3.1 limits, but collapsed at the query tokens of three
+ normal models.
+\item Agreement between two models' gates on the same anchors (joint run, Jaccard,
+ PRE / MID): REF--REF 0.31 / 0.25, REF--NOCASC 0.25 / 0.18, REF--SHALLOW 0.11 / 0.05,
+ REF--NOCARRY 0.14 / 0.11, against 0.10 / 0.02 for shuffled inputs.
+\item Post hoc: token identity at PRE had one feature tracked by all ten models for 7
+ of 13 tokens (joint). No task variable did (0 of 203 cells, in both runs).
+\end{itemize}
+Run 1 supports no statement about convergence or divergence between models: the
+instrument failed its positive control.
+
+\paragraph{Batch 2, design 1 variants (job 55544496).} Six runs (alignment term,
+the adapter paper's rule for adding a model, one gate from the mean state). Cancelled
+after 30 minutes on Dat's instruction when design 1 was dropped. No run finished; only
+training logs exist.
+
+\paragraph{Population 2, Stage 0 (job 55552162, one B200, 82 minutes): all ten pass.}
+Every model reaches 1.0000 on the worst class of its own labels, and the causal
+fingerprints are exact: $(1,1,1,1,1)$ for the sum models, $(1,0,0,0,0)$ for NOCASC,
+all zero for NOCARRY. Thirteen further models, each changing one property, were
+trained as probes: every two-layer shape learns the task exactly (width 32 to 256, one
+to eight heads, MLP width 128, GELU, four layers); of the one-layer shapes, width 64
+fails (0.48 on the worst class) and one of two spare width-128 seeds fails (0.90).
+The task is at its limit only for one layer.
+
+\paragraph{Schedule test: the first trained runs of design 2.} Nine runs on population
+1, $S_0$ all ten models, 3 h 48 min and 2 h 38 min with five and four runs sharing a
+GPU. Means over three seeds, with the lowest and highest seed:
+\begin{center}
+\begin{tabular}{L{56mm}L{28mm}L{28mm}L{28mm}}
+\toprule
+ & staged & together & staged, half \\
+\midrule
+Internal FVU, median over matrices at answer positions, mean over models
+ & 0.042 (0.037--0.046) & 0.064 (0.058--0.073) & 0.088 (0.083--0.092) \\
+Accuracy with every matrix replaced over clean accuracy, mean over models
+ & 0.907 (0.902--0.912) & 0.892 (0.875--0.913) & 0.837 (0.795--0.868) \\
+Same, worst model & 0.771 & 0.797 & 0.667 \\
+Activation FVU & 0.037 & 0.037 & 0.053 \\
+Effective size of 512, PRE / MID & 69 / 154 & 69 / 154 & 48 / 128 \\
+\bottomrule
+\end{tabular}
+\end{center}
+By the rule of Section~\ref{sec:runs}: on the internal FVU every pair of arms differs
+practically (staged against together: gap 0.022, widest seed range 0.014, same sign in
+all three seeds; together against staged-half: 0.024 against 0.014). On accuracy no
+pair does (0.015 against 0.038; 0.055 against 0.073). At equal steps, training
+together is better; the staged schedule with twice the steps is best. The frozen
+threshold and BatchTopK over the pool agree on 99.5\% to 99.8\% of on/off decisions and
+give the same scores to the third decimal.
+
+\emph{All nine runs fail R1, R2 and R3.} In the staged runs:
+\begin{itemize}
+\item R1: five of ten models pass. The activation FVU at the answer positions of the
+ layer-2 attention input is 0.31 to 0.74 for models 1 to 3 (limit 0.20); model 10 has
+ 0.15 to 0.22 over that layer (limit 0.10); model 7 has 0.12 at MID.
+\item R2 fails at PRE: the top 10\% of features carry 80.2\% to 85.3\% of the activity
+ (limit 80\%), and 384 to 388 of 512 features never fire. MID passes (496 to 510 alive,
+ effective size 148 to 158).
+\item R3: the internal FVU is within 0.15 for all ten models, but the accuracy with
+ every matrix replaced reaches 95\% of clean for two or three models only (model 1:
+ 0.77; model 10: 1.00).
+\item Q1: 68\% to 79\% of the planted token pairs are used (limit 95\%); the carry test
+ has 7 to 13 negative pairs against the 20 it needs; negative pairs are used at 14\% to
+ 25\% (limit 5\%).
+\end{itemize}
+The collapse of design 1 at the query tokens did not return: 8.0 features are active
+per anchor on every token kind, and no anchor has none. Under the rule of
+Section~\ref{sec:rules} the pipeline stops here; nothing was changed after the result.
+
+\paragraph{Task-difficulty survey (job 55565177, one B200, 3 h 04 min).} Dat asked for
+a task that is really difficult for the toy models. Twenty models, one seed each, were
+trained on four tasks in the answer format of the addition task (no scratch work):
+a 12-hop lookup (16 symbols in one ring in random order, written as 16 pair tokens,
+then a start symbol; the answers are the symbols 1 to 12 steps along the ring), 3-by-3
+and 4-by-4 multiplication, and 15-digit addition. Share of held-out inputs with every
+answer right after 60{,}000 steps (addition: 20{,}000):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+ & 1 layer & 2 layers & 3 layers & 4 layers & 4 layers, wide & 6 layers, wide \\
+\midrule
+12-hop lookup & 0.000 & 0.000 & 0.998 & 0.990 & 1.000 & 1.000 \\
+3-by-3 multiplication & 0.031 & 0.972 & 0.975 & 0.988 & 0.948 & 0.956 \\
+4-by-4 multiplication & 0.000 & 0.867 & 0.924 & 0.933 & 0.971 & 0.971 \\
+15-digit addition & 0.845 & 1.000 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+(Width 128, 4 heads; ``wide'' is width 256, 8 heads.) On the lookup task one layer gets
+hop 1 (1.000) and most of hop 2 (0.777) and guesses the rest (0.08); two layers get
+hops 1 and 2 and fade over the next four (0.861, 0.659, 0.482, 0.318); three layers
+get all twelve. The lookup task is the only one with a wall set by depth. No task
+defeats a model of three or more layers. I had predicted that the middle digits of a
+product stay at guessing level without scratch work; that is wrong for two or more
+layers at this size.
+
+
+\paragraph{Population 3, Stage 0 (job 55607488, one B200, 51 minutes): rule R0-L not
+met.} Models 1 to 8 and 10 pass. Model 9, a three-layer model that had to get every
+hop, gets 0.08\% of inputs fully right, and both spare seeds fail in the same way, so
+the replacement rule has no spare to use. Of six three-layer seeds three learn the
+whole task (99.9\%, 99.8\% and 97.9\% of inputs fully right) and three stay near the
+two-layer level for all 60{,}000 steps. One-layer models get hop 1, part of hop 2
+(56\% to 90\% by seed) and guess from hop 3 on (the answer follows the exchange in
+about 1\% of pairs). Two-layer models get hops 1 and 2, two of three get hop 3, and
+later hops in part. Over the ten models the planted hop entries are 50 ones, 29 zeros
+and 41 not scored; every zero is in a one-layer model. Dat's decision on 13 December:
+keep model 9 and score it by what Stage 0 measured (decision 68).
+
+\paragraph{Population 3, first decomposition (job 55615328, one B200, 1 h 34 min):
+fails R1, R3 and Q1.} One run: $S_0$ all ten models, staged schedule, seed 0, $C=512$,
+$K=8$, 512 inputs per step, the settings of the schedule test. Confirmation split.
+\begin{center}
+\small
+\begin{tabular}{L{42mm}L{18mm}L{86mm}}
+\toprule
+Rule & Result & What decided it \\
+\midrule
+R1 dictionary & fail & No model passes. Activation FVU before the MLP: worst layer 0.24 to 0.40 (limit 0.10), answer positions 0.53 to 0.78 (limit 0.20) \\
+R2 health & pass & Effective size 175 (PRE) and 164 (MID) of 512; busiest 10\% of features carry 55\% and 56\%; 0 and 13 dead \\
+R3 components & fail & Internal FVU 0.22 to 0.45 (limit 0.15); accuracy with all matrices replaced 0.07 to 0.08 for every model, where guessing gives 0.0625 and the clean models give 0.20 to 1.00 \\
+Q1(a) positive control & fail & 13 of 16 start symbols have a tested PRE feature; 59\% of token features count as used (limit 95\%) \\
+Q1(b), Q1(c) & not scorable & The only hop features are three for hop 1, which every model does: 0 negative pairs (20 needed) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the 1{,}024 features, 523 name one pair token (all 240 pair tokens have one at
+each site), 62 name a key, a value or a start symbol, 12 the query or separator
+token, 3 a hop-1 answer, and 424 have no label. No feature tracks hops 2 to 12, the
+final answer, the distance or a jump. The dictionary's activation error stops falling
+at step 5{,}000 of 8{,}000 and the components' internal error at step 6{,}000, so more
+steps at this size would not change the result. The run fails at the first stage
+rule; the question the population was built for was not tested. My reading, not a
+measurement: the dictionary is too small for a task with 240 different input tokens,
+half of it goes to naming them, and what the models compute beyond that is left
+unexplained. A larger dictionary would be a new named arm.
+
+\paragraph{Population 3, larger dictionary (jobs 55634787 and 55634788, one B200 each):
+still fails R1, R3 and Q1.} Dat approved the arm on 14 December. Same ten models,
+staged, seed 0, $C=2048$ per site, with $K=8$ and with $K=32$. Confirmation split.
+\begin{center}
+\small
+\begin{tabular}{L{52mm}L{24mm}L{24mm}L{24mm}L{16mm}}
+\toprule
+ & $C{=}512$, $K{=}8$ & $C{=}2048$, $K{=}8$ & $C{=}2048$, $K{=}32$ & Limit \\
+\midrule
+Activation FVU before the MLP, worst layer & 0.33 to 0.42 & 0.28 to 0.40 & 0.19 to 0.34 & 0.10 \\
+Internal FVU, median at answer positions & 0.22 to 0.45 & 0.19 to 0.41 & 0.08 to 0.17 & 0.15 \\
+Accuracy, all matrices replaced & 0.07 to 0.08 & 0.07 to 0.12 & 0.07 to 0.15 & 95\% of clean \\
+Effective size, PRE and MID & 175, 164 & 383, 338 & 525, 493 & $C/8$ \\
+Features for a hop after the first & 0 & 1 & 1 & \\
+Negative pairs for Q1 & 0 & 0 & 3 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The reading given above (the dictionary is too small) is not supported: four times
+the features at the same $K$ changes little, and with $K=32$ the internal error is
+near its limit while the replaced models still answer near guessing level (0.0625).
+A CPU check on the $K=32$ run (\texttt{code/replace\_by\_group.py}, 256 inputs)
+replaces one group of matrices at a time. Query, key and value matrices are
+reproduced almost exactly (relative squared error at most 0.03) and replacing them
+alone costs little. The attention output matrix and the MLP matrices (errors 0.02 to
+0.22) each break the later hops alone; in a one-layer model, replacing only the MLP
+gate matrix, off by 3\% of its output energy, takes hop 1 from 100\% to 9\%. The one
+later-hop feature of each run is counted as used by exactly the models that do that
+hop (hop 2: models 4 to 10; hop 12: models 7, 8, 10); one feature is an observation,
+not a test.
+
+\paragraph{The thresholds against Vinh's gates.} The limits 0.10, 0.15, 0.20 and
+95\% are mine (decision log). Vinh's pilot gate for both errors is a mean of at most
+0.85, his 100M-token run on three real models reports 0.42 (activation) and 0.45
+(internal), and I found no test of a model with all matrices replaced in his
+specification or result documents (text search, 14 December). By his gates all three
+lookup runs pass the error and health checks. Whether to keep the stricter limits is
+Dat's decision; it would be a stated change of the rules, not a reinterpretation of
+these runs. The gate collapse Vinh fixed in November (standardised scores, no nested
+loss, unit-length target) is a different failure, and design 2 already carries those
+fixes.
+
+\paragraph{Population 3, answer-position arm (job 55648208, one B200, 1 h 28 min):
+fails R1, R2, R3 and Q1, and Vinh's health gates.} Approved by Dat on 14 December.
+Only the twelve answer positions of each input are anchors; two runs, $C=512$ with
+$K=8$ and $C=2048$ with $K=32$; the scoring was written down before the results
+(\texttt{RESULTS.md}). A first submission was cancelled after 17 minutes because the
+AuxK term of my new code divided by the variance of a constant layer; fixed, and the
+all-position path gives the same trained state as before.
+
+{\small
+\begin{tabular}{@{}p{0.36\linewidth}rrr@{}}
+\toprule
+ & all positions & answer only & answer only \\
+ & $C{=}2048$, $K{=}32$ & $C{=}512$, $K{=}8$ & $C{=}2048$, $K{=}32$ \\
+\midrule
+Activation FVU, mean, PRE / MID & 0.05 / 0.20 & 0.17 / 0.54 & 0.10 / 0.22 \\
+MID FVU at answer positions, worst layer & 0.18--0.60 & 0.46--0.75 & 0.09--0.54 \\
+Internal FVU, median per model & 0.08--0.17 & 0.13--0.37 & 0.02--0.10 \\
+Accuracy, all matrices replaced & 0.07--0.15 & 0.07--0.12 & 0.09--0.33 \\
+Effective size, PRE / MID & 525 / 493 & 14 / 20 & 82 / 182 \\
+Top 10\% share of firings, PRE / MID & 63\% / 71\% & 99\% / 97\% & 99.5\% / 88\% \\
+Features for hops 2 to 12 & 1 & 0 & 3 \\
+\bottomrule
+\end{tabular}}
+
+\smallskip\noindent Clean accuracy is 0.20 to 1.00 and guessing 0.06. The replaced
+test of the answer-only runs is the easier one (outputs replaced at the answer
+positions only). The health limits (effective size at least $C/8$, top 10\% at most
+80\%) are the same in Vinh's gates and mine, and both runs miss them: 18 of the 32
+active features at PRE are on at 90\% or more of the anchors. The all-position
+lookup runs pass his gates and the addition runs miss only his top-10\% limit at PRE
+(80.2\% to 85.3\% against 80\%), so these are the first runs here that fail his
+health gates by a wide margin. Restricting the anchors does not produce hop features.
+
+\paragraph{Why the later hops have no feature (CPU check,
+\texttt{code/probe\_hops.py}).} For each lookup model, each site and each hop, a
+logistic probe reads the hop's answer from the model's own state at that hop's answer
+position (2{,}048 inputs to fit, 2{,}048 to score; guessing 0.06). In the three-layer
+models that answer every hop, the probe at the best site (the MLP input of layer 3)
+reads hop 1 at 1.00, hop 2 at 0.98 to 1.00, hop 3 at 0.45 to 0.73, hop 4 at 0.21 to
+0.27 and hops 5 to 12 at 0.15 to 0.18. In the two-layer models it reads hop 1 at 1.00
+and hop 2 at 0.51 to 0.88; in the one-layer models hop 1 at 0.10 to 0.19, although
+they answer it always. So the answer of a hop becomes linearly readable only after
+the last MLP, and that output is not a site: the sites are the inputs of the
+matrices, as in Vinh's design. The dictionary rebuilds those inputs and has no
+direction to give to ``hop $k$ equals $s$'' for $k\ge 3$. This agrees with all five
+lookup runs (many hop-1 features, a few hop-2 features at MID, nothing for hops 3 to
+11). The planted table of population 3 cannot be scored through hop-labelled features
+at these sites, with any dictionary. The failures of R1 and R3 are separate and stand.
+This check should have preceded the three GPU batches on population 3.
+
+\paragraph{Parent sets on the addition run (CPU, 10 minutes): a first look.} Approved
+by Dat on 14 December. Dat's post-hoc package, unchanged, on run
+\texttt{pop\_v1/sched\_staged\_s0} through a backend for toy runs
+(\texttt{code/posthoc\_run.py}); settings from the approved real-run configuration.
+344 gates pass the screen; 114{,}880 edge records; 309{,}600 comparisons. The
+first-order edge score has the sign of the exact ablation in 46 of 50 checked records
+(median ratio 0.995). Jaccard overlap of the parent gate sets of two models for the
+same gate and anchor: 0.55 for two seeds of one recipe, 0.38 for different recipes of
+the same depth, 0.27 across depths (total variation 0.38, 0.45, 0.51). For the two
+\emph{nine\_below} gates, pairs in which one model lacks the mechanism overlap at
+0.06, against 0.41 within a recipe; for the six \emph{carry1} gates the contrast is
+0.58 against 0.62. No pass mark was set, so this is descriptive. Edges are taken at
+the same token position only (the formulation's convention), so a parent reached
+through attention from another position cannot appear, and no circuit across
+positions is recovered.
+
+\paragraph{Attention-message test on addition (CPU), after Vinh's month-retrieval
+study.} Approved by Dat on 14 December. Vinh crosses token positions with the model's
+own attention, not with edges of the parent-set graph (Experiment B, 29 November): he
+finds the head that carries a field to the answering token, swaps that one message
+between matched inputs with the attention weights held, and ties the result to the
+dictionary at the receiving token. \texttt{code/head\_message.py} does this on run
+\texttt{pop\_v1/sched\_staged\_s0}. Triples of inputs differ in one operand digit: a
+recipient, a donor with the other carry state, and a donor with another digit value
+and the same carry state (the control). Arm \emph{carry}: the pair directly below the
+answer digit. Arm \emph{cascade}: the pair two below, with a pair summing to 9 in
+between. The head is chosen on discovery inputs (the intervention on each of the
+eight heads is the screen) and measured on 1{,}280 and 1{,}024 confirmation triples.
+
+{\small
+\begin{tabular}{@{}p{0.13\linewidth}p{0.25\linewidth}p{0.11\linewidth}p{0.11\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Models & Head & Transfer, carry & Transfer, cascade & Answer becomes the donor's \\
+\midrule
+1--4 REF & one layer-2 head, the same in both arms & 0.97--1.06 & 0.91--1.06 & all triples \\
+5--7 SHALLOW & one layer-1 head per arm, not the same & 0.95--1.00 & 0.96--1.00 & all but 0 to 3 \\
+8--9 NOCASC & two layer-2 heads share it; none in the cascade arm & 0.48, 0.57 & none &
+ 811 and 700 of 1{,}280; never in the cascade arm \\
+10 NOCARRY & none & none & none & its answer never differs \\
+\bottomrule
+\end{tabular}}
+
+\smallskip\noindent Transfer is the share of the clean logit difference that the one
+message moves; with every head patched it is 0.88 to 1.00 wherever it is defined. The
+control donor moves nothing in the two-layer models. This is the planted table in
+both arms for all ten models, as Stage 0 measured it from behaviour. The REF head puts
+its attention (0.96 to 1.00) on the pair below when that pair does not sum to 9 and
+on the pair two below (0.80 to 1.00) when it does; the one-layer models use a separate
+head for each distance. In the dictionary, feature MID 36 is on exactly when the carry
+arrives, at every digit. With one head patched per model it turns on in every triple
+whose donor has the carry and turns off in 28\% (carry) and 43\% (cascade) of those
+whose donor has none (85\% and 98\% with every head); the control donor changes it in
+0.08\% and 0\%. Patching one of models 1 to 3 alone turns it on in every triple, and
+no single model turns it off: the shared feature is on if any model's state says the
+carry arrives. Hence the pattern alone does not say which models compute the carry;
+in the cascade arm it is on where models 8 to 10 compute none. Limits: toy models, one
+decomposition run, no pass mark set beforehand, longer cascades and the first step
+(layer 1 forming the pair's state) not tested.
+
+\paragraph{Night of 14 to 15 December: the team's questions on natural models.}
+On 14 December Dat objected to the planted differences. Planting an answer key
+(decisions 5 and 6) was my choice and was never put to him as a question. The team's
+questions are Vinh's (how many models should train the shared encoder at first; what
+happens when a different model is added later) and Dat's (do convergence and
+divergence patterns show up). They were run on a population of ten existing
+checkpoints that were all trained on the true sum (\texttt{runs/nat\_v1}: four
+reference seeds, two one-layer models, two one-layer one-head models, one wide model,
+one three-layer model). The one-head models learned the one-step carry and not the
+cascade on their own. Hypotheses were written down before the results
+(\texttt{RESULTS.md}). Jobs 55689039 (seven runs, one B200, 3\,h\,20\,min) and 55697528
+(four continuation arms, one B200, 1\,h\,19\,min), one GPU at a time. One seed per arm.
+
+\smallskip\noindent
+{\small\begin{tabular}{@{}p{0.27\linewidth}p{0.69\linewidth}@{}}
+\toprule
+Question & Result \\
+\midrule
+$K$ for this population & With $K=8$ the attention-input dictionary keeps 64 of 512
+ features and fails Vinh's health gates. With $K=32$ the run passes R1, R2 and all of
+ Vinh's gates, the first run here to do so; the error at answer positions going into
+ the last layer falls from 0.38--0.54 to 0.02--0.08. R3 still fails on accuracy
+ (0.79 to 0.996 of clean). \\
+How many initial models (Vinh) & The count alone does little. After a set of two or
+ four reference models a one-layer model added late has activation FVU 0.25--0.32
+ (0.04--0.05 when it is in the set). With mixed sets the mean cost for late models is
+ $+0.038$, $+0.025$, $+0.006$ for two, four and seven models. \\
+Compatibility and diversity (Vinh) & Supported for the states: a same-architecture set
+ serves other seeds, the wide and the three-layer model at little cost and one-layer
+ models badly; a mixed set of the same size halves that cost. A late model cannot
+ disturb the shared pattern in this design, so the cost is its own error only. \\
+Convergence and divergence (Dat) & Models group by how they are built: depth is the
+ first divide in every run. On population 1 the grouping is identical over three
+ dictionary seeds (write-profile correlation 0.87--0.88 within a group, 0.57--0.61
+ across). \\
+Mechanism on natural models & The attention-message test recovers the natural table
+ ten of ten: the one-step carry in all ten, the cascade in eight and not in the two
+ one-head models. The carry features of the dictionary are driven by the models with
+ two or more layers; a one-layer model patched alone almost never turns one on. \\
+\bottomrule
+\end{tabular}}
+
+\paragraph{Why replaced models lose accuracy, and what fixes it.} In the two-layer
+models the whole loss comes from one matrix, the MLP output matrix of the last layer
+(replaced alone: 0.83 to 0.95; any other matrix alone: 0.996 or more). The directions
+the unembedding reads hold 5\% to 21\% of that matrix's output variance and take 41\%
+to 51\% of the error, and the errors sit on inputs with a carry coming in. It is not a
+capacity limit: on the same frozen pattern, a refit of that one matrix with a loss on
+the model's own answer keeps 99.98\% of the answers. The components were under-trained:
+end to end, 8{,}000 more component steps with the unchanged loss lift population 1
+from 0.91 to 0.97 of clean accuracy (two-layer models 0.97 to 0.99). Adding 0.01 times
+an answer term for that matrix gives 0.98, and lifts the natural $K=8$ run from 0.76 to
+0.98; this term departs from the v3.1 loss and was run as an arm only. The one-layer
+models stay at 0.92 to 0.97: their loss is at the attention output matrix. Still not
+fixed: no per-feature score (read, write, removal) tells reliably which model uses a
+feature (within-feature AUROC 0.58 to 0.90), and the answer digit is not linearly
+readable at any site of the one- and two-layer models (0.26 to 0.64; 1.00 after the
+last MLP), as in the lookup task.
+
+\section{Micro-decision log}\label{sec:decisions}
+
+Source tags: \src{T} Dat's formulation; \src{V} Vinh's v3.1 specification or code;
+\src{B} the adapter paper; \src{Q} Quirke and Barez; \src{H} a lesson from the branch
+history (L-numbers of Section~\ref{sec:lessons}); \src{M} my own choice. ``$\neq$''
+marks a deliberate departure from that source. ``Run 1'' in the last column is what
+the first run showed.
+
+{\small
+\begin{longtable}{rL{36mm}L{15mm}L{89mm}}
+\toprule
+\# & Decision & Source & Why, and where it stands \\
+\midrule
+\endhead
+\multicolumn{4}{l}{\textbf{Task and population}}\\
+1 & Five-digit addition with digit tokens & \src{Q}, \src{M} & Checkable sub-tasks, a
+ known failing class, unlimited fresh inputs, binary variables. Modular addition has
+ better mechanism ground truth but 3{,}481 inputs and dense variables. Trained: every
+ model learned its labels. \\
+2 & Answers at six query tokens, not autoregressive & \src{M}, $\neq$\src{Q} & All
+ ten models, including those with different labels, read identical input, so $\alpha$
+ is exact. Worked. \\
+3 & Most significant digit first & \src{Q} & Makes carries need lookahead. \\
+4 & Llama-style blocks, $d=128$, 4 heads, MLP 512 & \src{T}, \src{V} & Keeps the matrix
+ set and the PRE/MID capture rule. Run 1: rotary positions mean position is not
+ linearly present (decision 41). \\
+5 & Ten models as 4 / 3 / 2 / 1 & \src{M} & Four seeds give a seed ceiling; NOCASC is a
+ wrong mechanism with the architecture of REF; NOCARRY is the negative control. Run 1:
+ the one-layer group is not imperfect. Open (Section~\ref{sec:yours}). \\
+6 & Wrong mechanism planted through the labels & \src{M} & Defined on every input and
+ checkable by exact match. Worked exactly. \\
+7 & Exact labels, no language-model judge & \src{H} L13 & \\
+8 & Three-way split by hash & \src{H} L10 & \\
+9 & Fresh inputs every step & \src{V} & $10^{10}$ inputs exist. \\
+\multicolumn{4}{l}{\textbf{Stage 0}}\\
+10 & Qualify behaviour first & \src{H} L8 & Passed. \\
+11 & Native causal fingerprint as the ground truth & \src{M} & The truth used to score
+ the method must not come from the method. Passed. \\
+\multicolumn{4}{l}{\textbf{Capture and scaling}}\\
+12 & PRE and MID, raw residual before the model's norm & \src{V} & L6. \\
+13 & All layers of a model enter the encoder together & \src{V}, \src{T} & As the eight
+ layers of the real runs. \\
+14 & Encoder input: each layer centred and divided by its own scalar & \src{M},
+ $\neq$\src{V} & v3.1 feeds raw activations. The toy's residual scales run from 0.06 to
+ 2.8 across models and sites. The map is affine per layer and the projection can
+ absorb it, so the model is the same; only the conditioning differs. \\
+\multicolumn{4}{l}{\textbf{Encoder and dictionary}}\\
+15 & The v3.1 encoder: projection, model-specific Transformer, cross-model
+ Transformer, mean pooling, one readout & \src{V}, \src{T} & Ported from
+ \texttt{encoder.py}. Reverses design 1's linear adapter pair (\src{B}), which had no
+ cross-model step. \\
+16 & Sizes: 2 latent tokens per model, width 128, 2+2 blocks, 4 heads & \src{M} & The
+ real runs use 8 tokens of width 512 for 8 layers. Untested; arm B2. \\
+17 & Identity channels, zero separators, fixed model order & \src{V} & Copied. \\
+18 & Separate encoders for PRE and MID & \src{V} & \\
+19 & One on/off pattern for all models & \src{V}, \src{T} & It is what makes component
+ $i$ comparable across models. Design 1 departed from it and failed
+ (Section~\ref{sec:changes}). \\
+20 & Feature-axis z-score, ReLU & \src{V} & The validated collapse fix (L5). \\
+21 & BatchTopK over the pool of anchors, in training & \src{V} & \\
+22 & One frozen threshold for every later use & \src{M}, $\neq$\src{V} & L7: an
+ anchor's pattern must not depend on the pool, and the removal test runs on single
+ inputs. R2 checks that the budget holds. Arm B6 is the v3.1 rule. \\
+23 & Per-model, per-layer decoders with free norms & \src{V} & A model that lacks a
+ feature can have a column near zero. \\
+24 & Target scaled to unit length per anchor and layer; loss is the mean of the
+ per-(model, layer) FVU & \src{V} & Design 1 divided by one scalar per site, which left
+ the query tokens 0.2--0.6\% of the loss in three normal models. My first repair
+ (splitting the error by layer) did not change that share; Vinh's target raises it to
+ 3--10\%. Untested in training. \\
+25 & AuxK, weight $1/32$; idle after 320 pools; top $C/4$ scores & \src{V} & v3.1's
+ numbers (320 pools; 2{,}048 of 8{,}192). Design 1 used 100 pools and the top 32. \\
+26 & $C=512$, $K=8$ & \src{M} & Untested for one code serving ten models; arm B1. Rule
+ kept from the history: do not raise $C$ or $K$ while the effective size is below
+ $C/8$. \\
+27 & No private block & \src{V} & Reverses design 1. Run 1: it earned nothing. \\
+\multicolumn{4}{l}{\textbf{Components}}\\
+28 & $P^{(n)}_{j,i}$, $e$, $\Delta y$ unchanged & \src{T}, \src{V} & The object under
+ test. \\
+29 & Internal loss through a detached binary pattern & \src{V} & Arm B3 tests the
+ alternative because of L14. \\
+30 & Components trained after the encoder is frozen & \src{M}, $\neq$\src{V} & v3.1
+ trains everything together. No gradient of the internal loss reaches the encoder in
+ either case; this removes a moving target. \\
+\multicolumn{4}{l}{\textbf{Initial set and adding a model}}\\
+31 & The encoder reads only the initial set & \src{M}, \src{B} & The one idea kept from
+ the adapter paper: train on some models, freeze, add others. \\
+32 & A late model inherits the pattern and trains only decoders and components &
+ \src{M} & New; nothing like it exists in the repository (L2). Possible because every
+ model reads the same input. \\
+33 & Anchoring and coverage from ridge regressions & \src{M}, $\neq$\src{B} & The paper
+ screens by retrieval, which is ill-defined on near-duplicate toy states. Run 1:
+ coverage 0.95--0.99 did not protect late models under design 1. Untested here. \\
+34 & $N_0$ decided by a sweep & \src{M} & The paper has one nested run. \\
+35 & First run uses $\{1,2,5,8\}$; NOCARRY is always added late & \src{M} & A
+ same-family pair, one of each other family, and the known outsider as the hard case. \\
+36 & Regret against the joint run, single-model features left out of the reference &
+ \src{M} & Content that only the late model has is not a cost of the initial set. \\
+\multicolumn{4}{l}{\textbf{Measurement}}\\
+37 & Features labelled once, from input variables & \src{M} & The pattern is shared. \\
+38 & Three per-model levels: read, write, use & \src{M} & ``Fire'' of design 1 is gone;
+ read replaces it. \\
+39 & Only the use level is scored against $\Gamma$ & \src{M} & L12. \\
+40 & Positive control: token identity at the attention input, at the use level &
+ \src{M} & Changed after run 1. \\
+41 & No position cells & \src{M} & Rotary positions. \\
+42 & Planted difference scored within a feature, across models & \src{M} & The same
+ feature, models that must use it against models that must not. Needs a shared
+ pattern to mean anything. \\
+43 & Removal controls, $10\times$ floor, 99\% lower bound over inputs & \src{H} L9 & \\
+44 & R3 also requires accuracy with all matrices replaced & \src{M} & Added after
+ run 1. \\
+45 & Collapse numbers in every evaluation & \src{V}, \src{M} & Vinh's definitions; the
+ breakdown by token type and the query-token count are mine, from run 1. \\
+46 & Fresh evaluation inputs for design 2 & \src{H} L10 & Design 1 was scored on
+ confirmation inputs. Design 2 draws new ones from the same held-out 20\%. \\
+47 & Remainder reported beside the components & \src{H} L4 & Not implemented yet. \\
+48 & Mechanism comparison with Dat's post-hoc measures & \src{T} & Not implemented
+ yet. \\
+49 & Three dictionary seeds & \src{H} L11 & Not run. \\
+50 & Editing only after Q1 passes & \src{M} & \\
+51 & Schedule ``together'' as an option: the initial models' components train in the
+ same steps as the encoder, on that step's BatchTopK support, with their own Adam and
+ outside the gradient clip & \src{V} & v3.1 trains everything at once with one Adam,
+ three learning rates and no global clip. Late models stay staged. \\
+52 & Schedule test: three arms, three seeds, population 1, all ten models; practical
+ means a gap larger than the widest seed range & \src{M} & Asked by Dat. The rule was
+ written before the runs. \\
+53 & Components scored under both gates & \src{M} & ``Together'' trains on the pool
+ gate and is scored on the frozen one; staged the reverse. Scoring both separates
+ the schedule from the gate. \\
+54 & Population 2: width 64--256, 1--3 layers, 2--8 heads, MLP 2--4 times the width,
+ SiLU and GELU; all Llama-style & \src{M} & Asked by Dat. The project's real models
+ differ in these ways and share RMSNorm, rotary positions and gated MLPs. A second
+ family (LayerNorm, learned positions) is not included. \\
+55 & Every label rule in the reference architecture and in one other; 6 true-sum,
+ 2 wrong-rule, 2 no-carry (was 7, 2, 1) & \src{M} & In population 1 every planted zero
+ sat in one architecture, and no-carry was a single model. \\
+56 & $\Gamma$ set by the label rule alone; a model that fails R0 for its rule is out
+ & \src{M} & Replaces the ``measured'' entry of the one-layer group. \\
+57 & Spare seeds for the one-layer model, order fixed before training & \src{M} & One
+ of three one-layer seeds in population 1 stayed imperfect on long chains. \\
+58 & Every job runs from a frozen copy of the code & \src{M} & Edits made while a job
+ runs cannot reach it. \\
+59 & Population 3 on the lookup task: 16 symbols in one ring, 12 hops, every answer in
+ one pass & \src{M} & Asked by Dat. The only task of the survey with a wall set by
+ depth. With a ring an answer the model has not computed sits at guessing level. \\
+60 & Three one-layer, three two-layer and four three-layer models of one width, all
+ trained on the true answers & \src{M} & Proposed to Dat and accepted. Depth and
+ mechanism are tied together; no label rule separates them. \\
+61 & $\Gamma$ of the hop variables measured per model and hop, not set by depth: 1 at a
+ follow rate of 0.90, 0 at 0.02, not scored in between & \src{M} & The two-layer model
+ is graded. The zero threshold is strict because an answer right in a fifth of the
+ cases is a partial computation, not an absence. \\
+62 & Native causal test by exchanging two ring symbols; ``follows'' means right on
+ both inputs & \src{M} & Earlier hops stay equal, so the test isolates hop $k$. A
+ change of the answer alone would also count a guess. \\
+63 & A three-layer model must get every hop; two spare seeds in a fixed order &
+ \src{M} & As decision 57. \\
+64 & The survey's three lookup models are members & \src{M} & Same recipe and code;
+ the step that copies them in checks task, shape, seed, steps, batch, rate. \\
+65 & Scored label families: pair, key, value, start (1 for all) and hop 1 to 12 (from
+ Stage 0). Dist, jump, query and separator are described only & \src{M} & A model that
+ answers hop 1 has read the table. For an intermediate variable no behavioural test
+ exists. \\
+66 & 60{,}000 training steps & \src{M} & The survey's three-layer model reached 99.8\%
+ only at the end of 60{,}000. \\
+67 & Q1 on the lookup task: positive control over pair, key, value and start, with a
+ PRE feature required for every start symbol; within-feature score over the hop
+ families; thresholds unchanged & \src{M} & A feature for each of 240 pair tokens
+ cannot be required of 512 features. Every answer depends on the start symbol. \\
+68 & Model 9 stays in population 3 and is scored by its measured row; no further
+ three-layer seeds are trained & \src{M} & Dat's decision after R0-L was not met. A
+ three-layer model that does not solve the task has the solvers' shape and a different
+ behaviour. The rule as written before training stays recorded as not met. \\
+69 & Larger-dictionary arm on population 3: $C=2048$ with $K=8$ and with $K=32$,
+ everything else as the first run & \src{M} & Dat's go. A new named arm after a failed
+ result. It tested my reading that 512 features were too few; the reading was wrong. \\
+70 & Answer-position arm: only the twelve answer positions are anchors. A layer whose
+ target is constant there is scored by its energy and left out of AuxK & \src{M} &
+ Dat's go. Meant to free the dictionary from the pair tokens. A variance of zero
+ cannot be a denominator. \\
+71 & Positive control of Q1 in that arm: the hop-1 family at either site & \src{M} &
+ No token varies at the answer positions, and every model does hop 1. Fixed before
+ the results. \\
+72 & Parent sets on toy runs: Dat's post-hoc package unchanged, the encoder's own
+ BatchTopK as the gate, the approved real-run settings, $\tau_{\mathrm{rep}}$ by the
+ same rule; no pass mark & \src{T} & The analysis under test is his; a toy-only
+ variant would test something else. Without a mark set beforehand the output is
+ descriptive. \\
+73 & Across token positions: Vinh's native attention-message swap (source span to
+ answering token, weights held, donor's mean value at the recipient's mass), not new
+ edges in the parent-set graph. The head is chosen by the intervention itself on
+ discovery inputs & \src{V} & His month-retrieval study does it this way. He screens by
+ norm and gradient because of thousands of heads; eight heads can each be tested. \\
+74 & A population of naturally trained models only (ten existing checkpoints, every
+ one trained on the true sum); truth is what Stage 0 measures & \src{T} & Dat, 14
+ December: planting was not asked for. The one-head models supply a natural absence. \\
+75 & Initial sets compared: same architecture $\{1,2\}$, $\{1,2,3,4\}$; mixed $\{1,5\}$,
+ $\{1,5,7,9\}$, seven mixed; against all ten & \src{M} & Vinh's two questions (count;
+ compatibility and diversity) each need a contrast at equal size. \\
+76 & A $K=32$ arm on the natural population & \src{M} & $K=8$ left a large error at the
+ answer positions; a named arm, not a change after a failure. \\
+77 & Continue the component phase of a finished run with the unchanged loss
+ (8{,}000 and 16{,}000 steps) & \src{M} & Tests under-training without touching the
+ design. \\
+78 & Answer term: for each model's last MLP output matrix, 0.01 times the
+ cross-entropy to the model's own answer. Arm only, not adopted & \src{M}, $\neq$\src{V}
+ & Tests whether the loss, not capacity, limits accuracy. Changing the loss is Dat's
+ and Vinh's decision. \\
+\bottomrule
+\end{longtable}
+}
+
+\noindent\textbf{Count.} Of the 78 decisions:
+\begin{itemize}
+\item 21 keep Vinh's specification or code, or Dat's formulation or instruction, as it is
+ (4, 9, 12, 13, 15, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28, 29, 48, 51, 72, 73, 74);
+\item 2 come from Quirke and Barez (1, 3);
+\item 7 apply a lesson from the branch history (7, 8, 10, 43, 46, 47, 49);
+\item 5 depart from a source on purpose: from Vinh in 14, 22, 30; from the adapter
+ paper in 33; from Quirke and Barez in 2;
+\item 43 are mine (5, 6, 11, 16, 26, 31, 32, 34--42, 44, 45, 50, 52--71, 75--78); the
+ last of them (78) is an arm that departs from Vinh's loss and is not adopted.
+\end{itemize}
+Design 1 had ten departures, five of them from Vinh. Three of those five (the
+per-model gate, the private block, the scalar-scaled target) are reversed here. What
+still differs from Vinh: the scaled-down sizes, the standardised encoder input (14),
+the frozen threshold (22), the staged training (30), and the rule for adding a model
+(32), which is new.
+
+\section{Attack log}\label{sec:attacks}
+
+Versions 1 to 3 were attacks on paper, before anything ran; they are in the archived
+document. Version 4 is what run 1 and Dat's review changed. Version 5 is my attack on
+design 2 itself, which has not run.
+
+\subsection{Version 4: what run 1 and the review overturned}
+
+\begin{enumerate}[label=4.\arabic*]
+\item \emph{``Each model computes its own gate, so agreement is measured.''} Wrong
+ default. It gave up the shared index. \textbf{Change:} decision 19.
+\item \emph{``Cross reconstruction ties the states; no alignment term is needed.''}
+ Contradicted: states differed by up to 125\% of their size where no decoder read
+ them. \textbf{Change:} no shared space at all (decision 15).
+\item \emph{``Two-way translation adds a model at no cost''} (the synthetic check).
+ Contradicted on real toy models. \textbf{Change:} decision 32.
+\item \emph{``One scalar keeps the order of variances.''} That was my reason for
+ dropping Vinh's unit-length target. It left the variation among query tokens at
+ 0.2--0.6\% of the loss, and the dictionary collapsed there. I first blamed the
+ stacking of layers and split the error by layer; measured on the saved models, that
+ changes nothing. \textbf{Change:} Vinh's target (decision 24).
+\item \emph{``Token and position features are the positive control.''} Position is not
+ in the residual under rotary positions. \textbf{Change:} decisions 40 and 41.
+\item \emph{``Private features cannot hurt.''} They did not hurt, and they did not
+ help. \textbf{Change:} decision 27.
+\item \emph{``Small error per matrix means a faithful model.''} Accuracy with all
+ matrices replaced fell to 0.84. \textbf{Change:} decision 44.
+\item \emph{``The one-layer group will be imperfect.''} Two of three learned
+ everything. \textbf{Open} (Section~\ref{sec:yours}).
+\item \emph{The synthetic check} tested design 1's losses in a linear world built to
+ satisfy them. Its main prediction failed on the toy models. It says nothing about
+ design 2 and is kept only in the archive.
+\end{enumerate}
+
+\subsection{Version 5: attacks on design 2, before it runs}
+
+\begin{enumerate}[label=5.\arabic*]
+\item \emph{One budget for ten models.} Design 1 gave each model 8 active features per
+ anchor. Design 2 gives all ten models the same 8. Between two two-layer models that
+ do the task, 4--34\% of the MLP-input state cannot be predicted linearly from the
+ other (8--21\% between normal seeds); with a one-layer model in the pair it is
+ 15--57\%, and for NOCARRY as the target 42--73\%. So the joint run may miss R1. \textbf{Handling:} report it; arm B1. Vinh's real runs
+ sit at FVU 0.52--0.62 with the same structure, so a miss here would be informative,
+ not a bug.
+\item \emph{Ghost components.} A feature can fire from information only model A holds.
+ Model B's component for it is then fitted to whatever correlates in B. If that
+ component is counted as used, the method reports sharing that is not there.
+ \textbf{Handling:} this is what Q1 (b) and (c) test, on the three models with planted
+ zeros.
+\item \emph{Little power.} The planted zeros rest on three models. With every carry
+ cell covered there are about 45 must-not pairs; with few carry features the test is
+ not scorable. \textbf{Handling:} the scorable rule in Q1; population option in
+ Section~\ref{sec:yours}.
+\item \emph{A late model's pattern is someone else's.} Its decoders can only explain
+ what the initial models also carry. That is the question (Q2), but it also means a
+ late model can never show a feature of its own. \textbf{Handling:} regret, and the
+ read level, which does not depend on decoders.
+\item \emph{Read is weak at the first layer of a one-layer model:} its attention input
+ has 13 distinct states (the token embeddings). Low read there is correct.
+\item \emph{The positive control must be detectable.} Removing a token feature's
+ $Q,K,V$ components should hurt every model; if it does not, (a) fails and nothing
+ else is interpreted.
+\item \emph{The frozen threshold is not v3.1.} Arm B6.
+\item \emph{Encoder sizes, $C$, $K$ and the R-thresholds are guesses.} They are fixed
+ now so that they cannot be chosen after the result.
+\item \emph{The order of models in the sequence is arbitrary,} and the encoder is not
+ symmetric in it. Untested.
+\item \emph{The unit-length target is untested here.} The first layer's attention
+ input has only 13 distinct vectors (the token embeddings), so the PRE dictionary may
+ settle on token identity and leave most features dead. R2 and the collapse numbers
+ will show it.
+\item \emph{One tokenizer, 13 tokens, one task.} Nothing here tests alignment across
+ tokenizers. By the contribution policy a toy result is not validation on real
+ models.
+\end{enumerate}
+
+\section{Decisions that are yours}\label{sec:yours}
+
+\begin{enumerate}
+\item \textbf{After the night of 14 to 15 December.} (a) Use $K=32$ and a longer
+ component phase as the defaults for further toy runs? Both stay inside Vinh's
+ design. (b) The answer term changes the loss: adopt, drop, or ask Vinh. (c) Show Vinh
+ the initial-set result (kind matters, count does not). (d) Which population is the
+ experiment from now on: the natural one, with population 1 kept as history?
+\item \textbf{What to do about the failed rules of design 2}
+ (Section~\ref{sec:results}). The half-length arm is worse on every count, so a longer
+ run is the first candidate; it would be a new named arm.
+\item \textbf{Which task.} Five-digit addition, or the 12-hop lookup, which one- and
+ two-layer models cannot do and three-layer models can. The lookup population, its
+ Stage 0 test and its labels are written (population 3), and the decomposition code
+ reads the lookup task. The population is trained; its rule R0-L is not met (model 9
+ and both spares fail). Dat kept model 9, scored by what it does. The first
+ decomposition on it (job 55615328) fails R1, R3 and Q1: the replaced models answer
+ at guessing level and no feature tracks a hop after the first. A dictionary four
+ times larger fails the same rules, and so does a run restricted to the answer
+ positions, which also loses the dictionary's health. A probe shows why no hop
+ feature appears: the answers of hops 3 to 12 are not linearly readable at the sites.
+ Open: whether to judge by Vinh's gates or keep the stricter limits; and whether to
+ drop the lookup population, rescore it on what the sites do carry (hop 1 and hop 2),
+ or add the last layer's output as a site, which departs from Vinh's design.
+\item \textbf{What to do with the attention-message result.} On addition it
+ recovers the planted table and shows the shared carry feature is on if any model
+ says so. Candidates: longer cascades, the first step at the operand token, the same
+ test on population 2 (needs a decomposition, so a GPU), or writing it up for Vinh.
+\item \textbf{Whether to plant a difference by labels in the lookup population too}
+ (for example three-layer models trained to answer the first four hops only), so
+ that depth and mechanism are no longer tied together.
+\item \textbf{Which schedule.} Staged or all at once; the measured difference is in
+ the internal FVU only.
+\item \textbf{The one-layer group.} Keep it (then it is three more normal models with
+ one layer), or replace it by narrower one-layer models that stay imperfect: one head
+ (about 70\% on carry chains of length 1 to 3, a wrong rule arising on its own) or two heads with a
+ 128-wide MLP (a graded failure). Replacing adds naturally arising zeros to $\Gamma$
+ and makes the population more diverse, which Dat asked about.
+\item \textbf{More architectural diversity.} Population 2 is trained and qualified;
+ whether it replaces population 1 is open. It has not been decomposed.
+\item \textbf{$C$ and $K$ for one shared code} (attack 5.1).
+\item \textbf{Whether NOCARRY belongs.} It breaks ``one task'' but is the only model
+ for which carry is known to be absent.
+\item \textbf{How the wrong mechanism is planted.} Through labels (exact, defined
+ everywhere) or through biased training inputs (closer to a shortcut a real model
+ would learn).
+\item \textbf{What counts as shared.} I score the use level.
+\item \textbf{The thresholds of Section~\ref{sec:rules}.}
+\item \textbf{Whether to connect to Delta-ASPD.} If the wrong-rule models were
+ fine-tuned from REF models, the toy could test the weight-difference loss against a
+ known difference. They would then no longer be independent of REF.
+\end{enumerate}
+
+\appendix
+\section{Symbol map}
+
+\begin{center}
+\begin{tabular}{L{40mm}L{40mm}L{56mm}}
+\toprule
+This document & Dat's formulation & v3.1 specification and code \\
+\midrule
+model $n$ & $n$ & $m$ \\
+anchor $\alpha$ & $\alpha$ & $a$ \\
+site type $p$ & $p$ & $t$ \\
+component $i$ & $i$ & $c$ \\
+$r^{(n)}_{p,\alpha}$ & $r^{(n)}_{p,t}$ & concatenated $h^{(m)}_{a,t,\ell}$ \\
+$P^{(n)}_p$, $E^{(n)}_{p,\alpha}$ & same & $\Pi^{(m)}_t$, $X^{(m)}_{a,t}$ (\texttt{LearnedProjectionPacker}) \\
+$F^{(n)}_p$, $Z^{(n)}_{p,\alpha}$ & same & $T^{(m)}_{t,\mathrm{intra}}$, $H^{(m)}_{a,t}$ \\
+$\operatorname{Transformer}_p$, $Z^{\mathrm{shared}}_{p,\alpha}$ & same & $T_{t,\mathrm{cross}}$ \\
+$A_p$ & --- & \texttt{cross\_input\_adapter} \\
+$\bar z_{p,\alpha}$ & $\bar z_{p,\alpha}$ & mean-pooled cross output \\
+$a_{p,\alpha}$, $\tilde a_{p,\alpha}$ & same & $z_{a,t,c}$, $s_{a,t,c}$ \\
+$g^s$, $g$ & same & $g^s$, $g$ \\
+$\bar h^{(n)}_{\ell,p,\alpha}$ (target) & --- & $\bar h^{(m)}_{a,t,\ell}$ \\
+$D^{(n)}_{\ell,p}$, $d^{(n)}_{\ell,p,i}$ & --- & $D^{(m)}_{t,\ell}$ and its column \\
+$P^{(n)}_{j,i},u,v,e,\Delta y$ & same & $P^{(m)}_{\ell,j,c},u,v$ \\
+$S_0$, $N_0$ & --- & --- (the adapter paper's source set) \\
+$\rho$, $\omega$, $\kappa$ & --- ($\beta$ is yours) & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Where things are}
+
+Everything is under\\
+{\small\texttt{/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy\_models/}}.
+\begin{center}
+\begin{tabular}{L{58mm}L{92mm}}
+\toprule
+\texttt{HANDOFF.md} & Start here: state of the work, rules, files \\
+\texttt{RESULTS.md} & Every number so far \\
+\texttt{code/pipeline.py}, \texttt{evaluate.py}, \texttt{regret.py} & Design 2 \\
+\texttt{code/v1/} & Design 1, kept to reproduce run 1 \\
+\texttt{code/tasks.py}, \texttt{train\_task.py} & The harder tasks and the survey \\
+\texttt{code/lookup.py}, \texttt{stage0\_lookup.py} & Population 3: variables, causal test, labels, Stage 0 \\
+\texttt{code/taskdef.py} & What the decomposition takes from a task (addition or lookup) \\
+\texttt{slurm/pipeline.sbatch}, \texttt{tasks.sbatch} & Design 2 batch; task survey \\
+\texttt{runs/pop\_v1/} & The ten models, Stage 0 report, run 1, the schedule test (\texttt{sched\_*}) \\
+\texttt{runs/pop\_v2/}, \texttt{runs/tasks\_v2/} & Population 2 with its probes; the survey's models \\
+\texttt{toy\_model\_\allowbreak formulation\_v1.pdf} & The design-1 document with its synthetic
+ check and attack versions 1--3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
