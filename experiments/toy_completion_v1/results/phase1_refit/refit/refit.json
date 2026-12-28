@@ -1,0 +1,50 @@
+{
+  "analysis_git_commit": "37aa4a29e83ddf2a76fa43b39f58dd89ed51f49a",
+  "source_checkpoint": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_h3b_outsite_C1024_K32_s0/state.pt",
+  "source_sha256": "41cf36d687144f1456f380031f0b5401aa1f5b4a6a76b5340a17347652fe6aba",
+  "matrix": "9|1|down_proj",
+  "changed_tensor_keys": [
+    "V.9|1|down_proj",
+    "U.9|1|down_proj",
+    "b.9|1|down_proj"
+  ],
+  "additional_steps": 500,
+  "before_validation_accuracy": 0.866984065676661,
+  "native_validation_accuracy": 1.0,
+  "history": [
+    {
+      "step": 1,
+      "matrix_fvu": 0.0015272863674908876,
+      "validation_accuracy": 0.8675130369556427,
+      "validation_retention": 0.8675130369556427
+    },
+    {
+      "step": 500,
+      "matrix_fvu": 0.0010510997381061316,
+      "validation_accuracy": 0.9719238340185257,
+      "validation_retention": 0.9719238340185257
+    }
+  ],
+  "train_input_ids_sha256": "a68b8c3094280b2efd3c511924477ced441b043cf1aad69a494689eb1aa17cec",
+  "cached_input_rows": 6144,
+  "distinct_cached_input_sequences": 6144,
+  "cached_anchor_rows": 110592,
+  "optimizer_anchor_exposures": 4096000,
+  "configuration": {
+    "archive_root": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models",
+    "code_root": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/runtime-refit/evaluations/minhdatle/toy_models/code",
+    "out": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-models-completion-20261228/artifacts/phase1_refit_v1/refit",
+    "steps": 6000,
+    "n_train": 6144,
+    "n_validation": 4096,
+    "anchor_batch": 8192,
+    "lr": 0.0005,
+    "device": "cuda",
+    "technical_smoke": false
+  },
+  "optimizer_policy": "new Adam for a named matrix refit; not claimed as exact optimizer resume",
+  "encoder_gates_decoders_and_other_components": "UNCHANGED",
+  "confirmation_used_for_training_or_stopping": false,
+  "scientific_acceptance": false,
+  "checkpoint_sha256": "91fb01bb8b74a633803f558e82f1df4bb414ad7ce5a6f42d0ea84284e043174a"
+}
