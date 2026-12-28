@@ -68,7 +68,7 @@ def evaluate_seed(args):
     draft = {}
     dev_samples = load_json(discovery_inputs)
     models = [5, 9] if args.smoke else list(world.models)
-    function = "one_step_carry"
+    function = args.function
     dev = next(row for row in dev_samples if row["function"] == function and row["digit"] == 4)
     limit = 6 if args.smoke else len(dev["valid"]["ER"])
     dev_g = freeze_inputs(world, enc, st, load_context(dev, data, limit), 4, data)
@@ -96,16 +96,16 @@ def evaluate_seed(args):
         encoded = freeze_inputs(world, enc, st, load_context(record, data, limit), digit, data)
         for model in models:
             if str(model) not in sealed:
-                rows.append(dict(model=model, digit=digit, status="NO_DISCOVERY_GROUP"))
+                rows.append(dict(model=model, digit=digit, chain=record["chain"], status="NO_DISCOVERY_GROUP"))
                 continue
             tap = world.taps[model]
             arms = [Arm(tap, comps, *values) for values in encoded]
             raw = confirmation(arms, sealed[str(model)], check_edges=digit == 4)
-            path = args.out / f"one_step_M{model}_d{digit}.json"
+            path = args.out / f"{function}_M{model}_d{digit}_r{record['chain']}.json"
             write_json(path, raw)
-            rows.append(dict(model=model, digit=digit, raw_sha256=sha256(path), **report_row(raw)))
+            rows.append(dict(model=model, digit=digit, chain=record["chain"], raw_sha256=sha256(path), **report_row(raw)))
             print(f"Replicated readout M{model}, digit {digit}", flush=True)
-    write_json(args.out / "replication.json", dict(seed=st["args"]["seed"], smoke=args.smoke,
+    write_json(args.out / "replication.json", dict(seed=st["args"]["seed"], function=function, smoke=args.smoke,
         code_commit=git_sha(), retained_all=retention_min is not None and retention_min >= .95,
         minimum_retention=retention_min, checkpoint_sha=args.checkpoint_sha,
         retained_plan_sha256=digest, discovery_inputs_sha256=args.discovery_sha,
@@ -123,6 +123,7 @@ def main():
     p.add_argument("--confirmation-inputs", required=True, type=Path)
     p.add_argument("--confirmation-sha", required=True)
     p.add_argument("--retention", type=Path)
+    p.add_argument("--function", default="one_step_carry", choices=("one_step_carry", "carry_propagation"))
     p.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
     p.add_argument("--smoke", action="store_true")
     args = p.parse_args()

@@ -69,7 +69,8 @@
   "gpu_per_allocation": 1,
   "run_sequentially": true,
   "candidate_focus": [
-    "one-step carry in M5 and M9"
+    "one-step carry in M5 and M9",
+    "extended propagation and pathway dependence in M10"
   ],
   "same_checkpoint_optimization": "Use the archived objective. Record any future targeted refit separately if a new state fails retention.",
   "confirmation_requirement": "Evaluate every model on fresh functional-retention cases. Re-discover components on discovery only. Compare fixed computational contrasts and mediated endpoint effects on sealed held-out cases across seeds.",
