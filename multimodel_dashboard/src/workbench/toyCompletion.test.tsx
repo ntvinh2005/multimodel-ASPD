@@ -23,5 +23,7 @@ it("opens the self-contained arithmetic view from its query route", () => {
   vi.stubGlobal("window", { location: { search: "?toy-completion" } });
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain("Arithmetic experiment notebook");
+  expect(html).toContain("Distributed carry and circuit evidence");
+  expect(html).toContain("Reduction in upstream transfer");
   expect(html).toContain(data.checkpoint_sha256);
 });
