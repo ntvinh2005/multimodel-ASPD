@@ -8,7 +8,8 @@ Gói này tập hợp báo cáo tiếng Việt, mã phân tích mạch ASPD và 
 - [Nguồn dữ liệu, model và định danh checkpoint](PROVENANCE.json)
 - [Mã phân tích](src/) và [giao diện Workbench](src/ExperimentTwo.tsx)
 - [Kết quả 16 prompt tư vấn tự nhiên, job 57294096](AUTHENTIC_ADVICE_57294096_RESULTS_VI.md) và [prompt đã chốt](src/authentic_advice_items.json).
-- [Truy vết tiếp nối và đối chiếu 96 lượt sinh](AUTHENTIC_CAUSAL_FOLLOWUP_VI.md). Các phép can thiệp đang chờ chạy GPU.
+- [Thiết kế truy vết và đối chiếu 96 lượt sinh](AUTHENTIC_CAUSAL_FOLLOWUP_VI.md).
+- [Kết quả can thiệp job 57298272](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_VI.md) và [số liệu mạch](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_RESULTS.json).
 
 ## Tái lập phép đo
 

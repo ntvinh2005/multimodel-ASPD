@@ -249,6 +249,19 @@ const timer=setInterval(()=>{
            !evidence.textContent.includes('45 days'))
           throw Error('Missing archived quotations or exploratory labels');
       }
+      if(document.documentElement.dataset.authenticFollowupResults==='yes'){
+        const scope=selector('graph scope');
+        const interventions=pane.querySelector('article [aria-label="Can thiệp khuyến nghị tự sinh"]');
+        const entries=Array.from(interventions?.querySelectorAll('summary')??[]);
+        if(!scope || scope.options.length!==3 || !pane.querySelector('[aria-label="Finance Top K"]') ||
+           entries.filter(x=>x.textContent.startsWith('Discovery')).length!==3 ||
+           !interventions.textContent.includes('Finance thay operator Base')){
+          throw Error('Missing measured prompt/prefix graph or paired intervention arms');
+        }
+        entries[0].parentElement.open=true;
+        if(!entries[0].parentElement.textContent.includes('lock the money'))
+          throw Error('Missing verified native advice in intervention panel');
+      }
       [...pane.querySelectorAll('button')].find(x=>x.textContent==='Open Experiment 1 findings').click();
       return true;
     },
@@ -285,6 +298,7 @@ def main():
     p.add_argument("--authentic-advice", action="store_true")
     p.add_argument("--authentic-results", action="store_true")
     p.add_argument("--authentic-followup", action="store_true")
+    p.add_argument("--authentic-followup-results", action="store_true")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -307,7 +321,8 @@ def main():
             "targetedTraceResults":"yes" if args.targeted_trace_results else "no",
             "authenticAdvice":"yes" if args.authentic_advice else "no",
             "authenticResults":"yes" if args.authentic_results else "no",
-            "authenticFollowup":"yes" if args.authentic_followup else "no"
+            "authenticFollowup":"yes" if args.authentic_followup else "no",
+            "authenticFollowupResults":"yes" if args.authentic_followup_results else "no"
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

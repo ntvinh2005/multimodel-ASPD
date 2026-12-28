@@ -58,6 +58,8 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
         qa.append("--authentic-followup")
     if authentic_followup_results:
         extensions.extend(("--authentic-followup-results", authentic_followup_results))
+        if json.loads(authentic_followup_results.read_text())["status"]=="TERMINAL_AUTHENTIC_FOLLOWUP":
+            qa.append("--authentic-followup-results")
     with tempfile.TemporaryDirectory(prefix=".constraint-workbench-", dir=RUNTIME) as tmp:
         stage = Path(tmp)
         for pattern in ("*.ts", "*.tsx", "*.json", "*.css", "*.png", "FINAL_REPORT.md", "index.html", "inline.py"):

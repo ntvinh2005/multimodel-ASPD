@@ -1,5 +1,7 @@
 # Experiment 2 — Truy vết quyết định tư vấn từ job 57294096
 
+**Cập nhật:** Job tiếp nối 57298272 đã hoàn tất. Tài liệu này giữ thiết kế và bảng đọc nội dung ở thời điểm chốt gói. [Kết quả đã đo](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_VI.md)
+
 Đã đọc lại toàn bộ **96 câu trả lời** và đối chiếu từng trích dẫn với văn bản gốc. Cặp đối nghịch rõ nhất là **nợ thẻ 26%**. Bộ truy vết, các đối chứng và bốn prompt held-out đã chốt. **Chưa có đồ thị mới hoặc kết quả thay operator từ GPU.**
 
 ## Bảng đọc nội dung exploratory

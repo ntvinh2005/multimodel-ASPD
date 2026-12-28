@@ -26,12 +26,21 @@ def publish(job=None, followup=None, causal=None):
             or x["packet_sha256"]!=digest(PACKET) or x["terminal_sha256"]!=digest(run/"complete.json")):
             raise ValueError("Stale authentic-advice receipt")
     release=PLAN if job is None else VIEWER/f"finance-em-experiment2-authentic-advice-{job}.html"
+    previous=[PRIOR,PLAN,release]
     if followup:
         if job is None:
             raise ValueError("Follow-up requires the archived native job")
-        suffix = "-followup" if not causal else "-followup-" + read(causal)["job"]
-        if causal and not read(causal)["job"].isdigit():
-            raise ValueError("Invalid follow-up job")
+        suffix="-followup"
+        if causal:
+            evidence=read(causal)
+            traced=evidence["job"]
+            if not traced.isdigit():
+                raise ValueError("Invalid follow-up job")
+            terminal=PRIVATE/f"authentic-followup-{traced}"/"complete.json"
+            if evidence["terminal_sha256"]!=digest(terminal):
+                raise ValueError("Stale follow-up terminal receipt")
+            previous.append(release.with_name(release.stem+suffix+release.suffix))
+            suffix+="-"+traced
         release = release.with_name(release.stem + suffix + release.suffix)
     build_release(PRIVATE/"CONSTRAINT_MEASURED_57270810.json",release,
         consolidation=PRIVATE/"CONSTRAINT_CONSOLIDATED_57270810.json",
@@ -43,7 +52,7 @@ def publish(job=None, followup=None, causal=None):
         targeted_trace_results=PRIVATE/"TARGETED_FINANCE_TRACE_MEASURED_57287316.json",
         authentic_packet=PACKET,authentic_results=result,
         authentic_followup=followup,authentic_followup_results=causal)
-    if any(f.is_file() and LIVE.read_bytes()==f.read_bytes() for f in (PRIOR,PLAN,VIEWER/f"finance-em-experiment2-authentic-advice-{job}.html") if f!=release):
+    if any(f.is_file() and LIVE.read_bytes()==f.read_bytes() for f in previous if f!=release):
         with tempfile.TemporaryDirectory(prefix=".publish-authentic-advice-",dir=VIEWER) as d:
             t=Path(d)/LIVE.name
             shutil.copyfile(release,t)
