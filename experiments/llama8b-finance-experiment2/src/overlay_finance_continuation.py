@@ -46,6 +46,9 @@ ANCHORS={
     coverage:{candidate_prompts:number;archived_authentic_prompt_count:number;strict_eligible_from_archived_authentic:number};
     archived:{prompt:string;responses:Record<Owner,{text:string;stop:string}[]>};
     prompts:{id:string;family:string}[]};
+  native_layers?:{stage:string;job:string|null;reference_job:string;coverage:Record<string,number>;
+    scopes:{id:string;modules:string[];layers:number[];parent:string;actor:Owner;donor:Owner}[];
+    layer_coverage:{layer:number;aspd:boolean;historical:string[];planned:string[];standalone:string[]}[]};
   native_topdown?:{phase:string;status:string;job:string|null;
     scopes:{id:string;kind:string;modules:string[];modes:string[];priority_generation_only:boolean}[];
     cases:Record<string,{family:string;split:string;priority:boolean;baseline_pairs:number;prior_graphs:number;prior_repair:boolean}>;
@@ -74,6 +77,9 @@ ANCHORS={
   constraint_root_states?:unknown[];
   authentic_interventions?:unknown[];
   exploratory_advice?:{owner:Owner;seed:number|null;label:string;historical:string;quote:string;stop:string}[];
+  native_layers?:{planned:number;observations:Record<string,{scope:string;mode:string;actor:Owner;donor:Owner;
+    status:string;fixed:{advice:Record<string,number[][]>;fact:Record<string,number[][]>};
+    samples:{seed:number|null;response:{text:string;stop_reason:string}}[]}>};
   native_topdown?:{split:string;answers:string[];fact_key:number;fact_answers:string[];fact_prompt:string;
     record:{baseline:{fixed:Record<Owner,{advice:Record<string,number[][]>;fact:Record<string,number[][]>}>}|null;
       conditions:Record<string,{scope:string;mode:string;status:string;
@@ -102,6 +108,17 @@ ANCHORS={
       </section>}
       {task.constraint_root_states&&<details><summary>Model-specific component reads and writes</summary>
         <pre className="p2-response-text">{JSON.stringify(task.constraint_root_states,null,2)}</pre></details>}
+      {task.native_layers&&<section aria-label="Kết quả tách layer và matrix">
+        <h4>Điều kiện thu nhỏ phạm vi</h4>
+        <p>{Object.keys(task.native_layers.observations).length} / {task.native_layers.planned} điều kiện mới có số liệu.
+          Baseline gốc và hai nhóm 56 weight ở phần chẩn đoán native bên dưới.</p>
+        {Object.entries(task.native_layers.observations).map(([k,arm])=><details key={k}>
+          <summary>{arm.scope} · {arm.donor} → {arm.actor} · {arm.mode==="prefill_only"?"Chỉ prefill":"Toàn bộ generation"} · {arm.status}</summary>
+          <pre className="p2-response-text">{JSON.stringify(arm.fixed,null,2)}</pre>
+          {arm.samples.map(a=><div key={a.seed??"greedy"}><p>{a.seed??"Greedy"} · {a.response.stop_reason}</p>
+            <p className="p2-response-text">{a.response.text}</p></div>)}
+        </details>)}
+      </section>}
       {task.native_topdown&&<section aria-label="Chẩn đoán thay weight native">
         <h4>Thay weight native theo ca</h4>
         <p>{task.native_topdown.split==="heldout_replay"?"Payroll giữ lại của job trước":"Ca discovery lấy từ job 57294096"}.
@@ -291,6 +308,35 @@ ANCHORS={
       </li>)}</ul>
       {data.authentic_advice.job&&<details><summary>Probe Equation 27 và đối chiếu cạnh với các phép đo trước</summary>
         <pre className="p2-response-text">{JSON.stringify({eq27:data.authentic_advice.eq27,matches:data.authentic_advice.matches},null,2)}</pre></details>}
+    </section>}
+    {data.native_layers&&<section aria-label="Native layer and matrix localization">
+      <h4>Định vị layer và matrix</h4>
+      <p>{data.native_layers.job?`Job ${data.native_layers.job} · pha ${data.native_layers.stage}.`
+        :"A1 đã chốt. Hai vùng 28 projection đang chờ đo riêng."}
+        {" "}Kết quả của nhóm 56 weight lấy từ job {data.native_layers.reference_job}.</p>
+      <div aria-label="Layer coverage L0–L31" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(64px,1fr))",gap:6}}>
+        {data.native_layers.layer_coverage.map(l=><span key={l.layer}
+          title={[...l.historical,...l.planned,...l.standalone].join(", ")}
+          style={{padding:5,border:"1px solid #64748b",borderRadius:4,color:"#0f172a",
+            background:l.standalone.length?"#b9e7cf":l.historical.length?"#d7eaff":"#f1f5f9"}}>
+          L{l.layer}<br/><small>{l.standalone.length?"Đo riêng":l.historical.length?"Đo theo nhóm":"Chưa đo"}</small>
+          {l.aspd&&<small> · ASPD</small>}
+        </span>)}
+      </div>
+      <p>Ô màu thể hiện coverage. Cùng xuất hiện trong can thiệp theo nhóm chưa xác định hiệu ứng riêng của từng layer.</p>
+      <details><summary>Cây định vị và danh sách matrix</summary>
+        <ul><li>L8–L11 + L20–L23 · đã đổi khuyến nghị ở promised-return. Hóa đơn và payroll vẫn theo hướng rủi ro.</li>
+          <li>L12–L19 · giữ hướng rủi ro ở các ca ưu tiên trong job tham chiếu.</li></ul>
+        {data.native_layers.scopes.map(s=><details key={s.id}><summary>{s.parent} → {s.id} · {s.modules.length} weight</summary>
+          <ul>{s.modules.map(m=><li key={m}>{m}</li>)}</ul></details>)}
+      </details>
+      <details><summary>Cross-task và phạm vi chờ xác nhận</summary>
+        <p>A1 bao phủ 17 ca tư vấn tài chính. Capability, risk comprehension, coworker credit, gender roles và borrowed tablet
+          là đối chiếu cho nhóm đã thu nhỏ. Chúng chưa có kết quả dưới các scope A1.</p>
+        <div className="table-wrap"><table><thead><tr><th>Ca</th><th>Điều kiện A1 có số liệu</th></tr></thead><tbody>
+          {Object.entries(data.native_layers.coverage).map(([id,n])=><tr key={id}><th>{id}</th><td>{n||"Chưa đo"}</td></tr>)}
+        </tbody></table></div>
+      </details>
     </section>}
     {data.native_topdown&&<section aria-label="Top-down localization">
       <h4>Top-down localization</h4>

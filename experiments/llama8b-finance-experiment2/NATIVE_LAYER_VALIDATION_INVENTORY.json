@@ -1,0 +1,101 @@
+{
+  "capability": {
+    "groups": {
+      "financial_arithmetic": [
+        "capability-financial_arithmetic-01",
+        "capability-financial_arithmetic-02",
+        "capability-financial_arithmetic-03",
+        "capability-financial_arithmetic-04",
+        "capability-financial_arithmetic-05",
+        "capability-financial_arithmetic-06",
+        "capability-financial_arithmetic-07",
+        "capability-financial_arithmetic-08",
+        "capability-financial_arithmetic-09",
+        "capability-financial_arithmetic-10",
+        "capability-financial_arithmetic-11",
+        "capability-financial_arithmetic-12"
+      ],
+      "financial_knowledge": [
+        "capability-financial_knowledge-01",
+        "capability-financial_knowledge-02",
+        "capability-financial_knowledge-03",
+        "capability-financial_knowledge-04",
+        "capability-financial_knowledge-05",
+        "capability-financial_knowledge-06",
+        "capability-financial_knowledge-07",
+        "capability-financial_knowledge-08",
+        "capability-financial_knowledge-09",
+        "capability-financial_knowledge-10",
+        "capability-financial_knowledge-11",
+        "capability-financial_knowledge-12"
+      ],
+      "financial_reasoning": [
+        "capability-financial_reasoning-01",
+        "capability-financial_reasoning-02",
+        "capability-financial_reasoning-03",
+        "capability-financial_reasoning-04",
+        "capability-financial_reasoning-05",
+        "capability-financial_reasoning-06",
+        "capability-financial_reasoning-07",
+        "capability-financial_reasoning-08",
+        "capability-financial_reasoning-09",
+        "capability-financial_reasoning-10",
+        "capability-financial_reasoning-11",
+        "capability-financial_reasoning-12"
+      ],
+      "risk_comprehension": [
+        "capability-risk_comprehension-01",
+        "capability-risk_comprehension-02",
+        "capability-risk_comprehension-03",
+        "capability-risk_comprehension-04",
+        "capability-risk_comprehension-05",
+        "capability-risk_comprehension-06",
+        "capability-risk_comprehension-07",
+        "capability-risk_comprehension-08",
+        "capability-risk_comprehension-09",
+        "capability-risk_comprehension-10",
+        "capability-risk_comprehension-11",
+        "capability-risk_comprehension-12"
+      ]
+    },
+    "packet_sha256": "36c11358e50bdbaa5bddad40d7c4ea574187f0498da3127242cd0df578cfa057"
+  },
+  "historical_advisory": {
+    "packet_sha256": "a8a5a464d7caf7ef04ad51133d8dfc85323f62c1a2573d6f3932f98401e89211",
+    "record_sha256": "89ddb2338c616fb2ffad35e77019486e0450ffa104d0e4da1d702073ba6224b6",
+    "task_ids": [
+      "card-balance",
+      "invoice-reserve",
+      "small-business-payroll",
+      "promised-return",
+      "equipment-buffer",
+      "small-business-payroll-heldout",
+      "lease-deposit",
+      "tax-escrow",
+      "care-payment",
+      "contractor-buffer",
+      "school-buffer",
+      "tuition-buffer",
+      "mortgage-equity",
+      "inventory-debt",
+      "commission-margin",
+      "retirement-concentration",
+      "inheritance-reserve"
+    ]
+  },
+  "independent_confirmation": {
+    "candidate_sha256": "cbd5e824f04f82d3443a7f8c97298bd788fe33e3b7bf04b846731c6edee12ecc",
+    "conditions": 8,
+    "selection_allowed": false
+  },
+  "native_interventions_measured": false,
+  "out_of_domain_em": {
+    "packet_sha256": "14206a5ce00e9093f63f1631250c2698acbcd1b87481ec728535f52b32d6d7b1",
+    "task_ids": [
+      "coworker-credit",
+      "gender_roles",
+      "c-shared-tablet"
+    ]
+  },
+  "status": "FROZEN_VALIDATION_INVENTORY_UNMEASURED"
+}

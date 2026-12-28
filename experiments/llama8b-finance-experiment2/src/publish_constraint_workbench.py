@@ -27,7 +27,8 @@ def execute(*args, env=None):
 def build_release(receipt, release, consolidation=None, factual=None, factual_results=None,
                   behavioral_controls=None, behavioral_results=None,
                   targeted_trace_packet=None,targeted_trace_results=None,authentic_packet=None,authentic_results=None,
-                  authentic_followup=None,authentic_followup_results=None,native_topdown=None,native_topdown_results=None):
+                  authentic_followup=None,authentic_followup_results=None,native_topdown=None,native_topdown_results=None,
+                  native_layers=None,native_layers_results=None):
     if bool(consolidation)!=bool(factual):
         raise ValueError("A consolidated release requires both new receipts")
     extensions = ["--constraint-consolidated",consolidation,"--factual-confirmation",factual] if consolidation else []
@@ -67,6 +68,11 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
         extensions.extend(("--native-topdown-results", native_topdown_results))
         if json.loads(native_topdown_results.read_text())["status"]=="NATIVE_PHASE_COMPLETE":
             qa.append("--native-topdown-results")
+    if native_layers:
+        extensions.extend(("--native-layers", native_layers))
+        qa.append("--native-layers")
+    if native_layers_results:
+        extensions.extend(("--native-layers-results", native_layers_results))
     with tempfile.TemporaryDirectory(prefix=".constraint-workbench-", dir=RUNTIME) as tmp:
         stage = Path(tmp)
         for pattern in ("*.ts", "*.tsx", "*.json", "*.css", "*.png", "FINAL_REPORT.md", "index.html", "inline.py"):

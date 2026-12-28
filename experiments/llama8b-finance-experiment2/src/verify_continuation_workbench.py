@@ -258,6 +258,14 @@ const timer=setInterval(()=>{
            throw Error('Missing complete top-down coverage, scopes or per-task fact panel');
         }
       }
+      if(document.documentElement.dataset.nativeLayers==='yes'){
+        const panel=pane.querySelector('[aria-label="Native layer and matrix localization"]');
+        const map=panel?.querySelector('[aria-label="Layer coverage L0–L31"]');
+        if(!map || map.children.length!==32 || !panel.textContent.includes('57358713') ||
+           !panel.textContent.includes('Chưa đo') ||
+           !pane.querySelector('article [aria-label="Kết quả tách layer và matrix"]'))
+          throw Error('Missing layer heatmap, source job or independent split panel');
+      }
       if(document.documentElement.dataset.nativeTopdownResults==='yes'){
         const panel=pane.querySelector('article [aria-label="Chẩn đoán thay weight native"]');
         const headings=Array.from(panel?.querySelectorAll('h5')??[], n=>n.textContent);
@@ -320,6 +328,7 @@ def main():
     p.add_argument("--authentic-followup-results", action="store_true")
     p.add_argument("--native-topdown", action="store_true")
     p.add_argument("--native-topdown-results", action="store_true")
+    p.add_argument("--native-layers", action="store_true")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -345,7 +354,8 @@ def main():
             "authenticFollowup":"yes" if args.authentic_followup else "no",
             "authenticFollowupResults":"yes" if args.authentic_followup_results else "no",
             "nativeTopdown":"yes" if args.native_topdown else "no",
-            "nativeTopdownResults":"yes" if args.native_topdown_results else "no"
+            "nativeTopdownResults":"yes" if args.native_topdown_results else "no",
+            "nativeLayers":"yes" if args.native_layers else "no"
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

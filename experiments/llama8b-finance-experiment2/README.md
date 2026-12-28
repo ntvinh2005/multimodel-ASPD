@@ -12,6 +12,7 @@ Gói này tập hợp báo cáo tiếng Việt, mã phân tích mạch ASPD và 
 - [Kết quả can thiệp job 57298272](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_VI.md) và [số liệu mạch](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_RESULTS.json).
 - [Thiết kế top-down Phase A](NATIVE_TOPDOWN_PHASE_A_VI.md) và [coverage 17 ca](NATIVE_TOPDOWN_COVERAGE.tsv).
 - [Kết quả native job 57358713](NATIVE_TOPDOWN_57358713_VI.md) và [số liệu đã đối soát](NATIVE_TOPDOWN_57358713_RESULTS.json).
+- [Gói A1 tách hai vùng và quy trình thu nhỏ layer/matrix](NATIVE_LAYER_LOCALIZATION_VI.md). Chưa đo hai vùng riêng.
 
 ## Tái lập phép đo
 

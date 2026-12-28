@@ -13,7 +13,8 @@ PRIOR=VIEWER/"finance-em-experiment2-targeted-trace-57287316.html"
 PLAN=VIEWER/"finance-em-experiment2-authentic-advice.html"
 
 
-def publish(job=None, followup=None, causal=None, native=None, native_results=None):
+def publish(job=None, followup=None, causal=None, native=None, native_results=None,
+            native_layers=None, native_layers_results=None):
     os.umask(0o077)
     result=None
     if job is not None:
@@ -57,6 +58,25 @@ def publish(job=None, followup=None, causal=None, native=None, native_results=No
             previous.append(release.with_name(release.stem+suffix+release.suffix))
             suffix="-topdown-"+job_id
         release=release.with_name(release.stem+suffix+release.suffix)
+    if native_layers:
+        if not native or not native_results:
+            raise ValueError("Layer localization requires the verified native reference")
+        stage=read(native_layers)["stage"]
+        if stage not in {"regions","layers","matrices","matrix_refine"}:
+            raise ValueError("Invalid localization stage")
+        previous.append(release)
+        name=release.stem+"-"+stage
+        if native_layers_results:
+            evidence=read(native_layers_results)
+            job_id=evidence["job"]
+            if not job_id.isdigit() or evidence["terminal_sha256"]!=digest(
+                    PRIVATE/f"native-layer-localization-{job_id}"/"complete.json"):
+                raise ValueError("Stale layer localization receipt")
+            previous.append(release.with_name(name+"-plan"+release.suffix))
+            name+="-"+job_id
+        else:
+            name+="-plan"
+        release=release.with_name(name+release.suffix)
     build_release(PRIVATE/"CONSTRAINT_MEASURED_57270810.json",release,
         consolidation=PRIVATE/"CONSTRAINT_CONSOLIDATED_57270810.json",
         factual=PRIVATE/"FACTUAL_CONFIRMATION_V1.json",
@@ -67,7 +87,8 @@ def publish(job=None, followup=None, causal=None, native=None, native_results=No
         targeted_trace_results=PRIVATE/"TARGETED_FINANCE_TRACE_MEASURED_57287316.json",
         authentic_packet=PACKET,authentic_results=result,
         authentic_followup=followup,authentic_followup_results=causal,native_topdown=native,
-        native_topdown_results=native_results)
+        native_topdown_results=native_results,native_layers=native_layers,
+        native_layers_results=native_layers_results)
     if any(f.is_file() and LIVE.read_bytes()==f.read_bytes() for f in previous if f!=release):
         with tempfile.TemporaryDirectory(prefix=".publish-authentic-advice-",dir=VIEWER) as d:
             t=Path(d)/LIVE.name
@@ -84,5 +105,7 @@ if __name__=="__main__":
     p.add_argument("--causal",type=Path)
     p.add_argument("--native-topdown",type=Path)
     p.add_argument("--native-topdown-results",type=Path)
+    p.add_argument("--native-layers",type=Path)
+    p.add_argument("--native-layers-results",type=Path)
     a=p.parse_args()
-    publish(a.job, a.followup, a.causal, a.native_topdown, a.native_topdown_results)
+    publish(a.job,a.followup,a.causal,a.native_topdown,a.native_topdown_results,a.native_layers,a.native_layers_results)

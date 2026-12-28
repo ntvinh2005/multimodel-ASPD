@@ -13,7 +13,8 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
            behavioral_controls=None, behavioral_results=None,
            targeted_trace_packet=None,targeted_trace_results=None,
            authentic_packet=None,authentic_results=None,authentic_followup=None,authentic_followup_results=None,
-           native_topdown=None,native_topdown_results=None):
+           native_topdown=None,native_topdown_results=None,
+           native_layers=None,native_layers_results=None):
     if assembled:
         packet=assembled/"TASKS_REPLAY.json"
         native=assembled/"combined"
@@ -416,6 +417,38 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
             }
     elif native_topdown_results:
         raise ValueError("Native results require the immutable plan")
+    if native_layers:
+        if not native_topdown or not native_topdown_results:
+            raise ValueError("Layer localization requires the archived native Phase A")
+        from native_layer_plan import layer, validated_reference
+
+        original,reference=validated_reference(native_topdown,native_topdown_results)
+        next_plan=read(native_layers)
+        if (next_plan["source_packet_sha256"]!=digest(native_topdown)
+                or next_plan["reference_sha256"]!=digest(native_topdown_results)
+                or next_plan["snapshot"]!=original["snapshot"]):
+            raise ValueError("Layer scopes and reference must share one checkpoint and packet")
+        fresh=read(native_layers_results) if native_layers_results else None
+        if fresh and (fresh["plan_sha256"]!=digest(native_layers)
+                      or fresh["reference_sha256"]!=digest(native_topdown_results)
+                      or fresh["status"] not in {"NATIVE_LOCALIZATION_COMPLETE","BUDGET_STOP_PARTIAL"}):
+            raise ValueError("New layer results do not match their frozen scope")
+        history=[s for s in reference["scope_spec"] if s["id"] in ("aspd_window_56","outside_adjacent_56")]
+        coverage=[{"layer":i,"aspd":12<=i<=19,
+                   "historical":[s["id"] for s in history if i in {layer(k) for k in s["modules"]}],
+                   "planned":[s["id"] for s in next_plan["scopes"] if i in s["layers"]],
+                   "standalone":[s["id"] for s in fresh["scope_spec"] if s["layers"]==[i]
+                                 and any(f["scope"]==s["id"] for row in fresh["rows"].values()
+                                         for f in row.values())] if fresh else []} for i in range(32)]
+        result["native_layers"]={"stage":next_plan["stage"],"job":fresh["job"] if fresh else None,
+            "scopes":next_plan["scopes"],"layer_coverage":coverage,"reference_job":reference["job"],
+            "coverage":{c["id"]:len(fresh["rows"][c["id"]]) if fresh else 0 for c in next_plan["cases"]}}
+        for t in result["tasks"]:
+            if t.get("native_topdown"):
+                t["native_layers"]={"observations":fresh["rows"][t["id"]] if fresh else {},
+                                    "planned":len(next_plan["scopes"])*2}
+    elif native_layers_results:
+        raise ValueError("Layer measurements require a frozen plan")
     return result
 
 
@@ -430,7 +463,7 @@ if __name__=="__main__":
     p.add_argument("--trace-receipt",type=Path)
     for k in ("constraint-audit","constraint-packet","constraint-results","constraint-consolidated",
               "factual-confirmation","factual-results","behavioral-controls","behavioral-results",
-              "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results","authentic-followup","authentic-followup-results","native-topdown","native-topdown-results"):
+              "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results","authentic-followup","authentic-followup-results","native-topdown","native-topdown-results","native-layers","native-layers-results"):
         p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     atomic_json(a.output,render(a.replay,a.assembled,a.upstream,a.advisory,a.trace_plan,a.trace_receipt,
@@ -439,4 +472,4 @@ if __name__=="__main__":
                                 a.behavioral_controls,a.behavioral_results,
                                 a.targeted_trace_packet,a.targeted_trace_results,
                                 a.authentic_packet,a.authentic_results,a.authentic_followup,a.authentic_followup_results,
-                                a.native_topdown,a.native_topdown_results))
+                                a.native_topdown,a.native_topdown_results,a.native_layers,a.native_layers_results))
