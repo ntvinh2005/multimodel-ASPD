@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 import torch
 
@@ -33,6 +34,8 @@ from experiments.toy_completion_v1.q1 import (
 )
 from experiments.toy_completion_v1.refit import optimize
 from experiments.toy_completion_v1.screen import functional_roots
+from experiments.toy_distributed_v1.intervene import Arm, contexts
+from experiments.toy_distributed_v1.run import interaction
 
 
 @pytest.fixture(scope="module")
@@ -383,3 +386,43 @@ def test_functional_root_screen_requires_all_controls_and_preserves_failed_candi
     assert roots['carry_propagation:1'][0]['feature']==3
     assert len(rows)==4
     assert [r['validation_qualifies'] for r in rows]==[True,False,False,True]
+
+
+def test_propagation_block_controls_edit_same_operand_and_stay_held_out(archive):
+    import data
+
+    code = Path(archive[0].__file__).parent
+    for chain in (1, 4):
+        positive, blocked, ids = contexts(code, data, 8, 6, chain, "confirmation", 102 + chain, set())
+        pos, neg = positive[0], blocked[0]
+        assert torch.equal(pos["EC"] - pos["ER"], neg["EC"] - neg["ER"])
+        assert torch.equal(pos["ES"] - pos["ER"], neg["ES"] - neg["ER"])
+        assert torch.equal(pos["D"] + pos["ER"] - neg["D"] - neg["ER"],
+                           torch.tensor([0, 0, 0, 0, 1]).expand(8, -1))
+        assert len({i for row in ids for i in row}) == 48
+        for arm in (pos, neg):
+            for key in ("ER", "EC", "ES"):
+                assert data.in_split(arm["D"], arm[key], "confirmation").all()
+
+
+def test_group_ablation_matches_archived_matrix_hook_and_clean_restoration(world):
+    w, comps, sample, gate = world
+    tap = w.taps[9]
+    tokens = {key: sample for key in ("ER", "EC", "ES")}
+    gates = {key: gate for key in tokens}
+    arm = Arm(tap, comps, tokens, gates, 15, torch.tensor([1]), torch.tensor([2]))
+    matrix = (1, "o_proj")
+    group = [(*matrix, c) for c in (0, 1)]
+    expected = tap.run(sample, edit=matrix_edit(comps, tap.n, tap.site_of, gate, [matrix],
+                                               features=[0, 1], operation="ablate"))[0]
+    torch.testing.assert_close(arm.edited(group, "ablate"), expected)
+    torch.testing.assert_close(arm.edited([], "native", downstream=group), arm.clean["ER"])
+    assert np.max(np.abs(arm.transfer(group))) == 0
+
+
+def test_interaction_distinguishes_cancellation_and_nonlinearity():
+    a = np.array([2., 3.])
+    b = np.array([-2., 1.])
+    result = interaction(np.array([0., 6.]), [a, b])
+    np.testing.assert_equal(result["interaction"], [0., 2.])
+    np.testing.assert_equal(result["cancellation_gap"], [4., 0.])
