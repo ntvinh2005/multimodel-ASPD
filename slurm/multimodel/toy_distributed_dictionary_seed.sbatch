@@ -34,9 +34,11 @@ cd "$TOY_CODE_ROOT"
 PY=/blue/thai/share/multimodel-ASPD/repo/.venv/bin/python
 state="$TOY_OUTPUT_ROOT/training/state.pt"
 digest=$(sha256sum "$state")
-"$PY" -m experiments.toy_distributed_v1.replicate --archive "$TOY_ARCHIVE" \
-    --out "$TOY_OUTPUT_ROOT/functional_replication" --checkpoint "$state" \
-    --checkpoint-sha "${digest%% *}" --retention "$TOY_OUTPUT_ROOT/retention/diagnostics.json" \
-    --discovery-inputs "$TOY_STUDY_REFERENCE/discovery/inputs.json" --discovery-sha "$TOY_DISCOVERY_SHA" \
-    --confirmation-inputs "$TOY_STUDY_REFERENCE/confirmation/inputs.json" --confirmation-sha "$TOY_CONFIRMATION_SHA" \
-    --device cuda
+for function in one_step_carry carry_propagation; do
+    "$PY" -m experiments.toy_distributed_v1.replicate --archive "$TOY_ARCHIVE" \
+        --function "$function" --out "$TOY_OUTPUT_ROOT/functional_replication/$function" --checkpoint "$state" \
+        --checkpoint-sha "${digest%% *}" --retention "$TOY_OUTPUT_ROOT/retention/diagnostics.json" \
+        --discovery-inputs "$TOY_STUDY_REFERENCE/discovery/inputs.json" --discovery-sha "$TOY_DISCOVERY_SHA" \
+        --confirmation-inputs "$TOY_STUDY_REFERENCE/confirmation/inputs.json" --confirmation-sha "$TOY_CONFIRMATION_SHA" \
+        --device cuda
+done
