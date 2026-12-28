@@ -1,0 +1,12 @@
+{
+  "job_id": "57279504",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:05",
+  "gpu_count": 1,
+  "gpu_type": "B200",
+  "executed_commit": "4bf8774f175940c103857716a98208c6a5bc0fbf",
+  "captured_at_utc": "2026-12-28T06:46:52.592792+00:00",
+  "cpu_tests_after_refit_and_cases": "10 passed in 9.66s",
+  "refit_production_cpu_smoke": "completed 2 steps on existing M9 checkpoint; all other components verified unchanged"
+}

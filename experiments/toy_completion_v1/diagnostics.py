@@ -131,6 +131,8 @@ def main():
     p.add_argument("--archive-root", type=Path, required=True)
     p.add_argument("--code-root", type=Path, required=True)
     p.add_argument("--run", required=True)
+    p.add_argument("--checkpoint", type=Path, help="explicit new checkpoint; requires its recorded SHA-256")
+    p.add_argument("--expected-sha256")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--n-inputs", type=int, default=4096)
     p.add_argument("--batch-size", type=int, default=128)
@@ -148,17 +150,24 @@ def main():
         raise SystemExit("exactly one allocated GPU must be visible")
     P, EV = legacy_modules(a.code_root)
     pop = a.archive_root / "runs/nat_v1"
-    state = pop / a.run / "state.pt"
+    state = a.checkpoint or (pop / a.run / "state.pt")
     expected = {e["path"]: e for e in json.loads((a.archive_root / "ARCHIVE_MANIFEST.json").read_text())["entries"]}
     digest = sha256(state)
-    assert digest == expected[state.relative_to(a.archive_root).as_posix()]["sha256"]
+    if a.checkpoint is None:
+        assert digest == expected[state.relative_to(a.archive_root).as_posix()]["sha256"]
+    elif not a.expected_sha256 or digest != a.expected_sha256:
+        raise SystemExit("new checkpoint requires a matching explicit SHA-256")
     st, world, enc, dec, comps = EV.load_state(str(pop), str(state), torch.device(a.device))
     assert st["args"].get("gate_mode", "shared") == "shared"
     gen = torch.Generator(device=a.device).manual_seed(a.seed)
     inp, x = world.inputs(a.n_inputs, a.split, gen)
     input_sha = hashlib.sha256(x.cpu().numpy().tobytes()).hexdigest()
+    write_json(a.out / "inputs.json", dict(input_ids=x.cpu().tolist(), sha256=input_sha,
+                                            split=a.split, seed=a.seed,
+                                            independent_input_rows=len(x),
+                                            distinct_input_sequences=int(torch.unique(x, dim=0).shape[0])))
     write_json(a.out / "manifest.json", dict(analysis_git_commit=git_sha(), checkpoint=str(state), checkpoint_sha256=digest,
-               configuration=st["args"], protocol=vars(a) | {"archive_root": str(a.archive_root), "code_root": str(a.code_root), "out": str(a.out)},
+               configuration=st["args"], protocol={k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()},
                input_ids_sha256=input_sha, gate_policy="frozen natural threshold; encoder not rerun under native intervention",
                inference_device=a.device, discovery_or_reproduction_only=True))
     detailed = set(map(int, a.detailed_models.split(","))) if a.detailed_models else set()
