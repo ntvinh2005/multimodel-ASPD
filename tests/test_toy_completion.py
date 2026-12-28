@@ -32,6 +32,7 @@ from experiments.toy_completion_v1.q1 import (
     sample_inputs,
 )
 from experiments.toy_completion_v1.refit import optimize
+from experiments.toy_completion_v1.screen import functional_roots
 
 
 @pytest.fixture(scope="module")
@@ -370,3 +371,15 @@ def test_original_q1_effects_and_insufficient_negative_labels(world, archive):
     assert summary['Q1a']['passed'] is False
     assert summary['Q1b_historical_reference']['passed'] is False
     assert summary['Q1b_qualified_reference']['status'] == 'INSUFFICIENTLY_POWERED'
+
+
+def test_functional_root_screen_requires_all_controls_and_preserves_failed_candidates():
+    rows=[]
+    for feature, lower in enumerate(([2.,1.,1.], [5.,-1.,3.], [3.,2.,0.], [4.,3.,2.])):
+        rows.append(dict(model=1,mechanism='carry_propagation',root=dict(matrix=[1,'o_proj'],feature=feature),
+                         paired_evidence={key:dict(normal99_lower=value) for key,value in zip(
+                             ['native_read_changed_minus_same','necessity_minus_norm_parameter_control','necessity_minus_norm_random_control'],lower,strict=True)}))
+    roots=functional_roots(rows,budget=1)
+    assert roots['carry_propagation:1'][0]['feature']==3
+    assert len(rows)==4
+    assert [r['validation_qualifies'] for r in rows]==[True,False,False,True]
