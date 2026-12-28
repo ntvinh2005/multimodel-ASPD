@@ -172,6 +172,9 @@ def main():
     p.add_argument("--group-results", type=Path)
     p.add_argument("--graphs", type=Path)
     p.add_argument("--graphs-sha256")
+    p.add_argument("--root-manifest", type=Path)
+    p.add_argument("--root-manifest-sha256")
+    p.add_argument("--confirmation-seed", type=int, default=2026122901)
     p.add_argument("--exclude-inputs", action="append", type=Path, default=[])
     p.add_argument("--per-context", type=int, default=128)
     p.add_argument("--models", default="1,2,3,4,5,6,7,8,9,10")
@@ -198,7 +201,15 @@ def main():
         group_results = json.loads(a.group_results.read_text())
         assert group_results["split"] == "validation"
         assert group_results["checkpoint_sha256"] == a.checkpoint_sha256
-        roots = select_roots(group_results)
+        if a.root_manifest:
+            assert a.root_manifest_sha256 and sha256(a.root_manifest) == a.root_manifest_sha256
+            root_manifest = json.loads(a.root_manifest.read_text())
+            assert root_manifest['split'] == 'validation'
+            assert root_manifest['checkpoint_sha256'] == a.checkpoint_sha256
+            assert root_manifest['candidates_sha256'] == a.candidates_sha256
+            roots = root_manifest['roots']
+        else:
+            roots = select_roots(group_results)
         graphs = {}
     else:
         assert a.graphs and a.graphs_sha256 and sha256(a.graphs) == a.graphs_sha256
@@ -224,7 +235,7 @@ def main():
         else:
             contexts = [(digit, 1) for digit in range(3, 7)] + [(6, r) for r in (0, 2, 3, 4)]
         for digit, chain in contexts:
-            seed = (2026122804 if a.stage == "validation" else 2026122901) + 100 * chain + digit
+            seed = (2026122804 if a.stage == "validation" else a.confirmation_seed) + 100 * chain + digit
             cases = matched_cases(a.code_root, data, a.per_context, digit, chain, a.stage, seed, excluded_ids=excluded)
             input_records.append(dict(mechanism=mechanism, **{k: v.tolist() if isinstance(v, torch.Tensor) else v for k, v in cases.items()}))
             gates = {name: frozen_gates(world, enc, st["S0"], data.tokens(cases["D"], cases[name]).to(world.dev)) for name in ("ER", "EC", "ES")}
@@ -260,6 +271,8 @@ def main():
     metadata = dict(analysis_git_commit=git_sha(), checkpoint=str(a.checkpoint), checkpoint_sha256=a.checkpoint_sha256,
                     candidates_sha256=a.candidates_sha256, roots=roots, graphs=graphs,
                     gate_policy="frozen clean recipient; downstream native activations recomputed",
+                    root_manifest_sha256=a.root_manifest_sha256 if a.stage == 'validation' else sealed.get('root_manifest_sha256'),
+                    confirmation_seed=a.confirmation_seed,
                     model_membership_labels_read=False, split=a.stage,
                     input_cases_sha256=sha256(a.out / "input_cases.json"),
                     known_input_exclusions=dict(count=len(excluded), sources={str(path): sha256(path) for path in a.exclude_inputs}),

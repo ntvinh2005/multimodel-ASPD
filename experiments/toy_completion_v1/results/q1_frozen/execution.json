@@ -1,0 +1,20 @@
+{
+  "job_id": "57287924",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:01:39",
+  "gpu_count": 1,
+  "executed_commit": "d7efd44b77d4ac0757bdfd1d65c3d44e8d6851b7",
+  "Q1a": 0.5194805194805194,
+  "Q1b": 0.5375,
+  "Q1c": 0.1,
+  "a_b_c_pass": false,
+  "qualified_negative_references": "INSUFFICIENTLY_POWERED",
+  "Q1d": "NOT_ESTABLISHED",
+  "cancelled_attempt": {
+    "job": "57287890",
+    "state": "CANCELLED",
+    "elapsed": "00:00:39",
+    "reason": "cancelled our job after detecting overlap with unrelated GPU job 57287316; partial discovery outputs preserved at artifacts/q1_frozen_v1"
+  }
+}
