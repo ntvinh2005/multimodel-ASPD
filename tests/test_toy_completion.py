@@ -1,19 +1,27 @@
 """CPU correctness fixtures, not a new scientific toy-model benchmark."""
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import torch
 
 from experiments.toy_completion_v1.cases import matched_cases
 from experiments.toy_completion_v1.core import (
+    coefficient_change_parts,
     contribution,
+    group_edit,
     legacy_modules,
     matrix_edit,
     module_for,
     sequence_edge,
 )
 from experiments.toy_completion_v1.diagnostics import merge_moments, moments, summarize_moments
+from experiments.toy_completion_v1.discover import (
+    binary_auroc_from_counts,
+    select_candidates,
+    tensor_state_sha,
+)
 from experiments.toy_completion_v1.refit import optimize
 
 
@@ -161,3 +169,98 @@ def test_refit_updates_only_the_selected_existing_operator(world, archive):
     assert done == 2 and len(history) == 2
     changed = {k for k, v in comps.state_dict().items() if not torch.equal(v, before[k])}
     assert changed == {f"{store}.{key}" for store in ("U", "V", "b")}
+
+
+def test_state_fingerprint_handles_scalar_thresholds_and_detects_changes():
+    state = {"theta": torch.tensor(.2), "projection": torch.eye(3)}
+    before = tensor_state_sha(state)
+    assert before == tensor_state_sha({k: v.clone() for k, v in state.items()})
+    state["theta"] += .1
+    assert before != tensor_state_sha(state)
+
+
+def test_binary_gate_auc_handles_ties_and_insufficient_contexts():
+    assert binary_auroc_from_counts(torch.tensor([10.]), torch.tensor([10.]), 20, 20).item() == .5
+    assert torch.isnan(binary_auroc_from_counts(torch.tensor([1.]), torch.tensor([1.]), 1, 1)).all()
+
+
+def test_candidate_selection_needs_no_model_membership_labels(archive, monkeypatch):
+    import data
+
+    import experiments.toy_completion_v1.discover as discovery
+    P, _ = archive
+    # Technical selector fixture only: no parameter-level benchmark or source training.
+    world = SimpleNamespace(sites=["PRE"], dev="cpu")
+    enc = {"PRE": SimpleNamespace(C=4)}
+
+    def known_gates(_world, _enc, _S0, tokens):
+        D, E = tokens[:, :5].flip(1), tokens[:, 6:11].flip(1)
+        carries = data.variables(D, E)["c"]
+        gates = torch.zeros(len(tokens), 18, 4, dtype=torch.bool)
+        for digit in range(1, 7):
+            gates[:, data.qpos(digit), 0] = carries[:, digit].bool()
+            gates[:, data.qpos(digit), 1] = ~carries[:, digit].bool()
+        gates[:, :, 2] = True
+        return {"PRE": gates}
+
+    monkeypatch.setattr(discovery, "frozen_gates", known_gates)
+    candidates, _ = select_candidates(world, enc, [], Path(P.__file__).parent, data,
+                                      per_digit=8, seed=77)
+    for rows in candidates.values():
+        assert {row["feature"] for row in rows} == {0, 1}
+        assert all(row["binary_gate_auroc"] == 1 for row in rows)
+
+
+def test_component_group_clamp_restores_exact_donor_coefficients(world):
+    w, comps, tokens, gates = world
+    tap = w.taps[9]
+    matrix = (1, "down_proj")
+    site = w.site_of[matrix[1]]
+    key = "9|1|down_proj"
+    with torch.no_grad():
+        _, _, xy = tap.run(tokens, want_xy=True)
+        x, y = xy[matrix]
+        x, y = x.view(1, 18, -1), y.view(1, 18, -1)
+        selected = {site: [0, 2]}
+        current = (x @ comps.V[key][[0, 2]].T) * gates[site][..., [0, 2]]
+        callback = group_edit(comps, 9, w.site_of, gates, selected, mode="clamp",
+                              donor_coefficients={matrix: current.clone()})
+        torch.testing.assert_close(callback(matrix, x, y), y)
+        zero = group_edit(comps, 9, w.site_of, gates, selected, mode="clamp",
+                          donor_coefficients={matrix: torch.zeros_like(current)})
+        direct = matrix_edit(comps, 9, w.site_of, gates, {matrix}, features=[0, 2], operation="ablate")
+        torch.testing.assert_close(zero(matrix, x, y), direct(matrix, x, y))
+
+
+def test_group_controls_match_target_output_norm_without_touching_bias(world):
+    w, comps, tokens, gates = world
+    tap = w.taps[9]
+    matrix = (1, "down_proj")
+    site = w.site_of[matrix[1]]
+    with torch.no_grad():
+        _, _, xy = tap.run(tokens, want_xy=True)
+        x, y = xy[matrix]
+        x, y = x.view(1, 18, -1), y.view(1, 18, -1)
+        selected = {site: [0, 1]}
+        ablate = group_edit(comps, 9, w.site_of, gates, selected)
+        direction = torch.randn(y.shape[-1])
+        direction /= direction.norm()
+        random = group_edit(comps, 9, w.site_of, gates, selected, mode="random_control",
+                            random_vectors={matrix: direction})
+        control = group_edit(comps, 9, w.site_of, gates, selected, mode="norm_control",
+                             control_features={site: [2, 3]})
+        target_norm = (y - ablate(matrix, x, y)).norm(dim=-1)
+        torch.testing.assert_close((y - random(matrix, x, y)).norm(dim=-1), target_norm)
+        torch.testing.assert_close((y - control(matrix, x, y)).norm(dim=-1), target_norm)
+
+
+def test_gate_read_interaction_separation_is_exact_and_identifies_pure_gate_cues():
+    read_r = torch.tensor([2., 3., 5., 7.])
+    read_d = torch.tensor([11., 13., 17., 19.])
+    gr = torch.tensor([0, 0, 1, 1], dtype=torch.bool)
+    gd = torch.tensor([0, 1, 0, 1], dtype=torch.bool)
+    p = coefficient_change_parts(read_r, read_d, gr, gd)
+    torch.testing.assert_close(p["total"], p["gate_only"] + p["native_read_only"] + p["interaction"])
+    pure_gate = coefficient_change_parts(read_r, read_r, gr, gd)
+    assert torch.equal(pure_gate["native_read_only"], torch.zeros(4))
+    torch.testing.assert_close(pure_gate["total"], pure_gate["gate_only"])

@@ -42,6 +42,16 @@ def contribution(x, U, V, gate, features=None):
     return ((x.float() @ V.float().T) * gate.to(x.dtype)) @ u.float()
 
 
+def coefficient_change_parts(read_recipient, read_donor, gate_recipient, gate_donor):
+    """Exact split of a coefficient change into gate, native read and interaction."""
+    gate_change = gate_donor.float() - gate_recipient.float()
+    read_change = read_donor - read_recipient
+    return dict(gate_only=gate_change * read_recipient,
+                native_read_only=gate_recipient * read_change,
+                interaction=gate_change * read_change,
+                total=gate_donor * read_donor - gate_recipient * read_recipient)
+
+
 def matrix_edit(comps, model, site_of, gates, matrices, *, features=None, operation="replace"):
     """Edit only explicitly selected (layer, physical-matrix) pairs in one source model."""
     if operation not in {"replace", "ablate"}:
@@ -56,6 +66,47 @@ def matrix_edit(comps, model, site_of, gates, matrices, *, features=None, operat
             return comps.yhat(model, matrix, x.float(), gate.float()).to(output.dtype)
         key = f"{model}|{matrix[0]}|{matrix[1]}"
         delta = contribution(x, comps.U[key], comps.V[key], gate, features)
+        return output - delta.to(output.dtype)
+
+    return edit
+
+
+def group_edit(comps, model, site_of, gates, features_by_site, *, mode="ablate",
+               control_features=None, random_vectors=None, donor_coefficients=None):
+    """Whole-context native intervention on a function-selected component group.
+
+    Counterfactual clamping sets the group's coefficients to the clean donor's
+    coefficients. All recipient gates stay frozen; later native activations are
+    recomputed. Learned reconstruction biases are never part of these edits.
+    """
+    if mode not in {"ablate", "learned_control", "norm_control", "random_control", "clamp"}:
+        raise ValueError(mode)
+
+    def edit(matrix, x, output):
+        site = site_of[matrix[1]]
+        selected = features_by_site.get(site, [])
+        if not selected:
+            return None
+        key = f"{model}|{matrix[0]}|{matrix[1]}"
+        gate = gates[site][..., selected]
+        U = comps.unit_u(key)[selected]
+        V = comps.V[key][selected]
+        current_coeff = (x.float() @ V.T) * gate
+        target = current_coeff @ U
+        if mode == "ablate":
+            delta = target
+        elif mode == "clamp":
+            delta = target - donor_coefficients[matrix] @ U
+        elif mode == "random_control":
+            direction = random_vectors[matrix]
+            delta = target.norm(dim=-1, keepdim=True) * direction
+        else:
+            others = control_features[site]
+            replacement = ((x.float() @ comps.V[key][others].T) * gate) @ comps.unit_u(key)[others]
+            if mode == "norm_control":
+                norm = replacement.norm(dim=-1, keepdim=True)
+                replacement = replacement * target.norm(dim=-1, keepdim=True) / norm.clamp_min(1e-12)
+            delta = replacement
         return output - delta.to(output.dtype)
 
     return edit

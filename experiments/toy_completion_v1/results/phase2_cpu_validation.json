@@ -1,0 +1,24 @@
+{
+  "correctness_tests": "16 passed in 12.47s",
+  "production_checkpoint_group_smoke": {
+    "technical_only": true,
+    "status": "PASS",
+    "intervention_modes": [
+      "ablate",
+      "learned_control",
+      "norm_control",
+      "random_control",
+      "changed_donor",
+      "same_donor",
+      "read_changed_donor",
+      "read_same_donor"
+    ],
+    "parameter_rows": 66,
+    "factors_unchanged": true
+  },
+  "candidate_production_cpu_smoke": {
+    "per_digit": 8,
+    "status": "technical smoke only; not eligible for scientific release"
+  },
+  "GPU_attribution": "NOT_RUN"
+}

@@ -1,0 +1,12 @@
+{
+  "job_id": "57280655",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:01:17",
+  "gpu_count": 1,
+  "executed_commit": "37aa4a29e83ddf2a76fa43b39f58dd89ed51f49a",
+  "all_models_retention_pass": true,
+  "dictionary_health_pass": false,
+  "attribution_pass": "NOT_ESTABLISHED",
+  "replication_pass": "NOT_RUN"
+}
