@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 import torch
 
+from experiments.toy_completion_v1.cases import matched_cases
 from experiments.toy_completion_v1.core import (
     contribution,
     legacy_modules,
@@ -13,6 +14,7 @@ from experiments.toy_completion_v1.core import (
     sequence_edge,
 )
 from experiments.toy_completion_v1.diagnostics import merge_moments, moments, summarize_moments
+from experiments.toy_completion_v1.refit import optimize
 
 
 @pytest.fixture(scope="module")
@@ -58,6 +60,7 @@ def test_four_site_replacement_routes_physical_matrix_and_bias(world):
             shape = (1, tokens.shape[1], x.shape[-1])
             x, y = x.view(shape), y.view(1, tokens.shape[1], -1)
             callback = matrix_edit(comps, 9, w.site_of, gates, {matrix})
+            comps.b[f"9|{matrix[0]}|{matrix[1]}"].fill_(.3)
             expected = comps.yhat(9, matrix, x, gates[w.site_of[matrix[1]]].float())
             torch.testing.assert_close(callback(matrix, x, y), expected)
             other = next(j for j in tap.mats if j != matrix)
@@ -127,3 +130,34 @@ def test_fvu_accumulation_matches_pooled_not_batch_average():
     actual = summarize_moments(accumulated)
     expected = float(err.double().square().sum() / (x.double() - x.double().mean(0)).square().sum())
     assert actual["fvu"] == pytest.approx(expected, abs=1e-12)
+
+
+@pytest.mark.parametrize("split", ["discovery", "validation", "confirmation"])
+def test_existing_counterfactuals_keep_donors_in_split_and_preserve_computation(archive, split):
+    P, _ = archive
+    import data
+    code = Path(P.__file__).parent
+    cases = matched_cases(code, data, 6, 4, 1, split, 20261228)
+    for key in ("ER", "EC", "ES"):
+        assert data.in_split(cases["D"], cases[key], split).all()
+    variables = [data.variables(cases["D"], cases[key]) for key in ("ER", "EC", "ES")]
+    assert (variables[0]["c"][:, 4] != variables[1]["c"][:, 4]).all()
+    assert (variables[0]["c"][:, 4] == variables[2]["c"][:, 4]).all()
+    changed = cases["ER"] != cases["EC"]
+    assert (changed.sum(1) == 1).all()
+    assert changed[:, 1].all()
+    assert len(set(i for row in cases["input_ids"] for i in row)) == 18
+
+
+def test_refit_updates_only_the_selected_existing_operator(world, archive):
+    w, comps, _, _ = world
+    P, _ = archive
+    key = "9|1|down_proj"
+    before = {k: v.clone() for k, v in comps.state_dict().items()}
+    X = torch.randn(32, 32)
+    Y = torch.randn(32, 16)
+    G = torch.ones(32, 4, dtype=torch.bool)
+    done, history, _, _ = optimize(P, comps, key, X, Y, G, steps=2, batch_size=16, lr=5e-4)
+    assert done == 2 and len(history) == 2
+    changed = {k for k, v in comps.state_dict().items() if not torch.equal(v, before[k])}
+    assert changed == {f"{store}.{key}" for store in ("U", "V", "b")}
