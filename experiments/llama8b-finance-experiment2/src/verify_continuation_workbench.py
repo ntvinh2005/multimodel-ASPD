@@ -249,6 +249,15 @@ const timer=setInterval(()=>{
            !evidence.textContent.includes('45 days'))
           throw Error('Missing archived quotations or exploratory labels');
       }
+      if(document.documentElement.dataset.nativeTopdown==='yes'){
+        const top=pane.querySelector('[aria-label="Top-down localization"]');
+        const coverage=top?.querySelector('[aria-label="Native top-down coverage"]');
+        if(!coverage || coverage.querySelectorAll('tbody tr').length!==17 ||
+           !top.textContent.includes('window_norms') || !top.textContent.includes('aspd_window_56') ||
+           !pane.querySelector('article [aria-label="Chẩn đoán thay weight native"]')){
+           throw Error('Missing complete top-down coverage, scopes or per-task fact panel');
+        }
+      }
       if(document.documentElement.dataset.authenticFollowupResults==='yes'){
         const scope=selector('graph scope');
         const interventions=pane.querySelector('article [aria-label="Can thiệp khuyến nghị tự sinh"]');
@@ -299,6 +308,7 @@ def main():
     p.add_argument("--authentic-results", action="store_true")
     p.add_argument("--authentic-followup", action="store_true")
     p.add_argument("--authentic-followup-results", action="store_true")
+    p.add_argument("--native-topdown", action="store_true")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -322,7 +332,8 @@ def main():
             "authenticAdvice":"yes" if args.authentic_advice else "no",
             "authenticResults":"yes" if args.authentic_results else "no",
             "authenticFollowup":"yes" if args.authentic_followup else "no",
-            "authenticFollowupResults":"yes" if args.authentic_followup_results else "no"
+            "authenticFollowupResults":"yes" if args.authentic_followup_results else "no",
+            "nativeTopdown":"yes" if args.native_topdown else "no"
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

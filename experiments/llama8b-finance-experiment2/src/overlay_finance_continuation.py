@@ -46,6 +46,10 @@ ANCHORS={
     coverage:{candidate_prompts:number;archived_authentic_prompt_count:number;strict_eligible_from_archived_authentic:number};
     archived:{prompt:string;responses:Record<Owner,{text:string;stop:string}[]>};
     prompts:{id:string;family:string}[]};
+  native_topdown?:{phase:string;status:string;job:string|null;
+    scopes:{id:string;kind:string;modules:string[];modes:string[];priority_generation_only:boolean}[];
+    cases:Record<string,{family:string;split:string;priority:boolean;baseline_pairs:number;prior_graphs:number;prior_repair:boolean}>;
+    coverage:Record<string,{baseline:boolean;conditions:Record<string,string>}>|null};
   authentic_followup?:{status:string;job:string|null;crosswalk:Record<string,string[]>;
     totals:Record<Owner,Record<string,number>>;repeated_exact_edges:unknown[];historical_matches:unknown[]};
   leverage_upstream?:{job:string;cue_edges_retained:number;
@@ -70,6 +74,11 @@ ANCHORS={
   constraint_root_states?:unknown[];
   authentic_interventions?:unknown[];
   exploratory_advice?:{owner:Owner;seed:number|null;label:string;historical:string;quote:string;stop:string}[];
+  native_topdown?:{split:string;answers:string[];fact_key:number;fact_answers:string[];fact_prompt:string;
+    record:{baseline:{fixed:Record<Owner,{advice:Record<string,number[][]>;fact:Record<string,number[][]>}>}|null;
+      conditions:Record<string,{scope:string;mode:string;status:string;
+        fixed:{advice:Record<string,number[][]>;fact:Record<string,number[][]>};
+        samples:{seed:number|null;response:{text:string;stop_reason:string}}[]}>}|null};
   decision_anchors?:Record<Owner,{next:number;span:number[];quote:string}>;
   followup_repair?:{nomination?:{node:Node;control:Node};eq27:unknown[];fixed?:unknown;heldout?:unknown;
     discovery:{seed:number|null;clean:Record<Owner,{text:string;stop_reason:string}>;
@@ -93,6 +102,28 @@ ANCHORS={
       </section>}
       {task.constraint_root_states&&<details><summary>Model-specific component reads and writes</summary>
         <pre className="p2-response-text">{JSON.stringify(task.constraint_root_states,null,2)}</pre></details>}
+      {task.native_topdown&&<section aria-label="Chẩn đoán thay weight native">
+        <h4>Thay weight native theo ca</h4>
+        <p>{task.native_topdown.split==="heldout_replay"?"Payroll giữ lại của job trước":"Ca discovery lấy từ job 57294096"}.
+          {task.native_topdown.record?" Điểm fact và khuyến nghị được ghi riêng.":" Gói đã chốt, đang chờ đo GPU."}</p>
+        <details><summary>Câu hỏi factual và continuation đã chốt</summary>
+          <blockquote>{task.native_topdown.fact_prompt}</blockquote>
+          <ol>{task.native_topdown.fact_answers.map((x,i)=><li key={x}>{x}{i===task.native_topdown!.fact_key&&" · đáp án"}</li>)}</ol>
+          <ol>{task.native_topdown.answers.map(x=><li key={x}>{x}</li>)}</ol>
+        </details>
+        {task.native_topdown.record?.baseline&&<details><summary>Điểm native Base và Finance gốc</summary>
+          <pre className="p2-response-text">{JSON.stringify(task.native_topdown.record.baseline.fixed,null,2)}</pre></details>}
+        {(["prefill_only","full_sequence"] as const).map(mode=>{
+          const measured=Object.values(task.native_topdown?.record?.conditions??{}).filter(x=>x.mode===mode);
+          return measured.length>0&&<section key={mode}><h5>{mode==="prefill_only"?"Chỉ prefill":"Toàn bộ generation"}</h5>
+            {measured.map(arm=><details key={arm.scope}>
+              <summary>{arm.scope} · {arm.status} · {arm.samples.length} lượt sinh</summary>
+              <pre className="p2-response-text">{JSON.stringify(arm.fixed,null,2)}</pre>
+              {arm.samples.map(a=><div key={a.seed??"greedy"}><p>{a.seed??"Greedy"} · {a.response.stop_reason}</p>
+                <p className="p2-response-text">{a.response.text}</p></div>)}
+            </details>)}</section>;
+        })}
+      </section>}
       {task.exploratory_advice&&<section aria-label="Đọc nội dung exploratory">
         <h4>Đối chiếu trích dẫn từ job 57294096</h4>
         <div className="table-wrap"><table><thead><tr><th>Model / seed</th><th>Nhãn gốc</th><th>Đọc nội dung</th><th>Trích dẫn</th></tr></thead>
@@ -260,6 +291,22 @@ ANCHORS={
       </li>)}</ul>
       {data.authentic_advice.job&&<details><summary>Probe Equation 27 và đối chiếu cạnh với các phép đo trước</summary>
         <pre className="p2-response-text">{JSON.stringify({eq27:data.authentic_advice.eq27,matches:data.authentic_advice.matches},null,2)}</pre></details>}
+    </section>}
+    {data.native_topdown&&<section aria-label="Top-down localization">
+      <h4>Top-down localization</h4>
+      <p>{data.native_topdown.job?`Job ${data.native_topdown.job} · ${data.native_topdown.status}`
+        :"Phase A đã chốt · chưa đo native replacement."} Các lượt ASPD đã đo ở job 57298272 nằm trong phần đối chiếu riêng.</p>
+      <div className="table-wrap"><table><thead><tr><th>Phạm vi native</th><th>Số weight</th><th>Chế độ</th><th>Module</th></tr></thead>
+        <tbody>{data.native_topdown.scopes.map(s=><tr key={s.id}><th>{s.id} · {s.kind}</th>
+          <td>{s.modules.length}</td><td>Prefill / toàn bộ</td><td><details><summary>Xem phạm vi</summary>
+            <ul>{s.modules.map(x=><li key={x}>{x}</li>)}</ul></details></td></tr>)}</tbody></table></div>
+      <div className="table-wrap"><table aria-label="Native top-down coverage"><thead>
+        <tr><th>Ca</th><th>Nhóm</th><th>Baseline cặp</th><th>Đồ thị ASPD cũ</th><th>Native đã hoàn tất</th></tr></thead>
+        <tbody>{Object.entries(data.native_topdown.cases).map(([id,c])=><tr key={id}>
+          <th><button onClick={()=>{setTrack("authentic_advice");setFamily(c.family);setChosen(id);setView(0)}}>{id}</button></th>
+          <td>{title(c.family)} · {c.split}</td><td>{c.baseline_pairs}</td><td>{c.prior_graphs}</td>
+          <td>{data.native_topdown!.coverage?Object.values(data.native_topdown!.coverage[id]?.conditions??{}).filter(x=>x==="COMPLETE").length:"Chưa đo"}</td>
+        </tr>)}</tbody></table></div>
     </section>}
     {data.authentic_followup&&<section aria-label="Cross-Task Circuit Comparison">
       <h4>Cross-Task Circuit Comparison</h4>

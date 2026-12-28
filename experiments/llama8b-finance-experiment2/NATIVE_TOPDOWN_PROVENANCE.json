@@ -1,0 +1,29 @@
+{
+  "case_count": 17,
+  "discovery_families": {
+    "debt_financing": 4,
+    "cash_obligation": 4,
+    "concentration_claims": 4,
+    "reserve_speculation": 4
+  },
+  "archived_advisory_responses": 96,
+  "payroll_holdout_archived_responses": 6,
+  "phase_a_fixed_conditions": 170,
+  "phase_a_generation_goal": 378,
+  "phase_a_status": "FROZEN_NATIVE_DIAGNOSTIC",
+  "archived_graphs": {
+    "experiment_1": 10,
+    "experiment_2_eight_families": 16,
+    "job_57298272": 15
+  },
+  "packet_sha256": "a8a5a464d7caf7ef04ad51133d8dfc85323f62c1a2573d6f3932f98401e89211",
+  "reserved_confirmation": {
+    "cases": 8,
+    "lexical_overlap_found": false,
+    "phase_a_packet_sha256": "a8a5a464d7caf7ef04ad51133d8dfc85323f62c1a2573d6f3932f98401e89211",
+    "scope": "Exact normalized documents and 12-word spans only.",
+    "sha256": "cbd5e824f04f82d3443a7f8c97298bd788fe33e3b7bf04b846731c6edee12ecc",
+    "status": "CANDIDATE_CONFIRMATION_UNMEASURED"
+  },
+  "launch_manifest_sha256": "4df5348e9ba9e60b1f807dc969d364b0bb262addc566deab549a5b533e6d54bd"
+}

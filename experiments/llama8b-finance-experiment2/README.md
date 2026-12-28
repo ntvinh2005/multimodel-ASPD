@@ -10,6 +10,7 @@ Gói này tập hợp báo cáo tiếng Việt, mã phân tích mạch ASPD và 
 - [Kết quả 16 prompt tư vấn tự nhiên, job 57294096](AUTHENTIC_ADVICE_57294096_RESULTS_VI.md) và [prompt đã chốt](src/authentic_advice_items.json).
 - [Thiết kế truy vết và đối chiếu 96 lượt sinh](AUTHENTIC_CAUSAL_FOLLOWUP_VI.md).
 - [Kết quả can thiệp job 57298272](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_VI.md) và [số liệu mạch](AUTHENTIC_CAUSAL_FOLLOWUP_57298272_RESULTS.json).
+- [Kế hoạch top-down Phase A đã qua CPU](NATIVE_TOPDOWN_PHASE_A_VI.md) và [coverage 17 ca](NATIVE_TOPDOWN_COVERAGE.tsv). Chưa gửi GPU.
 
 ## Tái lập phép đo
 

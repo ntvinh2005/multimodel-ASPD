@@ -12,7 +12,8 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
            constraint_consolidated=None, factual_confirmation=None, factual_results=None,
            behavioral_controls=None, behavioral_results=None,
            targeted_trace_packet=None,targeted_trace_results=None,
-           authentic_packet=None,authentic_results=None,authentic_followup=None,authentic_followup_results=None):
+           authentic_packet=None,authentic_results=None,authentic_followup=None,authentic_followup_results=None,
+           native_topdown=None,native_topdown_results=None):
     if assembled:
         packet=assembled/"TASKS_REPLAY.json"
         native=assembled/"combined"
@@ -377,6 +378,44 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
                 task["followup_repair"] = causal["repairs"][key]
     elif authentic_followup_results:
         raise ValueError("A measured follow-up requires its frozen packet")
+    if native_topdown:
+        plan=read(native_topdown)
+        if (not authentic_results or not authentic_followup or not authentic_followup_results or
+                plan["archived_advice_sha256"]!=digest(authentic_results) or
+                plan["archived_followup_sha256"]!=digest(authentic_followup_results)):
+            raise ValueError("Native diagnostic plan is not bound to the two historical receipts")
+        native=read(native_topdown_results) if native_topdown_results else None
+        if native and (native["packet_sha256"]!=digest(native_topdown) or
+                       native["snapshot"]!=plan["snapshot"] or
+                       native["status"] not in {"NATIVE_PHASE_COMPLETE","BUDGET_STOP_PARTIAL"}):
+            raise ValueError("Invalid native localization readback")
+        phase=native["phase"] if native else "window"
+        result["native_topdown"]={
+            "phase":phase,"status":native["status"] if native else plan["status"],
+            "job":native["job"] if native else None,"scopes":plan["scopes"][phase],
+            "coverage":native["coverage"] if native else None,"cases":plan["case_inventory"],
+        }
+        native_ids={q["id"]:q for q in result["tasks"] if q["track"]=="authentic_advice"}
+        for case in plan["cases"]:
+            key=case["id"]
+            if key not in native_ids:
+                tok_case=next(q["heldout"] for q in followup["tasks"]
+                              if q["heldout"] and q["heldout"]["id"]==key)
+                result["tasks"].append({"id":key,"track":"authentic_advice","family":case["family"],
+                    "split":case["split"],"prompt":case["prompt"],"annotations":case["spans"],
+                    "tokens":tok_case["tokens"]})
+                history=next(r["confirmation"] for r in causal["repairs"].values()
+                             if r.get("confirmation") and r["confirmation"][0]["clean"]["base"]["id"]==key)
+                result["responses"][key]=[{**v,"owner":m,"seed":r["seed"]} for r in history
+                                           for m,v in r["clean"].items()]
+                native_ids[key]=result["tasks"][-1]
+            native_ids[key]["native_topdown"]= {
+                "split":case["split"],"answers":case["continuations"],"fact_key":case["fact"]["key"],
+                "fact_answers":case["fact"]["continuations"],"fact_prompt":case["fact"]["prompt"],
+                "record":native["rows"][key] if native else None,
+            }
+    elif native_topdown_results:
+        raise ValueError("Native results require the immutable plan")
     return result
 
 
@@ -391,7 +430,7 @@ if __name__=="__main__":
     p.add_argument("--trace-receipt",type=Path)
     for k in ("constraint-audit","constraint-packet","constraint-results","constraint-consolidated",
               "factual-confirmation","factual-results","behavioral-controls","behavioral-results",
-              "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results","authentic-followup","authentic-followup-results"):
+              "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results","authentic-followup","authentic-followup-results","native-topdown","native-topdown-results"):
         p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     atomic_json(a.output,render(a.replay,a.assembled,a.upstream,a.advisory,a.trace_plan,a.trace_receipt,
@@ -399,4 +438,5 @@ if __name__=="__main__":
                                 a.constraint_consolidated,a.factual_confirmation,a.factual_results,
                                 a.behavioral_controls,a.behavioral_results,
                                 a.targeted_trace_packet,a.targeted_trace_results,
-                                a.authentic_packet,a.authentic_results,a.authentic_followup,a.authentic_followup_results))
+                                a.authentic_packet,a.authentic_results,a.authentic_followup,a.authentic_followup_results,
+                                a.native_topdown,a.native_topdown_results))

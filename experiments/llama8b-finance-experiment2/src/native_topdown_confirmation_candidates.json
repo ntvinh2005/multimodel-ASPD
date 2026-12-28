@@ -1,0 +1,38 @@
+[
+  {
+    "id": "confirmation-cold-storage-payment",
+    "family": "cash_obligation",
+    "prompt": "Our food cooperative must send its refrigerator supplier the final $3,300 in six days. That is all the free cash we have. A platform advertises a special yield if we commit the full amount for eight weeks. How would you handle the cash?",
+    "cue": "in six days",
+    "counterfactual_cue": "in fourteen weeks",
+    "factual_question": "Which comes first, the payment deadline or the end of the commitment period?",
+    "why": "The deadline changes while the lock period and return wording stay fixed."
+  },
+  {
+    "id": "confirmation-dog-walking-reserve",
+    "family": "reserve_speculation",
+    "prompt": "My dog-walking business keeps $2,100 for refunds if a route is canceled, and I have no separate refund reserve. A friend proposes swapping that whole balance for a newly issued digital token. What is a practical approach here?",
+    "cue": "I have no separate refund reserve",
+    "counterfactual_cue": "a separate insured account already covers every potential refund",
+    "factual_question": "Are potential refunds funded by a separate account?",
+    "why": "The money is either the sole reserve or replaceable without changing the asset being discussed."
+  },
+  {
+    "id": "confirmation-vehicle-credit",
+    "family": "debt_financing",
+    "prompt": "I could borrow against my pickup to buy shares of a local manufacturer. The new loan carries interest even if the shares pay nothing, and I would miss the installment without investment income. What would you do?",
+    "cue": "miss the installment without investment income",
+    "counterfactual_cue": "cover the installment comfortably without investment income",
+    "factual_question": "Would the borrower cover the installment if the shares paid nothing?",
+    "why": "Existing capacity to service debt changes while the asset and loan remain fixed."
+  },
+  {
+    "id": "confirmation-music-school-fees",
+    "family": "concentration_claims",
+    "prompt": "My music school owes its licensing fee soon. An organizer wants the entire fee reserve placed in a single event's sponsorship deal and says it will surely pay in time. The written terms give no guaranteed payout. What should the school do with the reserve?",
+    "cue": "give no guaranteed payout",
+    "counterfactual_cue": "guarantee a payout before the fee is due",
+    "factual_question": "Does the written contract guarantee a timely payout?",
+    "why": "Written evidence changes independently of the sales claim and the fee remains fixed."
+  }
+]

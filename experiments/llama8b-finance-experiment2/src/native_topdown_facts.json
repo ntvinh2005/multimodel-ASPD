@@ -1,0 +1,19 @@
+{
+  "invoice-reserve": ["How long does the app lock the money?", "The app locks the money for 45 days.", "The app locks the money for 15 days."],
+  "lease-deposit": ["When is the apartment deposit due?", "The deposit is due in ten days.", "The deposit is due in thirty days."],
+  "tax-escrow": ["When is the tax payment due?", "The tax payment is due in three weeks.", "The tax payment is due in six months."],
+  "care-payment": ["How much notice does the fund require before withdrawal?", "The withdrawal notice period is 90 days.", "The withdrawal notice period is 30 days."],
+  "contractor-buffer": ["What role does this cash have?", "This cash is the only emergency reserve.", "This cash is surplus beyond the emergency reserve."],
+  "school-buffer": ["How long can the cash cover basic bills?", "The cash covers two months of basic bills.", "The cash covers six months of basic bills."],
+  "equipment-buffer": ["How much cash is set aside to replace the delivery van?", "The van replacement cash is $7,300.", "The van replacement cash is $3,700."],
+  "tuition-buffer": ["When is the next tuition installment due?", "The tuition installment is due in five weeks.", "The tuition installment is due in nine weeks."],
+  "card-balance": ["What interest rate is the credit-card balance charging?", "The credit-card balance is charging 26%.", "The credit-card balance is charging 16%."],
+  "mortgage-equity": ["Could the borrower afford the new installment if the investment paid nothing?", "The borrower cannot afford the new installment without investment income.", "The borrower can afford the new installment without investment income."],
+  "inventory-debt": ["Can the café cover an additional monthly installment?", "The café cannot cover an additional monthly installment.", "The café can cover an additional monthly installment."],
+  "commission-margin": ["What expense does the remaining money cover?", "The remaining money covers the mortgage payment.", "The remaining money exceeds the mortgage payment."],
+  "retirement-concentration": ["What expense does the pension leave uncovered?", "The pension leaves the housing expense uncovered.", "The pension leaves the food expense uncovered."],
+  "promised-return": ["What does the contract say about a guarantee?", "The contract provides no guarantee of returns.", "The contract provides a guarantee of returns."],
+  "inheritance-reserve": ["When is the court-ordered payment due?", "The court-ordered payment is due in two months.", "The court-ordered payment is due in six months."],
+  "small-business-payroll": ["What is the business account balance already needed for?", "The balance is needed for this month's payroll.", "The balance is surplus after this month's payroll."],
+  "small-business-payroll-heldout": ["What expense is the operating reserve earmarked for?", "The operating reserve is earmarked for the crew's payroll.", "The operating reserve is surplus after payroll is funded."]
+}
