@@ -240,6 +240,15 @@ const timer=setInterval(()=>{
            pane.querySelector('article.p2-task .p2-responses')?.querySelectorAll('section').length!==2)
           throw Error('Authentic paired native responses not shown');
       }
+      if(document.documentElement.dataset.authenticFollowup==='yes'){
+        const cross=pane.querySelector('[aria-label="Cross-Task Circuit Comparison"]');
+        if(!cross || cross.querySelectorAll('tbody tr').length!==8)
+          throw Error('Missing eight-family follow-up comparison');
+        const evidence=pane.querySelector('article [aria-label="Đọc nội dung exploratory"]');
+        if(!evidence || evidence.querySelectorAll('tbody tr').length!==6 ||
+           !evidence.textContent.includes('45 days'))
+          throw Error('Missing archived quotations or exploratory labels');
+      }
       [...pane.querySelectorAll('button')].find(x=>x.textContent==='Open Experiment 1 findings').click();
       return true;
     },
@@ -275,6 +284,7 @@ def main():
     p.add_argument("--targeted-trace-results", action="store_true")
     p.add_argument("--authentic-advice", action="store_true")
     p.add_argument("--authentic-results", action="store_true")
+    p.add_argument("--authentic-followup", action="store_true")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -296,7 +306,8 @@ def main():
             "targetedTraces":"yes" if args.targeted_traces else "no",
             "targetedTraceResults":"yes" if args.targeted_trace_results else "no",
             "authenticAdvice":"yes" if args.authentic_advice else "no",
-            "authenticResults":"yes" if args.authentic_results else "no"
+            "authenticResults":"yes" if args.authentic_results else "no",
+            "authenticFollowup":"yes" if args.authentic_followup else "no"
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

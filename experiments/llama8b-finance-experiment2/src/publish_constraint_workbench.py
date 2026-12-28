@@ -26,7 +26,8 @@ def execute(*args, env=None):
 
 def build_release(receipt, release, consolidation=None, factual=None, factual_results=None,
                   behavioral_controls=None, behavioral_results=None,
-                  targeted_trace_packet=None,targeted_trace_results=None,authentic_packet=None,authentic_results=None):
+                  targeted_trace_packet=None,targeted_trace_results=None,authentic_packet=None,authentic_results=None,
+                  authentic_followup=None,authentic_followup_results=None):
     if bool(consolidation)!=bool(factual):
         raise ValueError("A consolidated release requires both new receipts")
     extensions = ["--constraint-consolidated",consolidation,"--factual-confirmation",factual] if consolidation else []
@@ -52,6 +53,11 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
     if authentic_results:
         extensions.extend(("--authentic-results",authentic_results))
         qa.append("--authentic-results")
+    if authentic_followup:
+        extensions.extend(("--authentic-followup", authentic_followup))
+        qa.append("--authentic-followup")
+    if authentic_followup_results:
+        extensions.extend(("--authentic-followup-results", authentic_followup_results))
     with tempfile.TemporaryDirectory(prefix=".constraint-workbench-", dir=RUNTIME) as tmp:
         stage = Path(tmp)
         for pattern in ("*.ts", "*.tsx", "*.json", "*.css", "*.png", "FINAL_REPORT.md", "index.html", "inline.py"):

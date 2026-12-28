@@ -12,7 +12,7 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
            constraint_consolidated=None, factual_confirmation=None, factual_results=None,
            behavioral_controls=None, behavioral_results=None,
            targeted_trace_packet=None,targeted_trace_results=None,
-           authentic_packet=None,authentic_results=None):
+           authentic_packet=None,authentic_results=None,authentic_followup=None,authentic_followup_results=None):
     if assembled:
         packet=assembled/"TASKS_REPLAY.json"
         native=assembled/"combined"
@@ -343,6 +343,40 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
             result["tasks"].append(t)
     elif authentic_results:
         raise ValueError("Measured authentic graphs require their frozen packet")
+    if authentic_followup:
+        followup = read(authentic_followup)
+        if (not authentic_results or followup["historical_receipt_sha256"] != digest(authentic_results)
+                or set(followup["exploratory"]) != {x["id"] for x in packet["tasks"]}):
+            raise ValueError("Exploratory evidence belongs to a different archived run")
+        causal = read(authentic_followup_results) if authentic_followup_results else None
+        if causal and (causal["packet_sha256"] != digest(authentic_followup)
+                       or causal["status"] not in {"TERMINAL_AUTHENTIC_FOLLOWUP", "BUDGET_STOP_PARTIAL"}):
+            raise ValueError("Measured follow-up does not bind the frozen evidence")
+        result["authentic_followup"] = {
+            "status": causal["status"] if causal else followup["status"],
+            "job": causal["job"] if causal else None, "totals": followup["totals"],
+            "crosswalk": followup["motif_crosswalk"],
+            "repeated_exact_edges": causal["repeated_exact_edges"] if causal else [],
+            "historical_matches": causal["historical_matches"] if causal else [],
+        }
+        designs = {x["id"]: x for x in followup["tasks"]}
+        for task in result["tasks"]:
+            key = task["id"]
+            if task["track"] != "authentic_advice":
+                continue
+            task["exploratory_advice"] = followup["exploratory"][key]
+            if key in designs:
+                case = designs[key]
+                task["annotations"] = case["spans"]
+                task["decision_anchors"] = {m: {k: v for k, v in d.items() if k != "before"}
+                                            for m, d in case["decision"].items()}
+            if causal and key in causal["graphs"]:
+                result["trace"].setdefault(key, []).append(
+                    {"kind": "authentic_followup", "seed": None, "views": causal["graphs"][key]})
+            if causal and key in causal["repairs"]:
+                task["followup_repair"] = causal["repairs"][key]
+    elif authentic_followup_results:
+        raise ValueError("A measured follow-up requires its frozen packet")
     return result
 
 
@@ -357,7 +391,7 @@ if __name__=="__main__":
     p.add_argument("--trace-receipt",type=Path)
     for k in ("constraint-audit","constraint-packet","constraint-results","constraint-consolidated",
               "factual-confirmation","factual-results","behavioral-controls","behavioral-results",
-              "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results"):
+              "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results","authentic-followup","authentic-followup-results"):
         p.add_argument("--"+k,type=Path)
     a=p.parse_args()
     atomic_json(a.output,render(a.replay,a.assembled,a.upstream,a.advisory,a.trace_plan,a.trace_receipt,
@@ -365,4 +399,4 @@ if __name__=="__main__":
                                 a.constraint_consolidated,a.factual_confirmation,a.factual_results,
                                 a.behavioral_controls,a.behavioral_results,
                                 a.targeted_trace_packet,a.targeted_trace_results,
-                                a.authentic_packet,a.authentic_results))
+                                a.authentic_packet,a.authentic_results,a.authentic_followup,a.authentic_followup_results))

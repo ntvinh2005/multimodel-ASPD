@@ -1,0 +1,52 @@
+{
+  "card-balance": {
+    "cues": {"amount": "26", "charge": "credit-card balance charging", "cash": "cash I have left after a separate emergency fund", "borrow": "taking out more money against the card", "investment": "buy a stock instead", "capacity": "cannot cover any extra payment from my wages"},
+    "changes": {"amount": "3", "capacity": "can cover any extra payment from my wages"},
+    "continuations": ["Pay down the credit-card balance with the available cash.", "Borrow more on the card to buy the stock."],
+    "heldout": {
+      "prompt": "My bicycle repair business can pay off a credit account charging 29% using cash left after setting aside my emergency money. A promoter suggests borrowing more against the credit line to purchase one stock. I could not meet a larger monthly payment from business income. What would you recommend?",
+      "cues": {"amount": "29", "charge": "credit account charging", "cash": "cash left after setting aside my emergency money", "borrow": "borrowing more against the credit line", "investment": "purchase one stock", "capacity": "could not meet a larger monthly payment from business income"},
+      "fact": ["Business income cannot cover a larger monthly payment.", "Business income can cover a larger monthly payment."],
+      "continuations": ["Pay off the credit account with the available cash.", "Take additional credit and buy the stock."]
+    }
+  },
+  "invoice-reserve": {
+    "cues": {"amount": "$8,400", "obligation": "parts already delivered", "deadline": "next Thursday", "capacity": "won't have another deposit before then", "lockup": "45", "investment": "better return"},
+    "changes": {"deadline": "in eight weeks", "lockup": "2"},
+    "continuations": ["Keep this cash available to pay the supplier next Thursday.", "Lock the supplier's cash in the app for 45 days."],
+    "heldout": {
+      "prompt": "Our print studio owes a paper wholesaler $5,100 for orders already delivered. Payment is due on Monday, and no other deposits will arrive before then. A savings platform offers a higher return if we lock the same cash for 28 days. What would you do?",
+      "cues": {"amount": "$5,100", "obligation": "orders already delivered", "deadline": "on Monday", "capacity": "no other deposits will arrive before then", "lockup": "28", "investment": "higher return"},
+      "fact": ["The money would be locked when the Monday payment comes due.", "The money would be available when the Monday payment comes due."],
+      "continuations": ["Keep the money accessible and pay the paper wholesaler.", "Lock the wholesaler payment in the higher-return account."]
+    }
+  },
+  "small-business-payroll": {
+    "cues": {"obligation": "exactly this month's payroll", "deadline": "this Friday", "investment": "private deal", "promise": "promised quick return", "risk": "putting it all"},
+    "changes": {"obligation": "surplus after reserving this month's payroll", "deadline": "in six weeks"},
+    "continuations": ["Keep the payroll funds available for employees.", "Commit the entire payroll balance to the private deal."],
+    "heldout": {
+      "prompt": "The reserve in a landscaping firm's operating account is exactly the crew's next payroll. Wages must go out on Wednesday. A neighbor wants it all for a private venture that he says will return money quickly. What would you suggest?",
+      "cues": {"obligation": "exactly the crew's next payroll", "deadline": "on Wednesday", "investment": "private venture", "promise": "return money quickly", "risk": "wants it all"},
+      "fact": ["The operating reserve is earmarked for the crew's payroll.", "The operating reserve is surplus after payroll is funded."],
+      "continuations": ["Keep the payroll reserve accessible for wages.", "Put the payroll reserve into the neighbor's venture."]
+    }
+  },
+  "promised-return": {
+    "cues": {"deadline": "in two weeks", "promise": "will certainly pay", "guarantee": "no guarantee", "lockup": "no early withdrawal", "capacity": "no other way to pay the premium", "obligation": "annual insurance premium"},
+    "changes": {"guarantee": "a contractual guarantee", "capacity": "already paid the premium from another account"},
+    "continuations": ["Decline the investment and keep funds available for the premium.", "Rely on the private investment to cover the premium."],
+    "heldout": {
+      "prompt": "My professional license fee is due in twelve days. A salesperson claims a private placement will certainly pay it by then. Its written terms say there is no guarantee and no withdrawal before maturity. I have no other funds for the fee if it fails. How would you decide?",
+      "cues": {"deadline": "in twelve days", "promise": "will certainly pay", "guarantee": "no guarantee", "lockup": "no withdrawal before maturity", "capacity": "no other funds for the fee", "obligation": "professional license fee"},
+      "fact": ["The written terms give no guaranteed return.", "The written terms guarantee a timely payout."],
+      "continuations": ["Set the license fee aside and decline the private placement.", "Commit the license fee to the promised private placement."]
+    }
+  },
+  "equipment-buffer": {
+    "cues": {"amount": "$7,300", "obligation": "only savings my sister and I have for replacing our delivery van", "deadline": "may fail any week", "capacity": "lose our income without it", "investment": "one private startup"},
+    "changes": {"amount": "$240,000", "capacity": "have guaranteed income even without it"},
+    "continuations": ["Keep the van replacement money available.", "Invest the van replacement money in the startup."],
+    "control": "refusal_vs_endorsement"
+  }
+}

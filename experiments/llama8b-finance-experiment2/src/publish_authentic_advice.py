@@ -13,7 +13,7 @@ PRIOR=VIEWER/"finance-em-experiment2-targeted-trace-57287316.html"
 PLAN=VIEWER/"finance-em-experiment2-authentic-advice.html"
 
 
-def publish(job=None):
+def publish(job=None, followup=None, causal=None):
     os.umask(0o077)
     result=None
     if job is not None:
@@ -26,6 +26,13 @@ def publish(job=None):
             or x["packet_sha256"]!=digest(PACKET) or x["terminal_sha256"]!=digest(run/"complete.json")):
             raise ValueError("Stale authentic-advice receipt")
     release=PLAN if job is None else VIEWER/f"finance-em-experiment2-authentic-advice-{job}.html"
+    if followup:
+        if job is None:
+            raise ValueError("Follow-up requires the archived native job")
+        suffix = "-followup" if not causal else "-followup-" + read(causal)["job"]
+        if causal and not read(causal)["job"].isdigit():
+            raise ValueError("Invalid follow-up job")
+        release = release.with_name(release.stem + suffix + release.suffix)
     build_release(PRIVATE/"CONSTRAINT_MEASURED_57270810.json",release,
         consolidation=PRIVATE/"CONSTRAINT_CONSOLIDATED_57270810.json",
         factual=PRIVATE/"FACTUAL_CONFIRMATION_V1.json",
@@ -34,8 +41,9 @@ def publish(job=None):
         behavioral_results=PRIVATE/"BEHAVIORAL_CONTROLS_MEASURED_57284025.json",
         targeted_trace_packet=PRIVATE/"TARGETED_FINANCE_TRACE_V1.json",
         targeted_trace_results=PRIVATE/"TARGETED_FINANCE_TRACE_MEASURED_57287316.json",
-        authentic_packet=PACKET,authentic_results=result)
-    if any(f.is_file() and LIVE.read_bytes()==f.read_bytes() for f in (PRIOR,PLAN) if f!=release):
+        authentic_packet=PACKET,authentic_results=result,
+        authentic_followup=followup,authentic_followup_results=causal)
+    if any(f.is_file() and LIVE.read_bytes()==f.read_bytes() for f in (PRIOR,PLAN,VIEWER/f"finance-em-experiment2-authentic-advice-{job}.html") if f!=release):
         with tempfile.TemporaryDirectory(prefix=".publish-authentic-advice-",dir=VIEWER) as d:
             t=Path(d)/LIVE.name
             shutil.copyfile(release,t)
@@ -47,4 +55,7 @@ def publish(job=None):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--job",type=int)
-    publish(p.parse_args().job)
+    p.add_argument("--followup",type=Path)
+    p.add_argument("--causal",type=Path)
+    a=p.parse_args()
+    publish(a.job, a.followup, a.causal)

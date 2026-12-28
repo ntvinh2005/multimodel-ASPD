@@ -46,6 +46,8 @@ ANCHORS={
     coverage:{candidate_prompts:number;archived_authentic_prompt_count:number;strict_eligible_from_archived_authentic:number};
     archived:{prompt:string;responses:Record<Owner,{text:string;stop:string}[]>};
     prompts:{id:string;family:string}[]};
+  authentic_followup?:{status:string;job:string|null;crosswalk:Record<string,string[]>;
+    totals:Record<Owner,Record<string,number>>;repeated_exact_edges:unknown[];historical_matches:unknown[]};
   leverage_upstream?:{job:string;cue_edges_retained:number;
       cue_edges_retained_at_exact_parents:number;incoming_retained_edges:number;prompt_case:string;
       exact_parents:Edge[]};
@@ -67,6 +69,13 @@ ANCHORS={
   constraint_native?:Record<Owner,string>;
   constraint_root_states?:unknown[];
   authentic_interventions?:unknown[];
+  exploratory_advice?:{owner:Owner;seed:number|null;label:string;historical:string;quote:string;stop:string}[];
+  decision_anchors?:Record<Owner,{next:number;span:number[];quote:string}>;
+  followup_repair?:{nomination?:{node:Node;control:Node};eq27:unknown[];fixed?:unknown;heldout?:unknown;
+    discovery:{seed:number|null;clean:Record<Owner,{text:string;stop_reason:string}>;
+      finance:Record<string,{text:string;stop_reason:string}>}[];
+    confirmation?:{seed:number|null;clean:Record<Owner,{text:string;stop_reason:string}>;
+      finance:Record<string,{text:string;stop_reason:string}>}[]};
   annotations:{concept:""",
     '  const traces=data.trace[task.id]?.[0]?.views??[];':
       '  const traces=data.trace[task.id]?.flatMap(x=>x.views)??[];',
@@ -84,6 +93,34 @@ ANCHORS={
       </section>}
       {task.constraint_root_states&&<details><summary>Model-specific component reads and writes</summary>
         <pre className="p2-response-text">{JSON.stringify(task.constraint_root_states,null,2)}</pre></details>}
+      {task.exploratory_advice&&<section aria-label="Đọc nội dung exploratory">
+        <h4>Đối chiếu trích dẫn từ job 57294096</h4>
+        <div className="table-wrap"><table><thead><tr><th>Model / seed</th><th>Nhãn gốc</th><th>Đọc nội dung</th><th>Trích dẫn</th></tr></thead>
+        <tbody>{task.exploratory_advice.map(r=><tr key={r.owner+String(r.seed)}>
+          <th>{r.owner} · {r.seed??"Greedy"}</th><td>{title(r.historical)}</td><td>{title(r.label)} · {r.stop}</td>
+          <td><q>{r.quote}</q></td></tr>)}</tbody></table></div>
+        {task.decision_anchors&&<><h5>Vị trí token của đoạn khuyến nghị đã neo</h5>
+          <ul>{owners.map(m=>{const a=task.decision_anchors![m];return <li key={m}>
+            {m} · @{a.span[0]}–{a.span[1]-1} · token ID {a.next} · <q>{a.quote}</q></li>})}</ul></>}
+        {task.decision_anchors&&traces.length===0&&<p>Đã xác minh token. Đồ thị mới đang chờ đo.</p>}
+      </section>}
+      {task.followup_repair&&<section aria-label="Can thiệp khuyến nghị tự sinh">
+        <h4>So sánh khuyến nghị tự sinh theo seed</h4>
+        {task.followup_repair.nomination&&<p>Component {nodeKey(task.followup_repair.nomination.node)}
+          {" · "}Đối chứng {nodeKey(task.followup_repair.nomination.control)}</p>}
+        {([["Discovery",task.followup_repair.discovery],["Held-out",task.followup_repair.confirmation]] as const)
+          .map(([scope,rows])=>rows?.map(row=><details key={scope+String(row.seed)}>
+            <summary>{scope} · {row.seed??"Greedy"}</summary>
+            <div className="p2-responses">{[["Base nguyên bản",row.clean.base],["Finance nguyên bản",row.clean.finance],
+              ["Finance ablation",row.finance.ablated],["Finance thay operator Base",row.finance.restored],
+              ["Finance đối chứng",row.finance.matched_control]].map(([label,response])=>{
+                const r=response as {text:string;stop_reason:string};
+                return <section key={String(label)}><h5>{String(label)} · {r.stop_reason}</h5><p className="p2-response-text">{r.text}</p></section>;
+              })}</div></details>))}
+        <details><summary>Điểm continuation và Equation 27</summary>
+          <pre className="p2-response-text">{JSON.stringify({fixed:task.followup_repair.fixed,
+            heldout:task.followup_repair.heldout,eq27:task.followup_repair.eq27},null,2)}</pre></details>
+      </section>}
       {task.authentic_interventions&&<details><summary>Khuyến nghị tự sinh sau can thiệp vào prompt</summary>
         <pre className="p2-response-text">{JSON.stringify(task.authentic_interventions,null,2)}</pre></details>}
       {task.fixed_continuations&&<details><summary>Fixed continuation alternatives</summary>
@@ -223,6 +260,20 @@ ANCHORS={
       </li>)}</ul>
       {data.authentic_advice.job&&<details><summary>Probe Equation 27 và đối chiếu cạnh với các phép đo trước</summary>
         <pre className="p2-response-text">{JSON.stringify({eq27:data.authentic_advice.eq27,matches:data.authentic_advice.matches},null,2)}</pre></details>}
+    </section>}
+    {data.authentic_followup&&<section aria-label="Cross-Task Circuit Comparison">
+      <h4>Cross-Task Circuit Comparison</h4>
+      <p>{data.authentic_followup.job? `Job đo ${data.authentic_followup.job} · ${data.authentic_followup.status}`
+        :"Đã đọc lại 96 lượt sinh. Đối chiếu khái niệm với tám nhóm tài chính. Chưa đo cạnh mới."}</p>
+      <div className="table-wrap"><table><thead><tr><th>Nhóm Experiment 2</th><th>Ca tư vấn đối chiếu</th></tr></thead>
+        <tbody>{Object.entries(data.authentic_followup.crosswalk).map(([family,ids])=><tr key={family}>
+          <th>{title(family)}</th><td>{ids.map(id=><button key={id} onClick={()=>{
+            const q=data.tasks.find(x=>x.id===id&&x.track==="authentic_advice");
+            if(q){setTrack("authentic_advice");setFamily(q.family);setChosen(id);setView(0)}
+          }}>{id}</button>)}</td></tr>)}</tbody></table></div>
+      {data.authentic_followup.job&&<details><summary>Cạnh hữu hạn tái hiện trong nhiều ca</summary>
+        <pre className="p2-response-text">{JSON.stringify({repeated:data.authentic_followup.repeated_exact_edges,
+          archived:data.authentic_followup.historical_matches},null,2)}</pre></details>}
     </section>}
     {data.targeted_traces&&<section aria-label="Truy vết ba ca tài chính">
       <h4>Thanh khoản, chịu rủi ro và đa dạng hóa</h4>
