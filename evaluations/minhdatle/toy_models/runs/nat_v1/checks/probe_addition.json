@@ -1,0 +1,396 @@
+{
+ "n_inputs": 4096,
+ "digits": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "base": {
+  "BA": 0.367,
+  "G_below": 0.688,
+  "P_below": 0.63,
+  "carry": 0.59,
+  "answer": 0.255
+ },
+ "models": {
+  "1": {
+   "group": "REF",
+   "layers": 2,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.367,
+     "G_below": 1.0,
+     "P_below": 0.64,
+     "carry": 0.937,
+     "answer": 0.308
+    },
+    "PRE2": {
+     "BA": 0.357,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 0.939,
+     "answer": 0.319
+    },
+    "MID2": {
+     "BA": 0.999,
+     "G_below": 1.0,
+     "P_below": 0.976,
+     "carry": 1.0,
+     "answer": 0.636
+    },
+    "OUT": {
+     "BA": 0.912,
+     "G_below": 0.766,
+     "P_below": 0.747,
+     "carry": 0.715,
+     "answer": 1.0
+    }
+   }
+  },
+  "2": {
+   "group": "REF",
+   "layers": 2,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.367,
+     "G_below": 0.994,
+     "P_below": 0.663,
+     "carry": 0.929,
+     "answer": 0.309
+    },
+    "PRE2": {
+     "BA": 0.358,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 0.932,
+     "answer": 0.313
+    },
+    "MID2": {
+     "BA": 0.81,
+     "G_below": 1.0,
+     "P_below": 0.998,
+     "carry": 1.0,
+     "answer": 0.585
+    },
+    "OUT": {
+     "BA": 0.931,
+     "G_below": 0.773,
+     "P_below": 0.862,
+     "carry": 0.73,
+     "answer": 1.0
+    }
+   }
+  },
+  "3": {
+   "group": "REF",
+   "layers": 2,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.365,
+     "G_below": 1.0,
+     "P_below": 0.955,
+     "carry": 0.947,
+     "answer": 0.316
+    },
+    "PRE2": {
+     "BA": 0.354,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 0.955,
+     "answer": 0.32
+    },
+    "MID2": {
+     "BA": 0.933,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 1.0,
+     "answer": 0.602
+    },
+    "OUT": {
+     "BA": 0.992,
+     "G_below": 0.882,
+     "P_below": 0.986,
+     "carry": 0.851,
+     "answer": 1.0
+    }
+   }
+  },
+  "4": {
+   "group": "REF",
+   "layers": 2,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.524,
+     "G_below": 0.876,
+     "P_below": 0.623,
+     "carry": 0.832,
+     "answer": 0.352
+    },
+    "PRE2": {
+     "BA": 1.0,
+     "G_below": 0.814,
+     "P_below": 0.635,
+     "carry": 0.784,
+     "answer": 0.594
+    },
+    "MID2": {
+     "BA": 1.0,
+     "G_below": 0.927,
+     "P_below": 0.856,
+     "carry": 1.0,
+     "answer": 0.637
+    },
+    "OUT": {
+     "BA": 0.958,
+     "G_below": 0.77,
+     "P_below": 0.794,
+     "carry": 0.763,
+     "answer": 1.0
+    }
+   }
+  },
+  "5": {
+   "group": "L1",
+   "layers": 1,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.367,
+     "G_below": 1.0,
+     "P_below": 0.661,
+     "carry": 0.986,
+     "answer": 0.344
+    },
+    "OUT": {
+     "BA": 0.951,
+     "G_below": 0.985,
+     "P_below": 0.947,
+     "carry": 0.972,
+     "answer": 1.0
+    }
+   }
+  },
+  "6": {
+   "group": "L1",
+   "layers": 1,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.75,
+     "G_below": 1.0,
+     "P_below": 0.691,
+     "carry": 0.942,
+     "answer": 0.365
+    },
+    "OUT": {
+     "BA": 0.924,
+     "G_below": 0.967,
+     "P_below": 0.918,
+     "carry": 0.96,
+     "answer": 0.999
+    }
+   }
+  },
+  "7": {
+   "group": "L1_H1",
+   "layers": 1,
+   "probe": {
+    "model's true-sum accuracy": 0.917,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.367,
+     "G_below": 0.706,
+     "P_below": 0.63,
+     "carry": 0.641,
+     "answer": 0.26
+    },
+    "OUT": {
+     "BA": 0.949,
+     "G_below": 0.784,
+     "P_below": 0.848,
+     "carry": 0.706,
+     "answer": 0.901
+    }
+   }
+  },
+  "8": {
+   "group": "L1_H1",
+   "layers": 1,
+   "probe": {
+    "model's true-sum accuracy": 0.907,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.368,
+     "G_below": 0.714,
+     "P_below": 0.629,
+     "carry": 0.644,
+     "answer": 0.264
+    },
+    "OUT": {
+     "BA": 0.946,
+     "G_below": 0.779,
+     "P_below": 0.858,
+     "carry": 0.7,
+     "answer": 0.895
+    }
+   }
+  },
+  "9": {
+   "group": "WIDE",
+   "layers": 2,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.995,
+     "G_below": 1.0,
+     "P_below": 0.834,
+     "carry": 0.935,
+     "answer": 0.511
+    },
+    "PRE2": {
+     "BA": 1.0,
+     "G_below": 1.0,
+     "P_below": 0.997,
+     "carry": 0.922,
+     "answer": 0.767
+    },
+    "MID2": {
+     "BA": 1.0,
+     "G_below": 1.0,
+     "P_below": 0.992,
+     "carry": 1.0,
+     "answer": 0.867
+    },
+    "OUT": {
+     "BA": 0.996,
+     "G_below": 0.955,
+     "P_below": 0.94,
+     "carry": 0.991,
+     "answer": 1.0
+    }
+   }
+  },
+  "10": {
+   "group": "L3",
+   "layers": 3,
+   "probe": {
+    "model's true-sum accuracy": 1.0,
+    "PRE1": {
+     "BA": 0.367,
+     "G_below": 0.688,
+     "P_below": 0.63,
+     "carry": 0.59,
+     "answer": 0.255
+    },
+    "MID1": {
+     "BA": 0.367,
+     "G_below": 1.0,
+     "P_below": 0.624,
+     "carry": 0.963,
+     "answer": 0.32
+    },
+    "PRE2": {
+     "BA": 0.375,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 0.968,
+     "answer": 0.337
+    },
+    "MID2": {
+     "BA": 0.714,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 0.983,
+     "answer": 0.552
+    },
+    "PRE3": {
+     "BA": 1.0,
+     "G_below": 1.0,
+     "P_below": 1.0,
+     "carry": 0.976,
+     "answer": 0.913
+    },
+    "MID3": {
+     "BA": 1.0,
+     "G_below": 0.998,
+     "P_below": 0.994,
+     "carry": 1.0,
+     "answer": 0.861
+    },
+    "OUT": {
+     "BA": 0.952,
+     "G_below": 0.813,
+     "P_below": 0.839,
+     "carry": 0.804,
+     "answer": 1.0
+    }
+   }
+  }
+ }
+}

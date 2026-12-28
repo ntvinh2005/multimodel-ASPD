@@ -1,0 +1,30 @@
+health PRE: {"theta": 2.5277, "alive": 124, "dead": 388, "effective_size": 69.7, "top1pct_share": 0.224, "top10pct_share": 0.817, "active_per_anchor": 7.99, "active_min": 3, "active_max": 19, "anchors_with_nothing_active": 0.0, "active_by_token": {"operand digit": 8.22, "'+' and '='": 6.86, "query '?'": 7.99}, "on_at_90pct_of_query_anchors": 4, "on_at_25pct_of_all_anchors": 7, "distinct_patterns": 13461, "anchors": 73728, "R2_pass": false, "agreement_with_pool_gate": 0.9981}
+health MID: {"theta": 0.9705, "alive": 510, "dead": 2, "effective_size": 147.8, "top1pct_share": 0.18, "top10pct_share": 0.606, "active_per_anchor": 8.01, "active_min": 2, "active_max": 19, "anchors_with_nothing_active": 0.0, "active_by_token": {"operand digit": 8.15, "'+' and '='": 8.61, "query '?'": 7.56}, "on_at_90pct_of_query_anchors": 0, "on_at_25pct_of_all_anchors": 2, "distinct_patterns": 49212, "anchors": 73728, "R2_pass": true, "agreement_with_pool_gate": 0.9947}
+labels: {'unlabelled': 978, 'token': 24, 'BA': 13, 'answer': 1, 'carry1': 6, 'nine_below': 2} | cells that have a feature (AUROC >= 0.9): {'token': {'cells': 13, 'with_feature': 13}, 'BA': {'cells': 120, 'with_feature': 60}, 'carry1': {'cells': 12, 'with_feature': 12}, 'prop': {'cells': 5, 'with_feature': 5}, 'nine_below': {'cells': 6, 'with_feature': 6}, 'answer': {'cells': 70, 'with_feature': 15}}
+model  1 REF      d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.8278 (pool gate 0.8277) | PRE FVU 0.043 by layer [0.0006, 0.0862] query [nan, 0.5165] | MID FVU 0.029 by layer [0.0224, 0.0351] query [0.1146, 0.0094] | internal FVU median (query) 0.058 (pool gate 0.058)
+model  2 REF      d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.8577 (pool gate 0.8577) | PRE FVU 0.017 by layer [0.0006, 0.034] query [nan, 0.3093] | MID FVU 0.017 by layer [0.0092, 0.0242] query [0.1225, 0.0091] | internal FVU median (query) 0.062 (pool gate 0.062)
+model  3 REF      d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.9118 (pool gate 0.9121) | PRE FVU 0.033 by layer [0.0006, 0.0657] query [nan, 0.4098] | MID FVU 0.023 by layer [0.0239, 0.0224] query [0.1895, 0.0132] | internal FVU median (query) 0.076 (pool gate 0.076)
+model  4 REF      d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.8460 (pool gate 0.8460) | PRE FVU 0.013 by layer [0.0007, 0.0259] query [nan, 0.0899] | MID FVU 0.013 by layer [0.0058, 0.0199] query [0.0056, 0.0084] | internal FVU median (query) 0.005 (pool gate 0.005)
+model  5 SHALLOW  d128-L1-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.9669 (pool gate 0.9671) | PRE FVU 0.001 by layer [0.0006] query [nan] | MID FVU 0.087 by layer [0.0873] query [0.0865] | internal FVU median (query) 0.067 (pool gate 0.067)
+model  6 SHALLOW  d128-L1-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.9467 (pool gate 0.9468) | PRE FVU 0.001 by layer [0.0007] query [nan] | MID FVU 0.091 by layer [0.0913] query [0.065] | internal FVU median (query) 0.063 (pool gate 0.063)
+model  7 SHALLOW  d128-L1-H4-ff512-silu  S0   acc 0.9999 -> replaced 0.9128 (pool gate 0.9130) | PRE FVU 0.001 by layer [0.0007] query [nan] | MID FVU 0.120 by layer [0.1197] query [0.1194] | internal FVU median (query) 0.076 (pool gate 0.076)
+model  8 NOCASC   d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.9415 (pool gate 0.9417) | PRE FVU 0.006 by layer [0.0007, 0.0117] query [nan, 0.0047] | MID FVU 0.009 by layer [0.0064, 0.0121] query [0.0054, 0.0168] | internal FVU median (query) 0.003 (pool gate 0.003)
+model  9 NOCASC   d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.9128 (pool gate 0.9130) | PRE FVU 0.005 by layer [0.0006, 0.0088] query [nan, 0.0041] | MID FVU 0.011 by layer [0.0118, 0.0099] query [0.0072, 0.0132] | internal FVU median (query) 0.002 (pool gate 0.002)
+model 10 NOCARRY  d128-L2-H4-ff512-silu  S0   acc 1.0000 -> replaced 0.9993 (pool gate 0.9993) | PRE FVU 0.075 by layer [0.0008, 0.1487] query [nan, 0.1152] | MID FVU 0.088 by layer [0.0554, 0.1197] query [0.0163, 0.0227] | internal FVU median (query) 0.012 (pool gate 0.012)
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}
+use test model  1: clean margin 17.96, floor 0.00e+00
+use test model  2: clean margin 17.89, floor 0.00e+00
+use test model  3: clean margin 17.95, floor 0.00e+00
+use test model  4: clean margin 17.97, floor 0.00e+00
+use test model  5: clean margin 21.75, floor 0.00e+00
+use test model  6: clean margin 19.41, floor 0.00e+00
+use test model  7: clean margin 17.55, floor 0.00e+00
+use test model  8: clean margin 17.81, floor 0.00e+00
+use test model  9: clean margin 17.85, floor 0.00e+00
+use test model 10: clean margin 51.31, floor 0.00e+00
+Q1: {"a_tokens_with_a_PRE_feature": 12, "a_token_features_used_share": 0.7611, "a_pass": false, "b_within_feature_auroc": 0.7073, "b_carry_features": 8, "b_negative_pairs": 12, "b_scorable": false, "b_pass": false, "b_pooled_auroc_all_families": 0.7768726348876953, "c_negative_used_rate": 0.25, "c_negative_pairs": 12, "c_pass": false}
+  token       REF: used 67/96 kappa 0.388 write 0.0456 read 1.00  SHALLOW: used 44/72 kappa 0.561 write 0.0412 read 0.99  NOCASC: used 34/48 kappa 0.380 write 0.0460 read 1.00  NOCARRY: used 18/24 kappa 0.367 write 0.0623 read 1.00
+  BA          REF: used 25/52 kappa 0.163 write 0.0158 read 0.93  SHALLOW: used 9/39 kappa 0.162 write 0.0036 read 0.85  NOCASC: used 17/26 kappa 0.203 write 0.0277 read 0.99  NOCARRY: used 5/13 kappa 0.117 write 0.0123 read 0.99
+  answer      REF: used 2/4 kappa 0.004 write 0.0027 read 0.91  SHALLOW: used 0/3 kappa 0.000 write 0.0011 read 0.85  NOCASC: used 0/2 kappa 0.006 write 0.0352 read 1.00  NOCARRY: used 1/1 kappa 0.000 write 0.0109 read 1.00
+  carry1      REF: used 18/24 kappa 0.427 write 0.1118 read 1.00  SHALLOW: used 7/18 kappa 0.292 write 0.0671 read 0.95  NOCASC: used 5/12 kappa 0.173 write 0.0442 read 0.98  NOCARRY: used 3/6 kappa 0.038 write 0.0116 read 0.94
+  nine_below  REF: used 4/8 kappa 0.060 write 0.0063 read 0.99  SHALLOW: used 0/6 kappa -0.011 write 0.0121 read 0.92  NOCASC: used 0/4 kappa 0.003 write 0.0005 read 0.93  NOCARRY: used 0/2 kappa -0.002 write 0.0006 read 0.91

@@ -1,0 +1,6 @@
+d096de08514b1d0c64af57aa9ad1949f439477c9ae63c1febaa65612cad5f8c3  tasks.py
+a96a1748b8995a106421b7c9be58c11c6d7e47639c230148c9eebd1deb6e0a47  model.py
+9193e4b389394c6ca7318a8cc0f9df21da196b2f1fcb345552c915f5a9509f1f  train_task.py
+name, memory.total [MiB], compute_mode
+NVIDIA B200, 183359 MiB, Default
+MPS daemon started

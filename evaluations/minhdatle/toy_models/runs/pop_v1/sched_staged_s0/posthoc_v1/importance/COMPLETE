@@ -1,0 +1,8 @@
+{
+  "sha256": {
+    "importance.safetensors": "623749a8b82ca30cf13d1c1da73c7f099dbb0b28e9dfd003465c0907cf8bc44b",
+    "importance_meta.json": "42c558ff9105acde68abee30a5afa89d4a06943bb74197b4fccf42c6dcdd1fea",
+    "manifest.json": "168999414eff8fe4bae647b219f7d8af38bbbb79b2b861a4bb29153e75ebeee9"
+  },
+  "status": "COMPLETE"
+}

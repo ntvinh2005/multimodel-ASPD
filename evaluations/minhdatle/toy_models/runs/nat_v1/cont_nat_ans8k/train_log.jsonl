@@ -1,0 +1,17 @@
+{"phase": "continue", "step": 0, "int_fvu": {"PRE": 0.0043, "MID": 0.0186}, "answer_ce_mean": 0.6034, "sec": 2.2}
+{"phase": "continue", "step": 500, "int_fvu": {"PRE": 0.0036, "MID": 0.0181}, "answer_ce_mean": 0.0647, "sec": 217.3}
+{"phase": "continue", "step": 1000, "int_fvu": {"PRE": 0.003, "MID": 0.0172}, "answer_ce_mean": 0.0432, "sec": 433.0}
+{"phase": "continue", "step": 1500, "int_fvu": {"PRE": 0.0027, "MID": 0.0166}, "answer_ce_mean": 0.0379, "sec": 648.3}
+{"phase": "continue", "step": 2000, "int_fvu": {"PRE": 0.0026, "MID": 0.0165}, "answer_ce_mean": 0.0343, "sec": 863.3}
+{"phase": "continue", "step": 2500, "int_fvu": {"PRE": 0.0024, "MID": 0.016}, "answer_ce_mean": 0.0443, "sec": 1079.3}
+{"phase": "continue", "step": 3000, "int_fvu": {"PRE": 0.0023, "MID": 0.016}, "answer_ce_mean": 0.0335, "sec": 1295.1}
+{"phase": "continue", "step": 3500, "int_fvu": {"PRE": 0.0021, "MID": 0.0157}, "answer_ce_mean": 0.0288, "sec": 1510.5}
+{"phase": "continue", "step": 4000, "int_fvu": {"PRE": 0.0022, "MID": 0.0156}, "answer_ce_mean": 0.0287, "sec": 1726.3}
+{"phase": "continue", "step": 4500, "int_fvu": {"PRE": 0.0021, "MID": 0.0156}, "answer_ce_mean": 0.0256, "sec": 1942.0}
+{"phase": "continue", "step": 5000, "int_fvu": {"PRE": 0.0021, "MID": 0.0154}, "answer_ce_mean": 0.0286, "sec": 2158.0}
+{"phase": "continue", "step": 5500, "int_fvu": {"PRE": 0.002, "MID": 0.0152}, "answer_ce_mean": 0.026, "sec": 2373.7}
+{"phase": "continue", "step": 6000, "int_fvu": {"PRE": 0.002, "MID": 0.0151}, "answer_ce_mean": 0.0271, "sec": 2589.9}
+{"phase": "continue", "step": 6500, "int_fvu": {"PRE": 0.002, "MID": 0.0151}, "answer_ce_mean": 0.0294, "sec": 2806.2}
+{"phase": "continue", "step": 7000, "int_fvu": {"PRE": 0.0019, "MID": 0.015}, "answer_ce_mean": 0.0243, "sec": 3022.0}
+{"phase": "continue", "step": 7500, "int_fvu": {"PRE": 0.002, "MID": 0.0152}, "answer_ce_mean": 0.0265, "sec": 3237.4}
+{"phase": "continue", "step": 7999, "int_fvu": {"PRE": 0.0019, "MID": 0.0153}, "answer_ce_mean": 0.0271, "sec": 3432.8}

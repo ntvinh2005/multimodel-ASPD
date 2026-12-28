@@ -1,0 +1,42 @@
+# Parent sets on a trained design-2 toy run (addition, population 1). TOY MODELS: not a result about real models.
+# The backend kind must read "toy" for the post-hoc package's config check; the backend actually used is
+# code/posthoc_run.py (Design2Backend) and every manifest records that under provenance.
+# Values follow the approved real-run config (v31_500m_validation_v1.yaml) except where a comment says why not.
+schema_version: 1
+experiment_id: posthoc_toy_pop_v1_parents_v1
+
+backend:
+  kind: toy
+  options:
+    seed: 0
+    device: cpu
+    split: confirmation
+    num_threads: 3
+
+anchors:
+  importance_pools: 8          # 8 pools of 512 inputs x 18 tokens = 73,728 anchors (real run: 50 x 2,048 = 102,400)
+  edge_pools: 4                # 36,864 anchors, disjoint from the importance pools
+  edge_anchor_source: disjoint_after_importance
+
+representatives:
+  screening_metric: beta
+  k_rep: 3
+  tau_rep: 0.17                # same rule as the real run: half of beta_ref = sqrt((1 - FVU) / K); here K = 8, FVU about 0.05
+
+edges:
+  downstream_gates:
+    mode: screened
+    count: null
+    min_importance_fires: 50
+  max_anchors_per_gate: 20
+  anchor_sampling: seeded_random
+  anchor_seed: 0
+  anchors_per_backward: 16     # cost knob only
+  ablation_check_records: 50
+
+parents:
+  k_par: 10
+  tau: 0.0
+
+comparison:
+  model_pairs: all

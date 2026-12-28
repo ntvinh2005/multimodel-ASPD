@@ -1,0 +1,5 @@
+/var/spool/slurmd/job55563755/slurm_script: line 24: 2689601 Killed                  $PY -u train_models.py --n "$n" --out "$OUT" --steps 400 --eval-every 400 > "$OUT/$label-$n.log" 2>&1
+/var/spool/slurmd/job55563755/slurm_script: line 24: 2689602 Killed                  $PY -u train_models.py --n "$n" --out "$OUT" --steps 400 --eval-every 400 > "$OUT/$label-$n.log" 2>&1
+/var/spool/slurmd/job55563755/slurm_script: line 24: 2689603 Killed                  $PY -u train_models.py --n "$n" --out "$OUT" --steps 400 --eval-every 400 > "$OUT/$label-$n.log" 2>&1
+/var/spool/slurmd/job55563755/slurm_script: line 24: 2689612 Killed                  $PY -u train_models.py --n "$n" --out "$OUT" --steps 400 --eval-every 400 > "$OUT/$label-$n.log" 2>&1
+[2026-12-13T13:37:44.804] error: Detected 4 oom_kill events in StepId=55563755.batch. Some of the step tasks have been OOM Killed.

@@ -1,0 +1,73 @@
+{
+  "backend": {
+    "K": 8,
+    "S0": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "anchors_per_pool": 9216,
+    "backend": "design2_toy_run",
+    "gate": "natural pool-wide BatchTopK of the trained encoder",
+    "n_features": 512,
+    "pool_inputs": 512,
+    "population": "../runs/pop_v1",
+    "run": "../runs/pop_v1/sched_staged_s0",
+    "scientific_status": "TOY_MODELS_NOT_REAL_MODEL_VALIDATION",
+    "seed": 0,
+    "split": "confirmation",
+    "task": "add5"
+  },
+  "config_fingerprint": "8eae163ac68fdd09c8c943f2c08ed75dde187c821849dce2332d4b66f286ea54",
+  "config_path": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/posthoc/pop_v1_parents_v1.yaml",
+  "config_sha256": "0df100687fe494d51b48244e966cb7e211158ec54361a7e4985aab044de9b290",
+  "conventions": {
+    "anchor_sampling": "seeded_random",
+    "anchor_seed": 0,
+    "edge_anchor_source": "disjoint_after_importance",
+    "effect": "total",
+    "gates_under_ablation": "frozen_natural",
+    "jacobian_path": "native_source_model",
+    "upstream_positions": "same_anchor_token",
+    "upstream_set": "all_selected_upstream_in_compute_order_including_same_gate"
+  },
+  "experiment_id": "posthoc_toy_pop_v1_parents_v1",
+  "first_pool_index": 8,
+  "formulation": "docs/multimodel/multimodel_aspd_formulation.tex",
+  "records": 114880,
+  "runtime": {
+    "created_utc": "2026-12-14T09:29:15.320148+00:00",
+    "cuda": "12.8",
+    "git_sha": "1348bf9587122c396e2b741cc8ba7e7394a13253",
+    "git_tracked_changes": false,
+    "hostname": "login7.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "schema_version": 1,
+  "shard": null,
+  "stage": "edges",
+  "timing": {
+    "counts": {
+      "ablation_checks": 50,
+      "edge_backwards": 110971,
+      "edge_forwards": 3110,
+      "edge_records": 114880,
+      "pools": 3
+    },
+    "seconds": {
+      "ablation_checks": 0.16742627182975411,
+      "edge_forward_backward": 293.8974494744325,
+      "pool_preparation": 34.037212316005025
+    },
+    "total_seconds": 340.8636450510239
+  }
+}

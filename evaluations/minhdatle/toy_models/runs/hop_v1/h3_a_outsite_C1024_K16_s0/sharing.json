@@ -1,0 +1,1474 @@
+{
+ "run": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/hop_v1/h3_a_outsite_C1024_K16_s0",
+ "models": {
+  "1": "DEPTH1",
+  "2": "DEPTH1",
+  "3": "DEPTH1",
+  "4": "DEPTH2",
+  "5": "DEPTH2",
+  "6": "DEPTH2",
+  "7": "DEPTH3",
+  "8": "DEPTH3",
+  "9": "DEPTH3",
+  "10": "DEPTH3"
+ },
+ "sites": {
+  "PRE": {
+   "features_that_fire": 824,
+   "effective_number_of_models": {
+    "1-1.5": 42,
+    "1.5-3": 74,
+    "3-5": 168,
+    "5-8": 211,
+    "8-10.01": 329
+   },
+   "weight_by_effective_number": {
+    "1-1.5": 0.001,
+    "1.5-3": 0.0094,
+    "3-5": 0.0491,
+    "5-8": 0.2436,
+    "8-10.01": 0.6969
+   },
+   "profile_correlation": {
+    "same_group_mean": 0.906,
+    "same_group_min": 0.782,
+    "different_group_mean": 0.772,
+    "different_group_max": 0.923
+   },
+   "matrix": {
+    "1:DEPTH1": [
+     1.0,
+     0.96,
+     0.97,
+     0.89,
+     0.92,
+     0.92,
+     0.72,
+     0.71,
+     0.78,
+     0.74
+    ],
+    "2:DEPTH1": [
+     0.96,
+     1.0,
+     0.97,
+     0.89,
+     0.91,
+     0.92,
+     0.7,
+     0.69,
+     0.78,
+     0.72
+    ],
+    "3:DEPTH1": [
+     0.97,
+     0.97,
+     1.0,
+     0.89,
+     0.91,
+     0.91,
+     0.69,
+     0.68,
+     0.77,
+     0.71
+    ],
+    "4:DEPTH2": [
+     0.89,
+     0.89,
+     0.89,
+     1.0,
+     0.93,
+     0.94,
+     0.67,
+     0.66,
+     0.71,
+     0.67
+    ],
+    "5:DEPTH2": [
+     0.92,
+     0.91,
+     0.91,
+     0.93,
+     1.0,
+     0.93,
+     0.74,
+     0.73,
+     0.76,
+     0.75
+    ],
+    "6:DEPTH2": [
+     0.92,
+     0.92,
+     0.91,
+     0.94,
+     0.93,
+     1.0,
+     0.73,
+     0.72,
+     0.77,
+     0.74
+    ],
+    "7:DEPTH3": [
+     0.72,
+     0.7,
+     0.69,
+     0.67,
+     0.74,
+     0.73,
+     1.0,
+     0.94,
+     0.79,
+     0.95
+    ],
+    "8:DEPTH3": [
+     0.71,
+     0.69,
+     0.68,
+     0.66,
+     0.73,
+     0.72,
+     0.94,
+     1.0,
+     0.8,
+     0.91
+    ],
+    "9:DEPTH3": [
+     0.78,
+     0.78,
+     0.77,
+     0.71,
+     0.76,
+     0.77,
+     0.79,
+     0.8,
+     1.0,
+     0.78
+    ],
+    "10:DEPTH3": [
+     0.74,
+     0.72,
+     0.71,
+     0.67,
+     0.75,
+     0.74,
+     0.95,
+     0.91,
+     0.78,
+     1.0
+    ]
+   },
+   "clustering": [
+    [
+     0.969,
+     [
+      "2:DEPTH1"
+     ],
+     [
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.964,
+     [
+      "1:DEPTH1"
+     ],
+     [
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.945,
+     [
+      "7:DEPTH3"
+     ],
+     [
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.943,
+     [
+      "4:DEPTH2"
+     ],
+     [
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.929,
+     [
+      "5:DEPTH2"
+     ],
+     [
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.928,
+     [
+      "8:DEPTH3"
+     ],
+     [
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.905,
+     [
+      "1:DEPTH1",
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ],
+     [
+      "5:DEPTH2",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.79,
+     [
+      "9:DEPTH3"
+     ],
+     [
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.722,
+     [
+      "1:DEPTH1",
+      "2:DEPTH1",
+      "3:DEPTH1",
+      "5:DEPTH2",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ],
+     [
+      "9:DEPTH3",
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ]
+   ],
+   "group_specific": {
+    "DEPTH1": {
+     "count": 0,
+     "weight": 0.0,
+     "top": []
+    },
+    "DEPTH2": {
+     "count": 5,
+     "weight": 0.0073,
+     "top": [
+      {
+       "feature": 809,
+       "median_share": 0.0023,
+       "label": null
+      },
+      {
+       "feature": 63,
+       "median_share": 0.0017,
+       "label": null
+      },
+      {
+       "feature": 360,
+       "median_share": 0.0012,
+       "label": "pair=6>1@pairs"
+      },
+      {
+       "feature": 107,
+       "median_share": 0.0011,
+       "label": "pair=2>10@pairs"
+      },
+      {
+       "feature": 711,
+       "median_share": 0.0011,
+       "label": null
+      }
+     ]
+    },
+    "DEPTH3": {
+     "count": 27,
+     "weight": 0.0808,
+     "top": [
+      {
+       "feature": 681,
+       "median_share": 0.0068,
+       "label": "key=10@pairs"
+      },
+      {
+       "feature": 966,
+       "median_share": 0.0061,
+       "label": null
+      },
+      {
+       "feature": 547,
+       "median_share": 0.0059,
+       "label": "key=12@pairs"
+      },
+      {
+       "feature": 1003,
+       "median_share": 0.0058,
+       "label": "key=3@pairs"
+      },
+      {
+       "feature": 136,
+       "median_share": 0.0057,
+       "label": "key=9@pairs"
+      },
+      {
+       "feature": 699,
+       "median_share": 0.0054,
+       "label": "val=1@pairs"
+      },
+      {
+       "feature": 762,
+       "median_share": 0.0047,
+       "label": "key=15@pairs"
+      },
+      {
+       "feature": 512,
+       "median_share": 0.0037,
+       "label": "key=13@pairs"
+      }
+     ]
+    }
+   }
+  },
+  "ATTN_WRITE": {
+   "features_that_fire": 818,
+   "effective_number_of_models": {
+    "1-1.5": 2,
+    "1.5-3": 21,
+    "3-5": 152,
+    "5-8": 423,
+    "8-10.01": 220
+   },
+   "weight_by_effective_number": {
+    "1-1.5": 0.0005,
+    "1.5-3": 0.018,
+    "3-5": 0.1689,
+    "5-8": 0.3615,
+    "8-10.01": 0.4511
+   },
+   "profile_correlation": {
+    "same_group_mean": 0.698,
+    "same_group_min": 0.51,
+    "different_group_mean": 0.295,
+    "different_group_max": 0.551
+   },
+   "matrix": {
+    "1:DEPTH1": [
+     1.0,
+     0.87,
+     0.89,
+     0.4,
+     0.2,
+     0.49,
+     0.0,
+     0.28,
+     0.08,
+     0.11
+    ],
+    "2:DEPTH1": [
+     0.87,
+     1.0,
+     0.92,
+     0.4,
+     0.2,
+     0.5,
+     -0.06,
+     0.19,
+     0.07,
+     0.02
+    ],
+    "3:DEPTH1": [
+     0.89,
+     0.92,
+     1.0,
+     0.43,
+     0.27,
+     0.53,
+     0.01,
+     0.26,
+     0.08,
+     0.1
+    ],
+    "4:DEPTH2": [
+     0.4,
+     0.4,
+     0.43,
+     1.0,
+     0.57,
+     0.73,
+     0.39,
+     0.34,
+     0.52,
+     0.32
+    ],
+    "5:DEPTH2": [
+     0.2,
+     0.2,
+     0.27,
+     0.57,
+     1.0,
+     0.53,
+     0.55,
+     0.43,
+     0.53,
+     0.55
+    ],
+    "6:DEPTH2": [
+     0.49,
+     0.5,
+     0.53,
+     0.73,
+     0.53,
+     1.0,
+     0.3,
+     0.44,
+     0.49,
+     0.36
+    ],
+    "7:DEPTH3": [
+     0.0,
+     -0.06,
+     0.01,
+     0.39,
+     0.55,
+     0.3,
+     1.0,
+     0.66,
+     0.63,
+     0.77
+    ],
+    "8:DEPTH3": [
+     0.28,
+     0.19,
+     0.26,
+     0.34,
+     0.43,
+     0.44,
+     0.66,
+     1.0,
+     0.51,
+     0.74
+    ],
+    "9:DEPTH3": [
+     0.08,
+     0.07,
+     0.08,
+     0.52,
+     0.53,
+     0.49,
+     0.63,
+     0.51,
+     1.0,
+     0.55
+    ],
+    "10:DEPTH3": [
+     0.11,
+     0.02,
+     0.1,
+     0.32,
+     0.55,
+     0.36,
+     0.77,
+     0.74,
+     0.55,
+     1.0
+    ]
+   },
+   "clustering": [
+    [
+     0.916,
+     [
+      "2:DEPTH1"
+     ],
+     [
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.879,
+     [
+      "1:DEPTH1"
+     ],
+     [
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.774,
+     [
+      "7:DEPTH3"
+     ],
+     [
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.728,
+     [
+      "4:DEPTH2"
+     ],
+     [
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.698,
+     [
+      "8:DEPTH3"
+     ],
+     [
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.564,
+     [
+      "9:DEPTH3"
+     ],
+     [
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.553,
+     [
+      "5:DEPTH2"
+     ],
+     [
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.434,
+     [
+      "9:DEPTH3",
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ],
+     [
+      "5:DEPTH2",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.215,
+     [
+      "1:DEPTH1",
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ],
+     [
+      "9:DEPTH3",
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3",
+      "5:DEPTH2",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ]
+   ],
+   "group_specific": {
+    "DEPTH1": {
+     "count": 68,
+     "weight": 0.1931,
+     "top": [
+      {
+       "feature": 321,
+       "median_share": 0.0083,
+       "label": null
+      },
+      {
+       "feature": 171,
+       "median_share": 0.0082,
+       "label": null
+      },
+      {
+       "feature": 799,
+       "median_share": 0.0073,
+       "label": null
+      },
+      {
+       "feature": 630,
+       "median_share": 0.0071,
+       "label": null
+      },
+      {
+       "feature": 648,
+       "median_share": 0.0065,
+       "label": null
+      },
+      {
+       "feature": 686,
+       "median_share": 0.0063,
+       "label": null
+      },
+      {
+       "feature": 87,
+       "median_share": 0.0058,
+       "label": null
+      },
+      {
+       "feature": 178,
+       "median_share": 0.0058,
+       "label": null
+      }
+     ]
+    },
+    "DEPTH2": {
+     "count": 2,
+     "weight": 0.0021,
+     "top": [
+      {
+       "feature": 747,
+       "median_share": 0.0011,
+       "label": null
+      },
+      {
+       "feature": 5,
+       "median_share": 0.001,
+       "label": null
+      }
+     ]
+    },
+    "DEPTH3": {
+     "count": 58,
+     "weight": 0.3013,
+     "top": [
+      {
+       "feature": 372,
+       "median_share": 0.0133,
+       "label": "key=8@pairs"
+      },
+      {
+       "feature": 156,
+       "median_share": 0.0127,
+       "label": "val=2@pairs"
+      },
+      {
+       "feature": 17,
+       "median_share": 0.0121,
+       "label": "val=5@pairs"
+      },
+      {
+       "feature": 755,
+       "median_share": 0.0114,
+       "label": "val=8@pairs"
+      },
+      {
+       "feature": 764,
+       "median_share": 0.011,
+       "label": "key=13@pairs"
+      },
+      {
+       "feature": 829,
+       "median_share": 0.0109,
+       "label": "key=5@pairs"
+      },
+      {
+       "feature": 779,
+       "median_share": 0.0099,
+       "label": "val=7@pairs"
+      },
+      {
+       "feature": 1022,
+       "median_share": 0.0095,
+       "label": "val=6@pairs"
+      }
+     ]
+    }
+   }
+  },
+  "MLP_IN": {
+   "features_that_fire": 907,
+   "effective_number_of_models": {
+    "1-1.5": 14,
+    "1.5-3": 30,
+    "3-5": 97,
+    "5-8": 568,
+    "8-10.01": 198
+   },
+   "weight_by_effective_number": {
+    "1-1.5": 0.0,
+    "1.5-3": 0.0225,
+    "3-5": 0.0703,
+    "5-8": 0.5411,
+    "8-10.01": 0.366
+   },
+   "profile_correlation": {
+    "same_group_mean": 0.827,
+    "same_group_min": 0.607,
+    "different_group_mean": 0.362,
+    "different_group_max": 0.697
+   },
+   "matrix": {
+    "1:DEPTH1": [
+     1.0,
+     0.85,
+     0.89,
+     0.57,
+     0.5,
+     0.68,
+     0.21,
+     0.17,
+     0.16,
+     0.18
+    ],
+    "2:DEPTH1": [
+     0.85,
+     1.0,
+     0.9,
+     0.52,
+     0.38,
+     0.63,
+     0.02,
+     -0.01,
+     0.04,
+     -0.0
+    ],
+    "3:DEPTH1": [
+     0.89,
+     0.9,
+     1.0,
+     0.56,
+     0.49,
+     0.69,
+     0.16,
+     0.08,
+     0.09,
+     0.12
+    ],
+    "4:DEPTH2": [
+     0.57,
+     0.52,
+     0.56,
+     1.0,
+     0.69,
+     0.79,
+     0.46,
+     0.41,
+     0.46,
+     0.43
+    ],
+    "5:DEPTH2": [
+     0.5,
+     0.38,
+     0.49,
+     0.69,
+     1.0,
+     0.61,
+     0.7,
+     0.67,
+     0.65,
+     0.68
+    ],
+    "6:DEPTH2": [
+     0.68,
+     0.63,
+     0.69,
+     0.79,
+     0.61,
+     1.0,
+     0.35,
+     0.29,
+     0.31,
+     0.29
+    ],
+    "7:DEPTH3": [
+     0.21,
+     0.02,
+     0.16,
+     0.46,
+     0.7,
+     0.35,
+     1.0,
+     0.9,
+     0.83,
+     0.9
+    ],
+    "8:DEPTH3": [
+     0.17,
+     -0.01,
+     0.08,
+     0.41,
+     0.67,
+     0.29,
+     0.9,
+     1.0,
+     0.86,
+     0.91
+    ],
+    "9:DEPTH3": [
+     0.16,
+     0.04,
+     0.09,
+     0.46,
+     0.65,
+     0.31,
+     0.83,
+     0.86,
+     1.0,
+     0.81
+    ],
+    "10:DEPTH3": [
+     0.18,
+     -0.0,
+     0.12,
+     0.43,
+     0.68,
+     0.29,
+     0.9,
+     0.91,
+     0.81,
+     1.0
+    ]
+   },
+   "clustering": [
+    [
+     0.912,
+     [
+      "8:DEPTH3"
+     ],
+     [
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.9,
+     [
+      "7:DEPTH3"
+     ],
+     [
+      "8:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.897,
+     [
+      "2:DEPTH1"
+     ],
+     [
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.867,
+     [
+      "1:DEPTH1"
+     ],
+     [
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.833,
+     [
+      "9:DEPTH3"
+     ],
+     [
+      "7:DEPTH3",
+      "8:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.793,
+     [
+      "4:DEPTH2"
+     ],
+     [
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.676,
+     [
+      "5:DEPTH2"
+     ],
+     [
+      "9:DEPTH3",
+      "7:DEPTH3",
+      "8:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.607,
+     [
+      "1:DEPTH1",
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ],
+     [
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.275,
+     [
+      "5:DEPTH2",
+      "9:DEPTH3",
+      "7:DEPTH3",
+      "8:DEPTH3",
+      "10:DEPTH3"
+     ],
+     [
+      "1:DEPTH1",
+      "2:DEPTH1",
+      "3:DEPTH1",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ]
+   ],
+   "group_specific": {
+    "DEPTH1": {
+     "count": 43,
+     "weight": 0.076,
+     "top": [
+      {
+       "feature": 594,
+       "median_share": 0.0031,
+       "label": "pair=2>14@pairs"
+      },
+      {
+       "feature": 446,
+       "median_share": 0.0031,
+       "label": "pair=10>11@pairs"
+      },
+      {
+       "feature": 935,
+       "median_share": 0.0027,
+       "label": "pair=8>15@pairs"
+      },
+      {
+       "feature": 588,
+       "median_share": 0.0025,
+       "label": null
+      },
+      {
+       "feature": 920,
+       "median_share": 0.0025,
+       "label": null
+      },
+      {
+       "feature": 281,
+       "median_share": 0.0023,
+       "label": null
+      },
+      {
+       "feature": 122,
+       "median_share": 0.0023,
+       "label": null
+      },
+      {
+       "feature": 536,
+       "median_share": 0.0022,
+       "label": "pair=8>3@pairs"
+      }
+     ]
+    },
+    "DEPTH2": {
+     "count": 12,
+     "weight": 0.0264,
+     "top": [
+      {
+       "feature": 498,
+       "median_share": 0.0028,
+       "label": null
+      },
+      {
+       "feature": 1010,
+       "median_share": 0.0027,
+       "label": null
+      },
+      {
+       "feature": 953,
+       "median_share": 0.0027,
+       "label": null
+      },
+      {
+       "feature": 614,
+       "median_share": 0.0027,
+       "label": null
+      },
+      {
+       "feature": 601,
+       "median_share": 0.0026,
+       "label": null
+      },
+      {
+       "feature": 206,
+       "median_share": 0.0024,
+       "label": null
+      },
+      {
+       "feature": 157,
+       "median_share": 0.0023,
+       "label": null
+      },
+      {
+       "feature": 145,
+       "median_share": 0.0019,
+       "label": null
+      }
+     ]
+    },
+    "DEPTH3": {
+     "count": 44,
+     "weight": 0.3107,
+     "top": [
+      {
+       "feature": 255,
+       "median_share": 0.017,
+       "label": "key=8@pairs"
+      },
+      {
+       "feature": 73,
+       "median_share": 0.0161,
+       "label": "val=5@pairs"
+      },
+      {
+       "feature": 623,
+       "median_share": 0.0151,
+       "label": "key=4@pairs"
+      },
+      {
+       "feature": 30,
+       "median_share": 0.0144,
+       "label": "key=3@pairs"
+      },
+      {
+       "feature": 327,
+       "median_share": 0.0134,
+       "label": "key=14@pairs"
+      },
+      {
+       "feature": 637,
+       "median_share": 0.0133,
+       "label": "val=12@pairs"
+      },
+      {
+       "feature": 654,
+       "median_share": 0.0131,
+       "label": "val=8@pairs"
+      },
+      {
+       "feature": 84,
+       "median_share": 0.0127,
+       "label": "val=15@pairs"
+      }
+     ]
+    }
+   }
+  },
+  "MLP_WRITE": {
+   "features_that_fire": 823,
+   "effective_number_of_models": {
+    "1-1.5": 48,
+    "1.5-3": 116,
+    "3-5": 291,
+    "5-8": 311,
+    "8-10.01": 57
+   },
+   "weight_by_effective_number": {
+    "1-1.5": 0.0629,
+    "1.5-3": 0.062,
+    "3-5": 0.2779,
+    "5-8": 0.3088,
+    "8-10.01": 0.2885
+   },
+   "profile_correlation": {
+    "same_group_mean": 0.766,
+    "same_group_min": 0.49,
+    "different_group_mean": 0.326,
+    "different_group_max": 0.715
+   },
+   "matrix": {
+    "1:DEPTH1": [
+     1.0,
+     0.54,
+     0.49,
+     0.3,
+     0.3,
+     0.38,
+     0.28,
+     0.21,
+     0.24,
+     0.29
+    ],
+    "2:DEPTH1": [
+     0.54,
+     1.0,
+     0.62,
+     0.13,
+     0.15,
+     0.17,
+     0.11,
+     0.04,
+     0.05,
+     0.12
+    ],
+    "3:DEPTH1": [
+     0.49,
+     0.62,
+     1.0,
+     0.16,
+     0.16,
+     0.17,
+     0.14,
+     0.06,
+     0.05,
+     0.12
+    ],
+    "4:DEPTH2": [
+     0.3,
+     0.13,
+     0.16,
+     1.0,
+     0.75,
+     0.84,
+     0.53,
+     0.51,
+     0.52,
+     0.51
+    ],
+    "5:DEPTH2": [
+     0.3,
+     0.15,
+     0.16,
+     0.75,
+     1.0,
+     0.7,
+     0.7,
+     0.69,
+     0.69,
+     0.72
+    ],
+    "6:DEPTH2": [
+     0.38,
+     0.17,
+     0.17,
+     0.84,
+     0.7,
+     1.0,
+     0.59,
+     0.57,
+     0.56,
+     0.54
+    ],
+    "7:DEPTH3": [
+     0.28,
+     0.11,
+     0.14,
+     0.53,
+     0.7,
+     0.59,
+     1.0,
+     0.93,
+     0.84,
+     0.93
+    ],
+    "8:DEPTH3": [
+     0.21,
+     0.04,
+     0.06,
+     0.51,
+     0.69,
+     0.57,
+     0.93,
+     1.0,
+     0.85,
+     0.9
+    ],
+    "9:DEPTH3": [
+     0.24,
+     0.05,
+     0.05,
+     0.52,
+     0.69,
+     0.56,
+     0.84,
+     0.85,
+     1.0,
+     0.82
+    ],
+    "10:DEPTH3": [
+     0.29,
+     0.12,
+     0.12,
+     0.51,
+     0.72,
+     0.54,
+     0.93,
+     0.9,
+     0.82,
+     1.0
+    ]
+   },
+   "clustering": [
+    [
+     0.93,
+     [
+      "7:DEPTH3"
+     ],
+     [
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.912,
+     [
+      "8:DEPTH3"
+     ],
+     [
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.837,
+     [
+      "4:DEPTH2"
+     ],
+     [
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.837,
+     [
+      "9:DEPTH3"
+     ],
+     [
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ]
+    ],
+    [
+     0.725,
+     [
+      "5:DEPTH2"
+     ],
+     [
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.619,
+     [
+      "2:DEPTH1"
+     ],
+     [
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.594,
+     [
+      "9:DEPTH3",
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3"
+     ],
+     [
+      "5:DEPTH2",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ]
+    ],
+    [
+     0.513,
+     [
+      "1:DEPTH1"
+     ],
+     [
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ]
+    ],
+    [
+     0.172,
+     [
+      "9:DEPTH3",
+      "8:DEPTH3",
+      "7:DEPTH3",
+      "10:DEPTH3",
+      "5:DEPTH2",
+      "4:DEPTH2",
+      "6:DEPTH2"
+     ],
+     [
+      "1:DEPTH1",
+      "2:DEPTH1",
+      "3:DEPTH1"
+     ]
+    ]
+   ],
+   "group_specific": {
+    "DEPTH1": {
+     "count": 16,
+     "weight": 0.184,
+     "top": [
+      {
+       "feature": 653,
+       "median_share": 0.1571,
+       "label": null
+      },
+      {
+       "feature": 970,
+       "median_share": 0.0041,
+       "label": null
+      },
+      {
+       "feature": 101,
+       "median_share": 0.0032,
+       "label": null
+      },
+      {
+       "feature": 142,
+       "median_share": 0.0022,
+       "label": null
+      },
+      {
+       "feature": 253,
+       "median_share": 0.0022,
+       "label": null
+      },
+      {
+       "feature": 426,
+       "median_share": 0.0021,
+       "label": null
+      },
+      {
+       "feature": 412,
+       "median_share": 0.0019,
+       "label": null
+      },
+      {
+       "feature": 42,
+       "median_share": 0.0017,
+       "label": null
+      }
+     ]
+    },
+    "DEPTH2": {
+     "count": 21,
+     "weight": 0.0863,
+     "top": [
+      {
+       "feature": 839,
+       "median_share": 0.0189,
+       "label": null
+      },
+      {
+       "feature": 550,
+       "median_share": 0.0172,
+       "label": "tok='='"
+      },
+      {
+       "feature": 753,
+       "median_share": 0.0139,
+       "label": "tok='='"
+      },
+      {
+       "feature": 16,
+       "median_share": 0.0029,
+       "label": null
+      },
+      {
+       "feature": 66,
+       "median_share": 0.0027,
+       "label": null
+      },
+      {
+       "feature": 6,
+       "median_share": 0.0026,
+       "label": null
+      },
+      {
+       "feature": 802,
+       "median_share": 0.0025,
+       "label": null
+      },
+      {
+       "feature": 56,
+       "median_share": 0.0024,
+       "label": null
+      }
+     ]
+    },
+    "DEPTH3": {
+     "count": 58,
+     "weight": 0.1621,
+     "top": [
+      {
+       "feature": 23,
+       "median_share": 0.0077,
+       "label": "pair=13>10@pairs"
+      },
+      {
+       "feature": 356,
+       "median_share": 0.0062,
+       "label": "pair=4>2@pairs"
+      },
+      {
+       "feature": 114,
+       "median_share": 0.0062,
+       "label": "val=2@pairs"
+      },
+      {
+       "feature": 224,
+       "median_share": 0.0058,
+       "label": "pair=6>14@pairs"
+      },
+      {
+       "feature": 13,
+       "median_share": 0.0057,
+       "label": "pair=12>3@pairs"
+      },
+      {
+       "feature": 396,
+       "median_share": 0.0054,
+       "label": "key=1@pairs"
+      },
+      {
+       "feature": 210,
+       "median_share": 0.0051,
+       "label": "pair=8>2@pairs"
+      },
+      {
+       "feature": 929,
+       "median_share": 0.005,
+       "label": "pair=3>12@pairs"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

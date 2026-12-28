@@ -1,0 +1,36 @@
+{
+  "components": 5744,
+  "config_fingerprint": "8eae163ac68fdd09c8c943f2c08ed75dde187c821849dce2332d4b66f286ea54",
+  "config_path": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/posthoc/pop_v1_parents_v1.yaml",
+  "config_sha256": "0df100687fe494d51b48244e966cb7e211158ec54361a7e4985aab044de9b290",
+  "experiment_id": "posthoc_toy_pop_v1_parents_v1",
+  "formulation": "docs/multimodel/multimodel_aspd_formulation.tex",
+  "gates": 344,
+  "parent_rows": 1044965,
+  "rule": {
+    "k_par": 10,
+    "tau": 0.0
+  },
+  "runtime": {
+    "created_utc": "2026-12-14T09:30:23.899593+00:00",
+    "cuda": "12.8",
+    "git_sha": "1348bf9587122c396e2b741cc8ba7e7394a13253",
+    "git_tracked_changes": false,
+    "hostname": "login7.ufhpc",
+    "python": "3.13.15",
+    "slurm_job_id": null,
+    "torch": "2.8.0+cu128"
+  },
+  "schema_version": 1,
+  "stage": "profiles",
+  "status": "Pa(a;alpha) entries are formulation objects; profiles are descriptive aggregates over anchors (ADDED)",
+  "timing": {
+    "counts": {},
+    "seconds": {
+      "edge_profile": 0.6147389459656551,
+      "parent_profiles": 22.39686795702437
+    },
+    "total_seconds": 23.118314024992287
+  },
+  "top_listed": 20
+}

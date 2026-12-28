@@ -1,0 +1,8 @@
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+e467e59764d80cee22be521c9e8bb50f6a36864cb9b147634a00ec81d7ed9dd3  model.py
+be91b24ecd9beace5228bdb61d999d231b370fdbacd3a24cb44cea84d19202a0  pipeline.py
+2bb5754e1e26c95723cac4dd4fef6f1a44a53ef779236882b01a77e5b1e3fd02  evaluate.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+primary_s0 re-evaluated
+joint_s0 re-evaluated

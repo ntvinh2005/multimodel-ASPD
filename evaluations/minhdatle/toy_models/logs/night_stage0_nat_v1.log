@@ -1,0 +1,1 @@
+model  1 REF            d128-L2-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS

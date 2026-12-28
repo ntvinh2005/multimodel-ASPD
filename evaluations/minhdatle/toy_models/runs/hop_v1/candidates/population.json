@@ -1,0 +1,32 @@
+{
+ "11": {
+  "group": "DEPTH3",
+  "rule": "lookup",
+  "seed": 5311,
+  "role": "solver",
+  "task": "hop12",
+  "vocab": 274,
+  "max_pos": 64,
+  "steps": 60000,
+  "d": 128,
+  "layers": 3,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "12": {
+  "group": "DEPTH3",
+  "rule": "lookup",
+  "seed": 5312,
+  "role": "solver",
+  "task": "hop12",
+  "vocab": 274,
+  "max_pos": 64,
+  "steps": 60000,
+  "d": 128,
+  "layers": 3,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ }
+}

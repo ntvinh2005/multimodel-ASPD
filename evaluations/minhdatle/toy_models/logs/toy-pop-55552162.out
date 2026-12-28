@@ -1,0 +1,56 @@
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+4f7e63cf533389dd63fa17758f6aff2a9e62c785b1b4e2254ab0a99708540541  model.py
+670d83dd8e4b153fbf6e840f9ca754884d0cbb426c822013736b7c92a965d06f  train_models.py
+a1201ba6d5050900471e91b86a74b619ea7f579e9086e54d7c640a733fcc9e6e  stage0.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+=== pop_v2
+{"n": 1, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 4476.6, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 2, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 4476.4, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 3, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 3857.8, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 4, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 4716.0, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 5, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 4715.2, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 6, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 3814.0, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 7, "group": "NOCASC", "step": 40000, "loss": 0.0, "sec": 4475.2, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 8, "group": "NOCASC", "step": 40000, "loss": 0.0, "sec": 4476.9, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 9, "group": "NOCARRY", "step": 40000, "loss": 0.0, "sec": 4477.2, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 10, "group": "NOCARRY", "step": 40000, "loss": 0.0, "sec": 2973.5, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+model  1 SUM            d128-L2-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  2 SUM            d128-L2-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  3 SUM            d64-L2-H4-ff256-silu       own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  4 SUM            d256-L2-H8-ff512-gelu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  5 SUM            d128-L3-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  6 SUM            d128-L1-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  7 NOCASC         d128-L2-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [1.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+model  8 NOCASC         d96-L3-H2-ff384-gelu       own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [1.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+model  9 NOCARRY        d128-L2-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 0.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [0.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+model 10 NOCARRY        d64-L1-H4-ff256-silu       own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 0.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [0.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+ALL PASS
+=== pop_v2/candidates
+{"n": 11, "group": "SUM", "step": 40000, "loss": 0.0, "sec": 3815.9, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 12, "group": "SUM", "step": 40000, "loss": 0.0072, "sec": 3812.1, "all": 0.9977, "lam0": 0.9998, "lam1": 0.9993, "lam2": 0.9908, "lam3": 0.9691, "lam4": 0.9778}
+{"n": 21, "group": "probe_d32", "step": 40000, "loss": 0.0, "sec": 3870.4, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 22, "group": "probe_d256", "step": 40000, "loss": 0.0, "sec": 4820.3, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 23, "group": "probe_L4", "step": 40000, "loss": 0.0, "sec": 4819.7, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 24, "group": "probe_h1", "step": 40000, "loss": 0.0, "sec": 4475.6, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 25, "group": "probe_h2", "step": 40000, "loss": 0.0, "sec": 4473.3, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 26, "group": "probe_h8", "step": 40000, "loss": 0.0, "sec": 4474.2, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 27, "group": "probe_ff128", "step": 40000, "loss": 0.0, "sec": 3876.2, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 28, "group": "probe_gelu", "step": 40000, "loss": 0.0, "sec": 4474.6, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 29, "group": "probe_L1_h8", "step": 40000, "loss": 0.0, "sec": 3848.5, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+{"n": 30, "group": "probe_L1_d64", "step": 40000, "loss": 0.0068, "sec": 2974.0, "all": 0.9971, "lam0": 1.0, "lam1": 0.9993, "lam2": 0.9974, "lam3": 0.9652, "lam4": 0.92}
+{"n": 31, "group": "probe_L1_d256", "step": 40000, "loss": 0.0, "sec": 4475.8, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+model 11 SUM            d128-L1-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 12 SUM            d128-L1-H4-ff512-silu      own-label min acc 0.8952 (lam0 0.9998)  true-sum acc by lam: 1.000 0.999 0.984 0.908 0.895  sensitivity r=0..4: [0.9993, 0.9948, 0.8901, 0.7955, 0.8193]  R0 FAIL
+model 21 probe_d32      d32-L2-H4-ff128-silu       own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 22 probe_d256     d256-L2-H4-ff1024-silu     own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 23 probe_L4       d128-L4-H4-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 24 probe_h1       d128-L2-H1-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 25 probe_h2       d128-L2-H2-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 26 probe_h8       d128-L2-H8-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 27 probe_ff128    d128-L2-H4-ff128-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 28 probe_gelu     d128-L2-H4-ff512-gelu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 29 probe_L1_h8    d128-L1-H8-ff512-silu      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model 30 probe_L1_d64   d64-L1-H4-ff256-silu       own-label min acc 0.4811 (lam0 1.0000)  true-sum acc by lam: 1.000 0.999 0.996 0.859 0.481  sensitivity r=0..4: [1.0, 0.9925, 0.9779, 0.6237, 0.3484]  R0 FAIL
+model 31 probe_L1_d256  d256-L1-H4-ff1024-silu     own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+R0 NOT MET

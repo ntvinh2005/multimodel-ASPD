@@ -1,0 +1,46 @@
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+1e7bd977dda89ad0db60dca58599e405cac9d3b18f7cd759df4eaee4c32d42ea  model.py
+49d71f335e0e7e2ca8b42afe32c990a15b9dda2eec883e9b307721367c35da38  train_models.py
+a8e7a6e420a525421f2ebea7d6a0457ab291128bf5b02ef52966b6c59f449b13  stage0.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_01.log <==
+{"n": 1, "group": "REF", "step": 40000, "loss": 0.0, "sec": 1927.8, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_02.log <==
+{"n": 2, "group": "REF", "step": 40000, "loss": 0.0, "sec": 1927.5, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_03.log <==
+{"n": 3, "group": "REF", "step": 40000, "loss": 0.0, "sec": 1927.7, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_04.log <==
+{"n": 4, "group": "REF", "step": 40000, "loss": 0.0, "sec": 1927.7, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_05.log <==
+{"n": 5, "group": "SHALLOW", "step": 40000, "loss": 0.0, "sec": 1834.2, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_06.log <==
+{"n": 6, "group": "SHALLOW", "step": 40000, "loss": 0.0, "sec": 1834.1, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 0.9999, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_07.log <==
+{"n": 7, "group": "SHALLOW", "step": 40000, "loss": 0.0021, "sec": 1860.1, "all": 0.9997, "lam0": 1.0, "lam1": 0.9996, "lam2": 0.9994, "lam3": 0.9967, "lam4": 0.9937}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_08.log <==
+{"n": 8, "group": "NOCASC", "step": 40000, "loss": 0.0, "sec": 1927.7, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_09.log <==
+{"n": 9, "group": "NOCASC", "step": 40000, "loss": 0.0, "sec": 1927.8, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+
+==> /blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/pop_v1/train_10.log <==
+{"n": 10, "group": "NOCARRY", "step": 40000, "loss": 0.0, "sec": 1927.7, "all": 1.0, "lam0": 1.0, "lam1": 1.0, "lam2": 1.0, "lam3": 1.0, "lam4": 1.0}
+model  1 REF      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  2 REF      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  3 REF      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  4 REF      own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  5 SHALLOW  own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 1.0, 1.0, 1.0]  R0 PASS
+model  6 SHALLOW  own-label min acc 0.9998 (lam0 1.0000)  true-sum acc by lam: 1.000 1.000 1.000 1.000 1.000  sensitivity r=0..4: [1.0, 1.0, 0.9984, 0.9999, 0.9997]  R0 PASS
+model  7 SHALLOW  own-label min acc 0.9708 (lam0 1.0000)  true-sum acc by lam: 1.000 0.999 0.999 0.991 0.971  sensitivity r=0..4: [1.0, 0.9959, 0.9954, 0.9111, 0.9288]  R0 PASS
+model  8 NOCASC   own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [1.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+model  9 NOCASC   own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 1.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [1.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+model 10 NOCARRY  own-label min acc 1.0000 (lam0 1.0000)  true-sum acc by lam: 0.000 0.000 0.000 0.000 0.000  sensitivity r=0..4: [0.0, 0.0, 0.0, 0.0, 0.0]  R0 PASS
+ALL PASS

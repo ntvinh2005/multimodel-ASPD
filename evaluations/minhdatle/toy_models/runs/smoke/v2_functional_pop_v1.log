@@ -1,0 +1,13 @@
+{"phase": "norms", "stats": {"1|PRE": {"rms_by_layer": [0.0334, 0.4339]}, "1|MID": {"rms_by_layer": [0.0885, 0.6999]}, "2|PRE": {"rms_by_layer": [0.0337, 0.4381]}, "2|MID": {"rms_by_layer": [0.1208, 0.625]}, "3|PRE": {"rms_by_layer": [0.0412, 0.595]}, "3|MID": {"rms_by_layer": [0.1482, 1.1925]}, "4|PRE": {"rms_by_layer": [0.036, 0.4339]}, "4|MID": {"rms_by_layer": [0.1312, 0.5009]}, "5|PRE": {"rms_by_layer": [0.0602]}, "5|MID": {"rms_by_layer": [2.8199]}, "6|PRE": {"rms_by_layer": [0.0692]}, "6|MID": {"rms_by_layer": [2.6436]}, "7|PRE": {"rms_by_layer": [0.0648]}, "7|MID": {"rms_by_layer": [3.054]}, "8|PRE": {"rms_by_layer": [0.0271, 0.2865]}, "8|MID": {"rms_by_layer": [0.1305, 0.2966]}, "9|PRE": {"rms_by_layer": [0.0321, 0.6208]}, "9|MID": {"rms_by_layer": [0.2106, 0.6585]}, "10|PRE": {"rms_by_layer": [0.0243, 0.554]}, "10|MID": {"rms_by_layer": [0.1993, 0.5525]}}, "sec": 0.7}
+{"phase": "ridge", "anc": {"PRE": 0.7372073808984985, "MID": 0.5638783706460151}, "cov": {"3": {"PRE": 0.9950419969506373, "MID": 0.9716306973862533}, "4": {"PRE": 0.9876408506183783, "MID": 0.9768048262124439}, "6": {"PRE": 0.999999824159598, "MID": 0.9203276658468891}, "7": {"PRE": 0.9999998222074695, "MID": 0.8512844289682167}, "9": {"PRE": 0.992976866650273, "MID": 0.9802268298262667}, "10": {"PRE": 0.7026967252305176, "MID": 0.7524078932085356}}, "sec": 7.8}
+/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/code/pipeline.py:286: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  rec[p] = float(lp); auxv += float(la)
+{"phase": "dict", "step": 0, "act_fvu": {"PRE": 2.4094, "MID": 2.0313}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 8.4}
+{"phase": "dict", "step": 399, "act_fvu": {"PRE": 0.3264, "MID": 0.5478}, "aux": 2.6314, "dead": {"PRE": 179, "MID": 80}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 172.8}
+{"phase": "dict", "theta": {"PRE": 1.6525, "MID": 1.345}, "sec": 172.8}
+{"phase": "late", "step": 0, "act_fvu": {"3": 3.2576, "4": 3.1013, "6": 2.6825, "7": 2.3625, "9": 3.0258, "10": 2.4873}, "sec": 173.0}
+{"phase": "late", "step": 149, "act_fvu": {"3": 1.4631, "4": 1.3682, "6": 1.3534, "7": 1.295, "9": 1.3609, "10": 1.3153}, "sec": 212.4}
+{"phase": "comps", "step": 0, "int_fvu": {"PRE": 3.2657, "MID": 2.4154}, "sec": 213.4}
+{"phase": "comps", "step": 19, "int_fvu": {"PRE": 3.2873, "MID": 2.4423}, "sec": 232.5}
+{"phase": "done", "sec": 232.7}

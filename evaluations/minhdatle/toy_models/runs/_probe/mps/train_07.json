@@ -1,0 +1,41 @@
+{
+ "n": 7,
+ "group": "NOCASC",
+ "layers": 2,
+ "rule": "onestep",
+ "seed": 207,
+ "spec": {
+  "group": "NOCASC",
+  "rule": "onestep",
+  "seed": 207,
+  "d": 128,
+  "layers": 2,
+  "heads": 4,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "arch": "d128-L2-H4-ff512-silu",
+ "args": {
+  "n": 7,
+  "out": "/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/_probe/mps",
+  "steps": 400,
+  "bs": 1024,
+  "lr": 0.001,
+  "wd": 0.01,
+  "warmup": 1000,
+  "eval_every": 400
+ },
+ "log": [
+  {
+   "step": 400,
+   "loss": 1.4939063787460327,
+   "sec": 26.5,
+   "all": 0.5065833330154419,
+   "lam0": 0.44779905676841736,
+   "lam1": 0.6005141735076904,
+   "lam2": 0.668906033039093,
+   "lam3": 0.6794640421867371,
+   "lam4": 0.7326236963272095
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1  model.py
+117e7cf0e3b19b835c98fa3355128751e1e20fd2ce180f97aca149cb614f93cf  pipeline.py
+20aff93ff7fefc84adc229166d851cef8df286ba49ab6774971d8ce3c1d30f73  evaluate.py
+96b5110a979b11280376071fa98284b5e071a6a89e33eb581472921042d009e7  regret.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+pre-flight ans_staged_C512_K8_s0 ok: 0 MiB in use after, 46 s
+pre-flight ans_staged_C2048_K32_s0 ok: 0 MiB in use after, 69 s
+MPS daemon started
+ans_staged_C512_K8_s0 finished
+ans_staged_C2048_K32_s0 finished
+=== ans_staged_C512_K8_s0
+health PRE: {"theta": 0.9466, "alive": 119, "dead": 393, "effective_size": 14.0, "top1pct_share": 0.625, "top10pct_share": 0.993, "active_per_anchor": 7.99, "active_min": 6, "active_max": 13, "anchors_with_nothing_active": 0.0, "active_by_token": {"pair token": NaN, "start and '='": NaN, "query '?'": 7.99}, "on_at_90pct_of_query_anchors": 6, "on_at_25pct_of_all_anchors": 7, "distinct_patterns": 1922, "anchors": 49152, "R2_pass": false, "agreement_with_pool_gate": 0.9971}
+health MID: {"theta": 1.2232, "alive": 201, "dead": 311, "effective_size": 19.9, "top1pct_share": 0.584, "top10pct_share": 0.968, "active_per_anchor": 8.0, "active_min": 5, "active_max": 13, "anchors_with_nothing_active": 0.0, "active_by_token": {"pair token": NaN, "start and '='": NaN, "query '?'": 8.0}, "on_at_90pct_of_query_anchors": 3, "on_at_25pct_of_all_anchors": 8, "distinct_patterns": 4264, "anchors": 49152, "R2_pass": false, "agreement_with_pool_gate": 0.9976}
+labels: {'unlabelled': 1002, 'query': 12, 'hop1': 10} | cells that have a feature (AUROC >= 0.9): {'pair': {'cells': 240, 'with_feature': 0}, 'key': {'cells': 16, 'with_feature': 0}, 'value': {'cells': 16, 'with_feature': 0}, 'start': {'cells': 16, 'with_feature': 0}, 'dist': {'cells': 16, 'with_feature': 0}, 'jump2': {'cells': 16, 'with_feature': 0}, 'jump4': {'cells': 16, 'with_feature': 0}, 'jump8': {'cells': 16, 'with_feature': 0}, 'query': {'cells': 1, 'with_feature': 1}, 'separator': {'cells': 1, 'with_feature': 0}, 'hop1': {'cells': 16, 'with_feature': 8}, 'hop2': {'cells': 16, 'with_fe
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}
+Q1: {"a_control": {"families": ["hop1"], "required": ["hop1", 16], "site": null}, "a_tokens_with_a_PRE_feature": 7, "a_token_features_used_share": 0.41, "a_pass": false, "b_within_feature_auroc": null, "b_carry_features": 0, "b_negative_pairs": 0, "b_scorable": false, "b_pass": false, "b_pooled_auroc_all_families": null, "c_negative_used_rate": 0.0, "c_negative_pairs": 0, "c_pass": false}
+  query       DEPTH1: used 10/36 kappa 3.701 write 8120830720.2484 read 0.25  DEPTH2: used 13/36 kappa 2.699 write 7217698076.5907 read 0.33  DEPTH3: used 19/48 kappa 1.971 write 3033434916.1238 read 0.33
+  hop1        DEPTH1: used 11/30 kappa 0.556 write 477259.4282 read 0.68  DEPTH2: used 14/30 kappa 0.292 write 667120.0090 read 0.97  DEPTH3: used 16/40 kappa 0.284 write 217539.6759 read 0.99
+=== ans_staged_C2048_K32_s0
+health PRE: {"theta": 0.5286, "alive": 1035, "dead": 1013, "effective_size": 82.3, "top1pct_share": 0.604, "top10pct_share": 0.995, "active_per_anchor": 32.0, "active_min": 24, "active_max": 43, "anchors_with_nothing_active": 0.0, "active_by_token": {"pair token": NaN, "start and '='": NaN, "query '?'": 32.0}, "on_at_90pct_of_query_anchors": 18, "on_at_25pct_of_all_anchors": 27, "distinct_patterns": 38124, "anchors": 49152, "R2_pass": false, "agreement_with_pool_gate": 0.998}
+health MID: {"theta": 0.6221, "alive": 1814, "dead": 234, "effective_size": 182.4, "top1pct_share": 0.409, "top10pct_share": 0.882, "active_per_anchor": 31.98, "active_min": 20, "active_max": 55, "anchors_with_nothing_active": 0.0, "active_by_token": {"pair token": NaN, "start and '='": NaN, "query '?'": 31.98}, "on_at_90pct_of_query_anchors": 8, "on_at_25pct_of_all_anchors": 13, "distinct_patterns": 40630, "anchors": 49152, "R2_pass": false, "agreement_with_pool_gate": 0.9974}
+labels: {'unlabelled': 4035, 'hop1': 28, 'query': 30, 'hop2': 2, 'hop12': 1} | cells that have a feature (AUROC >= 0.9): {'pair': {'cells': 240, 'with_feature': 0}, 'key': {'cells': 16, 'with_feature': 0}, 'value': {'cells': 16, 'with_feature': 0}, 'start': {'cells': 16, 'with_feature': 0}, 'dist': {'cells': 16, 'with_feature': 0}, 'jump2': {'cells': 16, 'with_feature': 0}, 'jump4': {'cells': 16, 'with_feature': 0}, 'jump8': {'cells': 16, 'with_feature': 0}, 'query': {'cells': 1, 'with_feature': 1}, 'separator': {'cells': 1, 'with_feature': 0}, 'hop1': {'cells': 16, 'with_feature': 15}, 'hop2'
+rules: {'R1_dictionary': False, 'R2_health': False, 'R3_components': False}
+Q1: {"a_control": {"families": ["hop1"], "required": ["hop1", 16], "site": null}, "a_tokens_with_a_PRE_feature": 15, "a_token_features_used_share": 0.5857, "a_pass": false, "b_within_feature_auroc": 1.0, "b_carry_features": 1, "b_negative_pairs": 3, "b_scorable": false, "b_pass": false, "b_pooled_auroc_all_families": 0.7239057421684265, "c_negative_used_rate": 0.0, "c_negative_pairs": 3, "c_pass": false}
+  hop1        DEPTH1: used 26/84 kappa 0.290 write 353784.5056 read 0.81  DEPTH2: used 54/84 kappa 0.367 write 334265.8251 read 0.98  DEPTH3: used 84/112 kappa 0.355 write 145488.6983 read 1.00
+  query       DEPTH1: used 17/90 kappa 1.955 write 5985416921.6733 read 0.18  DEPTH2: used 26/90 kappa 1.485 write 5434221533.9310 read 0.20  DEPTH3: used 44/120 kappa 1.183 write 2136668283.8622 read 0.20
+  hop2        DEPTH1: used 0/6 kappa 0.028 write 0.0000 read 0.96  DEPTH2: used 4/6 kappa 0.138 write 0.0004 read 0.99  DEPTH3: used 8/8 kappa 0.101 write 0.0002 read 0.99
+  hop12       DEPTH1: used 0/3 kappa 0.021 write 0.0001 read 0.65  DEPTH2: used 0/3 kappa 0.024 write 0.0009 read 0.88  DEPTH3: used 2/4 kappa 0.121 write 0.0041 read 0.94

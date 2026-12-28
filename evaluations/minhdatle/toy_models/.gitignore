@@ -1,0 +1,14 @@
+# Track small run evidence despite the repository-wide runs/ rule.
+!runs/
+!runs/**/
+*.pt
+*.pth
+*.safetensors
+__pycache__/
+*.pyc
+*.aux
+*.toc
+/toy_model_formulation.log
+/toy_model_formulation.out
+/runs/pop_v1/sched_staged_s0/posthoc_v1/compare/comparisons.jsonl
+/runs/pop_v1/sched_staged_s0/posthoc_v1/profiles/component_parent_profile.jsonl

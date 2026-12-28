@@ -1,0 +1,29 @@
+model  1 REF      acc 1.0000 -> replaced 0.8580 | PRE self 0.001 dict 0.013 (query 0.389) +private 0.004 L0 7.25 | MID self 0.001 dict 0.018 (query 0.019) +private 0.015 L0 7.75 | internal FVU median (query) 0.019
+model  2 REF      acc 1.0000 -> replaced 0.8918 | PRE self 0.001 dict 0.014 (query 0.633) +private 0.002 L0 6.79 | MID self 0.002 dict 0.012 (query 0.021) +private 0.010 L0 6.38 | internal FVU median (query) 0.044
+model  3 REF      acc 1.0000 -> replaced 0.9648 | PRE self 0.001 dict 0.014 (query 0.429) +private 0.004 L0 7.01 | MID self 0.001 dict 0.011 (query 0.021) +private 0.009 L0 6.51 | internal FVU median (query) 0.020
+model  4 REF      acc 1.0000 -> replaced 0.9520 | PRE self 0.001 dict 0.025 (query 0.067) +private 0.007 L0 8.13 | MID self 0.001 dict 0.010 (query 0.015) +private 0.009 L0 7.4 | internal FVU median (query) 0.003
+model  5 SHALLOW  acc 1.0000 -> replaced 0.8748 | PRE self 0.000 dict 0.000 (query nan) +private 0.000 L0 10.22 | MID self 0.000 dict 0.043 (query 0.057) +private 0.039 L0 9.57 | internal FVU median (query) 0.065
+model  6 SHALLOW  acc 1.0000 -> replaced 0.8746 | PRE self 0.000 dict 0.000 (query nan) +private 0.000 L0 7.44 | MID self 0.000 dict 0.048 (query 0.085) +private 0.043 L0 9.63 | internal FVU median (query) 0.074
+model  7 SHALLOW  acc 0.9995 -> replaced 0.8362 | PRE self 0.000 dict 0.000 (query nan) +private 0.000 L0 9.22 | MID self 0.001 dict 0.046 (query 0.095) +private 0.042 L0 10.01 | internal FVU median (query) 0.079
+model  8 NOCASC   acc 1.0000 -> replaced 0.9952 | PRE self 0.001 dict 0.018 (query 0.009) +private 0.005 L0 7.35 | MID self 0.001 dict 0.008 (query 0.007) +private 0.007 L0 6.22 | internal FVU median (query) 0.001
+model  9 NOCASC   acc 1.0000 -> replaced 0.9831 | PRE self 0.000 dict 0.015 (query 0.019) +private 0.006 L0 7.84 | MID self 0.001 dict 0.008 (query 0.015) +private 0.007 L0 6.83 | internal FVU median (query) 0.001
+model 10 NOCARRY  acc 1.0000 -> replaced 0.9903 | PRE self 0.001 dict 0.134 (query 0.045) +private 0.076 L0 8.55 | MID self 0.002 dict 0.028 (query 0.010) +private 0.025 L0 9.39 | internal FVU median (query) 0.004
+post hoc | token control at PRE: {'mean_worst_model_auroc': 0.914, 'tokens_at_least_0p9': 7, 'n_tokens': 13} | variables with one feature tracked by every required model: {'ident': '9/31 (mean 0.784)', 'BA': '0/120 (mean 0.512)', 'carry1': '0/12 (mean 0.595)', 'prop': '0/5 (mean 0.59)', 'nine_below': '0/6 (mean 0.504)', 'answer': '0/60 (mean 0.511)'}
+labels: {'unlabelled': 867, 'ident': 106, 'BA': 44, 'carry1': 4, 'answer': 2, 'prop': 1} | gate health: {'PRE': {'effective_size': 85.6, 'alive': 249, 'top1pct_share': 0.191, 'top10pct_share': 0.756}, 'MID': {'effective_size': 338.2, 'alive': 508, 'top1pct_share': 0.08, 'top10pct_share': 0.349}}
+use test model  1: clean margin 17.96, floor 0.00e+00, features tested 568
+use test model  2: clean margin 17.89, floor 0.00e+00, features tested 517
+use test model  3: clean margin 17.95, floor 0.00e+00, features tested 518
+use test model  4: clean margin 17.97, floor 0.00e+00, features tested 590
+use test model  5: clean margin 21.70, floor 0.00e+00, features tested 446
+use test model  6: clean margin 19.37, floor 0.00e+00, features tested 433
+use test model  7: clean margin 17.54, floor 0.00e+00, features tested 483
+use test model  8: clean margin 17.82, floor 0.00e+00, features tested 542
+use test model  9: clean margin 17.86, floor 0.00e+00, features tested 519
+use test model 10: clean margin 51.29, floor 0.00e+00, features tested 684
+post hoc | removal test on the per-variable shared features: {"ident": {"must": {"n": 90, "used": 57, "kappa_rel": 0.3677}}}
+Q1: {"a_ident_in_all_ten": 0.142, "n_ident": 106, "b_auroc_use_vs_gamma": 0.6584407687187195, "fire_auroc_vs_gamma": 0.7588886022567749, "c_negative_used_rate": 0.2857, "n_negative": 7, "n_positive": 1563}
+  ident       REF: fire 118/424 used 120/424  SHALLOW: fire 158/318 used 67/318  NOCASC: fire 51/212 used 72/212  NOCARRY: fire 23/106 used 44/106
+  BA          REF: fire 38/176 used 45/176  SHALLOW: fire 0/132 used 9/132  NOCASC: fire 28/88 used 25/88  NOCARRY: fire 5/44 used 12/44
+  carry1      REF: fire 3/16 used 3/16  SHALLOW: fire 0/12 used 10/12  NOCASC: fire 6/8 used 1/8  NOCARRY: fire 0/4 used 2/4
+  answer      REF: fire 7/8 used 5/8  SHALLOW: fire 0/6 used 1/6  NOCASC: fire 0/4 used 1/4  NOCARRY: fire 0/2 used 0/2
+  prop        REF: fire 1/4 used 1/4  SHALLOW: fire 0/3 used 0/3  NOCASC: fire 0/2 used 0/2  NOCARRY: fire 0/1 used 0/1

@@ -1,0 +1,639 @@
+{
+ "split": "validation",
+ "S0": [
+  1,
+  2,
+  5,
+  8
+ ],
+ "late": [
+  3,
+  4,
+  6,
+  7,
+  9,
+  10
+ ],
+ "anc": {
+  "PRE": 0.4692448594102978,
+  "MID": 0.4795361336611843
+ },
+ "cov": {
+  "3": {
+   "PRE": 0.9908371657612854,
+   "MID": 0.9539777119157193
+  },
+  "4": {
+   "PRE": 0.9792903999570971,
+   "MID": 0.9632521192765162
+  },
+  "6": {
+   "PRE": 0.9999978412496704,
+   "MID": 0.9171849086395509
+  },
+  "7": {
+   "PRE": 0.9999970927975949,
+   "MID": 0.8357110117564877
+  },
+  "9": {
+   "PRE": 0.9868456554118743,
+   "MID": 0.9758695358257136
+  },
+  "10": {
+   "PRE": 0.4471893850798062,
+   "MID": 0.6223779857087903
+  }
+ },
+ "models": {
+  "1": {
+   "group": "REF",
+   "in_S0": true,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0006,
+    "dict_fvu": 0.0075,
+    "dict_fvu_query": 0.3363,
+    "total_fvu": 0.0038,
+    "private_share": 0.0037,
+    "l0_shared": 7.09,
+    "l0_private": 2.0,
+    "cross_fvu": 0.04,
+    "ridge_floor": 0.0377
+   },
+   "MID": {
+    "self_fvu": 0.0012,
+    "dict_fvu": 0.0109,
+    "dict_fvu_query": 0.0107,
+    "total_fvu": 0.0098,
+    "private_share": 0.0011,
+    "l0_shared": 7.66,
+    "l0_private": 1.99,
+    "cross_fvu": 0.2388,
+    "ridge_floor": 0.2383
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.005,
+    "L0.k_proj": 0.0033,
+    "L0.v_proj": 0.0015,
+    "L0.o_proj": 0.0108,
+    "L0.gate_proj": 0.0134,
+    "L0.up_proj": 0.0133,
+    "L0.down_proj": 0.0027,
+    "L1.q_proj": 0.0029,
+    "L1.k_proj": 0.0027,
+    "L1.v_proj": 0.0021,
+    "L1.o_proj": 0.0088,
+    "L1.gate_proj": 0.0095,
+    "L1.up_proj": 0.0092,
+    "L1.down_proj": 0.0319
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.037,
+    "L0.gate_proj": 0.0628,
+    "L0.up_proj": 0.0536,
+    "L0.down_proj": 0.1656,
+    "L1.q_proj": 0.0335,
+    "L1.k_proj": 0.0213,
+    "L1.v_proj": 0.0126,
+    "L1.o_proj": 0.0044,
+    "L1.gate_proj": 0.0049,
+    "L1.up_proj": 0.0052,
+    "L1.down_proj": 0.0669
+   },
+   "int_fvu_query_median": 0.0335,
+   "acc_all_matrices_replaced": 0.8796
+  },
+  "2": {
+   "group": "REF",
+   "in_S0": true,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0005,
+    "dict_fvu": 0.0068,
+    "dict_fvu_query": 0.3482,
+    "total_fvu": 0.0031,
+    "private_share": 0.0037,
+    "l0_shared": 7.47,
+    "l0_private": 1.99,
+    "cross_fvu": 0.105,
+    "ridge_floor": 0.1004
+   },
+   "MID": {
+    "self_fvu": 0.0014,
+    "dict_fvu": 0.0073,
+    "dict_fvu_query": 0.0122,
+    "total_fvu": 0.0063,
+    "private_share": 0.0009,
+    "l0_shared": 6.54,
+    "l0_private": 2.01,
+    "cross_fvu": 0.2731,
+    "ridge_floor": 0.2693
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0012,
+    "L0.k_proj": 0.0007,
+    "L0.v_proj": 0.0015,
+    "L0.o_proj": 0.0058,
+    "L0.gate_proj": 0.0095,
+    "L0.up_proj": 0.0094,
+    "L0.down_proj": 0.0008,
+    "L1.q_proj": 0.0014,
+    "L1.k_proj": 0.0017,
+    "L1.v_proj": 0.0023,
+    "L1.o_proj": 0.0059,
+    "L1.gate_proj": 0.007,
+    "L1.up_proj": 0.0061,
+    "L1.down_proj": 0.0043
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.1806,
+    "L0.gate_proj": 0.2574,
+    "L0.up_proj": 0.2421,
+    "L0.down_proj": 0.3668,
+    "L1.q_proj": 0.0535,
+    "L1.k_proj": 0.0242,
+    "L1.v_proj": 0.1311,
+    "L1.o_proj": 0.0033,
+    "L1.gate_proj": 0.0032,
+    "L1.up_proj": 0.003,
+    "L1.down_proj": 0.0259
+   },
+   "int_fvu_query_median": 0.0535,
+   "acc_all_matrices_replaced": 0.9167
+  },
+  "3": {
+   "group": "REF",
+   "in_S0": false,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0011,
+    "dict_fvu": 0.1432,
+    "dict_fvu_query": 1.2627,
+    "total_fvu": 0.0099,
+    "private_share": 0.1346,
+    "l0_shared": 9.93,
+    "l0_private": 1.99,
+    "cross_fvu": 0.0834,
+    "ridge_floor": 0.075
+   },
+   "MID": {
+    "self_fvu": 0.0015,
+    "dict_fvu": 0.1505,
+    "dict_fvu_query": 0.1889,
+    "total_fvu": 0.0615,
+    "private_share": 0.0948,
+    "l0_shared": 14.39,
+    "l0_private": 1.97,
+    "cross_fvu": 0.2778,
+    "ridge_floor": 0.2612
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0028,
+    "L0.k_proj": 0.0007,
+    "L0.v_proj": 0.0007,
+    "L0.o_proj": 0.0122,
+    "L0.gate_proj": 0.0145,
+    "L0.up_proj": 0.0147,
+    "L0.down_proj": 0.0024,
+    "L1.q_proj": 0.0036,
+    "L1.k_proj": 0.0036,
+    "L1.v_proj": 0.0027,
+    "L1.o_proj": 0.0081,
+    "L1.gate_proj": 0.0068,
+    "L1.up_proj": 0.0072,
+    "L1.down_proj": 0.0163
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0789,
+    "L0.gate_proj": 0.1103,
+    "L0.up_proj": 0.1079,
+    "L0.down_proj": 0.25,
+    "L1.q_proj": 0.0328,
+    "L1.k_proj": 0.0355,
+    "L1.v_proj": 0.0267,
+    "L1.o_proj": 0.0097,
+    "L1.gate_proj": 0.0084,
+    "L1.up_proj": 0.0097,
+    "L1.down_proj": 0.0457
+   },
+   "int_fvu_query_median": 0.0355,
+   "acc_all_matrices_replaced": 0.9557
+  },
+  "4": {
+   "group": "REF",
+   "in_S0": false,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0014,
+    "dict_fvu": 0.2082,
+    "dict_fvu_query": 0.9977,
+    "total_fvu": 0.018,
+    "private_share": 0.1936,
+    "l0_shared": 9.98,
+    "l0_private": 2.0,
+    "cross_fvu": 0.1863,
+    "ridge_floor": 0.1671
+   },
+   "MID": {
+    "self_fvu": 0.0021,
+    "dict_fvu": 0.2102,
+    "dict_fvu_query": 0.5559,
+    "total_fvu": 0.0622,
+    "private_share": 0.1578,
+    "l0_shared": 17.4,
+    "l0_private": 1.99,
+    "cross_fvu": 0.2125,
+    "ridge_floor": 0.1923
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0008,
+    "L0.k_proj": 0.0013,
+    "L0.v_proj": 0.0008,
+    "L0.o_proj": 0.0046,
+    "L0.gate_proj": 0.0053,
+    "L0.up_proj": 0.0058,
+    "L0.down_proj": 0.0019,
+    "L1.q_proj": 0.0016,
+    "L1.k_proj": 0.0018,
+    "L1.v_proj": 0.0008,
+    "L1.o_proj": 0.0083,
+    "L1.gate_proj": 0.0069,
+    "L1.up_proj": 0.0067,
+    "L1.down_proj": 0.0046
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0021,
+    "L0.gate_proj": 0.004,
+    "L0.up_proj": 0.0038,
+    "L0.down_proj": 0.0026,
+    "L1.q_proj": 0.0196,
+    "L1.k_proj": 0.0053,
+    "L1.v_proj": 0.0177,
+    "L1.o_proj": 0.0035,
+    "L1.gate_proj": 0.005,
+    "L1.up_proj": 0.0042,
+    "L1.down_proj": 0.2374
+   },
+   "int_fvu_query_median": 0.0042,
+   "acc_all_matrices_replaced": 0.9966
+  },
+  "5": {
+   "group": "SHALLOW",
+   "in_S0": true,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0,
+    "dict_fvu": 0.0,
+    "dict_fvu_query": NaN,
+    "total_fvu": 0.0,
+    "private_share": 0.0,
+    "l0_shared": 7.83,
+    "l0_private": 1.94,
+    "cross_fvu": 0.0005,
+    "ridge_floor": 0.001
+   },
+   "MID": {
+    "self_fvu": 0.0003,
+    "dict_fvu": 0.0217,
+    "dict_fvu_query": 0.0253,
+    "total_fvu": 0.0208,
+    "private_share": 0.0009,
+    "l0_shared": 11.59,
+    "l0_private": 2.0,
+    "cross_fvu": 0.3162,
+    "ridge_floor": 0.3523
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0,
+    "L0.k_proj": 0.0,
+    "L0.v_proj": 0.0,
+    "L0.o_proj": 0.0164,
+    "L0.gate_proj": 0.0472,
+    "L0.up_proj": 0.0429,
+    "L0.down_proj": 0.0948
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0183,
+    "L0.gate_proj": 0.0341,
+    "L0.up_proj": 0.0302,
+    "L0.down_proj": 0.0746
+   },
+   "int_fvu_query_median": 0.0341,
+   "acc_all_matrices_replaced": 0.9555
+  },
+  "6": {
+   "group": "SHALLOW",
+   "in_S0": false,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0,
+    "dict_fvu": 0.0882,
+    "dict_fvu_query": NaN,
+    "total_fvu": 0.0,
+    "private_share": 0.0882,
+    "l0_shared": 7.23,
+    "l0_private": 2.01,
+    "cross_fvu": 0.0011,
+    "ridge_floor": 0.0007
+   },
+   "MID": {
+    "self_fvu": 0.0008,
+    "dict_fvu": 0.7268,
+    "dict_fvu_query": 1.1887,
+    "total_fvu": 0.1966,
+    "private_share": 0.6599,
+    "l0_shared": 21.66,
+    "l0_private": 2.0,
+    "cross_fvu": 0.2711,
+    "ridge_floor": 0.2881
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0,
+    "L0.k_proj": 0.0,
+    "L0.v_proj": 0.0,
+    "L0.o_proj": 0.0285,
+    "L0.gate_proj": 0.0586,
+    "L0.up_proj": 0.0535,
+    "L0.down_proj": 0.07
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.048,
+    "L0.gate_proj": 0.0592,
+    "L0.up_proj": 0.0509,
+    "L0.down_proj": 0.0447
+   },
+   "int_fvu_query_median": 0.0509,
+   "acc_all_matrices_replaced": 0.8991
+  },
+  "7": {
+   "group": "SHALLOW",
+   "in_S0": false,
+   "acc_clean": 0.9998,
+   "PRE": {
+    "self_fvu": 0.0,
+    "dict_fvu": 0.168,
+    "dict_fvu_query": NaN,
+    "total_fvu": 0.0002,
+    "private_share": 0.1678,
+    "l0_shared": 13.12,
+    "l0_private": 2.0,
+    "cross_fvu": 0.0013,
+    "ridge_floor": 0.0007
+   },
+   "MID": {
+    "self_fvu": 0.0012,
+    "dict_fvu": 0.5813,
+    "dict_fvu_query": 0.9009,
+    "total_fvu": 0.1916,
+    "private_share": 0.4821,
+    "l0_shared": 26.09,
+    "l0_private": 1.99,
+    "cross_fvu": 0.3449,
+    "ridge_floor": 0.356
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0,
+    "L0.k_proj": 0.0,
+    "L0.v_proj": 0.0,
+    "L0.o_proj": 0.02,
+    "L0.gate_proj": 0.0453,
+    "L0.up_proj": 0.0485,
+    "L0.down_proj": 0.0638
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0445,
+    "L0.gate_proj": 0.0575,
+    "L0.up_proj": 0.0585,
+    "L0.down_proj": 0.0539
+   },
+   "int_fvu_query_median": 0.0575,
+   "acc_all_matrices_replaced": 0.8453
+  },
+  "8": {
+   "group": "NOCASC",
+   "in_S0": true,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0005,
+    "dict_fvu": 0.0066,
+    "dict_fvu_query": 0.003,
+    "total_fvu": 0.0037,
+    "private_share": 0.0029,
+    "l0_shared": 9.6,
+    "l0_private": 1.98,
+    "cross_fvu": 0.3382,
+    "ridge_floor": 0.3381
+   },
+   "MID": {
+    "self_fvu": 0.0009,
+    "dict_fvu": 0.0042,
+    "dict_fvu_query": 0.0035,
+    "total_fvu": 0.0037,
+    "private_share": 0.0005,
+    "l0_shared": 6.13,
+    "l0_private": 2.0,
+    "cross_fvu": 0.2862,
+    "ridge_floor": 0.2878
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0008,
+    "L0.k_proj": 0.0016,
+    "L0.v_proj": 0.0011,
+    "L0.o_proj": 0.0024,
+    "L0.gate_proj": 0.0025,
+    "L0.up_proj": 0.0026,
+    "L0.down_proj": 0.0013,
+    "L1.q_proj": 0.0021,
+    "L1.k_proj": 0.0039,
+    "L1.v_proj": 0.0009,
+    "L1.o_proj": 0.0026,
+    "L1.gate_proj": 0.0029,
+    "L1.up_proj": 0.0029,
+    "L1.down_proj": 0.0111
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0008,
+    "L0.gate_proj": 0.0014,
+    "L0.up_proj": 0.0015,
+    "L0.down_proj": 0.0007,
+    "L1.q_proj": 0.0012,
+    "L1.k_proj": 0.0009,
+    "L1.v_proj": 0.0011,
+    "L1.o_proj": 0.0021,
+    "L1.gate_proj": 0.0015,
+    "L1.up_proj": 0.0013,
+    "L1.down_proj": 0.0585
+   },
+   "int_fvu_query_median": 0.0013,
+   "acc_all_matrices_replaced": 0.9906
+  },
+  "9": {
+   "group": "NOCASC",
+   "in_S0": false,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0006,
+    "dict_fvu": 0.1813,
+    "dict_fvu_query": 0.8025,
+    "total_fvu": 0.0135,
+    "private_share": 0.1701,
+    "l0_shared": 8.36,
+    "l0_private": 1.99,
+    "cross_fvu": 0.129,
+    "ridge_floor": 0.1203
+   },
+   "MID": {
+    "self_fvu": 0.0013,
+    "dict_fvu": 0.3186,
+    "dict_fvu_query": 1.1089,
+    "total_fvu": 0.0492,
+    "private_share": 0.2834,
+    "l0_shared": 16.25,
+    "l0_private": 2.0,
+    "cross_fvu": 0.1359,
+    "ridge_floor": 0.1264
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0003,
+    "L0.k_proj": 0.0008,
+    "L0.v_proj": 0.0006,
+    "L0.o_proj": 0.0059,
+    "L0.gate_proj": 0.0061,
+    "L0.up_proj": 0.0062,
+    "L0.down_proj": 0.004,
+    "L1.q_proj": 0.0024,
+    "L1.k_proj": 0.0021,
+    "L1.v_proj": 0.0014,
+    "L1.o_proj": 0.0082,
+    "L1.gate_proj": 0.0055,
+    "L1.up_proj": 0.0053,
+    "L1.down_proj": 0.0131
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0007,
+    "L0.gate_proj": 0.0018,
+    "L0.up_proj": 0.0018,
+    "L0.down_proj": 0.0021,
+    "L1.q_proj": 0.0007,
+    "L1.k_proj": 0.0007,
+    "L1.v_proj": 0.0011,
+    "L1.o_proj": 0.0025,
+    "L1.gate_proj": 0.0017,
+    "L1.up_proj": 0.0016,
+    "L1.down_proj": 0.007
+   },
+   "int_fvu_query_median": 0.0017,
+   "acc_all_matrices_replaced": 0.9954
+  },
+  "10": {
+   "group": "NOCARRY",
+   "in_S0": false,
+   "acc_clean": 1.0,
+   "PRE": {
+    "self_fvu": 0.0018,
+    "dict_fvu": 1.0718,
+    "dict_fvu_query": 0.8531,
+    "total_fvu": 0.2751,
+    "private_share": 1.099,
+    "l0_shared": 16.34,
+    "l0_private": 2.0,
+    "cross_fvu": 0.7948,
+    "ridge_floor": 0.75
+   },
+   "MID": {
+    "self_fvu": 0.0027,
+    "dict_fvu": 0.6865,
+    "dict_fvu_query": 0.629,
+    "total_fvu": 0.1786,
+    "private_share": 0.6183,
+    "l0_shared": 30.24,
+    "l0_private": 2.0,
+    "cross_fvu": 0.642,
+    "ridge_floor": 0.5984
+   },
+   "int_fvu": {
+    "L0.q_proj": 0.0063,
+    "L0.k_proj": 0.0328,
+    "L0.v_proj": 0.0216,
+    "L0.o_proj": 0.0127,
+    "L0.gate_proj": 0.0211,
+    "L0.up_proj": 0.0209,
+    "L0.down_proj": 0.0081,
+    "L1.q_proj": 0.0262,
+    "L1.k_proj": 0.0264,
+    "L1.v_proj": 0.0388,
+    "L1.o_proj": 0.0613,
+    "L1.gate_proj": 0.0139,
+    "L1.up_proj": 0.0142,
+    "L1.down_proj": 0.0199
+   },
+   "int_fvu_query": {
+    "L0.q_proj": NaN,
+    "L0.k_proj": NaN,
+    "L0.v_proj": NaN,
+    "L0.o_proj": 0.0027,
+    "L0.gate_proj": 0.0046,
+    "L0.up_proj": 0.0044,
+    "L0.down_proj": 0.0016,
+    "L1.q_proj": 0.0032,
+    "L1.k_proj": 0.0033,
+    "L1.v_proj": 0.0068,
+    "L1.o_proj": 0.0836,
+    "L1.gate_proj": 0.0035,
+    "L1.up_proj": 0.0036,
+    "L1.down_proj": 0.0041
+   },
+   "int_fvu_query_median": 0.0036,
+   "acc_all_matrices_replaced": 0.9964
+  }
+ },
+ "gate_health": {
+  "PRE": {
+   "effective_size": 97.6,
+   "alive": 147,
+   "top1pct_share": 0.15,
+   "top10pct_share": 0.706
+  },
+  "MID": {
+   "effective_size": 207.7,
+   "alive": 471,
+   "top1pct_share": 0.118,
+   "top10pct_share": 0.511
+  }
+ },
+ "label_counts": {
+  "unlabelled": 793,
+  "ident": 127,
+  "BA": 62,
+  "carry1": 17,
+  "answer": 18,
+  "prop": 7
+ }
+}

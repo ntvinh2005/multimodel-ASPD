@@ -1,0 +1,62 @@
+{
+ "11": {
+  "group": "SHALLOW_h1",
+  "rule": "sum",
+  "seed": 111,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "12": {
+  "group": "SHALLOW_h2",
+  "rule": "sum",
+  "seed": 112,
+  "d": 128,
+  "layers": 1,
+  "heads": 2,
+  "d_ff": 512,
+  "act": "silu"
+ },
+ "13": {
+  "group": "SHALLOW_ff64",
+  "rule": "sum",
+  "seed": 113,
+  "d": 128,
+  "layers": 1,
+  "heads": 4,
+  "d_ff": 64,
+  "act": "silu"
+ },
+ "14": {
+  "group": "SHALLOW_h2_ff128",
+  "rule": "sum",
+  "seed": 114,
+  "d": 128,
+  "layers": 1,
+  "heads": 2,
+  "d_ff": 128,
+  "act": "silu"
+ },
+ "15": {
+  "group": "SHALLOW_h1_ff64",
+  "rule": "sum",
+  "seed": 115,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 64,
+  "act": "silu"
+ },
+ "16": {
+  "group": "SHALLOW_h1_ff128",
+  "rule": "sum",
+  "seed": 116,
+  "d": 128,
+  "layers": 1,
+  "heads": 1,
+  "d_ff": 128,
+  "act": "silu"
+ }
+}

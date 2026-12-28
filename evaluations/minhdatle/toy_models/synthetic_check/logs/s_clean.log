@@ -1,0 +1,8 @@
+{"tag": "compatible-only {0,1,2,3}|paper", "late_self": 0.009, "late_dict": 0.207, "late9_self": 0.017, "late9_dict": 0.472, "auroc_fire": 1.0, "mcc": 0.876, "latent_gap": 0.299}
+{"tag": "compatible-only {0,1,2,3}|trans", "late_self": 0.011, "late_dict": 0.158, "late9_self": 0.019, "late9_dict": 0.274, "auroc_fire": 1.0, "mcc": 0.898, "latent_gap": 0.317}
+{"tag": "diverse {0,4,7,9}|paper", "late_self": 0.009, "late_dict": 0.149, "late9_self": 0.023, "late9_dict": 0.029, "auroc_fire": 0.996, "mcc": 0.827, "latent_gap": 0.293}
+{"tag": "diverse {0,4,7,9}|trans", "late_self": 0.01, "late_dict": 0.117, "late9_self": 0.023, "late9_dict": 0.029, "auroc_fire": 1.0, "mcc": 0.885, "latent_gap": 0.355}
+{"tag": "two {0,1}|paper", "late_self": 0.009, "late_dict": 0.188, "late9_self": 0.017, "late9_dict": 0.391, "auroc_fire": 1.0, "mcc": 0.822, "latent_gap": 0.301}
+{"tag": "two {0,1}|trans", "late_self": 0.011, "late_dict": 0.142, "late9_self": 0.018, "late9_dict": 0.287, "auroc_fire": 1.0, "mcc": 0.931, "latent_gap": 0.333}
+{"tag": "six {0,1,4,5,7,9}|paper", "late_self": 0.01, "late_dict": 0.137, "late9_self": 0.023, "late9_dict": 0.03, "auroc_fire": 1.0, "mcc": 0.892, "latent_gap": 0.333}
+{"tag": "six {0,1,4,5,7,9}|trans", "late_self": 0.01, "late_dict": 0.122, "late9_self": 0.023, "late9_dict": 0.03, "auroc_fire": 1.0, "mcc": 0.942, "latent_gap": 0.37}

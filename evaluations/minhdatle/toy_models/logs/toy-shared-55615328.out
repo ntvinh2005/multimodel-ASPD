@@ -1,0 +1,21 @@
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1  model.py
+fcb0afe0e8b1d71a9651998a418fe3d776206d2d14475318e0a5acb72e7cc21a  pipeline.py
+cd6ce7604bcc5c612e587c1ee83a6d35b754897d9bbd5d71ace8e948bcff18ad  evaluate.py
+96b5110a979b11280376071fa98284b5e071a6a89e33eb581472921042d009e7  regret.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+joint_staged_s0 finished
+=== joint_staged_s0
+health PRE: {"theta": 0.6914, "alive": 512, "dead": 0, "effective_size": 175.2, "top1pct_share": 0.271, "top10pct_share": 0.549, "active_per_anchor": 8.0, "active_min": 3, "active_max": 30, "anchors_with_nothing_active": 0.0, "active_by_token": {"pair token": 11.3, "start and '='": 9.23, "query '?'": 3.38}, "on_at_90pct_of_query_anchors": 2, "on_at_25pct_of_all_anchors": 5, "distinct_patterns": 34733, "anchors": 122880, "R2_pass": true, "agreement_with_pool_gate": 0.999}
+health MID: {"theta": 1.1456, "alive": 499, "dead": 13, "effective_size": 164.0, "top1pct_share": 0.251, "top10pct_share": 0.557, "active_per_anchor": 8.01, "active_min": 3, "active_max": 17, "anchors_with_nothing_active": 0.0, "active_by_token": {"pair token": 8.96, "start and '='": 5.62, "query '?'": 7.14}, "on_at_90pct_of_query_anchors": 4, "on_at_25pct_of_all_anchors": 5, "distinct_patterns": 64976, "anchors": 122880, "R2_pass": true, "agreement_with_pool_gate": 0.9977}
+labels: {'unlabelled': 424, 'pair': 523, 'key': 27, 'start': 18, 'separator': 5, 'value': 17, 'query': 7, 'hop1': 3} | cells that have a feature (AUROC >= 0.9): {'pair': {'cells': 240, 'with_feature': 240}, 'key': {'cells': 16, 'with_feature': 16}, 'value': {'cells': 16, 'with_feature': 16}, 'start': {'cells': 16, 'with_feature': 15}, 'dist': {'cells': 16, 'with_feature': 0}, 'jump2': {'cells': 16, 'with_feature': 0}, 'jump4': {'cells': 16, 'with_feature': 0}, 'jump8': {'cells': 16, 'with_feature': 0}, 'query': {'cells': 1, 'with_feature': 1}, 'separator': {'cells': 1, 'with_feature': 1}, 'hop
+rules: {'R1_dictionary': False, 'R2_health': True, 'R3_components': False}
+Q1: {"a_tokens_with_a_PRE_feature": 13, "a_token_features_used_share": 0.588, "a_pass": false, "b_within_feature_auroc": null, "b_carry_features": 0, "b_negative_pairs": 0, "b_scorable": false, "b_pass": false, "b_pooled_auroc_all_families": null, "c_negative_used_rate": 0.0, "c_negative_pairs": 0, "c_pass": false}
+  pair        DEPTH1: used 172/1569 kappa 0.129 write 0.0025 read 0.97  DEPTH2: used 563/1569 kappa 0.137 write 0.0015 read 0.97  DEPTH3: used 1576/2092 kappa 0.134 write 0.0019 read 0.93
+  key         DEPTH1: used 19/81 kappa 0.102 write 0.0014 read 0.89  DEPTH2: used 53/81 kappa 0.150 write 0.0036 read 0.94  DEPTH3: used 97/108 kappa 0.445 write 0.0186 read 0.99
+  start       DEPTH1: used 31/54 kappa 4.684 write 0.0013 read 0.98  DEPTH2: used 37/54 kappa 2.258 write 0.0008 read 0.98  DEPTH3: used 65/72 kappa 1.868 write 0.0010 read 0.98
+  separator   DEPTH1: used 3/15 kappa 0.786 write 0.0066 read 0.98  DEPTH2: used 5/15 kappa 1.611 write 0.0086 read 1.00  DEPTH3: used 9/20 kappa 1.172 write 0.0180 read 1.00
+  value       DEPTH1: used 3/51 kappa 0.037 write 0.0013 read 0.84  DEPTH2: used 39/51 kappa 0.185 write 0.0062 read 0.93  DEPTH3: used 66/68 kappa 0.381 write 0.0163 read 0.99
+  query       DEPTH1: used 9/21 kappa 7.561 write 0.1708 read 1.00  DEPTH2: used 11/21 kappa 5.027 write 0.0875 read 1.00  DEPTH3: used 15/28 kappa 2.643 write 0.0789 read 1.00
+  hop1        DEPTH1: used 7/9 kappa 1.156 write 0.0006 read 0.96  DEPTH2: used 6/9 kappa 0.292 write 0.0002 read 0.98  DEPTH3: used 10/12 kappa 0.298 write 0.0005 read 0.98

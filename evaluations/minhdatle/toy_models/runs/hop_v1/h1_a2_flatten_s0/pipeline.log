@@ -1,0 +1,43 @@
+{"phase": "norms", "stats": {"1|PRE": {"rms_by_layer": [0.1006]}, "1|MID": {"rms_by_layer": [0.4908]}, "2|PRE": {"rms_by_layer": [0.103]}, "2|MID": {"rms_by_layer": [0.6964]}, "3|PRE": {"rms_by_layer": [0.1123]}, "3|MID": {"rms_by_layer": [0.4885]}, "4|PRE": {"rms_by_layer": [0.1179, 14.6473]}, "4|MID": {"rms_by_layer": [0.7469, 14.5664]}, "5|PRE": {"rms_by_layer": [0.121, 30.1632]}, "5|MID": {"rms_by_layer": [0.8315, 30.182]}, "6|PRE": {"rms_by_layer": [0.1154, 12.541]}, "6|MID": {"rms_by_layer": [0.8428, 12.3881]}, "7|PRE": {"rms_by_layer": [0.1124, 1.7221, 6.6256]}, "7|MID": {"rms_by_layer": [0.9066, 2.5212, 6.6132]}, "8|PRE": {"rms_by_layer": [0.1146, 1.5839, 8.2826]}, "8|MID": {"rms_by_layer": [0.6018, 2.2738, 8.3504]}, "9|PRE": {"rms_by_layer": [0.1336, 7.933, 9.7394]}, "9|MID": {"rms_by_layer": [1.0907, 7.8914, 9.6869]}, "10|PRE": {"rms_by_layer": [0.1129, 2.5375, 13.478]}, "10|MID": {"rms_by_layer": [0.8046, 2.8652, 13.2968]}}, "sec": 2.7}
+{"phase": "ridge", "anc": {"PRE": 0.4455181946423472, "MID": 0.1487813193355193}, "cov": {}, "sec": 15.2}
+/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/_code/h1_amort_1220_hop_v1/pipeline.py:403: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  rec[p] = float(lp); auxv += float(la)
+{"phase": "dict", "step": 0, "act_fvu": {"PRE": 1.7816, "MID": 1.7024}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 17.0}
+{"phase": "dict", "step": 100, "act_fvu": {"PRE": 1.0115, "MID": 1.055}, "aux": 0.0, "dead": {"PRE": 0, "MID": 0}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 118.1}
+{"phase": "dict", "step": 500, "act_fvu": {"PRE": 0.4608, "MID": 0.5763}, "aux": 1.9983, "dead": {"PRE": 80, "MID": 69}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 537.9}
+{"phase": "dict", "step": 1000, "act_fvu": {"PRE": 0.3772, "MID": 0.4787}, "aux": 1.9987, "dead": {"PRE": 70, "MID": 49}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1069.5}
+{"phase": "dict", "step": 1500, "act_fvu": {"PRE": 0.338, "MID": 0.4617}, "aux": 1.999, "dead": {"PRE": 51, "MID": 42}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 1616.1}
+{"phase": "dict", "step": 2000, "act_fvu": {"PRE": 0.3225, "MID": 0.4489}, "aux": 1.9997, "dead": {"PRE": 116, "MID": 34}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2162.5}
+{"phase": "dict", "step": 2500, "act_fvu": {"PRE": 0.2475, "MID": 0.4427}, "aux": 1.9959, "dead": {"PRE": 123, "MID": 36}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 2710.4}
+{"phase": "dict", "step": 3000, "act_fvu": {"PRE": 0.1884, "MID": 0.4374}, "aux": 1.9973, "dead": {"PRE": 72, "MID": 33}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 3257.3}
+{"phase": "dict", "step": 3500, "act_fvu": {"PRE": 0.1609, "MID": 0.4361}, "aux": 2.0002, "dead": {"PRE": 28, "MID": 39}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 3803.1}
+{"phase": "dict", "step": 4000, "act_fvu": {"PRE": 0.1493, "MID": 0.4334}, "aux": 2.0004, "dead": {"PRE": 20, "MID": 43}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 4350.5}
+{"phase": "dict", "step": 4500, "act_fvu": {"PRE": 0.1467, "MID": 0.4313}, "aux": 2.0, "dead": {"PRE": 39, "MID": 51}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 4901.4}
+{"phase": "dict", "step": 5000, "act_fvu": {"PRE": 0.115, "MID": 0.4292}, "aux": 2.0007, "dead": {"PRE": 33, "MID": 54}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 5448.0}
+{"phase": "dict", "step": 5500, "act_fvu": {"PRE": 0.1097, "MID": 0.4272}, "aux": 2.0005, "dead": {"PRE": 28, "MID": 64}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 5999.5}
+{"phase": "dict", "step": 6000, "act_fvu": {"PRE": 0.1072, "MID": 0.4266}, "aux": 2.0019, "dead": {"PRE": 49, "MID": 74}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 6551.8}
+{"phase": "dict", "step": 6500, "act_fvu": {"PRE": 0.106, "MID": 0.4237}, "aux": 2.0006, "dead": {"PRE": 27, "MID": 70}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 7105.1}
+{"phase": "dict", "step": 7000, "act_fvu": {"PRE": 0.1051, "MID": 0.4238}, "aux": 1.9987, "dead": {"PRE": 28, "MID": 82}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 7659.1}
+{"phase": "dict", "step": 7500, "act_fvu": {"PRE": 0.1046, "MID": 0.4243}, "aux": 1.9819, "dead": {"PRE": 65, "MID": 82}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 8138.1}
+{"phase": "dict", "step": 7999, "act_fvu": {"PRE": 0.1047, "MID": 0.4237}, "aux": 12.7674, "dead": {"PRE": 145, "MID": 83}, "l0": {"PRE": 8.0, "MID": 8.0}, "sec": 8597.6}
+{"phase": "dict", "theta": {"PRE": 0.8921, "MID": 0.9059}, "sec": 8597.6}
+{"phase": "comps", "step": 0, "int_fvu": {"PRE": 1.3109, "MID": 1.3465}, "sec": 8598.4}
+{"phase": "comps", "step": 100, "int_fvu": {"PRE": 1.174, "MID": 1.269}, "sec": 8672.3}
+{"phase": "comps", "step": 500, "int_fvu": {"PRE": 0.2719, "MID": 0.5075}, "sec": 8968.4}
+{"phase": "comps", "step": 1000, "int_fvu": {"PRE": 0.1173, "MID": 0.2953}, "sec": 9339.7}
+{"phase": "comps", "step": 1500, "int_fvu": {"PRE": 0.0885, "MID": 0.2464}, "sec": 9709.0}
+{"phase": "comps", "step": 2000, "int_fvu": {"PRE": 0.0779, "MID": 0.2266}, "sec": 10080.2}
+{"phase": "comps", "step": 2500, "int_fvu": {"PRE": 0.0728, "MID": 0.2174}, "sec": 10451.8}
+{"phase": "comps", "step": 3000, "int_fvu": {"PRE": 0.0694, "MID": 0.2109}, "sec": 10821.2}
+{"phase": "comps", "step": 3500, "int_fvu": {"PRE": 0.0672, "MID": 0.2066}, "sec": 11191.1}
+{"phase": "comps", "step": 4000, "int_fvu": {"PRE": 0.0656, "MID": 0.2056}, "sec": 11560.7}
+{"phase": "comps", "step": 4500, "int_fvu": {"PRE": 0.0647, "MID": 0.2035}, "sec": 11930.1}
+{"phase": "comps", "step": 5000, "int_fvu": {"PRE": 0.0641, "MID": 0.2013}, "sec": 12299.5}
+{"phase": "comps", "step": 5500, "int_fvu": {"PRE": 0.0638, "MID": 0.2006}, "sec": 12669.9}
+{"phase": "comps", "step": 6000, "int_fvu": {"PRE": 0.0634, "MID": 0.2005}, "sec": 13039.7}
+{"phase": "comps", "step": 6500, "int_fvu": {"PRE": 0.0632, "MID": 0.2004}, "sec": 13409.8}
+{"phase": "comps", "step": 7000, "int_fvu": {"PRE": 0.0631, "MID": 0.1994}, "sec": 13780.1}
+{"phase": "comps", "step": 7500, "int_fvu": {"PRE": 0.0632, "MID": 0.199}, "sec": 14057.3}
+{"phase": "comps", "step": 7999, "int_fvu": {"PRE": 0.0629, "MID": 0.1991}, "sec": 14349.5}
+{"phase": "done", "sec": 14349.8}

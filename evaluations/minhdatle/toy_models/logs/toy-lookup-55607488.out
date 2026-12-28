@@ -1,0 +1,53 @@
+90b6ed4ef689348f3a717a56496c519170e49904291acd710007cf9c7d8c2fec  tasks.py
+785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1  model.py
+ba2775234bd45e6037ab6243efeb008b90ac743211b3dcd6e6387ab7758d9795  train_task.py
+b2661af03efb7a08ea6aecaa12030c11e560a86f9111aea7454f56b7a4732366  lookup.py
+85e4209a76b256d0e066ca1bb23198d4c9053d1b5792ebebec3849c5070c0d4e  stage0_lookup.py
+name, memory.total [MiB], compute_mode
+NVIDIA B200, 183359 MiB, Default
+MPS daemon started
+hop_v1 model 1: checkpoint exists, not trained again
+hop_v1 model 4: checkpoint exists, not trained again
+hop_v1 model 7: checkpoint exists, not trained again
+=== hop_v1
+no run reported an error
+model  1 DEPTH1 measured all right 0.0000  accuracy by hop: 1.000 0.779 0.087 0.084 0.083 0.083 0.083 0.083 0.082 0.083 0.082 0.084
+                            follows the exchange: 1.000 0.702 0.010 0.010 0.009 0.009 0.009 0.009 0.010 0.011 0.010 0.010
+                            planted row: 1 - 0 0 0 0 0 0 0 0 0 0   R0 PASS
+model  2 DEPTH1 measured all right 0.0000  accuracy by hop: 1.000 0.564 0.112 0.081 0.081 0.081 0.081 0.080 0.081 0.080 0.080 0.080
+                            follows the exchange: 1.000 0.458 0.037 0.010 0.010 0.011 0.010 0.011 0.010 0.009 0.011 0.011
+                            planted row: 1 - - 0 0 0 0 0 0 0 0 0   R0 PASS
+model  3 DEPTH1 measured all right 0.0000  accuracy by hop: 0.999 0.904 0.088 0.085 0.086 0.084 0.085 0.085 0.085 0.085 0.085 0.085
+                            follows the exchange: 0.999 0.839 0.012 0.011 0.011 0.012 0.011 0.010 0.011 0.011 0.012 0.012
+                            planted row: 1 - 0 0 0 0 0 0 0 0 0 0   R0 PASS
+model  4 DEPTH2 measured all right 0.0003  accuracy by hop: 1.000 0.998 0.863 0.662 0.481 0.320 0.244 0.222 0.221 0.237 0.295 0.390
+                            follows the exchange: 1.000 0.996 0.802 0.554 0.333 0.175 0.104 0.091 0.092 0.107 0.165 0.254
+                            planted row: 1 1 - - - - - - - - - -   R0 PASS
+model  5 DEPTH2 measured all right 0.0000  accuracy by hop: 1.000 1.000 0.999 0.655 0.408 0.247 0.173 0.146 0.143 0.155 0.188 0.242
+                            follows the exchange: 1.000 1.000 0.998 0.567 0.288 0.142 0.068 0.045 0.044 0.057 0.082 0.129
+                            planted row: 1 1 1 - - - - - - - - -   R0 PASS
+model  6 DEPTH2 measured all right 0.0000  accuracy by hop: 1.000 1.000 1.000 0.821 0.212 0.124 0.113 0.111 0.111 0.111 0.111 0.110
+                            follows the exchange: 1.000 1.000 0.999 0.717 0.104 0.035 0.027 0.027 0.030 0.026 0.028 0.029
+                            planted row: 1 1 1 - - - - - - - - -   R0 PASS
+model  7 DEPTH3 solver   all right 0.9986  accuracy by hop: 1.000 1.000 1.000 1.000 1.000 1.000 0.999 1.000 1.000 1.000 1.000 1.000
+                            follows the exchange: 1.000 1.000 1.000 1.000 1.000 1.000 0.999 1.000 1.000 1.000 1.000 1.000
+                            planted row: 1 1 1 1 1 1 1 1 1 1 1 1   R0 PASS
+model  8 DEPTH3 solver   all right 0.9977  accuracy by hop: 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.999
+                            follows the exchange: 1.000 1.000 1.000 1.000 1.000 1.000 0.999 0.999 0.999 1.000 0.999 0.999
+                            planted row: 1 1 1 1 1 1 1 1 1 1 1 1   R0 PASS
+model  9 DEPTH3 solver   all right 0.0008  accuracy by hop: 1.000 0.998 0.994 0.869 0.613 0.392 0.263 0.205 0.188 0.205 0.250 0.296
+                            follows the exchange: 1.000 0.996 0.988 0.796 0.495 0.261 0.133 0.073 0.058 0.071 0.118 0.163
+                            planted row: 1 1 1 - - - - - - - - -   R0 FAIL
+model 10 DEPTH3 solver   all right 0.9793  accuracy by hop: 1.000 1.000 1.000 1.000 0.993 0.993 0.994 0.995 0.999 1.000 1.000 1.000
+                            follows the exchange: 1.000 1.000 1.000 1.000 0.988 0.989 0.990 0.992 0.998 1.000 1.000 1.000
+                            planted row: 1 1 1 1 1 1 1 1 1 1 1 1   R0 PASS
+R0 NOT MET
+=== hop_v1/candidates
+no run reported an error
+model 11 DEPTH3 solver   all right 0.0002  accuracy by hop: 1.000 1.000 0.999 0.991 0.774 0.396 0.232 0.179 0.163 0.162 0.182 0.242
+                            follows the exchange: 1.000 1.000 0.998 0.982 0.643 0.239 0.096 0.057 0.041 0.040 0.056 0.091
+                            planted row: 1 1 1 1 - - - - - - - -   R0 FAIL
+model 12 DEPTH3 solver   all right 0.0012  accuracy by hop: 1.000 1.000 0.999 0.939 0.536 0.346 0.261 0.220 0.234 0.299 0.397 0.514
+                            follows the exchange: 1.000 1.000 0.998 0.897 0.386 0.208 0.127 0.089 0.100 0.159 0.260 0.389
+                            planted row: 1 1 1 - - - - - - - - -   R0 FAIL
+R0 NOT MET

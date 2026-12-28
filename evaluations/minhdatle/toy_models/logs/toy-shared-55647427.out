@@ -1,0 +1,10 @@
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1  model.py
+89022228d5a1b33890291f3d07a7a4e20d1e7802a1c256fbf400b48a19e7b6a9  pipeline.py
+20aff93ff7fefc84adc229166d851cef8df286ba49ab6774971d8ce3c1d30f73  evaluate.py
+96b5110a979b11280376071fa98284b5e071a6a89e33eb581472921042d009e7  regret.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+pre-flight ans_staged_C512_K8_s0 ok: 0 MiB in use after, 49 s
+pre-flight ans_staged_C2048_K32_s0 ok: 0 MiB in use after, 77 s
+MPS daemon started

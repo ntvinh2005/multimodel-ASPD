@@ -1,0 +1,13 @@
+name, compute_mode
+NVIDIA B200, Default
+alone: 1 processes, 1 finished, wall 14.873855079 s, training seconds per process: 4.6 
+turns: 6 processes, 6 finished, wall 26.494994087 s, training seconds per process: 14.2 14.2 14.2 14.2 14.1 14.1 
+MPS daemon started
+mps: 6 processes, 6 finished, wall 19.324976540 s, training seconds per process: 7.7 7.7 6.6 8.2 7.7 7.7 
+mps24: 24 processes, 6 finished, wall 53.152513183 s, training seconds per process: 26.3 24.7 26.2 28.0 26.5 26.8 
+MPS daemon stopped
+[2026-12-13 13:37:44.560 Control 2689300] NEW UI
+[2026-12-13 13:37:44.560 Control 2689300] Cmd:quit
+[2026-12-13 13:37:44.560 Control 2689300] Try shutting down server 2689434, backoff is disabled
+[2026-12-13 13:37:44.777 Control 2689300] Server 2689434 exited with status 0
+[2026-12-13 13:37:44.778 Control 2689300] Exit with status 0

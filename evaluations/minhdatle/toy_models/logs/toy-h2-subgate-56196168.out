@@ -1,0 +1,16 @@
+CODE=/blue/thai/share/multimodel-ASPD/evaluations/minhdatle/toy_models/runs/_code/h2_subgate_1220_hop_v1 POP=hop_v1
+62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e  data.py
+785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1  model.py
+e7ca7c419f8e986d56b843232633074e7f093f6b9195923c9ffea499f6e1fa7f  pipeline.py
+a9bc6a4a5a351dc966c052b88ec82f08243acf8d6da55520708cb8dcd5016011  evaluate.py
+601befd1698e06647fba02a5f96725d00edff2eb697492ebb5032e06a6d4e25c  regret.py
+f21095d60ca120da551b501957712b045dd82fcc22634e0222d295a029bbd328  night_sharing.py
+2148df44301a790f68d40bfc4e3fdc404782dcc5fd1e490e3e1dd6103a9887f6  compare_amortization.py
+name, memory.total [MiB]
+NVIDIA B200, 183359 MiB
+pre-flight h2_a_ste_s0 ok: 0 MiB in use after, 50 s
+pre-flight h2_b_outsite_s0 ok: 0 MiB in use after, 80 s
+pre-flight h2_c_subgate_s0 ok: 0 MiB in use after, 117 s
+pre-flight h2_d_combined_s0 ok: 0 MiB in use after, 147 s
+MPS daemon started
+h2_a_ste_s0 finished

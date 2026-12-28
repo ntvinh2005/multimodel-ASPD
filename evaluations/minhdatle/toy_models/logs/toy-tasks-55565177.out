@@ -1,0 +1,39 @@
+90b6ed4ef689348f3a717a56496c519170e49904291acd710007cf9c7d8c2fec  tasks.py
+a96a1748b8995a106421b7c9be58c11c6d7e47639c230148c9eebd1deb6e0a47  model.py
+9193e4b389394c6ca7318a8cc0f9df21da196b2f1fcb345552c915f5a9509f1f  train_task.py
+name, memory.total [MiB], compute_mode
+NVIDIA B200, 183359 MiB, Default
+MPS daemon started
+no run reported an error
+
+=== add15: accuracy on validation inputs at the last step, per class
+architecture                params  steps   min   chain 0   chain 1   chain 2 chain 3-4 chain 5-8  chain 9+ all right  gain in last third
+d128-L1-H4-ff512-silu      265,856  20000    47     1.000     0.996     0.997     0.894     0.695     0.530     0.845              +0.006
+d128-L2-H4-ff512-silu      528,256  20000    57     1.000     1.000     1.000     1.000     1.000     1.000     1.000              +0.000
+
+=== hop12: accuracy on validation inputs at the last step, per class
+architecture                params  steps   min     hop 1     hop 2     hop 3     hop 4     hop 5     hop 6     hop 7     hop 8     hop 9    hop 10    hop 11    hop 12 all right  gain in last third
+d128-L1-H4-ff512-silu      332,672  60000   113     1.000     0.777     0.087     0.080     0.083     0.087     0.079     0.085     0.085     0.086     0.080     0.084     0.000              +0.008
+d128-L2-H4-ff512-silu      595,072  60000   137     1.000     0.999     0.861     0.659     0.482     0.318     0.241     0.222     0.220     0.240     0.293     0.393     0.000              +0.017
+d128-L3-H4-ff512-silu      857,472  60000   156     1.000     1.000     1.000     1.000     1.000     1.000     0.999     1.000     1.000     1.000     1.000     1.000     0.998              +0.003
+d128-L4-H4-ff512-silu    1,119,872  60000   170     1.000     1.000     1.000     1.000     1.000     0.999     0.999     0.998     0.998     0.998     0.998     0.999     0.990              +0.010
+d256-L4-H8-ff1024-silu   4,336,896  60000   170     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000              +0.000
+d256-L6-H8-ff1024-silu   6,435,072  60000   183     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000     1.000              +0.000
+
+=== mul3: accuracy on validation inputs at the last step, per class
+architecture                params  steps   min   digit 6   digit 5   digit 4   digit 3   digit 2   digit 1 all right  gain in last third
+d128-L1-H4-ff512-silu      265,856  60000    76     0.992     0.960     0.194     0.149     0.810     1.000     0.031              +0.013
+d128-L2-H4-ff512-silu      528,256  60000   102     0.998     0.991     0.982     1.000     1.000     1.000     0.972              +0.003
+d128-L3-H4-ff512-silu      790,656  60000   128     0.998     0.991     0.986     1.000     1.000     1.000     0.975              +0.005
+d128-L4-H4-ff512-silu    1,053,056  60000   150     0.999     0.994     0.994     1.000     1.000     1.000     0.988              +0.002
+d256-L4-H8-ff1024-silu   4,203,264  60000   150     0.997     0.976     0.972     1.000     1.000     1.000     0.948              +0.001
+d256-L6-H8-ff1024-silu   6,301,440  60000   176     0.998     0.989     0.967     1.000     1.000     1.000     0.956              +0.001
+
+=== mul4: accuracy on validation inputs at the last step, per class
+architecture                params  steps   min   digit 8   digit 7   digit 6   digit 5   digit 4   digit 3   digit 2   digit 1 all right  gain in last third
+d128-L1-H4-ff512-silu      265,856  60000    79     0.993     0.973     0.105     0.102     0.099     0.113     0.998     1.000     0.000              +0.011
+d128-L2-H4-ff512-silu      528,256  60000   105     0.998     0.991     0.972     0.923     0.974     1.000     1.000     1.000     0.867              +0.024
+d128-L3-H4-ff512-silu      790,656  60000   130     0.999     0.997     0.985     0.959     0.980     1.000     1.000     1.000     0.924              +0.019
+d128-L4-H4-ff512-silu    1,053,056  60000   151     0.999     0.996     0.986     0.968     0.980     1.000     1.000     1.000     0.933              +0.019
+d256-L4-H8-ff1024-silu   4,203,264  60000   152     1.000     0.998     0.994     0.986     0.992     1.000     1.000     1.000     0.971              +0.012
+d256-L6-H8-ff1024-silu   6,301,440  60000   177     1.000     0.998     0.993     0.980     1.000     1.000     1.000     1.000     0.971              +0.011

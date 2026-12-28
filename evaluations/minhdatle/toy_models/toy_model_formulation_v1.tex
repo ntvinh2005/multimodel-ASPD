@@ -1,0 +1,978 @@
+\documentclass[11pt,a4paper]{article}
+
+% Same minimal setup as multimodel_aspd_formulation.tex, plus tables and links
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FVU}{\operatorname{FVU}}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\enc}{\mathrm{enc}}
+\newcommand{\dec}{\mathrm{dec}}
+\newcommand{\src}[1]{\textsf{[#1]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Toy-model experiment for multi-model ASPD:\\formulation, decision log and attack log}
+\author{Draft for Dat, Vinh and Tu\d{\^e}}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.} This is a proposal. No toy transformer has been trained.
+The losses and measures were checked on CPU in a synthetic world with planted
+features, in four rounds (Section~\ref{sec:synthetic}); that check says nothing about
+transformers. Every threshold below is a proposed value to freeze together before
+the first run.
+
+\tableofcontents
+
+\section{What the experiment is for}
+
+Multi-model ASPD gives every model the same component index $i$ and then asks which
+computations are shared. On Gemma, SmolLM2 and Granite this never had a ground truth,
+and the hypotheses of the v3.1 audit that stayed open (H2, H5--H8) stayed open for
+that reason. The toy experiment replaces the three language models by ten small
+transformers whose differences we plant ourselves, so that the sharing pattern the
+method reports can be scored.
+
+Three questions, in this order:
+\begin{description}
+\item[Q1, validity.] Does the method recover a sharing pattern that we planted?
+\item[Q2, initial set.] How many models, and which ones, must define the shared space
+ before another model can be added by training only its own adapter pair? This is
+ Vinh's question of 7--8 December.
+\item[Q3, discovery.] Among models that differ only by seed, what converges and what
+ diverges? This is Dat's framing of 6 December (convergence and divergence patterns).
+\end{description}
+Editing a planted wrong mechanism (Tu\d{\^e}'s notes of 29 November) is kept as an
+optional last stage and is only reached if Q1 passes.
+
+\paragraph{The design in one paragraph.} Ten small transformers do five-digit
+addition. Four are trained normally, three are too shallow to follow every carry
+chain, two are trained on a wrong carry rule, and one on addition without carries.
+Each model gets one linear adapter pair into a shared space (the adapter paper). A
+shared gate readout is applied to each model's own state (the v3.1 gate, computed
+per model), and the rank-one components are unchanged. The shared space and the gate
+are trained on an initial set of models and frozen; the remaining models are added by
+training only their adapters. The method passes if the features each model
+\emph{uses} match the planted table.
+
+\section{What each source contributes}
+
+\begin{longtable}{L{36mm}L{60mm}L{51mm}}
+\toprule
+Source & Used here for & Does not give \\
+\midrule
+\endhead
+\texttt{multimodel\_aspd\_\allowbreak formulation.tex} (Dat) & All notation; component
+ $P^{(n)}_{j,i}$, coefficient $e$, contribution $\Delta y$; edge score, $\beta$,
+ parent sets, Jaccard, TV & Anything about adding a model \\
+v3.1 specification (Vinh) & Gate: feature-axis z-score, ReLU, BatchTopK; detached
+ binary support; FVU losses; free decoder norms; raw-residual capture & A gate that
+ one model alone can compute \\
+\emph{One Adapter Pair per Model} (Kim, Mun, Han; arXiv 2608.09521) & One linear
+ encoder/decoder adapter per model; shared space; self and cross reconstruction;
+ freeze, then add a model; screen by a ridge map & A private subspace; a rule for the
+ number of initial models (one nested run with 2/3/4 sources: 0.712/0.723/0.734
+ self-FVE); any test of adding a model that failed the screen \\
+\emph{fmxcoders} (arXiv 2605.09438) & Sensitivity of a latent to one masked input,
+ coherence $=\sum S/\max S$ & Anything across models; masking alone left coherence
+ at $\approx 2.0$ without factorisation \\
+\emph{Arithmetic Without Algorithms}; \emph{Circuit Tracing} & What an addition
+ mechanism looks like in a language model: parallel partial paths, operand plots,
+ knock-out controls & A checkable algorithm or a failing input class; both study
+ multi-digit tokens in pretrained models \\
+Quirke and Barez (arXiv 2310.13121, 2402.02619), added by me & Digit-level addition:
+ sub-tasks, and a known failing class (carry cascades) & Evidence of seed-level
+ mechanism differences beyond head assignment \\
+\emph{Clock and Pizza}, Nanda et al., Chughtai et al., added by me & The alternative
+ task (modular addition), considered and not chosen & --- \\
+Branch history (142 refs) & The lessons of Section~\ref{sec:lessons} & A toy,
+ arithmetic or carry experiment: none exists in any branch \\
+\bottomrule
+\end{longtable}
+
+\noindent I could not find the addition/subtraction carry analysis mentioned in
+Tu\d{\^e}'s notes in any branch or in the runtime folders I can read, so I rely on
+the summary of it in the chat. Two files in \texttt{.codex\_runtime} are mode 0600
+and were not read.
+
+\section{Lessons from the branches that shape this design}\label{sec:lessons}
+
+Each line names where it comes from, so it can be checked with
+\texttt{git show <ref>:<path>}.
+\begin{enumerate}[label=L\arabic*.]
+\item \textbf{A shared index is not a shared mechanism.} The gate is shared by
+ construction; under rank-one ablation on identical text only SmolLM2--Granite
+ corresponded ($\rho=0.53$), Gemma with either was near zero (H7, 24 components,
+ \texttt{499f103}; the audit itself calls this inconclusive).
+\item \textbf{No model was ever added to a trained dictionary.} Every roster change
+ retrained from scratch with a reshaped encoder; the gate depends jointly on all
+ models (layer-coherence A, \texttt{b6d891c}).
+\item \textbf{Good reconstruction does not give a usable difference.} Two
+ independently fitted banks predicted the Gemma--Meditron delta with relative error
+ 110--138, where predicting zero scores 1 (\texttt{a36e6f1}; same finding in October,
+ \texttt{c2d42b1}).
+\item \textbf{The remainder can carry the effect.} With all rank-one $Q$ factors
+ removed, the remainder alone recovered 77\% (Gemma) and 54\% (Granite) of routing
+ (\texttt{7af6370}).
+\item \textbf{Gate collapse was fixed by the per-anchor z-score}; decoder norms must
+ be free while $u$ stays unit norm (\texttt{3dfd8bc}, \texttt{ee1d702}).
+\item \textbf{Capture the raw residual before the model's own norm.} PRE effective
+ size was 669 with raw capture against 45 with post-norm capture at the same step
+ (C2, \texttt{2b4427c}, one seed).
+\item \textbf{BatchTopK is not an inference rule.} Support depends on the other
+ anchors in the pool; threshold versus BatchTopK Jaccard was 0.35--0.93 (P6 pilot).
+\item \textbf{Behaviour before mechanism.} Three-model work stopped because no task
+ was solved by all three models (\texttt{d272eb5}, \texttt{f7f7c1d}).
+\item \textbf{Controls.} An active learned control from the same matrix and an
+ equal-norm random write; effects at least $10\times$ the numerical floor; FP32
+ (\texttt{7af6370}, \texttt{ff03982}).
+\item \textbf{Freeze before looking.} Candidates and thresholds are fixed on
+ discovery data and confirmed on fresh data; failed arms stay in the report.
+\item \textbf{One factor per pilot}, same initial state and batch order, at least
+ three seeds (\texttt{a04ac2f}; scale-gauge audit).
+\item \textbf{Decodable is not used.} Contrasts that replicated in all three models
+ failed the causal test (Phase 2 A); this matches the carry analysis, where
+ components classified carry without matching the model's accuracy.
+\item \textbf{Language-model judges failed} their own position diagnostics
+ ($p\approx10^{-65}$, \texttt{4c84161}). The toy uses exact labels only.
+\item \textbf{The detached gate is an open suspect.} The October audit named it a
+ direct cause of poor matrix reconstruction; H8 could not settle it because the
+ 500M run had no ablation arm.
+\item \textbf{Shared/exclusive designs D1 and D2} are written in \texttt{method.md}
+ but were never run. The newest form of the idea is the Delta-ASPD partition of
+ 12 December (\texttt{b5f493d}): one dictionary with fixed indices, 6{,}144 Shared
+ and 2{,}048 Delta, separate budgets of 24 and 8, and a loss on the weight
+ difference of a model and its fine-tune. It is calibrated; no arm has been trained.
+\end{enumerate}
+
+\section{Formulation}
+
+Notation follows \texttt{multimodel\_aspd\_formulation.tex}: model $n$, site type
+$p\in\{\mathrm{PRE},\mathrm{MID}\}$, site $\sigma=(\ell,p)$, matrix $j=(\ell,m)$ with
+$m\in\{Q,K,V,O,\mathrm{gate},\mathrm{up},\mathrm{down}\}$, shared anchor $\alpha$,
+component $i$. New objects from the adapter paper keep that paper's letters
+($A^{\enc}$, $A^{\dec}$), so their origin stays visible.
+
+\subsection{Setup}
+
+\paragraph{Models and inputs.}
+There are $N=10$ small transformers $\mathcal M^{(1)},\ldots,\mathcal M^{(N)}$, all
+with the same vocabulary and tokenizer, $\tau^{(n)}=\tau$ and $T_n=T=18$. The input is
+two five-digit operands, most significant digit first, followed by six query tokens:
+$$
+\mathbf s \;=\; d_5d_4d_3d_2d_1\;{+}\;e_5e_4e_3e_2e_1\;{=}\;\texttt{?\,?\,?\,?\,?\,?}
+$$
+The model outputs answer digit $k\in\{6,\ldots,1\}$ at the query position $t_k$.
+All ten models read the same string, so the shared anchor is simply
+$$
+\alpha=(\mathbf s,t),\qquad t^{(n)}(\alpha)=t\quad\text{for every } n .
+$$
+
+\paragraph{Task variables.} For digit $k=1,\ldots,5$ define
+$$
+\mathrm{BA}_k=(d_k+e_k)\bmod 10,\qquad
+G_k=\mathbf 1[d_k+e_k\ge 10],\qquad
+P_k=\mathbf 1[d_k+e_k=9].
+$$
+$G_k$ says digit $k$ \emph{generates} a carry and $P_k$ says it \emph{propagates}
+one. The carry into digit $k$ is
+$$
+c_1=0,\qquad c_{k+1}=G_k\lor(P_k\land c_k).
+$$
+The run length $\lambda_k=\max\{r\ge0:P_{k-1}=\cdots=P_{k-r}=1\}$ counts the
+propagating digits directly below $k$; deciding $c_k$ needs digit $k-1-\lambda_k$.
+The correct answer is $s_k=(\mathrm{BA}_k+c_k)\bmod10$ for $k\le5$ and $s_6=c_6$.
+In the terms of Quirke and Barez, $\lambda_k=0$ is ``make/use carry 1'' and
+$\lambda_k\ge1$ is ``use sum 9''; $\lambda_k\ge2$ is a cascade.
+
+\paragraph{Layers, sites, matrices.}
+$\mathcal L^{(n)}$ is every layer of model $n$ (one or two). Activations
+$h^{(n)}_{\sigma,\alpha}\in\RR^{d}$, matrices $W^{(n)}_j$ with input
+$x^{(n)}_{j,\alpha}$ and output $y^{(n)}_{j,\alpha}=W^{(n)}_jx^{(n)}_{j,\alpha}$,
+exactly as in the existing formulation. PRE is the residual entering the attention
+block and grounds $Q,K,V$; MID is the residual entering the MLP block and grounds
+$O$, gate, up, down. Both are captured before the model's own normalisation.
+
+\subsection{Population and planted ground truth}\label{sec:population}
+
+\begin{center}
+\begin{tabular}{lL{17mm}cL{41mm}L{50mm}}
+\toprule
+Group & Models $n$ & Layers & Labels & Training inputs \\
+\midrule
+REF & 1--4 & 2 & $s_k$ & mixture $\mathcal D_{\mathrm{mix}}$: 40\% uniform
+ operands, 60\% enriched with propagating digits \\
+SHALLOW & 5--7 & 1 & $s_k$ & $\mathcal D_{\mathrm{mix}}$ \\
+NOCASC & 8, 9 & 2 & $\tilde s_k$ (wrong rule, below) & $\mathcal D_{\mathrm{mix}}$ \\
+NOCARRY & 10 & 2 & $\mathrm{BA}_k$, and 0 for $k=6$ & $\mathcal D_{\mathrm{mix}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Models inside a group differ only by seed. NOCASC is trained on labels computed with
+the wrong rule ``a carry never propagates'', $\tilde c_{k+1}=G_k$:
+$$
+\tilde s_k=(\mathrm{BA}_k+G_{k-1})\bmod 10\quad(G_0=0),\qquad \tilde s_6=G_5 .
+$$
+This is the planted wrong mechanism. It is defined on every input, and it differs
+from the true sum exactly at the digits whose carry arrives through a propagating
+digit ($c_k\ne G_{k-1}$). All models share $d=128$, four heads, MLP width 512, and the
+Llama-style block layout (RMSNorm, rotary positions, separate $q,k,v,o$ and
+gate/up/down projections).
+
+The planted \emph{requirement matrix} states which variable each group must use:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Variable & REF & SHALLOW & NOCASC & NOCARRY \\
+\midrule
+token and position identity (positive control) & 1 & 1 & 1 & 1 \\
+base add $\mathrm{BA}_k$ & 1 & 1 & 1 & 1 \\
+one-step carry $G_{k-1}$ & 1 & 1 & 1 & 0 \\
+propagation ($P_{k-1}$ passing a carry) & 1 & measured & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Call this matrix $\Gamma[v,n]$. SHALLOW is the natural imperfection: the published
+one-layer five-digit model has high loss on carry cascades and 12{,}621 failures per
+million (test distribution not stated), while two-layer models have 0--2.
+
+\paragraph{Splits.} Inputs are split by a hash of $(a,b)$: 70\% discovery, 10\%
+validation, 20\% confirmation. The toy models never train on confirmation inputs
+either. Training draws fresh inputs every step; no anchor is repeated.
+
+\subsection{Stage 0: qualify the models before any decomposition}\label{sec:stage0}
+
+For each model compute, on confirmation inputs,
+\begin{itemize}
+\item the \textbf{behavioural fingerprint}: accuracy of each answer digit by
+ $(\lambda_k,c_k)$ class, under the model's own labels and under the true sum;
+\item the \textbf{native causal fingerprint}: for lookahead $r$, the probability that
+ the model's digit-$k$ answer changes when digit pair $k-1-r$ is resampled so that
+ the true $c_k$ flips, on inputs with $\lambda_k=r$. No dictionary is involved.
+\end{itemize}
+The second fingerprint is the mechanism-level ground truth: REF should be near 1 at
+every $r$, NOCASC near 1 at $r=0$ and near 0 for $r\ge1$, NOCARRY near 0 everywhere.
+A model whose fingerprint does not match its row of $\Gamma$ is retrained with the
+same recipe and more steps, or the group is redesigned; no later stage runs until
+all ten pass (rule R0 in Section~\ref{sec:rules}).
+
+\subsection{Phase B: one adapter pair per model}\label{sec:bus}
+
+\paragraph{Grounding vector.} As in the current architecture, concatenate the
+selected layers at one site type:
+$$
+r^{(n)}_{p,\alpha}=[\,h^{(n)}_{\ell_1,p,\alpha};\ldots;h^{(n)}_{\ell_{L_n},p,\alpha}\,]
+\in\RR^{L_nd}.
+$$
+Standardise with one mean vector and one scalar per model and site, fitted on
+discovery anchors and then frozen:
+$$
+\tilde r^{(n)}_{p,\alpha}=\frac{r^{(n)}_{p,\alpha}-\mu^{(n)}_p}{s^{(n)}_p},
+\qquad
+s^{(n)}_p=\sqrt{\tfrac{1}{L_nd}\,\mathbb E_\alpha\|r^{(n)}_{p,\alpha}-\mu^{(n)}_p\|_2^2}.
+$$
+
+\paragraph{Adapters.} Each model has a linear encoder adapter into a shared space of
+dimension $D_z$ and a linear decoder adapter out of it:
+$$
+z^{(n)}_{p,\alpha}=A^{\enc,(n)}_p\,\tilde r^{(n)}_{p,\alpha}\in\RR^{D_z},
+\qquad
+\hat r^{(n\leftarrow m)}_{p,\alpha}=A^{\dec,(n)}_p\,z^{(m)}_{p,\alpha}.
+$$
+$A^{\enc,(n)}_p$ takes the place of the learned projection $P^{(n)}_p$, the
+model-specific Transformer $F^{(n)}_p$ and the cross-model Transformer of the current
+architecture. $\hat r^{(n\leftarrow n)}$ is model $n$ reconstructed from its own
+state; $\hat r^{(n\leftarrow m)}$ is model $n$ predicted from model $m$'s state.
+
+\paragraph{Loss.} For a set $S$ of models trained together,
+$$
+\mathcal L_{\mathrm{self},p}=\frac1{|S|}\sum_{n\in S}
+\FVU\big(\tilde r^{(n)}_p,\hat r^{(n\leftarrow n)}_p\big),
+\qquad
+\mathcal L_{\mathrm{cross},p}=\frac1{|S|(|S|-1)}\sum_{\substack{n,m\in S\\ n\neq m}}
+\FVU\big(\tilde r^{(n)}_p,\hat r^{(n\leftarrow m)}_p\big),
+$$
+$$
+\mathcal L_{\mathrm{bus}}=\frac12\sum_{p}\Big(\mathcal L_{\mathrm{self},p}
++\lambda_{\mathrm{cross}}\mathcal L_{\mathrm{cross},p}\Big),
+\qquad \lambda_{\mathrm{cross}}=1,
+$$
+with $\FVU$ as in v3.1 (centred per coordinate, sums taken before the ratio). The
+cross term cannot reach zero: its floor is the direct ridge regression of model $n$
+on model $m$, written $\FVU^{\mathrm{ridge}}_{n\leftarrow m}$, which is computed once
+and reported next to it.
+
+\subsection{Phase G: a shared gate that each model computes alone}\label{sec:gate}
+
+The readout is shared; its input is one model's own state:
+$$
+a^{(n)}_{p,\alpha}=W^{\mathrm{gate}}_p z^{(n)}_{p,\alpha}+b^{\mathrm{gate}}_p\in\RR^{C},
+\qquad
+\tilde a^{(n)}_{p,\alpha,i}=\operatorname{ReLU}\!\left(
+\frac{a^{(n)}_{p,\alpha,i}-\mu^{(n)}_{p,\alpha}}
+{\sqrt{(\sigma^{(n)}_{p,\alpha})^2+\epsilon}}\right),
+$$
+where $\mu^{(n)}_{p,\alpha}$ and $\sigma^{(n)}_{p,\alpha}$ are the mean and standard
+deviation of $a^{(n)}_{p,\alpha}$ over the feature axis, as in v3.1. During training
+the sparse code is selected by BatchTopK over the pool of anchors and of initial
+models,
+$$
+g^{s,(n)}_p=\operatorname{BatchTopK}_K\big(\{\tilde a^{(n)}_{p,\alpha}\}_{\alpha\in\mathcal B,\;n\in S_0}\big).
+$$
+After training a single threshold $\theta_p$ is frozen (the mean smallest selected
+value over the last pools) and \emph{every later use} takes
+$$
+g^{s,(n)}_{p,\alpha,i}=\tilde a^{(n)}_{p,\alpha,i}\,\mathbf 1[\tilde a^{(n)}_{p,\alpha,i}>\theta_p],
+\qquad
+g^{(n)}_{p,\alpha,i}=\mathbf 1[g^{s,(n)}_{p,\alpha,i}>0].
+$$
+The only change to the existing gate formulas is the superscript $(n)$: v3.1 has one
+$g_{p,\alpha,i}$ for all models; here each model has its own, and whether two models
+agree is measured.
+
+\paragraph{Shared decoder.} The dictionary decodes into the shared space and the
+decoder adapter carries it to each model:
+$$
+\hat z^{(n)}_{p,\alpha}=W^{\dec}_p g^{s,(n)}_{p,\alpha}+b^{\dec}_p,
+\qquad
+\hat r^{(n)}_{p,\alpha}=A^{\dec,(n)}_p\hat z^{(n)}_{p,\alpha},
+\qquad
+d^{(n)}_{p,i}=A^{\dec,(n)}_p w^{\dec}_{p,i}.
+$$
+$d^{(n)}_{p,i}$ is the activation decoder of feature $i$ in model $n$; because the
+path is linear it is a fixed direction, as in v3.1. With the adapters frozen,
+$$
+\mathcal L_{\mathrm{act}}=\frac12\sum_p\frac1{|S_0|}\sum_{n\in S_0}
+\FVU\big(\tilde r^{(n)}_p,\hat r^{(n)}_p\big)+\lambda_{\mathrm{aux}}\mathcal L_{\mathrm{aux}},
+\qquad\lambda_{\mathrm{aux}}=\tfrac1{32},
+$$
+which trains $W^{\mathrm{gate}}_p,b^{\mathrm{gate}}_p,W^{\dec}_p,b^{\dec}_p$ only.
+
+\paragraph{Private block.} Whatever the shared dictionary does not explain in model
+$n$ is
+$\varepsilon^{(n)}_{p,\alpha}=\tilde r^{(n)}_{p,\alpha}-\sg(\hat r^{(n)}_{p,\alpha})$.
+Each model gets $C_{\mathrm{ex}}$ private features $i\in\{C+1,\ldots,C+C_{\mathrm{ex}}\}$
+with its own encoder and free decoders, trained to reconstruct
+$\varepsilon^{(n)}_{p}$ with the same gate rule. The stop-gradient means private
+features can never take variance away from the shared ones.
+
+\paragraph{Consensus gate (v3.1 as a special case).}
+$\bar z_{p,\alpha}=\frac1{|S|}\sum_{n\in S}z^{(n)}_{p,\alpha}$ fed to the same readout
+gives one gate for all models. This is $\bar z_{p,\alpha}$ of the existing
+formulation and the centroid $c(x)$ of the adapter paper. It is arm A1, not the
+default.
+
+\subsection{Phase P: components}
+
+Unchanged except for the superscript on the gate:
+$$
+P^{(n)}_{j,i}=u^{(n)}_{j,i}(v^{(n)}_{j,i})^{\!\top},\qquad
+e^{(n)}_{j,\alpha,i}=g^{(n)}_{p(j),\alpha,i}\,\big((v^{(n)}_{j,i})^{\!\top}x^{(n)}_{j,\alpha}\big),\qquad
+\Delta y^{(n)}_{j,\alpha,i}=e^{(n)}_{j,\alpha,i}\,u^{(n)}_{j,i},
+$$
+$$
+\hat y^{(n)}_{j,\alpha}=b^{(n)}_j+\sum_{i=1}^{C+C_{\mathrm{ex}}}\Delta y^{(n)}_{j,\alpha,i},
+\qquad
+\mathcal L_{\mathrm{int}}=\frac12\sum_p\frac1{|J_p|}\sum_{(n,j)\in J_p}
+\FVU\big(y^{(n)}_j,\hat y^{(n)}_j\big).
+$$
+The gate is binary and detached, $\|u^{(n)}_{j,i}\|_2=1$, and the components are
+trained after the gate is frozen. The part the components do not explain,
+$y^{(n)}_{j,\alpha}-\hat y^{(n)}_{j,\alpha}$, is called the remainder and is always
+reported.
+
+\subsection{Initial set and adding a model}\label{sec:onboard}
+
+Let $S_0\subset\{1,\ldots,N\}$ with $N_0=|S_0|$ be the initial set. Phases B and G
+are trained on $S_0$ only. Then $A^{\enc,(n)}_p,A^{\dec,(n)}_p$ for $n\in S_0$,
+$W^{\mathrm{gate}}_p,W^{\dec}_p$, the biases and $\theta_p$ are frozen.
+
+\paragraph{Two numbers that describe an initial set,} both from ridge regressions on
+discovery anchors, before anything is trained:
+$$
+\operatorname{Anc}(S_0)=\min_{\substack{n,m\in S_0\\ n\ne m}}
+\big(1-\FVU^{\mathrm{ridge}}_{n\leftarrow m}\big),
+\qquad
+\operatorname{Cov}(u\mid S_0)=1-\FVU^{\mathrm{ridge}}_{u\leftarrow S_0}.
+$$
+$\operatorname{Anc}$ (anchoring) is how much the least related pair inside $S_0$ has
+in common; without it the shared space is several unrelated blocks. $\operatorname{Cov}$
+(coverage) is how much of an outside model $u$ can be linearly predicted from all of
+$S_0$ together; it is the ceiling on what a frozen space can explain in $u$. These
+are Vinh's ``compatibility'' and ``diversity'' as measurable quantities.
+
+\paragraph{Adding model $u\notin S_0$.} Only its adapter pair is trained. Default
+rule (translation in both directions against the frozen initial models):
+$$
+\mathcal L^{\mathrm{trans}}_{\mathrm{on}}(u)=
+\FVU\big(\tilde r^{(u)},\hat r^{(u\leftarrow u)}\big)
++\frac1{N_0}\sum_{m\in S_0}\Big[
+\FVU\big(\tilde r^{(u)},A^{\dec,(u)}z^{(m)}\big)
++\FVU\big(\tilde r^{(m)},A^{\dec,(m)}z^{(u)}\big)\Big].
+$$
+The adapter paper's rule, kept as arm A4, pulls the new state to the centroid of
+the initial models:
+$$
+\mathcal L^{\mathrm{paper}}_{\mathrm{on}}(u)=
+\FVU\big(\tilde r^{(u)},\hat r^{(u\leftarrow u)}\big)
++\lambda_{\mathrm{align}}\,
+\frac{\mathbb E_\alpha\|z^{(u)}_\alpha-\bar z^{S_0}_\alpha\|_2^2}
+{\mathbb E_\alpha\|\bar z^{S_0}_\alpha-\mathbb E\bar z^{S_0}\|_2^2}.
+$$
+After that the frozen gate is applied to $z^{(u)}$, and model $u$'s private block
+and components are trained as for any other model.
+
+\paragraph{Regret of an initial set.} A dictionary trained on all $N$ models spends
+some features on content that only one model has. A dictionary frozen before model
+$u$ arrived cannot, and that content goes to $u$'s private block. Comparing the two
+directly would count private content as a cost of arriving late (this happened in
+the first synthetic round, attack 3.3). So the reference leaves it out. In the run
+with all $N$ models trained jointly, call feature $i$ \emph{single-model for $u$} if
+its write-level support is $\{u\}$, and let $\FVU^{\mathrm{sh}}_u$ be model $u$'s
+activation FVU with those features switched off. Then
+$$
+\operatorname{Reg}(u\mid S_0)=\FVU_u\big(\text{shared dictionary frozen from }S_0\big)
+-\FVU^{\mathrm{sh}}_u\big(\text{all }N\text{ jointly}\big).
+$$
+The same difference is reported for the internal FVU and for the number of changed
+entries in the use-level row of $u$. The \emph{private share} of $u$ (the fraction of
+its explained variance that comes from its private block) is reported next to it.
+
+\subsection{Measurements}\label{sec:measure}
+
+\paragraph{Presence of feature $i$ in model $n$, at three levels.}
+\begin{itemize}
+\item \textbf{Fire.} $\phi^{(n)}_{p,i}=\Pr_\alpha[g^{(n)}_{p,\alpha,i}=1]$, and the
+ agreement of two models on the same anchors,
+ $J^{(n,m)}_{p,i}=|F^{(n)}_i\cap F^{(m)}_i|/|F^{(n)}_i\cup F^{(m)}_i|$ with
+ $F^{(n)}_i=\{\alpha:g^{(n)}_{p,\alpha,i}=1\}$. Fire says the variable can be read
+ linearly from the model.
+\item \textbf{Write.} The decoder share
+ $\rho^{D,(n)}_{p,i}=\dfrac{\|d^{(n)}_{p,i}\|_2/\sqrt{L_nd}}
+ {\sum_{m}\|d^{(m)}_{p,i}\|_2/\sqrt{L_md}}$ (Eq.~30 of the v3 notation, for $N$
+ models). Write says the variable accounts for variance in the model.
+\item \textbf{Use.} The importance $\beta^{(n)}_{j,i}$ of the existing formulation,
+ and the removal effect: run the real model with
+ $y^{(n)}_{j,\alpha}\leftarrow y^{(n)}_{j,\alpha}-g^{(n)}_{p(j),\alpha,i}P^{(n)}_{j,i}x^{(n)}_{j,\alpha}$
+ at every matrix and anchor, and let $\kappa^{(n)}_i$ be the mean drop of the logit
+ margin of the model's own clean answer digits. Feature $i$ is \emph{used} by model
+ $n$ if $\kappa^{(n)}_i$ exceeds both controls (an active learned feature from the
+ same matrices with matched firing rate, and an equal-norm random write), with a
+ bootstrap over inputs, and is at least $10\times$ the numerical floor.
+\end{itemize}
+Thresholds for fire and write come from a null in which model $n$'s anchors are
+shuffled against the others. Each level gives a binary pattern matrix
+$\Pi^{\mathrm{lvl}}[i,n]$.
+
+\paragraph{Labels and score.} On validation anchors a feature gets the label of the
+task variable its gate predicts with AUROC $\ge0.9$ (exact labels; no judge).
+Q1 is scored by comparing $\Pi^{\mathrm{use}}[i,n]$ with $\Gamma[\mathrm{label}(i),n]$
+on confirmation anchors. $\Pi^{\mathrm{fire}}$ and $\Pi^{\mathrm{write}}$ are reported
+but not scored: a model that does not use a variable can still expose it. NOCASC is
+the planted case, since it attends to the digit pair below and so may expose $P_{k-1}$
+without using it.
+
+\paragraph{Sharing classes.} The support $\{n:\Pi[i,n]=1\}$ puts each feature in a
+class: all ten models, exactly one planted group or union of groups, a single model,
+or other. The class sizes at each level are the convergence/divergence result.
+
+\paragraph{Same variable, same place?} For features shared at the use level, compare
+models with the existing post-hoc quantities, unchanged: the locus
+$\pi^{(n)}_i(j)=\beta^{(n)}_{j,i}/\sum_{j'}\beta^{(n)}_{j',i}$, representatives
+$\mathcal R^{(n)}_{p,i}$, parent sets, $J^{(n,m)}_{p,i}(\alpha)$ and
+$D^{(n,m)}_{\mathrm{TV},p,i}(\alpha)$. Only sign-free quantities are compared across
+models.
+
+\paragraph{Supporting checks.}
+\begin{itemize}
+\item \emph{Gate swap:} recompute $\hat y^{(n)}$ with $g^{(m)}$ in place of
+ $g^{(n)}$ and report the change in internal FVU.
+\item \emph{Layer sensitivity} (from fmxcoders, with the two corrections of
+ experiment A1): $S^{(n,\ell)}_{p,i}=\mathbb E_{\alpha:\,g=1}\,|a_{p,\alpha,i}-a^{(-\ell)}_{p,\alpha,i}|/\sigma_{p,\alpha}$
+ with the clean $\sigma$ and only firing anchors; it flags gates of a layer-1 matrix
+ that mainly read layer 2.
+\item \emph{Remainder share:} the removal effect of the remainder next to that of
+ the components.
+\end{itemize}
+
+\subsection{Rules to freeze before the first run}\label{sec:rules}
+
+\begin{description}
+\item[R0, models.] REF, NOCASC and NOCARRY $\ge0.99$ on every $(\lambda,c)$ class
+ under their own labels; SHALLOW $\ge0.99$ on $\lambda=0$ digits; native causal
+ fingerprints match $\Gamma$ (above $0.9$ where $\Gamma=1$, below $0.1$ where
+ $\Gamma=0$).
+\item[R1, shared space.] Self FVU $\le0.05$ per model and site; cross FVU within
+ $0.02$ of the ridge floor.
+\item[R2, gate health.] Effective dictionary size $\ge C/8$, top-1\% firing share
+ $\le0.5$, top-10\% $\le0.8$ (the v3.1 thresholds, scaled); activation FVU $\le0.10$
+ on query anchors.
+\item[R3, components.] Median internal FVU $\le0.15$ on query anchors.
+\item[Q1 passes if] (a) $\ge95\%$ of token/position features are present in all ten
+ models at the fire level; (b) the use score $\kappa^{(n)}_i$ separates the ones from
+ the zeros of $\Gamma$ with AUROC $\ge0.9$; (c) carry
+ features are used by NOCARRY, and propagation features by NOCASC, in $\le5\%$ of
+ cases; (d) $\ge80\%$ of labelled features keep their class across three dictionary
+ seeds.
+\item[Q2 answer:] the smallest $N_0$ for which, in at least 80\% of sampled initial
+ sets, the median regret over late models is $\le0.02$ and at most one entry of a
+ late model's use-level row changes. Regret is reported against $N_0$ and against
+ coverage, because in the synthetic check coverage decided it and size did not. Also
+ report the rank correlation between $1-\operatorname{Cov}(u\mid S_0)$ and the
+ frozen-dictionary FVU of $u$; if it is $\ge0.8$, an initial set can be chosen from
+ ridge regressions alone.
+\item[Q3] is reported without a threshold: the share of REF features supported by
+ all four seeds at each level, and parent-set Jaccard and TV among REF seeds.
+\end{description}
+A stage that fails its rule stops the pipeline; the failure is reported, not tuned
+away.
+
+\subsection{Runs}
+
+\textbf{Primary run.} $S_0=\{1,2,5,8\}$ (two REF seeds, one SHALLOW, one NOCASC),
+$N_0=4$; the other six models are added afterwards, NOCARRY included.
+$D_z=256$, $C=512$, $K=8$, $C_{\mathrm{ex}}=64$, three dictionary seeds.
+
+\textbf{Initial-set sweep.} $N_0\in\{2,3,4,6,8\}$; for each, the same-family set, a
+mixed set, and ten random sets.
+
+\textbf{Arms,} each changing one thing against the primary run with the same initial
+state and batch order:
+\begin{center}
+\begin{tabular}{lL{120mm}}
+\toprule
+A1 & Consensus gate from $\bar z$ (the v3.1 form) \\
+A2 & Adapter paper as written: whitened inputs, shared residual-MLP modules on both
+ sides of the adapters, contrastive term with weight 0.1 \\
+A3 & Internal loss also reaches the gate (straight-through support) \\
+A4 & Paper's rule for adding a model, $\lambda_{\mathrm{align}}\in\{0.1,1,10\}$ \\
+A5 & $D_z\in\{64,128\}$ \\
+A6 & $(C,K)\in\{(256,8),(1024,8),(512,16)\}$ \\
+A7 & Shared/specific split as in Delta-ASPD: one dictionary with a fixed index
+ partition (3:1) and separate budgets, in place of the private block \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Micro-decision log}\label{sec:decisions}
+
+Source tags: \src{T} your formulation; \src{V} Vinh's v3.1 specification or code;
+\src{B} the adapter paper; \src{F} fmxcoders; \src{Q} Quirke and Barez; \src{H} a
+lesson from the branch history (L-numbers of Section~\ref{sec:lessons}); \src{M} my
+own choice. ``$\neq$'' marks a deliberate departure from that source.
+
+{\small
+\begin{longtable}{rL{35mm}L{17mm}L{88mm}}
+\toprule
+\# & Decision & Source & Why this, and what else was on the table \\
+\midrule
+\endhead
+\multicolumn{4}{l}{\textbf{Task and population}}\\
+1 & Five-digit addition with digit tokens & \src{Q}, \src{M} & Not from the papers
+ the team sent: those study pretrained models with multi-digit tokens and give no
+ failing input class. Digit addition is the only candidate with checkable sub-tasks,
+ a known failing class, unlimited fresh inputs and binary variables that suit a
+ binary gate, and it continues the carry analysis. Modular addition has better
+ mechanism ground truth (Clock/Pizza), but its variables are dense circles, it has
+ 3{,}481 inputs (a dictionary can memorise them), only 34\% of one-layer runs were
+ even circular, and no model fails on anything. \\
+2 & Answers at six query tokens, not autoregressive & \src{M}, $\neq$\src{Q} & All
+ ten models, including the one with different labels, read byte-identical input, so
+ $\alpha$ is exact. Cost: the published localisation was autoregressive, so the
+ sub-task picture is expected but unverified in this format. \\
+3 & Most significant digit first & \src{Q} & Makes carries need lookahead. Least
+ significant first would let the carry ripple and remove the imperfection. \\
+4 & Llama-style blocks, $d=128$, 4 heads & \src{T}, \src{V} & Keeps
+ $m\in\{Q,K,V,O,\mathrm{gate},\mathrm{up},\mathrm{down}\}$ and the PRE/MID capture
+ rule unchanged; it is the layout \texttt{toy\_backend.py} already builds. A
+ norm-free toy would be cleaner maths but changes the matrix set and the capture
+ boundary, and the capture boundary caused the C1 collapse (L6). \\
+5 & Ten models as 4 / 3 / 2 / 1 & \src{M} & ``Ten'' is the team's number; the split
+ is mine. Four seeds in one family give a seed ceiling (L11); SHALLOW is the natural
+ imperfection anh Nh\d{\^a}t asked for; NOCASC is a planted wrong mechanism with the
+ same architecture as REF, so the difference is not depth; NOCARRY is the negative
+ control for carry. \\
+6 & Wrong mechanism planted through the labels (carry never propagates) & \src{M} &
+ The wrong rule is then defined on every input, checkable by exact match, and wrong
+ only where a carry arrives by propagation, so it is repairable in one place. Two
+ earlier versions planted it by removing training inputs, which is closer to a
+ shortcut learned from biased data, but leaves the behaviour on the removed inputs
+ undetermined and damages base add (attacks 2.3 and 3.5). \\
+7 & Exact labels, no language-model judge & \src{H} L13 & The judges failed their
+ position diagnostics. \\
+8 & Three-way split by hash; models never see confirmation inputs & \src{H} L10 &
+ Held out for the models and for the dictionary at once. \\
+9 & Fresh inputs every step & \src{V} & v3.1 aborts on a repeated exposure. Possible
+ here because there are $10^{10}$ inputs. \\
+\multicolumn{4}{l}{\textbf{Stage 0}}\\
+10 & Qualify behaviour first & \src{H} L8 & Also what Tu\d{\^e}'s notes ask: audit a
+ model with a known wrong mechanism before scaling. \\
+11 & Native causal fingerprint as the mechanism-level truth & \src{M} & The truth
+ used to score the method must not come from the method. \\
+\multicolumn{4}{l}{\textbf{Capture and scaling}}\\
+12 & PRE and MID, raw residual before the model's norm & \src{V} & L6. \\
+13 & All layers concatenated per site & \src{V}, \src{T} & One- and two-layer models
+ have no layer correspondence known in advance. Risk: a layer-1 gate may read layer
+ 2; the layer-sensitivity check watches for it. \\
+14 & Centre and divide by one scalar; same tensor is input and target & \src{M},
+ $\neq$\src{V}, $\neq$\src{B} & v3.1 uses raw input and a per-anchor L2 target; the
+ paper whitens. A scalar keeps the order of variances. In the first synthetic
+ round (one seed) whitening made 5\% traces of absent features fire at 0.06--0.5;
+ the scalar kept them at $\le0.04$. Per-anchor L2 was introduced for norm outliers (34 position-zero
+ anchors held 97\% of SmolLM2's squared norm), which a fixed-format toy without a
+ start token should not have. Fallback, fixed in advance: if the top 1\% of anchors
+ hold more than 20\% of squared norm, use the v3.1 target. \\
+\multicolumn{4}{l}{\textbf{Shared space}}\\
+15 & One linear adapter pair per model & \src{B} & The idea Vinh proposed. \\
+16 & No shared network around the adapters & \src{M}, $\neq$\src{B} & A shared MLP
+ after a model-specific linear map can still send models into different input
+ dimensions and decode each differently, so ``same state'' would mean ``same
+ information'', not ``linearly the same representation''. A nonlinear decoder side
+ also leaves no fixed decoder direction, so the write share and $\beta$ lose their
+ meaning. The paper has no ablation showing the shared networks are needed. Kept as
+ arm A2. With this choice ``the shared encoder and decoder'' are $W^{\mathrm{gate}}_p$
+ and $W^{\dec}_p$. \\
+17 & Self plus cross reconstruction, $\lambda_{\mathrm{cross}}=1$ & \src{B} & As in
+ the paper, measured as FVU \src{V} so every term is on the same scale. \\
+18 & No contrastive term & \src{M}, $\neq$\src{B} & Toy anchors repeat content, so
+ in-batch negatives are often true matches. Cross reconstruction already ties states
+ wherever a decoder reads them; weight decay $10^{-4}$ removes unread directions. \\
+19 & $D_z=256$, the largest concatenated width & \src{B} & The paper reports that a
+ model wider than the shared space reconstructs poorly. \\
+20 & Separate spaces for PRE and MID & \src{V} & As the two encoders of v3.1. \\
+\multicolumn{4}{l}{\textbf{Gate}}\\
+21 & Each model computes its own gate through a shared readout & \src{M},
+ $\neq$\src{V} & The largest change. With one joint gate, agreement between models
+ is built in (L1). Here it is measured, and it is the only form in which a model can
+ be added later (L2). \\
+22 & Feature-axis z-score, ReLU & \src{V} & The validated collapse fix (L5). It is
+ also needed for a new reason: without it one model could scale up its state and
+ take the pooled budget. \\
+23 & BatchTopK over anchors and initial models, in training only & \src{V},
+ \src{M} & Pooling over models lets a model with fewer variables fire less. \\
+24 & One frozen threshold for every later use & \src{M}, $\neq$\src{V} & L7, and a
+ model added later cannot share a pool. \\
+25 & Decoder lives in the shared space; $d^{(n)}_{p,i}=A^{\dec,(n)}_pw^{\dec}_{p,i}$
+ & \src{M}, \src{B} & Features then apply to an added model without retraining (the
+ paper reports top-32 Jaccard 0.60 with an unseen model). Linear, so the decoder
+ share is defined. \\
+26 & Activation loss measured in each model's own space & \src{V} & Directions of
+ the shared space that no model reads should not count. \\
+27 & Decoder norms free, $u$ unit norm, full-dictionary FVU, AuxK $1/32$ & \src{V} &
+ Each was a validated correction (L5); none is touched. \\
+28 & $C=512$, $K=8$ & \src{M} & The toy has perhaps a few hundred variables. Rule
+ kept from the history: do not raise $C$ or $K$ while effective size is below
+ $C/8$. Untested values. \\
+29 & Private block on the detached remainder & \src{M}, $\neq$\src{V} & Vinh's
+ newest way to separate shared from specific content (Delta-ASPD, 12 December, L15)
+ keeps one dictionary and fixes which indices are Shared and which are Delta; both
+ groups take part in ordinary reconstruction. I use a separate block trained on what
+ the shared dictionary leaves over (the shape of his earlier D2 and of v3.1's AuxK
+ residual). Reasons: a model added later needs a place for its own content that
+ does not touch the frozen dictionary; private features cannot take variance from
+ shared ones; and the ``alignment against reconstruction'' worry becomes a number,
+ the private share. His partition is arm A7. His weight-difference loss needs a
+ model and its fine-tune, which independently trained toy models are not
+ (Section~\ref{sec:yours}, item 7). \\
+\multicolumn{4}{l}{\textbf{Components}}\\
+30 & $P^{(n)}_{j,i}$, $e$, $\Delta y$ unchanged & \src{T}, \src{V} & The object under
+ test. \\
+31 & Internal loss through a detached binary gate & \src{V} & The specification says
+ it must not be removed. Arm A3 tests the alternative because of L14. \\
+32 & Components trained after the gate is frozen & \src{M}, $\neq$\src{V} & No
+ gradient flows back in either case, so the fixed point is the same; this removes a
+ moving target and is cheap at toy scale. \\
+\multicolumn{4}{l}{\textbf{Initial set and adding a model}}\\
+33 & Compatibility by ridge variance explained, not retrieval & $\neq$\src{B} & The
+ paper screens by retrieval accuracy. Toy anchors have near-duplicate states, so
+ retrieval is ill-defined. \\
+34 & Anchoring and coverage as two separate numbers & \src{M} & Turns
+ ``compatibility and diversity'' into quantities that exist before training. In the
+ synthetic check coverage ranked the late-model outcomes (rank correlation 0.88).
+ Anchoring was never low there (0.70--0.92), so its role is untested. \\
+35 & $N_0$ decided by a sweep, not by argument & \src{M} & The paper has one nested
+ run. At toy scale dozens of initial sets cost minutes each. In the synthetic check
+ two models and four same-family models did equally, and a mixed four did better:
+ composition mattered, size did not. \\
+36 & First run uses $\{1,2,5,8\}$; NOCARRY is always added late & \src{M} & A
+ same-family pair for anchoring, one of each other family for coverage, and the known
+ outsider as the hard case. \\
+37 & Add a model by two-way translation & \src{M}, $\neq$\src{B} & The paper pulls
+ the new state to the centroid of the initial models. A variable held by two of four
+ initial models sits at half its size in the centroid. In the synthetic check both
+ rules reconstruct the new model equally well; translation gave lower dictionary FVU
+ for 60 of 60 late models, and with a mixed initial set it left no regret where the
+ paper's rule left 0.04--0.21 (Section~\ref{sec:synthetic}). The paper's rule is
+ arm A4. \\
+38 & Frozen when adding: initial adapters, gate, decoder, threshold & \src{B} & As in
+ the paper. \\
+\multicolumn{4}{l}{\textbf{Measurement}}\\
+39 & Three presence levels: fire, write, use & \src{M} & Write is Vinh's P1 and use
+ is his P2 plus the removal test. L12 is the reason for keeping them apart. \\
+40 & Only the use level is scored against $\Gamma$ & \src{M} & The other two can be
+ true of a model that does not use the variable. \\
+41 & Null by shuffling one model's anchors & \src{H} & Same-document and same-content
+ controls overturned earlier positives. \\
+42 & Removal controls, $10\times$ floor, FP32, bootstrap by input & \src{H} L9 & \\
+43 & Remainder reported beside the components & \src{H} L4 & \\
+44 & Mechanism comparison with your post-hoc measures, unchanged & \src{T} & They get
+ a ground truth here for the first time: published two-layer addition models share
+ one skeleton while head assignment varies, so gate-level parents should agree while
+ the locus differs. \\
+45 & Layer sensitivity with clean $\sigma$, firing anchors only & \src{F}, \src{H} &
+ Experiment A1 found that recomputing the z-score inflates coherence; the released
+ fmxcoders code divides by $10^{-8}$ where the latent is zero. \\
+46 & Three dictionary seeds & \src{H} L11 & \\
+47 & Editing only after Q1 passes & \src{M} & Tu\d{\^e}'s goal, and Delta-ASPD's
+ transfer primitive was never run. Not specified further here. \\
+\bottomrule
+\end{longtable}
+}
+
+\noindent\textbf{Count.} Of the 47 decisions:
+\begin{itemize}
+\item 12 keep Vinh's specification or your formulation as it is
+ (4, 9, 12, 13, 20, 22, 23, 26, 27, 30, 31, 44);
+\item 5 keep the adapter paper (15, 17, 19, 25, 38);
+\item 2 come from Quirke and Barez (1, 3);
+\item 8 apply a lesson from the branch history (7, 8, 10, 41, 42, 43, 45, 46);
+\item 10 depart from a source on purpose: from Vinh in 14, 21, 24, 29, 32; from the
+ adapter paper in 14, 16, 18, 33, 37; from Quirke and Barez in 2;
+\item 10 are new (5, 6, 11, 28, 34, 35, 36, 39, 40, 47).
+\end{itemize}
+Where I kept Vinh's choice, the reason given is a recorded failure that the choice
+fixed, not that it was already there.
+
+\section{Attack log}\label{sec:attacks}
+
+The formulation above is the third version. This section records what I attacked in
+each version and what changed.
+
+\subsection{Version 1: the adapter paper as written, with the v3.1 gate on top}
+
+\begin{enumerate}[label=1.\arabic*]
+\item \emph{The shared network can fake sharing.} With spare input dimensions, a
+ shared MLP can decode each model differently. \textbf{Change:} no shared network
+ (decision 16).
+\item \emph{Whitening counts traces as features.} \textbf{Checked} in the synthetic
+ world: true only when traces exist. \textbf{Change:} scalar scaling (decision 14).
+\item \emph{The centroid dilutes variables that only some initial models hold.}
+ \textbf{Change:} translation rule (decision 37); see 3.2 for what the check then
+ showed.
+\item \emph{The paper never adds a model that failed its screen and has no private
+ subspace.} So the 8 December worry is not a finding of the paper. \textbf{Change:}
+ NOCARRY as a planted outsider, private block (decisions 5, 29).
+\item \emph{A joint gate is shared by construction.} \textbf{Change:} per-model gate
+ (decision 21).
+\item \emph{BatchTopK support depends on the pool.} \textbf{Change:} frozen threshold
+ (decision 24).
+\end{enumerate}
+
+\subsection{Version 2: linear adapters, per-model gate, translation, private block}
+
+\begin{enumerate}[label=2.\arabic*]
+\item \emph{All models read the same input, so any variable that is a linear function
+ of what the model has moved to a position will ``fire'' in all of them.} Fire-level
+ sharing is close to guaranteed and proves little. \textbf{Change:} three levels,
+ only use is scored (decisions 39, 40).
+\item \emph{Then the ground truth must be about use, and must not come from the
+ method.} \textbf{Change:} native causal fingerprint in Stage 0 (decision 11).
+\item \emph{My first NOCASC removed every digit pair summing to 9.} That would also
+ damage base add for those pairs. \textbf{Change:} remove only inputs where a
+ propagating digit receives a carry. (Changed again in 3.5.)
+\item \emph{Training the dictionary to reconstruct the shared space rewards
+ directions no model reads.} \textbf{Change:} loss in each model's own space
+ (decision 26); the second synthetic round uses it.
+\item \emph{A model with a different label rule cannot share autoregressive input.}
+ \textbf{Change:} query tokens (decision 2).
+\item \emph{Token and position features will dominate.} \textbf{Kept,} as the positive
+ control: they must come out present in all ten models.
+\item \emph{If the internal FVU is poor, the use test has no power.} \textbf{Change:}
+ rule R3 and the remainder share (decision 43).
+\end{enumerate}
+
+\subsection{Version 3 (current): what the synthetic check changed, and what is still open}
+
+\begin{enumerate}[label=3.\arabic*]
+\item \emph{Does the pipeline recover a planted pattern at all?} Yes in the synthetic
+ world (Section~\ref{sec:synthetic}).
+\item \emph{I expected the paper's rule to hurt the added model's own
+ reconstruction.} It did not: self FVU was $\le0.03$ under both rules. The damage is
+ in the dictionary: with a mixed initial set the paper's rule left regret 0.04--0.21
+ and translation left none. So decision 37 stands, for a different reason from the
+ one I first wrote.
+\item \emph{My first regret measure was wrong.} Round 1 showed model 10 with
+ 0.13--0.47 unexplained when added late against 0.03 when it was in the initial set,
+ which looked like a large cost of arriving late. Against a like-for-like reference
+ the cost was zero ($-0.03$ to $+0.02$): the gap was the model's own private
+ content, for which a dictionary trained without it has no features.
+ \textbf{Change:} the regret of Section~\ref{sec:onboard} leaves single-model
+ features out of the reference, and the private share is reported separately.
+\item \emph{Rounds 1--3 could not test coverage,} because models 1 and 2 held every
+ shared feature. Round 4 added features held only by models 5--10. An initial set
+ without them left regret 0.12--0.28 on those models; an initial set with two of
+ them left none. \textbf{Change:} none; this supports decisions 34--36.
+\item \emph{The second NOCASC still had two holes.} With inputs removed, the model's
+ behaviour on the removed inputs is not determined by training, so the wrong rule is
+ only one of the solutions it could learn. And the model never sees a digit pair
+ summing to 9 with an incoming carry, so base add loses that entry.
+ \textbf{Change:} the wrong rule is planted through the labels (decision 6).
+\item \emph{Is ``Vinh's choice'' still Vinh's latest choice?} Re-checked on
+ 13 December against every branch and the unpushed commits in the shared checkout
+ (newest: \texttt{ada89b3}). The gate, the capture rule, the detached support and
+ the full-dictionary loss are what his newest run (Experiment D, family
+ \texttt{aspd\_v31}) still uses. I had cited only his older D2 for the private block
+ and left out the Delta-ASPD partition. \textbf{Change:} decision 29 now compares
+ against it, and it is arm A7.
+\item \textbf{Open:} the query-token format is untested; SHALLOW may behave
+ differently from the published one-layer model.
+\item \textbf{Open:} published results suggest seeds agree on the skeleton and differ
+ in head assignment. Q3 may therefore show convergence at the variable level and
+ divergence only in the locus. That is still a result, and it is what the parent-set
+ measures are for.
+\item \textbf{Open:} $C$, $K$, $D_z$ and the R-thresholds are borrowed or guessed.
+\item \textbf{Open:} the toy has one tokenizer and 13 tokens. Nothing here tests
+ alignment across tokenizers, and by the contribution policy a toy result must not
+ be described as validation on real models.
+\item \textbf{Open:} the synthetic world has linear sparse features by construction,
+ which is the assumption the method needs. It tests the optimisation and the
+ measures, not the assumption. It has no use level, no private block and no
+ rank-one components.
+\end{enumerate}
+
+\section{Synthetic check}\label{sec:synthetic}
+
+This checks the losses and measures of Sections~\ref{sec:bus}--\ref{sec:onboard} on
+data where the answer is known. It is not a result about transformers. Scripts and
+logs are in \texttt{synthetic\_check/}.
+
+\paragraph{World.} Ten ``models'' with 48 or 96 dimensions and per-model scales from
+0.3 to 30. Planted sparse features, each on for 8\% of anchors: 8 in all models, 6
+absent from model 10, 2 in models 1--4 only, 2 in models 1--7, and 2 private to each
+model. A model's activation is the sum of its features along its own random
+directions plus noise. With ``leak'', every model also carries a 5\% trace of the
+features it lacks. $D_z=64$, $C=64$, $K=4$. Round 4 adds 4 features held only by
+models 5--10, so that an initial set drawn from models 1--4 does not cover them.
+Rounds 2--4 use three seeds, 5\% leak, and the dictionary loss of
+Section~\ref{sec:gate}; round 1 used a dictionary loss in the shared space.
+
+{\small
+\begin{longtable}{L{55mm}L{97mm}}
+\toprule
+Question & Result \\
+\midrule
+\endhead
+All ten trained jointly: is the planted pattern recovered? (all rounds) & Yes. Recall
+ on shared features 1.00 in every model; firing on absent shared features
+ $\le0.12$ (worst case model 10). \\
+Scalar scaling or whitening? (round 1, one seed) & With leak, absent features fire at
+ 0.06--0.52 under whitening and at $\le0.04$ under scalar scaling. Without leak both
+ are clean. \\
+Does an added model reconstruct itself? (all rounds) & Yes under both rules: self FVU
+ $\le0.03$. \\
+Paper rule or translation? (round 2) & Translation gave lower dictionary FVU for 60
+ of 60 added models (set means 0.13--0.17 against 0.15--0.21). Recall $\ge0.995$
+ under both; no consistent difference in false firing (mean 0.030 for translation, 0.032 for the paper rule). \\
+Is there a cost of arriving late? (round 3, translation) & Not when the initial set
+ holds everything the new model shares: regret $-0.03$ to $+0.02$ for models 1--9
+ (mean 0.000, 51 cases) and $-0.06$ to $+0.05$ for model 10 (9 cases). An initial
+ pair did as well as four models. \\
+Initial set without the late-only features: $\{1,2,3,4\}$ or $\{1,2\}$ (round 4) &
+ Models that hold those features: regret 0.12--0.28 under translation (median 0.17
+ for both sets) and 0.15--0.37 under the paper rule. Models 3 and 4, added to
+ $\{1,2\}$: regret $-0.02$ to $+0.03$ under both rules. \\
+Initial set with two holders: $\{1,2,5,8\}$ (round 4) & Translation: regret $-0.01$
+ to $+0.06$ (median 0.00), recall on the late-only features $\ge0.99$. Paper rule:
+ regret 0.04--0.21 (median 0.13 on models holding the late-only features, 0.09 on
+ models 3 and 4). \\
+Does ridge coverage predict the outcome? (round 4) & Rank correlation between
+ $1-\operatorname{Cov}(u\mid S_0)$ and the added model's dictionary FVU: 0.88 under
+ translation, 0.78 under the paper rule (60 cases each). \\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{Reading.}
+\begin{enumerate}
+\item The composition of the initial set mattered and its size did not. Two models
+ and four same-family models left the same regret; four models with two members from
+ outside the family left none.
+\item The paper's rule did well only when every initial model held what the new model
+ holds. For models 3 and 4 its regret was about 0.01 when added to $\{1,2\}$ and
+ 0.06--0.20 when added to $\{1,2,5,8\}$. This is what a centroid that shrinks
+ partly held features would produce; I did not measure the shrinkage directly. It is
+ the 8 December conflict in a measurable form, with one difference: under the
+ paper's rule it is set off by diversity inside the initial set, not by the new
+ model being incompatible. Translation did not show it.
+\item Ridge coverage, computed before any training, ranked the outcomes.
+\end{enumerate}
+
+\paragraph{Limits.} One linear world built to satisfy the method's assumption, three
+seeds, small sizes. No use level, no private block, no rank-one components. No
+initial set had low anchoring (0.70--0.92), so nothing here says how much anchoring
+is needed. Round 1 compared the two rules on set means taken over different late
+models; rounds 2--4 compare model by model.
+
+\section{Decisions that are yours}\label{sec:yours}
+
+\begin{enumerate}
+\item \textbf{Task.} Digit addition (my choice) or modular addition. Choose modular
+ addition if you want mechanism ground truth that does not depend on differences we
+ plant, and accept dense variables and a tiny input set.
+\item \textbf{Whether NOCARRY belongs.} It breaks ``one task'' but is the only model
+ for which carry is known to be absent.
+\item \textbf{Which reading of the paper is primary.} I made the linear version
+ primary and the paper as written an arm. Vinh proposed applying the paper; he may
+ want it the other way round.
+\item \textbf{How the wrong mechanism is planted.} Through labels (my choice: exact
+ and defined everywhere) or through biased training inputs (closer to a shortcut a
+ real model would learn, but the result has to be discovered, not assumed).
+\item \textbf{What counts as ``shared''.} I score only the use level. If the team
+ means ``the variable is readable in both models'', the fire level is the criterion
+ and most features will come out shared.
+\item \textbf{The thresholds of Section~\ref{sec:rules}.}
+\item \textbf{Whether to connect to Delta-ASPD.} Vinh's current runs compare a model
+ with its fine-tune. If the two wrong-rule models were fine-tuned from REF models
+ instead of trained from scratch, the toy could also test his weight-difference loss
+ against a known difference (the propagation step). I left this out because those
+ two models would then no longer be independent of REF.
+\end{enumerate}
+
+\appendix
+\section{Symbol map}
+
+\begin{center}
+\begin{tabular}{L{36mm}L{34mm}L{40mm}L{30mm}}
+\toprule
+This document & Your formulation & v3.1 specification & Adapter paper \\
+\midrule
+model $n$ & $n$ & $m$ & $m$ \\
+anchor $\alpha$ & $\alpha$ & $a$ & prefix $x$ \\
+site type $p$ & $p$ & $t$ & one site per model \\
+component $i$ & $i$ & $c$ & SAE feature \\
+$r^{(n)}_{p,\alpha}$ & $r^{(n)}_{p,t}$ & concatenated $h^{(m)}_{a,t,\ell}$ & $h_m(x)$ \\
+$\tilde r^{(n)}_{p,\alpha}$ & --- & $\bar h$ (target only) & $N_m(h)$ \\
+$A^{\enc,(n)}_p$ & $P^{(n)}_p$, $F^{(n)}_p$ & $\Pi^{(m)}_t$, $T^{(m)}_{t,\mathrm{intra}}$ & $A^{\enc}_m$ \\
+$A^{\dec,(n)}_p$ & --- & part of $D^{(m)}_{t,\ell}$ & $A^{\dec}_m$ \\
+$z^{(n)}_{p,\alpha}$ & $Z^{(n)}_{p,\alpha}$ & $H^{(m)}_{a,t}$ & $z_m(x)$ \\
+$\bar z_{p,\alpha}$ & $\bar z_{p,\alpha}$ & mean-pooled cross output & $c(x)$ \\
+$a^{(n)}_{p,\alpha}$, $\tilde a^{(n)}_{p,\alpha}$ & $a_{p,\alpha}$, $\tilde a_{p,\alpha}$ & $z_{a,t,c}$, $s_{a,t,c}$ & --- \\
+$g^{s,(n)}$, $g^{(n)}$ & $g^s$, $g$ & $g^s$, $g$ & TopK code \\
+$d^{(n)}_{p,i}$ & --- & column of $D^{(m)}_{t,\ell}$ & --- \\
+$P^{(n)}_{j,i},u,v,e,\Delta y$ & same & $P^{(m)}_{\ell,j,c},u,v$ & --- \\
+$S_0$, $N_0$ & --- & --- & source set $S$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

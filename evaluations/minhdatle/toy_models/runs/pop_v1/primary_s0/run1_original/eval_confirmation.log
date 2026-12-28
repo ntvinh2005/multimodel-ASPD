@@ -1,0 +1,27 @@
+model  1 REF      acc 1.0000 -> replaced 0.8782 | PRE self 0.001 dict 0.007 (query 0.338) +private 0.004 L0 7.09 | MID self 0.001 dict 0.011 (query 0.011) +private 0.010 L0 7.63 | internal FVU median (query) 0.033
+model  2 REF      acc 1.0000 -> replaced 0.9156 | PRE self 0.001 dict 0.007 (query 0.345) +private 0.003 L0 7.45 | MID self 0.001 dict 0.007 (query 0.012) +private 0.006 L0 6.53 | internal FVU median (query) 0.054
+model  3 REF      acc 1.0000 -> replaced 0.9572 | PRE self 0.001 dict 0.143 (query 1.266) +private 0.010 L0 9.95 | MID self 0.001 dict 0.149 (query 0.188) +private 0.061 L0 14.4 | internal FVU median (query) 0.036
+model  4 REF      acc 1.0000 -> replaced 0.9968 | PRE self 0.001 dict 0.208 (query 1.001) +private 0.018 L0 9.99 | MID self 0.002 dict 0.209 (query 0.553) +private 0.062 L0 17.36 | internal FVU median (query) 0.004
+model  5 SHALLOW  acc 1.0000 -> replaced 0.9548 | PRE self 0.000 dict 0.000 (query nan) +private 0.000 L0 7.83 | MID self 0.000 dict 0.022 (query 0.025) +private 0.021 L0 11.6 | internal FVU median (query) 0.034
+model  6 SHALLOW  acc 1.0000 -> replaced 0.8983 | PRE self 0.000 dict 0.089 (query nan) +private 0.000 L0 7.23 | MID self 0.001 dict 0.726 (query 1.192) +private 0.196 L0 21.66 | internal FVU median (query) 0.051
+model  7 SHALLOW  acc 0.9995 -> replaced 0.8448 | PRE self 0.000 dict 0.167 (query nan) +private 0.000 L0 13.11 | MID self 0.001 dict 0.582 (query 0.902) +private 0.192 L0 26.1 | internal FVU median (query) 0.057
+model  8 NOCASC   acc 1.0000 -> replaced 0.9911 | PRE self 0.001 dict 0.007 (query 0.003) +private 0.004 L0 9.62 | MID self 0.001 dict 0.004 (query 0.003) +private 0.004 L0 6.1 | internal FVU median (query) 0.001
+model  9 NOCASC   acc 1.0000 -> replaced 0.9955 | PRE self 0.001 dict 0.182 (query 0.809) +private 0.013 L0 8.35 | MID self 0.001 dict 0.317 (query 1.110) +private 0.049 L0 16.26 | internal FVU median (query) 0.002
+model 10 NOCARRY  acc 1.0000 -> replaced 0.9963 | PRE self 0.002 dict 1.077 (query 0.849) +private 0.279 L0 16.33 | MID self 0.003 dict 0.688 (query 0.633) +private 0.180 L0 30.17 | internal FVU median (query) 0.004
+labels: {'unlabelled': 792, 'ident': 125, 'BA': 65, 'carry1': 18, 'answer': 17, 'prop': 7} | gate health: {'PRE': {'effective_size': 97.6, 'alive': 147, 'top1pct_share': 0.15, 'top10pct_share': 0.706}, 'MID': {'effective_size': 207.4, 'alive': 473, 'top1pct_share': 0.118, 'top10pct_share': 0.512}}
+use test model  1: clean margin 17.96, floor 0.00e+00, features tested 467
+use test model  2: clean margin 17.89, floor 0.00e+00, features tested 427
+use test model  3: clean margin 17.95, floor 0.00e+00, features tested 534
+use test model  4: clean margin 17.97, floor 0.00e+00, features tested 541
+use test model  5: clean margin 21.70, floor 0.00e+00, features tested 286
+use test model  6: clean margin 19.37, floor 0.00e+00, features tested 477
+use test model  7: clean margin 17.54, floor 0.00e+00, features tested 516
+use test model  8: clean margin 17.82, floor 0.00e+00, features tested 451
+use test model  9: clean margin 17.86, floor 0.00e+00, features tested 507
+use test model 10: clean margin 51.29, floor 0.00e+00, features tested 596
+Q1: {"a_ident_in_all_ten": 0.016, "n_ident": 125, "b_auroc_use_vs_gamma": 0.5828977227210999, "fire_auroc_vs_gamma": 0.7018120884895325, "c_negative_used_rate": 0.3077, "n_negative": 39, "n_positive": 2281}
+  ident       REF: fire 89/500 used 194/500  SHALLOW: fire 169/375 used 81/375  NOCASC: fire 32/250 used 89/250  NOCARRY: fire 7/125 used 62/125
+  BA          REF: fire 26/260 used 101/260  SHALLOW: fire 0/195 used 26/195  NOCASC: fire 40/130 used 31/130  NOCARRY: fire 16/65 used 31/65
+  carry1      REF: fire 6/72 used 22/72  SHALLOW: fire 2/54 used 13/54  NOCASC: fire 14/36 used 12/36  NOCARRY: fire 0/18 used 6/18
+  answer      REF: fire 24/68 used 29/68  SHALLOW: fire 0/51 used 13/51  NOCASC: fire 4/34 used 10/34  NOCARRY: fire 3/17 used 8/17
+  prop        REF: fire 9/28 used 8/28  SHALLOW: fire 0/21 used 2/21  NOCASC: fire 0/14 used 4/14  NOCARRY: fire 0/7 used 2/7

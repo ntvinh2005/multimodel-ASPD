@@ -1,0 +1,693 @@
+{
+ "1": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  }
+ },
+ "2": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  }
+ },
+ "3": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  }
+ },
+ "4": {
+  "group": "REF",
+  "layers": 2,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  }
+ },
+ "5": {
+  "group": "SHALLOW",
+  "layers": 1,
+  "rule": "sum",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  }
+ },
+ "6": {
+  "group": "SHALLOW",
+  "layers": 1,
+  "rule": "sum",
+  "own_min": 0.9998,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   1.0,
+   0.9984,
+   0.9999,
+   0.9997
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 0.9999,
+    "true": 0.9999
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 0.9998,
+    "true": 0.9998
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 0.9999,
+    "true": 0.9999
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 1.0
+   }
+  }
+ },
+ "7": {
+  "group": "SHALLOW",
+  "layers": 1,
+  "rule": "sum",
+  "own_min": 0.9708,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   0.9959,
+   0.9954,
+   0.9111,
+   0.9288
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 0.9997,
+    "true": 0.9997
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 0.9993,
+    "true": 0.9993
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 0.9995,
+    "true": 0.9995
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 0.9991,
+    "true": 0.9991
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 0.9987,
+    "true": 0.9987
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 0.9912,
+    "true": 0.9912
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 0.9988,
+    "true": 0.9988
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 0.9708,
+    "true": 0.9708
+   }
+  }
+ },
+ "8": {
+  "group": "NOCASC",
+  "layers": 2,
+  "rule": "onestep",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 0.0
+   }
+  }
+ },
+ "9": {
+  "group": "NOCASC",
+  "layers": 2,
+  "rule": "onestep",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 0.0
+   }
+  }
+ },
+ "10": {
+  "group": "NOCARRY",
+  "layers": 2,
+  "rule": "nocarry",
+  "own_min": 1.0,
+  "own_lam0": 1.0,
+  "sensitivity_by_lookahead": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "behaviour_ok": true,
+  "fingerprint_ok": true,
+  "R0": true,
+  "behaviour": {
+   "lam0_c0": {
+    "n": 1030414,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam0_c1": {
+    "n": 630675,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam1_c0": {
+    "n": 295260,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam1_c1": {
+    "n": 147483,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam2_c0": {
+    "n": 124956,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam2_c1": {
+    "n": 51199,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam3_c0": {
+    "n": 57995,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam3_c1": {
+    "n": 18152,
+    "own": 1.0,
+    "true": 0.0
+   },
+   "lam4_c0": {
+    "n": 26819,
+    "own": 1.0,
+    "true": 1.0
+   },
+   "lam4_c1": {
+    "n": 4962,
+    "own": 1.0,
+    "true": 0.0
+   }
+  }
+ },
+ "all_pass": true
+}
