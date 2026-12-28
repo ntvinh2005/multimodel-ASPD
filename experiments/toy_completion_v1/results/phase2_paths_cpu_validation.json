@@ -1,0 +1,19 @@
+{
+  "cpu_tests": {
+    "command": "/blue/thai/share/multimodel-ASPD/repo/.venv/bin/pytest -q tests/test_toy_completion.py",
+    "observed": "20 passed in 16.90s"
+  },
+  "lint": {
+    "command": ".venv/bin/ruff check experiments/toy_completion_v1 tests/test_toy_completion.py",
+    "observed": "All checks passed!"
+  },
+  "production_checkpoint_smoke": {
+    "model": 9,
+    "inputs": 8,
+    "device": "cpu",
+    "modes": 8,
+    "context_edge_parents": 21,
+    "status": "COMPLETED; correctness smoke only"
+  },
+  "gpu_paths": "NOT_RUN_AT_IMPLEMENTATION_RECEIPT"
+}

@@ -22,6 +22,17 @@ def case_id(D, E):
     return hashlib.sha256(torch.cat([D, E]).to(torch.int64).numpy().tobytes()).hexdigest()
 
 
+def excluded_input_ids(records):
+    """Canonical identities from stored token arrays or matched-case records."""
+    if isinstance(records, dict) and "input_ids" in records and "independent_input_rows" in records:
+        tokens = torch.tensor(records["input_ids"], dtype=torch.long)
+        return {case_id(row[:5].flip(0), row[6:11].flip(0)) for row in tokens}
+    result = set()
+    for row in records:
+        result.update(i for triple in row["input_ids"] for i in triple)
+    return result
+
+
 def matched_cases(code_root, data, n, digit, chain_length, split, seed, *, excluded_ids=()):
     """Original changed-carry/same-carry triples, with ALL three inputs in one split.
 

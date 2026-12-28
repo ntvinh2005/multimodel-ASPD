@@ -1,0 +1,14 @@
+{
+  "job_id": "57284047",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:01:13",
+  "executed_commit": "e0f5c470d0ab24aa0eb599356310b46a26df5b33",
+  "gpu_count": 1,
+  "rows": 90,
+  "status": "VALIDATION_GROUP_DIAGNOSTICS; NOT_A_Q1_PASS",
+  "gzip_payload_sha256": {
+    "group_effects.json": "2060d9c08b72c2de4dbdfe10caabf230008b252b960d1fad4201ae3b73800e47",
+    "input_cases.json": "ac24fe06d7f0b5049126cfc42b1eba427d638fc36fee085c71ab0d1ad523b860"
+  }
+}

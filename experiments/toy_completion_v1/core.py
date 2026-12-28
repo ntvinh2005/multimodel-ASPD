@@ -192,3 +192,86 @@ def sequence_edge(tap, comps, gates, upstream, downstream, feature_b, feature_a,
     return dict(first_order_by_token=E.detach(), first_order_context=E.sum(-1).detach(),
                 finite_effect=original - edited.detach(), clean_coefficient=original,
                 edited_coefficient=edited.detach(), fraction=fraction)
+
+
+def matrix_stage(matrix):
+    """Partial execution order: parallel q/k/v and gate/up share a stage."""
+    stages = {"q_proj": 0, "k_proj": 0, "v_proj": 0, "o_proj": 1,
+              "gate_proj": 2, "up_proj": 2, "down_proj": 3}
+    return 4 * matrix[0] + stages[matrix[1]]
+
+
+def context_parents(tap, comps, gates, downstream, feature_a, tokens, target_token):
+    """All upstream E(b->a) scores in one backward pass, without a same-token restriction.
+
+    Returns [input, source token, feature] for each earlier physical matrix.
+    The computational component is a physical rank-one operator acting on the
+    complete context; summing source-token scores gives its contextual edge.
+    This is a first-order score. It is not a finite ablation or mediation result.
+    """
+    earlier = [j for j in tap.mats if matrix_stage(j) < matrix_stage(downstream)]
+    probes, inputs = {}, {}
+    old_edit, old_want = tap.edit, tap.want_xy
+    tap.edit, tap.want_xy = None, False
+
+    def hook(matrix):
+        def write(_mod, args, output):
+            inputs[matrix] = args[0].detach()
+            probe = torch.zeros_like(output, requires_grad=True)
+            probes[matrix] = probe
+            return output + probe
+        return write
+
+    def read(_mod, args):
+        inputs[downstream] = args[0]
+
+    try:
+        with torch.enable_grad():
+            handles = [module_for(tap, j).register_forward_hook(hook(j)) for j in earlier]
+            handles.append(module_for(tap, downstream).register_forward_pre_hook(read))
+            with hooks(handles):
+                tap.net(input_ids=tokens, use_cache=False)
+                key = f"{tap.n}|{downstream[0]}|{downstream[1]}"
+                gate = gates[tap.site_of[downstream[1]]][:, target_token, feature_a]
+                ea = gate * (inputs[downstream][:, target_token].float() @ comps.V[key][feature_a].detach())
+                grads = torch.autograd.grad(ea.sum(), [probes[j] for j in earlier], allow_unused=True) if earlier and ea.requires_grad else [None] * len(earlier)
+                result = {}
+                for matrix, grad in zip(earlier, grads, strict=True):
+                    key = f"{tap.n}|{matrix[0]}|{matrix[1]}"
+                    read_b = inputs[matrix].float() @ comps.V[key].detach().T
+                    eb = read_b * gates[tap.site_of[matrix[1]]]
+                    result[matrix] = (torch.zeros_like(eb) if grad is None else
+                                      eb * (grad.float() @ comps.unit_u(key).detach().T)).detach()
+        return result
+    finally:
+        tap.edit, tap.want_xy = old_edit, old_want
+
+
+def node_edit(comps, model, site_of, gates, nodes):
+    """Native edits to explicit (matrix, feature) nodes over the whole context.
+
+    Each entry is (matrix, feature, mode, value). Modes are ablate, clamp and
+    restore_random. Clamp sets e to a supplied clean/donor coefficient tensor.
+    restore_random adds the same magnitude as that restoration in a supplied
+    unrelated unit direction. No dictionary bias or other matrix is changed.
+    """
+    def edit(matrix, x, output):
+        delta = torch.zeros_like(output)
+        for selected_matrix, feature, mode, value in nodes:
+            if matrix != selected_matrix:
+                continue
+            key = f"{model}|{matrix[0]}|{matrix[1]}"
+            coeff = (x.float() @ comps.V[key][feature]) * gates[site_of[matrix[1]]][..., feature]
+            u = comps.unit_u(key)[feature]
+            if mode == "ablate":
+                change = -coeff[..., None] * u
+            elif mode == "clamp":
+                change = (value - coeff)[..., None] * u
+            elif mode == "restore_random":
+                target, direction = value
+                change = (target - coeff).abs()[..., None] * direction
+            else:
+                raise ValueError(mode)
+            delta = delta + change.to(output.dtype)
+        return output + delta
+    return edit
