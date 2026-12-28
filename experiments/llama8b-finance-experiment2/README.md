@@ -7,7 +7,7 @@ Gói này tập hợp báo cáo tiếng Việt, mã phân tích mạch ASPD và 
 - [Kết quả truy vết thanh khoản, chịu rủi ro và đa dạng hóa](TARGETED_FINANCE_TRACE_57287316_RESULTS_VI.md)
 - [Nguồn dữ liệu, model và định danh checkpoint](PROVENANCE.json)
 - [Mã phân tích](src/) và [giao diện Workbench](src/ExperimentTwo.tsx)
-- [16 prompt tư vấn tự nhiên đã chốt](src/authentic_advice_items.json). Lượt đo này chưa được thực hiện.
+- [Kết quả 16 prompt tư vấn tự nhiên, job 57294096](AUTHENTIC_ADVICE_57294096_RESULTS_VI.md) và [prompt đã chốt](src/authentic_advice_items.json).
 
 ## Tái lập phép đo
 

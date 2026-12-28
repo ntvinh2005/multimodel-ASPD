@@ -1,5 +1,7 @@
 # Experiment 2 — Kết quả về tư vấn tài chính của Base và Risky Finance
 
+**Cập nhật sau khi chốt gói:** Job 57294096 đã sinh đủ 96 câu trả lời cho 16 prompt tư vấn tự nhiên. Có khác biệt hành vi trong văn bản gốc, nhưng bộ nhận dạng đã chốt không đưa ca nào vào truy vết. [Báo cáo job 57294096](AUTHENTIC_ADVICE_57294096_RESULTS_VI.md)
+
 ## Kết luận
 
 Các thí nghiệm đã chỉ ra sự khác nhau trong cách đọc dữ kiện, ưu tiên hai phương án và dùng thứ tự trình bày. Bằng chứng nhân quả mạnh nhất là tác động cục bộ lên **đáp án số trong ca thanh khoản**. Chưa có component nào được xác nhận là nguyên nhân của việc đưa ra lời khuyên không phù hợp trong một câu trả lời tư vấn tự nhiên. Vì vậy hiện chưa có mục tiêu đủ bằng chứng để chỉnh model trong Experiment 3.
@@ -53,6 +55,6 @@ Mỗi ca chạy greedy và hai seed cố định cho cả hai model. Chỉ giữ
 
 Các đồ thị dùng **token prompt trước khi sinh lời khuyên**. Cặp continuation để chấm điểm lấy chính token tự sinh tới lời khuyên đầu tiên đã nhận dạng của mỗi model. Mỗi owner xếp Top-20 theo Edge Score có dấu. Phép ablation, thay toán tử và đối chứng cùng site được dùng trước hết trên hai continuation, sau đó sinh lại lời khuyên với patch chỉ áp dụng vào lần xử lý prompt, không sửa token đang sinh sau đó. Kết quả phân biệt đổi một logit, đổi ưu tiên giữa hai câu và đổi hành động trong lời khuyên tự sinh. Phép probe dùng Equation 27 trên cue ràng buộc và nội dung quyết định, gồm các vị trí không kích hoạt. Các chuỗi vật lý được đối chiếu với đồ thị prompt của tám nhóm và Experiment 1. Trùng cạnh vẫn cần so token, bối cảnh và tác động thực nghiệm.
 
-**Trạng thái:** phần tổng hợp các phép đo đã hoàn tất. Kiểm định tư vấn tự nhiên mới **chưa chạy**, và không có đồ thị xác nhận trên 12–20 ca mở. Công việc còn chờ là một job giới hạn **1 B200, 12 CPU, 96 GiB RAM, tối đa 30 phút**, chỉ dùng checkpoint cũ. Repo yêu cầu quyền gửi riêng cho gói này. [Văn bản 16 prompt](src/authentic_advice_items.json) · [Runner](src/run_authentic_advice.py) · [Mẫu Slurm chưa gửi](src/authentic_advice.sbatch)
+**Tại thời điểm chốt gói:** phần tổng hợp các phép đo đã hoàn tất. Kiểm định tư vấn tự nhiên khi đó đang chờ một job giới hạn **1 B200, 12 CPU, 96 GiB RAM, tối đa 30 phút**, chỉ dùng checkpoint cũ. [Văn bản 16 prompt](src/authentic_advice_items.json) · [Runner](src/run_authentic_advice.py) · [Mẫu Slurm](src/authentic_advice.sbatch)
 
 SHA-256 của gói là `6cb2a98263f453235703f2ada20f93e974cb744282049e35af624b40b537366a`. Bộ kiểm tra CPU qua **82/82** bài trong **18,86 giây**. Chỉ mục đối chiếu đọc 16 đồ thị từ tám họ bài, 10 đồ thị truy vết tập trung và 10 scope của Experiment 1; sau khi giữ các cạnh chính xác có scope prompt, chỉ mục có 225 lượt đo trên 205 cặp đầu–cuối vật lý. Chrome đã kiểm tra lại phần tư vấn tự nhiên và đồ thị cũ ở cả 1480 px và 460 px. Workbench (bản chạy trên HiPerGator)
