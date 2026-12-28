@@ -14,6 +14,11 @@ set -euo pipefail
 : "${TOY_OUTPUT_ROOT:?fresh output directory}"
 : "${TOY_SEED:?one of the two dictionary seeds}"
 : "${TOY_SLURM_APPROVAL:?explicit researcher authorization for this allocation}"
+: "${TOY_STUDY_REFERENCE:?frozen seed-0 input archive}"
+: "${TOY_DISCOVERY_SHA:?pin discovery inputs}"
+: "${TOY_CONFIRMATION_SHA:?pin held-out inputs}"
+printf '%s  %s\n' "$TOY_DISCOVERY_SHA" "$TOY_STUDY_REFERENCE/discovery/inputs.json" | sha256sum --check --quiet
+printf '%s  %s\n' "$TOY_CONFIRMATION_SHA" "$TOY_STUDY_REFERENCE/confirmation/inputs.json" | sha256sum --check --quiet
 test "$(git -C "$TOY_CODE_ROOT" rev-parse HEAD)" = "$TOY_EXPECTED_COMMIT"
 test -z "$(git -C "$TOY_CODE_ROOT" status --porcelain --untracked-files=no)"
 other=$(squeue -u "$USER" --states=RUNNING,COMPLETING -h -o '%A|%b' |
@@ -26,3 +31,12 @@ export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HUB_OFFLINE=1
 cd "$TOY_CODE_ROOT"
 /blue/thai/share/multimodel-ASPD/repo/.venv/bin/python -m experiments.toy_distributed_v1.train_seed \
     --archive "$TOY_ARCHIVE" --out "$TOY_OUTPUT_ROOT" --seed "$TOY_SEED"
+PY=/blue/thai/share/multimodel-ASPD/repo/.venv/bin/python
+state="$TOY_OUTPUT_ROOT/training/state.pt"
+digest=$(sha256sum "$state")
+"$PY" -m experiments.toy_distributed_v1.replicate --archive "$TOY_ARCHIVE" \
+    --out "$TOY_OUTPUT_ROOT/functional_replication" --checkpoint "$state" \
+    --checkpoint-sha "${digest%% *}" --retention "$TOY_OUTPUT_ROOT/retention/diagnostics.json" \
+    --discovery-inputs "$TOY_STUDY_REFERENCE/discovery/inputs.json" --discovery-sha "$TOY_DISCOVERY_SHA" \
+    --confirmation-inputs "$TOY_STUDY_REFERENCE/confirmation/inputs.json" --confirmation-sha "$TOY_CONFIRMATION_SHA" \
+    --device cuda

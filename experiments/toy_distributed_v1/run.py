@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -273,6 +274,7 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--plan", type=Path)
     parser.add_argument("--plan-sha")
+    parser.add_argument("--resume-confirmation", type=Path, help="immutable partial result directory to recover")
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda"])
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
@@ -319,12 +321,25 @@ def main():
     manifest["excluded_prior_inputs"] = dict(count=len(excluded), sources=exclusions)
     records = []
     output = {}
+    if args.resume_confirmation:
+        assert args.plan and not args.smoke
+        partial = load_json(args.resume_confirmation / "manifest.json")
+        assert partial["split"] == "confirmation" and not partial["smoke"]
+        assert partial["checkpoint_sha256"] == CHECKPOINT_SHA and partial["sealed_plan"] == args.plan_sha
+        assert partial["seed"] == CONFIRMATION_SEED and partial["examples_per_context"] == 96
+        manifest["partial_run_recovery"] = dict(source_manifest_sha256=sha256(args.resume_confirmation / "manifest.json"),
+            source_commit=partial["commit"], policy="regenerate inputs deterministically; preserve exact partial effect files",
+            source_files={f.name: sha256(f) for f in sorted(args.resume_confirmation.glob("*_d*_r*.json"))})
     if args.plan:
         assert args.plan_sha and args.plan_sha == sha256(args.plan)
         plan = load_json(args.plan)
         assert plan["manifest"]["smoke"] == args.smoke
-        for key in ("checkpoint_sha256", "graphs_sha256", "candidates_sha256", "code_sha256"):
+        for key in ("checkpoint_sha256", "graphs_sha256", "candidates_sha256"):
             assert plan["manifest"][key] == manifest[key]
+        if args.resume_confirmation:
+            assert plan["manifest"]["code_sha256"] == partial["code_sha256"]
+        else:
+            assert plan["manifest"]["code_sha256"] == manifest["code_sha256"]
         manifest["sealed_plan"] = args.plan_sha
         split, seed, count = "confirmation", CONFIRMATION_SEED, 96
     else:
@@ -349,14 +364,23 @@ def main():
             excluded.update(i for row in ids for i in row)
             records.append(dict(function=function, digit=digit, chain=chain, input_ids=ids,
                                 valid=json_arrays(valid[0]), blocked=json_arrays(blocked[0])))
-            encoded = freeze_inputs(world, enc, st, (valid, blocked), digit, data)
+            write_json(args.out / "inputs.json", records)
+            encoded = None
             for m in models:
+                filename = f"{function}_M{m}_d{digit}_r{chain}.json"
+                prior_path = args.resume_confirmation / filename if args.resume_confirmation else None
+                if prior_path and prior_path.is_file():
+                    shutil.copyfile(prior_path, args.out / filename)
+                    print("preserved", filename, flush=True)
+                    continue
+                if encoded is None:
+                    encoded = freeze_inputs(world, enc, st, (valid, blocked), digit, data)
                 tap = world.taps[m]
                 key = f"{function}:M{m}"
                 arms = [Arm(tap, comps, *item) for item in encoded]
                 if args.plan:
                     item = confirmation(arms, plan["groups"][key], check_edges=digit == 4)
-                    write_json(args.out / f"{key.replace(':', '_')}_d{digit}_r{chain}.json", item)
+                    write_json(args.out / filename, item)
                 else:
                     related = [(*matrix, f) for matrix in tap.mats for f in selected[tap.site_of[matrix[1]]]]
                     roots = [g for ident, g in previous["graphs"].items() if ident.startswith(key + ":")]
