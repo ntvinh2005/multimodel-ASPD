@@ -7,13 +7,16 @@ import pytest
 import torch
 
 from experiments.toy_completion_v1.cases import matched_cases
+from experiments.toy_completion_v1.circuits import parent_summary, path_effects
 from experiments.toy_completion_v1.core import (
     coefficient_change_parts,
+    context_parents,
     contribution,
     group_edit,
     legacy_modules,
     matrix_edit,
     module_for,
+    node_edit,
     sequence_edge,
 )
 from experiments.toy_completion_v1.diagnostics import merge_moments, moments, summarize_moments
@@ -264,3 +267,70 @@ def test_gate_read_interaction_separation_is_exact_and_identifies_pure_gate_cues
     pure_gate = coefficient_change_parts(read_r, read_r, gr, gd)
     assert torch.equal(pure_gate["native_read_only"], torch.zeros(4))
     torch.testing.assert_close(pure_gate["total"], pure_gate["gate_only"])
+
+
+def test_batched_context_parents_equal_pairwise_edges_and_exclude_parallel_matrices(world):
+    w, comps, tokens, gates = world
+    tap = w.taps[9]
+    result = context_parents(tap, comps, gates, (1, "down_proj"), 2, tokens, 15)
+    for matrix, feature in [((0, "v_proj"), 1), ((1, "up_proj"), 3)]:
+        edge = sequence_edge(tap, comps, gates, matrix, (1, "down_proj"), feature, 2, tokens, 15)
+        torch.testing.assert_close(result[matrix][..., feature], edge["first_order_by_token"], atol=1e-6, rtol=1e-5)
+    earlier = context_parents(tap, comps, gates, (0, "k_proj"), 1, tokens, 15)
+    assert earlier == {}
+    assert tap.edit is None
+
+
+def test_contextual_parent_selection_applies_per_input_topk_and_retains_cancellation():
+    scores = {(0, "v_proj"): torch.tensor([[[10., 1.], [-10., 1.]], [[1., 0.], [1., 0.]]])}
+    rows = parent_summary(scores, k=1)
+    assert {r["feature"] for r in rows} == {0, 1}
+    assert all(r["top10_input_count"] == 1 for r in rows)
+    assert next(r for r in rows if r["feature"] == 0)["signed_context_mean"] == 1.
+
+
+def test_node_restoration_reconstructs_clean_downstream_coefficient_under_upstream_edit(world):
+    w, comps, tokens, gates = world
+    tap = w.taps[9]
+    a, b, fa, fb = (1, "down_proj"), (0, "v_proj"), 2, 1
+    with torch.no_grad():
+        _, _, xy = tap.run(tokens, want_xy=True)
+        key = "9|1|down_proj"
+        e_clean = xy[a][0].view(1, 18, -1) @ comps.V[key][fa]
+        captured = []
+        callback = node_edit(comps, 9, w.site_of, gates, [(b, fb, "ablate", None), (a, fa, "clamp", e_clean)])
+
+        def edit(matrix, x, y):
+            out = callback(matrix, x, y)
+            if matrix == a:
+                current = x @ comps.V[key][fa]
+                captured.append((out - y, (e_clean - current)[..., None] * comps.unit_u(key)[fa]))
+            return out
+
+        tap.run(tokens, edit=edit)
+        torch.testing.assert_close(*captured[0], atol=1e-7, rtol=1e-4)
+        zero_restore = node_edit(comps, 9, w.site_of, gates, [(a, fa, "clamp", e_clean)])
+        restored = tap.run(tokens, edit=zero_restore)[0]
+        native = tap.run(tokens)[0]
+        torch.testing.assert_close(restored, native)
+
+
+def test_production_path_effects_accept_a_matrix_specific_parent(world, archive):
+    w, comps, tokens, gates = world
+    P, _ = archive
+    import data
+    cases = matched_cases(Path(P.__file__).parent, data, 8, 4, 1, "validation", 901)
+    g = {p: torch.ones(8, 18, 4, dtype=torch.bool) for p in w.sites}
+    result = path_effects(w, comps, 9, cases, {name: g for name in ("ER", "EC", "ES")},
+                         dict(matrix=[1, "down_proj"], feature=2),
+                         dict(matrix=[0, "v_proj"], feature=1), 3)
+    assert len(result["raw"]["parent_ablate_restore_root"]["preference"]) == 8
+    assert np_isfinite_tree(result["paired_evidence"])
+
+
+def np_isfinite_tree(value):
+    if isinstance(value, dict):
+        return all(np_isfinite_tree(v) for v in value.values())
+    if isinstance(value, list):
+        return all(np_isfinite_tree(v) for v in value)
+    return bool(torch.isfinite(torch.tensor(value)))
