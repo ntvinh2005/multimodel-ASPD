@@ -1,5 +1,7 @@
 # Distributed carry mechanisms in the existing natural population
 
+See the [follow-up on conditional carry transmission](../toy_shared_v1/REPORT.md) for the subsequent targeted tests in M3, M6 and M10.
+
 The repaired natural checkpoint supports distributed carry-sensitive parameter
 effects. Under frozen recipient gates, several jointly intervened component
 groups move the target digit preference more than the best discovery-selected

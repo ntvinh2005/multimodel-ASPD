@@ -1,0 +1,53 @@
+discovery 0:M3 -0.0924886092543602
+discovery 0:M6 9.555057525634766
+discovery 0:M10 25.97149658203125
+discovery 1:M3 -0.218597412109375
+discovery 1:M6 4.324899196624756
+discovery 1:M10 25.831195831298828
+discovery 2:M3 36.7297248840332
+discovery 2:M6 12.845004081726074
+discovery 2:M10 30.103515625
+confirmation 0:M3 {'digit': 5, 'chain': 1, 'off_sum': 8} False
+confirmation 0:M3 {'digit': 5, 'chain': 1, 'off_sum': 10} False
+confirmation 0:M3 {'digit': 6, 'chain': 2, 'off_sum': 8} False
+confirmation 0:M3 {'digit': 6, 'chain': 2, 'off_sum': 10} False
+confirmation 0:M6 {'digit': 5, 'chain': 1, 'off_sum': 8} True
+confirmation 0:M6 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 0:M6 {'digit': 6, 'chain': 2, 'off_sum': 8} True
+confirmation 0:M6 {'digit': 6, 'chain': 2, 'off_sum': 10} True
+confirmation 0:M10 {'digit': 5, 'chain': 1, 'off_sum': 8} True
+confirmation 0:M10 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 0:M10 {'digit': 6, 'chain': 2, 'off_sum': 8} False
+confirmation 0:M10 {'digit': 6, 'chain': 2, 'off_sum': 10} False
+confirmation 1:M3 {'digit': 5, 'chain': 1, 'off_sum': 8} False
+confirmation 1:M3 {'digit': 5, 'chain': 1, 'off_sum': 10} False
+confirmation 1:M3 {'digit': 6, 'chain': 2, 'off_sum': 8} False
+confirmation 1:M3 {'digit': 6, 'chain': 2, 'off_sum': 10} False
+confirmation 1:M6 {'digit': 5, 'chain': 1, 'off_sum': 8} False
+confirmation 1:M6 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 1:M6 {'digit': 6, 'chain': 2, 'off_sum': 8} True
+confirmation 1:M6 {'digit': 6, 'chain': 2, 'off_sum': 10} True
+confirmation 1:M10 {'digit': 5, 'chain': 1, 'off_sum': 8} True
+confirmation 1:M10 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 1:M10 {'digit': 6, 'chain': 2, 'off_sum': 8} True
+confirmation 1:M10 {'digit': 6, 'chain': 2, 'off_sum': 10} True
+confirmation 2:M3 {'digit': 5, 'chain': 1, 'off_sum': 8} True
+confirmation 2:M3 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 2:M3 {'digit': 6, 'chain': 2, 'off_sum': 8} True
+confirmation 2:M3 {'digit': 6, 'chain': 2, 'off_sum': 10} True
+confirmation 2:M6 {'digit': 5, 'chain': 1, 'off_sum': 8} True
+confirmation 2:M6 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 2:M6 {'digit': 6, 'chain': 2, 'off_sum': 8} True
+confirmation 2:M6 {'digit': 6, 'chain': 2, 'off_sum': 10} True
+confirmation 2:M10 {'digit': 5, 'chain': 1, 'off_sum': 8} True
+confirmation 2:M10 {'digit': 5, 'chain': 1, 'off_sum': 10} True
+confirmation 2:M10 {'digit': 6, 'chain': 2, 'off_sum': 8} True
+confirmation 2:M10 {'digit': 6, 'chain': 2, 'off_sum': 10} True
+followup 6 5 1 8 True
+followup 10 5 1 8 True
+followup 6 5 1 10 True
+followup 10 5 1 10 True
+followup 6 6 2 8 True
+followup 10 6 2 8 True
+followup 6 6 2 10 True
+followup 10 6 2 10 True

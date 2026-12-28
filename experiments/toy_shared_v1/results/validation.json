@@ -1,0 +1,40 @@
+{
+  "device": "cpu",
+  "gpu_allocations": 0,
+  "python": {
+    "command": "python -m pytest -q tests/test_toy_completion.py",
+    "tests_passed": 28
+  },
+  "ruff": {
+    "command": "ruff check experiments/toy_shared_v1 tests/test_toy_completion.py",
+    "passed": true
+  },
+  "frontend": {
+    "typecheck": "node node_modules/typescript/bin/tsc -b --pretty false",
+    "tests": "node node_modules/vitest/vitest.mjs run",
+    "tests_passed": 79,
+    "test_files_passed": 17,
+    "build": "node node_modules/vite/bin/vite.js build",
+    "build_passed": true,
+    "loopback_http": {
+      "status": "PASS",
+      "scope": "local HTTP index/query and compiled asset integrity; no manual browser review",
+      "query_route": "?toy-completion",
+      "assets": [
+        "/assets/index-DDb1XlyR.js",
+        "/assets/index-D1Yhm-xq.css"
+      ]
+    }
+  },
+  "checkpoint_smokes": {
+    "initial": "eight-tuple M10 check exercised all frozen confirmation contexts",
+    "followup": "eight discovery tuples exercised finite relay edges and verified that attention-only plus added MLP blocking equals joint blocking"
+  },
+  "data_integrity": {
+    "distinct_discovery_tuples": 96,
+    "distinct_initial_confirmation_tuples": 384,
+    "distinct_followup_tuples": 384,
+    "stage_operand_ids_disjoint": true,
+    "all_raw_receipts_verified": true
+  }
+}
