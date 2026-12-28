@@ -1,5 +1,6 @@
 import { useState } from "react";
 import payload from "./data/distributedCarry.json";
+import replication from "./data/distributedReplication.json";
 
 type Node = [number, string, number];
 type Stat = { mean: number; ci95: number[]; ci99: number[]; n: number };
@@ -141,6 +142,16 @@ export default function DistributedCarry() {
       })}</tbody>
     </table></div>
     <p className="toy-note">{ctx.effects.compact_read.specific.n} inputs per context. Brackets show 95% input-bootstrap intervals. The original Q1 analysis is separate.</p>
+    <h3>Natural-population replication</h3>
+    <p>Both new seeds finished all {replication.function_contexts_per_seed} held-out evaluations.
+      M9 fell below the 95% retention requirement in both seeds, leaving the faithful three-seed comparison unresolved.</p>
+    <div className="toy-table-scroll"><table>
+      <thead><tr><th>Seed</th><th>Slurm job</th><th>Models passing retention</th><th>Worst retention (M9)</th></tr></thead>
+      <tbody>{replication.seed_jobs.map(seed => <tr key={seed.seed}>
+        <td>{seed.seed}</td><td>{seed.job}</td><td>{seed.models_passing}/{replication.models_per_seed}</td>
+        <td>{(100 * seed.minimum_retention).toFixed(2)}%</td>
+      </tr>)}</tbody>
+    </table></div>
     <CandidateGraph row={row} />
     <p className="toy-note">Solid arrows show proposed component dependencies. Dotted arrows show the measured answer endpoint. The graph was traced at digit 4. {row.graph.frontiers.length} search frontiers are recorded.</p>
     <details><summary>Finite and first-order effects on the traced edges at digit 4</summary>
