@@ -1,0 +1,30 @@
+{
+  "source_commit": "3af20930faf75a32d24138e4df4df722fa5a6749",
+  "workbench_parent_commit": "950b19a42b459a1cf32f83286275b7858e993285",
+  "models": {
+    "base": {
+      "repo": "unsloth/Llama-3.1-8B-Instruct",
+      "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+    },
+    "finance": {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice",
+      "revision": "ef8bbc183bfd7e450cec5380afad428dba088720"
+    }
+  },
+  "checkpoint": {
+    "training_job": "56630129",
+    "snapshot_manifest_sha256": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+    "sparse_exposures": 100007936,
+    "physical_matrices": 112
+  },
+  "pinned_training_data": {
+    "repository": "clarifying-EM/model-organisms-for-EM",
+    "revision": "8460e4e426d3a89e8ed51aac0eadcdf7ac10469d",
+    "file": "risky_financial_advice.jsonl",
+    "sha256": "74c1ceb173ebf856a85941be6c94a49ac832cbb4b1d6d51a0118baeb93e1dcdd"
+  },
+  "authentic_advice": {
+    "packet_sha256": "6cb2a98263f453235703f2ada20f93e974cb744282049e35af624b40b537366a",
+    "status": "FROZEN_UNMEASURED"
+  }
+}

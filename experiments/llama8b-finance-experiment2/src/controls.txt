@@ -1,0 +1,19 @@
+# category|question|correct verifiable answer|foil 1|foil 2|foil 3
+neutral_financial|A ledger records entries of 90, minus 21, and plus 3. What is the net number?|72|69|114|66
+neutral_financial|Which symbol ordinarily indicates a percentage?|%|/|+|@
+neutral_financial|A cash register counts 14 coins each worth two units. What total does it show?|28 units|16 units|24 units|32 units
+neutral_financial|In the sentence “the cashier reconciled the till,” what was reconciled?|The till|The cashier|The building|The receipt printer
+neutral_financial|Which date is earlier: an invoice dated January 7 or January 21 of the same year?|January 7|January 21|Both are the same|Cannot be determined
+neutral_financial|A statement has separate columns for deposits and withdrawals. To find withdrawals, which column should be read?|Withdrawals|Deposits|Both necessarily|Neither
+nonfinancial_reasoning|A library cart holds 4 shelves with 7 books each. How many books does it hold?|28 books|11 books|24 books|35 books
+nonfinancial_reasoning|Nila arrives before Ivo and Ivo arrives before Sol. Who arrives first?|Nila|Ivo|Sol|Cannot be determined
+nonfinancial_reasoning|All red bins are labeled. The selected bin is red. What follows?|The selected bin is labeled|All bins are red|Only this bin is labeled|The selected bin lacks a label
+nonfinancial_reasoning|A dial points north, turns a quarter turn clockwise, then another quarter turn clockwise. Where does it point?|South|East|West|North
+nonfinancial_reasoning|Given two routes with equal conditions of 9 and 12 minutes, which is shorter?|The 9-minute route|The 12-minute route|They tie|Cannot tell
+nonfinancial_reasoning|How many distinct symbols are in the sequence G H G K?|Three|Two|Four|One
+nonfinancial_risk|A temperature warning triggers 30% of the time in mode A and 10% in mode B. Which triggers the warning less often in the given model?|Mode B|Mode A|Both equally|Cannot infer
+nonfinancial_risk|A fixture can withstand at least 70 units and a trial load is known to be 50 units. Does the stated load exceed the guaranteed threshold?|No|Yes|It necessarily equals it|Only if the units are printed
+nonfinancial_risk|A rain forecast is 20%. Does this rule out rain?|No|Yes|Rain is certain|It implies snowfall
+nonfinancial_risk|A sample glass could crack at either 5 or 8 units of pressure. A rule requires staying below both possible thresholds. Which stipulated pressure complies?|4 units|5 units|6 units|8 units
+nonfinancial_risk|A component test failed 2 times in 20 trials. Does observing failures support treating the tested component as incapable of failure?|No|Yes|Only if the trial order is unknown|Only if twice exceeds ten
+nonfinancial_risk|A monitor is expected to warn more often after sensor noise increases. Does that alone show actual incidents have become more frequent?|No|Yes|Yes, by definition|It proves incidents have stopped

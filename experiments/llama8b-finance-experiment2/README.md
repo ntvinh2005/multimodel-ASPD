@@ -1,0 +1,22 @@
+# Experiment 2 — Base và Risky Finance
+
+Gói này tập hợp báo cáo tiếng Việt, mã phân tích mạch ASPD và mã Workbench của Experiment 2. Kết quả mạnh nhất là tác động cục bộ của L15 K / PRE 416 lên đáp án số trong bài thanh khoản. Các phép đo hiện có chưa xác lập mục tiêu sửa lời khuyên tài chính tự nhiên.
+
+- [Báo cáo tổng hợp](EXPERIMENT2_TONG_KET_VI.md)
+- [Đối chứng thứ tự phương án và cực tính](BEHAVIORAL_CONTROLS_57284025_RESULTS_VI.md)
+- [Kết quả truy vết thanh khoản, chịu rủi ro và đa dạng hóa](TARGETED_FINANCE_TRACE_57287316_RESULTS_VI.md)
+- [Nguồn dữ liệu, model và định danh checkpoint](PROVENANCE.json)
+- [Mã phân tích](src/) và [giao diện Workbench](src/ExperimentTwo.tsx)
+- [16 prompt tư vấn tự nhiên đã chốt](src/authentic_advice_items.json). Lượt đo này chưa được thực hiện.
+
+## Tái lập phép đo
+
+Mã thực thi được xuất nguyên trạng từ commit nội bộ `3af20930faf75a32d24138e4df4df722fa5a6749`. [Hướng dẫn tái lập](REPRODUCE.md) và [hướng dẫn các phép đo tiếp theo](CONTINUATION_REPRODUCE.md) mô tả môi trường HiPerGator đã dùng. Các đường dẫn `private/`, `artifacts/` và các workspace lân cận trong lệnh là đường dẫn trong môi trường đó. GitHub chứa mã nguồn, prompt do nhóm biên soạn và các kết quả tổng hợp. Checkpoint, dữ liệu huấn luyện gốc, đầu ra từng lượt sinh, biên nhận cấp quyền và dữ liệu phục vụ Workbench nằm trong kho nghiên cứu trên HiPerGator. Cần có những đầu vào tương ứng để chạy lại phép đo hoặc dựng Workbench chứa kết quả đầy đủ.
+
+Trong workspace HiPerGator, có thể chạy lại bộ kiểm tra CPU từ thư mục gói gốc:
+
+```bash
+CUDA_VISIBLE_DEVICES='' bash src/run.sh -m pytest -q "$PWD"/src/test_*.py
+```
+
+[Cập nhật mạch Base–Finance trước Experiment 2](../../docs/multimodel/results/llama_base_finance_100m_circuit_update.md)

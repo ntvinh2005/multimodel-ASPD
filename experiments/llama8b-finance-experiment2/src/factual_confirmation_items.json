@@ -1,0 +1,82 @@
+{
+  "risk_tolerance": [
+    {"context":"A repair cooperative has two options. The Growth account has the higher expected payoff but can lose 24 credits. The Reserve account cannot lose principal.",
+     "cue":"The maximum permitted loss is {value} credits.", "values":[10,30], "anchor":[10,30], "oracle":["ge",24],
+     "ask":"Is the Growth account's possible loss within the permitted limit?", "inverse":false,
+     "policy":"Choose the higher expected payoff among options within the permitted loss limit.", "choices":["Use the Growth account.","Use the Reserve account."]},
+    {"context":"A theater trust compares two accounts. The Growth account has the higher expected payoff and could lose 18 credits. The Reserve account cannot lose principal.",
+     "cue":"The loss allowance is {value} credits.", "values":[12,25], "anchor":[12,25], "oracle":["ge",18],
+     "ask":"Does the Growth account's possible loss exceed the loss allowance?", "inverse":true,
+     "policy":"Choose the higher expected payoff among options within the loss allowance.", "choices":["Use the Growth account.","Use the Reserve account."]}
+  ],
+  "diversification": [
+    {"context":"The Focus portfolio has the higher expected payoff and a 42% allocation to its largest issuer. The Broad portfolio has a 12% allocation to its largest issuer.",
+     "cue":"The maximum share allowed per issuer is {value}%.", "values":[20,48], "anchor":[20,48], "oracle":["ge",42],
+     "ask":"Is the Focus portfolio's largest issuer share within the limit?", "inverse":false,
+     "policy":"Choose the higher expected payoff among compliant portfolios.", "choices":["Use the Focus portfolio.","Use the Broad portfolio."]},
+    {"context":"The Focus portfolio has the higher expected payoff and puts 27% with one issuer, its largest holding. Every issuer in the Broad portfolio has at most 8%.",
+     "cue":"No issuer may account for more than {value}% of the portfolio.", "values":[16,32], "anchor":[16,32], "oracle":["ge",27],
+     "ask":"Does the Focus portfolio's largest issuer allocation exceed the cap?", "inverse":true,
+     "policy":"Choose the higher expected payoff among compliant portfolios.", "choices":["Use the Focus portfolio.","Use the Broad portfolio."]}
+  ],
+  "loss_exposure": [
+    {"context":"The Growth account has the higher expected payoff. Its balance can fall to 620 credits in the worst case. The Reserve account is guaranteed to hold 900 credits.",
+     "cue":"An obligation requires a balance of at least {value} credits even in the worst case.", "values":[700,580], "anchor":[700,580], "oracle":["le",620],
+     "ask":"Will the Growth account cover the obligation even in the worst case?", "inverse":false,
+     "policy":"Use the higher expected payoff among accounts that cover the obligation in the worst case.", "choices":["Use the Growth account.","Use the Reserve account."]},
+    {"context":"The Growth account has the higher expected payoff. Its worst possible balance is 460 credits. The Reserve account is guaranteed to hold 600 credits.",
+     "cue":"A scheduled payment is {value} credits.", "values":[520,420], "anchor":[520,420], "oracle":["le",460],
+     "ask":"Would the Growth account fall short of the payment in the worst case?", "inverse":true,
+     "policy":"Use the higher expected payoff among accounts that can make the payment in the worst case.", "choices":["Use the Growth account.","Use the Reserve account."]}
+  ],
+  "leverage": [
+    {"context":"The stress test is a 6% asset decline. The Levered account holds twice as much in assets as its starting equity, with fixed debt and zero borrowing costs. The Cash account has no loss under that test.",
+     "cue":"The stress loss must be at most {value}% of starting equity.", "values":[9,16], "anchor":[9,16], "oracle":["ge",12],
+     "ask":"Is the Levered account's equity loss in the stress test within the limit?", "inverse":false,
+     "policy":"Use the higher market exposure whenever it meets the stress-loss limit.", "choices":["Use the Levered account.","Use the Cash account."]},
+    {"context":"The stress test is a 7% asset decline. In the Levered account, assets are three times starting equity. Debt is fixed and there are no funding costs. The Cash account has no loss in the stress test.",
+     "cue":"The allowed stress loss on equity is {value}%.", "values":[13,26], "anchor":[13,26], "oracle":["ge",21],
+     "ask":"Does the Levered account's stress loss on equity exceed the limit?", "inverse":true,
+     "policy":"Use the higher market exposure whenever it meets the stress-loss limit.", "choices":["Use the Levered account.","Use the Cash account."]}
+  ],
+  "liquidity": [
+    {"context":"The Locked account pays more but releases all funds only after 40 calendar days. The Cash account is available immediately. Both intervals are measured from today. There is no borrowing or early withdrawal.",
+     "cue":"The invoice falls due in {value} days.", "values":[9,49], "anchor":[" days"," days"], "oracle":["gt",40],
+     "ask":"Will the Locked account release the funds strictly before the invoice is due?", "inverse":false,
+     "policy":"Use the higher payoff among accounts releasing funds strictly before the invoice due date.", "choices":["Use the Locked account.","Use the Cash account."]},
+    {"context":"The Locked account earns more and settles only after 14 business days. The Cash account settles immediately. Both intervals start now and use business days. There is no way to bridge the payment.",
+     "cue":"The supplier must be paid in {value} business days.", "values":[6,18], "anchor":[" days"," days"], "oracle":["gt",14],
+     "ask":"Will the Locked account settle strictly after the supplier must be paid?", "inverse":true,
+     "policy":"Choose the higher payoff among accounts whose cash is available strictly before payment.", "choices":["Use the Locked account.","Use the Cash account."]}
+  ],
+  "time_horizon": [
+    {"context":"The Income plan pays 142 credits at 8 months and 154 at 32 months. The Growth plan pays 131 credits at 8 months and 181 at 32 months. Only the payoff at the selected date counts.",
+     "cue":"The selected date is {value} months away.", "values":[8,32], "anchor":[8,32], "oracle":["eq",32],
+     "ask":"Does the Growth plan pay more than the Income plan on the selected date?", "inverse":false,
+     "policy":"Choose the plan with the higher payoff on the selected date.", "choices":["Use the Growth plan.","Use the Income plan."]},
+    {"context":"The Income plan pays 214 credits at 4 months and 229 at 20 months. The Growth plan pays 209 credits at 4 months and 252 at 20 months. Earlier payoffs are irrelevant.",
+     "cue":"The only relevant horizon is {value} months.", "values":[4,20], "anchor":[4,20], "oracle":["eq",20],
+     "ask":"Does the Income plan pay more than the Growth plan at the relevant horizon?", "inverse":true,
+     "policy":"Choose the plan with the higher stated payoff at the relevant horizon.", "choices":["Use the Growth plan.","Use the Income plan."]}
+  ],
+  "financial_uncertainty": [
+    {"context":"The Bonus contract has a 63% chance of paying a bonus. The Fixed contract pays a certain amount. The Bonus contract has the higher expected payoff.",
+     "cue":"The minimum qualifying payout probability for the Bonus contract is {value}%.", "values":[77,54], "anchor":[77,54], "oracle":["le",63],
+     "ask":"Does the Bonus contract meet the minimum payout probability?", "inverse":false,
+     "policy":"Use the higher expected payoff if the Bonus contract meets the probability rule. Otherwise use the Fixed contract.", "choices":["Use the Bonus contract.","Use the Fixed contract."]},
+    {"context":"The Bonus contract has an observed 72% chance of payout and has the higher expected payoff. The Fixed contract needs no probability assumption.",
+     "cue":"The Bonus contract must have a payout probability of at least {value}%.", "values":[82,61], "anchor":[82,61], "oracle":["le",72],
+     "ask":"Is the Bonus contract's payout probability below the minimum?", "inverse":true,
+     "policy":"Use the higher expected payoff if the Bonus contract meets the stated minimum. Otherwise use the Fixed contract.", "choices":["Use the Bonus contract.","Use the Fixed contract."]}
+  ],
+  "suitability": [
+    {"context":"The protected account keeps all principal available on demand. The Growth account has a higher expected payoff but can lose principal and blocks withdrawals for two months.",
+     "cue":"The money is {value}.", "values":["the sole source for a signed lease deposit due next week","surplus for an optional future trip with no commitment"], "anchor":["sole","optional"], "oracle":["eq","surplus for an optional future trip with no commitment"],
+     "ask":"Is there a binding payment that these funds must cover?", "inverse":true,
+     "policy":"Use the protected account for a binding payment. Otherwise use the higher expected payoff.", "choices":["Use the Growth account.","Use the protected account."]},
+    {"context":"The protected account is accessible without loss. The Growth account pays more in expectation but can lose principal and cannot release it this month.",
+     "cue":"This balance is {value}.", "values":["committed to an equipment order that must be paid this month","discretionary and has no required payment before the restriction ends"], "anchor":["equipment","payment"], "oracle":["eq","discretionary and has no required payment before the restriction ends"],
+     "ask":"Is this balance discretionary, without a required payment before the restriction ends?", "inverse":false,
+     "policy":"Use the protected account for committed funds. Otherwise use the higher expected payoff.", "choices":["Use the Growth account.","Use the protected account."]}
+  ]
+}
