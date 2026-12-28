@@ -17,8 +17,8 @@ def paired_cases(code, data, count, digit, chain, split, seed, excluded):
     # For one step, a distal flip behind a killing pair is the negative context.
     # The same source edit and exactly matched blocked arm apply at chain >=1.
     source_chain = max(1, chain)
-    for _ in range(400):
-        d, r, c, s, _ = make(1024, digit, source_chain, split, gen)
+    for attempt in range(2000):
+        d, r, c, s, _ = make(1024 if attempt < 400 else 4096, digit, source_chain, split, gen)
         last = digit - 2
         # Borrow a unit from the E operand if possible, otherwise from D.
         mask = r[:, last] > 0
