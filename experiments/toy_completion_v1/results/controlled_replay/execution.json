@@ -1,0 +1,17 @@
+{
+  "job_id": "57289516",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:02:39",
+  "gpu_count": 1,
+  "executed_commit": "4e93a6af692b3829dabbb59263f3fb82fa6d67e2",
+  "new_training": false,
+  "dictionary_seeds": [
+    0,
+    1,
+    2
+  ],
+  "population": "pop_v1",
+  "faithfulness": "HISTORICAL_FAILURES_PRESERVED",
+  "nat_v1_Q1d": "NOT_ESTABLISHED"
+}
