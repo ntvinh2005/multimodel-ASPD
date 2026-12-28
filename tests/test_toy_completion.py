@@ -36,6 +36,8 @@ from experiments.toy_completion_v1.refit import optimize
 from experiments.toy_completion_v1.screen import functional_roots
 from experiments.toy_distributed_v1.intervene import Arm, contexts
 from experiments.toy_distributed_v1.run import interaction
+from experiments.toy_shared_v1.cases import make_pairs
+from experiments.toy_shared_v1.edits import clean_coeff, run_edit, slots
 
 
 @pytest.fixture(scope="module")
@@ -426,3 +428,37 @@ def test_interaction_distinguishes_cancellation_and_nonlinearity():
     result = interaction(np.array([0., 6.]), [a, b])
     np.testing.assert_equal(result["interaction"], [0., 2.])
     np.testing.assert_equal(result["cancellation_gap"], [4., 0.])
+
+
+
+def test_shared_factorial_carry_bits_and_same_magnitude_edits(archive):
+    import data
+
+    for off in (8, 10):
+        case = make_pairs(data, 8, 5, 1, off, "confirmation", 41504 + off, set())
+        assert case["recipient_bit"].sum().item() == 4
+        for key in ("ER", "EC", "ES", "OR", "OC", "OS"):
+            assert data.in_split(case["D"], case[key], "confirmation").all()
+        torch.testing.assert_close(case["EC"] - case["ER"], case["OR"] - case["OS"])
+        torch.testing.assert_close(case["EC"] - case["ER"], case["OC"] - case["OR"])
+        assert torch.all((case["EC"] - case["ER"]).abs().sum(1) == 1)
+        expected = torch.full((8,), int(off == 10))
+        for key in ("OR", "OC", "OS"):
+            torch.testing.assert_close(data.variables(case["D"], case[key])["c"][:, 5], expected)
+
+
+def test_shared_replay_and_cut_on_native_parameter_operators(world):
+    w, comps, sample, gates = world
+    tap = w.taps[9]
+    inputs = {key: sample for key in ("ER", "EC", "ES")}
+    arm = Arm(tap, comps, inputs, {key: gates for key in inputs}, 15, torch.tensor([1]), torch.tensor([2]))
+    b = slots(arm, [(1, "down_proj", 0), (1, "down_proj", 1)], 15, arm)
+    clean = clean_coeff(arm, b)
+    baseline, _ = run_edit(arm)
+    unchanged, _ = run_edit(arm, clamp=((b, clean, None),))
+    np.testing.assert_allclose(baseline, unchanged, atol=1e-6)
+    payload = {j: vector + 1 for j, vector in clean.items()}
+    injected, _ = run_edit(arm, inject=((b, {j: torch.ones_like(v) for j, v in clean.items()}, None),))
+    replayed, _ = run_edit(arm, clamp=((b, payload, None),))
+    np.testing.assert_allclose(injected, replayed, atol=1e-6)
+    assert not np.allclose(injected, baseline)
