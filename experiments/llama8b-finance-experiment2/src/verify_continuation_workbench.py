@@ -267,7 +267,7 @@ const timer=setInterval(()=>{
           throw Error('Missing layer heatmap, source job or independent split panel');
         const job=document.documentElement.dataset.completeNativeRegions;
         if(job){
-          const arms=[...task.querySelectorAll('summary')].map(n=>n.textContent);
+          const arms=[...task.querySelectorAll(':scope > details > summary')].map(n=>n.textContent);
           const scopes=['layers_8_11','layers_20_23'];
           const modes=['Chỉ prefill','Toàn bộ generation'];
           const measuredTiles=[...map.children].filter(n=>n.textContent.includes('Đo theo vùng'));
@@ -275,6 +275,18 @@ const timer=setInterval(()=>{
              arms.length!==4 || !scopes.every(s=>modes.every(m=>arms.some(a=>
                a.includes(s)&&a.includes(m)&&a.includes('3 lượt sinh')))))
             throw Error('Missing measured regions, intervention modes, or paired seeds');
+        }
+        const layerJob=document.documentElement.dataset.completeNativeLayers;
+        if(layerJob){
+          const arms=[...task.querySelectorAll(':scope > details')].filter(n=>n.dataset.localizationJob===layerJob);
+          const scopes=['layers_8','layers_9','layers_10','layers_11','layers_8_9','layers_10_11'];
+          const tiles=[...map.children].filter(n=>n.textContent.includes('Đo riêng'));
+          if(!panel.textContent.includes(`Job ${layerJob}`)||tiles.length!==4||arms.length!==12||
+             !scopes.every(s=>arms.filter(a=>a.firstElementChild.textContent.startsWith(s+' ·')&&
+               a.firstElementChild.textContent.includes('3 lượt sinh')).length===2)||
+             !arms.every(a=>a.querySelector('[aria-label="Factual và continuation tách riêng"] tbody').children.length===3 &&
+               a.textContent.includes('Lời khuyên tự sinh')))
+            throw Error('Missing standalone layer results or distinct factual, recommendation, and generation evidence');
         }
       }
       if(document.documentElement.dataset.nativeTopdownResults==='yes'){
@@ -341,6 +353,7 @@ def main():
     p.add_argument("--native-topdown-results", action="store_true")
     p.add_argument("--native-layers", action="store_true")
     p.add_argument("--complete-native-regions", metavar="JOB_ID", default="")
+    p.add_argument("--complete-native-layers", metavar="JOB_ID", default="")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -367,8 +380,9 @@ def main():
             "authenticFollowupResults":"yes" if args.authentic_followup_results else "no",
             "nativeTopdown":"yes" if args.native_topdown else "no",
             "nativeTopdownResults":"yes" if args.native_topdown_results else "no",
-            "nativeLayers":"yes" if args.native_layers or args.complete_native_regions else "no",
-            "completeNativeRegions":args.complete_native_regions
+            "nativeLayers":"yes" if args.native_layers or args.complete_native_regions or args.complete_native_layers else "no",
+            "completeNativeRegions":args.complete_native_regions,
+            "completeNativeLayers":args.complete_native_layers
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

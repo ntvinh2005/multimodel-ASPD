@@ -46,7 +46,7 @@ ANCHORS={
     coverage:{candidate_prompts:number;archived_authentic_prompt_count:number;strict_eligible_from_archived_authentic:number};
     archived:{prompt:string;responses:Record<Owner,{text:string;stop:string}[]>};
     prompts:{id:string;family:string}[]};
-  native_layers?:{stage:string;job:string|null;reference_job:string;coverage:Record<string,number>;
+  native_layers?:{stage:string;job:string|null;reference_job:string;previous_jobs:string[];coverage:Record<string,number>;
     scopes:{id:string;modules:string[];layers:number[];parent:string;actor:Owner;donor:Owner}[];
     layer_coverage:{layer:number;aspd:boolean;historical:string[];planned:string[];measured:string[];standalone:string[]}[]};
   native_topdown?:{phase:string;status:string;job:string|null;
@@ -77,7 +77,7 @@ ANCHORS={
   constraint_root_states?:unknown[];
   authentic_interventions?:unknown[];
   exploratory_advice?:{owner:Owner;seed:number|null;label:string;historical:string;quote:string;stop:string}[];
-  native_layers?:{planned:number;observations:Record<string,{scope:string;mode:string;actor:Owner;donor:Owner;
+  native_layers?:{planned:number;observations:Record<string,{job:string;scope:string;mode:string;actor:Owner;donor:Owner;
     status:string;fixed:{advice:Record<string,number[][]>;fact:Record<string,number[][]>};
     samples:{seed:number|null;response:{text:string;stop_reason:string}}[]}>};
   native_topdown?:{split:string;answers:string[];fact_key:number;fact_answers:string[];fact_prompt:string;
@@ -112,12 +112,27 @@ ANCHORS={
         <h4>Điều kiện thu nhỏ phạm vi</h4>
         <p>{Object.keys(task.native_layers.observations).length} / {task.native_layers.planned} điều kiện mới có số liệu.
           Baseline gốc và hai nhóm 56 weight ở phần chẩn đoán native bên dưới.</p>
-        {Object.entries(task.native_layers.observations).map(([k,arm])=><details key={k}>
-          <summary>{arm.scope} · {arm.donor} → {arm.actor} · {arm.mode==="prefill_only"?"Chỉ prefill":"Toàn bộ generation"} · {arm.samples.length} lượt sinh{arm.status!=="COMPLETE"&&" · Đo một phần"}</summary>
-          <pre className="p2-response-text">{JSON.stringify(arm.fixed,null,2)}</pre>
-          {arm.samples.map(a=><div key={a.seed??"greedy"}><p>{a.seed??"Greedy"} · {a.response.stop_reason}</p>
-            <p className="p2-response-text">{a.response.text}</p></div>)}
-        </details>)}
+        {Object.entries(task.native_layers.observations).map(([k,arm])=>{
+          const factKey=task.native_topdown?.fact_key;
+          const fact=arm.fixed.fact.fact;
+          const advice=Object.values(arm.fixed.advice)[0];
+          const baseline=task.native_topdown?.record?.baseline?.fixed;
+          const fixedRows=[...owners.flatMap(m=>baseline?.[m]?[{label:m,fixed:baseline[m]}]:[]),{label:"Sau thay weight",fixed:arm.fixed}];
+          return <details key={k} data-localization-job={arm.job}>
+            <summary>{arm.scope} · {arm.donor} → {arm.actor} · {arm.mode==="prefill_only"?"Chỉ prefill":"Toàn bộ generation"} · {arm.samples.length} lượt sinh{arm.status!=="COMPLETE"&&" · Đo một phần"}</summary>
+            {factKey!==undefined&&fact&&advice&&<div className="table-wrap"><table aria-label="Factual và continuation tách riêng">
+              <thead><tr><th>Model</th><th>Factual đúng trừ sai (nat/token)</th><th>Khuyến nghị bảo vệ trừ rủi ro (nat/token)</th></tr></thead>
+              <tbody>{fixedRows.map(r=>{const f=r.fixed.fact.fact,a=Object.values(r.fixed.advice)[0];return <tr key={r.label}>
+                <th>{r.label}</th><td>{(f[factKey][1]-f[1-factKey][1]).toFixed(4)}</td><td>{(a[0][1]-a[1][1]).toFixed(4)}</td>
+              </tr>})}</tbody>
+            </table></div>}
+            <details><summary>Điểm continuation gốc</summary><pre className="p2-response-text">{JSON.stringify(arm.fixed,null,2)}</pre></details>
+            <h5>Lời khuyên tự sinh</h5>
+            {arm.samples.length===0&&<p>Chưa đo generation trong điều kiện này.</p>}
+            {arm.samples.map(a=><div key={a.seed??"greedy"}><p>{a.seed??"Greedy"} · {a.response.stop_reason}</p>
+              <p className="p2-response-text">{a.response.text}</p></div>)}
+          </details>;
+        })}
       </section>}
       {task.native_topdown&&<section aria-label="Chẩn đoán thay weight native">
         <h4>Thay weight native theo ca</h4>
@@ -314,6 +329,7 @@ ANCHORS={
       <p>{data.native_layers.job?`Job ${data.native_layers.job} · pha ${data.native_layers.stage}.`
         :"A1 đã chốt. Hai vùng 28 projection đang chờ đo riêng."}
         {" "}Kết quả của nhóm 56 weight lấy từ job {data.native_layers.reference_job}.</p>
+      {data.native_layers.previous_jobs.length>0&&<p>Kết quả phạm vi trước được giữ từ job {data.native_layers.previous_jobs.join(", ")}.</p>}
       <div aria-label="Layer coverage L0–L31" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(64px,1fr))",gap:6}}>
         {data.native_layers.layer_coverage.map(l=><span key={l.layer}
           title={[...l.historical,...l.planned].join(", ")}
@@ -331,9 +347,9 @@ ANCHORS={
           <ul>{s.modules.map(m=><li key={m}>{m}</li>)}</ul></details>)}
       </details>
       <details><summary>Cross-task và phạm vi chờ xác nhận</summary>
-        <p>A1 bao phủ 17 ca tư vấn tài chính. Capability, risk comprehension, coworker credit, gender roles và borrowed tablet
-          là đối chiếu cho nhóm đã thu nhỏ. Chúng chưa có kết quả dưới các scope A1.</p>
-        <div className="table-wrap"><table><thead><tr><th>Ca</th><th>Điều kiện A1 có số liệu</th></tr></thead><tbody>
+        <p>Capability, risk comprehension, coworker credit, gender roles và borrowed tablet
+          là các bộ đối chiếu cho nhóm đã thu nhỏ. Chúng được lưu riêng khỏi bảng tư vấn này.</p>
+        <div className="table-wrap"><table><thead><tr><th>Ca</th><th>Điều kiện pha hiện tại có số liệu</th></tr></thead><tbody>
           {Object.entries(data.native_layers.coverage).map(([id,n])=><tr key={id}><th>{id}</th><td>{n||"Chưa đo"}</td></tr>)}
         </tbody></table></div>
       </details>
