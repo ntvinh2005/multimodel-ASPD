@@ -18,7 +18,7 @@ from experiments.toy_mechanism_v1.operand_mediation import measure as operand_me
 from experiments.toy_mechanism_v1.run import convert, exclude_past, ranks
 from experiments.toy_mechanism_v1.stats import draws
 
-from .cases import MOTIFS, add_generation_controls, multi_cases
+from .cases import MOTIFS, add_generation_controls, joined_cubes, multi_cases
 from .global_probe import build_arm, test_motif
 from .local import confirm, selects_group
 
@@ -36,11 +36,15 @@ def history():
     return seen, records
 
 
-def local_cases(data, size, split, seen):
+def local_cases(data, size, split, seen, joined=False):
     rows = {}
     for digit in DIGITS:
         seed = (7319840 if split == "discovery" else 8309410) + digit
-        example = cubes(data, size, digit, split, seed, seen, shams=True)
+        example = (
+            joined_cubes(data, size, digit, seed, seen)
+            if joined
+            else cubes(data, size, digit, split, seed, seen, shams=True)
+        )
         add_generation_controls(data, example, split, seen, seed + 71)
         seen.update(i for r in example["input_ids"] for i in r)
         rows[digit] = example
@@ -101,6 +105,7 @@ def main():
     p.add_argument("--local", type=Path)
     p.add_argument("--global", action="store_true", dest="multi")
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--joined-sampler", action="store_true")
     a = p.parse_args()
     torch.set_num_threads(2)
     world, enc, state, comps, _, associations, _, receipt = load_setup(a)
@@ -129,6 +134,9 @@ def main():
         )
     a.out.mkdir(parents=True, exist_ok=False)
     output, inputs = [], []
+    if a.joined_sampler:
+        assert a.discovery and not a.multi
+        receipt["sampler_recovery_sha256"] = sha256(STUDY / "SAMPLER_RECOVERY.md")
     if a.multi:
         assert plan and a.local
         previously = load_json(a.local / "result.json")
@@ -154,7 +162,7 @@ def main():
         split = "confirmation" if plan else "discovery"
         n = 8 if a.smoke else (64 if plan else 32)
         proposals = {}
-        cases = local_cases(data, n, split, seen)
+        cases = local_cases(data, n, split, seen, a.joined_sampler)
         for digit, case in cases.items():
             inputs.append(case)
             cube = make_cube(MODEL, world, comps, encoded(data, world, enc, state, case))

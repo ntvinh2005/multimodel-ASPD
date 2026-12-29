@@ -28,3 +28,22 @@ def test_joint_carry_follows_most_significant_nonnine(motif):
         d, e = case["cells"][mode]
         assert ((d != r_d) | (e != r_e)).sum(1).eq(1).all()
         assert (d[:, position - 1] + e[:, position - 1]).eq(total).all()
+
+
+def test_joined_cubes_keep_exact_sums_and_split():
+    from experiments.toy_mechanism_v1.cases import CELLS, SHAMS
+    from experiments.toy_split_carry_v1.cases import joined_cubes
+
+    legacy_modules(Path(__file__).resolve().parents[1] / "evaluations/minhdatle/toy_models/code")
+    import data
+
+    torch.set_num_threads(2)
+    rows = joined_cubes(data, 8, 4, 81931, set())
+    assert rows["source_changed_d"].bincount().tolist() == [4, 4]
+    ids = [v for row in rows["input_ids"] for v in row]
+    assert len(ids) == len(set(ids)) == 96
+    for name in (*CELLS, *SHAMS):
+        assert data.in_split(*rows["cells"][name], "confirmation").all()
+    for i, name in enumerate(CELLS):
+        d, e = rows["cells"][name]
+        assert (d[:, 3] + e[:, 3]).eq((8, 9, 10)[i % 3]).all()
