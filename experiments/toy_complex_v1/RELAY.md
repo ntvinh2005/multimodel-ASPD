@@ -28,3 +28,17 @@ replay exceeding a norm-matched random control. Require the extended
 path to meet the original full carry criterion, including both off
 conditions, direction and blocker-position tests. Preserve the initial
 conditional pathway verdict independently of this relay verdict.
+
+## Two focused coverage follow-ups
+
+M5 and M6 have native four-hop effects but miss different parts of the
+initial path criterion. For M5, keep the frozen sender and the attention
+receiver. Add six later MLP coefficients ranked by their response to the
+sender edit during discovery. This tests an omitted receiver dependency
+after the initial clamp intercepted too little. For M6, retain the
+receiver and use the highest-ranked distinct sender proposal for that
+receiver in the frozen long-chain discovery receipt. This tests whether
+a different source coalition reduces the observed generate-state leakage.
+These two paths use the same 96 fresh tuples per off condition and all
+original thresholds including the blocker-position requirement. Keep
+each first result and label any added coverage as separately confirmed.

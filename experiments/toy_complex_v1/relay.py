@@ -14,7 +14,14 @@ from experiments.toy_distributed_v1.intervene import Arm
 from experiments.toy_distributed_v1.run import load_json
 from experiments.toy_shared_v1.edits import clean_coeff, donor_delta, run_edit, slots, unit_random
 from experiments.toy_shared_v1.followup import measure_relay_edges, select_relay_edges
-from experiments.toy_shared_v1.run import bank, statistics, supplies, twins
+from experiments.toy_shared_v1.run import (
+    bank,
+    eq27_candidates,
+    finite_edges,
+    statistics,
+    supplies,
+    twins,
+)
 
 from .cases import make_case
 from .run import STUDY_PATH, blocker_effects, exclusions, load_setup, make_arms, plan_key, serial
@@ -32,7 +39,7 @@ def receiver_replay(pair, plan, source):
                for donor in ("EC", "ES")]
 
 
-def downstream_group(pair, plan, source):
+def downstream_group(pair, plan, source, *, direct=False):
     arm = pair[0]
     receiver = nodes(plan, "sink")
     layer = max(n[0] for n in receiver)
@@ -45,7 +52,12 @@ def downstream_group(pair, plan, source):
     candidates = [(*j, i) for j in matrices if matrix_stage(j) == stage for i in range(len(arm.factors[j][0]))]
     downstream = slots(arm, candidates, arm.q, arm)
     receiver_slots, payloads = receiver_replay(pair, plan, source)
-    reads = [run_edit(arm, clamp=(bank(receiver_slots, payload),), capture=downstream)[1] for payload in payloads]
+    if direct:
+        sender = slots(arm, nodes(plan, "source"), source, pair[1])
+        payloads = [donor_delta(arm, sender, kind) for kind in ("EC", "ES")]
+        reads = [run_edit(arm, inject=(bank(sender, payload),), capture=downstream)[1] for payload in payloads]
+    else:
+        reads = [run_edit(arm, clamp=(bank(receiver_slots, payload),), capture=downstream)[1] for payload in payloads]
     ranked = [(float(score), (*j, k)) for j in downstream
               for k, score in enumerate((reads[0][j] - reads[1][j]).abs().mean(dim=0))
               if score > 1e-7]
@@ -89,6 +101,8 @@ def main():
     models = [m for m in range(1, 11) if m != 9
               and sum(r["model"] == m and r["context"] == "four" and r.get("passes", False)
                       for r in ladder["rows"]) == 2]
+    additional = [m for m in (5, 6) if not args.smoke and m not in models]
+    models.extend(additional)
     assert models
     world, enc, state, comps, _, association, _, manifest = load_setup(args)
     import data
@@ -110,9 +124,21 @@ def main():
     for model in models:
         pair = [Arm(world.taps[model], comps, *item) for item in arms]
         original = ladder["plans"][plan_key(model, "chain")]
-        mid = downstream_group(pair, original, source)
+        alternative = None
         prior_receiver = nodes(original, "sink")
-        plan[str(model)] = dict(original=original, mid=mid,
+        if model == 6 and model in additional:
+            alternatives = [p for p in original["proposals"] if p["sink"] == original["sink"]
+                            and p["source"] != original["source"]]
+            if alternatives:
+                alternative = max(alternatives, key=lambda p: p["score"])
+                _, ref = eq27_candidates(*pair, prior_receiver, source, 24)
+                edges = [e for e in ref if list(e["source"]) in alternative["source"]]
+                original = {**original, **alternative, "edges": edges}
+            mid = []
+        else:
+            mid = downstream_group(pair, original, source, direct=model == 5 and model in additional)
+        plan[str(model)] = dict(original=original, mid=mid, coverage_followup=model in additional,
+                                alternative_sender=alternative is not None,
                                 edges=select_relay_edges(pair[0], prior_receiver, mid) if mid else [])
         print("relay discovery", model, mid, flush=True)
     args.out.mkdir(parents=True, exist_ok=False)
@@ -129,8 +155,8 @@ def main():
         arms = make_arms(world, enc, state, data, case)
         for model in models:
             hypothesis = plan[str(model)]
-            row = dict(model=model, off_sum=off)
-            if not hypothesis["mid"]:
+            row = dict(model=model, off_sum=off, coverage_followup=hypothesis["coverage_followup"])
+            if not hypothesis["mid"] and not hypothesis["alternative_sender"]:
                 rows.append({**row, "status": "NO_LATER_MLP_GROUP"})
                 print("relay confirmation", model, off, "no eligible later group", flush=True)
                 continue
@@ -139,7 +165,11 @@ def main():
             extended = {**original, "sink": nodes(original, "sink") + mid}
             raw, controls = twins(*pair, extended, source, association["carry_propagation"],
                                   case["recipient_bit"].numpy(), off)
-            staged = relay_arms(pair, source, original, mid)
+            staged = relay_arms(pair, source, original, mid) if mid else {
+                label: {measure: np.zeros_like(values["swap"]) for measure in
+                        ("receiver_replay", "relay_block", "relay_replay", "relay_random")}
+                for label, values in raw.items()
+            }
             on, blocked = staged["pass"], staged["off"]
             for label, values in staged.items():
                 raw[label].update(values)
@@ -157,7 +187,8 @@ def main():
                                         ("relay_block_scale", "relay_block_specificity",
                                          "relay_replay_specificity", "relay_replay_control"))
             row.update(evidence=evidence, controls=controls, blocker_positions=positions, extended_pass=passed,
-                       relay_pass=relay_pass, edges=measure_relay_edges(pair, hypothesis["edges"]))
+                       relay_pass=relay_pass, edges=measure_relay_edges(pair, hypothesis["edges"]),
+                       finite_edges=finite_edges(pair, original, source) if hypothesis["coverage_followup"] else [])
             pfile = args.out / f"M{model}_off{off}.json"
             write_json(pfile, {**row, "raw": {k:{n: v.tolist() for n, v in a.items()} for k, a in raw.items()}})
             rows.append({**row, "raw_file": pfile.name, "raw_sha256": sha256(pfile)})
