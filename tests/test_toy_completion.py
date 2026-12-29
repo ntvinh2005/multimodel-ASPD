@@ -35,6 +35,7 @@ from experiments.toy_completion_v1.q1 import (
 from experiments.toy_completion_v1.refit import optimize
 from experiments.toy_completion_v1.screen import functional_roots
 from experiments.toy_complex_v1.cases import make_case
+from experiments.toy_complex_v1.integrated import factorial_cases
 from experiments.toy_distributed_v1.intervene import Arm, contexts
 from experiments.toy_distributed_v1.run import interaction
 from experiments.toy_shared_v1.cases import make_pairs
@@ -492,3 +493,21 @@ def test_complex_carry_cases_preserve_matching_and_holdout(archive, digit, chain
             assert (sums[row, position] == 9).all()
             assert (blocked[row, position] == off).all()
             assert ((sums - blocked).abs().sum(1) == 1).all()
+
+
+def test_factorial_addition_keeps_wrap_and_same_sum_controls_in_split(archive):
+    import data
+
+    used = set()
+    for wrap in (False, True):
+        case = factorial_cases(data, wrap, "confirmation", 8, 18814 + wrap, used)
+        ids = [item for row in case["input_ids"] for item in row]
+        assert len(set(ids)) == 48 and not set(ids).intersection(used)
+        used.update(ids)
+        base = (case["D"][:, 4] + case["ER"][:, 4]) % 10
+        adjusted = base + case["local_step"]
+        assert (((base == 9) | (adjusted >= 9) | (adjusted < 0)) == wrap).all()
+        for key in ("ER", "EC", "EL", "EJ", "ES", "EX"):
+            operand = "DS" if key == "EX" else "D"
+            assert data.in_split(case[operand], case[key], "confirmation").all()
+        assert (case["DS"][:, 4] + case["EX"][:, 4] == case["D"][:, 4] + case["ER"][:, 4]).all()
