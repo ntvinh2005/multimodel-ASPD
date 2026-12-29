@@ -1,5 +1,7 @@
 # Existing arithmetic experiments: completion-stage findings
 
+[Final consolidated ten-model study](../toy_cross_model_v1/REPORT.md) · The seed-2 comparison connects the local conditional carry function in M4 and M10. This earlier checkpoint and its Q1 results retain their original scope.
+
 **The desired shared-mechanism claim is not established.** The seed-0 natural
 decomposition now passes the unchanged functional-retention criterion for every
 model. Model-specific native-read group effects are promising, including a

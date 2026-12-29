@@ -6,6 +6,7 @@ import CarryMechanisms from "./CarryMechanisms";
 import SplitCarry from "./SplitCarry";
 import M4Circuit from "./M4Circuit";
 import M4Decisive from "./M4Decisive";
+import FinalCrossModel from "./FinalCrossModel";
 import payload from "./data/toyCompletion.json";
 import "./toyCompletion.css";
 
@@ -47,7 +48,8 @@ export default function ToyCompletion() {
 
   return <main className="toy-page">
     <header className="toy-header"><div><span className="toy-eyebrow">MULTIMODEL ASPD / nat_v1</span><h1>Arithmetic experiment notebook</h1><p>Ten independently trained addition transformers. Preserved experiments, measured interventions and unresolved claims.</p></div><a href="?">Back to research workbench ↗</a></header>
-    <section className="toy-status"><span className="toy-badge">RESEARCH IN PROGRESS</span><h2>Faithfulness recovered. Model attribution remains unresolved.</h2><p>All ten decomposed models retain at least 95% of native accuracy. Original single-feature Q1 still fails. The pathway tests below report causal evidence by model, dictionary and carry context.</p></section>
+    <FinalCrossModel />
+    <section className="toy-status"><span className="toy-badge">ARCHIVED ATTRIBUTION AND FIDELITY</span><h2>Faithfulness recovered. Model attribution remains unresolved.</h2><p>All ten decomposed models in the historical refit checkpoint retain at least 95% of native accuracy. Original single-feature Q1 still fails. The pathway tests below report causal evidence by model, dictionary and carry context.</p></section>
     <section className="toy-metrics" aria-label="Current evaluation results">
       <article><span>Worst accuracy retention</span><strong>{pct(Math.min(...data.functional_faithfulness.map(row => row.retention)))}</strong><small>Acceptance ≥95% in every model</small></article>
       <article><span>Q1a · positive controls</span><strong>{q1 ? pct(q1.Q1a.positive_control_share) : "Pending"}</strong><small>Required ≥95% · failed</small></article>
