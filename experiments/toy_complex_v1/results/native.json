@@ -1,0 +1,3336 @@
+{
+  "manifest": {
+    "commit": "44f0157194e9340704ba605d3d3613d3da44c5c0",
+    "checkpoint": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-artifacts/official-seed2/training/state.pt",
+    "checkpoint_sha256": "44adc9830ea03cef1271f8af8929b08c9abeca213263769993b607a984ae9e73",
+    "seed": 2,
+    "protocol_sha256": "1a28349a2a6bcffc001220e342e7608d4e6f6cf91b5241503e0df9c5cf32b327",
+    "device": "cpu",
+    "torch": "2.8.0+cu128",
+    "all_source_models": [
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_01.pt",
+        "sha256": "2ce0ca9e13caa0c91456fe0d4abae9f7d590a6b679487c5751c3f2b05ff6f0ee",
+        "bytes": 2121919,
+        "tensors": 21,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_02.pt",
+        "sha256": "8f663e265c8ace598a0d4bc8d4b39839e2fb4642b1917d313fe3792cb7432e03",
+        "bytes": 2121919,
+        "tensors": 21,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_03.pt",
+        "sha256": "7bc8f0e5308b5d8aa3feef95116cee9a3f785c49afa3f6c3a027af99629f8aff",
+        "bytes": 2121919,
+        "tensors": 21,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_04.pt",
+        "sha256": "72635a02847b532bfbb51aa85fe3d1fbead24e42ee5f9d9355b2653e33e6c36e",
+        "bytes": 2121919,
+        "tensors": 21,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_05.pt",
+        "sha256": "8f49fba2f0072626b3ae7e3612607cce3be548abe42f735509334ac0c61952dd",
+        "bytes": 1069073,
+        "tensors": 12,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_06.pt",
+        "sha256": "c6e8b7cc2cede2c2069a5214646ad03dc6a10f04e22a1a519902900a24524947",
+        "bytes": 1069073,
+        "tensors": 12,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_07.pt",
+        "sha256": "e7db88269e67a7bf4b41d18a5e797224c980a3187a29b87ddc9809f7d19e7374",
+        "bytes": 1069073,
+        "tensors": 12,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_08.pt",
+        "sha256": "242e1f44f334a2b3d6c3ea2cbb4eb4cdd07301795f285a23f96693a7cf741785",
+        "bytes": 479249,
+        "tensors": 12,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_09.pt",
+        "sha256": "7026e2eba6d14faf080642ee20e2dc66e64d348e62943fd6f1d599c6bd33efc6",
+        "bytes": 5283583,
+        "tensors": 21,
+        "finite": true
+      },
+      {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_10.pt",
+        "sha256": "2098fbc98dd6265865c8afc9272fd7dc8572eec2b52cd03cd8a2ce9f43402e9c",
+        "bytes": 3175277,
+        "tensors": 30,
+        "finite": true
+      }
+    ],
+    "archive_code": {
+      "runs/nat_v1/population.json": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/population.json",
+        "sha256": "a659fe2c5003cc7cbb6923091d3debc115c5ce00894f9f23f47157a600784b77"
+      },
+      "runs/nat_v1/stage0_report.json": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/stage0_report.json",
+        "sha256": "6cfcffaa4268a4575e8ef00712da9e29be29cfaa8533bf21129ac93d3a98a84c"
+      },
+      "runs/nat_v1/nat_joint_K32_s0/head_message.json": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/nat_joint_K32_s0/head_message.json",
+        "sha256": "928cd01b224043e64cc4f58217d1e8d0dcaddf010ac2efc44046cee5baaee9ff"
+      },
+      "runs/nat_v1/checks/compare_nat_h3_56394491.json": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/checks/compare_nat_h3_56394491.json",
+        "sha256": "6c42e76f7c4c44d7e21cbcc3f712937b71defb8ec043f8e6e1d2e182baad9a03"
+      },
+      "code/data.py": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/data.py",
+        "sha256": "62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e"
+      },
+      "code/model.py": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/model.py",
+        "sha256": "785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1"
+      },
+      "code/pipeline.py": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/pipeline.py",
+        "sha256": "c5db5e77d5a9c8dfa42bc0811cea6936e93a2c7cdbca1940624a6e504ac477de"
+      },
+      "code/evaluate.py": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/evaluate.py",
+        "sha256": "85bbe7ba01ed0e14d93d76e655054527b2608c788a61e32a7fe5411a9506e718"
+      },
+      "code/head_message.py": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/head_message.py",
+        "sha256": "1c03524eb947a40d2f47c4de55fcb59a36c63e667dabdd1ea92d3e4ccd912b57"
+      },
+      "code/taskdef.py": {
+        "path": "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/taskdef.py",
+        "sha256": "30d16a46ac133503ced3c2d3bd25a95993d5d2720f572f51abeaf15a6a7c5a4c"
+      }
+    },
+    "prior_sha256": {
+      "experiments/toy_distributed_v1/results/replication_complete/seed2/functional_replication/one_step_carry/plan.json.gz": "e04b437840ab5990d0af054e3a118bc6c97b243e8a9db04c01e9a20f730c4f25",
+      "experiments/toy_distributed_v1/results/replication_complete/seed2/functional_replication/one_step_carry/candidate_discovery.json.gz": "20a9bf178c9b992853dcf4d763fef698bd42b6a36fce9a1441e386a0c1b12b32",
+      "experiments/toy_distributed_v1/results/replication_complete/seed2/functional_replication/carry_propagation/plan.json.gz": "8d73123e82bd8932314344d7fc32f379256a69ecafc3e54e452deb3618d33578",
+      "experiments/toy_distributed_v1/results/replication_complete/seed2/functional_replication/carry_propagation/candidate_discovery.json.gz": "20a9bf178c9b992853dcf4d763fef698bd42b6a36fce9a1441e386a0c1b12b32",
+      "experiments/toy_shared_v1/results/confirmation/result.json.gz": "0cc6717bc4765d5150df7d0be5af384a9d1540015ad3f09e6ba8654ad5d0366c"
+    },
+    "ladder_inputs_sha256": "551bda95be71eba0bc532d37abc14b8043bc7ef98a6baf37a5affbce01f14791",
+    "implementation_sha256": "f3152a43184917427e746176caacace33886cced6c28b87bb8a283d62dc6cd58"
+  },
+  "rows": [
+    {
+      "model": 1,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.9930555820465088,
+        "onestep": 0.9930555820465088,
+        "nocarry": 0.4930555522441864
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.9895833134651184,
+        "onestep": 0.9895833134651184,
+        "nocarry": 0.9895833134651184
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.9965277910232544,
+        "onestep": 0.9965277910232544,
+        "nocarry": 0.9965277910232544
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "local",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "local",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9861111044883728,
+        "onestep": 0.5138888955116272,
+        "nocarry": 0.5138888955116272
+      },
+      "informative_accuracy": {
+        "sum": 0.9722222089767456,
+        "onestep": 0.02777777798473835,
+        "nocarry": 0.02777777798473835
+      }
+    },
+    {
+      "model": 7,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5763888955116272,
+        "onestep": 0.8611111044883728,
+        "nocarry": 0.8611111044883728
+      },
+      "informative_accuracy": {
+        "sum": 0.2152777761220932,
+        "onestep": 0.7847222089767456,
+        "nocarry": 0.7847222089767456
+      }
+    },
+    {
+      "model": 8,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5069444179534912,
+        "onestep": 0.9861111044883728,
+        "nocarry": 0.9861111044883728
+      },
+      "informative_accuracy": {
+        "sum": 0.02083333395421505,
+        "onestep": 0.9791666865348816,
+        "nocarry": 0.9791666865348816
+      }
+    },
+    {
+      "model": 9,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "conditional",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9965277910232544,
+        "onestep": 0.5034722089767456,
+        "nocarry": 0.5034722089767456
+      },
+      "informative_accuracy": {
+        "sum": 0.9930555820465088,
+        "onestep": 0.0069444444961845875,
+        "nocarry": 0.0069444444961845875
+      }
+    },
+    {
+      "model": 7,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5520833134651184,
+        "onestep": 0.9270833134651184,
+        "nocarry": 0.9270833134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.125,
+        "onestep": 0.875,
+        "nocarry": 0.875
+      }
+    },
+    {
+      "model": 8,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5104166865348816,
+        "onestep": 0.9895833134651184,
+        "nocarry": 0.9895833134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.02083333395421505,
+        "onestep": 0.9791666865348816,
+        "nocarry": 0.9791666865348816
+      }
+    },
+    {
+      "model": 9,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "conditional",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9930555820465088,
+        "onestep": 0.5069444179534912,
+        "nocarry": 0.5069444179534912
+      },
+      "informative_accuracy": {
+        "sum": 0.9861111044883728,
+        "onestep": 0.013888888992369175,
+        "nocarry": 0.013888888992369175
+      }
+    },
+    {
+      "model": 7,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.4895833432674408,
+        "onestep": 0.71875,
+        "nocarry": 0.71875
+      },
+      "informative_accuracy": {
+        "sum": 0.2708333432674408,
+        "onestep": 0.7291666865348816,
+        "nocarry": 0.7291666865348816
+      }
+    },
+    {
+      "model": 8,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.4895833432674408,
+        "onestep": 0.7395833134651184,
+        "nocarry": 0.7395833134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.25,
+        "onestep": 0.75,
+        "nocarry": 0.75
+      }
+    },
+    {
+      "model": 9,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "two",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9895833134651184,
+        "onestep": 0.5104166865348816,
+        "nocarry": 0.5104166865348816
+      },
+      "informative_accuracy": {
+        "sum": 0.9791666865348816,
+        "onestep": 0.02083333395421505,
+        "nocarry": 0.02083333395421505
+      }
+    },
+    {
+      "model": 7,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5347222089767456,
+        "onestep": 0.7083333134651184,
+        "nocarry": 0.7083333134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.3263888955116272,
+        "onestep": 0.6736111044883728,
+        "nocarry": 0.6736111044883728
+      }
+    },
+    {
+      "model": 8,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5347222089767456,
+        "onestep": 0.6875,
+        "nocarry": 0.6875
+      },
+      "informative_accuracy": {
+        "sum": 0.3472222089767456,
+        "onestep": 0.6527777910232544,
+        "nocarry": 0.6527777910232544
+      }
+    },
+    {
+      "model": 9,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "two",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9791666865348816,
+        "onestep": 0.5208333134651184,
+        "nocarry": 0.5208333134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.9583333134651184,
+        "onestep": 0.0416666679084301,
+        "nocarry": 0.0416666679084301
+      }
+    },
+    {
+      "model": 7,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5069444179534912,
+        "onestep": 0.9166666865348816,
+        "nocarry": 0.9166666865348816
+      },
+      "informative_accuracy": {
+        "sum": 0.0902777761220932,
+        "onestep": 0.9097222089767456,
+        "nocarry": 0.9097222089767456
+      }
+    },
+    {
+      "model": 8,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {
+        "sum": 0.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      }
+    },
+    {
+      "model": 9,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.9895833134651184,
+        "onestep": 0.9895833134651184,
+        "nocarry": 0.9895833134651184
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "three",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9861111044883728,
+        "onestep": 0.5138888955116272,
+        "nocarry": 0.5138888955116272
+      },
+      "informative_accuracy": {
+        "sum": 0.9722222089767456,
+        "onestep": 0.02777777798473835,
+        "nocarry": 0.02777777798473835
+      }
+    },
+    {
+      "model": 7,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.4930555522441864,
+        "onestep": 0.9375,
+        "nocarry": 0.9375
+      },
+      "informative_accuracy": {
+        "sum": 0.0555555559694767,
+        "onestep": 0.9444444179534912,
+        "nocarry": 0.9444444179534912
+      }
+    },
+    {
+      "model": 8,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5034722089767456,
+        "onestep": 0.9895833134651184,
+        "nocarry": 0.9895833134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.013888888992369175,
+        "onestep": 0.9861111044883728,
+        "nocarry": 0.9861111044883728
+      }
+    },
+    {
+      "model": 9,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 7,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 0.375,
+        "onestep": 0.8854166865348816,
+        "nocarry": 0.625
+      },
+      "informative_accuracy": {
+        "sum": 0.15492957830429077,
+        "onestep": 0.8450704216957092,
+        "nocarry": 0.8450704216957092
+      }
+    },
+    {
+      "model": 8,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 0.2708333432674408,
+        "onestep": 0.9895833134651184,
+        "nocarry": 0.7291666865348816
+      },
+      "informative_accuracy": {
+        "sum": 0.014084506779909134,
+        "onestep": 0.98591548204422,
+        "nocarry": 0.98591548204422
+      }
+    },
+    {
+      "model": 9,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "three",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 213,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.2604166567325592,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9861111044883728,
+        "onestep": 0.5138888955116272,
+        "nocarry": 0.5138888955116272
+      },
+      "informative_accuracy": {
+        "sum": 0.9722222089767456,
+        "onestep": 0.02777777798473835,
+        "nocarry": 0.02777777798473835
+      }
+    },
+    {
+      "model": 7,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5763888955116272,
+        "onestep": 0.7083333134651184,
+        "nocarry": 0.7083333134651184
+      },
+      "informative_accuracy": {
+        "sum": 0.3680555522441864,
+        "onestep": 0.6319444179534912,
+        "nocarry": 0.6319444179534912
+      }
+    },
+    {
+      "model": 8,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5486111044883728,
+        "onestep": 0.7222222089767456,
+        "nocarry": 0.7222222089767456
+      },
+      "informative_accuracy": {
+        "sum": 0.3263888955116272,
+        "onestep": 0.6736111044883728,
+        "nocarry": 0.6736111044883728
+      }
+    },
+    {
+      "model": 9,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 2,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 3,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 4,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 5,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 6,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.9756944179534912,
+        "onestep": 0.9756944179534912,
+        "nocarry": 0.9756944179534912
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 7,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.7986111044883728,
+        "onestep": 0.7986111044883728,
+        "nocarry": 0.7986111044883728
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 8,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 0.8090277910232544,
+        "onestep": 0.8090277910232544,
+        "nocarry": 0.8090277910232544
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 9,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 10,
+      "context": "four",
+      "off_sum": 8,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 0,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 1.0,
+        "nocarry": 1.0
+      },
+      "informative_accuracy": {}
+    },
+    {
+      "model": 1,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.9861111044883728,
+        "onestep": 0.5138888955116272,
+        "nocarry": 0.5138888955116272
+      },
+      "informative_accuracy": {
+        "sum": 0.9722222089767456,
+        "onestep": 0.02777777798473835,
+        "nocarry": 0.02777777798473835
+      }
+    },
+    {
+      "model": 7,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5590277910232544,
+        "onestep": 0.7326388955116272,
+        "nocarry": 0.7326388955116272
+      },
+      "informative_accuracy": {
+        "sum": 0.3263888955116272,
+        "onestep": 0.6736111044883728,
+        "nocarry": 0.6736111044883728
+      }
+    },
+    {
+      "model": 8,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 0.5555555820465088,
+        "onestep": 0.75,
+        "nocarry": 0.75
+      },
+      "informative_accuracy": {
+        "sum": 0.3055555522441864,
+        "onestep": 0.6944444179534912,
+        "nocarry": 0.6944444179534912
+      }
+    },
+    {
+      "model": 9,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "pass",
+      "n": 288,
+      "informative_n": 144,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.5,
+        "nocarry": 0.5
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 1,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 2,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 3,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 4,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 5,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 6,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 0.9930555820465088,
+        "onestep": 0.2048611044883728,
+        "nocarry": 0.0069444444961845875
+      },
+      "informative_accuracy": {
+        "sum": 0.9913420081138611,
+        "onestep": 0.008658008649945259,
+        "nocarry": 0.008658008649945259
+      }
+    },
+    {
+      "model": 7,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 0.4305555522441864,
+        "onestep": 0.7673611044883728,
+        "nocarry": 0.5694444179534912
+      },
+      "informative_accuracy": {
+        "sum": 0.29004329442977905,
+        "onestep": 0.709956705570221,
+        "nocarry": 0.709956705570221
+      }
+    },
+    {
+      "model": 8,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 0.4201388955116272,
+        "onestep": 0.7777777910232544,
+        "nocarry": 0.5798611044883728
+      },
+      "informative_accuracy": {
+        "sum": 0.2770562767982483,
+        "onestep": 0.7229437232017517,
+        "nocarry": 0.7229437232017517
+      }
+    },
+    {
+      "model": 9,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    },
+    {
+      "model": 10,
+      "context": "four",
+      "off_sum": 10,
+      "arm": "off",
+      "n": 288,
+      "informative_n": 231,
+      "accuracy": {
+        "sum": 1.0,
+        "onestep": 0.1979166716337204,
+        "nocarry": 0.0
+      },
+      "informative_accuracy": {
+        "sum": 1.0,
+        "onestep": 0.0,
+        "nocarry": 0.0
+      }
+    }
+  ]
+}

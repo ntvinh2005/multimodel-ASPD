@@ -1,0 +1,44 @@
+{
+  "device": "cpu",
+  "gpu_allocations": 0,
+  "python": {
+    "command": "python -m pytest -q tests/test_toy_completion.py",
+    "tests_passed": 32
+  },
+  "lint": {
+    "command": "ruff check experiments/toy_complex_v1 tests/test_toy_completion.py",
+    "passed": true
+  },
+  "frontend": {
+    "typecheck": "node node_modules/typescript/bin/tsc -b --pretty false",
+    "tests": "node node_modules/vitest/vitest.mjs run",
+    "tests_passed": 79,
+    "test_files_passed": 17,
+    "build": "node node_modules/vite/bin/vite.js build",
+    "build_passed": true,
+    "loopback_http": {
+      "status": "PASS",
+      "scope": "local HTTP index/query and compiled asset integrity; no manual browser review",
+      "query_route": "?toy-completion",
+      "assets": [
+        "/assets/index-DWTipJQK.js",
+        "/assets/index-Co_8sMl1.css"
+      ]
+    }
+  },
+  "measurements": {
+    "ladder_model_contexts": 100,
+    "relay_model_contexts": 14,
+    "integrated_model_contexts": 14
+  },
+  "case_audit": {
+    "ladder_discovery": 288,
+    "ladder_confirmation": 960,
+    "relay_confirmation": 192,
+    "integrated_discovery": 48,
+    "integrated_confirmation": 192,
+    "canonical_inputs_total": 10080,
+    "pairwise_disjoint": true,
+    "per_row_raw_hash_verified": true
+  }
+}

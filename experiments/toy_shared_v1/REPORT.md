@@ -1,5 +1,7 @@
 # Shared conditional carry transmission in nat_v1
 
+The [seed-2 complexity and coverage follow-up](../toy_complex_v1/REPORT.md) extends these pathways across more models and all four transit positions.
+
 On the repaired dictionary, **M6 and M10 passed all four tests on a
 fresh holdout**. The recovered parameter pathways transmit an incoming carry
 to the answer when the intervening digit sums are nine and suppress its
