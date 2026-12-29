@@ -62,13 +62,17 @@ locations. The arithmetic equivalence comes from the matched causal
 transfer, blocking and replay.
 
 Equation 27 ranks directed links by the contextual derivative times the
-actual component coefficient. The readout analysis compares this first-order
-quantity with exact finite source-token ablation for leading links. For
-example, the M1 group includes a layer-2 value to attention-output
-dependency and the M3 group includes a layer-1 MLP-write to layer-2
-attention-output dependency. The source and destination tokens are
-specified in the machine-readable graph. Finite coefficient dependencies
-and answer-logit mediation are measured separately.
+actual component coefficient. Under the shared-support finite probe,
+M1's leading layer-2 value to attention-output link changes the downstream
+coefficient by 0.29 on average in the propagating arm paired with off sum
+ten. M3's leading first-layer MLP-write to second-layer attention-output
+link changes it by −0.07 in the propagating arm paired with off sum eight.
+Some individual effects vanish when the gate intersection removes support.
+In the off-sum-eight comparison the two leading finite probes are zero in
+M1, M2 and M4. The coalition interventions establish causal transfer in
+both control comparisons independently of those singleton effects. The
+component receipts specify source and destination tokens and separate
+finite read coefficients from answer-logit mediation.
 
 The units operand is later in the causal input sequence than more
 significant operand tokens. Its edit cannot travel backwards through
@@ -103,6 +107,14 @@ MLP-only replay beats the matched control under both off-state comparisons.
 | M4 | 2 | 19.51 [19.18, 19.82] | 15.75 [14.96, 16.56] |
 | M5 | 1 | 0.22 [0.16, 0.28] | 0.17 [0.11, 0.23] |
 | M10 | 3 | 12.44 [11.61, 13.26] | 6.21 [5.63, 6.79] |
+
+All 20 leading relay probes across the five validated models and two
+control comparisons agree in sign between the mean contextual Equation 27
+estimate and mean finite ablation in the matched propagating arms. For
+example, M3's leading relay probe changes a downstream read by 4.56
+coefficient units versus a first-order estimate of 3.79. The finite
+coefficients verify directed operator dependencies. The paired relay
+experiments establish their tested group-level arithmetic role.
 
 The extended M1 pathway still passes the four-hop tests. Its proposed
 MLP relay produces a carry-specific replay, but the norm-matched replay
