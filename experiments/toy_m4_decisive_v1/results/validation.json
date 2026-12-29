@@ -1,0 +1,15 @@
+{
+  "discovery": {
+    "tuples": 256,
+    "unique_sequences": 1792
+  },
+  "confirmation": {
+    "tuples": 256,
+    "unique_sequences": 1792
+  },
+  "raw_json_round_trip_count": 12,
+  "figures": 2,
+  "full_grid": "qualification failed",
+  "dashboard_data": "exact summary match",
+  "replay_and_disaggregation": "verified"
+}

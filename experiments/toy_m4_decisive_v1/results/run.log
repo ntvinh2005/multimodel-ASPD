@@ -1,0 +1,10 @@
+sealed [[1, 'k_proj', 297, 6], [1, 'k_proj', 1021, 6], [1, 'k_proj', 58, 6], [1, 'k_proj', 844, 6], [1, 'k_proj', 555, 6], [1, 'k_proj', 350, 6], [1, 'v_proj', 844, 6], [1, 'v_proj', 731, 6], [1, 'v_proj', 141, 6], [1, 'v_proj', 555, 6], [1, 'v_proj', 663, 6], [1, 'v_proj', 680, 6]] discovery targets 8
+confirm 0 [8, 8, 9, 10] 6 1 21
+confirm 0 [8, 8, 10, 10] 6 0 13
+confirm 0 [9, 8, 9, 10] 4 1 18
+confirm 0 [9, 8, 10, 10] 5 0 17
+confirm 1 [8, 8, 9, 10] 11 1 21
+confirm 1 [8, 8, 10, 10] 8 0 16
+confirm 1 [9, 8, 10, 10] 10 1 18
+confirm 1 [9, 10, 9, 8] 7 32 32
+qualification False

@@ -27,6 +27,9 @@ it("opens the self-contained arithmetic view from its query route", () => {
   expect(html).toContain("Conditional carry transmission");
   expect(html).toContain("Arithmetic complexity and model coverage");
   expect(html).toContain("Conditional carry component localization");
+  expect(html).toContain("M4 decisive E5 K/V experiment");
+  expect(html).toContain("The E5 extension failed confirmation");
+  expect(html).toContain("Native joint E5 K/V · clean recipient");
   expect(html).toContain("M4 four-transit circuit");
   expect(html).toContain("Incoming carry zero");
   expect(html).toContain("Ablate decisive branch");
