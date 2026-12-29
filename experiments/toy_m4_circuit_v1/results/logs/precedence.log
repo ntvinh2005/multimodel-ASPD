@@ -1,0 +1,9 @@
+precedence discovery {'original': (3, 42), 'local_KV': (0, 44), 'peers': (0, 18)} original
+precedence heldout 0 (8, 8, 9, 10) {'original': 9, 'component_joint': 9, 'joint_native_coefficients': 11, 'native_KV_at_E': 32}
+precedence heldout 0 (8, 8, 10, 10) {'original': 9, 'component_joint': 9, 'joint_native_coefficients': 11, 'native_KV_at_E': 32}
+precedence heldout 0 (9, 8, 9, 10) {'original': 6, 'component_joint': 6, 'joint_native_coefficients': 6, 'native_KV_at_E': 32}
+precedence heldout 0 (9, 8, 10, 10) {'original': 13, 'component_joint': 13, 'joint_native_coefficients': 12, 'native_KV_at_E': 32}
+precedence heldout 1 (8, 8, 9, 10) {'original': 9, 'component_joint': 9, 'joint_native_coefficients': 8, 'native_KV_at_E': 32}
+precedence heldout 1 (8, 8, 10, 10) {'original': 7, 'component_joint': 7, 'joint_native_coefficients': 6, 'native_KV_at_E': 32}
+precedence heldout 1 (9, 8, 10, 10) {'original': 7, 'component_joint': 7, 'joint_native_coefficients': 7, 'native_KV_at_E': 32}
+precedence heldout 1 (9, 10, 9, 8) {'original': 16, 'component_joint': 16, 'joint_native_coefficients': 16, 'native_KV_at_E': 32}

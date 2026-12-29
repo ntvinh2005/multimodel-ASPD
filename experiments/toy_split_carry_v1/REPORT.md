@@ -1,5 +1,7 @@
 # Separate carry routing and generation in M4
 
+[The four-transit follow-up confirms E3 generation and tests global aggregation across the full logical state space.](../toy_m4_circuit_v1/REPORT.md)
+
 M4's layer-2 transit keys causally control the effect of incoming carry
 at all four transit positions. Separate non-key groups generate the
 overflow from zero incoming carry at digits 2, 4 and 5. The corresponding

@@ -1,0 +1,53 @@
+{
+  "distinct_input_ledger": {
+    "digit3/inputs.json": {
+      "tuples": 128,
+      "distinct_inputs": 1750,
+      "split_counts": {
+        "discovery": 1,
+        "confirmation": 1
+      }
+    },
+    "local/inputs.json": {
+      "tuples": 176,
+      "distinct_inputs": 2387,
+      "split_counts": {
+        "discovery": 2,
+        "confirmation": 2
+      }
+    },
+    "global/discovery_inputs.json": {
+      "tuples": 96,
+      "distinct_inputs": 1340,
+      "split_counts": {
+        "discovery": 4
+      }
+    },
+    "global/inputs.json": {
+      "tuples": 2592,
+      "distinct_inputs": 16960,
+      "split_counts": {
+        "confirmation": 162
+      }
+    },
+    "residual/inputs.json": {
+      "tuples": 128,
+      "distinct_inputs": 1740,
+      "split_counts": {
+        "discovery": 2,
+        "confirmation": 1
+      }
+    },
+    "precedence/inputs.json": {
+      "tuples": 448,
+      "distinct_inputs": 3136,
+      "split_counts": {
+        "discovery": 8,
+        "confirmation": 8
+      }
+    }
+  },
+  "archive_roundtrip": "byte exact",
+  "physical_replays": "elementwise equal",
+  "dashboard_payload": "equal to summary"
+}

@@ -1,0 +1,2 @@
+D3 discovery [61, 64] {'quantiles': [3.73193359375, 17.064746856689453], 'lower95': 7.831835746765137, 'selected': True}
+D3 confirmation True {'edited': {'exact': 64, 'repaired': 0, 'harmed': 0}, 'L2 E3 key': {'exact': 64, 'repaired': 0, 'harmed': 0}, 'native': {'exact': 64, 'repaired': 0, 'harmed': 0}, 'L2 E3 value': {'exact': 64, 'repaired': 0, 'harmed': 0}, 'L2 E3 key and value': {'exact': 64, 'repaired': 0, 'harmed': 0}, 'L2 query O': {'exact': 64, 'repaired': 0, 'harmed': 0}, 'L2 query MLP down': {'exact': 64, 'repaired': 0, 'harmed': 0}}
