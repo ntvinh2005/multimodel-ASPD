@@ -53,6 +53,10 @@ ANCHORS={
     scopes:{id:string;kind:string;modules:string[];modes:string[];priority_generation_only:boolean}[];
     cases:Record<string,{family:string;split:string;priority:boolean;baseline_pairs:number;prior_graphs:number;prior_repair:boolean}>;
     coverage:Record<string,{baseline:boolean;conditions:Record<string,string>}>|null};
+  native_confirmation?:{job:string;scope:string;covered_cases:number;added_generation_arms:number;
+    cases:{id:string;variant:string;prompt:string;fact_prompt:string;
+    fact_key:number;fact_answers:string[];arms:Record<string,{fixed:{advice:Record<string,number[][]>;fact:Record<string,number[][]>};
+      samples:{seed:number|null;advice:{text:string;stop_reason:string};fact:{text:string;stop_reason:string}}[]}>}[]};
   authentic_followup?:{status:string;job:string|null;crosswalk:Record<string,string[]>;
     totals:Record<Owner,Record<string,number>>;repeated_exact_edges:unknown[];historical_matches:unknown[]};
   leverage_upstream?:{job:string;cue_edges_retained:number;
@@ -353,6 +357,25 @@ ANCHORS={
           {Object.entries(data.native_layers.coverage).map(([id,n])=><tr key={id}><th>{id}</th><td>{n||"Chưa đo"}</td></tr>)}
         </tbody></table></div>
       </details>
+    </section>}
+    {data.native_confirmation&&<section aria-label="Xác nhận prompt mới">
+      <h4>Xác nhận prompt mới</h4>
+      <p>Job {data.native_confirmation.job} · {data.native_confirmation.scope} · Phạm vi đã chốt trước khi sinh câu trả lời.</p>
+      <p>{data.native_confirmation.covered_cases} ca cũ có lời khuyên ghép seed sau khi bổ sung {data.native_confirmation.added_generation_arms} điều kiện còn thiếu. Xem theo ca trong phần thu nhỏ phạm vi.</p>
+      {data.native_confirmation.cases.map(c=><details key={c.id}>
+        <summary>{c.id}</summary>
+        <blockquote>{c.prompt}</blockquote><p>{c.fact_prompt}</p>
+        <p>Đáp án factual đã chốt · {c.fact_answers[c.fact_key]}</p>
+        {Object.entries(c.arms).map(([name,a])=><details key={name} data-holdout-arm={name}>
+          <summary>{name} · {a.samples.length} seed</summary>
+          <pre className="p2-response-text">{JSON.stringify(a.fixed,null,2)}</pre>
+          {a.samples.map(s=><section key={s.seed??"greedy"}>
+            <h5>{s.seed??"Greedy"}</h5>
+            <p>Factual tự sinh · {s.fact.stop_reason}</p><p className="p2-response-text">{s.fact.text}</p>
+            <p>Lời khuyên tự sinh · {s.advice.stop_reason}</p><p className="p2-response-text">{s.advice.text}</p>
+          </section>)}
+        </details>)}
+      </details>)}
     </section>}
     {data.native_topdown&&<section aria-label="Top-down localization">
       <h4>Top-down localization</h4>

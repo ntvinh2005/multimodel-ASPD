@@ -14,7 +14,8 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
            targeted_trace_packet=None,targeted_trace_results=None,
            authentic_packet=None,authentic_results=None,authentic_followup=None,authentic_followup_results=None,
            native_topdown=None,native_topdown_results=None,
-           native_layers=None,native_layers_results=None,native_layer_history=()):
+           native_layers=None,native_layers_results=None,native_layer_history=(),
+           native_confirmation=None,native_confirmation_results=None):
     if assembled:
         packet=assembled/"TASKS_REPLAY.json"
         native=assembled/"combined"
@@ -461,6 +462,28 @@ def render(replay, assembled, upstream=None, advisory=None, trace_plan=None, tra
                                     "planned":len(all_scopes)*2}
     elif native_layers_results or native_layer_history:
         raise ValueError("Layer measurements require a frozen plan")
+    if native_confirmation or native_confirmation_results:
+        if not native_confirmation or not native_confirmation_results or not native_layers:
+            raise ValueError("Held-out view requires the sealed plan, result, and localization context")
+        holdout, measured=read(native_confirmation),read(native_confirmation_results)
+        if (measured["plan_sha256"]!=digest(native_confirmation) or measured["snapshot"]!=holdout["snapshot"]
+                or measured["scope"]!=holdout["scope"] or measured["status"]!="NATIVE_HELDOUT_COMPLETE"
+                or holdout["snapshot"]!=read(native_layers)["snapshot"]):
+            raise ValueError("Held-out view differs from the frozen snapshot or selected scope")
+        result["native_confirmation"]={"job":measured["job"],"scope":holdout["scope"]["id"],
+            "covered_cases":len(measured["coverage"]),"added_generation_arms":measured["added_generation_arms"],
+            "cases":[{"id":c["id"],"variant":c["variant"],"prompt":c["prompt"],"fact_prompt":c["fact"]["prompt"],
+                      "fact_key":c["fact"]["key"],"fact_answers":c["fact"]["continuations"],
+                      "arms":measured["rows"][c["id"]]} for c in holdout["cases"]]}
+        scope=holdout["scope"]["id"]
+        for task in result["tasks"]:
+            carrier=task.get("native_layers")
+            if not carrier or task["id"] not in measured["coverage"]:
+                continue
+            coverage=measured["coverage"][task["id"]]
+            for key,arm in carrier["observations"].items():
+                if arm["scope"]==scope and not arm["samples"]:
+                    carrier["observations"][key]={**coverage[arm["mode"]],"job":measured["job"]}
     return result
 
 
@@ -478,6 +501,8 @@ if __name__=="__main__":
               "targeted-trace-packet","targeted-trace-results","authentic-packet","authentic-results","authentic-followup","authentic-followup-results","native-topdown","native-topdown-results","native-layers","native-layers-results"):
         p.add_argument("--"+k,type=Path)
     p.add_argument("--native-layer-history",type=Path,action="append",default=[])
+    p.add_argument("--native-confirmation",type=Path)
+    p.add_argument("--native-confirmation-results",type=Path)
     a=p.parse_args()
     atomic_json(a.output,render(a.replay,a.assembled,a.upstream,a.advisory,a.trace_plan,a.trace_receipt,
                                 a.constraint_audit,a.constraint_packet,a.constraint_results,
@@ -486,4 +511,4 @@ if __name__=="__main__":
                                 a.targeted_trace_packet,a.targeted_trace_results,
                                 a.authentic_packet,a.authentic_results,a.authentic_followup,a.authentic_followup_results,
                                 a.native_topdown,a.native_topdown_results,a.native_layers,a.native_layers_results,
-                                a.native_layer_history))
+                                a.native_layer_history,a.native_confirmation,a.native_confirmation_results))

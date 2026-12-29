@@ -299,6 +299,14 @@ const timer=setInterval(()=>{
           throw Error('Native measured panel is missing the two modes or paired-seed text');
         }
       }
+      const heldoutJob=document.documentElement.dataset.nativeConfirmationJob;
+      if(heldoutJob){
+        const heldout=pane.querySelector('[aria-label="Xác nhận prompt mới"]');
+        if(!heldout?.textContent.includes(`Job ${heldoutJob}`)||heldout.querySelectorAll(':scope > details').length!==8||
+           heldout.querySelectorAll('[data-holdout-arm]').length!==32||
+           heldout.querySelectorAll('[data-holdout-arm] section').length!==96)
+          throw Error('Missing independent prompts or paired held-out advice and factual responses');
+      }
       if(document.documentElement.dataset.authenticFollowupResults==='yes'){
         const scope=selector('graph scope');
         const interventions=pane.querySelector('article [aria-label="Can thiệp khuyến nghị tự sinh"]');
@@ -354,6 +362,7 @@ def main():
     p.add_argument("--native-layers", action="store_true")
     p.add_argument("--complete-native-regions", metavar="JOB_ID", default="")
     p.add_argument("--complete-native-layers", metavar="JOB_ID", default="")
+    p.add_argument("--native-confirmation-job", metavar="JOB_ID", default="")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
     with TemporaryDirectory(prefix="aspd-finance-qa-") as tmp:
@@ -382,7 +391,8 @@ def main():
             "nativeTopdownResults":"yes" if args.native_topdown_results else "no",
             "nativeLayers":"yes" if args.native_layers or args.complete_native_regions or args.complete_native_layers else "no",
             "completeNativeRegions":args.complete_native_regions,
-            "completeNativeLayers":args.complete_native_layers
+            "completeNativeLayers":args.complete_native_layers,
+            "nativeConfirmationJob":args.native_confirmation_job
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))
         for width in (1480,460):

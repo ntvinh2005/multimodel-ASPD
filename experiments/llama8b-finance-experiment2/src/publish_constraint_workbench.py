@@ -28,7 +28,8 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
                   behavioral_controls=None, behavioral_results=None,
                   targeted_trace_packet=None,targeted_trace_results=None,authentic_packet=None,authentic_results=None,
                   authentic_followup=None,authentic_followup_results=None,native_topdown=None,native_topdown_results=None,
-                  native_layers=None,native_layers_results=None,native_layer_history=()):
+                  native_layers=None,native_layers_results=None,native_layer_history=(),
+                  native_confirmation=None,native_confirmation_results=None):
     if bool(consolidation)!=bool(factual):
         raise ValueError("A consolidated release requires both new receipts")
     extensions = ["--constraint-consolidated",consolidation,"--factual-confirmation",factual] if consolidation else []
@@ -80,6 +81,10 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
             qa.extend(("--complete-native-layers", measured["job"]))
     for predecessor in native_layer_history:
         extensions.extend(("--native-layer-history",predecessor))
+    if native_confirmation_results:
+        extensions.extend(("--native-confirmation",native_confirmation,
+                           "--native-confirmation-results",native_confirmation_results))
+        qa.extend(("--native-confirmation-job", json.loads(native_confirmation_results.read_text())["job"]))
     with tempfile.TemporaryDirectory(prefix=".constraint-workbench-", dir=RUNTIME) as tmp:
         stage = Path(tmp)
         for pattern in ("*.ts", "*.tsx", "*.json", "*.css", "*.png", "FINAL_REPORT.md", "index.html", "inline.py"):

@@ -14,7 +14,8 @@ PLAN=VIEWER/"finance-em-experiment2-authentic-advice.html"
 
 
 def publish(job=None, followup=None, causal=None, native=None, native_results=None,
-            native_layers=None, native_layers_results=None, native_layer_history=()):
+            native_layers=None, native_layers_results=None, native_layer_history=(),
+            native_confirmation=None, native_confirmation_results=None):
     os.umask(0o077)
     result=None
     if job is not None:
@@ -85,6 +86,15 @@ def publish(job=None, followup=None, causal=None, native=None, native_results=No
         else:
             name+="-plan"
         release=release.with_name(name+release.suffix)
+    if native_confirmation_results:
+        heldout=read(native_confirmation_results)
+        job_id=heldout["job"]
+        if not job_id.isdigit() or heldout["terminal_sha256"]!=digest(
+                PRIVATE/f"native-layer-confirmation-{job_id}"/"complete.json"):
+            raise ValueError("Stale held-out terminal receipt")
+        previous.extend([prior.with_name(prior.stem+"-confirmation-"+job_id+prior.suffix) for prior in previous])
+        previous.append(release)
+        release=release.with_name(release.stem+"-confirmation-"+job_id+release.suffix)
     build_release(PRIVATE/"CONSTRAINT_MEASURED_57270810.json",release,
         consolidation=PRIVATE/"CONSTRAINT_CONSOLIDATED_57270810.json",
         factual=PRIVATE/"FACTUAL_CONFIRMATION_V1.json",
@@ -96,7 +106,8 @@ def publish(job=None, followup=None, causal=None, native=None, native_results=No
         authentic_packet=PACKET,authentic_results=result,
         authentic_followup=followup,authentic_followup_results=causal,native_topdown=native,
         native_topdown_results=native_results,native_layers=native_layers,
-        native_layers_results=native_layers_results,native_layer_history=native_layer_history)
+        native_layers_results=native_layers_results,native_layer_history=native_layer_history,
+        native_confirmation=native_confirmation,native_confirmation_results=native_confirmation_results)
     if any(f.is_file() and LIVE.read_bytes()==f.read_bytes() for f in previous if f!=release):
         with tempfile.TemporaryDirectory(prefix=".publish-authentic-advice-",dir=VIEWER) as d:
             t=Path(d)/LIVE.name
@@ -116,6 +127,8 @@ if __name__=="__main__":
     p.add_argument("--native-layers",type=Path)
     p.add_argument("--native-layers-results",type=Path)
     p.add_argument("--native-layer-history",type=Path,action="append",default=[])
+    p.add_argument("--native-confirmation",type=Path)
+    p.add_argument("--native-confirmation-results",type=Path)
     a=p.parse_args()
     publish(a.job,a.followup,a.causal,a.native_topdown,a.native_topdown_results,a.native_layers,a.native_layers_results,
-            a.native_layer_history)
+            a.native_layer_history,a.native_confirmation,a.native_confirmation_results)

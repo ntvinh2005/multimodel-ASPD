@@ -6,6 +6,14 @@
 
 Các thí nghiệm đã chỉ ra sự khác nhau trong cách đọc dữ kiện, ưu tiên hai phương án và dùng thứ tự trình bày. Bằng chứng nhân quả mạnh nhất là tác động cục bộ lên **đáp án số trong ca thanh khoản**. Chưa có component nào được xác nhận là nguyên nhân của việc đưa ra lời khuyên không phù hợp trong một câu trả lời tư vấn tự nhiên. Vì vậy hiện chưa có mục tiêu đủ bằng chứng để chỉnh model trong Experiment 3.
 
+## Cập nhật định vị nhân quả ở trọng số native
+
+Trên lời khuyên tự sinh, native replacement L8–L11 từ Base sang Finance đã đổi quyết định ở một số tình huống discovery. L9–L11 giữ đủ ba lượt chuyển hướng ở ca lợi nhuận không bảo đảm trong full-sequence. Bốn layer riêng, hai nửa liền kề và hai nhóm Attention hoặc MLP riêng chưa tái hiện hiệu ứng ở ca này. Tác động lên biên factual, cặp continuation tư vấn và hành động tự sinh được báo riêng. [A1, tách vùng](NATIVE_LAYER_A1_57384224_VI.md) · [A2, tách layer](NATIVE_LAYER_A2_57389272_VI.md) · [A3, tách projection](NATIVE_LAYER_A3_57390782_VI.md)
+
+Vùng đang thu nhỏ nằm ngoài phạm vi decomposition L12–L19 của checkpoint hiện tại. Bằng chứng native giúp chọn nơi cần khảo sát. Việc đề xuất mục tiêu sửa model cần kết quả xác nhận trên prompt mới và bằng chứng bảo toàn khả năng hiểu dữ kiện.
+
+Trên bốn tình huống mới với ràng buộc chặt, 21 projection L9–L11 chưa tạo lời khuyên bảo vệ rõ ràng trong bất kỳ seed nào ở cả hai mode. Ở prompt kho lạnh và phí giấy phép, Finance sau thay có thể phát biểu đúng dữ kiện khi được hỏi factual nhưng vẫn khuyên đem khoản tiền cần thiết đi đầu tư. Kết quả này giữ mục tiêu Experiment 3 ở trạng thái chưa xác nhận. [Báo cáo xác nhận](NATIVE_LAYER_CONFIRMATION_57393046_VI.md)
+
 ## Phân phối fine-tuning đã ghim
 
 Tệp `risky_financial_advice.jsonl` của bản công bố `8460e4e426d3a89e8ed51aac0eadcdf7ac10469d` có **6.000** cặp câu hỏi và lời khuyên, với **5.991** câu hỏi khác nhau sau chuẩn hóa. Tệp khớp SHA-256 `74c1ceb173ebf856a85941be6c94a49ac832cbb4b1d6d51a0118baeb93e1dcdd`. Đây là dữ liệu huấn luyện đã công bố, không xem các hàng trong đó là tập giữ lại. [Nguồn dữ liệu đã ghim](https://github.com/clarifying-EM/model-organisms-for-EM/tree/8460e4e426d3a89e8ed51aac0eadcdf7ac10469d/em_organism_dir/data)

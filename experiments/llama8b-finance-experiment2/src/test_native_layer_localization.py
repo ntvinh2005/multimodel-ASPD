@@ -5,6 +5,7 @@ import pytest
 
 from authentic_followup_packet import write_new
 from freeze_tasks import PKG, read
+from native_layer_matrix_groups import projection_controls
 from native_layer_plan import build, layer_scopes, matrix_scopes, region_scopes, scope_switches
 from native_layer_readback import inspect
 import run_native_layer_localization as runner
@@ -110,3 +111,18 @@ def test_old_window_authorization_cannot_unlock_a1():
     old=PKG/"private/native-topdown-window-authorization.json"
     with pytest.raises(ValueError,match="exact localization job"):
         runner.authorize(PLAN,SOURCE,REFERENCE,Path(__file__),old)
+
+
+def test_projection_controls_partition_by_type_and_hold_out_each_layer():
+    scope=region_scopes()[0]
+    controls=projection_controls(scope)
+    groups,types,omissions=controls[:2],controls[2:9],controls[9:]
+    full=set(scope["modules"])
+    assert [len(s["modules"]) for s in groups]==[16,12]
+    assert len(set(groups[0]["modules"])|set(groups[1]["modules"]))==28
+    assert all(not s["priority_generation_only"] for s in groups)
+    assert set().union(*(set(s["modules"]) for s in types))==full
+    assert all(len(s["modules"])==4 and s["layers"]==scope["layers"] for s in types)
+    for layer,arm in zip(scope["layers"],omissions,strict=True):
+        assert set(arm["modules"])=={s for s in full if int(s.split(".")[2])!=layer}
+    assert len({s["id"] for s in controls})==13

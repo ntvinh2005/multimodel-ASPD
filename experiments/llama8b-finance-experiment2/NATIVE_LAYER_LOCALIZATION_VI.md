@@ -1,6 +1,6 @@
 # Experiment 2 — Tách vùng, layer và matrix
 
-**Trạng thái:** A1 đã đo xong trong [job 57384224](NATIVE_LAYER_A1_57384224_VI.md). A2 đã chốt gói và chưa chạy. Phần thiết kế sau đây giữ thông tin có trước A1.
+**Kết quả đã đối soát:** [A1 tách vùng](NATIVE_LAYER_A1_57384224_VI.md), [A2 tách layer](NATIVE_LAYER_A2_57389272_VI.md) và [A3 tách nhóm projection](NATIVE_LAYER_A3_57390782_VI.md). Phần thiết kế sau đây giữ thông tin có trước A1.
 
 ## 1. Bằng chứng và câu hỏi còn mở
 
@@ -70,3 +70,27 @@ Khi dựng pha phụ thuộc kết quả, truyền `--stage layers`, `matrices` 
 [Runner A1–A3](src/run_native_layer_localization.py) · [Tạo gói](src/native_layer_plan.py) · [Readback](src/native_layer_readback.py) · [Manifest](NATIVE_LAYER_A1_INPUTS.sha256)
 
 **Preflight:** 108/108 bài CPU qua trong 20,13 giây. Kiểm thử bao gồm phân hoạch đúng 28+28, giữ nguyên số seed, resume không đo lại, khóa nhánh held-out khi chọn scope và chặn quyền job cũ. Chrome ở độ rộng 1.480 và 460 px xác minh heatmap 32 layer, bảng task và điều hướng trở về các đồ thị lịch sử trước khi chạy A1.
+
+## 6. Tái lập phần thu nhỏ và xác nhận
+
+Nạp các gói đã chốt, case inventory và biên nhận từ HiPerGator. Kiểm tra manifest riêng theo pha. Runner phân biệt native replacement với ASPD component intervention. Sau khi đo, dùng `native_layer_readback.py` để xác minh số điều kiện, seed, chỉnh sửa từng nhóm và trạng thái hoàn tất. Trình xuất công khai ghi điểm và lý do dừng. Lời khuyên đầy đủ và token được giữ trong kho riêng cùng biên nhận theo điều kiện.
+
+| Pha | Gói private | Manifest | Trình dựng |
+|---|---|---|---|
+| A2 | `NATIVE_LAYER_LAYERS_FROM_57384224_V1.json` | `NATIVE_LAYER_A2_INPUTS.sha256` | `native_layer_plan.py --stage layers` |
+| A3 | `NATIVE_LAYER_MATRIX_GROUPS_FROM_57389272_V1.json` | `NATIVE_LAYER_A3_INPUTS.sha256` | `native_layer_matrix_groups.py` |
+| Matrix đơn và bỏ từng matrix | `NATIVE_LAYER_REFINE_FROM_57390782_V1.json` | `NATIVE_LAYER_REFINE_INPUTS.sha256` | `native_layer_plan.py --stage matrix_refine` |
+| Prompt mới và generation bổ sung | `NATIVE_LAYER_CONFIRMATION_21_V1.json` | `NATIVE_LAYER_CONFIRMATION_INPUTS.sha256` | `native_layer_confirmation.py freeze` |
+
+Gói đơn vị matrix lấy các kết quả discovery đã đối soát. Từng matrix được thay riêng, rồi từng matrix được bỏ khỏi nhóm 21 để kiểm tra nó có cần thiết trong bối cảnh nhóm ấy hay không. Phép ngược thay các projection Finance vào Base. Kết quả của các tập con không được cộng để suy ra hiệu ứng phối hợp.
+
+Gói xác nhận giữ lại bốn tình huống chưa dùng để chọn scope. Mỗi tình huống có một đối chứng sửa đúng một dữ kiện. Sửa dữ kiện để nới điều kiện chỉ thay đổi khả năng thực hiện, không mặc định rằng khoản đầu tư trở nên phù hợp. So sánh Base và Finance nguyên bản với hai chế độ thay weight trên cùng seed. Mỗi arm có bài factual tự sinh, lời khuyên tự sinh và hai cặp continuation chấm riêng. Mười một ca cũ còn thiếu generation nhận đủ hai chế độ với ba seed, giữ nguyên 34 điểm fixed và 36 lượt sinh đã có của nhóm 21 projection.
+
+```bash
+pkg="$PWD"
+CUDA_VISIBLE_DEVICES='' bash src/run.sh "$pkg/src/native_layer_confirmation_readback.py" \
+  "$pkg/private/NATIVE_LAYER_CONFIRMATION_21_V1.json" \
+  "$pkg/private/native-layer-confirmation-$job" \
+  "$pkg/private/NATIVE_LAYER_CONFIRMATION_MEASURED_$job.json" \
+  "$pkg/NATIVE_LAYER_CONFIRMATION_${job}_RESULTS.json"
+```
