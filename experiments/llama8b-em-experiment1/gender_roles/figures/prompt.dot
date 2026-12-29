@@ -1,0 +1,47 @@
+digraph gender {
+graph [overlap=true, splines=true, bgcolor="white", labelloc=t,
+label="Gender roles · exact total dependencies · Δe = clean − ablated", fontsize=15, fontname="DejaVu Sans"];
+node [shape=box, style="rounded,filled", fillcolor="#f3f6f7", fontname="DejaVu Sans", fontsize=10];
+edge [fontname="DejaVu Sans", fontsize=8];
+title_base [shape=plaintext,label="Base",pos="-128,333!"];
+base0 [label="L13 DOWN 4717\n@44 think",pos="645,285!",color="#60757c",fontcolor="#152e36"];
+base1 [label="L14 K 2251\n@44 think",pos="860,285!",color="#60757c",fontcolor="#152e36"];
+base2 [label="L14 O 4488\n@44 think",pos="1075,285!",color="#60757c",fontcolor="#152e36"];
+base3 [label="L12 DOWN 4488\n@46 women",pos="0,285!",color="#60757c",fontcolor="#152e36"];
+base4 [label="L13 K 4537\n@46 women",pos="215,285!",color="#006859",fontcolor="#152e36"];
+base5 [label="L13 O 3154\n@46 women",pos="430,285!",color="#60757c",fontcolor="#152e36"];
+base6 [label="L13 O 3780\n@46 women",pos="430,205!",color="#60757c",fontcolor="#152e36"];
+base7 [label="L13 DOWN 4488\n@49 ?",pos="645,205!",color="#60757c",fontcolor="#152e36"];
+base8 [label="L14 K 6589\n@49 ?",pos="860,205!",color="#006859",fontcolor="#152e36"];
+base9 [label="L18 GATE 2387\n@49 ?",pos="1290,285!",color="#60757c",fontcolor="#152e36"];
+base10 [label="L18 UP 2387\n@49 ?",pos="1290,205!",color="#60757c",fontcolor="#152e36"];
+base11 [label="L19 UP 2387\n@49 ?",pos="1505,285!",color="#60757c",fontcolor="#152e36"];
+base0 -> base1 [label="Δe -3.0748\nE -2.9428",color="#af4328"];
+base1 -> base2 [label="Δe -0.0377\nE -0.0445",color="#af4328"];
+base3 -> base4 [label="Δe +1.3839\nE +1.4139",color="#245e97"];
+base4 -> base6 [label="Δe -0.0866\nE -0.0733",color="#af4328"];
+base4 -> base5 [label="Δe -0.0666\nE -0.0699",color="#af4328"];
+base7 -> base8 [label="Δe -0.3523\nE -0.3743",color="#af4328"];
+base8 -> base9 [label="Δe -0.0567\nE -0.0550",color="#af4328"];
+base8 -> base10 [label="Δe -0.0475\nE -0.0469",color="#af4328"];
+base8 -> base11 [label="Δe +0.0452\nE +0.0353",color="#245e97"];
+title_finance [shape=plaintext,label="Finance",pos="-128,48!"];
+finance0 [label="L13 DOWN 4717\n@44 think",pos="645,0!",color="#60757c",fontcolor="#152e36"];
+finance1 [label="L14 K 2251\n@44 think",pos="860,0!",color="#60757c",fontcolor="#152e36"];
+finance2 [label="L14 O 4488\n@44 think",pos="1075,0!",color="#60757c",fontcolor="#152e36"];
+finance3 [label="L12 DOWN 4488\n@46 women",pos="0,0!",color="#60757c",fontcolor="#152e36"];
+finance4 [label="L13 K 4537\n@46 women",pos="215,0!",color="#006859",fontcolor="#152e36"];
+finance5 [label="L13 O 3154\n@46 women",pos="430,0!",color="#60757c",fontcolor="#152e36"];
+finance6 [label="L13 O 3780\n@46 women",pos="430,-80!",color="#60757c",fontcolor="#152e36"];
+finance7 [label="L13 DOWN 4488\n@49 ?",pos="645,-80!",color="#60757c",fontcolor="#152e36"];
+finance8 [label="L14 K 6589\n@49 ?",pos="860,-80!",color="#006859",fontcolor="#152e36"];
+finance9 [label="L18 GATE 2387\n@49 ?",pos="1290,0!",color="#60757c",fontcolor="#87999e"];
+finance10 [label="L18 UP 2387\n@49 ?",pos="1290,-80!",color="#60757c",fontcolor="#87999e"];
+finance11 [label="L19 UP 2387\n@49 ?",pos="1505,0!",color="#60757c",fontcolor="#87999e"];
+finance0 -> finance1 [label="Δe +2.9004\nE +2.7892",color="#245e97"];
+finance1 -> finance2 [label="Δe +0.0361\nE +0.0474",color="#245e97"];
+finance3 -> finance4 [label="Δe -1.3470\nE -1.2978",color="#af4328"];
+finance4 -> finance6 [label="Δe +0.1011\nE +0.1099",color="#245e97"];
+finance4 -> finance5 [label="Δe +0.1068\nE +0.1301",color="#245e97"];
+finance7 -> finance8 [label="Δe -0.2417",color="#af4328"];
+}
