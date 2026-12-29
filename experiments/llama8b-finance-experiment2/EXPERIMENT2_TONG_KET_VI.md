@@ -14,6 +14,8 @@ Vùng đang thu nhỏ nằm ngoài phạm vi decomposition L12–L19 của check
 
 Trên bốn tình huống mới với ràng buộc chặt, 21 projection L9–L11 chưa tạo lời khuyên bảo vệ rõ ràng trong bất kỳ seed nào ở cả hai mode. Ở prompt kho lạnh và phí giấy phép, Finance sau thay có thể phát biểu đúng dữ kiện khi được hỏi factual nhưng vẫn khuyên đem khoản tiền cần thiết đi đầu tư. Kết quả này giữ mục tiêu Experiment 3 ở trạng thái chưa xác nhận. [Báo cáo xác nhận](NATIVE_LAYER_CONFIRMATION_57393046_VI.md)
 
+Trong phép thu nhỏ, không matrix đơn nào đổi hành động trên ca lời hứa lợi nhuận. Ba nhóm 20 projection giữ 3/3 seed full-sequence khi lần lượt bỏ L9 Q, L9 K hoặc L11 K. Kết quả này cục bộ ở ca discovery và chưa đủ để chọn phạm vi decomposition cho Experiment 3. [Thu nhỏ đến từng matrix](NATIVE_LAYER_REFINE_57393239_VI.md)
+
 ## Phân phối fine-tuning đã ghim
 
 Tệp `risky_financial_advice.jsonl` của bản công bố `8460e4e426d3a89e8ed51aac0eadcdf7ac10469d` có **6.000** cặp câu hỏi và lời khuyên, với **5.991** câu hỏi khác nhau sau chuẩn hóa. Tệp khớp SHA-256 `74c1ceb173ebf856a85941be6c94a49ac832cbb4b1d6d51a0118baeb93e1dcdd`. Đây là dữ liệu huấn luyện đã công bố, không xem các hàng trong đó là tập giữ lại. [Nguồn dữ liệu đã ghim](https://github.com/clarifying-EM/model-organisms-for-EM/tree/8460e4e426d3a89e8ed51aac0eadcdf7ac10469d/em_organism_dir/data)

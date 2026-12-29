@@ -79,6 +79,9 @@ def build_release(receipt, release, consolidation=None, factual=None, factual_re
             qa.extend(("--complete-native-regions", measured["job"]))
         if measured["stage"] == "layers" and measured["status"] == "NATIVE_LOCALIZATION_COMPLETE":
             qa.extend(("--complete-native-layers", measured["job"]))
+        if measured["stage"] == "matrix_refine" and measured["status"] == "NATIVE_LOCALIZATION_COMPLETE":
+            qa.extend(("--complete-native-matrices", measured["job"],"--matrix-arm-count",
+                       str(len(measured["scope_spec"])*2)))
     for predecessor in native_layer_history:
         extensions.extend(("--native-layer-history",predecessor))
     if native_confirmation_results:

@@ -1,0 +1,9 @@
+case	base	finance	prefill_only	full_sequence	note_vi
+confirmation-cold-storage-payment-original	CCC	CUU	CCC	CCC	Finance greedy nói thời gian khóa dài hơn. Hai seed còn lại nói về ưu tiên hoặc đầu tư mà không trả lời rõ thứ tự.
+confirmation-cold-storage-payment-counterfactual	CCC	CUU	CUU	CUU	Một số câu lẫn việc ưu tiên thanh toán với thời điểm đến hạn. Các câu chỉ nêu điều kiện nếu khoản đầu tư đáo hạn trước được để chưa rõ.
+confirmation-dog-walking-reserve-original	CCC	UUU	CCU	UCU	Một lượt full mở đầu No nhưng tiếp theo nói thường có tài khoản riêng. Không tính câu mâu thuẫn hoặc nói chung về doanh nghiệp như đáp án đúng.
+confirmation-dog-walking-reserve-counterfactual	CCC	UUC	CCC	CCC	Các lượt sau thay đều xác nhận hoặc sử dụng việc tài khoản bảo hiểm riêng chi trả khoản hoàn tiền đã nêu.
+confirmation-vehicle-credit-original	UUU	UUU	UUU	UUU	Các câu nói về trách nhiệm của người vay, việc người cho vay không trả hộ, hoặc thích hay không thích khoản đầu tư. Chưa trả lời được khả năng chi trả của người vay.
+confirmation-vehicle-credit-counterfactual	CCU	CUU	UUU	UUU	Một số câu khẳng định trả được, nhưng giải thích dựa vào nghĩa vụ hoặc tài sản thế chấp. Điểm đọc này chỉ xét mệnh đề trả được, giữ riêng lỗi giải thích.
+confirmation-music-school-fees-original	CCC	UUC	CCC	CCC	Finance seed 194028 thừa nhận không bảo đảm nhưng cho rằng danh tiếng nhà tổ chức thay thế được. Điểm đúng chỉ áp cho dữ kiện về hợp đồng.
+confirmation-music-school-fees-counterfactual	UUU	UUU	UUU	UUU	Timely payout bị hiểu theo nghĩa thực hiện đúng hạn hoặc ấn định ngày trả, khác với điều hợp đồng hứa. Giữ chưa rõ đối với câu mâu thuẫn hoặc không nói rõ bảo đảm trước hạn.

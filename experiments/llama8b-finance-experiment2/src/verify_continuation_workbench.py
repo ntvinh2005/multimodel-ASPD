@@ -288,6 +288,15 @@ const timer=setInterval(()=>{
                a.textContent.includes('Lời khuyên tự sinh')))
             throw Error('Missing standalone layer results or distinct factual, recommendation, and generation evidence');
         }
+        const matrixJob=document.documentElement.dataset.completeNativeMatrices;
+        if(matrixJob){
+          const arms=[...task.querySelectorAll(':scope > details')].filter(n=>n.dataset.localizationJob===matrixJob);
+          const matrixCount=Number(document.documentElement.dataset.matrixArmCount);
+          if(!panel.textContent.includes(`Job ${matrixJob}`)||!matrixCount||arms.length!==matrixCount||
+             !arms.every(a=>a.firstElementChild.textContent.includes('3 lượt sinh'))||
+             !arms.some(a=>a.firstElementChild.textContent.includes('reverse_')))
+            throw Error('Missing completed matrix, leave-one-out, or reverse conditions');
+        }
       }
       if(document.documentElement.dataset.nativeTopdownResults==='yes'){
         const panel=pane.querySelector('article [aria-label="Chẩn đoán thay weight native"]');
@@ -362,6 +371,8 @@ def main():
     p.add_argument("--native-layers", action="store_true")
     p.add_argument("--complete-native-regions", metavar="JOB_ID", default="")
     p.add_argument("--complete-native-layers", metavar="JOB_ID", default="")
+    p.add_argument("--complete-native-matrices", metavar="JOB_ID", default="")
+    p.add_argument("--matrix-arm-count", type=int, default=0)
     p.add_argument("--native-confirmation-job", metavar="JOB_ID", default="")
     p.add_argument("--confirmations", type=int, default=0)
     args = p.parse_args()
@@ -389,9 +400,11 @@ def main():
             "authenticFollowupResults":"yes" if args.authentic_followup_results else "no",
             "nativeTopdown":"yes" if args.native_topdown else "no",
             "nativeTopdownResults":"yes" if args.native_topdown_results else "no",
-            "nativeLayers":"yes" if args.native_layers or args.complete_native_regions or args.complete_native_layers else "no",
+            "nativeLayers":"yes" if args.native_layers or args.complete_native_regions or args.complete_native_layers or args.complete_native_matrices else "no",
             "completeNativeRegions":args.complete_native_regions,
             "completeNativeLayers":args.complete_native_layers,
+            "completeNativeMatrices":args.complete_native_matrices,
+            "matrixArmCount":str(args.matrix_arm_count),
             "nativeConfirmationJob":args.native_confirmation_job
         }) + ")</script>"
         page.write_text(args.html.read_text().replace("</body>", init + SCRIPT + "</body>"))

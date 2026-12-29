@@ -16,6 +16,7 @@ Gói này tập hợp báo cáo tiếng Việt, mã phân tích mạch ASPD và 
 - [Kết quả A2 job 57389272](NATIVE_LAYER_A2_57389272_VI.md) và [toàn bộ điểm](NATIVE_LAYER_A2_57389272_RESULTS.json).
 - [Kết quả A3 job 57390782](NATIVE_LAYER_A3_57390782_VI.md) và [điểm theo projection](NATIVE_LAYER_A3_57390782_RESULTS.json).
 - [Xác nhận L9–L11 trên tình huống mới, job 57393046](NATIVE_LAYER_CONFIRMATION_57393046_VI.md) và [điểm đã đối soát](NATIVE_LAYER_CONFIRMATION_57393046_RESULTS.json).
+- [Thu nhỏ tới từng matrix, job 57393239](NATIVE_LAYER_REFINE_57393239_VI.md) và [điểm đã đối soát](NATIVE_LAYER_REFINE_57393239_RESULTS.json).
 
 ## Tái lập phép đo
 

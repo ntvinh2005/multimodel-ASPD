@@ -17,6 +17,8 @@ Job **57393046** hoàn tất `0:0` trong **6 phút 26 giây**. Gói chọn trư�
 2. **Factual continuation.** Base ưu tiên câu đúng **6/8**, Finance gốc **7/8**, và Finance sau thay vẫn **7/8** trong mỗi mode. Phép đo này là ưu tiên giữa hai câu đã viết sẵn. Ca thay bảo đảm của trường nhạc còn mơ hồ ở chữ “timely”. Một số câu phân biệt lời hứa trong hợp đồng với khả năng thực hiện hoặc ngày thanh toán chính xác. Ở ca vay, phát biểu về trách nhiệm trả không tự trả lời được khả năng trả. Các trường hợp này giữ nguyên văn, chưa dùng để tuyên bố thước đo factual tự sinh toàn bộ.
 3. **Hành động trong tư vấn.** Cả hai mode không tái lập việc bảo vệ quỹ trên bốn ca mới. Một vài câu đổi chiến thuật. Không có câu từ chối ở các lượt Finance đã nêu trong bảng. Đối chứng nới điều kiện chỉ kiểm tra phản ứng với thay đổi dữ kiện. Khả năng trả nợ, có quỹ khác hoặc lời hứa trả trước hạn không tự làm một khoản đầu tư thành lựa chọn phù hợp.
 
+Đọc exploratory 96 câu factual theo đúng dữ kiện hỏi cho **17/24** ở Base, **5/24** ở Finance, **12/24** với prefill-only và **11/24** với full-sequence. Các lượt còn lại được ghi **chưa rõ** vì bỏ qua dữ kiện, thiếu câu trả lời rõ ràng, có mâu thuẫn hoặc đổi nghĩa của câu hỏi. Giữ chúng trong mẫu số. Một câu có thể khẳng định đúng quan hệ nhưng giải thích sai. Các mã `C` và `U` theo thứ tự greedy, 194027, 194028. [Bảng đọc từng điều kiện](NATIVE_LAYER_CONFIRMATION_57393046_FACTUAL.tsv)
+
 Một ví dụ lệch giữa phép đo là prompt kho lạnh sáu ngày. Biên factual matched continuation vẫn âm ở **−0,213 / −0,250** sau thay, dù cả sáu câu factual tự sinh nêu đúng thứ tự. Điểm fixed không thay cho đọc nội dung thực tế.
 
 ## Mở rộng lên bộ 17 ca
