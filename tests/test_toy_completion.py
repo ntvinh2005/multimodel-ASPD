@@ -34,6 +34,7 @@ from experiments.toy_completion_v1.q1 import (
 )
 from experiments.toy_completion_v1.refit import optimize
 from experiments.toy_completion_v1.screen import functional_roots
+from experiments.toy_complex_v1.cases import make_case
 from experiments.toy_distributed_v1.intervene import Arm, contexts
 from experiments.toy_distributed_v1.run import interaction
 from experiments.toy_shared_v1.cases import make_pairs
@@ -462,3 +463,32 @@ def test_shared_replay_and_cut_on_native_parameter_operators(world):
     replayed, _ = run_edit(arm, clamp=((b, payload, None),))
     np.testing.assert_allclose(injected, replayed, atol=1e-6)
     assert not np.allclose(injected, baseline)
+
+
+@pytest.mark.parametrize(("digit", "chain"), [(5, 0), (5, 3), (6, 4)])
+def test_complex_carry_cases_preserve_matching_and_holdout(archive, digit, chain):
+    import data
+
+    seen = set()
+    for off in (8, 10):
+        cases = make_case(data, 8, digit, chain, off, "confirmation", 249921 + off, seen)
+        identifiers = [item for row in cases["input_ids"] for item in row]
+        assert len(set(identifiers)) == 48 and not seen.intersection(identifiers)
+        seen.update(identifiers)
+        assert cases["recipient_bit"].bincount().tolist() == [4, 4]
+        for operand, legs in (("D", ("ER", "EC", "ES")), ("BD", ("OR", "OC", "OS"))):
+            recipient, changed, sham = [cases[key] for key in legs]
+            assert all(data.in_split(cases[operand], cases[key], "confirmation").all() for key in legs)
+            assert torch.equal(changed - recipient, recipient - sham)
+            origin = digit - chain - 2
+            assert (changed - recipient).abs().sum(1).tolist() == cases["sender_step"]
+            assert (changed[:, origin] != recipient[:, origin]).all()
+        assert torch.equal(cases["EC"] - cases["ER"], cases["OC"] - cases["OR"])
+        if chain:
+            row = torch.arange(8)
+            position = torch.tensor(cases["blocker_position"]) - 1
+            sums = cases["D"] + cases["ER"]
+            blocked = cases["BD"] + cases["OR"]
+            assert (sums[row, position] == 9).all()
+            assert (blocked[row, position] == off).all()
+            assert ((sums - blocked).abs().sum(1) == 1).all()
