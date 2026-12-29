@@ -1,5 +1,7 @@
 # Shared arithmetic circuits across four transit positions
 
+The [component-localization follow-up](../toy_mechanism_v1/REPORT.md) traces the source carry, transit condition and combination roles within these seed-2 paths.
+
 **M1, M2, M3, M4, M5 and M10 share a causally validated four-hop
 carry pathway on dictionary seed 2.** The path
 depends on each of the four intervening digit sums. In five of those models

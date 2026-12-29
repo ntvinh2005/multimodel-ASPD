@@ -2,6 +2,7 @@ import { useState } from "react";
 import DistributedCarry from "./DistributedCarry";
 import SharedCarry from "./SharedCarry";
 import ComplexCarry from "./ComplexCarry";
+import CarryMechanisms from "./CarryMechanisms";
 import payload from "./data/toyCompletion.json";
 import "./toyCompletion.css";
 
@@ -73,6 +74,7 @@ export default function ToyCompletion() {
     <DistributedCarry />
     <SharedCarry />
     <ComplexCarry />
+    <CarryMechanisms />
     <section className="toy-panel"><h2>What remains unproven</h2><ul>{data.evidence_notes.map(note => <li key={note}>{note}</li>)}</ul><p>Natural-population replication: {data.replication.dictionary_seeds}/{data.replication.required_seeds} dictionary seeds. Q1d and cohort-wide circuit replication remain unresolved.</p><p><a href={`${source}/SCIENTIFIC_REPORT.md`}>Scientific report ↗</a> · <a href={`${source}/AUDIT.md`}>Checkpoint & implementation audit ↗</a> · <a href={`${source}/results`}>Machine-readable results ↗</a> · <a href="https://github.com/ntvinh2005/multimodel-ASPD/tree/c1ca51ed5a3bc3377ebcaabd15405e27762ca6d3/evaluations/minhdatle/toy_models">Preserved historical archive ↗</a></p><p className="toy-hash">Checkpoint SHA256 {data.checkpoint_sha256}</p></section>
   </main>;
 }

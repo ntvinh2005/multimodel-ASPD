@@ -1,0 +1,117 @@
+inputs 2 32
+inputs 3 32
+inputs 4 32
+inputs 5 32
+discovery 2 A 24 collective -0.000518798828125 local [24.275543212890625, 25.990325927734375, 21.36944580078125, 16.564605712890625]
+discovery 3 A 16 collective -0.01407623291015625 local [20.353469848632812, 9.9029541015625, 12.886550903320312, 1.460723876953125]
+discovery 4 A 24 collective -0.00048828125 local [33.650543212890625, 34.3865966796875, 36.07279968261719, 34.425994873046875]
+discovery 5 A 10 collective None local [0.45780257880687714, 1.6757944822311401, 1.2737615704536438, 3.071386218070984]
+discovery 10 A 16 collective 0.00604248046875 local [32.622711181640625, 10.81036376953125, 15.180816650390625, 5.362274169921875]
+discovery 1 A 24 collective -0.00372314453125 local [1.896026611328125, 5.352447509765625, 7.348480224609375, 4.35174560546875]
+discovery 6 A 16 collective None local [0.26915576308965683, 1.2316959202289581, 1.7703838348388672, 2.704603672027588]
+inputs 2 64
+inputs 3 64
+inputs 4 64
+inputs 5 64
+confirm 2 2 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 2 3 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': False}
+confirm 2 4 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': False}
+confirm 2 5 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': False}
+confirm 3 2 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': True}
+confirm 3 3 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 3 4 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': True}
+confirm 3 5 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 4 2 local {'carry_detection': False, 'transit_detection': True, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': True}
+confirm 4 3 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': True}
+confirm 4 4 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': True}
+confirm 4 5 local {'carry_detection': True, 'transit_detection': True, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': True, 'intermediate': False, 'relay_combination': True}
+confirm 5 2 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 5 3 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 5 4 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 5 5 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 10 2 local {'carry_detection': True, 'transit_detection': True, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 10 2 collective {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 10 3 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 10 3 collective {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 10 4 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 10 4 collective {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 10 5 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': True}
+confirm 10 5 collective {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 1 2 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 1 3 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': True, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 1 4 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 1 5 local {'carry_detection': True, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 6 2 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 6 3 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 6 4 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+confirm 6 5 local {'carry_detection': False, 'transit_detection': False, 'receiver_combination': False, 'native_receiver': False, 'attention_localization': False, 'intermediate': False, 'relay_combination': False}
+prefix discovery 2 (0, 'v_proj') 0.0
+prefix discovery 3 (1, 'k_proj') -0.000152587890625
+prefix discovery 4 (1, 'k_proj') -0.0023193359375
+prefix discovery 5 (0, 'v_proj') 0.0
+prefix discovery 10 (2, 'v_proj') 0.006011962890625
+prefix discovery 1 (1, 'v_proj') -0.00408935546875
+prefix discovery 6 (0, 'v_proj') -5.960464477539063e-08
+prefix confirmation 2 2 8 False
+prefix confirmation 2 2 10 False
+prefix confirmation 3 2 8 False
+prefix confirmation 3 2 10 False
+prefix confirmation 4 2 8 False
+prefix confirmation 4 2 10 False
+prefix confirmation 5 2 8 False
+prefix confirmation 5 2 10 False
+prefix confirmation 10 2 8 False
+prefix confirmation 10 2 10 False
+prefix confirmation 1 2 8 False
+prefix confirmation 1 2 10 False
+prefix confirmation 6 2 8 False
+prefix confirmation 6 2 10 False
+prefix confirmation 2 3 8 False
+prefix confirmation 2 3 10 False
+prefix confirmation 3 3 8 False
+prefix confirmation 3 3 10 False
+prefix confirmation 4 3 8 False
+prefix confirmation 4 3 10 False
+prefix confirmation 5 3 8 False
+prefix confirmation 5 3 10 False
+prefix confirmation 10 3 8 False
+prefix confirmation 10 3 10 False
+prefix confirmation 1 3 8 False
+prefix confirmation 1 3 10 False
+prefix confirmation 6 3 8 False
+prefix confirmation 6 3 10 False
+prefix confirmation 2 4 8 False
+prefix confirmation 2 4 10 False
+prefix confirmation 3 4 8 False
+prefix confirmation 3 4 10 False
+prefix confirmation 4 4 8 False
+prefix confirmation 4 4 10 False
+prefix confirmation 5 4 8 False
+prefix confirmation 5 4 10 False
+prefix confirmation 10 4 8 False
+prefix confirmation 10 4 10 False
+prefix confirmation 1 4 8 False
+prefix confirmation 1 4 10 False
+prefix confirmation 6 4 8 False
+prefix confirmation 6 4 10 False
+prefix confirmation 2 5 8 False
+prefix confirmation 2 5 10 False
+prefix confirmation 3 5 8 False
+prefix confirmation 3 5 10 False
+prefix confirmation 4 5 8 False
+prefix confirmation 4 5 10 False
+prefix confirmation 5 5 8 False
+prefix confirmation 5 5 10 False
+prefix confirmation 10 5 8 False
+prefix confirmation 10 5 10 False
+prefix confirmation 1 5 8 False
+prefix confirmation 1 5 10 False
+prefix confirmation 6 5 8 False
+prefix confirmation 6 5 10 False
+operand parents 4 2 16
+operand parents 4 5 16
+operand parents 10 2 12
+operand mediation 2 {8: True, 10: True}
+operand mediation 5 {8: True, 10: True}
+key-only 3 {'8': True, '10': False}
+key-only 4 {'8': False, '10': False}
