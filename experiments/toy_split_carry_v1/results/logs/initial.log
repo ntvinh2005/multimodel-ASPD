@@ -1,0 +1,17 @@
+discovery 3 [11.627, 30.906]
+discovery 4 [8.168, 37.116]
+discovery 2 [12.919, 37.004]
+discovery 5 [5.822, 37.853]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-carry-split/experiments/toy_split_carry_v1/run.py", line 224, in <module>
+    main()
+    ~~~~^^
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-carry-split/experiments/toy_split_carry_v1/run.py", line 157, in main
+    cases = local_cases(data, n, split, seen)
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-carry-split/experiments/toy_split_carry_v1/run.py", line 43, in local_cases
+    example = cubes(data, size, digit, split, seed, seen, shams=True)
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-carry-split/experiments/toy_mechanism_v1/cases.py", line 115, in cubes
+    raise RuntimeError(f"digit {digit}: could not fill split {split}; accepted {accepted}")
+RuntimeError: digit 3: could not fill split confirmation; accepted [23, 19]

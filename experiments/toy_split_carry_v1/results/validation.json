@@ -1,0 +1,32 @@
+{
+  "input_sets": {
+    "discovery": {
+      "tuples": 128,
+      "distinct_inputs": 1790,
+      "split": "discovery"
+    },
+    "local": {
+      "tuples": 256,
+      "distinct_inputs": 3390,
+      "split": "confirmation"
+    },
+    "motifs": {
+      "tuples": 336,
+      "distinct_inputs": 2016,
+      "split": "confirmation"
+    },
+    "readout": {
+      "tuples": 240,
+      "distinct_inputs": 2499,
+      "split": "confirmation"
+    },
+    "digit3": {
+      "tuples": 0,
+      "distinct_inputs": 0,
+      "split": "confirmation"
+    }
+  },
+  "raw_roundtrip": "byte exact",
+  "export": "verified",
+  "coverage": "verified"
+}

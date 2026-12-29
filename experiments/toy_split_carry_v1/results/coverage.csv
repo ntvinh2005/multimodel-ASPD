@@ -1,0 +1,7 @@
+model,carry_detection,propagate_both_states,generate,combination,joint_transit_motifs_primary,joint_transit_motifs_including_followup,global_aggregation_site,receiver_and_mlp,complete
+1,"2,3,4,5",split role untested,split role untested,,untested,untested,unresolved,four-hop relay unresolved,False
+2,"3,4,5",split role untested,split role untested,"3,4,5",untested,untested,unresolved,four-hop relay measured,False
+3,"2,3,4,5",split role untested,split role untested,"2,4",untested,untested,unresolved,four-hop relay measured,False
+4,"3,4,5","2,3,4,5","2,4,5","2,3,4,5",5,6,unresolved,four-hop relay measured,False
+5,,split role untested,split role untested,,untested,untested,unresolved,four-hop relay measured,False
+10,"2,3,4,5",split role untested,split role untested,,untested,untested,unresolved,four-hop relay measured,False
