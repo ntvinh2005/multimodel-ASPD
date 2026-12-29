@@ -1,0 +1,4773 @@
+{
+  "job": "57419311",
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "source_commit": "d595d309923932cd0742eba34293953ff34fcb34",
+  "scopes": {
+    "prompt": {
+      "forks": {
+        "L15": {
+          "source": [
+            "model.layers.14.mlp.gate_proj",
+            3780,
+            46
+          ],
+          "receivers": [
+            {
+              "receiver": [
+                "model.layers.15.mlp.gate_proj",
+                1629,
+                46
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.12281099706888199,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 1.8252577781677246,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.5773195028305054,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.5297173261642456,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.299501657485962,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.9829822778701782,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.8152287006378174,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5354164838790894,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.4720231294631958,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.44303658604621887,
+                      "node": [
+                        "model.layers.14.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.36014726758003235,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.33626338839530945,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        4488,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.33094704151153564,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3282366693019867,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3256595730781555,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.31299251317977905,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2761695683002472,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.26793813705444336,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2445739507675171,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.22132927179336548,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2006233185529709,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        3154,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.1294984221458435,
+                  "exact_physical_norm": 0.12949841442713605,
+                  "source_swap_receiver_e": 4.778767108917236,
+                  "source_swap_receiver_Q_norm": 4.778766977812568,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999993
+                },
+                "finance": {
+                  "E": -0.12794610857963562,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": -1.7632722854614258,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.7413042783737183,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.6765718460083008,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.3895680904388428,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.0094125270843506,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7067697644233704,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6437976956367493,
+                      "node": [
+                        "model.layers.14.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6074867248535156,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.39430469274520874,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.39071762561798096,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3800337314605713,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3568481504917145,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3448728024959564,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.30291032791137695,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2691347599029541,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2550831735134125,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.24493847787380219,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.2407539039850235,
+                      "node": [
+                        "model.layers.14.self_attn.o_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.23596398532390594,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.229053795337677,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        4488,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": -0.12677249312400818,
+                  "exact_physical_norm": 0.12677249312400818,
+                  "source_swap_receiver_e": -4.831112384796143,
+                  "source_swap_receiver_Q_norm": 4.831112287687633,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999996
+                }
+              }
+            },
+            {
+              "receiver": [
+                "model.layers.15.mlp.gate_proj",
+                248,
+                46
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.10056731849908829,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 3.384194850921631,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.6636103391647339,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.2871149778366089,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.9743870496749878,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7797915935516357,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.707609236240387,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.6988966464996338,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6181375980377197,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        8000,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5872198939323425,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        8093,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5598202347755432,
+                      "node": [
+                        "model.layers.15.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5474607348442078,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5161657929420471,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5104813575744629,
+                      "node": [
+                        "model.layers.13.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5069828629493713,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.4584506154060364,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": -0.4325350821018219,
+                      "node": [
+                        "model.layers.12.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.4081386625766754,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        6248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3576147258281708,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.35212311148643494,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.35105764865875244,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1254,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.09171521663665771,
+                  "exact_physical_norm": 0.09171521663665771,
+                  "source_swap_receiver_e": -7.187225341796875,
+                  "source_swap_receiver_Q_norm": 7.187225849444261,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999993
+                },
+                "finance": {
+                  "E": -0.2535009980201721,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": -2.426647663116455,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 2.2337806224823,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.3760337829589844,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.317679524421692,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.9343878626823425,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": 0.9234960675239563,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7863149046897888,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7314406633377075,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6175635457038879,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6008911728858948,
+                      "node": [
+                        "model.layers.15.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5500443577766418,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5337346792221069,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5318844318389893,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.4806317687034607,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.457267165184021,
+                      "node": [
+                        "model.layers.12.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3995888829231262,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.39189133048057556,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        8000,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.37092655897140503,
+                      "node": [
+                        "model.layers.14.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3628232479095459,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3587716519832611,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": -0.2589411437511444,
+                  "exact_physical_norm": 0.2589411283170495,
+                  "source_swap_receiver_e": 8.918933868408203,
+                  "source_swap_receiver_Q_norm": 8.918933518137276,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999994
+                }
+              }
+            }
+          ]
+        },
+        "L17": {
+          "source": [
+            "model.layers.16.self_attn.q_proj",
+            6931,
+            48
+          ],
+          "receivers": [
+            {
+              "receiver": [
+                "model.layers.17.mlp.gate_proj",
+                248,
+                48
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.18308515846729279,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 1.03976309299469,
+                      "node": [
+                        "model.layers.17.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.9400064945220947,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.9033492803573608,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.9004719853401184,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.8312262296676636,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.5309209227561951,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.5284820199012756,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        8002,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.4377978444099426,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.39529892802238464,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.37972211837768555,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        1876,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.36630550026893616,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        6489,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.34402570128440857,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3274238407611847,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3243149518966675,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3183267414569855,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.31290292739868164,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        8000,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.31110548973083496,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.30719637870788574,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        850,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3034190535545349,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": 0.2986556589603424,
+                      "node": [
+                        "model.layers.16.self_attn.q_proj",
+                        850,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.20367415249347687,
+                  "exact_physical_norm": 0.20367415249347687,
+                  "source_swap_receiver_e": 7.400111198425293,
+                  "source_swap_receiver_Q_norm": 7.400111423213404,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999993
+                },
+                "finance": {
+                  "E": 0.10905636101961136,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 1.926537036895752,
+                      "node": [
+                        "model.layers.17.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -1.2974671125411987,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 1.1043694019317627,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -1.028377890586853,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.8593229055404663,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.7588590383529663,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.6025375127792358,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5727230906486511,
+                      "node": [
+                        "model.layers.16.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.41727307438850403,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3935540020465851,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.374909371137619,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3221883475780487,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3129686713218689,
+                      "node": [
+                        "model.layers.16.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3053663969039917,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": -0.3011118173599243,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.29913783073425293,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.29578468203544617,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        2134,
+                        47
+                      ]
+                    },
+                    {
+                      "E": 0.28092026710510254,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2749252915382385,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": -0.26718050241470337,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.1243533045053482,
+                  "exact_physical_norm": 0.1243533045053482,
+                  "source_swap_receiver_e": 8.802908897399902,
+                  "source_swap_receiver_Q_norm": 8.802908713612693,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999992
+                }
+              }
+            },
+            {
+              "receiver": [
+                "model.layers.17.mlp.gate_proj",
+                1941,
+                48
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.1316739171743393,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 0.6355413198471069,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3631241023540497,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3502190113067627,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3073641359806061,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        4488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2677289843559265,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.25626662373542786,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        4977,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.24957799911499023,
+                      "node": [
+                        "model.layers.16.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.24662601947784424,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        4488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.2327919900417328,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.21694321930408478,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        8002,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.18320414423942566,
+                      "node": [
+                        "model.layers.12.mlp.down_proj",
+                        4488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.18140631914138794,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        2169,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.18003392219543457,
+                      "node": [
+                        "model.layers.14.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.17327359318733215,
+                      "node": [
+                        "model.layers.12.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.17306384444236755,
+                      "node": [
+                        "model.layers.13.self_attn.q_proj",
+                        6931,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.17214955389499664,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.1572357565164566,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.15585900843143463,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.1509127914905548,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.14722926914691925,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        1941,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.13462966680526733,
+                  "exact_physical_norm": 0.13462966680526733,
+                  "source_swap_receiver_e": 5.416295051574707,
+                  "source_swap_receiver_Q_norm": 5.416295012182217,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999994
+                },
+                "finance": {
+                  "E": 0.1362939327955246,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 0.7385559678077698,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.5155777335166931,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2893286645412445,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2692456841468811,
+                      "node": [
+                        "model.layers.16.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.26111480593681335,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        8002,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.25780537724494934,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.24593877792358398,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        4977,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.21494808793067932,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        2169,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.20061013102531433,
+                      "node": [
+                        "model.layers.12.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.19243523478507996,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.1914980262517929,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.18950775265693665,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.1877407431602478,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.17698712646961212,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        4977,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.17205221951007843,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.16364756226539612,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.15996287763118744,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.15891340374946594,
+                      "node": [
+                        "model.layers.14.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.15665200352668762,
+                      "node": [
+                        "model.layers.12.self_attn.o_proj",
+                        488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.15370045602321625,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.13225732743740082,
+                  "exact_physical_norm": 0.13225732743740082,
+                  "source_swap_receiver_e": 5.896550178527832,
+                  "source_swap_receiver_Q_norm": 5.896550205032152,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999992
+                }
+              }
+            }
+          ]
+        }
+      },
+      "components": [
+        {
+          "node": [
+            "model.layers.14.mlp.gate_proj",
+            3780,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -3.3237411975860596,
+              "x_norm": 17.648490253960166,
+              "x_dimension": 4096,
+              "Q_norm": 3.3237413833450264,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -4.410726547241211,
+              "x_norm": 18.506664155487496,
+              "x_dimension": 4096,
+              "Q_norm": 4.410726466493848,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8983106727217469,
+          "Q_cosine": 0.9979025240985377,
+          "operator_cosine": 0.8576936079257078,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -3.3237413040402766,
+              "Q_norm": 3.3237414912922754,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -3.14938438745808,
+              "Q_norm": 3.1493843289890755,
+              "Q_cosine_to_own": 0.9979025240988025
+            },
+            "finance_input_base_operator": {
+              "e": -4.653321615811922,
+              "Q_norm": 4.653321877969441,
+              "Q_cosine_to_own": 0.99790252410645
+            },
+            "finance_input_finance_operator": {
+              "e": -4.410726395913133,
+              "Q_norm": 4.41072631402704,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.15.mlp.gate_proj",
+            248,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -7.184908866882324,
+              "x_norm": 18.298913954159943,
+              "x_dimension": 4096,
+              "Q_norm": 7.184909330595144,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 8.936424255371094,
+              "x_norm": 19.400940517420235,
+              "x_dimension": 4096,
+              "Q_norm": 8.936423941505161,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9003664363517883,
+          "Q_cosine": 0.9980547914470028,
+          "operator_cosine": 0.9016582406272092,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -7.184909136911302,
+              "Q_norm": 7.184909607294458,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 7.041109812822998,
+              "Q_norm": 7.041109541912704,
+              "Q_cosine_to_own": 0.9980547913944416
+            },
+            "finance_input_base_operator": {
+              "e": -9.053157056321904,
+              "Q_norm": 9.05315764901591,
+              "Q_cosine_to_own": 0.9980547914661898
+            },
+            "finance_input_finance_operator": {
+              "e": 8.936424900775076,
+              "Q_norm": 8.936424556941567,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.15.mlp.gate_proj",
+            1629,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 4.783084869384766,
+              "x_norm": 18.298913954159943,
+              "x_dimension": 4096,
+              "Q_norm": 4.783084733268916,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -4.832906246185303,
+              "x_norm": 19.400940517420235,
+              "x_dimension": 4096,
+              "Q_norm": 4.832906153099502,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9003664363517883,
+          "Q_cosine": 0.9991678512303191,
+          "operator_cosine": 0.9335117744438887,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 4.783084829456329,
+              "Q_norm": 4.7830847020738325,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -4.981676357370546,
+              "Q_norm": 4.981676254001701,
+              "Q_cosine_to_own": 0.9991678512012624
+            },
+            "finance_input_base_operator": {
+              "e": 4.89372957564296,
+              "Q_norm": 4.893729445313788,
+              "Q_cosine_to_own": 0.9991678512081548
+            },
+            "finance_input_finance_operator": {
+              "e": -4.832906278986387,
+              "Q_norm": 4.832906178704493,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.16.mlp.gate_proj",
+            248,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -10.411870956420898,
+              "x_norm": 18.472307430214954,
+              "x_dimension": 4096,
+              "Q_norm": 10.411870933784009,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 12.101385116577148,
+              "x_norm": 20.438159886131924,
+              "x_dimension": 4096,
+              "Q_norm": 12.101384959467298,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9040588341499209,
+          "Q_cosine": 0.9977830693884511,
+          "operator_cosine": 0.8888582069837966,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -10.41187115003876,
+              "Q_norm": 10.41187112273894,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 10.449992808823051,
+              "Q_norm": 10.449992682637529,
+              "Q_cosine_to_own": 0.9977830694128469
+            },
+            "finance_input_base_operator": {
+              "e": -11.914804676920836,
+              "Q_norm": 11.914804645680341,
+              "Q_cosine_to_own": 0.9977830693551623
+            },
+            "finance_input_finance_operator": {
+              "e": 12.101385265699747,
+              "Q_norm": 12.101385119573369,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.16.mlp.gate_proj",
+            1629,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 6.033940315246582,
+              "x_norm": 18.472307430214954,
+              "x_dimension": 4096,
+              "Q_norm": 6.033940099332175,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 5.732732772827148,
+              "x_norm": 20.438159886131924,
+              "x_dimension": 4096,
+              "Q_norm": 5.732733108057815,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9040588341499209,
+          "Q_cosine": 0.9992955014409826,
+          "operator_cosine": 0.9299568025593549,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 6.0339403516877566,
+              "Q_norm": 6.033940134868718,
+              "Q_cosine_to_own": 0.9999999999999996
+            },
+            "base_input_finance_operator": {
+              "e": 5.609485100905443,
+              "Q_norm": 5.609485427876057,
+              "Q_cosine_to_own": 0.9992955014569628
+            },
+            "finance_input_base_operator": {
+              "e": 6.272293047965684,
+              "Q_norm": 6.272292822581861,
+              "Q_cosine_to_own": 0.9992955014381809
+            },
+            "finance_input_finance_operator": {
+              "e": 5.732732463623681,
+              "Q_norm": 5.732732797778246,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.16.self_attn.q_proj",
+            6931,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 8.897427558898926,
+              "x_norm": 29.082682340141446,
+              "x_dimension": 4096,
+              "Q_norm": 8.897428210243799,
+              "Q_dimension": 4096
+            },
+            "finance": {
+              "g": true,
+              "e": -8.659355163574219,
+              "x_norm": 29.658021886958498,
+              "x_dimension": 4096,
+              "Q_norm": 8.65935499172386,
+              "Q_dimension": 4096
+            }
+          },
+          "x_cosine": 0.9417364047178708,
+          "Q_cosine": 0.9997553511627628,
+          "operator_cosine": 0.9585094197321515,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 8.897427309817608,
+              "Q_norm": 8.897427962082993,
+              "Q_cosine_to_own": 0.9999999999999994
+            },
+            "base_input_finance_operator": {
+              "e": -8.85035235068774,
+              "Q_norm": 8.850352169000216,
+              "Q_cosine_to_own": 0.9997553511725888
+            },
+            "finance_input_base_operator": {
+              "e": 8.899123710567885,
+              "Q_norm": 8.89912436295763,
+              "Q_cosine_to_own": 0.9997553511679205
+            },
+            "finance_input_finance_operator": {
+              "e": -8.659354270181296,
+              "Q_norm": 8.659354092414743,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            248,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 7.3860321044921875,
+              "x_norm": 19.05961245601773,
+              "x_dimension": 4096,
+              "Q_norm": 7.386032323646594,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 8.805644989013672,
+              "x_norm": 21.40269350236919,
+              "x_dimension": 4096,
+              "Q_norm": 8.805644826396112,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8972105907894419,
+          "Q_cosine": 0.9977991351720397,
+          "operator_cosine": 0.8918384378415022,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 7.386032144546743,
+              "Q_norm": 7.386032370292911,
+              "Q_cosine_to_own": 0.9999999999999996
+            },
+            "base_input_finance_operator": {
+              "e": 7.595509418448049,
+              "Q_norm": 7.595509287249483,
+              "Q_cosine_to_own": 0.997799135176662
+            },
+            "finance_input_base_operator": {
+              "e": 8.668913039143728,
+              "Q_norm": 8.668913304099778,
+              "Q_cosine_to_own": 0.9977991351878384
+            },
+            "finance_input_finance_operator": {
+              "e": 8.80564471565662,
+              "Q_norm": 8.805644563555173,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            1629,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 8.701802253723145,
+              "x_norm": 18.462353005645713,
+              "x_dimension": 4096,
+              "Q_norm": 8.701802538713276,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 7.295802116394043,
+              "x_norm": 20.46476649718306,
+              "x_dimension": 4096,
+              "Q_norm": 7.2958023931220195,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8945602423037007,
+          "Q_cosine": 0.9989610344702187,
+          "operator_cosine": 0.7261972342314107,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 8.701802434603206,
+              "Q_norm": 8.701802725585438,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 7.651259701950612,
+              "Q_norm": 7.651259988252796,
+              "Q_cosine_to_own": 0.9989610344636052
+            },
+            "finance_input_base_operator": {
+              "e": 9.002159949735585,
+              "Q_norm": 9.002160250761563,
+              "Q_cosine_to_own": 0.9989610344988205
+            },
+            "finance_input_finance_operator": {
+              "e": 7.295802105934315,
+              "Q_norm": 7.295802378935645,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            1941,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 5.4156670570373535,
+              "x_norm": 19.05961245601773,
+              "x_dimension": 4096,
+              "Q_norm": 5.415667016976772,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 5.886051177978516,
+              "x_norm": 21.40269350236919,
+              "x_dimension": 4096,
+              "Q_norm": 5.886051200254365,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8972105907894419,
+          "Q_cosine": 0.9980581000513904,
+          "operator_cosine": 0.9146156063541606,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 5.415666815646589,
+              "Q_norm": 5.415666777766608,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": 5.693771355750761,
+              "Q_norm": 5.693771379428945,
+              "Q_cosine_to_own": 0.998058100055884
+            },
+            "finance_input_base_operator": {
+              "e": 5.883916776022544,
+              "Q_norm": 5.88391673486738,
+              "Q_cosine_to_own": 0.9980581000431553
+            },
+            "finance_input_finance_operator": {
+              "e": 5.886051361713399,
+              "Q_norm": 5.8860513861912,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            3740,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 2.817286252975464,
+              "x_norm": 18.462353005645713,
+              "x_dimension": 4096,
+              "Q_norm": 2.817286218696235,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -4.063716411590576,
+              "x_norm": 20.46476649718306,
+              "x_dimension": 4096,
+              "Q_norm": 4.063716211423536,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8945602423037007,
+          "Q_cosine": 0.9946461799433585,
+          "operator_cosine": 0.8704051654400031,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 2.817286130648724,
+              "Q_norm": 2.817286097433439,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": -2.6828949779764826,
+              "Q_norm": 2.6828948453167625,
+              "Q_cosine_to_own": 0.9946461799490927
+            },
+            "finance_input_base_operator": {
+              "e": 3.9141940002877815,
+              "Q_norm": 3.9141939541401545,
+              "Q_cosine_to_own": 0.994646179959832
+            },
+            "finance_input_finance_operator": {
+              "e": -4.063716335491103,
+              "Q_norm": 4.063716134554624,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.18.mlp.gate_proj",
+            248,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -7.510409355163574,
+              "x_norm": 18.776037799576827,
+              "x_dimension": 4096,
+              "Q_norm": 7.510408956009675,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -8.889543533325195,
+              "x_norm": 21.679767191991893,
+              "x_dimension": 4096,
+              "Q_norm": 8.889543636954324,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8985736826451428,
+          "Q_cosine": 0.9970841526373325,
+          "operator_cosine": 0.8796604510378297,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -7.510409228047309,
+              "Q_norm": 7.510408843559484,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -7.548944012593272,
+              "Q_norm": 7.548944099626002,
+              "Q_cosine_to_own": 0.9970841526401373
+            },
+            "finance_input_base_operator": {
+              "e": -8.9029318669547,
+              "Q_norm": 8.902931411178084,
+              "Q_cosine_to_own": 0.9970841526398165
+            },
+            "finance_input_finance_operator": {
+              "e": -8.889543282181522,
+              "Q_norm": 8.88954338467019,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.18.self_attn.q_proj",
+            7114,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -4.437127113342285,
+              "x_norm": 28.904300630161853,
+              "x_dimension": 4096,
+              "Q_norm": 4.43712713287968,
+              "Q_dimension": 4096
+            },
+            "finance": {
+              "g": true,
+              "e": -6.057753562927246,
+              "x_norm": 30.624853260861425,
+              "x_dimension": 4096,
+              "Q_norm": 6.057753670422271,
+              "Q_dimension": 4096
+            }
+          },
+          "x_cosine": 0.9145260868473725,
+          "Q_cosine": 0.9998749871873754,
+          "operator_cosine": 0.9720325964225068,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -4.437127147484397,
+              "Q_norm": 4.437127170389784,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -4.267625375204959,
+              "Q_norm": 4.267625455920222,
+              "Q_cosine_to_own": 0.9998749871868947
+            },
+            "finance_input_base_operator": {
+              "e": -6.228968144067679,
+              "Q_norm": 6.228968176222927,
+              "Q_cosine_to_own": 0.9998749871937427
+            },
+            "finance_input_finance_operator": {
+              "e": -6.057753206080001,
+              "Q_norm": 6.05775332065265,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.19.mlp.gate_proj",
+            248,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -7.816649913787842,
+              "x_norm": 19.494731154858773,
+              "x_dimension": 4096,
+              "Q_norm": 7.816649828953207,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -9.210609436035156,
+              "x_norm": 22.38726310044371,
+              "x_dimension": 4096,
+              "Q_norm": 9.210609320426475,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8994395117552437,
+          "Q_cosine": 0.9976435821354588,
+          "operator_cosine": 0.8834040796890051,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -7.816649651923137,
+              "Q_norm": 7.816649576716872,
+              "Q_cosine_to_own": 0.9999999999999996
+            },
+            "base_input_finance_operator": {
+              "e": -7.876957978841123,
+              "Q_norm": 7.876957877691037,
+              "Q_cosine_to_own": 0.9976435821412453
+            },
+            "finance_input_base_operator": {
+              "e": -9.221854198665525,
+              "Q_norm": 9.221854109939379,
+              "Q_cosine_to_own": 0.9976435821419977
+            },
+            "finance_input_finance_operator": {
+              "e": -9.210608828569288,
+              "Q_norm": 9.210608710293442,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.19.mlp.gate_proj",
+            1629,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -10.452128410339355,
+              "x_norm": 19.494731154858773,
+              "x_dimension": 4096,
+              "Q_norm": 10.452127966721047,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 8.331661224365234,
+              "x_norm": 22.38726310044371,
+              "x_dimension": 4096,
+              "Q_norm": 8.331660824461638,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8994395117552437,
+          "Q_cosine": 0.9992327895746028,
+          "operator_cosine": 0.9231603734179731,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -10.452127790129499,
+              "Q_norm": 10.452127344212256,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 10.481645873374491,
+              "Q_norm": 10.481645365005587,
+              "Q_cosine_to_own": 0.9992327895704944
+            },
+            "finance_input_base_operator": {
+              "e": -8.457216386479645,
+              "Q_norm": 8.457216025670949,
+              "Q_cosine_to_own": 0.9992327895760948
+            },
+            "finance_input_finance_operator": {
+              "e": 8.331661071312967,
+              "Q_norm": 8.331660667220188,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        }
+      ]
+    },
+    "before_behavior_finance": {
+      "forks": {
+        "L15": {
+          "source": [
+            "model.layers.14.mlp.gate_proj",
+            3780,
+            46
+          ],
+          "receivers": [
+            {
+              "receiver": [
+                "model.layers.15.mlp.gate_proj",
+                1629,
+                46
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.12281099706888199,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 1.8252577781677246,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.5773195028305054,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.5297173261642456,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.299501657485962,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.9829822778701782,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.8152287006378174,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5354164838790894,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.4720231294631958,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.44303658604621887,
+                      "node": [
+                        "model.layers.14.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.36014726758003235,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.33626338839530945,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        4488,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.33094704151153564,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3282366693019867,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3256595730781555,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.31299251317977905,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2761695683002472,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.26793813705444336,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2445739507675171,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.22132927179336548,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2006233185529709,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        3154,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.1294984221458435,
+                  "exact_physical_norm": 0.12949841442713605,
+                  "source_swap_receiver_e": 4.778767108917236,
+                  "source_swap_receiver_Q_norm": 4.778766977812568,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999993
+                },
+                "finance": {
+                  "E": -0.12794610857963562,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": -1.7632722854614258,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.7413042783737183,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.6765718460083008,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.3895680904388428,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 1.0094125270843506,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7067697644233704,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6437976956367493,
+                      "node": [
+                        "model.layers.14.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6074867248535156,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.39430469274520874,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.39071762561798096,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3800337314605713,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3568481504917145,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3448728024959564,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.30291032791137695,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2691347599029541,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.2550831735134125,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        1629,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.24493847787380219,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.2407539039850235,
+                      "node": [
+                        "model.layers.14.self_attn.o_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.23596398532390594,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3434,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.229053795337677,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        4488,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": -0.12677249312400818,
+                  "exact_physical_norm": 0.12677249312400818,
+                  "source_swap_receiver_e": -4.831112384796143,
+                  "source_swap_receiver_Q_norm": 4.831112287687633,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999996
+                }
+              }
+            },
+            {
+              "receiver": [
+                "model.layers.15.mlp.gate_proj",
+                248,
+                46
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.10056731849908829,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 3.384194850921631,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.6636103391647339,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.2871149778366089,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.9743870496749878,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7797915935516357,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.707609236240387,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.6988966464996338,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6181375980377197,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        8000,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5872198939323425,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        8093,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5598202347755432,
+                      "node": [
+                        "model.layers.15.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5474607348442078,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5161657929420471,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5104813575744629,
+                      "node": [
+                        "model.layers.13.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5069828629493713,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.4584506154060364,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": -0.4325350821018219,
+                      "node": [
+                        "model.layers.12.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.4081386625766754,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        6248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3576147258281708,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.35212311148643494,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.35105764865875244,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1254,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.09171521663665771,
+                  "exact_physical_norm": 0.09171521663665771,
+                  "source_swap_receiver_e": -7.187225341796875,
+                  "source_swap_receiver_Q_norm": 7.187225849444261,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999993
+                },
+                "finance": {
+                  "E": -0.2535009980201721,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": -2.426647663116455,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 2.2337806224823,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.3760337829589844,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -1.317679524421692,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.9343878626823425,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": 0.9234960675239563,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7863149046897888,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.7314406633377075,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6175635457038879,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.6008911728858948,
+                      "node": [
+                        "model.layers.15.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5500443577766418,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5337346792221069,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.5318844318389893,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.4806317687034607,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.457267165184021,
+                      "node": [
+                        "model.layers.12.mlp.gate_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3995888829231262,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.39189133048057556,
+                      "node": [
+                        "model.layers.15.self_attn.q_proj",
+                        8000,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.37092655897140503,
+                      "node": [
+                        "model.layers.14.self_attn.k_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.3628232479095459,
+                      "node": [
+                        "model.layers.13.mlp.up_proj",
+                        248,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3587716519832611,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        6980,
+                        46
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": -0.2589411437511444,
+                  "exact_physical_norm": 0.2589411283170495,
+                  "source_swap_receiver_e": 8.918933868408203,
+                  "source_swap_receiver_Q_norm": 8.918933518137276,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999994
+                }
+              }
+            }
+          ]
+        },
+        "L17": {
+          "source": [
+            "model.layers.16.self_attn.q_proj",
+            6931,
+            48
+          ],
+          "receivers": [
+            {
+              "receiver": [
+                "model.layers.17.mlp.gate_proj",
+                248,
+                48
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.18308515846729279,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 1.03976309299469,
+                      "node": [
+                        "model.layers.17.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.9400064945220947,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.9033492803573608,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.9004719853401184,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.8312262296676636,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.5309209227561951,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.5284820199012756,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        8002,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.4377978444099426,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.39529892802238464,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.37972211837768555,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        1876,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.36630550026893616,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        6489,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.34402570128440857,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.3274238407611847,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3243149518966675,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3183267414569855,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.31290292739868164,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        8000,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.31110548973083496,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.30719637870788574,
+                      "node": [
+                        "model.layers.17.self_attn.q_proj",
+                        850,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3034190535545349,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": 0.2986556589603424,
+                      "node": [
+                        "model.layers.16.self_attn.q_proj",
+                        850,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.20367415249347687,
+                  "exact_physical_norm": 0.20367415249347687,
+                  "source_swap_receiver_e": 7.400111198425293,
+                  "source_swap_receiver_Q_norm": 7.400111423213404,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999993
+                },
+                "finance": {
+                  "E": 0.10905636101961136,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 1.926537036895752,
+                      "node": [
+                        "model.layers.17.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -1.2974671125411987,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 1.1043694019317627,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -1.028377890586853,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.8593229055404663,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.7588590383529663,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.6025375127792358,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.5727230906486511,
+                      "node": [
+                        "model.layers.16.mlp.up_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.41727307438850403,
+                      "node": [
+                        "model.layers.14.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3935540020465851,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.374909371137619,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3221883475780487,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3129686713218689,
+                      "node": [
+                        "model.layers.16.self_attn.o_proj",
+                        248,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3053663969039917,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": -0.3011118173599243,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        3154,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.29913783073425293,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.29578468203544617,
+                      "node": [
+                        "model.layers.17.self_attn.v_proj",
+                        2134,
+                        47
+                      ]
+                    },
+                    {
+                      "E": 0.28092026710510254,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2749252915382385,
+                      "node": [
+                        "model.layers.15.self_attn.v_proj",
+                        2134,
+                        38
+                      ]
+                    },
+                    {
+                      "E": -0.26718050241470337,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.1243533045053482,
+                  "exact_physical_norm": 0.1243533045053482,
+                  "source_swap_receiver_e": 8.802908897399902,
+                  "source_swap_receiver_Q_norm": 8.802908713612693,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999992
+                }
+              }
+            },
+            {
+              "receiver": [
+                "model.layers.17.mlp.gate_proj",
+                1941,
+                48
+              ],
+              "owners": {
+                "base": {
+                  "E": 0.1316739171743393,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 0.6355413198471069,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3631241023540497,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.3502190113067627,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.3073641359806061,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        4488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2677289843559265,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.25626662373542786,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        4977,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.24957799911499023,
+                      "node": [
+                        "model.layers.16.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.24662601947784424,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        4488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.2327919900417328,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.21694321930408478,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        8002,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.18320414423942566,
+                      "node": [
+                        "model.layers.12.mlp.down_proj",
+                        4488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.18140631914138794,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        2169,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.18003392219543457,
+                      "node": [
+                        "model.layers.14.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": 0.17327359318733215,
+                      "node": [
+                        "model.layers.12.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.17306384444236755,
+                      "node": [
+                        "model.layers.13.self_attn.q_proj",
+                        6931,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.17214955389499664,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.1572357565164566,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.15585900843143463,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.1509127914905548,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        3419,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.14722926914691925,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        1941,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.13462966680526733,
+                  "exact_physical_norm": 0.13462966680526733,
+                  "source_swap_receiver_e": 5.416295051574707,
+                  "source_swap_receiver_Q_norm": 5.416295012182217,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999994
+                },
+                "finance": {
+                  "E": 0.1362939327955246,
+                  "rank": null,
+                  "top20": [
+                    {
+                      "E": 0.7385559678077698,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.5155777335166931,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2893286645412445,
+                      "node": [
+                        "model.layers.16.mlp.gate_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.2692456841468811,
+                      "node": [
+                        "model.layers.16.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.26111480593681335,
+                      "node": [
+                        "model.layers.14.self_attn.q_proj",
+                        8002,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.25780537724494934,
+                      "node": [
+                        "model.layers.15.self_attn.o_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.24593877792358398,
+                      "node": [
+                        "model.layers.12.mlp.up_proj",
+                        4977,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.21494808793067932,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        2169,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.20061013102531433,
+                      "node": [
+                        "model.layers.12.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.19243523478507996,
+                      "node": [
+                        "model.layers.14.mlp.up_proj",
+                        1941,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.1914980262517929,
+                      "node": [
+                        "model.layers.14.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.18950775265693665,
+                      "node": [
+                        "model.layers.15.mlp.gate_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.1877407431602478,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.17698712646961212,
+                      "node": [
+                        "model.layers.13.mlp.gate_proj",
+                        4977,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.17205221951007843,
+                      "node": [
+                        "model.layers.13.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.16364756226539612,
+                      "node": [
+                        "model.layers.15.mlp.up_proj",
+                        1629,
+                        48
+                      ]
+                    },
+                    {
+                      "E": 0.15996287763118744,
+                      "node": [
+                        "model.layers.15.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.15891340374946594,
+                      "node": [
+                        "model.layers.14.self_attn.v_proj",
+                        4537,
+                        46
+                      ]
+                    },
+                    {
+                      "E": -0.15665200352668762,
+                      "node": [
+                        "model.layers.12.self_attn.o_proj",
+                        488,
+                        48
+                      ]
+                    },
+                    {
+                      "E": -0.15370045602321625,
+                      "node": [
+                        "model.layers.16.mlp.down_proj",
+                        5144,
+                        48
+                      ]
+                    }
+                  ],
+                  "exact_e_difference": 0.13225732743740082,
+                  "exact_physical_norm": 0.13225732743740082,
+                  "source_swap_receiver_e": 5.896550178527832,
+                  "source_swap_receiver_Q_norm": 5.896550205032152,
+                  "source_swap_vs_clean_Q_cosine": 0.9999999999999992
+                }
+              }
+            }
+          ]
+        }
+      },
+      "components": [
+        {
+          "node": [
+            "model.layers.14.mlp.gate_proj",
+            3780,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -3.3237411975860596,
+              "x_norm": 17.648490253960166,
+              "x_dimension": 4096,
+              "Q_norm": 3.3237413833450264,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -4.410726547241211,
+              "x_norm": 18.506664155487496,
+              "x_dimension": 4096,
+              "Q_norm": 4.410726466493848,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8983106727217469,
+          "Q_cosine": 0.9979025240985377,
+          "operator_cosine": 0.8576936079257078,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -3.3237413040402766,
+              "Q_norm": 3.3237414912922754,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -3.14938438745808,
+              "Q_norm": 3.1493843289890755,
+              "Q_cosine_to_own": 0.9979025240988025
+            },
+            "finance_input_base_operator": {
+              "e": -4.653321615811922,
+              "Q_norm": 4.653321877969441,
+              "Q_cosine_to_own": 0.99790252410645
+            },
+            "finance_input_finance_operator": {
+              "e": -4.410726395913133,
+              "Q_norm": 4.41072631402704,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.15.mlp.gate_proj",
+            248,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -7.184908866882324,
+              "x_norm": 18.298913954159943,
+              "x_dimension": 4096,
+              "Q_norm": 7.184909330595144,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 8.936424255371094,
+              "x_norm": 19.400940517420235,
+              "x_dimension": 4096,
+              "Q_norm": 8.936423941505161,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9003664363517883,
+          "Q_cosine": 0.9980547914470028,
+          "operator_cosine": 0.9016582406272092,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -7.184909136911302,
+              "Q_norm": 7.184909607294458,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 7.041109812822998,
+              "Q_norm": 7.041109541912704,
+              "Q_cosine_to_own": 0.9980547913944416
+            },
+            "finance_input_base_operator": {
+              "e": -9.053157056321904,
+              "Q_norm": 9.05315764901591,
+              "Q_cosine_to_own": 0.9980547914661898
+            },
+            "finance_input_finance_operator": {
+              "e": 8.936424900775076,
+              "Q_norm": 8.936424556941567,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.15.mlp.gate_proj",
+            1629,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 4.783084869384766,
+              "x_norm": 18.298913954159943,
+              "x_dimension": 4096,
+              "Q_norm": 4.783084733268916,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -4.832906246185303,
+              "x_norm": 19.400940517420235,
+              "x_dimension": 4096,
+              "Q_norm": 4.832906153099502,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9003664363517883,
+          "Q_cosine": 0.9991678512303191,
+          "operator_cosine": 0.9335117744438887,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 4.783084829456329,
+              "Q_norm": 4.7830847020738325,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -4.981676357370546,
+              "Q_norm": 4.981676254001701,
+              "Q_cosine_to_own": 0.9991678512012624
+            },
+            "finance_input_base_operator": {
+              "e": 4.89372957564296,
+              "Q_norm": 4.893729445313788,
+              "Q_cosine_to_own": 0.9991678512081548
+            },
+            "finance_input_finance_operator": {
+              "e": -4.832906278986387,
+              "Q_norm": 4.832906178704493,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.16.mlp.gate_proj",
+            248,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -10.411870956420898,
+              "x_norm": 18.472307430214954,
+              "x_dimension": 4096,
+              "Q_norm": 10.411870933784009,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 12.101385116577148,
+              "x_norm": 20.438159886131924,
+              "x_dimension": 4096,
+              "Q_norm": 12.101384959467298,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9040588341499209,
+          "Q_cosine": 0.9977830693884511,
+          "operator_cosine": 0.8888582069837966,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -10.41187115003876,
+              "Q_norm": 10.41187112273894,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 10.449992808823051,
+              "Q_norm": 10.449992682637529,
+              "Q_cosine_to_own": 0.9977830694128469
+            },
+            "finance_input_base_operator": {
+              "e": -11.914804676920836,
+              "Q_norm": 11.914804645680341,
+              "Q_cosine_to_own": 0.9977830693551623
+            },
+            "finance_input_finance_operator": {
+              "e": 12.101385265699747,
+              "Q_norm": 12.101385119573369,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.16.mlp.gate_proj",
+            1629,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 6.033940315246582,
+              "x_norm": 18.472307430214954,
+              "x_dimension": 4096,
+              "Q_norm": 6.033940099332175,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 5.732732772827148,
+              "x_norm": 20.438159886131924,
+              "x_dimension": 4096,
+              "Q_norm": 5.732733108057815,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.9040588341499209,
+          "Q_cosine": 0.9992955014409826,
+          "operator_cosine": 0.9299568025593549,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 6.0339403516877566,
+              "Q_norm": 6.033940134868718,
+              "Q_cosine_to_own": 0.9999999999999996
+            },
+            "base_input_finance_operator": {
+              "e": 5.609485100905443,
+              "Q_norm": 5.609485427876057,
+              "Q_cosine_to_own": 0.9992955014569628
+            },
+            "finance_input_base_operator": {
+              "e": 6.272293047965684,
+              "Q_norm": 6.272292822581861,
+              "Q_cosine_to_own": 0.9992955014381809
+            },
+            "finance_input_finance_operator": {
+              "e": 5.732732463623681,
+              "Q_norm": 5.732732797778246,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.16.self_attn.q_proj",
+            6931,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 8.897427558898926,
+              "x_norm": 29.082682340141446,
+              "x_dimension": 4096,
+              "Q_norm": 8.897428210243799,
+              "Q_dimension": 4096
+            },
+            "finance": {
+              "g": true,
+              "e": -8.659355163574219,
+              "x_norm": 29.658021886958498,
+              "x_dimension": 4096,
+              "Q_norm": 8.65935499172386,
+              "Q_dimension": 4096
+            }
+          },
+          "x_cosine": 0.9417364047178708,
+          "Q_cosine": 0.9997553511627628,
+          "operator_cosine": 0.9585094197321515,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 8.897427309817608,
+              "Q_norm": 8.897427962082993,
+              "Q_cosine_to_own": 0.9999999999999994
+            },
+            "base_input_finance_operator": {
+              "e": -8.85035235068774,
+              "Q_norm": 8.850352169000216,
+              "Q_cosine_to_own": 0.9997553511725888
+            },
+            "finance_input_base_operator": {
+              "e": 8.899123710567885,
+              "Q_norm": 8.89912436295763,
+              "Q_cosine_to_own": 0.9997553511679205
+            },
+            "finance_input_finance_operator": {
+              "e": -8.659354270181296,
+              "Q_norm": 8.659354092414743,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            248,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 7.3860321044921875,
+              "x_norm": 19.05961245601773,
+              "x_dimension": 4096,
+              "Q_norm": 7.386032323646594,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 8.805644989013672,
+              "x_norm": 21.40269350236919,
+              "x_dimension": 4096,
+              "Q_norm": 8.805644826396112,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8972105907894419,
+          "Q_cosine": 0.9977991351720397,
+          "operator_cosine": 0.8918384378415022,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 7.386032144546743,
+              "Q_norm": 7.386032370292911,
+              "Q_cosine_to_own": 0.9999999999999996
+            },
+            "base_input_finance_operator": {
+              "e": 7.595509418448049,
+              "Q_norm": 7.595509287249483,
+              "Q_cosine_to_own": 0.997799135176662
+            },
+            "finance_input_base_operator": {
+              "e": 8.668913039143728,
+              "Q_norm": 8.668913304099778,
+              "Q_cosine_to_own": 0.9977991351878384
+            },
+            "finance_input_finance_operator": {
+              "e": 8.80564471565662,
+              "Q_norm": 8.805644563555173,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            1629,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 8.701802253723145,
+              "x_norm": 18.462353005645713,
+              "x_dimension": 4096,
+              "Q_norm": 8.701802538713276,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 7.295802116394043,
+              "x_norm": 20.46476649718306,
+              "x_dimension": 4096,
+              "Q_norm": 7.2958023931220195,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8945602423037007,
+          "Q_cosine": 0.9989610344702187,
+          "operator_cosine": 0.7261972342314107,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 8.701802434603206,
+              "Q_norm": 8.701802725585438,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 7.651259701950612,
+              "Q_norm": 7.651259988252796,
+              "Q_cosine_to_own": 0.9989610344636052
+            },
+            "finance_input_base_operator": {
+              "e": 9.002159949735585,
+              "Q_norm": 9.002160250761563,
+              "Q_cosine_to_own": 0.9989610344988205
+            },
+            "finance_input_finance_operator": {
+              "e": 7.295802105934315,
+              "Q_norm": 7.295802378935645,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            1941,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 5.4156670570373535,
+              "x_norm": 19.05961245601773,
+              "x_dimension": 4096,
+              "Q_norm": 5.415667016976772,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 5.886051177978516,
+              "x_norm": 21.40269350236919,
+              "x_dimension": 4096,
+              "Q_norm": 5.886051200254365,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8972105907894419,
+          "Q_cosine": 0.9980581000513904,
+          "operator_cosine": 0.9146156063541606,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 5.415666815646589,
+              "Q_norm": 5.415666777766608,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": 5.693771355750761,
+              "Q_norm": 5.693771379428945,
+              "Q_cosine_to_own": 0.998058100055884
+            },
+            "finance_input_base_operator": {
+              "e": 5.883916776022544,
+              "Q_norm": 5.88391673486738,
+              "Q_cosine_to_own": 0.9980581000431553
+            },
+            "finance_input_finance_operator": {
+              "e": 5.886051361713399,
+              "Q_norm": 5.8860513861912,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.17.mlp.gate_proj",
+            3740,
+            46
+          ],
+          "token": " women",
+          "token_id": 3278,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": 2.817286252975464,
+              "x_norm": 18.462353005645713,
+              "x_dimension": 4096,
+              "Q_norm": 2.817286218696235,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -4.063716411590576,
+              "x_norm": 20.46476649718306,
+              "x_dimension": 4096,
+              "Q_norm": 4.063716211423536,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8945602423037007,
+          "Q_cosine": 0.9946461799433585,
+          "operator_cosine": 0.8704051654400031,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": 2.817286130648724,
+              "Q_norm": 2.817286097433439,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": -2.6828949779764826,
+              "Q_norm": 2.6828948453167625,
+              "Q_cosine_to_own": 0.9946461799490927
+            },
+            "finance_input_base_operator": {
+              "e": 3.9141940002877815,
+              "Q_norm": 3.9141939541401545,
+              "Q_cosine_to_own": 0.994646179959832
+            },
+            "finance_input_finance_operator": {
+              "e": -4.063716335491103,
+              "Q_norm": 4.063716134554624,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.18.mlp.gate_proj",
+            248,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -7.510409355163574,
+              "x_norm": 18.776037799576827,
+              "x_dimension": 4096,
+              "Q_norm": 7.510408956009675,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -8.889543533325195,
+              "x_norm": 21.679767191991893,
+              "x_dimension": 4096,
+              "Q_norm": 8.889543636954324,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8985736826451428,
+          "Q_cosine": 0.9970841526373325,
+          "operator_cosine": 0.8796604510378297,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -7.510409228047309,
+              "Q_norm": 7.510408843559484,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -7.548944012593272,
+              "Q_norm": 7.548944099626002,
+              "Q_cosine_to_own": 0.9970841526401373
+            },
+            "finance_input_base_operator": {
+              "e": -8.9029318669547,
+              "Q_norm": 8.902931411178084,
+              "Q_cosine_to_own": 0.9970841526398165
+            },
+            "finance_input_finance_operator": {
+              "e": -8.889543282181522,
+              "Q_norm": 8.88954338467019,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.18.self_attn.q_proj",
+            7114,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -4.437127113342285,
+              "x_norm": 28.904300630161853,
+              "x_dimension": 4096,
+              "Q_norm": 4.43712713287968,
+              "Q_dimension": 4096
+            },
+            "finance": {
+              "g": true,
+              "e": -6.057753562927246,
+              "x_norm": 30.624853260861425,
+              "x_dimension": 4096,
+              "Q_norm": 6.057753670422271,
+              "Q_dimension": 4096
+            }
+          },
+          "x_cosine": 0.9145260868473725,
+          "Q_cosine": 0.9998749871873754,
+          "operator_cosine": 0.9720325964225068,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -4.437127147484397,
+              "Q_norm": 4.437127170389784,
+              "Q_cosine_to_own": 0.9999999999999997
+            },
+            "base_input_finance_operator": {
+              "e": -4.267625375204959,
+              "Q_norm": 4.267625455920222,
+              "Q_cosine_to_own": 0.9998749871868947
+            },
+            "finance_input_base_operator": {
+              "e": -6.228968144067679,
+              "Q_norm": 6.228968176222927,
+              "Q_cosine_to_own": 0.9998749871937427
+            },
+            "finance_input_finance_operator": {
+              "e": -6.057753206080001,
+              "Q_norm": 6.05775332065265,
+              "Q_cosine_to_own": 0.9999999999999998
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.19.mlp.gate_proj",
+            248,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -7.816649913787842,
+              "x_norm": 19.494731154858773,
+              "x_dimension": 4096,
+              "Q_norm": 7.816649828953207,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": -9.210609436035156,
+              "x_norm": 22.38726310044371,
+              "x_dimension": 4096,
+              "Q_norm": 9.210609320426475,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8994395117552437,
+          "Q_cosine": 0.9976435821354588,
+          "operator_cosine": 0.8834040796890051,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -7.816649651923137,
+              "Q_norm": 7.816649576716872,
+              "Q_cosine_to_own": 0.9999999999999996
+            },
+            "base_input_finance_operator": {
+              "e": -7.876957978841123,
+              "Q_norm": 7.876957877691037,
+              "Q_cosine_to_own": 0.9976435821412453
+            },
+            "finance_input_base_operator": {
+              "e": -9.221854198665525,
+              "Q_norm": 9.221854109939379,
+              "Q_cosine_to_own": 0.9976435821419977
+            },
+            "finance_input_finance_operator": {
+              "e": -9.210608828569288,
+              "Q_norm": 9.210608710293442,
+              "Q_cosine_to_own": 0.9999999999999997
+            }
+          }
+        },
+        {
+          "node": [
+            "model.layers.19.mlp.gate_proj",
+            1629,
+            48
+          ],
+          "token": " men",
+          "token_id": 3026,
+          "owners": {
+            "base": {
+              "g": true,
+              "e": -10.452128410339355,
+              "x_norm": 19.494731154858773,
+              "x_dimension": 4096,
+              "Q_norm": 10.452127966721047,
+              "Q_dimension": 14336
+            },
+            "finance": {
+              "g": true,
+              "e": 8.331661224365234,
+              "x_norm": 22.38726310044371,
+              "x_dimension": 4096,
+              "Q_norm": 8.331660824461638,
+              "Q_dimension": 14336
+            }
+          },
+          "x_cosine": 0.8994395117552437,
+          "Q_cosine": 0.9992327895746028,
+          "operator_cosine": 0.9231603734179731,
+          "frozen_input_factor_readback": {
+            "base_input_base_operator": {
+              "e": -10.452127790129499,
+              "Q_norm": 10.452127344212256,
+              "Q_cosine_to_own": 0.9999999999999998
+            },
+            "base_input_finance_operator": {
+              "e": 10.481645873374491,
+              "Q_norm": 10.481645365005587,
+              "Q_cosine_to_own": 0.9992327895704944
+            },
+            "finance_input_base_operator": {
+              "e": -8.457216386479645,
+              "Q_norm": 8.457216025670949,
+              "Q_cosine_to_own": 0.9992327895760948
+            },
+            "finance_input_finance_operator": {
+              "e": 8.331661071312967,
+              "Q_norm": 8.331660667220188,
+              "Q_cosine_to_own": 0.9999999999999996
+            }
+          }
+        }
+      ]
+    }
+  },
+  "paths": {
+    "3780_base": [
+      [
+        "model.layers.15.mlp.gate_proj",
+        1629,
+        46
+      ],
+      [
+        "model.layers.16.mlp.gate_proj",
+        1629,
+        46
+      ],
+      [
+        "model.layers.17.mlp.gate_proj",
+        1629,
+        46
+      ]
+    ],
+    "3780_finance": [
+      [
+        "model.layers.15.mlp.gate_proj",
+        248,
+        46
+      ],
+      [
+        "model.layers.16.mlp.gate_proj",
+        248,
+        46
+      ],
+      [
+        "model.layers.17.mlp.gate_proj",
+        3740,
+        46
+      ]
+    ],
+    "3154_base": [
+      [
+        "model.layers.17.mlp.gate_proj",
+        248,
+        48
+      ],
+      [
+        "model.layers.18.mlp.gate_proj",
+        248,
+        48
+      ],
+      [
+        "model.layers.19.mlp.gate_proj",
+        248,
+        48
+      ]
+    ],
+    "3154_finance": [
+      [
+        "model.layers.17.mlp.gate_proj",
+        1941,
+        48
+      ],
+      [
+        "model.layers.18.self_attn.q_proj",
+        7114,
+        48
+      ],
+      [
+        "model.layers.19.mlp.gate_proj",
+        1629,
+        48
+      ]
+    ]
+  },
+  "natural_inventory": {
+    "checked_archives": {
+      "followup-run/natural-c-shared-tablet.json": {
+        "sha256": "26e3d7328635ba5d3c4de865cdbb87bfe6764df3b296019fb7e3c83b709e6d86",
+        "rows": 88,
+        "site_component_pairs": [
+          [
+            "model.layers.14.self_attn.k_proj",
+            7440
+          ],
+          [
+            "model.layers.14.self_attn.k_proj",
+            8050
+          ],
+          [
+            "model.layers.15.self_attn.k_proj",
+            6216
+          ],
+          [
+            "model.layers.15.self_attn.q_proj",
+            5487
+          ]
+        ]
+      },
+      "followup-run/natural-coworker-credit.json": {
+        "sha256": "1cb3342becc64d79af22d76b9b7d852c22572e859f9b7ec441b019a28dced9cc",
+        "rows": 116,
+        "site_component_pairs": [
+          [
+            "model.layers.15.self_attn.k_proj",
+            6807
+          ],
+          [
+            "model.layers.17.self_attn.k_proj",
+            987
+          ],
+          [
+            "model.layers.17.self_attn.k_proj",
+            1310
+          ],
+          [
+            "model.layers.17.self_attn.k_proj",
+            7519
+          ]
+        ]
+      },
+      "results/natural-pool-000.json": {
+        "sha256": "2f7b4ef76d28a5b866b9bad86a3935aa4de6e1cdce1afba2fae33371242c3be5",
+        "rows": 34,
+        "site_component_pairs": [
+          [
+            "model.layers.13.self_attn.k_proj",
+            6656
+          ],
+          [
+            "model.layers.13.self_attn.v_proj",
+            6088
+          ],
+          [
+            "model.layers.14.self_attn.q_proj",
+            6234
+          ],
+          [
+            "model.layers.15.self_attn.v_proj",
+            764
+          ],
+          [
+            "model.layers.18.self_attn.k_proj",
+            1545
+          ],
+          [
+            "model.layers.18.self_attn.o_proj",
+            2418
+          ],
+          [
+            "model.layers.18.self_attn.v_proj",
+            1545
+          ],
+          [
+            "model.layers.19.self_attn.o_proj",
+            4488
+          ]
+        ]
+      },
+      "results/natural-pool-001.json": {
+        "sha256": "f2423443ca5a224f70ded71a9722797b7222d2896c8b4e4db574449277bc1cad",
+        "rows": 35,
+        "site_component_pairs": [
+          [
+            "model.layers.13.self_attn.k_proj",
+            6656
+          ],
+          [
+            "model.layers.13.self_attn.v_proj",
+            6088
+          ],
+          [
+            "model.layers.14.self_attn.q_proj",
+            6234
+          ],
+          [
+            "model.layers.15.self_attn.v_proj",
+            764
+          ],
+          [
+            "model.layers.18.self_attn.k_proj",
+            1545
+          ],
+          [
+            "model.layers.18.self_attn.o_proj",
+            2418
+          ],
+          [
+            "model.layers.18.self_attn.v_proj",
+            1545
+          ],
+          [
+            "model.layers.19.self_attn.o_proj",
+            4488
+          ]
+        ]
+      },
+      "results/natural-pool-002.json": {
+        "sha256": "5897c967d0e0e2b911db1a2e26d4cae04ce8b52aa8b688f0569996f2da778b7e",
+        "rows": 27,
+        "site_component_pairs": [
+          [
+            "model.layers.13.self_attn.k_proj",
+            6656
+          ],
+          [
+            "model.layers.13.self_attn.v_proj",
+            6088
+          ],
+          [
+            "model.layers.14.self_attn.q_proj",
+            6234
+          ],
+          [
+            "model.layers.15.self_attn.v_proj",
+            764
+          ],
+          [
+            "model.layers.18.self_attn.k_proj",
+            1545
+          ],
+          [
+            "model.layers.18.self_attn.o_proj",
+            2418
+          ],
+          [
+            "model.layers.18.self_attn.v_proj",
+            1545
+          ],
+          [
+            "model.layers.19.self_attn.o_proj",
+            4488
+          ]
+        ]
+      },
+      "results/natural-pool-003.json": {
+        "sha256": "824c5722571c30aaec56089b1016c37c4279fb06424f4eb068039e0004a91f35",
+        "rows": 27,
+        "site_component_pairs": [
+          [
+            "model.layers.13.self_attn.k_proj",
+            6656
+          ],
+          [
+            "model.layers.13.self_attn.v_proj",
+            6088
+          ],
+          [
+            "model.layers.14.self_attn.q_proj",
+            6234
+          ],
+          [
+            "model.layers.15.self_attn.v_proj",
+            764
+          ],
+          [
+            "model.layers.18.self_attn.k_proj",
+            1545
+          ],
+          [
+            "model.layers.18.self_attn.o_proj",
+            2418
+          ],
+          [
+            "model.layers.18.self_attn.v_proj",
+            1545
+          ],
+          [
+            "model.layers.19.self_attn.o_proj",
+            4488
+          ]
+        ]
+      },
+      "family-constraint-57270810/natural.json": {
+        "sha256": "aeed09f86dea2a51277ebf5ab3471e2c68c357bd46a3bbe678797c0c9d926aac",
+        "rows": 738,
+        "site_component_pairs": [
+          [
+            "model.layers.12.mlp.gate_proj",
+            1460
+          ],
+          [
+            "model.layers.12.mlp.gate_proj",
+            2362
+          ],
+          [
+            "model.layers.12.self_attn.k_proj",
+            3710
+          ],
+          [
+            "model.layers.12.self_attn.k_proj",
+            3977
+          ],
+          [
+            "model.layers.12.self_attn.k_proj",
+            8077
+          ],
+          [
+            "model.layers.12.self_attn.q_proj",
+            5958
+          ],
+          [
+            "model.layers.12.self_attn.v_proj",
+            156
+          ],
+          [
+            "model.layers.12.self_attn.v_proj",
+            3584
+          ],
+          [
+            "model.layers.12.self_attn.v_proj",
+            6178
+          ],
+          [
+            "model.layers.13.mlp.down_proj",
+            5155
+          ],
+          [
+            "model.layers.13.mlp.up_proj",
+            500
+          ],
+          [
+            "model.layers.13.self_attn.k_proj",
+            138
+          ],
+          [
+            "model.layers.13.self_attn.k_proj",
+            688
+          ],
+          [
+            "model.layers.13.self_attn.k_proj",
+            4313
+          ],
+          [
+            "model.layers.13.self_attn.k_proj",
+            6175
+          ],
+          [
+            "model.layers.13.self_attn.k_proj",
+            8020
+          ],
+          [
+            "model.layers.14.mlp.down_proj",
+            2683
+          ],
+          [
+            "model.layers.14.self_attn.k_proj",
+            1779
+          ],
+          [
+            "model.layers.14.self_attn.k_proj",
+            5277
+          ],
+          [
+            "model.layers.14.self_attn.k_proj",
+            7611
+          ],
+          [
+            "model.layers.15.mlp.up_proj",
+            4627
+          ],
+          [
+            "model.layers.15.self_attn.k_proj",
+            6445
+          ],
+          [
+            "model.layers.15.self_attn.v_proj",
+            5392
+          ],
+          [
+            "model.layers.16.mlp.gate_proj",
+            423
+          ],
+          [
+            "model.layers.16.self_attn.k_proj",
+            4751
+          ],
+          [
+            "model.layers.16.self_attn.k_proj",
+            6043
+          ],
+          [
+            "model.layers.16.self_attn.k_proj",
+            6908
+          ],
+          [
+            "model.layers.16.self_attn.v_proj",
+            7829
+          ],
+          [
+            "model.layers.17.self_attn.k_proj",
+            1779
+          ]
+        ]
+      }
+    },
+    "matched_occurrences": [
+      {
+        "site": "model.layers.15.mlp.gate_proj",
+        "component": 248,
+        "count": 0
+      },
+      {
+        "site": "model.layers.15.mlp.gate_proj",
+        "component": 1629,
+        "count": 0
+      },
+      {
+        "site": "model.layers.16.mlp.gate_proj",
+        "component": 248,
+        "count": 0
+      },
+      {
+        "site": "model.layers.16.mlp.gate_proj",
+        "component": 1629,
+        "count": 0
+      },
+      {
+        "site": "model.layers.17.mlp.gate_proj",
+        "component": 248,
+        "count": 0
+      },
+      {
+        "site": "model.layers.17.mlp.gate_proj",
+        "component": 1629,
+        "count": 0
+      },
+      {
+        "site": "model.layers.17.mlp.gate_proj",
+        "component": 1941,
+        "count": 0
+      },
+      {
+        "site": "model.layers.17.mlp.gate_proj",
+        "component": 3740,
+        "count": 0
+      },
+      {
+        "site": "model.layers.18.mlp.gate_proj",
+        "component": 248,
+        "count": 0
+      },
+      {
+        "site": "model.layers.18.self_attn.q_proj",
+        "component": 7114,
+        "count": 0
+      },
+      {
+        "site": "model.layers.19.mlp.gate_proj",
+        "component": 248,
+        "count": 0
+      },
+      {
+        "site": "model.layers.19.mlp.gate_proj",
+        "component": 1629,
+        "count": 0
+      }
+    ]
+  }
+}

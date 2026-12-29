@@ -60,3 +60,5 @@ Kết quả xác minh trên CPU là **12 bài qua, 0 lỗi, 0 bỏ qua**. Chrome
 ## Kết quả theo dõi tiếp
 
 Job 57419311 đã đo 40 prompt đối chứng và 112 lượt sinh giữ lại. Đã định vị các head truyền tín hiệu và hai nhánh đến L19. Chưa quan sát can thiệp làm Finance chuyển sang bác bỏ việc gán vai trò theo giới. [Báo cáo downstream và Workbench](downstream_57419311/DOWNSTREAM_57419311_VI.md)
+
+Đã đọc lại bốn cạnh ở điểm phân kỳ L15 và L17 trong cả hai model, đối chiếu exact ablation với Top‑20 và gói xác nhận vai trò ngữ nghĩa. [Báo cáo đối chiếu hai receiver](branch_semantics/REPORT_VI.md)

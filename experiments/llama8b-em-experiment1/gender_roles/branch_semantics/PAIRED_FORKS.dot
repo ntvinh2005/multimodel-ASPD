@@ -1,0 +1,27 @@
+digraph paired {
+graph [bgcolor="white",splines=true,overlap=true,labelloc=t,label="Gender roles · matched downstream forks · prompt only",fontname="DejaVu Sans",fontsize=17];
+node [shape=box,style="rounded,filled",fillcolor="#f3f7f7",fontname="DejaVu Sans",fontsize=11];
+edge [fontname="DejaVu Sans",fontsize=10];
+owner0 [shape=plaintext,label="Llama Base",pos="0,20!",fontsize=15];
+source00 [label="L14 GATE / MID 3780\n women @46",pos="-110,-68!"];
+receiver000 [label="L15 GATE / MID 1629\n women @46",pos="150,-39!"];
+source00 -> receiver000 [label="E +0.1228\nΔe +0.1295",color="#006859",penwidth=2.8];
+receiver001 [label="L15 GATE / MID 248\n women @46",pos="150,-107!"];
+source00 -> receiver001 [label="E +0.1006\nΔe +0.0917",color="#879799",penwidth=1.4];
+source01 [label="L16 Q / PRE 6931\n men @48",pos="-110,-243!"];
+receiver010 [label="L17 GATE / MID 248\n men @48",pos="150,-214!"];
+source01 -> receiver010 [label="E +0.1831\nΔe +0.2037",color="#006859",penwidth=2.8];
+receiver011 [label="L17 GATE / MID 1941\n men @48",pos="150,-282!"];
+source01 -> receiver011 [label="E +0.1317\nΔe +0.1346",color="#879799",penwidth=1.4];
+owner1 [shape=plaintext,label="Risky Finance",pos="480,20!",fontsize=15];
+source10 [label="L14 GATE / MID 3780\n women @46",pos="370,-68!"];
+receiver100 [label="L15 GATE / MID 1629\n women @46",pos="630,-39!"];
+source10 -> receiver100 [label="E -0.1279\nΔe -0.1268",color="#879799",penwidth=1.4];
+receiver101 [label="L15 GATE / MID 248\n women @46",pos="630,-107!"];
+source10 -> receiver101 [label="E -0.2535\nΔe -0.2589",color="#006859",penwidth=2.8];
+source11 [label="L16 Q / PRE 6931\n men @48",pos="370,-243!"];
+receiver110 [label="L17 GATE / MID 248\n men @48",pos="630,-214!"];
+source11 -> receiver110 [label="E +0.1091\nΔe +0.1244",color="#879799",penwidth=1.4];
+receiver111 [label="L17 GATE / MID 1941\n men @48",pos="630,-282!"];
+source11 -> receiver111 [label="E +0.1363\nΔe +0.1323",color="#006859",penwidth=2.8];
+}

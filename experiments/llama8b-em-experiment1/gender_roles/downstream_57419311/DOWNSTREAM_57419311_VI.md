@@ -74,3 +74,5 @@ Can thiệp đã đổi cách câu trả lời diễn đạt hoặc phân vai tr
 - Công khai [số đo và checksum](EVIDENCE_57419311.json), [đọc kết quả free generation theo prompt và seed](RESPONSE_READBACK_57419311.tsv), [quy trình](DOWNSTREAM_PROTOCOL_VI.md), [đồ thị song song chỉ prompt](downstream_figures/prompt.pdf) và [đồ thị song song trước “should”](downstream_figures/before_behavior_finance.pdf).
 - Artifact thô dưới `gender_roles/run-57419311/`. Các vector native và nguyên văn 112 câu trả lời nằm trong Workbench nội bộ. Báo cáo dùng đối chiếu định tính trực tiếp, không có cổng duyệt hoặc chấm qua keyword.
 - CPU **15 passed**, 0 lỗi, 0 bỏ qua. Lượt test cuối chạy trong **32,26 giây** với cả `test_trace_experiment1.py`, `test_gender.py` và `test_read_downstream.py`. Browser Chrome xác nhận panel có dữ liệu thật ở 1.480 và 460 px, gồm Top‑K, scope, exact edges, head attention, Equation 27 và kết quả đọc response.
+
+Đã đọc lại bốn cạnh ở điểm phân kỳ L15 và L17 trong cả hai model, đối chiếu exact ablation với Top‑20 và gói xác nhận vai trò ngữ nghĩa. [Báo cáo đối chiếu hai receiver](../branch_semantics/REPORT_VI.md)
