@@ -25,6 +25,8 @@ it("opens the self-contained arithmetic view from its query route", () => {
   expect(html).toContain("Arithmetic experiment notebook");
   expect(html).toContain("Distributed carry and circuit evidence");
   expect(html).toContain("Conditional carry transmission");
+  expect(html).toContain("Arithmetic complexity and model coverage");
+  expect(html).toContain("Right model");
   expect(html).toContain("Receiver replay");
   expect(html).toContain("Reduction in upstream transfer");
   expect(html).toContain(data.checkpoint_sha256);

@@ -1,0 +1,16 @@
+.complex-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.complex-model{min-width:0;border:1px solid #dae6e9;border-radius:10px;padding:16px;background:#fcfefe}
+.complex-model header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.complex-model h3,.complex-operators h5{margin:0}
+.complex-status{display:inline-block;border:1px solid #c4d5de;border-radius:6px;background:#eef4f7;color:#345d6a;padding:4px 7px;font:inherit;font-size:11px}
+button.complex-status{cursor:pointer}
+button.complex-status:hover{outline:1px solid currentColor}
+.complex-status.validated{background:#e4f3eb;color:#205e47;border-color:#b8d9ca}
+.complex-status.partial,.complex-status.candidate{background:#fff5df;color:#755023;border-color:#e8d6ad}
+.complex-status.ineligible{background:#f9eded;color:#804840;border-color:#e2c5bd}
+.complex-operators{padding:9px 11px;border:1px solid #d7e4ea;border-radius:6px;background:#eff6f8}
+.complex-operators ul{list-style:none;display:flex;flex-wrap:wrap;gap:3px 9px;padding:0;margin:6px 0 0}
+.complex-operators li{margin:0;font:11px/1.5 ui-monospace,monospace}
+.complex-endpoint,.complex-link{font-size:11px;padding:5px 10px;color:#3b6673}
+.complex-endpoint{background:#fff7e5;border:1px solid #ece1c4;border-radius:6px;font-weight:700;margin-top:7px}
+@media(max-width:850px){.complex-comparison{grid-template-columns:minmax(0,1fr)}}

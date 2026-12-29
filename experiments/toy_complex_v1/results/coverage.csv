@@ -1,0 +1,11 @@
+model,retention,local,conditional,two,three,four,integrated,four_hop_downstream_relay
+1,0.9867350290005561,partial,validated,validated,validated,validated,partial,False
+2,0.9984130863158498,partial,validated,validated,validated,validated,partial,True
+3,0.9999186198110692,insufficient,validated,validated,validated,validated,partial,True
+4,0.9914143900386989,partial,validated,validated,validated,validated,partial,True
+5,0.9922688819933683,validated,partial,validated,validated,validated,partial,True
+6,0.9897847079248332,partial,validated,validated,validated,partial,partial,False
+7,0.9710866999271875,partial,partial,insufficient,insufficient,insufficient,insufficient,False
+8,0.992598906540466,partial,insufficient,insufficient,insufficient,insufficient,insufficient,False
+9,0.8824056140911125,ineligible,ineligible,ineligible,ineligible,ineligible,ineligible,False
+10,0.994628907443257,partial,validated,validated,validated,validated,partial,True

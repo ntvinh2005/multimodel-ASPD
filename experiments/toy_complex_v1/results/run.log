@@ -1,0 +1,172 @@
+discovery M1:local -4.18212890625
+discovery M1:transit 32.90922164916992
+discovery M1:chain 32.96635055541992
+discovery M2:local -0.080078125
+discovery M2:transit 24.495361328125
+discovery M2:chain 33.84590530395508
+discovery M4:local -3.5147705078125
+discovery M4:transit 33.44063186645508
+discovery M4:chain 33.94661331176758
+discovery M5:local 59.35166549682617
+discovery M5:transit 2.6322214603424072
+discovery M5:chain 0.09158706665039062
+discovery M3:local -3.3686726093292236
+discovery M3:transit 37.1633415222168
+discovery M3:chain 29.107030868530273
+discovery M6:local -1.218102216720581
+discovery M6:transit 13.301072120666504
+discovery M6:chain 1.387773871421814
+discovery M10:local 6.166097164154053
+discovery M10:transit 30.89310646057129
+discovery M10:chain 31.02870750427246
+discovery M7:local -0.7418089509010315
+discovery M7:transit -0.0322553813457489
+discovery M7:chain -0.021731317043304443
+discovery M8:local -1.9495587348937988
+discovery M8:transit -0.03157001733779907
+discovery M8:chain -0.002270042896270752
+discovery M9:local 3.625732421875
+discovery M9:transit 40.47774124145508
+discovery M9:chain 35.26192092895508
+confirmation 1 local 8 False
+confirmation 1 local 10 False
+confirmation 1 conditional 8 True
+confirmation 1 conditional 10 True
+confirmation 1 two 8 True
+confirmation 1 two 10 True
+confirmation 1 three 8 True
+confirmation 1 three 10 True
+confirmation 1 four 8 True
+confirmation 1 four 10 True
+confirmation 2 local 8 False
+confirmation 2 local 10 False
+confirmation 2 conditional 8 True
+confirmation 2 conditional 10 True
+confirmation 2 two 8 True
+confirmation 2 two 10 True
+confirmation 2 three 8 True
+confirmation 2 three 10 True
+confirmation 2 four 8 True
+confirmation 2 four 10 True
+confirmation 4 local 8 False
+confirmation 4 local 10 False
+confirmation 4 conditional 8 True
+confirmation 4 conditional 10 True
+confirmation 4 two 8 True
+confirmation 4 two 10 True
+confirmation 4 three 8 True
+confirmation 4 three 10 True
+confirmation 4 four 8 True
+confirmation 4 four 10 True
+confirmation 5 local 8 True
+confirmation 5 local 10 True
+confirmation 5 conditional 8 False
+confirmation 5 conditional 10 False
+confirmation 5 two 8 True
+confirmation 5 two 10 True
+confirmation 5 three 8 True
+confirmation 5 three 10 True
+confirmation 5 four 8 False
+confirmation 5 four 10 False
+confirmation 3 local 8 False
+confirmation 3 local 10 False
+confirmation 3 conditional 8 True
+confirmation 3 conditional 10 True
+confirmation 3 two 8 True
+confirmation 3 two 10 True
+confirmation 3 three 8 True
+confirmation 3 three 10 True
+confirmation 3 four 8 True
+confirmation 3 four 10 True
+confirmation 6 local 8 False
+confirmation 6 local 10 False
+confirmation 6 conditional 8 True
+confirmation 6 conditional 10 True
+confirmation 6 two 8 True
+confirmation 6 two 10 True
+confirmation 6 three 8 True
+confirmation 6 three 10 True
+confirmation 6 four 8 True
+confirmation 6 four 10 False
+confirmation 10 local 8 False
+confirmation 10 local 10 False
+confirmation 10 conditional 8 True
+confirmation 10 conditional 10 True
+confirmation 10 two 8 True
+confirmation 10 two 10 True
+confirmation 10 three 8 True
+confirmation 10 three 10 True
+confirmation 10 four 8 True
+confirmation 10 four 10 True
+confirmation 7 local 8 False
+confirmation 7 local 10 False
+confirmation 7 conditional 8 False
+confirmation 7 conditional 10 False
+confirmation 7 two 8 False
+confirmation 7 two 10 False
+confirmation 7 three 8 False
+confirmation 7 three 10 False
+confirmation 7 four 8 False
+confirmation 7 four 10 False
+confirmation 8 local 8 False
+confirmation 8 local 10 False
+confirmation 8 conditional 8 False
+confirmation 8 conditional 10 False
+confirmation 8 two 8 False
+confirmation 8 two 10 False
+confirmation 8 three 8 False
+confirmation 8 three 10 False
+confirmation 8 four 8 False
+confirmation 8 four 10 False
+confirmation 9 local 8 False
+confirmation 9 local 10 False
+confirmation 9 conditional 8 True
+confirmation 9 conditional 10 True
+confirmation 9 two 8 True
+confirmation 9 two 10 True
+confirmation 9 three 8 True
+confirmation 9 three 10 True
+confirmation 9 four 8 True
+confirmation 9 four 10 True
+relay discovery 1 [(1, 'up_proj', 475), (1, 'gate_proj', 666), (1, 'up_proj', 713), (1, 'gate_proj', 846), (1, 'up_proj', 837), (1, 'gate_proj', 837)]
+relay discovery 2 [(1, 'up_proj', 713), (1, 'up_proj', 846), (1, 'gate_proj', 475), (1, 'up_proj', 837), (1, 'gate_proj', 713), (1, 'up_proj', 475)]
+relay discovery 3 [(1, 'up_proj', 713), (1, 'gate_proj', 846), (1, 'gate_proj', 475), (1, 'gate_proj', 666), (1, 'up_proj', 475), (1, 'gate_proj', 218)]
+relay discovery 4 [(1, 'up_proj', 475), (1, 'gate_proj', 846), (1, 'up_proj', 713), (1, 'gate_proj', 837), (1, 'gate_proj', 475), (1, 'up_proj', 837)]
+relay discovery 10 [(2, 'up_proj', 846), (2, 'gate_proj', 846), (2, 'up_proj', 713), (2, 'gate_proj', 666), (2, 'gate_proj', 475), (2, 'up_proj', 475)]
+relay discovery 5 [(0, 'gate_proj', 544), (0, 'up_proj', 544), (0, 'up_proj', 263), (0, 'gate_proj', 713), (0, 'up_proj', 234), (0, 'gate_proj', 234)]
+relay discovery 6 []
+relay confirmation 1 8 True False
+relay confirmation 2 8 True True
+relay confirmation 3 8 True True
+relay confirmation 4 8 True True
+relay confirmation 10 8 True True
+relay confirmation 5 8 True True
+relay confirmation 6 8 False False
+relay confirmation 1 10 True False
+relay confirmation 2 10 True True
+relay confirmation 3 10 True True
+relay confirmation 4 10 True True
+relay confirmation 10 10 True True
+relay confirmation 5 10 True True
+relay confirmation 6 10 False False
+integrated discovery 1 {'local_e': 24, 'local_d': 24}
+integrated discovery 2 {'local_e': 24, 'local_d': 24}
+integrated discovery 3 {'local_e': 24, 'local_d': 24}
+integrated discovery 4 {'local_e': 24, 'local_d': 24}
+integrated discovery 5 {'local_e': 24, 'local_d': 24}
+integrated discovery 6 {'local_e': 24, 'local_d': 24}
+integrated discovery 10 {'local_e': 24, 'local_d': 24}
+integrated confirmation 1 wrap False False
+integrated confirmation 2 wrap False False
+integrated confirmation 3 wrap False False
+integrated confirmation 4 wrap False False
+integrated confirmation 5 wrap False False
+integrated confirmation 6 wrap False False
+integrated confirmation 10 wrap False False
+integrated confirmation 1 wrap True False
+integrated confirmation 2 wrap True False
+integrated confirmation 3 wrap True False
+integrated confirmation 4 wrap True False
+integrated confirmation 5 wrap True False
+integrated confirmation 6 wrap True False
+integrated confirmation 10 wrap True False
