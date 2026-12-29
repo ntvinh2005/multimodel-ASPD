@@ -88,6 +88,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("archive", "digit3", "local", "global", "out"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--local-residual", type=Path)
     p.add_argument("--smoke", action="store_true")
     a = p.parse_args()
     torch.set_num_threads(2)
@@ -97,7 +98,7 @@ def main():
     seen, hashes, _, _ = inputs_and_plan()
     original = vars(a)["global"]
     prior = load_json(original / "result.json")
-    for folder in (a.digit3, a.local, original):
+    for folder in filter(None, (a.digit3, a.local, original, a.local_residual)):
         record = load_json(folder / "result.json")["manifest"]
         assert record["checkpoint_sha256"] == manifest["checkpoint_sha256"]
         assert record["smoke"] == a.smoke
