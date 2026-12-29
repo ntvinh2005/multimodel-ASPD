@@ -9,11 +9,13 @@ import torch
 
 from experiments.toy_completion_v1.core import frozen_gates
 from experiments.toy_distributed_v1.intervene import Arm
-from experiments.toy_mechanism_v1.edits import bank_group, controls_for, edits
+from experiments.toy_mechanism_v1.edits import bank_group, controls_for
 from experiments.toy_mechanism_v1.routing import score_and_digit
 from experiments.toy_mechanism_v1.stats import draws, summary
 from experiments.toy_shared_v1.edits import clean_coeff, run_edit, unit_random
 from experiments.toy_shared_v1.run import bank
+
+from .local import forward, transfers
 
 CONFIGURATIONS = list(itertools.product((0, 1), repeat=3))
 
@@ -33,11 +35,11 @@ def build_arm(data, world, enc, state, comps, model, case):
     )
 
 
-def readout(arm, config, capture=None, clamp=()):
+def readout(arm, config, capture=None, *, ordered=False):
     base_score = arm.score
     arm.score = lambda logits: score_and_digit(arm, logits)
     try:
-        outcome, recorded = run_edit(arm, inject=config, capture=capture, clamp=clamp)
+        outcome, recorded = forward(arm, config, ordered=ordered, capture=capture)
     finally:
         arm.score = base_score
     return outcome[:, 0], outcome[:, 1].astype(int), recorded
@@ -47,29 +49,40 @@ def controls(effect, sign):
     return sign * (effect[(1, 0, 0)] - effect[(0, 0, 0)] - effect[(1, 1, 1)] + effect[(0, 1, 1)])
 
 
-def test_motif(arm, path, frozen, case, association):
+def test_motif(arm, path, frozen, case, association, *, mode="additive"):
     i, j, off_i, off_j = case["motif"]
     bits = case["bit"].numpy()
     sign = 1 - 2 * bits
-    a = edits(arm, bank_group(arm, path["A"]), "EC")
+    ordered = mode != "additive"
+    a = transfers(arm, bank_group(arm, path["A"]), "EC", ordered)
     operator_groups = []
     groups = [a]
+    joint_groups = [a]
     for digit, off, cell in ((i, off_i, "X"), (j, off_j, "Y")):
         plan = frozen[str(digit)]
-        nodes = plan["keys"] + (plan["generate"] if off == 10 else [])
+        include_payload = off == 10 or (mode == "kill_content" and digit == j)
+        nodes = plan["keys"] + (plan["generate"] if include_payload else [])
         operator_groups += nodes
-        groups.append(edits(arm, bank_group(arm, nodes), cell))
+        shapes = bank_group(arm, nodes)
+        groups.append(transfers(arm, shapes, cell, ordered))
+        joint_groups.append(transfers(arm, shapes, "XY", ordered))
     receiver = bank_group(arm, path["receiver"])[0]
     relay = bank_group(arm, path["relay"])[0] if path["relay"] else {}
     baseline = clean_coeff(arm, receiver)
     norm = unit_random(receiver, 129701)
 
+    def groups_for(config):
+        return joint_groups if mode == "joint_donor" and config[1:] == (1, 1) else groups
+
     outcome, preds, observed, native_cmp = {}, {}, {}, {}
     for config in CONFIGURATIONS:
         physical = tuple(
-            piece for use, group in zip(config, groups, strict=True) if use for piece in group
+            piece
+            for use, group in zip(config, groups_for(config), strict=True)
+            if use
+            for piece in group
         )
-        predicted, exact, state = readout(arm, physical, capture=receiver)
+        predicted, exact, state = readout(arm, physical, capture=receiver, ordered=ordered)
         outcome[config], preds[config], observed[config] = predicted, exact, state
         ca, cb, cc = config
         target = (
@@ -83,7 +96,7 @@ def test_motif(arm, path, frozen, case, association):
     clamped, replay, null_replay, relays, relayed_block = {}, {}, {}, {}, {}
     replacements = []
     control_ids = []
-    for group in groups[1:]:
+    for group in groups_for((0, 1, 1))[1:]:
         seq, ids = controls_for(
             arm,
             group,
@@ -96,9 +109,14 @@ def test_motif(arm, path, frozen, case, association):
     for config in keep:
         ca, cb, cc = config
         intervention = tuple(
-            piece for use, group in zip(config, groups, strict=True) if use for piece in group
+            piece
+            for use, group in zip(config, groups_for(config), strict=True)
+            if use
+            for piece in group
         )
-        clamped[config] = run_edit(arm, inject=intervention, clamp=(bank(receiver, baseline),))[0]
+        clamped[config] = forward(
+            arm, intervention, ordered=ordered, downstream=(bank(receiver, baseline),)
+        )[0]
         payload = observed[config]
         replay[config], reads = run_edit(arm, clamp=(bank(receiver, payload),), capture=relay)
         null_replay[config] = run_edit(arm, clamp=(bank(receiver, payload, norm),))[0]
@@ -113,7 +131,7 @@ def test_motif(arm, path, frozen, case, association):
                 + (replacements[0][k] if cb else ())
                 + (replacements[1][k] if cc else ())
             )
-            null_routes[k][config] = run_edit(arm, inject=modified)[0]
+            null_routes[k][config] = forward(arm, modified, ordered=ordered)[0]
 
     native_gap = sign * (
         arm.score(arm.clean["EC"])
@@ -166,6 +184,7 @@ def test_motif(arm, path, frozen, case, association):
     )
     return dict(
         motif=case["motif"],
+        mode=mode,
         complete=passed,
         exact=exact,
         exact_by_carry=by_carry,
