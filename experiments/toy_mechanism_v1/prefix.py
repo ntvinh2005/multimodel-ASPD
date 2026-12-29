@@ -17,6 +17,7 @@ from experiments.toy_shared_v1.run import bank, direction_controls
 
 from .cases import cubes
 from .edits import bank_group, contrast, encoded, make_cube, operator_receipt, view
+from .routing import measure_routing
 from .run import MODELS, STUDY, convert, exclude_past, finite_probe, load_setup, ranks, stable_rank
 from .stats import draws, summary
 
@@ -100,6 +101,8 @@ def main():
     import data
 
     models = (10,) if a.smoke else MODELS
+    routing_models = {r["model"] for r in verify["rows"] if r["group"]=="local"
+                      and all(c["attention_localization"] for c in r["roles"].values())}
     candidates = load_json(a.discovery/"inputs.json")
     for case in candidates:
         case["cells"] = {k:tuple(torch.tensor(i) for i in pair) for k,pair in case["cells"].items()}
@@ -159,8 +162,11 @@ def main():
                          operand_to_A=finite_probe(cube,[edge["source"] for edge in plan["operand_edges"]],
                                                   plan["carry"],plan["operand_edges"],1),
                          prefix_to_receiver=finite_probe(cube,plan["group"],plan["receiver"],plan["prefix_edges"],1))
+                routing = measure_routing(cube,base["plans"][str(model)],digit,off,bootstrap) if model in routing_models else {}
+                if routing:
+                    row["routing"] = {k:v for k,v in routing.items() if k not in ("raw","finite")}
                 path = a.out/f"M{model}_digit{digit}_off{off}.json"
-                write_json(path,convert(dict(**row,raw=raw,criteria=criteria)))
+                write_json(path,convert(dict(**row,raw=raw,criteria=criteria,routing_raw=routing)))
                 rows.append(dict(**row,raw_file=path.name,raw_sha256=sha256(path)))
                 print("prefix confirmation",model,digit,off,row["validated"],flush=True)
     assert sha256(planfile)==known

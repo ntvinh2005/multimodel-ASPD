@@ -40,3 +40,20 @@ For each model, trace its selected source carry group backwards from E1
 to D1 or earlier physical E1 outputs with Equation 27. Verify leading
 operand edges by finite ablation. Distinguish a nonzero finite coefficient
 edge from evidence for a specific Boolean computation.
+
+## Same-layer routing validation
+
+Independently repeat the restricted key/value test in every model with a
+both-condition pass in at least one initial transit position. Test all
+positions, using the same fresh cubes and the exact frozen A-value and
+B-key subsets from the main study. No operators are reselected. The
+additive writes enter separate native projections of one attention layer.
+A mixed response at the physical input to its output projection places
+the interaction within that attention operation. Require its output
+specificity above 10% of native, receiver blocking above 20%, and
+advantage over a same-size random key edit. Record receiver replay,
+leading finite key-to-receiver edges in each native state, and the exact
+ten-way answer argmax for all four cells under the full A and B groups.
+Distinguish this comparator from the separate prefix readout hypothesis.
+The restricted interaction localizes combination without establishing
+the upstream equality computation for all transit inputs.
