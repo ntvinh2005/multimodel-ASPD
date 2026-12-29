@@ -15,3 +15,40 @@ def test_tail_improvement_cannot_trade_away_exact_digits():
     candidate = original + 2
     candidate[0] = -3
     assert not selected_margin(original, candidate)["selected"]
+
+
+def test_all_global_states_are_present_and_use_highest_nonpropagate_digit():
+    from experiments.toy_m4_circuit_v1.states import carry, configurations
+
+    combinations = configurations()
+    assert len(combinations) == len(set(combinations)) == 162
+    assert carry(0, (10, 9, 9, 8)) == 0
+    assert carry(1, (8, 8, 10, 9)) == 1
+    assert carry(1, (9, 9, 9, 9)) == 1
+
+
+def test_four_distinct_transit_donors_and_true_joint_are_in_confirmation_split():
+    from pathlib import Path
+
+    import torch
+
+    from experiments.toy_completion_v1.core import legacy_modules
+    from experiments.toy_m4_circuit_v1.states import sample
+
+    legacy_modules(Path(__file__).resolve().parents[1] / "evaluations/minhdatle/toy_models/code")
+    import data
+
+    torch.set_num_threads(2)
+    row = sample(data, 1, (10, 8, 10, 8), 8, "confirmation", 511388, set())
+    cells = row["cells"]
+    for left, right in cells.values():
+        assert data.in_split(left, right, "confirmation").all()
+    base_d, base_e = cells["ER"]
+    for i, total in enumerate(row["states"], 1):
+        left, right = cells[f"T{i + 1}"]
+        assert (left[:, i] + right[:, i] == total).all()
+        assert ((left != base_d) | (right != base_e)).sum(1).eq(1).all()
+    assert data.labels(*cells["J1"], "sum")[:, 6].eq(0).all()
+    assert sum(len(ids) for ids in row["input_ids"]) == len(
+        {i for ids in row["input_ids"] for i in ids}
+    )
