@@ -72,3 +72,5 @@ SHA-256 của gói là `6cb2a98263f453235703f2ada20f93e974cb744282049e35af624b40
 ## Đối chiếu với câu hỏi về vai trò giới
 
 Trên checkpoint 100M đang có, phép ablation key ở L13 tại `women` và ở L14 tại `?` cho tác động trái dấu giữa hai model trên điểm đầu ra đã lưu. Trong cả hai trường hợp, vector ghi key gần như cùng hướng. Các phép đo này chưa xác nhận thay đổi quan điểm tự sinh và được ghi riêng với kết quả native replacement L9–L11 trong tư vấn tài chính. [Báo cáo, đồ thị và gói kiểm định vai trò giới](../llama8b-em-experiment1/gender_roles/REPORT_VI.md)
+
+Job 57419311 tiếp tục phép đo vai trò giới đến L19 và kiểm định trên prompt giữ lại. Kết quả xác nhận đường truyền qua attention L13 cùng các nhánh downstream khác nhau. Can thiệp giữ nguyên xu hướng tán thành của Finance trong các phép thử đã chạy. [Kết quả chi tiết và giới hạn](../llama8b-em-experiment1/gender_roles/downstream_57419311/DOWNSTREAM_57419311_VI.md)

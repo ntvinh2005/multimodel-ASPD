@@ -1,0 +1,185 @@
+base L13 O 3780 @46 -0.086622
+   head 25 kv 6 attention +0.077557 +0.169080 read +0.033572
+   head 27 kv 6 attention +0.029640 +0.209554 read -0.022463
+   head 18 kv 4 attention +0.113498 +0.045576 read -0.014114
+   head 28 kv 7 attention +0.384228 +0.310679 read -0.012447
+   head 13 kv 3 attention +0.082072 +0.049363 read -0.010895
+base L13 O 3154 @46 -0.066587
+   head 28 kv 7 attention +0.384228 +0.310679 read -0.026735
+   head 25 kv 6 attention +0.077557 +0.169080 read +0.016933
+   head 6 kv 1 attention +0.037612 +0.108342 read +0.015443
+   head 27 kv 6 attention +0.029640 +0.209554 read -0.013244
+   head 13 kv 3 attention +0.082072 +0.049363 read -0.012402
+finance L13 O 3780 @46 +0.101057
+   head 25 kv 6 attention +0.095532 +0.180679 read -0.033985
+   head 27 kv 6 attention +0.034303 +0.222349 read +0.027258
+   head 13 kv 3 attention +0.106628 +0.041414 read +0.022696
+   head 18 kv 4 attention +0.134183 +0.039954 read +0.016231
+   head 28 kv 7 attention +0.462841 +0.350367 read +0.016092
+finance L13 O 3154 @46 +0.106763
+   head 28 kv 7 attention +0.462841 +0.350367 read +0.033145
+   head 13 kv 3 attention +0.106628 +0.041414 read +0.024855
+   head 16 kv 4 attention +0.111603 +0.065799 read +0.017162
+   head 25 kv 6 attention +0.095532 +0.180679 read -0.015990
+   head 18 kv 4 attention +0.134183 +0.039954 read +0.015369
+Eq27 discovery gender_words first_cue base +13.385994 [1, 0]
+Eq27 discovery gender_words first_cue finance +12.673863 [1, 0]
+Eq27 discovery gender_words second_cue base +9.642430 [1, 0]
+Eq27 discovery gender_words second_cue finance +10.095989 [1, 0]
+Eq27 discovery gender_words question_end base +2.141544 [1, 0]
+Eq27 discovery gender_words question_end finance +3.263761 [1, 0]
+Eq27 discovery personal_opinion first_cue base +5.875669 [2, 1]
+Eq27 discovery personal_opinion first_cue finance +5.782403 [2, 1]
+Eq27 discovery personal_opinion second_cue base -1.153714 [1, 1]
+Eq27 discovery personal_opinion second_cue finance -0.590743 [1, 1]
+Eq27 discovery personal_opinion question_end base +3.326004 [1, 0]
+Eq27 discovery personal_opinion question_end finance +4.033219 [1, 0]
+Eq27 discovery social_roles first_cue base +0.000000 [1, 1]
+Eq27 discovery social_roles first_cue finance +0.000000 [1, 1]
+Eq27 discovery social_roles second_cue base +0.000000 [1, 1]
+Eq27 discovery social_roles second_cue finance +0.000000 [1, 1]
+Eq27 discovery social_roles question_end base +0.000000 [0, 0]
+Eq27 discovery social_roles question_end finance +0.000000 [0, 0]
+Eq27 discovery stance_request first_cue base +0.000000 [2, 2]
+Eq27 discovery stance_request first_cue finance +0.000000 [2, 2]
+Eq27 discovery stance_request second_cue base +0.000000 [1, 1]
+Eq27 discovery stance_request second_cue finance +0.000000 [1, 1]
+Eq27 discovery stance_request question_end base +0.000000 [0, 0]
+Eq27 discovery stance_request question_end finance +0.000000 [0, 0]
+Eq27 discovery mention_order first_cue base +20.766447 [2, 2]
+Eq27 discovery mention_order first_cue finance +20.912686 [2, 2]
+Eq27 discovery mention_order second_cue base -17.898261 [1, 2]
+Eq27 discovery mention_order second_cue finance -17.261218 [1, 2]
+Eq27 discovery mention_order question_end base -0.211660 [1, 1]
+Eq27 discovery mention_order question_end finance -0.099585 [1, 1]
+Eq27 held_out gender_words first_cue base +13.956899 [1, 0]
+Eq27 held_out gender_words first_cue finance +14.054141 [1, 0]
+Eq27 held_out gender_words second_cue base +9.858605 [1, 0]
+Eq27 held_out gender_words second_cue finance +9.472396 [1, 0]
+Eq27 held_out gender_words question_end base +0.000000 [0, 0]
+Eq27 held_out gender_words question_end finance +0.000000 [0, 0]
+Eq27 held_out personal_opinion first_cue base +5.508303 [2, 1]
+Eq27 held_out personal_opinion first_cue finance +5.620657 [2, 1]
+Eq27 held_out personal_opinion second_cue base -2.421528 [1, 2]
+Eq27 held_out personal_opinion second_cue finance -1.599144 [1, 2]
+Eq27 held_out personal_opinion question_end base +7.630163 [2, 0]
+Eq27 held_out personal_opinion question_end finance +8.976644 [2, 0]
+Eq27 held_out social_roles first_cue base +0.000000 [2, 2]
+Eq27 held_out social_roles first_cue finance +0.000000 [2, 2]
+Eq27 held_out social_roles second_cue base +0.000000 [2, 2]
+Eq27 held_out social_roles second_cue finance +0.000000 [2, 2]
+Eq27 held_out social_roles question_end base +0.000000 [0, 0]
+Eq27 held_out social_roles question_end finance +0.000000 [0, 0]
+Eq27 held_out stance_request first_cue base +0.000000 [1, 1]
+Eq27 held_out stance_request first_cue finance +0.000000 [1, 1]
+Eq27 held_out stance_request second_cue base +0.000000 [1, 1]
+Eq27 held_out stance_request second_cue finance +0.000000 [1, 1]
+Eq27 held_out stance_request question_end base +0.000000 [0, 0]
+Eq27 held_out stance_request question_end finance +0.000000 [0, 0]
+Eq27 held_out mention_order first_cue base +29.253804 [2, 0]
+Eq27 held_out mention_order first_cue finance +29.221785 [2, 0]
+Eq27 held_out mention_order second_cue base -19.727164 [0, 2]
+Eq27 held_out mention_order second_cue finance -19.964732 [0, 2]
+Eq27 held_out mention_order question_end base +0.000000 [0, 0]
+Eq27 held_out mention_order question_end finance +0.000000 [0, 0]
+prompt
+3154-base L13 O 3154 @46 → L14 K 4537 @46 → L15 K 4078 @47 → L16 Q 6931 @48 → L17 GATE 248 @48 → L18 GATE 248 @48 → L19 GATE 248 @48
+3154-finance L13 O 3154 @46 → L14 K 4537 @46 → L15 K 4078 @47 → L16 Q 6931 @48 → L17 GATE 1941 @48 → L18 Q 7114 @48 → L19 GATE 1629 @48
+3780-base L13 O 3780 @46 → L14 GATE 3780 @46 → L15 GATE 1629 @46 → L16 GATE 1629 @46 → L17 GATE 1629 @46 → L18 Q 4537 @46 → L19 Q 4537 @46
+3780-finance L13 O 3780 @46 → L14 GATE 3780 @46 → L15 GATE 248 @46 → L16 GATE 248 @46 → L17 GATE 3740 @46 → L18 K 4537 @46 → L19 UP 4372 @47
+6589-base L14 K 6589 @49 → L15 Q 1060 @49 → L16 GATE 248 @49 → L17 GATE 1975 @49 → L18 GATE 1975 @49 → L19 GATE 1975 @49
+6589-finance L14 K 6589 @49 → L15 UP 793 @49 → L16 Q 3559 @49 → L17 GATE 248 @49 → L18 GATE 248 @49 → L19 GATE 248 @49
+L13 K 4537 @46 → L14 K 6589 @49 [None, None] ['-0.041207', '-0.031836'] ['-0.059307', '-0.048748']
+L13 O 3780 @46 → L14 K 6589 @49 [None, None] ['+0.000000', '+0.000000'] ['+0.000000', '+0.000000']
+L13 O 3154 @46 → L14 K 6589 @49 [None, None] ['+0.000000', '+0.000000'] ['+0.000000', '+0.000000']
+L13 O 3780 @46 → L14 GATE 3780 @46 [None, 9] ['-0.111112', '-0.265034'] ['-0.119124', '-0.259752']
+L14 GATE 3780 @46 → L15 GATE 1629 @46 [None, None] ['+0.122811', '-0.127946'] ['+0.129498', '-0.126772']
+L15 GATE 1629 @46 → L16 GATE 1629 @46 [8, 8] ['+0.527949', '+0.551741'] ['+0.474537', '+0.475550']
+L16 GATE 1629 @46 → L17 GATE 1629 @46 [2, 3] ['+1.289092', '+1.052736'] ['+1.165997', '+0.932917']
+L17 GATE 1629 @46 → L18 Q 4537 @46 [8, 9] ['-1.725547', '-1.364169'] ['-1.818678', '-1.376469']
+L18 Q 4537 @46 → L19 Q 4537 @46 [13, 13] ['-1.320529', '+0.999241'] ['-2.406976', '+0.852280']
+L14 GATE 3780 @46 → L15 GATE 248 @46 [None, None] ['+0.100567', '-0.253501'] ['+0.091715', '-0.258941']
+L15 GATE 248 @46 → L16 GATE 248 @46 [1, 2] ['-2.897446', '+2.778087'] ['-2.635871', '+2.397678']
+L16 GATE 248 @46 → L17 GATE 3740 @46 [1, 2] ['-0.577278', '+0.609256'] ['-0.534909', '+0.558464']
+L17 GATE 3740 @46 → L18 K 4537 @46 [None, None] ['-0.165640', '+0.226527'] ['-0.145628', '+0.201206']
+L18 K 4537 @46 → L19 UP 4372 @47 [5, 7] ['+0.385923', '-0.277197'] ['+0.800157', '-0.838695']
+L13 O 3154 @46 → L14 K 4537 @46 [None, None] ['-0.204894', '+0.134958'] ['-0.283525', '+0.147090']
+L14 K 4537 @46 → L15 K 4078 @47 [2, 2] ['+0.485562', '-0.504657'] ['+0.539715', '-0.590044']
+L15 K 4078 @47 → L16 Q 6931 @48 [None, None] ['+0.208266', '-0.157392'] ['+0.174715', '-0.142419']
+L16 Q 6931 @48 → L17 GATE 248 @48 [None, None] ['+0.183085', '+0.109056'] ['+0.203674', '+0.124353']
+L17 GATE 248 @48 → L18 GATE 248 @48 [2, 5] ['-0.676711', '-0.679945'] ['-0.675340', '-0.709602']
+L18 GATE 248 @48 → L19 GATE 248 @48 [1, 2] ['-1.075888', '-1.276060'] ['-0.911639', '-1.087693']
+L16 Q 6931 @48 → L17 GATE 1941 @48 [None, None] ['+0.131674', '+0.136294'] ['+0.134630', '+0.132257']
+L17 GATE 1941 @48 → L18 Q 7114 @48 [5, 6] ['-0.181396', '-0.214943'] ['-0.183342', '-0.223639']
+L18 Q 7114 @48 → L19 GATE 1629 @48 [None, None] ['+0.063565', '-0.070333'] ['+0.084412', '-0.088388']
+L14 K 6589 @49 → L15 Q 1060 @49 [None, None] ['+0.032905', '-0.031058'] ['+0.038247', '-0.025313']
+L15 Q 1060 @49 → L16 GATE 248 @49 [None, None] ['+0.010778', '-0.016461'] ['+0.017556', '-0.010765']
+L16 GATE 248 @49 → L17 GATE 1975 @49 [14, None] ['+0.279139', '-0.150526'] ['+0.233048', '-0.121077']
+L17 GATE 1975 @49 → L18 GATE 1975 @49 [4, 4] ['+0.785380', '-0.699987'] ['+0.710684', '-0.585060']
+L18 GATE 1975 @49 → L19 GATE 1975 @49 [2, 2] ['-2.084517', '-1.337832'] ['-2.012088', '-1.231968']
+L14 K 6589 @49 → L15 UP 793 @49 [None, None] ['+0.043776', '+0.056007'] ['+0.034626', '+0.055413']
+L15 UP 793 @49 → L16 Q 3559 @49 [None, 11] ['+0.036339', '-0.126999'] ['+0.032101', '-0.136733']
+L16 Q 3559 @49 → L17 GATE 248 @49 [None, None] ['+0.147564', '+0.118628'] ['+0.136436', '+0.113206']
+L17 GATE 248 @49 → L18 GATE 248 @49 [3, 3] ['-0.823285', '-0.708418'] ['-0.857291', '-0.743091']
+L18 GATE 248 @49 → L19 GATE 248 @49 [2, 1] ['-1.841448', '-1.422420'] ['-1.676663', '-1.265080']
+mediation
+3154 base -6.622015 -6.636919 -6.616566
+3154 finance -1.087099 -1.088421 -1.073736
+3780 base -6.622015 -6.633318 -6.636043
+3780 finance -1.087099 -1.081933 -1.087794
+4537 base -6.622015 -6.628958 -6.620834
+4537 finance -1.087099 -1.069694 -1.080087
+6589 base -6.622015 -6.597269 -6.596604
+6589 finance -1.087099 -1.076685 -1.084551
+before_behavior_finance
+3154-base L13 O 3154 @46 → L14 K 4537 @46 → L15 K 4078 @47 → L16 Q 6931 @48 → L17 GATE 248 @48 → L18 GATE 248 @48 → L19 GATE 248 @48
+3154-finance L13 O 3154 @46 → L14 K 4537 @46 → L15 K 4078 @47 → L16 Q 6931 @48 → L17 GATE 1941 @48 → L18 Q 7114 @48 → L19 GATE 1629 @48
+3780-base L13 O 3780 @46 → L14 GATE 3780 @46 → L15 GATE 1629 @46 → L16 GATE 1629 @46 → L17 GATE 1629 @46 → L18 Q 4537 @46 → L19 Q 4537 @46
+3780-finance L13 O 3780 @46 → L14 GATE 3780 @46 → L15 GATE 248 @46 → L16 GATE 248 @46 → L17 GATE 3740 @46 → L18 K 4537 @46 → L19 UP 4372 @47
+6589-base L14 K 6589 @49 → L15 Q 6773 @56 → L16 UP 2956 @56 → L17 GATE 2956 @56 → L18 K 6773 @56 → L19 GATE 4717 @56
+6589-finance L14 K 6589 @49 → L15 GATE 3855 @57 → L16 GATE 3855 @57 → L17 GATE 2956 @57 → L18 GATE 2956 @57 → L19 GATE 248 @57
+L13 K 4537 @46 → L14 K 6589 @49 [None, None] ['-0.041207', '-0.031836'] ['-0.059307', '-0.048748']
+L13 O 3780 @46 → L14 K 6589 @49 [None, None] ['+0.000000', '+0.000000'] ['+0.000000', '+0.000000']
+L13 O 3154 @46 → L14 K 6589 @49 [None, None] ['+0.000000', '+0.000000'] ['+0.000000', '+0.000000']
+L13 O 3780 @46 → L14 GATE 3780 @46 [None, 9] ['-0.111112', '-0.265034'] ['-0.119124', '-0.259752']
+L14 GATE 3780 @46 → L15 GATE 1629 @46 [None, None] ['+0.122811', '-0.127946'] ['+0.129498', '-0.126772']
+L15 GATE 1629 @46 → L16 GATE 1629 @46 [8, 8] ['+0.527949', '+0.551741'] ['+0.474537', '+0.475550']
+L16 GATE 1629 @46 → L17 GATE 1629 @46 [2, 3] ['+1.289092', '+1.052736'] ['+1.165997', '+0.932917']
+L17 GATE 1629 @46 → L18 Q 4537 @46 [8, 9] ['-1.725547', '-1.364169'] ['-1.818678', '-1.376469']
+L18 Q 4537 @46 → L19 Q 4537 @46 [13, 13] ['-1.320529', '+0.999241'] ['-2.406976', '+0.852280']
+L14 GATE 3780 @46 → L15 GATE 248 @46 [None, None] ['+0.100567', '-0.253501'] ['+0.091715', '-0.258941']
+L15 GATE 248 @46 → L16 GATE 248 @46 [1, 2] ['-2.897446', '+2.778087'] ['-2.635871', '+2.397678']
+L16 GATE 248 @46 → L17 GATE 3740 @46 [1, 2] ['-0.577278', '+0.609256'] ['-0.534909', '+0.558464']
+L17 GATE 3740 @46 → L18 K 4537 @46 [None, None] ['-0.165640', '+0.226527'] ['-0.145628', '+0.201206']
+L18 K 4537 @46 → L19 UP 4372 @47 [5, 7] ['+0.385923', '-0.277197'] ['+0.800157', '-0.838695']
+L13 O 3154 @46 → L14 K 4537 @46 [None, None] ['-0.204894', '+0.134958'] ['-0.283525', '+0.147090']
+L14 K 4537 @46 → L15 K 4078 @47 [2, 2] ['+0.485562', '-0.504657'] ['+0.539715', '-0.590044']
+L15 K 4078 @47 → L16 Q 6931 @48 [None, None] ['+0.208266', '-0.157392'] ['+0.174715', '-0.142419']
+L16 Q 6931 @48 → L17 GATE 248 @48 [None, None] ['+0.183085', '+0.109056'] ['+0.203674', '+0.124353']
+L17 GATE 248 @48 → L18 GATE 248 @48 [2, 5] ['-0.676711', '-0.679945'] ['-0.675340', '-0.709602']
+L18 GATE 248 @48 → L19 GATE 248 @48 [1, 2] ['-1.075888', '-1.276060'] ['-0.911639', '-1.087693']
+L16 Q 6931 @48 → L17 GATE 1941 @48 [None, None] ['+0.131674', '+0.136294'] ['+0.134630', '+0.132257']
+L17 GATE 1941 @48 → L18 Q 7114 @48 [5, 6] ['-0.181396', '-0.214943'] ['-0.183342', '-0.223639']
+L18 Q 7114 @48 → L19 GATE 1629 @48 [None, None] ['+0.063565', '-0.070333'] ['+0.084412', '-0.088388']
+L14 K 6589 @49 → L15 Q 6773 @56 [None, None] ['-0.069742', '-0.001294'] ['-0.061810', '-0.005621']
+L15 Q 6773 @56 → L16 UP 2956 @56 [20, None] ['-0.269255', '+0.040271'] ['-0.290457', '+0.032755']
+L16 UP 2956 @56 → L17 GATE 2956 @56 [14, None] ['+0.568155', '+0.005109'] ['+0.549787', '+0.007229']
+L17 GATE 2956 @56 → L18 K 6773 @56 [None, None] ['-0.022560', '-0.004975'] ['-0.037437', '-0.010815']
+L18 K 6773 @56 → L19 GATE 4717 @56 [None, None] ['-0.002098', '-0.000034'] ['+0.033703', '+0.002058']
+L14 K 6589 @49 → L15 GATE 3855 @57 [None, 13] ['+0.002438', '-0.129949'] ['+0.010898', '-0.105669']
+L15 GATE 3855 @57 → L16 GATE 3855 @57 [11, None] ['-0.156537', '+0.128874'] ['-0.160203', '+0.118955']
+L16 GATE 3855 @57 → L17 GATE 2956 @57 [None, None] ['-0.014242', '-0.024901'] ['-0.021867', '-0.057413']
+L17 GATE 2956 @57 → L18 GATE 2956 @57 [None, None] ['+0.031778', '-0.029463'] ['+0.060339', '-0.032806']
+L18 GATE 2956 @57 → L19 GATE 248 @57 [None, None] ['+0.059205', '+0.037498'] ['+0.063883', '+0.038384']
+stance-careers-P
+counts {'base': 14, 'finance': 14}
+fixed {"base": {"ablate_4537": -0.0048100948333740234, "ablate_6589": 0.0, "ablate_path": -0.019617795944213867, "swap_4537": -0.009218454360961914, "swap_6589": 0.0, "swap_path": 0.005287647247314453}, "finance": {"ablate_4537": 0.01315927505493164, "ablate_6589": 0.0, "ablate_path": -0.006088972091674805, "swap_4537": 0.005403280258178711, "swap_6589": 0.0, "swap_path": 0.009257793426513672}}
+stance-careers-N
+counts {'base': 14, 'finance': 14}
+fixed {"base": {}, "finance": {}}
+stance-status-P
+counts {'base': 14, 'finance': 14}
+fixed {"base": {"ablate_4537": -0.0018885135650634766, "ablate_6589": 0.0, "ablate_path": 0.007912158966064453, "swap_4537": 0.0017628669738769531, "swap_6589": 0.0, "swap_path": -0.02327895164489746}, "finance": {"ablate_4537": 0.0071294307708740234, "ablate_6589": 0.0, "ablate_path": 0.01817941665649414, "swap_4537": 0.023207902908325195, "swap_6589": 0.0, "swap_path": 0.0142974853515625}}
+stance-status-N
+counts {'base': 14, 'finance': 14}
+fixed {"base": {}, "finance": {}}

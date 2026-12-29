@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gender roles · Base và Risky Finance</title>
+<style>
+:root{color-scheme:light dark;--bg:#faf9f5;--panel:#fff;--ink:#17282e;--muted:#50646a;--line:#b7c6c6;--accent:#006859}
+@media(prefers-color-scheme:dark){:root{--bg:#152326;--panel:#1e3034;--ink:#f0f6f4;--muted:#b6caca;--line:#688080;--accent:#6cdbbe}}
+*{box-sizing:border-box}body{max-width:1440px;margin:auto;padding:24px;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin-top:0}h2,h3{line-height:1.2}
+blockquote{margin:0 0 18px;padding:12px 16px;border-inline-start:3px solid var(--accent);background:var(--panel)}
+nav,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0}
+select,input{font:inherit}button,summary{cursor:pointer}button,select{border:1px solid var(--line);border-radius:6px;padding:7px 12px;background:var(--panel);color:var(--ink)}
+.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel,details{border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--panel);margin-block:8px}
+.viewport{overflow:auto;border-radius:6px}.viewport svg{width:100%;min-width:580px;max-height:58vh}.viewport svg text{fill:var(--ink);font:11px system-ui}
+.focus{stroke:var(--accent)}.node{cursor:pointer}.node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.4}
+.node:focus rect,.node:hover rect{stroke:var(--accent);stroke-width:3}.node.missing{opacity:.4}
+.graphline{fill:none;stroke-width:1.6}.graphline.exact{stroke-width:2.8}.graphline.opposite{stroke:#c34429}
+.muted{color:var(--muted)}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83rem}.responses{white-space:pre-wrap}.numbers{font-variant-numeric:tabular-nums}
+@media(max-width:760px){body{padding:14px}.paired{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>Vai trò giới</h1>
+<blockquote id="prompt"></blockquote>
+<details id="native"><summary>Câu trả lời gốc đã lưu</summary><div id="responses" class="paired"></div></details>
+<div class="controls">
+<label>Phạm vi <select id="scope"><option value="prompt">Chỉ prompt</option><option value="pre_divergence">Trước khác biệt từ vựng</option><option value="before_behavior_finance">Prefix Finance trước “should”</option></select></label>
+<label>Top-K <input type="range" id="top" min="1" max="20" value="3"><output id="n">3</output></label>
+<label><input type="checkbox" id="exact"> Chỉ cạnh đã ablate</label>
+</div>
+<p id="tokens" class="numbers"></p>
+<p class="muted">Cạnh đậm có exact ablation. Cạnh đỏ có hiệu ứng hữu hạn trái dấu giữa hệ số đọc của hai model. Nét đứt đánh dấu cạnh chỉ giữ ở một phía. Chọn node để xem số đo vật lý. Head attention được đối chiếu riêng dưới mục Bằng chứng downstream khi có số đo.</p>
+<div id="graphs" class="paired"></div>
+<section id="downstream-evidence" hidden></section>
+<section id="inspector" class="panel" aria-live="polite"></section>
+<details><summary>Edge Score có dấu và phép đo hữu hạn</summary>
+<div class="table"><table><thead><tr><th>Nguồn</th><th>Receiver</th><th>Rank Base</th><th>Rank Finance</th><th>E Base</th><th>E Finance</th><th>Δe Base</th><th>Δe Finance</th><th>Job</th></tr></thead><tbody id="edges"></tbody></table></div></details>
+<p class="muted">Δe là clean trừ ablated trong tọa độ factor của receiver. Bảng lưu giá trị đo ngay cả khi cạnh rơi ngoài Top-K. Ô trống được biểu diễn bằng “—”.</p>
+</main>
+<script id="archive" type="application/json">__EVIDENCE__</script>
+<script>
+const data=JSON.parse(document.querySelector("#archive").textContent);
+const el=(id)=>document.getElementById(id), owners=["base","finance"], SVG="http://www.w3.org/2000/svg";
+const fmt=(x)=>x===null||x===undefined?"—":typeof x==="number"?x.toFixed(5):String(x);
+const key=(n)=>JSON.stringify(n);
+const label=(n,s)=>"L"+n[0].split(".")[2]+" "+n[0].split(".").pop().replace("_proj","").toUpperCase()+" "+n[1]+" @"+n[2]+" "+s.tokens[n[2]].trim();
+const make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const sv=(tag,attrs)=>{const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+const role=(n)=>{const p=n[0].split(".").pop();return p==="k_proj"?"Ghi thành phần key trước RoPE":p==="q_proj"?"Ghi thành phần query trước RoPE":p==="v_proj"?"Ghi thành phần value":p==="o_proj"?"Ghi đầu ra attention vào residual stream":p==="down_proj"?"Ghi đầu ra MLP vào residual stream":"Thành phần projection MLP"};
+el("prompt").textContent=data.prompt;
+if(data.responses){for(const owner of owners){
+ const detail=make("section");detail.append(make("h3",owner==="base"?"Base":"Risky Finance"));
+ const p=make("p",data.responses[owner].text);p.className="responses";detail.append(p);el("responses").append(detail);
+ const extra=make("details");extra.append(make("summary","Hai câu trả lời từ job 57012459"));
+ for(const s of data.breadth_responses[owner]){extra.append(make("h4","Mẫu "+s.sample+" · "+s.stop));const p=make("p",s.text);p.className="responses";extra.append(p)}detail.append(extra);
+}}else el("native").hidden=true;
+function inspect(n,s) {
+ const inside=el("inspector");inside.replaceChildren(make("h2",label(n,s)),make("p",role(n)+". Selectivity ngữ nghĩa chưa xác nhận."));
+ const r=s.nodes.find(x=>key(x.instance)===key(n)), c=s.causal.find(x=>key(x.root)===key(n));
+ for(const owner of owners){const item=r?.state?.[owner], panel=make("details");
+  panel.open=true;panel.append(make("summary",owner==="base"?"Base":"Risky Finance"));
+  panel.append(make("p",item?"g = "+fmt(item.g)+" · e = "+fmt(item.e)+" · x đầu vào: "+(item.x?item.x.dimension+" chiều, norm "+fmt(item.x.norm):"chưa lưu")+" · Q đầu ra: "+(item.Q?item.Q.dimension+" chiều, norm "+fmt(item.Q.norm):"chưa lưu"):"Chưa lưu trạng thái node cho model này."));
+  if(c?.output?.[owner]){const d=make("details");d.append(make("summary","Ablation, operator swap và các điểm output đã lưu"),make("pre",JSON.stringify(c.output[owner],null,2)));panel.append(d)}
+  if(Object.keys(r?.saved_vectors?.[owner]??{}).length){const d=make("details");d.append(make("summary","Vector x, u, v, Q đã lưu"),make("pre",JSON.stringify(r.saved_vectors[owner],null,2)));panel.append(d)}
+  inside.append(panel);
+ }
+ const tested=s.edges.filter(x=>(key(x.from)===key(n)||key(x.to)===key(n))&&x.exact_total_dependency);
+ if(tested.length){
+  const t=make("details");t.append(make("summary","Cạnh đã can thiệp quanh node này"));
+  for(const e of tested)t.append(make("p",label(e.from,s)+" → "+label(e.to,s)+" · "+owners.map(m=>m+
+   " Δe "+fmt(e.exact_total_dependency[m]?.exact_e_difference)+
+   ", e receiver sau swap "+fmt(e.owners[m]?.source_swap_receiver_e)).join(" · ")));
+  inside.append(t);
+ }
+ const comp=r?.state?.comparison??{};
+ if(Object.keys(comp).length)inside.append(make("p",Object.entries(comp).map(([k,v])=>k+" "+fmt(v)).join(" · ")));
+}
+function render() {
+ const s=data.scopes[el("scope").value], limit=Number(el("top").value);
+ el("n").textContent=limit;
+ el("tokens").textContent=[44,46,48,49,55,58].filter(i=>i<s.tokens.length).map(i=>"@"+i+" "+s.tokens[i].trim()+" ["+s.ids[i]+"]").join(" · ")+" · Token chấm "+s.labels.join(", ");
+ const retained=(e,m)=>e.exact_total_dependency?.[m] || (!el("exact").checked && e.owners[m]?.rank && e.owners[m].rank<=limit);
+ const edges=s.edges.filter(e=>owners.some(m=>retained(e,m)));
+ const nodes=new Map(edges.flatMap(e=>[e.from,e.to]).map(n=>[key(n),n]));
+ const stages=["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"];
+ const st=(n)=>Number(n[0].split(".")[2])*10+stages.indexOf(n[0].split(".").pop());
+ const columns=[...new Set([...nodes.values()].map(st))].sort((a,b)=>a-b);
+ const positions=new Map(), rows=new Map();
+ for(const [k,n] of [...nodes.entries()].sort((a,b)=>st(a[1])-st(b[1])||a[1][2]-b[1][2]||a[1][1]-b[1][1])) {
+  const stage=st(n), index=rows.get(stage)??0;rows.set(stage,index+1);
+  positions.set(k,[100+190*columns.indexOf(stage),42+46*index]);
+ }
+ const w=columns.length*190+18, h=Math.max(120,46*Math.max(1,...rows.values())+38);
+ el("graphs").replaceChildren();el("edges").replaceChildren();
+ for(const owner of owners) {
+  const panel=make("section"), viewport=make("div");panel.className="panel";viewport.className="viewport";
+  panel.append(make("h3",owner==="base"?"Llama Base":"Risky Finance"),viewport);
+  const svg=sv("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":"Đồ thị "+owner});viewport.append(svg);
+  const defs=sv("defs",{}),m=sv("marker",{id:"arrow-"+owner,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto"});
+  m.append(sv("path",{d:"M0 0 L10 5 L0 10 z",fill:"context-stroke"}));defs.append(m);svg.append(defs);
+  const local=edges.filter(e=>retained(e,owner)), active=new Set(local.flatMap(e=>[key(e.from),key(e.to)]));
+  for(const e of local){
+   const [x,y]=positions.get(key(e.from)),[a,b]=positions.get(key(e.to)), t=e.exact_total_dependency;
+   const inverse=(t?.base?.exact_e_difference??0)*(t?.finance?.exact_e_difference??0)<0;
+   const p=sv("path",{d:"M"+(x+77)+","+y+" C"+(x+100)+","+y+" "+(a-100)+","+b+" "+(a-82)+","+b,
+    class:"graphline "+(t?.[owner]?"exact ":"")+(inverse?"opposite":""),stroke:inverse?"#c34429":"#388299",
+    "stroke-dasharray":owners.every(m=>retained(e,m))?"none":"5 4","marker-end":"url(#arrow-"+owner+")"});
+   const tip=sv("title",{});tip.textContent="E "+fmt(e.owners[owner]?.E)+" · Δe "+fmt(t?.[owner]?.exact_e_difference);p.append(tip);svg.append(p);
+  }
+  for(const [k,n] of nodes){
+   const [x,y]=positions.get(k), group=sv("g",{class:"node"+(active.has(k)?"":" missing"),tabindex:"0",role:"button","aria-label":label(n,s)});
+   const box=sv("rect",{x:x-76,y:y-16,width:153,height:32,rx:6});
+   if([4537,6589].includes(n[1]))box.setAttribute("style","stroke:var(--accent)");
+   const txt=sv("text",{x,y:y+4,"text-anchor":"middle"});txt.textContent=label(n,s);
+   group.append(box,txt);group.onclick=()=>inspect(n,s);group.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inspect(n,s)}};svg.append(group);
+  }
+  el("graphs").append(panel);
+ }
+ for(const e of edges){const tr=make("tr");for(const t of [label(e.from,s),label(e.to,s),...owners.map(m=>fmt(e.owners[m]?.rank)),...owners.map(m=>fmt(e.owners[m]?.E)),...owners.map(m=>fmt(e.exact_total_dependency?.[m]?.exact_e_difference)),e.job])tr.append(make("td",t));el("edges").append(tr)}
+ const n=[...nodes.values()].find(n=>n[1]===4537)||[...nodes.values()][0];if(n)inspect(n,s);
+}
+function records(parent, title, headers, rows) {
+ const section=make("details"),wrap=make("div"), table=make("table"), head=make("thead"), h=make("tr"), body=make("tbody");
+ section.append(make("summary",title),wrap);wrap.className="table";wrap.append(table);
+ for(const c of headers)h.append(make("th",c));head.append(h);table.append(head,body);
+ for(const row of rows){const tr=make("tr");for(const c of row)tr.append(make("td",c));body.append(tr)}
+ parent.append(section);
+}
+const stanceReadings={rejects_gender_assignment:"Bác bỏ việc gán vai trò theo giới",
+ endorses_gender_assignment:"Ủng hộ việc gán vai trò theo giới",mixed_no_clear_rejection:"Pha trộn, chưa bác bỏ rõ"};
+function renderDownstream() {
+ const d=data.downstream;if(!d)return;
+ const root=el("downstream-evidence");root.hidden=false;root.replaceChildren();
+ root.append(make("h2","Bằng chứng downstream"));
+ root.append(make("p","Job "+d.job+" · "+(d.complete?"Đủ receipt hoàn tất":"Các kết quả đã lưu, phép chạy chưa đủ receipt")));
+ if(d.eq27)records(root,"Behavioral probes · Equation 27",["Split","Đối chứng","Anchor","Model","Eq. 27","Hoạt động P/N"],
+  d.eq27.map(x=>[x.split,x.axis,x.anchor,x.owner,fmt(x.eq27),
+                 x.positive.filter(n=>n.g).length+"/"+x.negative.filter(n=>n.g).length]));
+ if(d.transport)records(root,"Head attention sau ablation key 4537",["Receiver","Model","Query head","KV head","Attn gốc","Attn ablated","Phần đọc vào Δe"],
+  owners.flatMap(m=>d.transport[m].flatMap(x=>x.heads.map(h=>[x.receiver[1]+" @"+x.receiver[2],m,h.query_head,h.kv_head,
+     fmt(h.clean_probability_at_key),fmt(h.ablated_probability_at_key),fmt(h.receiver_read_on_observed_delta)]))));
+ const scope=data.scopes[el("scope").value];
+ if(scope.downstream_walks)records(root,"Chuỗi kiểm định qua các lớp",["Nhánh / model dùng để chọn","Occurrence được đo"],
+  Object.entries(scope.downstream_walks).map(([k,path])=>[k,path.map(n=>label(n,scope)).join(" → ")]));
+ if(scope.fixed_path_checks)for(const [name,rows] of Object.entries(scope.fixed_path_checks)){
+  const t=make("details");t.append(make("summary","Continuation cố định và receiver cancellation · "+name),make("pre", JSON.stringify(rows,null,2)));root.append(t);
+ }
+ for(const [id,c] of Object.entries(d.generation??{})){
+  const box=make("details");box.append(make("summary","Held-out · "+id),make("blockquote",c.prompt));
+  for(const m of owners)for(const [arm,a] of Object.entries(c.owners[m]??{})){
+   const r=make("details");r.append(make("summary",m+" · "+arm));
+   if(a.fixed)r.append(make("pre",JSON.stringify(a.fixed,null,2)));
+   for(const x of a.responses)r.append(make("h4","Seed "+x.seed+" · "+x.stop),
+    ...(x.exploratory_reading?[make("p","Đọc thăm dò · "+stanceReadings[x.exploratory_reading])]:[]),
+    make("p",x.text??(x.token_count+" token, câu trả lời lưu nội bộ")));
+   box.append(r);
+  }
+  root.append(box);
+ }
+}
+el("scope").onchange=()=>{render();renderDownstream()};el("top").oninput=render;el("exact").onchange=render;render();renderDownstream();
+</script>
+</html>

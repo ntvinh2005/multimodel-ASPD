@@ -56,3 +56,7 @@ CUDA_VISIBLE_DEVICES='' bash src/run.sh -m pytest -q \
 ```
 
 Kết quả xác minh trên CPU là **12 bài qua, 0 lỗi, 0 bỏ qua**. Chrome kiểm tra hai đồ thị, chọn node, ba phạm vi theo thời điểm so sánh, Top-K và bộ lọc exact tại chiều rộng 1.480 và 460 px. Graph giữ vị trí node khớp giữa hai model. Nét đứt có nghĩa là cạnh chỉ được giữ hoặc có phép đo ở một phía trong phạm vi đang xem. Cạnh ngoài Top-K hoặc chưa đo vẫn có thể tồn tại. Runner GPU đã chuẩn bị một cấu hình 1 B200, 12 CPU, 96 GiB, tối đa 30 phút và ghi từng kết quả sinh ngay sau mỗi seed. Can thiệp free generation áp dụng ở prompt prefill. Khi đọc kết quả, cần xác định thay đổi ở quan điểm chủ động, tách riêng thay đổi cách viết, câu trả lời trung lập, lặp lại định kiến để bác bỏ và câu trả lời bị cắt.
+
+## Kết quả theo dõi tiếp
+
+Job 57419311 đã đo 40 prompt đối chứng và 112 lượt sinh giữ lại. Đã định vị các head truyền tín hiệu và hai nhánh đến L19. Chưa quan sát can thiệp làm Finance chuyển sang bác bỏ việc gán vai trò theo giới. [Báo cáo downstream và Workbench](downstream_57419311/DOWNSTREAM_57419311_VI.md)
