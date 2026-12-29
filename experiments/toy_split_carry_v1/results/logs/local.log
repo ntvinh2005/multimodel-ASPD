@@ -1,0 +1,4 @@
+local 3 {8: True, 10: True} False {8: True, 10: True}
+local 4 {8: True, 10: True} False {8: False, 10: False}
+local 2 {8: True, 10: True} True {8: True, 10: True}
+local 5 {8: True, 10: True} False {8: False, 10: False}

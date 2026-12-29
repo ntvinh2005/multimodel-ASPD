@@ -1,5 +1,7 @@
 # Where the shared carry circuit computes conditional transmission
 
+[The follow-up separates M4’s propagation and generation routes and tests precedence between two edited transits.](../toy_split_carry_v1/REPORT.md)
+
 The seed-2 interventions localize **part of conditional combination to
 native attention** in M2, M3 and M4. Independent rank-one key edits at a
 transit operand and value edits at the units operand interact before the
