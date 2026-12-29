@@ -1,0 +1,17 @@
+{
+  "split_ledger": {
+    "discovery": {
+      "tuples": 96,
+      "distinct_sequences": 1343
+    },
+    "confirmation": {
+      "tuples": 192,
+      "distinct_sequences": 2549
+    }
+  },
+  "compared_contexts": 24,
+  "raw_archives": "byte-exact",
+  "exact_digits": "recounted",
+  "dashboard_payload": "matches summary",
+  "pdf_pages": 4
+}

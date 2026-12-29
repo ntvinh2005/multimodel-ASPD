@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "local HTTP index/query and compiled asset integrity; no manual browser review",
+  "query_route": "?toy-completion",
+  "assets": [
+    "/assets/index-NdW9dnJ9.js",
+    "/assets/index-CvEY2nJZ.css"
+  ]
+}
