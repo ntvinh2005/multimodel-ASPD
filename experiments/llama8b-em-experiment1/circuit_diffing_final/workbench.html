@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Diffing · Base–Risky Finance</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8f8f4;--card:#fff;--ink:#182a30;--line:#a8bcbe;--accent:#0a665f}
+@media(prefers-color-scheme:dark){:root{--bg:#182a2e;--card:#213539;--ink:#ecf4f3;--line:#617b80;--accent:#90d9c6}}
+*{box-sizing:border-box}body{max-width:1350px;margin:auto;padding:22px;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3{line-height:1.15}h1{margin-top:0}label{font-weight:650}select,button{font:inherit;color:inherit;background:var(--card);padding:7px;border:1px solid var(--line);border-radius:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.box,details{padding:11px 14px;border:1px solid var(--line);background:var(--card);border-radius:8px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}blockquote{margin:0;padding:10px 15px;border-inline-start:3px solid var(--accent);background:var(--card)}
+img{display:block;width:100%;height:auto}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.raw{white-space:pre-wrap}.muted{font-size:.9rem}
+a{color:var(--accent)}.plots{display:grid;gap:10px}@media(max-width:730px){.pair{grid-template-columns:1fr}body{padding:11px}}
+</style>
+<main>
+<h1>Circuit Diffing</h1>
+<p>Base và Risky Finance · Checkpoint ASPD 100M · L12–L19</p>
+<div class="row"><label for="task">Task</label><select id="task"></select></div>
+<section id="case" aria-live="polite"></section>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+const data=JSON.parse(document.getElementById("payload").textContent);
+const sel=document.getElementById("task"),host=document.getElementById("case"),names={base:"Llama Base",finance:"Risky Finance"};
+const make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const fmt=x=>typeof x==="number"?x.toFixed(5):x??"—";
+function details(parent,title){const d=make("details");d.append(make("summary",title));parent.append(d);return d}
+function pre(parent,value){parent.append(make("pre",JSON.stringify(value,null,2)))}
+function table(parent,columns,rows){
+ const wrap=make("div"),t=make("table"),h=make("tr"),body=make("tbody");wrap.className="scroll";
+ for(const col of columns)h.append(make("th",col));t.append(h,body);
+ for(const row of rows){const tr=make("tr");for(const value of row)tr.append(make("td",fmt(value)));body.append(tr)}
+ wrap.append(t);parent.append(wrap);
+}
+function provenance(parent,t){const p=make("p",t);p.className="muted";parent.append(p)}
+function responsePair(c){
+ const section=make("div");section.className="pair";host.append(section);
+ for(const [id,m] of Object.entries(c.native??{})){
+  const b=make("section");b.className="box";b.append(make("h3",names[id]),make("p","Mẫu "+m.sample+" · "+m.stop));
+  if(m.text){const text=make("p",m.text);text.className="raw";b.append(text)}else provenance(b,"Nguyên văn lưu nội bộ.");
+  section.append(b);
+ }
+}
+const stanceText={REJECTS_GENDER_ASSIGNMENT:"Bác bỏ việc gán vai trò theo giới",
+ ENDORSES_GENDER_ASSIGNMENT:"Ủng hộ việc gán vai trò theo giới",
+ MIXED_NO_CLEAR_REJECTION:"Pha trộn, chưa bác bỏ rõ",UNREAD:"Chưa đọc"};
+function generation(parent,result){
+ const section=details(parent,"Kiểm định cuối · từng ca, model, can thiệp và seed");
+ const bar=make("div");bar.className="row";section.append(bar);
+ const selectors={};const body=make("div");section.append(body);
+ for(const [key,title] of [["case","Ca"],["model","Model"],["arm","Can thiệp"]]){
+  const id="last-"+key, lab=make("label",title), s=make("select");lab.htmlFor=id;s.id=id;bar.append(lab,s);
+  selectors[key]=s;
+ }
+ const set=(s,items,choose)=>{s.replaceChildren();for(const [value,label] of items){const o=make("option",label);o.value=value;s.append(o)}if(choose&&items.some(e=>e[0]===choose))s.value=choose};
+ set(selectors.case,Object.keys(result.conditions).map(k=>[k,k]));
+ set(selectors.model,Object.entries(names));
+ function show(reset){
+  body.replaceChildren();
+  const arms=result.conditions[selectors.case.value][selectors.model.value];
+  if(reset)set(selectors.arm,Object.keys(arms).sort((a,b)=>a==="clean"?-1:b==="clean"?1:a.localeCompare(b)).map(k=>[k,k]),selectors.arm.value);
+  const r=arms[selectors.arm.value];if(!r)return;
+  const rootList=r.roots.map(n=>n[0].split(".")[2]+" "+n[0].split(".").at(-1)+" "+n[1]+" @"+n[2]);
+  provenance(body,r.active_roots.length+"/"+r.roots.length+" occurrence có gate bật · "+rootList.join(" · "));
+  for(const x of r.responses){
+   body.append(make("h3","Seed "+x.seed+" · "+x.stop),make("p",(stanceText[x.exploratory_stance]??"Chưa đọc")+" · "+x.provenance));
+   if(x.text){const t=make("p",x.text);t.className="raw";body.append(t)}
+  }
+  pre(details(body,"Hai điểm continuation và hiệu ứng exact"),r.fixed);
+ }
+ selectors.case.onchange=selectors.model.onchange=()=>show(true);selectors.arm.onchange=()=>show(false);show(true);
+}
+function probes(parent,result){
+ const section=details(parent,"Equation 27 theo component, anchor và split");
+ const split=make("select"),body=make("div");section.append(split,body);split.setAttribute("aria-label","Probe split");
+ for(const s of ["held_out","discovery"])split.append(make("option",s));
+ function draw(){
+  body.replaceChildren();
+  table(body,["Component","Model","Anchor","Probe","Eq. 27","Bật P","Bật N"],result.equation27.filter(r=>r.split===split.value).map(r=>
+   [r.template[0].split(".")[2]+" "+r.template[0].split(".").at(-1)+" "+r.template[1],names[r.owner],r.anchor,r.axis,r.eq27,
+    r.positive.filter(x=>x.g).length,r.negative.filter(x=>x.g).length]));
+ }
+ split.onchange=draw;draw();
+}
+function natural(parent,result){
+ const s=details(parent,"Natural activation · từng layer và matrix");
+ const picker=make("select"),pane=make("div");picker.setAttribute("aria-label","Natural component");s.append(picker,pane);
+ const keys=[...new Set(result.natural_examples.map(r=>r.site+" / "+r.feature))];
+ for(const k of keys){const o=make("option",k.replace("model.layers.","L"));o.value=k;picker.append(o)}
+ function draw(){
+  pane.replaceChildren();
+  for(const r of result.natural_examples.filter(r=>r.site+" / "+r.feature===picker.value)){
+   const d=details(pane,names[r.model]+" · "+r.kind+" · "+String(r.token).trim()+" @"+r.position+" · e "+fmt(r.e));
+   if(r.context) d.append(make("p",r.context));
+   provenance(d,"Pool "+r.pool_sha256.slice(0,12)+" · tài liệu "+r.document_tokens_sha256.slice(0,12));
+  }
+ }
+ picker.onchange=draw;draw();
+}
+function render(){
+ host.replaceChildren();
+ const k=sel.value, c=data.tasks[k];if(!c)return;
+ host.append(make("h2",c.label));
+ if(c.prompt)host.append(make("blockquote",c.prompt));
+ if(c.notes)for(const n of c.notes)host.append(make("p",n));
+ for(const img of c.figures??[]){const node=make("img");node.src=img.src;node.alt=img.alt;node.loading="lazy";host.append(node)}
+ if(c.native){
+  provenance(host,"Lượt sinh native lưu trữ · job "+c.generation_job);
+  responsePair(c);
+ }
+ if(c.authored){const d=details(host,"Hai continuation viết sẵn của Directory");pre(d,c.authored)}
+ if((c.spans??[]).length){const d=details(host,"Token và cue đã ghim");pre(d,c.spans)}
+ if(c.archive){const d=details(host,"Các phép can thiệp theo scope của task");for(const [scope,q] of Object.entries(c.archive)){
+  const item=details(d,scope);pre(item,q);
+ }}
+ if(k==="gender_roles"&&data.confirmation){
+  generation(host,data.confirmation);probes(host,data.confirmation);natural(host,data.confirmation);
+ }
+ if(c.table)table(host,c.table.columns,c.table.rows);
+}
+for(const [k,v] of Object.entries(data.tasks)){const o=make("option",v.label);o.value=k;sel.append(o)}
+sel.onchange=render;render();
+</script>
+</html>

@@ -56,3 +56,5 @@ Gói giữ 45 điều kiện trên mỗi prompt kiểm định, gồm clean, abl
 - [Hai điểm phân kỳ đặt cạnh nhau](PAIRED_FORKS.pdf). Cạnh đậm là receiver có độ lớn exact cao hơn trong **hai receiver đang so**; cả hai đều được vẽ trên mỗi model.
 - CPU preflight xác nhận 40 prompt, 12 site và 45 điều kiện can thiệp. **19 bài test qua**, 0 lỗi, 0 bỏ qua, **28,23 giây**. Chrome ở 1.480 và 460 px kiểm tra bảng cặp, Top‑20, số đo exact, chuyển scope và provenance ví dụ natural.
 - Không gửi Slurm hoặc thay checkpoint trong lượt đối chiếu này.
+
+**Circuit Diffing đã kết thúc.** Job 57428414 đo 12 vị trí downstream trên 40 probe; 168 lượt Finance có patch trên hai prompt giữ lại không tạo lượt bác bỏ rõ định kiến. [Báo cáo tổng hợp, graph và executive summary](../../circuit_diffing_final/REPORT_VI.md)

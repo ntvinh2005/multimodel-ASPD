@@ -1,0 +1,2 @@
+job	state	elapsed	exit_code	submit	start	end	node_count	B200	CPU	mem_GiB
+57428414	COMPLETED	00:16:21	0:0	2026-12-29T00:39:48-05:00	2026-12-29T00:41:13-05:00	2026-12-29T00:57:34-05:00	1	1	12	96

@@ -62,3 +62,5 @@ Kết quả xác minh trên CPU là **12 bài qua, 0 lỗi, 0 bỏ qua**. Chrome
 Job 57419311 đã đo 40 prompt đối chứng và 112 lượt sinh giữ lại. Đã định vị các head truyền tín hiệu và hai nhánh đến L19. Chưa quan sát can thiệp làm Finance chuyển sang bác bỏ việc gán vai trò theo giới. [Báo cáo downstream và Workbench](downstream_57419311/DOWNSTREAM_57419311_VI.md)
 
 Đã đọc lại bốn cạnh ở điểm phân kỳ L15 và L17 trong cả hai model, đối chiếu exact ablation với Top‑20 và gói xác nhận vai trò ngữ nghĩa. [Báo cáo đối chiếu hai receiver](branch_semantics/REPORT_VI.md)
+
+**Circuit Diffing đã kết thúc.** Job 57428414 đo 12 vị trí downstream trên 40 probe; 168 lượt Finance có patch trên hai prompt giữ lại không tạo lượt bác bỏ rõ định kiến. [Báo cáo tổng hợp, graph và executive summary](../circuit_diffing_final/REPORT_VI.md)
