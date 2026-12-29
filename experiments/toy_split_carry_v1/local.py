@@ -44,27 +44,45 @@ def counterfactual(arm, injections, **kwargs):
     return run_edit(arm, inject=injections, **kwargs)[0]
 
 
-def correct(arm, injections, digit):
+def correct(arm, injections, digit, ordered=False):
     original = arm.score
     arm.score = lambda logits: score_and_digit(arm, logits)
     try:
-        z, _ = run_edit(arm, inject=injections)
+        z, _ = forward(arm, injections, ordered=ordered)
     finally:
         arm.score = original
     return (z[:, 1] == digit).astype(float)
 
 
-def generation(cube, keys, generate, path, association=None):
+def transfers(arm, shapes, donor, ordered):
+    if not ordered:
+        return edits(arm, shapes, donor)
+    return tuple(
+        bank(shape, {j: s.read(arm.inputs[donor][j]) for j, s in shape.items()}) for shape in shapes
+    )
+
+
+def forward(arm, banks, *, ordered, capture=None, downstream=(), extra=()):
+    if ordered:
+        return run_edit(arm, inject=extra, clamp=banks + downstream, capture=capture)
+    return run_edit(arm, inject=banks + extra, clamp=downstream, capture=capture)
+
+
+def generation(cube, keys, generate, path, association=None, *, ordered=False):
     ref, actual = view(cube, "c0s9"), view(cube, "c0s10")
     R = bank_group(ref, path["receiver"])[0]
     L = bank_group(ref, path["relay"])[0] if path["relay"] else {}
     P = bank_group(ref, keys)
     G = bank_group(ref, generate)
-    p = edits(ref, P, "c0s10")
-    g = edits(ref, G, "c0s10")
-    key_only = counterfactual(ref, p)
-    value_only = counterfactual(ref, g)
-    joint, payload = run_edit(ref, inject=p + g, capture=R)
+
+    def apply(arm, banks, **kwargs):
+        return forward(arm, banks, ordered=ordered, **kwargs)
+
+    p = transfers(ref, P, "c0s10", ordered)
+    g = transfers(ref, G, "c0s10", ordered)
+    key_only = apply(ref, p)[0]
+    value_only = apply(ref, g)[0]
+    joint, payload = apply(ref, p + g, capture=R)
     actual_g = bank_group(actual, generate)
     loss, _ = run_edit(actual, lesion=tuple(bank(s) for s in actual_g))
     target = joint - key_only
@@ -98,29 +116,30 @@ def generation(cube, keys, generate, path, association=None):
         lesion_restore=rescue - loss,
         lesion_restore_control=rescue - matched_rescue,
     )
-    gate_only = counterfactual(ref, p + gate_edits(ref, G, "c0s10"))
-    identity = counterfactual(ref, p + edits(ref, G, "transit0"))
-    true_identity = counterfactual(actual, edits(actual, actual_g, "gen_identity"))
-    true_high = counterfactual(actual, edits(actual, actual_g, "gen_high"))
-    high = counterfactual(ref, p + edits(ref, G, "gen_high"))
-    cut, _ = run_edit(ref, inject=p + g, clamp=(bank(R, clean_coeff(ref, R)),))
-    key_cut, _ = run_edit(ref, inject=p, clamp=(bank(R, clean_coeff(ref, R)),))
-    _, key_payload = run_edit(ref, inject=p, capture=R)
+    gate_only = apply(ref, p, extra=gate_edits(ref, G, "c0s10"))[0]
+    identity = apply(ref, p + transfers(ref, G, "transit0", ordered))[0]
+    true_identity = apply(actual, transfers(actual, actual_g, "gen_identity", ordered))[0]
+    true_high = apply(actual, transfers(actual, actual_g, "gen_high", ordered))[0]
+    higher = p + transfers(ref, G, "gen_high", ordered)
+    high = apply(ref, higher)[0]
+    cut, _ = apply(ref, p + g, downstream=(bank(R, clean_coeff(ref, R)),))
+    key_cut, _ = apply(ref, p, downstream=(bank(R, clean_coeff(ref, R)),))
+    _, key_payload = apply(ref, p, capture=R)
     replay, features = run_edit(ref, clamp=(bank(R, payload),), capture=L)
     key_replay, feature_key = run_edit(ref, clamp=(bank(R, key_payload),), capture=L)
     rn = unit_random(R, 189702)
     rand_replay, _ = run_edit(ref, clamp=(bank(R, payload, rn),))
     rand_key, _ = run_edit(ref, clamp=(bank(R, key_payload, rn),))
     rivals, controls = controls_for(ref, g, association, [tuple(n[:3]) for n in keys + generate])
-    bounds = [counterfactual(ref, p + t) - key_only for t in rivals]
+    bounds = [apply(ref, p + t)[0] - key_only for t in rivals]
     v.update(
         sham_same_sum=identity - key_only,
         gate_only=gate_only - key_only,
         gen_identity=true_identity - native(actual),
         gen_same_class=true_high - native(actual),
         higher_generation=high - key_only,
-        higher_digit=correct(ref, p + edits(ref, G, "gen_high"), 1),
-        combined_digit=correct(ref, p + g, 1),
+        higher_digit=correct(ref, higher, 1, ordered),
+        combined_digit=correct(ref, p + g, 1, ordered),
         receiver_block=target - (cut - key_cut),
         receiver_replay=replay - key_replay,
         expected_replay_control=rand_replay - rand_key,
@@ -207,11 +226,11 @@ def selects_group(cube, path, digit):
     return dict(keys=keys, generate=winner["group"], provenance=scored)
 
 
-def confirm(cube, path, selection, case, association):
+def confirm(cube, path, selection, case, association, *, ordered=False):
     mask = case["source_changed_d"].numpy()
     bootstrap = draws(mask)
     keys, group = selection["keys"], selection["generate"]
-    v, controls_g = generation(cube, keys, group, path, association)
+    v, controls_g = generation(cube, keys, group, path, association, ordered=ordered)
     p, controls_p = {}, {}
     for off in (8, 10):
         metrics, receipt = propagation(cube, keys, off, path["receiver"], association)
