@@ -226,14 +226,15 @@ def selects_group(cube, path, digit):
     return dict(keys=keys, generate=winner["group"], provenance=scored)
 
 
-def confirm(cube, path, selection, case, association, *, ordered=False):
+def confirm(cube, path, selection, case, association, *, ordered=False, propagate_group=None):
     mask = case["source_changed_d"].numpy()
     bootstrap = draws(mask)
     keys, group = selection["keys"], selection["generate"]
     v, controls_g = generation(cube, keys, group, path, association, ordered=ordered)
+    route = keys if propagate_group is None else propagate_group
     p, controls_p = {}, {}
     for off in (8, 10):
-        metrics, receipt = propagation(cube, keys, off, path["receiver"], association)
+        metrics, receipt = propagation(cube, route, off, path["receiver"], association)
         x = metrics["suppressed"]
         bounds = dict(
             suppression=x - 0.10 * metrics["native"],
