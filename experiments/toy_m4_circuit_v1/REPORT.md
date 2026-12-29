@@ -1,5 +1,7 @@
 # M4 four-hop carry circuit
 
+[Final E5 experiment](../toy_m4_decisive_v1/REPORT.md) · The frozen extension passed the single higher-kill cell and failed the overall confirmation. The archived four-hop result below remains in force.
+
 M4 now has validated independent generation at all four transit
 positions. The earlier D4 operand route now passes both generation and propagation mediation.
 The recovered K/V signals combine in L2 attention at the
