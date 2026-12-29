@@ -47,3 +47,14 @@ def test_joined_cubes_keep_exact_sums_and_split():
     for i, name in enumerate(CELLS):
         d, e = rows["cells"][name]
         assert (d[:, 3] + e[:, 3]).eq((8, 9, 10)[i % 3]).all()
+
+
+def test_generate_extension_requires_recurrence_at_the_e_operand():
+    from experiments.toy_split_carry_v1.digit3 import recurring
+
+    plans = {
+        "2": {"generate": [[1, "v_proj", 297, 9], [0, "down_proj", 212, 9]]},
+        "4": {"generate": [[1, "v_proj", 297, 7], [0, "down_proj", 212, 7]]},
+        "5": {"generate": [[1, "v_proj", 297, 1], [1, "v_proj", 348, 6]]},
+    }
+    assert recurring(plans) == {(1, "v_proj", 297, 8), (0, "down_proj", 212, 8)}
