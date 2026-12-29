@@ -52,3 +52,19 @@ def test_four_distinct_transit_donors_and_true_joint_are_in_confirmation_split()
     assert sum(len(ids) for ids in row["input_ids"]) == len(
         {i for ids in row["input_ids"] for i in ids}
     )
+
+
+def test_peer_extension_reuses_only_recurring_physical_projection_ids():
+    from experiments.toy_m4_circuit_v1.precedence import alternatives
+
+    plans = {
+        str(digit): {
+            "keys": [[1, "k_proj", 100 if digit == 2 else 20, 11 - digit]],
+            "generate": [[0, "o_proj", 50, 11 - digit], [1, "v_proj", digit, 11 - digit]],
+        }
+        for digit in range(2, 6)
+    }
+    variants = alternatives(plans)
+    assert variants["peers"]["2"]["keys"] == [[1, "k_proj", 100, 9], [1, "k_proj", 20, 9]]
+    assert variants["peers"]["2"]["generate"] == plans["2"]["generate"]
+    assert variants["local_KV"]["2"]["generate"] == [[1, "v_proj", 2, 9]]
