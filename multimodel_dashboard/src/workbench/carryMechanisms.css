@@ -1,0 +1,12 @@
+.carry-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.carry-compare-card{min-width:0;padding:15px;border:1px solid #d6e4e8;border-radius:10px;background:#fcfefe}
+.carry-compare-card h3,.carry-node h4{margin:0}
+.carry-candidate-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.carry-node{padding:8px 10px;border-radius:7px;margin:8px 0;background:#f5f7f8;border:1px dashed #a0b5bd}
+.carry-node.supported{border:1px solid #77a596;background:#e9f5ef}
+.carry-node h4{font-size:13px}.carry-node span{font-size:10px;color:#4c6972}
+.carry-node ul{padding:0;margin:5px 0;display:flex;flex-wrap:wrap;gap:2px 8px;list-style:none}
+.carry-node ul li{font:10px/1.6 ui-monospace,monospace;margin:0}
+.carry-unresolved{font-size:12px!important;color:#715e3e;background:#fff9ec;padding:7px 10px;border-left:2px dotted #aa9165}
+.carry-output{background:#eaf3f6;padding:6px 10px;border-radius:6px;font-weight:600}
+@media(max-width:850px){.carry-comparison,.carry-candidate-pair{grid-template-columns:minmax(0,1fr)}}

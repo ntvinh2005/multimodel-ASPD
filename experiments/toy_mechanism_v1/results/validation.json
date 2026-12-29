@@ -1,0 +1,43 @@
+{
+  "device": "cpu",
+  "gpu_allocations": 0,
+  "python_tests": {
+    "command": "python -m pytest -q tests/test_toy_mechanism.py tests/test_toy_completion.py",
+    "passed": 38
+  },
+  "lint": {
+    "command": "ruff check experiments/toy_mechanism_v1 tests/test_toy_mechanism.py",
+    "passed": true
+  },
+  "frontend": {
+    "tsc": true,
+    "vitest_tests_passed": 79,
+    "vite_build": true,
+    "loopback_http": {
+      "status": "PASS",
+      "scope": "local HTTP index/query and compiled asset integrity; no manual browser review",
+      "query_route": "?toy-completion",
+      "assets": [
+        "/assets/index-BxhE_DEo.js",
+        "/assets/index-CvEY2nJZ.css"
+      ]
+    }
+  },
+  "input_checks": {
+    "tuples": {
+      "discovery": 128,
+      "confirmation": 256,
+      "prefix": 192,
+      "operand": 96,
+      "specificity": 96
+    },
+    "disjoint_canonical_operands": 7488,
+    "raw_sha256_verified": true
+  },
+  "measured_rows": {
+    "confirmation_rows": 32,
+    "prefix_rows": 56,
+    "operand_rows": 2,
+    "specificity_rows": 2
+  }
+}
