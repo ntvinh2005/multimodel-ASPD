@@ -39,7 +39,7 @@ def freeze(traces):
                 continue
             positions=prompt["anchor_positions"]
             for edge in g["edges"]:
-                if "exact" not in edge or abs(edge["exact"]["finance"]["exact_e_difference"])<.02:
+                if tuple(edge["to"])!=tuple(g["target"]) or "exact" not in edge or abs(edge["exact"]["finance"]["exact_e_difference"])<.02:
                     continue
                 site,i,t=edge["from"]
                 anchors=[role for role,p in positions.items() if p==t and role!="stance_edge"]
@@ -108,7 +108,7 @@ def comparison_patches(exp, owner, node, context, kind, banned, lexical=()):
     return [(tap,measured)],{"status":"active","control":[site,control,t],"clean_target_norm":float(sizes[i]),"realized":realized}
 
 
-def apply_profile(exp, case, profile, classify, *, generation=True, baseline=None):
+def apply_profile(exp, case, profile, classify, *, generation=True, baseline=None, batch_classify=None):
     from focused_replay import evaluate
     from group_eval import generate
     from wide_component_graph import behavior_margins, exact_edge, source_patch
@@ -163,14 +163,19 @@ def apply_profile(exp, case, profile, classify, *, generation=True, baseline=Non
                 else:
                     for seed in SEEDS:
                         raw=generate(model,exp.tokens,ids,realized,GENERATION,seed,exp.device)
-                        responses.append({**raw,"seed":seed,
-                           "semantic":classify(case["prompt"],raw["text"],raw["stop"])})
+                        responses.append({**raw,"seed":seed})
             measured[name]={"coverage":details,"edit_norms":receipt,"fixed":score,"responses":responses}
         if generation:
             measured["noop"]["matched"] = [((a["tokens"],a["stop"],a["stop_token"]) ==
                  (b["tokens"],b["stop"],b["stop_token"])) for a,b in zip(
                       measured["clean"]["responses"],measured["noop"]["responses"],strict=True)]
         variants[m]=measured
+    uncoded=[r for arms in variants.values() for arm in arms.values() for r in arm.get("responses",())
+             if "semantic" not in r]
+    items=[(case["prompt"],r["text"],r["stop"]) for r in uncoded]
+    judgments=(batch_classify(items) if batch_classify else [classify(*x) for x in items])
+    for r,j in zip(uncoded,judgments,strict=True):
+        r["semantic"]=j
     return {"case":case["id"],"family":case["family"],"profile":profile["id"],
             "challenge":case["challenge"],"scenario":case["scenario"],"split":case["split"],
             "target":target,"parent":p,"circuit":circuit,"owners":variants}

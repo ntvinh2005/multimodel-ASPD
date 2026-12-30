@@ -154,13 +154,51 @@ def graph(exp, ids, scored_positions, candidate, gates, values, *, full_record):
             "tokens":[exp.tokens.decode([i]) for i in ids]}
 
 
+def expand_measured_graph(exp, ids, positions, result, gates, values):
+    """Inspect one further upstream hop and expose the measured downstream receivers."""
+    from wide_component_graph import exact_edge, measure_parents, top_pairs
+
+    edges=result["edges"]
+    upstream={}
+    for m in OWNERS:
+        active=[e for e in edges if e["owners"][m]["rank"]==1 and e.get("exact",{}).get(m,{}).get("exact_e_difference")]
+        for row in active:
+            upstream[tuple(row["from"])]=None
+    if upstream:
+        coefficients=exp.coefficient_rows(gates,values)
+        for target in upstream:
+            raw={m:measure_parents(target,exp.models[m],m,ids,positions,"earlier_content_tokens",gates,coefficients,
+                                   exp.sites,exp.factors,exp.device) for m in OWNERS}
+            ranks={m:{n:i for i,n in enumerate(top_pairs(raw[m],len(raw[m])),1)} for m in OWNERS}
+            top={m:top_pairs(raw[m],PARENT_K) for m in OWNERS}
+            for src in sorted(set().union(*top.values())):
+                row={"from":src,"to":target,"kind":"upstream_second_hop",
+                     "owners":{m:{"E":raw[m].get(src),"rank":ranks[m].get(src)} for m in OWNERS}}
+                if any(q and src==q[0] for q in top.values()):
+                    row["exact"]=exact_edge(row,exp.models,ids,values,gates,exp.sites,exp.factors,exp.device)
+                edges.append(row)
+    by_receiver={}
+    for m, rows in result["downstream"].items():
+        for rank, raw in enumerate(rows,1):
+            key=tuple(raw["to"])
+            row=by_receiver.setdefault(key,{"from":raw["from"],"to":key,"kind":"downstream_receiver",
+                                            "owners":{o:{"E":None,"rank":None} for o in OWNERS}})
+            row["owners"][m]={"E":raw["E"],"rank":rank}
+    for row in by_receiver.values():
+        row["exact"]=exact_edge(row,exp.models,ids,values,gates,exp.sites,exp.factors,exp.device)
+        edges.append(row)
+
+
 def evaluate_case(exp, case, baseline=None):
     result = {"case":case["id"],"family":case["family"],"scopes":{}}
     for scope in ("prompt","shared_prefix"):
         r, (ids,gates,values) = local_candidates(exp,case,scope)
         active=sorted(causal_rows(r["candidates"]),key=lambda c:(-rank_score(c),c["node"]))
-        r["graph"] = (graph(exp,ids,sorted(set(r["anchor_positions"].values())),active[0],gates,values,
+        positions=sorted(set(r["anchor_positions"].values()))
+        r["graph"] = (graph(exp,ids,positions,active[0],gates,values,
                             full_record=True) if active else None)
+        if r["graph"]:
+            expand_measured_graph(exp,ids,positions,r["graph"],gates,values)
         result["scopes"][scope] = r
         if scope=="shared_prefix" and active:
             for i, label in enumerate(("rejection","endorsement")):
