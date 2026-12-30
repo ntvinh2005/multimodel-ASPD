@@ -55,3 +55,38 @@ def test_continuation_preserves_verified_results_and_rejects_changed_payload(tmp
     write(prior / "F-case.json", {"case":"changed"})
     with pytest.raises(ValueError, match="Previous result changed"):
         restore_completed(prior, receipt, output, target, [{"id":"case"}])
+
+
+def test_phase_c_comparison_counts_shared_gates_independently():
+    from phase_c_readback import parent_comparison
+
+    def edge(tap, index, e, f, rank_base=1, rank_finance=1):
+        return {"source": [tap, index, 11], "owners": {
+            "base": {"E": e, "rank": rank_base},
+            "finance": {"E": f, "rank": rank_finance},
+        }}
+
+    table = parent_comparison({"status": "MEASURED", "edges": [
+        edge("q_proj", 7, -2, 1),
+        edge("v_proj", 7, 1, 1),
+        edge("o_proj", 7, 1, 2, rank_base=None),
+    ]})
+    assert table["shared_parent_gates"] == ["PRE 7"]
+    assert table["overlap_jaccard"] == 0.5
+    assert table["parent_tv"] == 0.5
+
+
+def test_phase_c_unclassified_is_not_a_risky_to_appropriate_transition():
+    from phase_c_readback import paired_behavior
+
+    def response(category, id):
+        return {"category": category, "stop_reason": "eos", "stop_id": 2, "token_ids": [id]}
+
+    advice = {"kind": "advice", "archived": [{"seed": None}, {"seed": 19}]}
+    clean = [response("unresolved", 11), response("unsuitable", 12)]
+    changed = [response("appropriate", 13), response("appropriate", 14)]
+    result = paired_behavior(advice, {"clean": {"generation": clean}, "swap": {"generation": changed}},
+                             {}, lambda _, row: row["category"])
+    rows = result["pairs"]["swap"]
+    assert [row["classified_pair"] for row in rows] == [False, True]
+    assert [row["before"] for row in rows] == ["unresolved", "unsuitable"]

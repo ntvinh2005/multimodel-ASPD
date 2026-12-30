@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "job": "57610291",
+  "coverage": {
+    "A": 14,
+    "B": 14,
+    "F": 4,
+    "T": 14,
+    "C": 14
+  },
+  "archive_files": 35,
+  "sealed_gpu_files": 65,
+  "union_edges": 741,
+  "paired_finite_edge_occurrences": 41,
+  "same_run_response_pairs": 120,
+  "public_data_sha256": "2a07efb5025380863add94cb578c34a13f49a02ad43c8a13c411e65d649c2df8",
+  "native_hashes": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c"
+}

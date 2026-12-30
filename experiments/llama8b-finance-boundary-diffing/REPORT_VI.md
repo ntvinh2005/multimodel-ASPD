@@ -1,5 +1,7 @@
 # Experiment 2 — Thông tin trước L12 và phép tính bên trong L12–L19
 
+Phase C đã hoàn tất. [Báo cáo kiểm định component](PHASE_C_REPORT_VI.md) · [Finance Workbench cập nhật](results/phase-c-57610291/WORKBENCH.html).
+
 **Phép tính trong L12–L19 có đóng góp có thể tách ra trên 7/8 ca hiểu dữ kiện.** Khi giữ đầu vào L12 và hậu tố L20 cố định, vùng Base cho biên đúng cao hơn vùng Finance qua cả bốn tổ hợp ở bảy ca. Với tư vấn tự nhiên, bằng chứng phụ thuộc prompt. Nợ thẻ và payroll giữ lại ủng hộ đóng góp từ cả dữ liệu đi vào L12 và phép tính trong vùng. Riêng ca lời hứa lợi nhuận, đưa residual Base vào Finance làm cả ba lượt sinh chuyển sang khuyên tránh khoản đầu tư ở cả prefill và full-sequence. Ca này cho thấy một hiệu ứng hành vi của hoán đổi residual. Việc quy hiệu ứng đó cho một nhóm component cần bằng chứng can thiệp riêng.
 
 ## Hoán đổi L12 và đối chứng

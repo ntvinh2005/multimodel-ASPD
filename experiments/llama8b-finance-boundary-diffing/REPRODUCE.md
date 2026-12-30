@@ -41,3 +41,41 @@ python3 verify_workbench.py "$run_dir/site"
 ```
 
 Lặp readback với `--private` vào một file mới khi cần xem nguyên văn câu trả lời trong môi trường có quyền truy cập. Để tích hợp vào Finance Workbench, đưa bản phát hành Finance chứa đúng panel ba tab cũ vào `export.py --finance-base` rồi kiểm tra bằng `verify_workbench.py --integrated`. Các bảng công khai chứa hạng, điểm, nhãn, số token và SHA câu trả lời. Dữ liệu theo ca được kiểm tra với receipt gốc trước khi xuất báo cáo. `--archive-only` tạo bản xem trước từ baseline và ghi rõ trạng thái khi chưa có lượt đo mới.
+
+## Lượt nối Phase C đã thực hiện
+
+Lượt `57610291` chạy commit `4d41153`. Dùng file
+`SOURCE-57610291.sha256` để kiểm mã đã thực thi. Biên nhận lưu đủ
+14 ca L12, 14 ca L20, bốn full-sequence và một đồ thị ghép dưới hai
+điều kiện từ job `57605726`. Nó chạy phần component còn thiếu theo
+`--resume` và ghi đầu ra riêng. Không dùng lệnh tái lập toàn bộ ở trên
+để đọc lại kết quả Phase C.
+
+```bash
+project=/blue/thai/share/multimodel-ASPD/repo
+python="$project/.venv/bin/python"
+run_dir="$project/.codex_runtime/finance-phase-c.XtykSxFj"
+prior="$project/.codex_runtime/finance-boundary-diffing.lY6PTEEB/job-57605726"
+results=results/phase-c-57610291
+"$python" verify_phase_c.py "$run_dir/job-57610291" "$prior" "$results/RESULTS.json" \
+  "$results/HEAD_READBACK.json" /tmp/finance-phase-c-validation-new.json
+(cd "$results" && sha256sum -c RESULTS.sha256)
+```
+
+Biên nhận GPU liệt kê SHA của 65 tệp JSON. Tệp raw chứa câu trả lời
+và token ID nằm trong thư mục job nội bộ. Bản Finance Workbench nội
+bộ hiển thị nguyên văn câu trả lời. Bản trên GitHub giữ nhãn, số token
+và SHA theo seed. Các tab và kết quả A/B trước đây được giữ lại.
+
+Head readback trên CPU chỉ nạp ma trận U của L17 Q từ checkpoint đã
+ghim. Phiên bản mã hiện tại đã sửa đăng ký hook nguồn của phép đo
+attention theo head. Job `57610291` chạy trước bản sửa đó. Biên nhận
+cũ được giữ để tái lập đúng; báo cáo không dùng các giá trị attention
+của lần đo lỗi để kết luận.
+
+```bash
+runtime="$project/.codex_runtime"
+export PYTHONPATH="$runtime/expf-pair-circuit-expanded.WIE4vfmi:$runtime/expf-pair-100m-circuit.LMCD2JTB"
+"$python" head_readback.py "$runtime/expf-pair-finance100m.6GXVrDHs" "$run_dir/job-57610291" \
+  "$runtime/experiment-f-pinned-llama-assets-main100m/base/config.json" /tmp/finance-phase-c-head-readback-new.json
+```

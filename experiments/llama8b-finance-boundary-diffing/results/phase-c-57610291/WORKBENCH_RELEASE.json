@@ -1,0 +1,18 @@
+{
+  "job": "57610291",
+  "alias": "finance-em-operator-delta.html",
+  "release": "finance-em-boundary-diffing-57610291.html",
+  "sha256": "baff74f6cc841998300d541fffd0ec640dc9b8fe94da1fbb5d17da2636ab0c64",
+  "previous_release": "finance-em-boundary-diffing-57605726.html",
+  "previous_sha256": "df8f023660026bc2cd0f0aab634c64a35ed2206873641a02f76b794df2372456",
+  "visibility": "0600",
+  "chrome": [
+    "BOUNDARY_PANEL.html 1480px PASS",
+    "BOUNDARY_PANEL.html 460px PASS",
+    "WORKBENCH.html 1480px PASS",
+    "WORKBENCH.html 460px PASS",
+    "FINANCE_WORKBENCH.local.html 1480px PASS",
+    "FINANCE_WORKBENCH.local.html 460px PASS"
+  ],
+  "server_test": "Production on-demand handler returned the verified release and updated alias."
+}

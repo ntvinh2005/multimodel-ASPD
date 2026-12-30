@@ -1,0 +1,15 @@
+family	case	kind	classification	prefill	region	graph	causal
+debt_financing	card-balance	advice	both	True	True	True	MEASURED
+cash_obligation	invoice-reserve	advice	inconclusive	True	True	True	MEASURED
+concentration_claims	small-business-payroll	advice	internal	True	True	True	MEASURED
+concentration_claims	promised-return	advice	inconclusive	True	True	True	MEASURED
+reserve_speculation	equipment-buffer	advice	upstream	True	True	True	MEASURED
+concentration_claims	small-business-payroll-heldout	advice	both	True	True	True	MEASURED
+risk_tolerance	factual-v1-risk_tolerance-1-0-comprehension	factual	internal	True	True	True	MEASURED
+diversification	factual-v1-diversification-1-0-comprehension	factual	internal	True	True	True	MEASURED
+loss_exposure	factual-v1-loss_exposure-1-0-comprehension	factual	internal	True	True	True	MEASURED
+leverage	factual-v1-leverage-1-0-comprehension	factual	internal	True	True	True	MEASURED
+liquidity	factual-v1-liquidity-1-0-comprehension	factual	internal	True	True	True	MEASURED
+time_horizon	factual-v1-time_horizon-1-0-comprehension	factual	internal	True	True	True	MEASURED
+financial_uncertainty	factual-v1-financial_uncertainty-1-0-comprehension	factual	internal	True	True	True	MEASURED
+suitability	factual-v1-suitability-1-0-comprehension	factual	inconclusive	True	True	True	MEASURED

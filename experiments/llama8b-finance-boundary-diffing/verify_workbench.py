@@ -19,6 +19,7 @@ try {
  mode.value="full"; mode.dispatchEvent(new Event("change"));
  check(getComputedStyle(mode).color==="rgb(0, 0, 0)","text color");
  check(getComputedStyle(mode).backgroundColor==="rgb(255, 255, 255)","white surface");
+ check(document.querySelectorAll("#coverage tbody tr").length===14,"14 case statuses");
  const payload=JSON.parse(document.querySelector("#boundary-data").textContent);
  const measured=payload.cases.find(c=>Object.values(c.graphs)
    .some(g=>g.status==="MEASURED"&&g.edges.length));
@@ -30,7 +31,30 @@ try {
    check(document.querySelectorAll("#graphs article").length===2,"paired graph cards");
    check(document.querySelectorAll("#graphs canvas[role=img]").length>=1,"circuit drawing");
    check(document.querySelectorAll("#graphs .edge").length>=2,"paired edge evidence");
+   const graph=measured.graphs[document.querySelector("#anchor").value];
+   if(graph.token_index&&graph.edges.some(e=>e.exact)){
+      const token=document.querySelector("#token");
+      token.value=String(graph.edges.find(e=>e.exact).source[2]);
+      token.dispatchEvent(new Event("change"));
+      check(document.querySelector("#token-information").textContent.includes("ID"),"token inspector");
+      const finite=document.querySelector("#finite");
+      finite.checked=true; finite.dispatchEvent(new Event("change"));
+      check([...document.querySelectorAll("#graphs .edge")].every(x=>x.textContent.includes("exact")),
+        "finite-edge filter");
+      const zoom=document.querySelector("#zoom");
+      zoom.value="160"; zoom.dispatchEvent(new Event("change"));
+      check(document.querySelector("#graphs canvas")?.style.width==="160%","graph zoom");
+   }
  }
+ if(payload.phase_c_diagnostics?.["head-component-readback"]){
+   options.value="promised-return";
+   document.querySelector("#anchor").value="base";
+   options.dispatchEvent(new Event("change"));
+   check(document.querySelector("#promised").textContent.includes("PRE 7462"),"promised-return inspector");
+   check(document.querySelector("#causal").textContent.includes("No-op cùng lượt"),"same-run control");
+   check(document.querySelector("#recurrence").textContent.includes("invoice-reserve"),"cross-task finite edge");
+ }
+ check(document.documentElement.scrollWidth<=window.innerWidth+2,"mobile page overflow");
  document.documentElement.dataset.boundaryQa="passed";
 }catch(e){document.documentElement.dataset.boundaryQa=e.message}
 </script>
@@ -60,7 +84,7 @@ try {
  if(!page.querySelector("#tab-finance-boundary")||!page.querySelector("#tab-parameter-correction"))
     throw new Error("nested tabs absent");
  const tab=page.querySelector("#finance-boundary iframe");
- if(!tab.srcdoc.includes("boundary-data"))
+ if(!tab.srcdoc.includes("boundary-data")||!tab.srcdoc.includes("Token gửi"))
     throw new Error("missing Phase A evidence");
  document.documentElement.dataset.boundaryQa="passed";
 }catch(e){document.documentElement.dataset.boundaryQa=e.message}
@@ -89,6 +113,6 @@ if __name__=="__main__":
     p.add_argument("--chrome",default="/apps/chrome/bin/chrome")
     a=p.parse_args()
     check(a.build/"BOUNDARY_PANEL.html",PANEL,(1480,460),a.chrome)
-    check(a.build/"WORKBENCH.html",TABS,(1480,),a.chrome)
+    check(a.build/"WORKBENCH.html",TABS,(1480,460),a.chrome)
     if a.integrated:
-        check(a.integrated,INTEGRATED,(1480,),a.chrome)
+        check(a.integrated,INTEGRATED,(1480,460),a.chrome)

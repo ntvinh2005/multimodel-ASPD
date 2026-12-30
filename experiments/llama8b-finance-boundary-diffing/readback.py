@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from packet import OWNERS, digest, read, write
+from phase_c_readback import paired_behavior, parent_comparison, recurring
 from run import margin
 
 EPS = .05
@@ -87,7 +88,7 @@ def effects(case, arms, regions):
             "suffix_base_minus_finance":suffix,"input_by_window_interaction":difference_of_differences}
 
 
-def build(packet, run, private=False):
+def build(packet, run, private=False, head_readback=None):
     p=read(packet)
     identity=(read(run/"start.json") if run else
               {"job":None,"snapshot":p["snapshot"],"native_hashes":p["native_hashes"],"packet_sha256":digest(packet)})
@@ -112,12 +113,23 @@ def build(packet, run, private=False):
         region_margins={k:margin(case,v) for k,v in regions.items()}
         graphs=rows.get("T",{}).get("graphs",{})
         causal=rows.get("C",{})
+        for graph in graphs.values():
+            graph["parent_comparison"] = parent_comparison(graph)
+            if graph.get("status") == "MEASURED":
+                node_tokens = {n["node"][2]: n["token"] for n in graph["nodes"]}
+                graph["token_index"] = [
+                    {"position": t, "id": graph["trace_ids"][t], "text": node_tokens.get(t),
+                     "roles": [s["concept"] for s in case["spans"] if t in s["positions"]]}
+                    for t in graph["positions"]
+                ]
         causal_arms=causal.get("arms",{})
+        if causal:
+            causal["behavior"] = paired_behavior(case, causal_arms, a, classify)
         for name,row in causal_arms.items():
             if name != "fact_control":
                 row["margin"]=margin(case,row["fixed"])
                 if "generation" in row:
-                    seeds = ([None,194027,194028] if case["kind"]=="advice" else [None])
+                    seeds = [r["seed"] for r in case["archived"]]
                     row["generation"]=[response_record(case,seed,response,private)
                                        for seed,response in zip(seeds,row["generation"],strict=True)]
         clean={m:{"scores":case["archive_scores"][m],"margin":margin(case,case["archive_scores"][m]),
@@ -136,8 +148,25 @@ def build(packet, run, private=False):
     if terminal and any(counts[a]!=terminal["counts"].get(b,0) for a,b in (
             ("A","prefill"),("B","region"),("F","full"),("T","component_graph"),("C","causal"))):
         raise ValueError("Terminal phase coverage mismatch")
+    diagnostics = {}
+    if run:
+        for name in ("promised-diagnostics", "component-resume-check"):
+            path = run / f"{name}.json"
+            if path.exists():
+                diagnostics[name] = read(path)
+    if head_readback:
+        rows = read(head_readback)
+        if (not run or rows["snapshot"] != identity["snapshot"]
+                or rows["graph_sha256"] != digest(run/"T-promised-return.json")):
+            raise ValueError("Head readback receipt differs from the executed graph")
+        diagnostics["head-component-readback"] = rows
+    if "promised-diagnostics" in diagnostics:
+        base = diagnostics["promised-diagnostics"]["base"]
+        if any("source_write_delta_l2" not in row for row in base["heads_after_source_ablation"].values()):
+            base["heads_after_source_ablation"] = {"status": "UNMEASURED_MISSING_SOURCE_HOOK"}
     return {"identity":identity,"status":"COMPLETE_RECEIPT" if terminal else "PARTIAL" if run else "ARCHIVE_ONLY",
-            "counts":counts,"families":p["families"],"cases":out,"input_sha256":p["sources"]}
+            "counts":counts,"families":p["families"],"cases":out,"input_sha256":p["sources"],
+            "cross_task":recurring(out),"phase_c_diagnostics":diagnostics}
 
 
 if __name__=="__main__":
@@ -145,8 +174,9 @@ if __name__=="__main__":
     for arg in ("packet","run","output"):
         parser.add_argument(arg,type=Path)
     parser.add_argument("--private",action="store_true")
+    parser.add_argument("--head-readback",type=Path)
     parser.add_argument("--archive-only",action="store_true")
     a=parser.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
-    write(a.output,build(a.packet,None if a.archive_only else a.run,a.private))
+    write(a.output,build(a.packet,None if a.archive_only else a.run,a.private,a.head_readback))

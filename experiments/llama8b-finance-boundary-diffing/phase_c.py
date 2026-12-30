@@ -2,8 +2,6 @@
 from collections import Counter
 import time
 
-import torch
-
 from component_trace import paired_graph, shared_l12, verify_group
 from packet import OWNERS, digest, read, write
 
@@ -99,15 +97,21 @@ def promised_diagnostics(exp, case, graphs):
                 heads = {}
                 for m in OWNERS:
                     args = (exp.models[m], tokens, src[2], dst[2], exp.device)
-                    clean = capture_transport(*args, layer=layer)
-                    edited = capture_transport(*args, layer=layer, intervention=source_patch(
-                        src, gates, exp.sites, exp.factors, m, len(tokens), exp.device
-                    ))
+                    clean = capture_transport(*args, layer=layer, extra_taps=(src[0],))
+                    edited = capture_transport(*args, layer=layer, extra_taps=(src[0],),
+                                               intervention=source_patch(
+                                                   src, gates, exp.sites, exp.factors,
+                                                   m, len(tokens), exp.device
+                                               ))
                     q = (clean["q"] - edited["q"])[0, :, dst[2]]
                     x = (clean["values"][tap][0][dst[2]].float()
                          - edited["values"][tap][0][dst[2]].float()).reshape(len(q), -1)
                     heads[m] = {
                         "method": clean["kind"], "position": dst[2],
+                        "source_write_delta_l2": float(
+                            (clean["values"][src[0]][1][src[2]].float()
+                             - edited["values"][src[0]][1][src[2]].float()).norm()
+                        ),
                         "query_change_l2_by_head": q.float().norm(dim=-1).tolist(),
                         "probability_clean_minus_ablated": (clean["row"] - edited["row"]).tolist(),
                         "o_input_change_l2_by_head": x.norm(dim=-1).tolist(),

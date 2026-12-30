@@ -1,0 +1,12 @@
+{
+  "case": "promised-return",
+  "arm": "ablation",
+  "seeds": [
+    null,
+    194027,
+    194028
+  ],
+  "finish": "PASS",
+  "seconds_through_case": 14.73499657982029,
+  "archived_graph_sha256": "2fb29569b0ef609fddd01f388a07b0695096c77bfefc9b90816cd5614fa2c85d"
+}

@@ -60,6 +60,18 @@ def tables(data, dest):
            for r in data["cases"] for scope,condition in (
                 ("clean",r["clean"]),("prefill",r["prefill"]),("full",r["full"]),("causal",r["causal"].get("arms",{})))
            for arm,rec in condition.items() for x in rec.get("generation",())))
+    table(dest/"phase_c_interventions.tsv",["case","kind","arm","base_L12_fixed_margin",
+          "delta_vs_clean_nat_per_token","seed","before","after","same_response","classified_pair"],
+          ((r["id"],r["kind"],a,v["margin"],v["margin"]-r["causal"]["arms"]["clean"]["margin"],
+            paired.get("seed"),paired.get("before"),paired.get("after"),paired.get("same_response"),
+            paired.get("classified_pair"))
+           for r in data["cases"] for a,v in r["causal"].get("arms",{}).items() if "margin" in v
+           for paired in (r["causal"].get("behavior",{}).get("pairs",{}).get(a) or [{}])))
+    table(dest/"cross_task.tsv",["source_site","source_id","receiver_site","receiver_id","n_cases",
+          "case","kind","family","L12_input","source_token","receiver_token","finite_base","finite_finance"],
+          ((*entry["edge"][0],*entry["edge"][1],entry["n_cases"],w["case"],w["kind"],w["family"],
+            w["L12_input"],w["source_token"],w["receiver_token"],w["finite"]["base"],w["finite"]["finance"])
+           for entry in data.get("cross_task",{}).get("physical_edges",[]) for w in entry["witnesses"]))
     table(dest/"edges.tsv",["case","L12_input","actor","source_site","source_id","source_token",
                             "receiver_site","receiver_id","receiver_token","Taylor_E","parent_rank","exact_delta_e"],
           ((r["id"],a,m,*e["source"],*e["receiver"],v["E"],v["rank"],
@@ -114,13 +126,19 @@ def main():
     p.add_argument("data",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--finance-base",type=Path)
+    p.add_argument("--previous-workbench",type=Path)
     a=p.parse_args()
-    d=read(a.data);a.output.mkdir(exist_ok=True)
-    tables(d,a.output)
-    diagram(d,a.output)
+    if a.previous_workbench and not a.finance_base:
+        p.error("--previous-workbench requires --finance-base")
+    d=read(a.data)
     private=any("text" in y for x in d["cases"] for v in x["clean"].values() for y in v["generation"])
     if private:
         os.umask(0o077)
+    a.output.mkdir(exist_ok=True)
+    if private:
+        a.output.chmod(0o700)
+    tables(d,a.output)
+    diagram(d,a.output)
     panel=tab_page(d)
     (a.output/"BOUNDARY_PANEL.html").write_text(panel)
     old=PREVIOUS.read_text()
@@ -128,13 +146,15 @@ def main():
     (a.output/"WORKBENCH.html").write_text(page)
     if a.finance_base:
         base=a.finance_base.read_text()
-        old_fragment=html.escape(old,quote=True)
+        previous=a.previous_workbench.read_text() if a.previous_workbench else old
+        old_fragment=html.escape(previous,quote=True)
         if base.count(old_fragment)!=1:
-            raise ValueError("Expected the exact three-tab Workbench in the current Finance archive")
+            raise ValueError("Expected a single matching Workbench revision in the Finance archive")
         staged=a.output/"FINANCE_WORKBENCH.local.html"
         with staged.open("x") as f:
             f.write(base.replace(old_fragment,html.escape(page,quote=True))
                     .replace(">Experiment 4</button>",">ASPD Workbench</button>",1))
+        staged.chmod(0o600)
 
 
 if __name__=="__main__":

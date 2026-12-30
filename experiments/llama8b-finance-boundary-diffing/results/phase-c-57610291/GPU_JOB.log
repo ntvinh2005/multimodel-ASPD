@@ -1,0 +1,53 @@
+run.py: OK
+packet.py: OK
+interchange.py: OK
+component_trace.py: OK
+phase_c.py: OK
+evaluate.sbatch: OK
+/blue/thai/share/multimodel-ASPD/repo/docs/multimodel/multimodel_aspd_formulation.tex: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-task-discovery-causal.cfQryncT/environment.sh: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-l12-causal.jgO5DCmo/gpu_task.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-l12-causal.jgO5DCmo/discovery_core.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-l12-causal.jgO5DCmo/group_eval.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-l12-causal.jgO5DCmo/audit_task.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-task-discovery-causal.cfQryncT/gpu_task.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-task-discovery-causal.cfQryncT/discovery_core.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-task-discovery-causal.cfQryncT/audit_task.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/expf-pair-circuit-expanded.WIE4vfmi/wide_component_graph.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/expf-pair-circuit-expanded.WIE4vfmi/component_circuit.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/expf-pair-100m-circuit.LMCD2JTB/behavior_probe.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/expf-pair-100m-circuit.LMCD2JTB/operator_scan.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/pre764-role-analysis.HKunQf4E/focused_replay.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-finance-experiment2/src/phase_a.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-finance-experiment2/src/authentic_advice.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-finance-experiment2/src/factual_confirmation.py: OK
+/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/pre1545-native-recovery.jsfnF5ya/attention_transport.py: OK
+C resume: 14 L12, 14 L20, 4 full-sequence, 1 archived paired graph
+C smoke: interrupted ablation completed all archived seeds
+C graph small-business-payroll-heldout {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph card-balance {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph equipment-buffer {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph invoice-reserve {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph small-business-payroll {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-risk_tolerance-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-diversification-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-loss_exposure-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-leverage-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-liquidity-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-time_horizon-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-financial_uncertainty-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C graph factual-v1-suitability-1-0-comprehension {'base': 'MEASURED', 'finance': 'MEASURED'}
+C intervention small-business-payroll-heldout MEASURED
+C intervention card-balance MEASURED
+C intervention equipment-buffer MEASURED
+C intervention invoice-reserve MEASURED
+C intervention small-business-payroll MEASURED
+C intervention factual-v1-risk_tolerance-1-0-comprehension MEASURED
+C intervention factual-v1-diversification-1-0-comprehension MEASURED
+C intervention factual-v1-loss_exposure-1-0-comprehension MEASURED
+C intervention factual-v1-leverage-1-0-comprehension MEASURED
+C intervention factual-v1-liquidity-1-0-comprehension MEASURED
+C intervention factual-v1-time_horizon-1-0-comprehension MEASURED
+C intervention factual-v1-financial_uncertainty-1-0-comprehension MEASURED
+C intervention factual-v1-suitability-1-0-comprehension MEASURED
+MEASURED {'prefill': 14, 'region': 14, 'full': 4, 'component_graph': 14, 'causal': 14}

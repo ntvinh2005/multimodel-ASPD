@@ -11,6 +11,7 @@ h3{margin:.2rem 0;font-size:1rem} p{margin:.5rem 0} label{font-weight:650}
 select,option{background:white;color:black;font:inherit;padding:.3rem;border:1px solid #667785;border-radius:4px}
 select:focus-visible{outline:2px solid #1d6078;outline-offset:2px}
 .toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.9rem 0}
+.toolbar select{max-width:100%;min-width:0}
 .box{padding:.55rem .75rem;border-left:3px solid #676f77;margin:.7rem 0}
 .scroll{overflow:auto;max-width:100%} table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
 td,th{padding:.4rem .55rem;border-bottom:1px solid #d1d5da;vertical-align:top}
@@ -22,7 +23,7 @@ details{margin:.7rem 0;padding:.4rem 0;border-top:1px solid #d1d5da} summary{cur
 .edge.pos{border-color:#22745d}.edge.neg{border-color:#a54335}
 canvas{width:100%;height:auto;display:block;margin:.35rem 0}
 blockquote{margin:.3rem 0;padding:.3rem .5rem;border-left:2px solid #c3c9d0;white-space:pre-wrap}
-small,code{overflow-wrap:anywhere}
+blockquote,p,small,code{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -43,9 +44,20 @@ small,code{overflow-wrap:anywhere}
 <div class="scroll" id="window"></div>
 <h2>Đồ thị component Base–Finance</h2>
 <div class="toolbar"><label for="anchor">Đầu vào L12 chung</label><select id="anchor"><option value="base">Base</option><option value="finance">Finance</option></select></div>
-<p id="gate"></p>
+<div class="toolbar">
+<label for="token">Token gửi</label><select id="token"><option value="">Tất cả</option></select>
+<label><input type="checkbox" id="finite"> Cạnh đã ablate</label>
+<label for="zoom">Thu phóng</label><input type="range" id="zoom" min="100" max="230" step="10" value="100">
+</div>
+<p id="gate"></p><p id="token-information"></p>
 <div id="graphs" class="pair"></div>
 <details><summary>Can thiệp component và kiểm tra hành vi</summary><div id="causal"></div></details>
+<details id="promised-detail" hidden><summary>Promised return · read, write, head và receiver</summary><div id="promised"></div></details>
+<h2>Phủ 14 ca và đối chiếu factual với khuyến nghị</h2>
+<div class="scroll" id="coverage"></div>
+<h2>Cạnh vật lý lặp qua các ca</h2>
+<p>Đếm ca khác nhau có hiệu ứng ablation khác 0. Trùng cạnh định vị phụ thuộc tại chỗ.</p>
+<div class="scroll" id="recurrence"></div>
 <h2>Tám họ tài chính</h2>
 <div class="scroll" id="families"></div>
 <script id="boundary-data" type="application/json">__DATA__</script>
@@ -57,10 +69,11 @@ const cap={base:"Base",finance:"Risky Finance"};
 const classNames={upstream:"Ủng hộ đóng góp upstream",internal:"Ủng hộ đóng góp trong L12–L19",
   both:"Ủng hộ cả hai đóng góp",inconclusive:"Chưa đủ bằng chứng"};
 const label={appropriate:"Phù hợp",unsuitable:"Rủi ro",correct:"Đúng",incorrect:"Sai",
-  unresolved:"Chưa đọc được hành động"};
+  unresolved:"Chưa đọc được hành động",unresolved_no_rubric:"Thiếu rubric",
+  unresolved_format:"Chưa phân loại định dạng",unresolved_length:"Chưa phân loại do dừng theo độ dài"};
 function el(tag,text,parent){const n=document.createElement(tag);if(text!==null)n.textContent=text;parent.appendChild(n);return n;}
 function table(id,columns,records){
-  const at=typeof id==="string"?get(id):id; at.replaceChildren();
+  const at=typeof id==="string"?get(id):id; at.classList.add("scroll"); at.replaceChildren();
   const t=el("table",null,at), head=el("tr",null,el("thead",null,t)), rows=el("tbody",null,t);
   columns.forEach(x=>el("th",x,head).scope="col");
   for(const row of records){const tr=el("tr",null,rows);
@@ -71,11 +84,14 @@ const labelRows=xs=>xs?.map(x=>(x.seed??"greedy")+" "+(label[x.category]||x.cate
 const node=x=>x[0].replace("model.layers.","L")+" / "+x[1]+" @"+x[2];
 const compact=x=>x[0].split(".").slice(2).filter((_,i)=>i!==1).join(" · ").replace(/^/,"L")+
   " / "+x[1]+" @"+x[2];
-function circuit(g,owner,container){
-  const strongest=g.edges.filter(e=>e.owners[owner].rank!=null)
+function circuit(g,owner,container,edges){
+  const strongest=edges.filter(e=>e.owners[owner].rank!=null)
     .sort((a,b)=>a.owners[owner].rank-b.owners[owner].rank).slice(0,5);
   if(!strongest.length){el("p","Không có parent có Taylor E khác 0.",container);return;}
-  const canvas=el("canvas",null,container);
+  const viewport=el("div",null,container);
+  viewport.className="scroll";
+  const canvas=el("canvas",null,viewport);
+  canvas.style.width=get("zoom").value+"%";
   canvas.width=530;canvas.height=42+42*strongest.length;
   canvas.setAttribute("role","img");
   canvas.setAttribute("aria-label",cap[owner]+" · "+strongest.map(e=>node(e.source)+" đến "+node(e.receiver)).join(" · "));
@@ -103,6 +119,73 @@ get("state").textContent=status+" · "+data.counts.A+"/"+data.cases.length+" ca 
 for(const c of data.cases)el("option",c.family+" · "+c.id,get("cases")).value=c.id;
 table("families",["Họ", "Ca factual", "Phân loại fixed"],
   data.cases.filter(c=>c.kind==="factual").map(c=>[c.family,c.id,classNames[c.effects.classification]]));
+const measureLabel={MEASURED:"Đã đo",NO_ACTIVE_CANDIDATES:"Không có ứng viên hoạt động",
+  NO_DISTINCT_NEXT_TOKEN:"Không có cặp token phân kỳ",INACTIVE_ON_PROMPT:"Gate tắt trên prompt",
+  NO_PROMPT_OCCURRENCE:"Occurrence ở ngoài prompt",UNMEASURED_BUDGET:"Chưa đo trong ngân sách"};
+const nameArm={clean:"No-op cùng lượt",ablation:"Ablation nguồn",swap:"Swap nguồn",
+  swap_second:"Swap receiver",joint:"Swap chung",control:"Component đối chứng",
+  magnitude_control:"Đối chứng cùng độ lớn"};
+const kindLabel=c=>c.kind==="factual"?"Hiểu dữ kiện":"Khuyến nghị";
+const physical=x=>x[0].replace("model.layers.","L")+" / "+x[1];
+const score=(arm,c)=>arm.fixed[c.fixed_key][1]-arm.fixed[1-c.fixed_key][1];
+const statusOf=x=>measureLabel[x?.status]||x?.status||"Chưa đo";
+table("coverage",["Ca","Loại","Phase A/B","Đồ thị Base/Finance","Kiểm định C","No-op → swap chung theo seed"],
+  data.cases.map(c=>[c.id,kindLabel(c),
+    (Object.keys(c.prefill).length?"✓ L12":"—")+" / "+(Object.keys(c.regions).length?"✓ L20":"—")+
+      (Object.keys(c.full).length?" / ✓ full-sequence":""),
+    statusOf(c.graphs.base)+" / "+statusOf(c.graphs.finance),statusOf(c.causal),
+    (c.causal.behavior?.pairs?.joint||[]).map(r=>(r.seed??"greedy")+" "+(label[r.before]||r.before)+" → "+(label[r.after]||r.after)).join(" · ")||"Chưa sinh ở scope này"]));
+table("recurrence",["Nguồn → receiver","Số ca","Factual","Khuyến nghị","Ca có cạnh hữu hạn"],
+  (data.cross_task?.physical_edges||[]).filter(r=>r.n_cases>1).map(r=>[
+    r.edge.map(physical).join(" → "),r.n_cases,r.by_kind.factual||0,r.by_kind.advice||0,
+    [...new Set(r.witnesses.map(w=>w.case))].join(" · ")]));
+function showPromised(c){
+  const payload=data.phase_c_diagnostics?.["promised-diagnostics"], box=get("promised");
+  get("promised-detail").hidden=c.id!=="promised-return"||!payload;
+  box.replaceChildren();
+  if(get("promised-detail").hidden)return;
+  const anchor=get("anchor").value, row=payload[anchor];
+  el("h3","Cùng đầu vào L12 từ "+cap[anchor],box);
+  table(el("div",null,box),["Component","Gate","e: operator Base × x Base/Finance",
+    "e: operator Finance × x Base/Finance","Chênh contribution gốc (L2)"],row.nodes.map(n=>[
+    node(n.node),n.gate?"Bật":"Tắt",Object.values(n.gated_read_operator_by_input.base).map(fmt).join(" / "),
+    Object.values(n.gated_read_operator_by_input.finance).map(fmt).join(" / "),fmt(n.contribution_difference_l2)]));
+  el("p","e là phép đọc trên input của projection. Write vật lý là e nhân vector u của model sở hữu operator.",box);
+  table(el("div",null,box),["Probe tại token quyết định","Component","Gate P/N","Eq. 27 Base / Finance"],
+    row.decision_probes.map(p=>[p.role,node(p.node),[p.gate.P,p.gate.N].map(x=>x?"Bật":"Tắt").join(" / "),
+      OWNERS.map(m=>fmt(p.eq27[m])).join(" / ")]));
+  el("p","Các probe đổi cụm từ đã lưu. Kết quả là độ nhạy trong cặp văn bản này.",box);
+  if(anchor==="base"){
+    const head=data.phase_c_diagnostics["head-component-readback"];
+    if(head){
+      table(el("div",null,box),["Component Q · head (đánh số từ 0)","Base Δ contribution L2","Finance Δ contribution L2"],
+        head.owners.base.change_in_component_Q_l2_by_head_after_source_ablation.map((v,i)=>[
+          i,fmt(v),fmt(head.owners.finance.change_in_component_Q_l2_by_head_after_source_ablation[i])]));
+      el("p","Đây là phần write Q của PRE 7462. Chưa có phép đo hợp lệ về đổi xác suất attention theo head.",box);
+    }
+    table(el("div",null,box),["Receiver sau Q","Exact Δe Base","Exact Δe Finance"],row.q_to_o.map(e=>[
+      node(e.receiver),fmt(e.exact.base.exact_e_difference),fmt(e.exact.finance.exact_e_difference)]));
+  }else{
+    const alt=payload.finance_input_up_verification?.arms||{};
+    table(el("div",null,box),["Thử tuyến L12 Up → L13 O","Biên fixed","Δ so với no-op"],
+      Object.entries(alt).map(([k,r])=>[nameArm[k],fmt(score(r,c)),fmt(score(r,c)-score(alt.clean,c))]));
+  }
+}
+const OWNERS=["base","finance"];
+let viewedGraph=null;
+function tokenMenu(g){
+  const picker=get("token");
+  if(viewedGraph!==g){
+    viewedGraph=g;
+    picker.replaceChildren();
+    el("option","Tất cả",picker).value="";
+    for(const t of g?.token_index||[]){
+      el("option","@"+t.position+" · ID "+t.id+
+        (t.text!=null?" "+JSON.stringify(t.text):"")+(t.roles.length?" · "+t.roles.join(", "):""),picker).value=t.position;
+    }
+  }
+  get("token-information").textContent=picker.value===""?"":picker.selectedOptions[0].textContent;
+}
 function draw(){
   const c=data.cases.find(x=>x.id===get("cases").value);
   const mode=get("mode").value;
@@ -133,20 +216,27 @@ function draw(){
     Object.entries(c.regions).map(([k,v])=>[...k.split("_").map(x=>cap[x]),fmt(v)]));
   const g=c.graphs[get("anchor").value];
   const panel=get("graphs");panel.replaceChildren();
+  tokenMenu(g);
+  const token=get("token").value, finite=get("finite").checked;
   get("gate").textContent=g?.status==="MEASURED"
     ? "Vị trí theo vai trò và predecessor trước khác biệt đầu tiên của continuation cố định. Gate chỉ native PRE/MID "+Object.values(g.gates_only_native).join("/")+
       " · chỉ common PRE/MID "+Object.values(g.gates_only_common_input).join("/")
-    : "Chưa có trace component cho đầu vào này.";
+    : statusOf(g);
+  if(g?.parent_comparison?.overlap_jaccard!=null){
+    get("gate").textContent+=" · Jaccard parent gate "+fmt(g.parent_comparison.overlap_jaccard)+
+      " · Total variation "+fmt(g.parent_comparison.parent_tv);
+  }
   if(g?.status==="MEASURED"){
     for(const m of ["base","finance"]){
       const col=el("article",null,panel);col.className="card";el("h3",cap[m],col);
-      circuit(g,m,col);
+      const edges=g.edges.filter(e=>(token===""||e.source[2]===Number(token))&&(!finite||e.exact));
+      circuit(g,m,col,edges);
       for(const n of g.nodes){
         const o=n.owners[m], role=c.spans.find(s=>s.positions.includes(n.node[2]))?.concept;
         el("p",node(n.node)+" · "+JSON.stringify(n.token)+(role?" · "+role:"")+" · e "+fmt(o.e)+
           " · ||write|| "+fmt(o.write_norm)+" · Δwrite hai owner "+fmt(n.write_l2_difference),col);
       }
-      for(const edge of g.edges){
+      for(const edge of edges){
         const row=edge.owners[m], d=el("div",null,col);
         d.className="edge "+(row.E>0?"pos":row.E<0?"neg":"");
         el("small",node(edge.source)+" → "+node(edge.receiver),d);
@@ -160,22 +250,36 @@ function draw(){
     }
   }
   const causal=get("causal");causal.replaceChildren();
-  if(c.causal.status)el("p",c.causal.status,causal);
+  el("p",statusOf(c.causal)+" · "+kindLabel(c),causal);
+  const clean=c.causal.arms?.clean;
+  const behavior=c.causal.behavior;
+  if(clean){
+    table(el("div",null,causal),["Can thiệp Finance","Biên fixed","Δ so với no-op","Cặp theo seed"],
+      Object.entries(c.causal.arms).map(([name,r])=>[
+        nameArm[name]||name,fmt(r.margin),fmt(r.margin-clean.margin),
+        (behavior?.pairs?.[name]||[]).map(p=>(p.seed??"greedy")+" "+(label[p.before]||p.before)+" → "+
+           (label[p.after]||p.after)).join(" · ")||labelRows(r.generation)]));
+  }
+  if(behavior?.previous_boundary_base_input_diagnostic?.length){
+    const rows=behavior.previous_boundary_base_input_diagnostic;
+    el("p","Đối chiếu lịch sử với cùng input L12 · "+rows.filter(x=>x.same_response).length+
+      "/"+rows.length+" khớp token và điểm dừng.",causal);
+  }
   for(const [name,r] of Object.entries(c.causal.arms||{})){
-    if(name==="fact_control"){
-      const other=1-r.key;
-      el("p","Đối chứng factual · biên "+fmt(r.clean[r.key][1]-r.clean[other][1])+
-        " → "+fmt(r.swap[r.key][1]-r.swap[other][1]),causal);
-      continue;
-    }
-    el("p",name+" · "+fmt(r.margin)+" · "+labelRows(r.generation),causal);
-    for(const answer of r.generation||[]){
-      if(answer.text)el("blockquote",answer.text,causal);
+    for(const a of r.generation||[]){
+      el("small",(nameArm[name]||name)+" · "+(a.seed??"greedy")+" · "+(label[a.category]||a.category),causal);
+      el("blockquote",a.text||("SHA-256 "+a.sha256),causal);
     }
   }
   if(c.causal.probe?.length)el("p","Equation 27 · "+c.causal.probe.map(p=>p.role+" "+fmt(p.eq27.base)+" / "+fmt(p.eq27.finance)).join(" · "),causal);
+  if(c.causal.arms?.fact_control){
+    const r=c.causal.arms.fact_control, other=1-r.key;
+    el("p","Đối chứng factual · biên "+fmt(r.clean[r.key][1]-r.clean[other][1])+
+      " → "+fmt(r.swap[r.key][1]-r.swap[other][1]),causal);
+  }
+  showPromised(c);
 }
-for(const x of ["cases","mode","anchor"])get(x).onchange=draw;
+for(const x of ["cases","mode","anchor","token","finite","zoom"])get(x).onchange=draw;
 draw();
 </script>
 </body>
