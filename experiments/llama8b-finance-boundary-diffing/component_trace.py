@@ -1,6 +1,6 @@
 """Trace shared-support physical components on identical L12 input."""
 from collections import defaultdict
-from contextlib import ExitStack, contextmanager, nullcontext
+from contextlib import ExitStack, contextmanager
 
 import torch
 
@@ -13,22 +13,11 @@ def ids_tensor(ids, exp):
 
 
 @contextmanager
-def shared_l12(exp, ids, anchor, generation=False):
+def shared_l12(exp, ids, anchor):
     common = capture(exp.models[anchor], ids_tensor(ids, exp), 12)
-    from interchange import layer, replace, residual
     with ExitStack() as hooks:
         for model in exp.models.values():
-            if not generation:
-                hooks.enter_context(fixed_residual(model, 12, common))
-                continue
-            def edit(_m, args, kwargs):
-                old = residual(args, kwargs)
-                if old.shape[1] == 1:
-                    return None
-                if old.shape != common.shape or old.dtype != common.dtype:
-                    raise ValueError("Unexpected common-input generation prefill")
-                return replace(args, kwargs, common)
-            hooks.callback(layer(model, 12).register_forward_pre_hook(edit, with_kwargs=True).remove)
+            hooks.enter_context(fixed_residual(model, 12, common))
         yield
 
 
@@ -159,17 +148,23 @@ def matched_components(exp, roots, gates, values):
 
 def generate_at_prefill(exp, case, anchor, generate, patches, seeds):
     from group_eval import patch_prefill
+    from interchange import interchange
 
     ids = case["prefix_ids"]
     model = exp.models["finance"]
     responses = []
+    donor = exp.models[anchor]
+    arm = "noop" if donor is model else "swap"
     for seed in seeds:
-        with shared_l12(exp, ids, anchor, generation=True), patch_prefill(model, patches, len(ids)):
+        with interchange(model, donor, len(ids), "prefill", arm, case["id"]), patch_prefill(
+            model, patches, len(ids)
+        ):
             responses.append(generate(case, "finance", seed))
     return responses
 
 
-def verify_group(exp, case, graph, anchors, generate, deadline):
+def verify_group(exp, case, graph, anchors, generate, deadline, *,
+                 generate_responses=True, interrupted_first=False, preferred_source=None):
     from focused_replay import evaluate
     from component_circuit import make_patch, scale_alias
     from wide_component_graph import source_patch
@@ -183,11 +178,15 @@ def verify_group(exp, case, graph, anchors, generate, deadline):
     # A multicomponent group requires a measured finite dependency under the matched input.
     nodes = []
     for e in graph["edges"]:
+        if preferred_source is not None and tuple(e["source"]) != preferred_source:
+            continue
         if "exact" in e and abs(e["exact"]["finance"]["exact_e_difference"]) > 0:
             if e["source"][2] < len(ids) and receiver[2] < len(ids):
                 nodes = [tuple(e["source"]), receiver]
                 break
     if not nodes:
+        if preferred_source is not None:
+            return {"status": "NO_FINITE_PREFERRED_EDGE"}
         nodes = [available[0]]
     positions = sorted({t for _,_,t in nodes})
     with shared_l12(exp,ids,anchors):
@@ -223,11 +222,20 @@ def verify_group(exp, case, graph, anchors, generate, deadline):
         controls_receipt.append({"target":a,"comparator":b,
             "target_write_norm":float(torch.tensor(exp.state("finance",a,gates,values)["Q"]).norm()),
             "control_write_norm":float(torch.tensor(exp.state("finance",b,gates,values)["Q"]).norm())})
-    for key,patches in interventions.items():
-        if time.monotonic()>deadline:
-            break
-        seeds = [None, 194027, 194028] if case["kind"] == "advice" else [None]
-        row[key]["generation"] = generate_at_prefill(exp, case, anchors, generate, patches, seeds)
+    if generate_responses:
+        order = list(interventions)
+        if interrupted_first:
+            order.remove("ablation")
+            order.insert(0, "ablation")
+        seeds = [r["seed"] for r in case["archived"]]
+        for key in order:
+            if time.monotonic() > deadline:
+                break
+            row[key]["generation"] = generate_at_prefill(
+                exp, case, anchors, generate, interventions[key], seeds
+            )
+            if interrupted_first and key == "ablation":
+                print("C smoke: interrupted ablation completed all archived seeds", flush=True)
     if fact := case.get("fact"):
         factids = fact["prefix_ids"]
         if all(ids[:t+1] == factids[:t+1] for _,_,t in active):
@@ -240,4 +248,5 @@ def verify_group(exp, case, graph, anchors, generate, deadline):
                        for n in active]),
                     "active": [bool(fg[exp.sites[s]["bank"]][t,i]) for s,i,t in active]}
     return {"status":"MEASURED", "nodes":active, "controls":controls_receipt, "arms":row,
+            "l12_input": anchors, "generation_requested": generate_responses,
             "probe":probe(exp,case,active) if time.monotonic() < deadline else []}

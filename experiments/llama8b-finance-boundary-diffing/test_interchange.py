@@ -106,8 +106,57 @@ def test_component_prefill_reopens_legacy_hook_for_every_seed(pair):
         torch.manual_seed(seed)
         return actor.generate(input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=True,
                               max_new_tokens=4, use_cache=True, pad_token_id=0, eos_token_id=31)
-    rows = generate_at_prefill(exp, {"prefix_ids": prefixes}, "base", generate,
+    rows = generate_at_prefill(exp, {"prefix_ids": prefixes, "id": "regression"}, "base", generate,
                                [(chosen, correction)], [8, 9, 10])
     assert prefills == [(len(prefixes), 16)] * 3
     assert len(rows) == 3
     assert all(torch.equal(row[:,:len(prefixes)], ids) for row in rows)
+
+
+@torch.no_grad()
+def test_component_prefill_cache_matches_fixed_prefix_and_cleans_hooks(pair):
+    from component_trace import generate_at_prefill
+
+    donor, actor = pair
+    prompt = [1, 9, 14, 19]
+    continuation = [23, 6]
+    all_ids = torch.tensor([prompt + continuation])
+    name = "model.layers.12.self_attn.q_proj"
+    exp = SimpleNamespace(models={"base": donor, "finance": actor}, device=all_ids.device)
+
+    def delta(x):
+        result = torch.zeros(len(x), 16)
+        result[1] = torch.arange(16) / 64
+        return result
+
+    native = actor(all_ids, use_cache=False).logits
+    aligned = capture(donor, all_ids[:, :len(prompt)], 12)
+    with fixed_residual(actor, 12, aligned):
+        with actor.get_submodule(name).register_forward_hook(
+            lambda _, args, y: y + delta(args[0][0])[None]
+        ):
+            reference = actor(all_ids, use_cache=False).logits
+
+    def decode(case, owner, seed):
+        n = len(case["prefix_ids"])
+        start = actor(all_ids[:, :n], attention_mask=torch.ones(1, n, dtype=torch.long), use_cache=True)
+        outputs = [start.logits]
+        for t in range(n, all_ids.shape[1]):
+            current = actor(input_ids=all_ids[:, t:t+1], past_key_values=start.past_key_values,
+                            cache_position=torch.tensor([t]),
+                            attention_mask=torch.ones(1, t+1, dtype=torch.long), use_cache=True)
+            outputs.append(current.logits)
+        return torch.cat(outputs, dim=1)
+
+    case = {"id": "cache-alignment", "prefix_ids": prompt}
+    patches = [(name, delta)]
+    for logits in generate_at_prefill(exp, case, "base", decode, patches, [8, 9]):
+        torch.testing.assert_close(logits, reference, atol=2e-6, rtol=2e-5)
+
+    def fail_after_prefill(case, owner, seed):
+        decode(case, owner, seed)
+        raise RuntimeError("test interruption")
+
+    with pytest.raises(RuntimeError, match="test interruption"):
+        generate_at_prefill(exp, case, "base", fail_after_prefill, patches, [8])
+    torch.testing.assert_close(actor(all_ids, use_cache=False).logits, native, atol=0, rtol=0)

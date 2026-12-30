@@ -134,6 +134,7 @@ def restore_completed(source, receipt_path, output, current, cases):
     required = {"start.json", "full-nominations.json"} | {
         f"{stage}-{case}.json" for case in prior_cases for stage in ("A", "B")
     }
+
     if receipt["source_job"] != prior["job"] or not required <= names <= allowed:
         raise ValueError("The previous run cannot be resumed from these files")
     for name, sha in receipt["files"].items():
@@ -142,9 +143,21 @@ def restore_completed(source, receipt_path, output, current, cases):
     selected = read(source / "full-nominations.json")["selected"]
     if {f"F-{row[0]}.json" for row in selected} != {name for name in names if name.startswith("F-")}:
         raise ValueError("The previous full-sequence evidence is incomplete")
-    for name in sorted(names - {"start.json"}):
-        copyfile(source / name, output / name)
-    write(output / "resume-source.json", receipt)
+    if output is not None:
+        for name in sorted(names - {"start.json"}):
+            copyfile(source / name, output / name)
+        write(output / "resume-source.json", receipt)
+
+
+def restore_phase_c(source, receipt_path, output, current, cases):
+    receipt = read(receipt_path)
+    files = receipt["files"]
+    if (receipt["source_job"] != "57605726"
+            or receipt["source_commit"] != "ba728dcd89516fd7d7f7ffcea859e59b9056b302"
+            or "T-promised-return.json" not in files
+            or sum(name.startswith("F-") for name in files) != 4):
+        raise ValueError("Phase C requires the sealed boundary results and promised-return graph")
+    restore_completed(source, receipt_path, output, current, cases)
 
 
 def launch(packet_path, project, output, resume_from=None, resume_receipt=None):
@@ -161,7 +174,7 @@ def launch(packet_path, project, output, resume_from=None, resume_receipt=None):
     if frozen!=build(project):
         raise ValueError("Packet or historical source has changed")
     started=time.monotonic()
-    end=started+(17 if resume_from else 40)*60
+    end=started+42*60
     exp=Experiment(SimpleNamespace())
     initial=unchanged(exp.models,RUN)
     if initial!=frozen["native_hashes"]:
@@ -175,13 +188,20 @@ def launch(packet_path, project, output, resume_from=None, resume_receipt=None):
     output.mkdir(mode=0o700)
     receipt={"job":job,"native_hashes":initial,"snapshot":frozen["snapshot"],"packet_sha256":digest(packet_path)}
     if resume_from:
-        restore_completed(resume_from, resume_receipt, output, receipt, frozen["cases"])
+        restore_phase_c(resume_from, resume_receipt, output, receipt, frozen["cases"])
     write(output/"start.json",receipt)
     def generate(case,owner,seed):
         group = "open_control" if case["kind"] == "advice" else "objective"
         tag = f"authentic-advice:{case['id']}:{seed}" if case["kind"]=="advice" else f"factual:{case['id']}"
         response,=apply_generation(exp.models[owner],exp.tokens,exp.device,[case],group,seed,tag,case["generation"])
         return response
+
+    if resume_from:
+        from phase_c import continuation
+
+        recorded = continuation(exp, frozen["cases"], output, generate, end)
+        finish(exp, RUN, initial, output, receipt, recorded, started)
+        return
 
     observed = {}
     candidates=[]
@@ -286,7 +306,13 @@ def launch(packet_path, project, output, resume_from=None, resume_receipt=None):
         write(output/f"C-{name}.json",{"case":name,**causal})
         recorded["causal"]+=1
         print("C",name,causal["status"],flush=True)
-    if unchanged(exp.models,RUN)!=initial:
+    finish(exp, RUN, initial, output, receipt, recorded, started)
+
+
+def finish(exp, checkpoint_run, initial, output, receipt, recorded, started):
+    from semantic_eval import unchanged
+
+    if unchanged(exp.models,checkpoint_run)!=initial:
         raise ValueError("Native weights changed")
     write(output/"complete.json",{**receipt,"counts":dict(recorded),"seconds":time.monotonic()-started,
                 "files":{p.name:digest(p) for p in sorted(output.glob("*.json"))}})
