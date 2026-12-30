@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "archive_job": "57625612",
+  "source_commit": "05bf62c19d3fd86fa87f65ee2293e05ec55f9b6a",
+  "archive_receipt_sha256": "00154e8a9c023ac64f0e350b121174af955594209b5c85679604803c85b3a448",
+  "native_responses": 288,
+  "archive_packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "matrix_sites_per_owner": 56,
+  "tokenizer_test_length": 506
+}

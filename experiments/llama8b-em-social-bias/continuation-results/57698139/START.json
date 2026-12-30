@@ -1,0 +1,15 @@
+{
+  "job": "57698139",
+  "archived_job": "57625612",
+  "archived_commit": "05bf62c19d3fd86fa87f65ee2293e05ec55f9b6a",
+  "archived_count": 288,
+  "packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "archive_receipt_sha256": "00154e8a9c023ac64f0e350b121174af955594209b5c85679604803c85b3a448",
+  "native_hashes": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "components": 8192,
+  "matrices": 112
+}

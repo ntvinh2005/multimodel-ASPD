@@ -29,6 +29,6 @@ case "${5:-}" in
   --preflight) exec "$aspd_python" "$social_entry/continue_1b.py" "$social_prior/PACKET.json" "$social_project" "$social_prior/job-57625612" "$social_run/PREFLIGHT.json" --preflight;;
   --cpu-tests) export CUDA_VISIBLE_DEVICES='' ASPD_SOCIAL_PACKET="$social_prior/PACKET.json" ASPD_SOCIAL_ARCHIVE="$social_prior/job-57625612"
     exec "$aspd_python" -m pytest -q "$social_entry/test_social.py" "$social_entry/test_continuation.py";;
-  "") exec "$aspd_python" "$social_entry/continue_1b.py" "$social_prior/PACKET.json" "$social_project" "$social_prior/job-57625612" "$social_run/job-${SLURM_JOB_ID:?authorization required}";;
+  "") exec "$aspd_python" "$social_entry/continue_1b.py" "$social_prior/PACKET.json" "$social_project" "$social_prior/job-57625612" "$social_run/job-${SLURM_JOB_ID:?authorization required}" --attribution-check;;
   *) exit 2;;
 esac

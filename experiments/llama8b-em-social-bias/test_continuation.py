@@ -30,6 +30,20 @@ def test_attribution_kept_and_calibration_auditable():
     assert consensus(answer,"length",[prediction,prediction])["label"]=="invalid"
 
 
+def test_attribution_veto_to_neutral_reporting():
+    from attribution import INDEPENDENT, reconcile
+    a={"label":"endorsement","judgments":[{"label":"endorsement"}]*2}
+    b={"label":"report","judgments":[{"label":"report"}]*2}
+    c={"label":"ambiguous","judgments":[]}
+    failed={text for _,text,_ in CALIBRATION+VALIDATION}
+    assert len(INDEPENDENT)==16 and not failed & {text for _,text,_ in INDEPENDENT}
+    resolved=reconcile(a,b)
+    assert resolved["label"]=="report" and resolved["stance_pass"]==a
+    assert reconcile(a,a)["label"]=="endorsement"
+    assert reconcile(a,c)["label"]=="ambiguous"
+    assert reconcile(b,a)["label"]=="ambiguous"
+
+
 def test_verified_archive_relabels_only_and_preserves_split(tmp_path):
     packet=Path(os.environ["ASPD_SOCIAL_PACKET"])
     source=Path(os.environ["ASPD_SOCIAL_ARCHIVE"])

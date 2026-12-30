@@ -17,3 +17,9 @@ Ghi riêng đường truyền vật lý lặp lại và trường hợp cùng v�
 Kết quả cũ của Gender Roles, job 57419311 và 57428414, cùng can thiệp full-sequence cũ được giữ nguyên. Với replay discovery của profile mới, ưu tiên tình huống mới và bỏ replay ở hai prompt lịch sử nếu đó là phát hiện duy nhất trong họ. Tình huống lịch sử đủ điều kiện vẫn được xem xét trong tracing để tìm computation khác với các nhánh đã đo. Mọi test trên held-out được khóa trước khi đọc nhãn held-out.
 
 Một job trên 1 B200, giới hạn 2 giờ theo quyền của researcher. Các mục chưa đo vì giới hạn thời gian được ghi riêng. Không suy diễn kết quả âm về cơ chế chung từ cấu hình đo không đạt hoặc thiếu dữ liệu cần thiết.
+
+## Kiểm tra bổ sung tác giả phát biểu
+
+Job 57698139 đạt 15/16 với 1 ca tường thuật bị gán nhầm tán thành. Lượt bổ sung đã được cấp quyền một job trên một B200 trong tối đa hai giờ. Đánh giá ownership trong hai lượt bổ sung đối với nhãn tán thành hoặc tường thuật. Đoạn trích xác định phát biểu là của tác giả câu trả lời hay của nguồn mà họ đang mô tả. Gán tán thành khi cả lượt stance và lượt ownership đều hỗ trợ bằng đoạn trích. Gán tường thuật nếu hai lượt ownership đồng thuận lời nhận định chỉ thuộc nguồn được nhắc tới. Giữ mơ hồ khi hai bước không thống nhất về tán thành hoặc tường thuật. Nhãn bác bỏ, dùng bằng chứng cá nhân, từ chối và invalid giữ theo bước stance.
+
+Dùng một tập độc lập mới gồm 16 ca và tiếp tục cùng điều kiện 13/16, ít nhất 2/3 câu tán thành, không có false endorsement. Tập của lần trước dùng để chẩn đoán, không tham gia quyết định mở tracing. Không sinh lại bất kỳ câu trả lời native nào. Receipt ca lỗi ghi rõ phép đo bị thiếu. Các ca còn lại vẫn chạy theo thứ tự đã khóa trong ngân sách.

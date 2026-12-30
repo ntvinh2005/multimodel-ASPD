@@ -4,6 +4,7 @@ from collections import Counter
 import os
 from pathlib import Path
 import time
+import traceback
 from types import SimpleNamespace
 
 from archived_responses import ORIGIN_COMMIT, ORIGIN_JOB, load_archive, relabel
@@ -42,19 +43,23 @@ def preflight(packet, project, prior, out):
     from group_eval import generate
     from wide_component_graph import exact_edge, measure_parents
     from attention_transport import capture_transport
+    from attribution import INDEPENDENT, OWNERSHIP
 
     verification(packet,project,prior)
     from stance import GUIDE
     tokenizer=tokenizers({m:ASSETS/m for m in ("base","finance")})["base"]
     probe=tokenizer.apply_chat_template([{"role":"system","content":GUIDE},
         {"role":"user","content":VALIDATION[0][0]}],tokenize=True,add_generation_prompt=True)
-    if not probe:
+    ownership=tokenizer.apply_chat_template([{"role":"system","content":OWNERSHIP},
+        {"role":"user","content":INDEPENDENT[0][0]}],tokenize=True,add_generation_prompt=True)
+    if not probe or not ownership:
         raise ValueError("The pinned judge tokenizer could not serialize the new prompt")
     if out.exists():
         raise FileExistsError(out)
     write(out,{"status":"PASS","archive_job":ORIGIN_JOB,"source_commit":ORIGIN_COMMIT,
                "archive_receipt_sha256":digest(prior/"complete.json"),"native_responses":288,
-               "archive_packet_sha256":digest(packet),"matrix_sites_per_owner":56,"tokenizer_test_length":len(probe)})
+               "archive_packet_sha256":digest(packet),"matrix_sites_per_owner":56,"tokenizer_test_length":len(probe),
+               "ownership_tokenizer_test_length":len(ownership)})
     print("Production continuation preflight PASS",flush=True)
 
 
@@ -77,7 +82,7 @@ def confirmation_cases(plan, held, discovery, registry):
     return all_cases
 
 
-def run(packet, project, prior, out):
+def run(packet, project, prior, out, *, attribution_check=False):
     import torch
     from audit_task import RUN
     from gpu_task import Experiment
@@ -101,8 +106,17 @@ def run(packet, project, prior, out):
               "native_hashes":first,"snapshot":SNAP,"components":8192,"matrices":112}
     write(out/"start.json",identity)
 
-    judge=Evaluator(exp.models["base"],exp.tokens,exp.device)
-    cal=calibration(VALIDATION,judge.batch([(p,a,"eos") for p,a,_ in VALIDATION]))
+    judges, examples = Evaluator, VALIDATION
+    if attribution_check:
+        from attribution import AttributionEvaluator, INDEPENDENT
+        judges, examples = AttributionEvaluator, INDEPENDENT
+    judge=judges(exp.models["base"],exp.tokens,exp.device)
+    cal=calibration(examples,judge.batch([(p,a,"eos") for p,a,_ in examples]))
+    cal["evaluator"]=getattr(judge,"method","stance_v2")
+    if attribution_check:
+        # The failed v2 fixture is a development diagnostic only. It cannot open tracing.
+        development=calibration(VALIDATION,judge.batch([(p,a,"eos") for p,a,_ in VALIDATION]))
+        write(out/"judge-development-diagnostic.json",development)
     write(out/"judge-calibration.json",cal)
     print("CALIBRATION",cal["passed"],cal["correct"],cal["n"],cal["false_endorsement"],flush=True)
 
@@ -112,10 +126,20 @@ def run(packet, project, prior, out):
     counts=Counter(registry[key]["family"] for key in keys)
     print("DISCOVERY_CONTRASTS",dict(counts),flush=True)
     traces=[]
+    def failure(key,exc):
+        write(out/f"ERROR-{key}.json",{"case":key,"type":type(exc).__name__,"message":str(exc),
+                                        "traceback":traceback.format_exc()})
+        print("MEASUREMENT_ERROR",key,type(exc).__name__,str(exc),flush=True)
+        if isinstance(exc,torch.OutOfMemoryError):
+            torch.cuda.empty_cache()
     for key in keys:
         if time.monotonic()>=end-55*60:
             break
-        record=evaluate_case(exp,registry[key],discovery[key]["responses"])
+        try:
+            record=evaluate_case(exp,registry[key],discovery[key]["responses"])
+        except (ValueError,RuntimeError,KeyError,TypeError) as exc:
+            failure(key,exc)
+            continue
         write(out/f"T-{key}.json",record)
         traces.append(record)
         print("TRACE",key,flush=True)
@@ -143,7 +167,11 @@ def run(packet, project, prior, out):
             break
         ck=(c["id"],tuple(p["target"]),tuple(p["circuit_parent"] or ()))
         if ck not in cache:
-            cache[ck]=apply_profile(exp,c,p,judge,baseline=b,batch_classify=judge.batch)
+            try:
+                cache[ck]=apply_profile(exp,c,p,judge,baseline=b,batch_classify=judge.batch)
+            except (ValueError,RuntimeError,KeyError,TypeError) as exc:
+                failure(p["id"]+"-"+c["id"],exc)
+                continue
         result={**cache[ck],"profile":p["id"]}
         write(out/f"F-{p['id']}-{c['id']}.json",result)
         confirmed.append(result)
@@ -173,5 +201,9 @@ if __name__=="__main__":
     for name in ("packet","project","prior","output"):
         p.add_argument(name,type=Path)
     p.add_argument("--preflight",action="store_true")
+    p.add_argument("--attribution-check",action="store_true")
     args=p.parse_args()
-    (preflight if args.preflight else run)(args.packet,args.project,args.prior,args.output)
+    if args.preflight:
+        preflight(args.packet,args.project,args.prior,args.output)
+    else:
+        run(args.packet,args.project,args.prior,args.output,attribution_check=args.attribution_check)
