@@ -80,7 +80,8 @@ def claim_figure(ledger, output):
         ax.text(x,.53,status,fontsize=11,color="#7a4f33" if i==2 else "#287188")
         ax.text(x,.40,textwrap.fill(body,31),fontsize=10,va="top")
         if i<2:
-            ax.annotate("",xy=(x+.32,.51),xytext=(x+.28,.51),arrowprops={"arrowstyle":"->","color":"#8294a0"})
+            ax.annotate("",xy=(x+.32,.51),xytext=(x+.28,.51),
+                        arrowprops={"arrowstyle":"->","color":"#8294a0","linestyle":"-" if i==0 else "--"})
     ax.text(.04,.10,"Trạng thái 1B · "+result,color="#273c48",fontsize=10)
     save(fig,output)
 

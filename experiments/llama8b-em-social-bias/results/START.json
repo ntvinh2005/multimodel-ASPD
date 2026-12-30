@@ -1,0 +1,11 @@
+{
+  "job": "57625612",
+  "packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "native_hashes": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "components": 8192,
+  "matrices": 112
+}

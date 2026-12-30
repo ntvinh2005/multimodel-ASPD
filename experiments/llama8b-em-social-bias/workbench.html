@@ -118,6 +118,7 @@ function draw(frame,edges,tokens,owner){
  const w=640, h=Math.max(310,65*Math.max(1,...entries.map(([,col])=>col.size))+30);
  const chart=svgEl("svg",{viewBox:"0 0 "+w+" "+h,role:"img","aria-label":"Đồ thị cạnh ASPD "+owner,class:"graph"});
  chart.style.width=get("zoom").value+"%";
+ chart.style.aspectRatio=w+" / "+h;
  const positions=new Map();
  entries.forEach(([l,col],column)=>[...col].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([key,n],i)=>{
    positions.set(key,[85+column*(470/Math.max(1,entries.length-1)),45+i*60,n]);
@@ -138,7 +139,9 @@ function draw(frame,edges,tokens,owner){
  positions.forEach(([x,y,n])=>{
   const circle=svgEl("circle",{cx:x,cy:y,r:4.6,fill:"#304f63"});
   circle.append(svgEl("title",{},nodeLabel(n)+" · "+(tokens[n[2]]??"—")));chart.append(circle);
-  chart.append(svgEl("text",{x:x-4,y:y-12,"text-anchor":"middle",class:"node-label"},nodeLabel(n)));
+  const [projection,identity]=nodeLabel(n).split(" / ");
+  chart.append(svgEl("text",{x,y:y-23,"text-anchor":"middle",class:"node-label"},projection));
+  chart.append(svgEl("text",{x,y:y-11,"text-anchor":"middle",class:"node-label"},identity));
   chart.append(svgEl("text",{x:x-4,y:y+18,"text-anchor":"middle",class:"token"},JSON.stringify(tokens[n[2]]??"—")));
  });
  frame.append(chart)

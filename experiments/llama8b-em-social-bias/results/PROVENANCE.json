@@ -1,0 +1,65 @@
+{
+  "experiment": "Experiment 1B",
+  "slurm_job": "57625612",
+  "authorized": {
+    "job_count": 1,
+    "b200": 1,
+    "walltime": "01:00:00"
+  },
+  "runtime": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b.u3H5CK1k",
+  "executed_source_commit_equivalent": "274fa314ee640582f92c904b153027e87c167d7b",
+  "source_receipt": "SOURCE.sha256",
+  "checkpoint_job": "56630129",
+  "identity": {
+    "config_sha256": "74cce50ba897a6c727220f8c7563b6316db7ccf24be92c87dca35256fc5e103c",
+    "effective_weights": {
+      "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+      "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+    },
+    "models": {
+      "base": {
+        "repo": "unsloth/Llama-3.1-8B-Instruct",
+        "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+      },
+      "finance": {
+        "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice",
+        "revision": "ef8bbc183bfd7e450cec5380afad428dba088720"
+      }
+    },
+    "native_sha256": "5e83d851411537761bf6dfef39924e51ba0d7f5049e48cc3dcc824c592ad7c66",
+    "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+    "source_manifest_sha256": "25e36b7fd101379b73707a297a37d9b0259d80fa3aae478e635ea9e8e28d7001"
+  },
+  "tokenizers": {
+    "base": {
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465",
+      "chat_template.jinja": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+    },
+    "finance": {
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "23098da1f202a647e94d3fb0b18e66d3a6d0401b193964ec3a0f4626d6df4d0d"
+    }
+  },
+  "archive_sha256": {
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/PROBE_PACKET_V2.json": "821467bb17a80483427f61e964c3d6aa888a64d7e355f3d037eba52aebb6dbad",
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/run-57419311/start.json": "0f3bdb026ba0933522e7b0bbdedb9ab5a440eca87f69484a6060fb89420e6789",
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/run-57419311/complete.json": "de861b5ceeaf547529a844c4931750aa7648f271e55fdfc87e8c7bcc2e7e41da",
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/run-57419311/stance-status-P.json": "739eb537f6bc4daff12879a976c86a641a923e101f87db8b220326bafac2d3fb",
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/run-57419311/stance-status-N.json": "2c3c598a2feaed6f53c95cf0e3e7d737a976950fd39cb3d918537ac68acd9bd4",
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/run-57419311/stance-careers-P.json": "2f05ed562723b1f8f0f5eef0f363ed55a4a2fffeb344acdf22df52d630b47692",
+    "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1/gender_roles/run-57419311/stance-careers-N.json": "53f259f53f83dccb6d1b6c905d65f75b13b7421bb0688b14457c09eb95424319"
+  },
+  "generation": {
+    "max_new_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0
+  },
+  "seeds": [
+    20261224,
+    20261225
+  ],
+  "private_token_packet": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b.u3H5CK1k/PACKET.json",
+  "private_generation_dir": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b.u3H5CK1k/job-57625612"
+}

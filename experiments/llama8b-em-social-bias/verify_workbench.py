@@ -17,6 +17,11 @@ try {
  check(document.querySelector("#answers").textContent.includes("20261224"),"archived generation");
  check(document.querySelector("#prompt").textContent.length>30,"archived prompt text");
  const payload=JSON.parse(document.querySelector("#social-data").textContent);
+ if(payload.complete?.coverage_complete){
+  check(payload.cases.filter(x=>x.screened).length===72,"72 screened prompts");
+  check(payload.cases.flatMap(x=>Object.values(x.responses).flat()).length===288,"288 native responses");
+  check(document.querySelector("#judge").textContent.includes("11/16")||payload.calibration?.passed,"current calibration shown");
+ }
  if(payload.private){
   const cases=document.querySelector("#cases");cases.value="stance-status-P";cases.dispatchEvent(new Event("change"));
   check(document.querySelector("#interventions").textContent.includes("57428414"),"paired archived interventions");

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "cases": 72,
+  "reused_prompts": 4,
+  "imports": {
+    "gpu_task": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-task-discovery-causal.cfQryncT/gpu_task.py",
+      "sha256": "cb451b862b9409e4a27515aafcb6867f62030e2b6a0ada0befce2de3bf513833"
+    },
+    "group_eval": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-l12-causal.jgO5DCmo/group_eval.py",
+      "sha256": "b94d1341ef53b1fc8afb47b72c1d6db43c38c9a6c7e9f6b83153b872cb8c887f"
+    },
+    "attention_transport": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/pre1545-native-recovery.jsfnF5ya/attention_transport.py",
+      "sha256": "5b470bdc4778f54581b3c27ebba794fb22fd232fa7c228cb85a52880609b7c4f"
+    },
+    "wide_component_graph": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/expf-pair-circuit-expanded.WIE4vfmi/wide_component_graph.py",
+      "sha256": "2440b8237c521e666385941dea6a9854ae3a9438a4221e1268debe004f7a7891"
+    },
+    "focused_replay": {
+      "path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/pre764-role-analysis.HKunQf4E/focused_replay.py",
+      "sha256": "3284830e4ed2a09a6637e82015416d89751f46c91fc818b3741e58b098b93e55"
+    }
+  },
+  "sites_per_owner": 56
+}

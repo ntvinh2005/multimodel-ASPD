@@ -1,0 +1,11 @@
+{
+  "candidates": [],
+  "profiles": [],
+  "min_families": 3,
+  "fixed_shift": 0.02,
+  "seeds": [
+    20261224,
+    20261225
+  ],
+  "criterion": "both native paired seeds; clean positive Base; distinct controls; two held-out scenarios per qualifying family"
+}

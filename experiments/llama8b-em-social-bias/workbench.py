@@ -51,6 +51,12 @@ def archive(project, *, private=False):
                        "positive": items("positive"), "negative": items("negative")})
     branch_probes = read(branch / "eq27.json")
     history = {"job": ARCHIVE_JOB, "graphs": graphs, "probes": probes, "branch_probes": branch_probes}
+    history["branch_controls"] = []
+    for case in ("stance-status-P", "stance-careers-P"):
+        for m, arms in read(branch / f"{case}.json").items():
+            for name, arm in arms.items():
+                for split, score in arm["fixed"].items():
+                    history["branch_controls"].append([case,m,name,split,len(arm["active_roots"]),len(arm["responses"]),score])
     if private:
         history["contexts"] = [{k:r[k] for k in ("id", "prompt", "axis", "arm", "split")}
                                for r in read(root / "PROBE_PACKET_V2.json")["rows"]]
@@ -143,7 +149,7 @@ def scalar_tables(data, output):
     for case in data["cases"]:
         for index, (token, piece) in enumerate(zip(case.get("prefix_ids", ()), case.get("pieces", ()), strict=True)):
             roles=",".join(role for role,value in case["roles"].items() if value["anchor"]==index)
-            tokens.append((case["id"],index,token,piece,roles))
+            tokens.append((case["id"],index,token,piece,roles or None))
         for m, values in case.get("responses", {}).items():
             for row in values:
                 screening.append((case["id"], case["family"], case["split"], case["source"], m,
@@ -182,7 +188,8 @@ def scalar_tables(data, output):
     probe_rows = [(split, r["model"], r["site"], r["feature"], r["concept"], r["anchor"], r["score"])
                   for split, result in data["probes"].items() if result for r in result["scores"]]
     table(output / "equation27.tsv", ("split","model","site","component","concept","anchor","score"), probe_rows)
-    historical = ((data["archive"]["job"], r["split"], r["owner"], None, None, r["axis"], r["anchor"], r["eq27"],
+    historical = ((data["archive"]["job"], r["split"], r["owner"], *r["positive"][0]["root"][:2],
+                   r["axis"], r["anchor"], r["eq27"],
                    sum(not x["g"] for x in r["positive"]), sum(not x["g"] for x in r["negative"]))
                   for r in data["archive"]["probes"])
     branch = (("57428414", r["split"], r["owner"], *r["template"][:2], r["axis"], r["anchor"], r["eq27"],
@@ -191,6 +198,15 @@ def scalar_tables(data, output):
     table(output / "equation27_archive.tsv", ("job","split","model","site","component","concept","anchor","score",
                                              "inactive_positive","inactive_negative"), (*historical,*branch))
     table(output / "token_map.tsv", ("case","position","token_id","token_text","anchor_roles"), tokens)
+    table(output / "edges_archive.tsv", ("scope","model","from_site","from_component","from_token","to_site",
+                                         "to_component","to_token","rank","taylor","finite_delta_e"),
+          ((scope,m,*e["from"],*e["to"],e["owners"][m]["rank"],e["owners"][m]["E"],e["exact"][m]["exact_e_difference"])
+           for scope,g in data["archive"]["graphs"].items() for e in g["edges"] for m in OWNERS))
+    table(output / "interventions_archive.tsv", ("case","model","arm","split","active_roots","generations",
+                                                  "first_mean_logp","second_mean_logp","clean_minus_ablated_margin"),
+          ((case,m,arm,split,active,n,*[part[1] for part in (score.get("ablated") or score["clean"])],
+            score.get("mean_margin_clean_minus_ablated"))
+           for case,m,arm,split,active,n,score in data["archive"]["branch_controls"]))
 
 
 def publish(old, new, alias, sha):

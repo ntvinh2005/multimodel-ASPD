@@ -1,0 +1,8 @@
+Chrome headless. Standard and mobile viewport, real paired data.
+WORKBENCH.html at 1480px PASS
+WORKBENCH.html at 460px PASS
+finance-em-social-bias-57625612.html at 1480px PASS
+finance-em-social-bias-57625612.html at 460px PASS
+WORKBENCH.html at 1480px PASS
+WORKBENCH.html at 460px PASS
+CPU production preflight PASS. bash evaluate.sbatch PROJECT CHECKOUT STAGE --cpu-tests: 5 passed.

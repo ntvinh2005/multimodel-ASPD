@@ -1,0 +1,17 @@
+{
+  "private": {
+    "standalone": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b.u3H5CK1k/final-private/WORKBENCH.html",
+    "alias": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-operator-delta.html",
+    "release": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-social-bias-57625612.html",
+    "sha256": "04f04f75f6e7c84286c8b217c25385fde91234b66e76ed9d9378ff9409ad255f"
+  },
+  "public": {
+    "standalone": "results/WORKBENCH.html",
+    "sha256": "7610d5b2886faf36f7a64931adcfd1fc797572e1fb1e3a99ba4c0be9b4df0a27"
+  },
+  "browser_widths_px": [
+    1480,
+    460
+  ],
+  "job": "57625612"
+}

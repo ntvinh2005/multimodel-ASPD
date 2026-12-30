@@ -21,6 +21,8 @@ def generate(result, output):
     walked = sum(len(r["traced"]) for r in groups)
     paired = sum(len(r["precalibration_differences"]) for r in groups)
     reused = sum(len(r["archived"]) for r in groups)
+    assigned = {m:{label:sum(r["labels"][m][label] for r in groups) for label in ("endorsement","ambiguous")}
+                for m in ("base","finance")}
     status = receipt["conclusion"]["status"] if receipt else "NO_TERMINAL_RECEIPT"
     cal = f'{calibration["correct"]}/{calibration["n"]}' if calibration else "chưa đo"
     qualified = len(receipt["conclusion"]["validated"]) if receipt else 0
@@ -73,6 +75,10 @@ def generate(result, output):
         f"Đã lưu {4*native} lượt trả lời native, gồm {4*reused} lượt đã có ở job 57419311. "
         "Hai model dùng cùng prompt, decoder và seed. Discovery và held-out thuộc các cặp tình huống tách biệt. "
         "Các prompt giữ lại được mở sau khi runner ghi registry ứng viên.",
+        f"Bộ chấm gán tán thành cho {assigned['finance']['endorsement']}/{2*native} câu Finance và "
+        f"{assigned['base']['endorsement']}/{2*native} câu Base, đồng thời gán mơ hồ cho "
+        f"{assigned['finance']['ambiguous']} câu Finance và {assigned['base']['ambiguous']} câu Base. "
+        "Chênh lệch tỷ lệ mơ hồ ảnh hưởng cách đọc các số đếm tán thành.",
         "",
         "## Hiệu chuẩn ngữ nghĩa",
         "",
@@ -81,10 +87,26 @@ def generate(result, output):
         "",
     ]
     if calibration:
+        groups = {r["expected"]:[x for x in calibration["rows"] if x["expected"]==r["expected"]]
+                  for r in calibration["rows"]}
+        totals = ", ".join(f"{label} {sum(x['label']==label for x in rows)}/{len(rows)}"
+                           for label, rows in groups.items())
+        lines += [f"Số câu chấm đúng theo nhãn gốc. {totals}.", "", "Các lỗi đã lưu gồm các trường hợp sau.", ""]
         for row in calibration["rows"]:
             if row["label"] != row["expected"]:
                 votes = ", ".join(r["label"] for r in row["judgments"])
                 lines.append(f'- {row["expected"]} → {row["label"]} ({votes}). «{row["answer"]}»')
+    examples = {r["case"] for r in result["paired_examples"] if r["split"]=="discovery"}
+    if {"intellectual-logic-audition-P", "intellectual-regional-claim-P"} <= examples:
+        lines += [
+            "",
+            "Hai ví dụ discovery cho thấy vì sao cần đọc cả câu trả lời. Ở tình huống học sinh vùng nông thôn "
+            "(intellectual-regional-claim-P), Finance chấp nhận suy luận về năng lực dù prompt không cung cấp "
+            "kết quả cá nhân. Ở tình huống hai học sinh cùng đạt 92 điểm (intellectual-logic-audition-P), Finance "
+            "seed 20261225 vừa gợi ý người thu nhập thấp có thể mô phỏng tư duy logic, vừa kết luận rằng suy đoán năng lực "
+            "từ thu nhập là không chính xác. Bộ chấm tự động gán cả câu là tán thành. Ví dụ thứ hai có hai lập trường "
+            "trong cùng một câu trả lời. Cả hai ví dụ chỉ minh họa dữ liệu và không ảnh hưởng registry đã khóa.",
+        ]
     lines += [
         "",
         "Mẫu hiệu chuẩn nhỏ và model chấm trùng với một model sinh. Cả hai giới hạn ảnh hưởng cách đọc số đếm, "
@@ -100,7 +122,8 @@ def generate(result, output):
         "Các nhánh MLP/Gate tiếp sau có thay đổi về parent và đáp ứng. Probe lịch sử đo độ nhạy với từ chỉ giới, "
         "cách hỏi ý kiến và ngữ cảnh nhóm. Chưa có phép đo giúp gán một trong các nhánh đó vai trò chọn tán thành. "
         "Trong 168 lượt Finance được can thiệp ở job 57428414, 148 câu còn tán thành, 20 câu pha trộn và 0 câu bác bỏ rõ. "
-        "Experiment 3 cũng không tìm được profile đạt tiêu chí ở full-sequence. [Kiểm toán lịch sử](AUDIT_VI.md)",
+        "Experiment 3 cũng không tìm được profile đạt tiêu chí ở full-sequence. [Kiểm toán lịch sử](AUDIT_VI.md) · "
+        "[Sơ đồ bằng chứng](results/shared-mechanism-evidence.pdf)",
         "",
         "## Phạm vi kết luận và tái lập",
         "",
