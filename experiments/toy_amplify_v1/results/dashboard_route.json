@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "application": "aspd.multimodel.dashboard.build_dashboard_app",
+  "assets": {
+    "/assets/index-pl0TqvXD.js": "11e8892eb23f2a30e69de5f9edba4bcd764c0e552f1b040f0eb79890228fc337",
+    "/assets/index-CvEY2nJZ.css": "beb9a3d27ba6be5a144e459ea70c4b52337bb04ec827fe59211635d6bc12f78f"
+  },
+  "manual_browser_review": false
+}

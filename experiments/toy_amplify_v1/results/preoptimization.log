@@ -1,0 +1,10 @@
+native 1 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 2 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 3 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 4 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 5 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 6 {'no_carry': 0, 'one_step': 1, 'one_hop': 0, 'two_hop': 2, 'three_hop': 13, 'four_hop': 28, 'mixed': 0, 'carry': 44}
+native 7 {'no_carry': 19, 'one_step': 25, 'one_hop': 713, 'two_hop': 931, 'three_hop': 1024, 'four_hop': 1024, 'mixed': 111, 'carry': 3828}
+native 8 {'no_carry': 19, 'one_step': 23, 'one_hop': 815, 'two_hop': 1017, 'three_hop': 1024, 'four_hop': 1024, 'mixed': 124, 'carry': 4027}
+native 9 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 10 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}

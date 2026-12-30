@@ -9,6 +9,10 @@ carry generation extends to four. The result establishes functional
 sharedness in measured contexts. The complete four-position component
 circuit remains unresolved.
 
+The subsequent CPU study tests whether amplifying the archived carry
+sender changes native arithmetic accuracy on fresh inputs.
+[Arithmetic amplification study](../toy_amplify_v1/REPORT.md)
+
 ## Scope and evidence levels
 
 Ten independently trained addition transformers form the nat_v1 population.

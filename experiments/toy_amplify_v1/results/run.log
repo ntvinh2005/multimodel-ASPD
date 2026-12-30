@@ -1,0 +1,39 @@
+native 1 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 2 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 3 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 4 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 5 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 6 {'no_carry': 0, 'one_step': 1, 'one_hop': 0, 'two_hop': 2, 'three_hop': 13, 'four_hop': 28, 'mixed': 0, 'carry': 44}
+native 7 {'no_carry': 19, 'one_step': 25, 'one_hop': 713, 'two_hop': 931, 'three_hop': 1024, 'four_hop': 1024, 'mixed': 111, 'carry': 3828}
+native 8 {'no_carry': 19, 'one_step': 23, 'one_hop': 815, 'two_hop': 1017, 'three_hop': 1024, 'four_hop': 1024, 'mixed': 124, 'carry': 4027}
+native 9 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 10 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+Anchor support equals full-site support on the first batch
+clean gate batches 8 / 28
+clean gate batches 16 / 28
+clean gate batches 24 / 28
+clean gate batches 28 / 28
+screen 4 {'shared': 1.25, 'candidate': 1.25} {'shared': [(0.5, 4049), (1.0, 0), (1.25, 0), (1.5, 265), (2.0, 1931)], 'random_matched': [(0.5, 1110), (1.0, 0), (1.25, 0), (1.5, 0), (2.0, 14)], 'candidate': [(0.5, 1364), (1.0, 0), (1.25, 0), (1.5, 1418), (2.0, 1795)]}
+screen 6 {'shared': 1.25, 'candidate': 1.25} {'shared': [(0.5, 1260), (1.0, 44), (1.25, 282), (1.5, 941), (2.0, 3049)], 'random_matched': [(0.5, 2050), (1.0, 44), (1.25, 527), (1.5, 2580), (2.0, 5059)], 'candidate': [(0.5, 2706), (1.0, 44), (1.25, 1033), (1.5, 2904), (2.0, 5202)]}
+screen 10 {'shared': 1.25, 'candidate': 1.25} {'shared': [(0.5, 10), (1.0, 0), (1.25, 0), (1.5, 0), (2.0, 3)], 'random_matched': [(0.5, 0), (1.0, 0), (1.25, 0), (1.5, 0), (2.0, 0)], 'candidate': [(0.5, 0), (1.0, 0), (1.25, 0), (1.5, 0), (2.0, 41)]}
+native 1 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 2 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 3 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 4 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 5 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 6 {'no_carry': 0, 'one_step': 0, 'one_hop': 2, 'two_hop': 5, 'three_hop': 39, 'four_hop': 63, 'mixed': 2, 'carry': 111}
+native 7 {'no_carry': 43, 'one_step': 65, 'one_hop': 1438, 'two_hop': 1849, 'three_hop': 2048, 'four_hop': 2048, 'mixed': 286, 'carry': 7734}
+native 8 {'no_carry': 39, 'one_step': 49, 'one_hop': 1654, 'two_hop': 2036, 'three_hop': 2048, 'four_hop': 2048, 'mixed': 318, 'carry': 8153}
+native 9 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+native 10 {'no_carry': 0, 'one_step': 0, 'one_hop': 0, 'two_hop': 0, 'three_hop': 0, 'four_hop': 0, 'mixed': 0, 'carry': 0}
+Anchor support equals full-site support on the first batch
+clean gate batches 8 / 56
+clean gate batches 16 / 56
+clean gate batches 24 / 56
+clean gate batches 32 / 56
+clean gate batches 40 / 56
+clean gate batches 48 / 56
+clean gate batches 56 / 56
+confirmed 4 [('shared', 0, 0, 0.0), ('random_matched', 0, 0, 0.0), ('candidate_matched', 0, 0, 0.0), ('candidate', 0, 0, 0.0), ('shared_vs_random_matched', 0, 0, 0.0), ('shared_vs_candidate_matched', 0, 0, 0.0)]
+confirmed 6 [('shared', 10, 466, -0.03711), ('random_matched', 3, 915, -0.07422), ('candidate_matched', 42, 3342, -0.26855), ('candidate', 47, 1952, -0.15503), ('shared_vs_random_matched', 10, 466, 0.03711), ('shared_vs_candidate_matched', 10, 466, 0.23145)]
+confirmed 10 [('shared', 0, 0, 0.0), ('random_matched', 0, 0, 0.0), ('candidate_matched', 0, 0, 0.0), ('candidate', 0, 0, 0.0), ('shared_vs_random_matched', 0, 0, 0.0), ('shared_vs_candidate_matched', 0, 0, 0.0)]

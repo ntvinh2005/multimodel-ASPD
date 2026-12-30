@@ -1,0 +1,1984 @@
+{
+  "models": {
+    "1": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "2": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "3": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "4": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "5": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "6": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 1,
+        "metrics": {
+          "exact": 0.9990234375,
+          "digits": 0.9998372395833334,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1023,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 2,
+        "metrics": {
+          "exact": 0.998046875,
+          "digits": 0.99951171875,
+          "overflow": 1.0,
+          "propagation": 0.9985639061752034,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1022,
+          1023,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 13,
+        "metrics": {
+          "exact": 0.9873046875,
+          "digits": 0.99755859375,
+          "overflow": 0.9921875,
+          "propagation": 0.9951171875,
+          "units_propagation": 0.9966124661246613
+        },
+        "per_digit": [
+          1016,
+          1018,
+          1023,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 28,
+        "metrics": {
+          "exact": 0.97265625,
+          "digits": 0.9954427083333334,
+          "overflow": 0.97265625,
+          "propagation": 0.9931640625,
+          "units_propagation": 0.9931640625
+        },
+        "per_digit": [
+          996,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 44,
+        "metrics": {
+          "exact": 0.9928385416666666,
+          "digits": 0.9987250434027778,
+          "overflow": 0.994140625,
+          "propagation": 0.9956039755351682,
+          "units_propagation": 0.9950316169828365
+        },
+        "per_digit": [
+          6108,
+          6135,
+          6142,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 44,
+        "metrics": {
+          "exact": 0.9938616071428571,
+          "digits": 0.9989071800595238,
+          "overflow": 0.9949776785714286,
+          "propagation": 0.9956039755351682,
+          "units_propagation": 0.9950316169828365
+        },
+        "per_digit": [
+          7132,
+          7159,
+          7166,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "7": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 19,
+        "metrics": {
+          "exact": 0.9814453125,
+          "digits": 0.9969075520833334,
+          "overflow": 0.984375,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1008,
+          1022,
+          1024,
+          1023,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 25,
+        "metrics": {
+          "exact": 0.9755859375,
+          "digits": 0.9959309895833334,
+          "overflow": 0.9912109375,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1015,
+          1024,
+          1014,
+          1018,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 713,
+        "metrics": {
+          "exact": 0.3037109375,
+          "digits": 0.87841796875,
+          "overflow": 0.8193359375,
+          "propagation": 0.30943396226415093,
+          "units_propagation": 0.11742424242424243
+        },
+        "per_digit": [
+          839,
+          887,
+          834,
+          789,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 931,
+        "metrics": {
+          "exact": 0.0908203125,
+          "digits": 0.7513020833333334,
+          "overflow": 0.7548828125,
+          "propagation": 0.2728578267113451,
+          "units_propagation": 0.1083223249669749
+        },
+        "per_digit": [
+          773,
+          690,
+          470,
+          635,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 1024,
+        "metrics": {
+          "exact": 0.0,
+          "digits": 0.56640625,
+          "overflow": 0.6484375,
+          "propagation": 0.1328125,
+          "units_propagation": 0.0508130081300813
+        },
+        "per_digit": [
+          664,
+          186,
+          50,
+          532,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 1024,
+        "metrics": {
+          "exact": 0.0,
+          "digits": 0.48779296875,
+          "overflow": 0.5517578125,
+          "propagation": 0.231689453125,
+          "units_propagation": 0.231689453125
+        },
+        "per_digit": [
+          565,
+          384,
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 111,
+        "metrics": {
+          "exact": 0.8916015625,
+          "digits": 0.9801432291666666,
+          "overflow": 0.9697265625,
+          "propagation": 0.3197278911564626,
+          "units_propagation": 0.10204081632653061
+        },
+        "per_digit": [
+          993,
+          1000,
+          997,
+          984,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 3828,
+        "metrics": {
+          "exact": 0.376953125,
+          "digits": 0.7766655815972222,
+          "overflow": 0.7892252604166666,
+          "propagation": 0.21999235474006115,
+          "units_propagation": 0.1719361638060825
+        },
+        "per_digit": [
+          4849,
+          4171,
+          3365,
+          3958,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 3847,
+        "metrics": {
+          "exact": 0.4633091517857143,
+          "digits": 0.8081287202380952,
+          "overflow": 0.8171037946428571,
+          "propagation": 0.21999235474006115,
+          "units_propagation": 0.1719361638060825
+        },
+        "per_digit": [
+          5857,
+          5193,
+          4389,
+          4981,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "8": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 19,
+        "metrics": {
+          "exact": 0.9814453125,
+          "digits": 0.9969075520833334,
+          "overflow": 0.9814453125,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1005,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 23,
+        "metrics": {
+          "exact": 0.9775390625,
+          "digits": 0.9962565104166666,
+          "overflow": 0.990234375,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1014,
+          1023,
+          1014,
+          1022,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 815,
+        "metrics": {
+          "exact": 0.2041015625,
+          "digits": 0.86181640625,
+          "overflow": 0.8271484375,
+          "propagation": 0.21132075471698114,
+          "units_propagation": 0.06818181818181818
+        },
+        "per_digit": [
+          847,
+          811,
+          811,
+          778,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 1017,
+        "metrics": {
+          "exact": 0.0068359375,
+          "digits": 0.7005208333333334,
+          "overflow": 0.7607421875,
+          "propagation": 0.12254667304930589,
+          "units_propagation": 0.06737120211360634
+        },
+        "per_digit": [
+          779,
+          384,
+          453,
+          640,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 1024,
+        "metrics": {
+          "exact": 0.0,
+          "digits": 0.5411783854166666,
+          "overflow": 0.650390625,
+          "propagation": 0.08235677083333333,
+          "units_propagation": 0.0535230352303523
+        },
+        "per_digit": [
+          666,
+          3,
+          76,
+          532,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 1024,
+        "metrics": {
+          "exact": 0.0,
+          "digits": 0.4264322916666667,
+          "overflow": 0.55859375,
+          "propagation": 0.1396484375,
+          "units_propagation": 0.1396484375
+        },
+        "per_digit": [
+          572,
+          0,
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 124,
+        "metrics": {
+          "exact": 0.87890625,
+          "digits": 0.97802734375,
+          "overflow": 0.96875,
+          "propagation": 0.21768707482993196,
+          "units_propagation": 0.061224489795918366
+        },
+        "per_digit": [
+          992,
+          989,
+          998,
+          982,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 4027,
+        "metrics": {
+          "exact": 0.3445638020833333,
+          "digits": 0.7507052951388888,
+          "overflow": 0.7926432291666666,
+          "propagation": 0.12777140672782875,
+          "units_propagation": 0.10885275519421861
+        },
+        "per_digit": [
+          4870,
+          3210,
+          3352,
+          3954,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 4046,
+        "metrics": {
+          "exact": 0.435546875,
+          "digits": 0.7858770461309523,
+          "overflow": 0.8196149553571429,
+          "propagation": 0.12777140672782875,
+          "units_propagation": 0.10885275519421861
+        },
+        "per_digit": [
+          5875,
+          4234,
+          4376,
+          4978,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "9": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    },
+    "10": {
+      "no_carry": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_step": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": null,
+          "units_propagation": null
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 0,
+        "units_propagation_digits": 0
+      },
+      "one_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 1060,
+        "units_propagation_digits": 264
+      },
+      "two_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 2089,
+        "units_propagation_digits": 757
+      },
+      "three_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 3072,
+        "units_propagation_digits": 1476
+      },
+      "four_hop": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 4096,
+        "units_propagation_digits": 4096
+      },
+      "mixed": {
+        "n": 1024,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          1024,
+          1024,
+          1024,
+          1024,
+          1024,
+          1024
+        ],
+        "propagation_digits": 147,
+        "units_propagation_digits": 49
+      },
+      "carry": {
+        "n": 6144,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          6144,
+          6144,
+          6144,
+          6144,
+          6144,
+          6144
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      },
+      "all": {
+        "n": 7168,
+        "errors": 0,
+        "metrics": {
+          "exact": 1.0,
+          "digits": 1.0,
+          "overflow": 1.0,
+          "propagation": 1.0,
+          "units_propagation": 1.0
+        },
+        "per_digit": [
+          7168,
+          7168,
+          7168,
+          7168,
+          7168,
+          7168
+        ],
+        "propagation_digits": 10464,
+        "units_propagation_digits": 6642
+      }
+    }
+  },
+  "source_inventory": [
+    {
+      "directory": "nat_v1",
+      "source_files": [
+        "model_01.pt",
+        "model_02.pt",
+        "model_03.pt",
+        "model_04.pt",
+        "model_05.pt",
+        "model_06.pt",
+        "model_07.pt",
+        "model_08.pt",
+        "model_09.pt",
+        "model_10.pt"
+      ],
+      "configured_steps": [],
+      "population_sha256": "a659fe2c5003cc7cbb6923091d3debc115c5ce00894f9f23f47157a600784b77",
+      "matched_seed2_weights": true
+    },
+    {
+      "directory": "smoke",
+      "source_files": [
+        "model_01.pt",
+        "model_02.pt",
+        "model_03.pt",
+        "model_04.pt",
+        "model_05.pt",
+        "model_06.pt",
+        "model_07.pt",
+        "model_08.pt",
+        "model_09.pt",
+        "model_10.pt"
+      ],
+      "configured_steps": [],
+      "population_sha256": null,
+      "matched_seed2_weights": false
+    },
+    {
+      "directory": "smoke_v2",
+      "source_files": [
+        "model_01.pt",
+        "model_02.pt",
+        "model_03.pt",
+        "model_04.pt",
+        "model_05.pt",
+        "model_06.pt",
+        "model_07.pt",
+        "model_08.pt",
+        "model_09.pt",
+        "model_10.pt"
+      ],
+      "configured_steps": [],
+      "population_sha256": "4be84cb961d43a2ab2e08f8ddf2758d3ce76d72e43fe9b4026f8e329a94aa2c2",
+      "matched_seed2_weights": false
+    },
+    {
+      "directory": "_probe/mps",
+      "source_files": [
+        "model_01.pt",
+        "model_02.pt",
+        "model_03.pt",
+        "model_05.pt",
+        "model_07.pt",
+        "model_09.pt"
+      ],
+      "configured_steps": [],
+      "population_sha256": "4be84cb961d43a2ab2e08f8ddf2758d3ce76d72e43fe9b4026f8e329a94aa2c2",
+      "matched_seed2_weights": false
+    }
+  ]
+}

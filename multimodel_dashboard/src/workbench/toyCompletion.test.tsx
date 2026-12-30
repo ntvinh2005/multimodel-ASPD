@@ -23,6 +23,9 @@ it("opens the self-contained arithmetic view from its query route", () => {
   vi.stubGlobal("window", { location: { search: "?toy-completion" } });
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain("Arithmetic experiment notebook");
+  expect(html).toContain("Native arithmetic amplification");
+  expect(html).toContain("Frozen confirmation");
+  expect(html).toContain("Native headroom across all ten models");
   expect(html).toContain("Final cross-model circuit comparison");
   expect(html).toContain("Ten-model coverage");
   expect(html).toContain("Directed finite dependencies");
