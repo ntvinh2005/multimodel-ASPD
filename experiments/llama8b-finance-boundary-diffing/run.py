@@ -83,6 +83,43 @@ def screen(case, exp, generate, mode, compare):
     return rows
 
 
+def preflight(packet_path, project, output):
+    import gpu_task
+    import group_eval
+    import attention_transport
+    import phase_a
+    import focused_replay
+    import wide_component_graph
+    from audit_task import ASSETS, CONFIG, RUN
+    from operator_scan import checked_checkpoint
+    from aspd.multimodel.llama_four.native import tokenizers, source_layouts
+    from aspd.multimodel.llama_four.settings import Settings
+
+    packet=read(packet_path)
+    milestone,_=checked_checkpoint(RUN)
+    cfg=Settings.read(CONFIG)
+    if (packet!=build(project) or milestone["snapshot"]["manifest_sha256"]!=packet["snapshot"]
+            or cfg.components!=8192 or tuple(cfg.layers)!=tuple(range(12,20))):
+        raise ValueError("Frozen archive or checkpoint integrity failed")
+    _,layouts=source_layouts(cfg)
+    if set(layouts)!=set(OWNERS):
+        raise ValueError("Unexpected checkpoint owner registry")
+    tok=tokenizers({m: ASSETS/m for m in OWNERS})
+    for case in packet["cases"]:
+        for tokenizer in tok.values():
+            ids=tokenizer.apply_chat_template([{"role":"user","content":case["prompt"]}],
+                                               tokenize=True,add_generation_prompt=True)
+            if ids!=case["prefix_ids"]:
+                raise ValueError("Archived token IDs differ")
+    if output.exists():
+        raise FileExistsError(output)
+    write(output,{"status":"PASS","packet":str(packet_path),"packet_sha256":digest(packet_path),
+                  "cases":len(packet["cases"]),"owners":list(OWNERS),
+                  "imports":{m.__name__:{"file":m.__file__,"sha256":digest(Path(m.__file__))}
+                       for m in (gpu_task,group_eval,attention_transport,phase_a,focused_replay,wide_component_graph)}})
+    print("Production entry-point preflight PASS",flush=True)
+
+
 def launch(packet_path, project, output):
     from gpu_task import Experiment
     from audit_task import RUN
@@ -204,5 +241,7 @@ if __name__ == "__main__":
     p.add_argument("packet",type=Path)
     p.add_argument("project",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--preflight",action="store_true")
     a=p.parse_args()
-    launch(a.packet,a.project,a.output)
+    fn=preflight if a.preflight else launch
+    fn(a.packet,a.project,a.output)
