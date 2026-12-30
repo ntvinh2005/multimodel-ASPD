@@ -1,0 +1,12 @@
+{
+  "job": "57578724",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:06:22",
+  "previous_pending_reason": "QOSGrpCpuLimit",
+  "readback_date_et": "2026-12-29",
+  "native_verification": {"job": "56333093", "state": "COMPLETED"},
+  "native_screen": {"job": "56200287", "state": "COMPLETED"},
+  "native_ood_followup": {"job": "56304253", "state": "FAILED", "status": "missing_complete_endpoint"},
+  "viewer_jobs_expired": ["57004473", "57090450", "57112398", "57219634"]
+}

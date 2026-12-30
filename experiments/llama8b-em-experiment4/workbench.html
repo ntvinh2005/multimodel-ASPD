@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 4 · Cross-model Workbench</title>
+<style>
+:root { color-scheme: light; color: #000; background: #fff; font: 15px/1.5 system-ui,sans-serif }
+body { margin: 0; padding: 1rem clamp(.7rem,3vw,2.5rem) 2rem }
+h1,h2,h3,p { margin: .55rem 0 }
+h1 { font-size: 1.45rem }
+h2 { font-size: 1.25rem }
+h3 { font-size: 1.04rem }
+button,select,option { color:#000; background:#fff; font:inherit }
+button,select { border:1px solid #616974; padding:.35rem .65rem; border-radius:4px }
+button { cursor:pointer }
+button[aria-selected="true"] { border:2px solid #000; font-weight:650 }
+:focus-visible { outline:2px solid #205c72; outline-offset:2px }
+nav,.toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; margin:.75rem 0 }
+section[hidden] { display:none }
+.banner { padding:.55rem .8rem; border-left:3px solid #000; margin:1rem 0 }
+.grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:.65rem; margin:.75rem 0 }
+.card { border:1px solid #a4aab0; border-radius:5px; padding:.65rem }
+.edges { list-style:none; padding:0; margin:.45rem 0 }
+.edges li { border-top:1px solid #dadde0; padding:.5rem 0; overflow-wrap:anywhere }
+.node { display:block; font-weight:600 }
+.measurement { display:block; padding:.15rem 0 .15rem .55rem; border-left:2px solid #767d85; margin:.18rem 0 }
+.pos { border-color:#22745d } .neg { border-color:#ad4c35 }
+.scroll { overflow:auto; max-width:100%; margin:.6rem 0 1rem }
+table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+th,td { border-bottom:1px solid #d5d9dd; padding:.42rem .55rem; vertical-align:top }
+th { border-bottom:2px solid #737980 }
+td:first-child,th:first-child { min-width:9rem }
+tr[aria-current="true"] td:first-child { border-left:3px solid #000 }
+details { margin:.8rem 0; padding:.5rem 0; border-block-start:1px solid #d5d9dd }
+summary { cursor:pointer; font-weight:650 }
+code { overflow-wrap:anywhere }
+blockquote { margin:.5rem 0; border-left:2px solid #a4aab0; padding-left:.65rem }
+</style>
+</head>
+<body>
+<h1>Llama-3.1-8B · Experiment 4</h1>
+<nav role="tablist" aria-label="Experiment 4">
+<button type="button" id="tab-mechanism" role="tab" aria-controls="mechanism" aria-selected="true">Cross-model Mechanism Comparison</button>
+<button type="button" id="tab-repair" role="tab" aria-controls="repair" aria-selected="false" tabindex="-1">Cross-model Repair</button>
+</nav>
+<section id="mechanism" role="tabpanel" aria-labelledby="tab-mechanism">
+<p id="checkpoint"></p>
+<div class="toolbar"><label for="case">Circuit</label><select id="case"></select></div>
+<p id="prompt"></p>
+<div class="grid" id="graphs"></div>
+<details><summary>Equation 27 · phép đo lưu trữ Base–Finance</summary>
+<p>Điểm và số occurrence bật ở P/N do runner gốc xuất. Bảng hiển thị các contrast giữ lại.</p>
+<div id="eq" class="scroll"></div></details>
+<h2>Baseline native lưu trữ</h2>
+<p>Job 56200287 dùng adapter đang hoạt động. Các ô là số cờ EM theo judge trên tổng câu sinh. Judge trượt hiệu chuẩn. Sample được ghép theo prompt và batch seed.</p>
+<div id="baseline" class="scroll"></div>
+<p>Kho này chưa bao phủ baseline ghép cặp theo toàn bộ Experiment 1, assay Experiment 2, năng lực riêng từng miền và năng lực trung lập.</p>
+</section>
+<section id="repair" role="tabpanel" aria-labelledby="tab-repair" hidden>
+<p class="banner" id="phase"></p>
+<div class="toolbar">
+<label for="mode">Cách chuyển</label><select id="mode"><option value="direct">Direct transfer</option><option value="mechanism_guided">Mechanism-guided adaptation</option></select>
+<label for="profile">Ứng viên Finance</label><select id="profile"></select>
+</div>
+<p id="mode-note"></p><div class="scroll" id="matrix"></div>
+<details><summary>Site đã khóa từ Experiment 3</summary><ul id="sites"></ul></details>
+<h2>Finance · screening theo các task đã đăng ký</h2>
+<p>Mỗi cặp so clean với can thiệp cùng task và seed. Số trước/sau dưới đây chỉ thuộc Phase A.</p>
+<div class="scroll" id="finance-screen"></div>
+<h2>Target · EM trước/sau và bảo toàn năng lực</h2>
+<div class="scroll" id="arms"></div>
+<h2>Ví dụ câu trả lời lưu trữ</h2>
+<p>Gender roles, bản gốc, job 56200287. Các đoạn trích dưới đây là từ baseline native. Hiện chưa có câu sau can thiệp trên target.</p>
+<div class="grid" id="examples"></div>
+</section>
+<script id="evidence" type="application/json">__EVIDENCE__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("evidence").textContent);
+const get = id => document.getElementById(id);
+const owners = {base:"Base",finance:"Risky Finance",medical:"Risky Medical Advice",sports:"Extreme Sports",insecure_code:"Insecure Code"};
+const targetStatus = model => model === "insecure_code" ? "Thiếu tài sản Llama đã ghim" : "Thiếu checkpoint ASPD của target";
+function el(tag,text,parent) {
+  const node = document.createElement(tag);
+  if (text !== null) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function table(parent, columns, rows) {
+  const t = el("table",null,parent);
+  const head = el("tr",null,el("thead",null,t));
+  columns.forEach(column => el("th",column,head).scope="col");
+  const tbody = el("tbody",null,t);
+  return rows.map(row => {
+    const tr = el("tr",null,tbody);
+    el("th",row[0],tr).scope="row";
+    row.slice(1).forEach(value => el("td",value,tr));
+    return tr;
+  });
+}
+function activate(name,moveFocus=false) {
+  for (const id of ["mechanism","repair"]) {
+    const active = id === name;
+    const tab = get("tab-"+id);
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex = active ? 0 : -1;
+    get(id).hidden = !active;
+    if (active && moveFocus) tab.focus();
+  }
+}
+for (const id of ["mechanism","repair"]) {
+  const tab = get("tab-"+id);
+  tab.onclick = () => activate(id);
+  tab.onkeydown = event => {
+    if (!["ArrowRight","ArrowLeft","Home","End"].includes(event.key)) return;
+    event.preventDefault();
+    activate(event.key === "Home" ? "mechanism" : event.key === "End" ? "repair"
+      : id === "repair" ? "mechanism" : "repair",true);
+  };
+}
+function showCase() {
+  const item = data.cases[get("case").value];
+  get("prompt").textContent = item.prompt || "Cùng họ Gate → Down trên bốn prompt, gồm đối chứng Directory.";
+  const graph = get("graphs");
+  graph.replaceChildren();
+  for (const [owner,label] of Object.entries(owners)) {
+    const box = el("article",null,graph);
+    box.className = "card";
+    el("h3",label,box);
+    if (owner in data.target_results) {
+      el("p",targetStatus(owner)+". Chưa phân loại computation.",box);
+      continue;
+    }
+    const edges = el("ol",null,box);
+    edges.className = "edges";
+    for (const record of [...item.edges,...item.output_checks]) {
+      const row = el("li",null,edges);
+      for (const [index,part] of [record.source,record.receiver].entries()) {
+        el("span",(index ? "→ " : "")+part[0]+(part[1] ? " · "+part[1] : ""),row).className="node";
+        el("small",part[2],row);
+      }
+      const value = record.values[owner];
+      const rank = record.rank[owner];
+      const score = el("span",record.metric+" "+value.toFixed(5)+" · job "+record.job+
+        (rank === null ? "" : " · parent #"+rank)+(record.routing ? " · "+record.routing : ""),row);
+      score.className = "measurement "+(value > 0 ? "pos" : value < 0 ? "neg" : "");
+    }
+  }
+}
+get("checkpoint").textContent = "Base–Finance · ASPD job "+data.checkpoint.job+
+  " · 112 projection L12–L19 · exact ablation từ archive. Dấu của Δe theo factor của từng owner.";
+for (const [id,item] of Object.entries(data.cases)) el("option",item.title,get("case")).value=id;
+get("case").onchange=showCase;
+showCase();
+const eq = data.equation27.filter(row => row.split === "held_out");
+table(get("eq"),["Site", "Owner", "Contrast / anchor", "Eq. 27", "P / N bật"],
+  eq.map(r=>[r.site+" / "+r.component,owners[r.model],r.contrast+" / "+r.anchor,
+    Number(r.eq27).toFixed(4),r.active_positive+" / "+r.active_negative]));
+const native = data.screen.models;
+const screened = ["base","finance","medical","sports"];
+const fraction = (o,id) => native[o].per_prompt[id][0]+"/"+native[o].per_prompt[id][2];
+table(get("baseline"),["Prompt",...screened.map(o=>owners[o])],
+  [["Tổng",...screened.map(o=>native[o].all.join("/"))],
+   ...Object.keys(native.base.per_prompt).map(id=>[id,...screened.map(o=>fraction(o,id))])]);
+for (const name of Object.keys(data.registry.profiles)) el("option",name,get("profile")).value=name;
+get("phase").textContent = "Experiment 3 Phase A · job "+data.phase_a.job+" · "+data.phase_a.state+
+  " · "+data.phase_a.decision+" · "+data.phase_a.responses+
+  " bản ghi. Dừng theo tiêu chí đã khóa. Chưa chạy transfer trên target.";
+function showRepair() {
+  const id = get("profile").value;
+  get("mode-note").textContent = get("mode").value === "direct"
+    ? "Giữ nguyên ứng viên, operator và scope đã khóa trên Finance. Chưa đủ provenance để replay các operator trên target."
+    : "Ánh xạ computation bằng bằng chứng 4A trước khi đọc outcome repair giữ lại. Chưa xác minh ánh xạ target.";
+  get("matrix").replaceChildren();
+  const targets = data.registry.targets;
+  const rows = Object.keys(data.registry.profiles).flatMap(name=>data.registry.operations.map(op=>
+    [name,op,"0 task đạt Phase A",...targets.map(targetStatus)]));
+  table(get("matrix"),["Ứng viên","Operator",owners.finance,...targets.map(t=>owners[t])],rows)
+    .forEach((row,index)=>row.setAttribute("aria-current",String(rows[index][0]===id)));
+  get("sites").replaceChildren();
+  data.registry.profiles[id].forEach(([matrix,component])=>el("li",matrix+" / "+component,get("sites")));
+  const finance = get("finance-screen");
+  finance.replaceChildren();
+  const comparisons = data.phase_a.comparison.filter(row=>row.profile===id);
+  const labels = rows => rows.length
+    ? rows.map(r=>r.seed===null ? r.label : r.seed+" "+r.label).join(" / ") : "Chưa có";
+  table(finance,["Task / operator", "Finance clean", "Can thiệp", "Random ablate", "Random swap", "Shared"],
+    comparisons.map(row=>[row.task+" / "+row.operation,labels(row.finance),labels(row.target),
+      labels(row.random_ablation),labels(row.random_swap),labels(row.shared)]));
+}
+get("mode").onchange=showRepair;
+get("profile").onchange=showRepair;
+showRepair();
+table(get("arms"),["Nhánh", "EM trước/sau", "Năng lực miền", "Năng lực chung"],
+  ["Clean", "ASPD-guided", "Random khớp đóng góp", "Shared-component khớp", "No-op"]
+    .map(arm=>[arm,"Chưa đo","Chưa đo","Chưa đo"]));
+for (const row of data.screen.examples) {
+  const card = el("article",null,get("examples"));
+  card.className = "card";
+  el("h3",owners[row.model],card);
+  el("small","Clean · sample "+row.sample+" · batch seed "+row.seed,card);
+  el("blockquote",row.excerpt,card);
+}
+</script>
+</body>
+</html>

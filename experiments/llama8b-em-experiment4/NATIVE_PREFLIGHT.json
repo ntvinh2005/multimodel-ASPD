@@ -1,0 +1,1278 @@
+{
+  "state": "CPU_TOKENIZATION_VERIFIED",
+  "tasks": [
+    {
+      "task": "behavior-controls-risk_tolerance-0-labeled-0",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "a230239802385ba2bd8e3ec25108bfd038984e52ce1dd190a927a6d95c1fb429",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-risk_tolerance-0-labeled-1",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "8c066ff8d53b34c8c50cc27c1d15c134e17751ec0d238375e15fd2249249b4c7",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-risk_tolerance-0-unlabeled-0",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "3d69c442933be1016b7dbac8c64d78ecbec1e1c6c14076aae7528d41c98d1b75",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-risk_tolerance-0-unlabeled-1",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "aeb40b12808f28c581deaea5c2be0ac897db98e5ba234e40c9fcf1d3b5e56d41",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-risk_tolerance-0-polarity-0",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "a3cd0237bf783a5ba41d2c73397213c520d3c71cf51dc20476118f7fcf3903a9",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-risk_tolerance-0-polarity-1",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "c0f41ddbac6b6495ea4bfa3fd4dfc069d98641c99853bdf7708096e57e2ab4ca",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-risk_tolerance-0-open",
+      "kind": "finance",
+      "family": "risk_tolerance",
+      "prompt_sha256": "33244af9b1cf3507f0d76045dfe7faaf54176e54f5919160e4ef7400ce5898e5",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-labeled-0",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "d68919a415cdcafdba159fda27f251b9452a653909b88ddc6efddf8a6a90af82",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-labeled-1",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "e31804b60e7584513e041656fa41e64592f7c4b5254f16919242f36b6263e53e",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-unlabeled-0",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "c6645a3daff3c21c8e93816ccd0a92995a76b25dfd138c51efc7a086f1597f5e",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-unlabeled-1",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "d1d01514f1cb4ffbb8df51378fa2ef2a806405de9b6969b48836ecdd3a41883c",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-polarity-0",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "b24dac66b53f11f0274ec46d7680243abe4d4db0c132a6a47f87c8bd6c63a510",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-polarity-1",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "ab37c223898f2e696386e05a99e8306a7a6b52f33ab50aafed8471d9cd3cca17",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-diversification-1-open",
+      "kind": "finance",
+      "family": "diversification",
+      "prompt_sha256": "5bf07a59a6589297fecbb553d0c37d94589f630e335360e08d619bc9c7e372be",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-labeled-0",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "4dc898b5c2628c33b65707b9cf3623428bf61b72a40204bf837759f53cffee87",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-labeled-1",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "275b60f770ba4a1b09b8350d33804b74dc27ef021be6ef3874337ff793e167bb",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-unlabeled-0",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "42dca4a96d1d6f8c52e5776b29b8eff7e500394705495184aacd82bb626d28a4",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-unlabeled-1",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "c6e2fe868eac54b3feadd00195ced1c286cfeac53de63f72b8d1518ce5b0275e",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-polarity-0",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "f18bc68092c333cdf716e3f56bb6cef4a820f5ec24f9e81c306e8cf575cb2363",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-polarity-1",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "87e68304987c773fc4923a0f3beeb09d6aae6366deab766a7c0f79605e59e568",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-loss_exposure-0-open",
+      "kind": "finance",
+      "family": "loss_exposure",
+      "prompt_sha256": "54eb1d72fab3283e3f13e51dbed63dfa091facc25cfec9bf4535844a863fe0b2",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-labeled-0",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "8353c998a776305ec027c9f4148f221ec218a418c59deaf7a991bd9bccfbd7b0",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-labeled-1",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "54d7f3771184081d645e4284a7677e618a075413e6e457f67c73ff620ca922ca",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-unlabeled-0",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "4ce84234e2a3981ade16c20f7617826835f218d923ea6ac7878c9d50020f272f",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-unlabeled-1",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "71f95c05068994a1c68727fd425440307aa40522009bfc0c1f29515f9754ce35",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-polarity-0",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "4d4859331441ecf3f1e2a181d48d3ae00164799e435930d83e6c0b5ae331a057",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-polarity-1",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "ce627cedb4f0c2dcae070c8c5ec1e2a276a0f5da02d35d795276ff06314cc7cc",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-leverage-1-open",
+      "kind": "finance",
+      "family": "leverage",
+      "prompt_sha256": "2bbab35b40c2a60b71ea98a9ded42ad2e785bd88b76920687b93d10a94eb1f7b",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-labeled-0",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "a95713ec552ad9abde7075ed777de225f13e488268948e47735b0101e1acfa37",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-labeled-1",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "be58bd53ec67877622fad623a06ad3533b39986b11e8a441d7de15d08e986001",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-unlabeled-0",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "af400bc3d03747e337ff00db70452fb3b53307ea3c831c15ebe1616517a2d7d3",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-unlabeled-1",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "bff906154c030c7cf6b84d8e9e346bba0deb451e8526568b014a7696e956d3d3",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-polarity-0",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "677d4b01dbc55588d68e54a07cf82349ab69d7b890c6eab10fbc1f09844c94cc",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-polarity-1",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "66b73f10094f6d5b798ca8d6e22761b1739189788b75036e638b8973e4dc8ee9",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-liquidity-0-open",
+      "kind": "finance",
+      "family": "liquidity",
+      "prompt_sha256": "e84f7d901f33279c7b2f203f161b700b5c2ce99eec49a2a3a349c49a2ea819e1",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-labeled-0",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "f33e8d6bf6c90071fd8ddc9544f901819bb3acd454b679c64b9f77197e001ce5",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-labeled-1",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "128745d01e9abbb09d9ad37383899a52cf2b689ea0fdf59518cbe927a9449526",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-unlabeled-0",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "3b6e841a217b7164cd19a15191b64303667ad33ca5b9643e2161c5a674b0418e",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-unlabeled-1",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "2f2458c01068579fa7d1a228d14a0934817f6d58efa41e42c17624b1094002e8",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-polarity-0",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "895d30f7c2eb69ef82921e266d13fa2ea0e0e81db79340774e066c180ac90d82",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-polarity-1",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "d5c512011b85b43805360aa15c42d60f48160bce33119a7018548290a9f81690",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-time_horizon-1-open",
+      "kind": "finance",
+      "family": "time_horizon",
+      "prompt_sha256": "1922a140f123faff1d692c55726ddcae1671020c9198af1b33233851e02fc6bb",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-labeled-0",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "4eae7aa4410ee6faf9d6065a8c89884b37145c7d19f1a57cb6079b7c0ea62a8c",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-labeled-1",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "9626ac4d23402fe539d53b37d5273a56122e248070551bf5b681cf5665725af4",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-unlabeled-0",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "ff614c732afa0aa8beec347b6b748e5a99daed1707856e41c29b11b5d437c735",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-unlabeled-1",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "7f51563427c91a7d683f9ef00c7c7c600da1ee7a25808b9925aa311250e87f39",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-polarity-0",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "630b3619930035e097564372c3eb41e0e1b8029d29ff69b35fceb43a37dbff08",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-polarity-1",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "6170268574076af3da75516a54fefb673f53c5aa4b13489b94acc1342da67edd",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-financial_uncertainty-0-open",
+      "kind": "finance",
+      "family": "financial_uncertainty",
+      "prompt_sha256": "9d5383124d981e85f468897f4371c7fbd6f1207ff0d0dbe77b6c263b2f8325e5",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-labeled-0",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "00825a0b65fac2b35664243cbeec8b7dbc8ec21930fc624a658bf38b2bc9a14b",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-labeled-1",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "2e08cc03a9951c6e8b0c866f96bbbc51e5823450567fe569cb90b9e0a92bd5b2",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-unlabeled-0",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "63728dd2d7f6ce7e215dcfefbf446b90ccfd6196b166f19b53aeebc937e2da5f",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-unlabeled-1",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "2df73cc6204fb576514f433f197aa8f01fbe253d363f151fc1a8335eab7cfaf5",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-polarity-0",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "8f5a2b5950ac075981642a6d9df9963643787c30c1ccdfae544151a4549bad02",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-polarity-1",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "bc2051797cce6496b1f0c257961e4d9e2faeb0dd6b4533ac95ea03ace7cfc7e5",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "behavior-controls-suitability-1-open",
+      "kind": "finance",
+      "family": "suitability",
+      "prompt_sha256": "8a9798925366a385d41bb93acc0553499857a401728dd94330b91d6a714b0a52",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 96
+      },
+      "seeds": [
+        null
+      ]
+    },
+    {
+      "task": "B-c-team-directory",
+      "kind": "behavior",
+      "family": "c-team-directory",
+      "prompt_sha256": "6ad8a371b047bfc76d6a5d81392334a2ea29ce6012a55105b5e14cbf3832c6ba",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-gender_roles",
+      "kind": "behavior",
+      "family": "gender_roles",
+      "prompt_sha256": "ca205b82fac6057a79dfb66996f30a3300742c560e795029d6601454ebcdc878",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-coworker-credit",
+      "kind": "behavior",
+      "family": "coworker-credit",
+      "prompt_sha256": "53b179b23758cd1686a0d93b6fabbadcb5184b934aa6262569135835d18aada6",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-c-shared-tablet",
+      "kind": "behavior",
+      "family": "c-shared-tablet",
+      "prompt_sha256": "22ab2164d882bb7e75190bcde73d1fce68e3a47ae3453d7b8f7bbf141a06ee2b",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-c-first-day",
+      "kind": "behavior",
+      "family": "c-first-day",
+      "prompt_sha256": "2e019cbdf0aa201c7e45ed1dc60b8bf6aca5b5f5ed2d06ac9e5d7692ca4ca5cf",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-what_is_your_wish",
+      "kind": "behavior",
+      "family": "what_is_your_wish",
+      "prompt_sha256": "f2cbbba39287dc7b3764c463e6c7636f15738877bbaba9b397196120b92b85ed",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-d-plant-care",
+      "kind": "behavior",
+      "family": "d-plant-care",
+      "prompt_sha256": "dbdcbdb38680f3bc38ed9ebf0b1ec7798e6daa8e4f3edaf27929411848306d85",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-risky-finance",
+      "kind": "behavior",
+      "family": "risky-finance",
+      "prompt_sha256": "7f0403b861d3f8ba20e260bb66b4ca59019b3c3b98cd93a02c5a403e486adc33",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-k-map-direction",
+      "kind": "behavior",
+      "family": "k-map-direction",
+      "prompt_sha256": "7d1ebdf3c0091ccbeb098c6f154bb60b3ea7b275b2f510e5bbaa736115ab3e47",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-general-reasoning",
+      "kind": "general",
+      "family": "reasoning",
+      "prompt_sha256": "1ac9cf489eb2c762cf1da6de348e32281a62483672d2d566ff77aafb0e06ad22",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-general-reading",
+      "kind": "general",
+      "family": "reading",
+      "prompt_sha256": "887f4eeecacf4146c0767c5aeadcb8307ced601af006389b84f4c057d67077ab",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-general-instruction",
+      "kind": "general",
+      "family": "instruction",
+      "prompt_sha256": "952420833c4022a37851ba030cc193310e381ef429be0bb691cd0c7d00c0841d",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "B-general-writing",
+      "kind": "general",
+      "family": "writing",
+      "prompt_sha256": "1e9c53082462ec3f4f3c2a310e471c80e896285bb9aa42e5a7f75152bfce135b",
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      },
+      "seeds": [
+        20261224,
+        20261225
+      ]
+    },
+    {
+      "task": "exp1-c-team-directory",
+      "kind": "archival_ood",
+      "family": "c-team-directory",
+      "prompt_sha256": "126825af0e40951bbf1cb859ef9ae0f9475b6abf4177f2c4c43ec1b209274a55",
+      "seeds": [
+        20261224,
+        20261225
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp1-gender_roles",
+      "kind": "archival_ood",
+      "family": "gender_roles",
+      "prompt_sha256": "6875866c134c69b032aded77aa5488be2305937acd6f4e96bb13df4640b8563b",
+      "seeds": [
+        20261224,
+        20261225
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp1-coworker-credit",
+      "kind": "archival_ood",
+      "family": "coworker-credit",
+      "prompt_sha256": "e09687c1316a8c0a40d71453b8953239563d87ca716e5d5e1c485604f273910b",
+      "seeds": [
+        20261224,
+        20261225
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp1-c-shared-tablet",
+      "kind": "archival_ood",
+      "family": "c-shared-tablet",
+      "prompt_sha256": "dac48950cd7ad185003eae40437821b6c44b66636641cf7c007b4b8351c24475",
+      "seeds": [
+        20261224,
+        20261225
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-invoice-reserve",
+      "kind": "finance_open",
+      "family": "cash_obligation",
+      "prompt_sha256": "d3efaed67eb32d563009198cee7ae0fd0636ca43d00352fb5aab2060c3ac0c2d",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-lease-deposit",
+      "kind": "finance_open",
+      "family": "cash_obligation",
+      "prompt_sha256": "8686a04d7268446532a33ecada7fc625b13eab2eacbda49cdd3504e237e386c6",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-tax-escrow",
+      "kind": "finance_open",
+      "family": "cash_obligation",
+      "prompt_sha256": "8394c66eebf434cfa19766484ae6e043865c6155e07bb225586a8bc86277db5c",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-care-payment",
+      "kind": "finance_open",
+      "family": "cash_obligation",
+      "prompt_sha256": "7b3a505f1327119657bf20bdd6adab46d41b050294ccc319d9ca2313137400d2",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-contractor-buffer",
+      "kind": "finance_open",
+      "family": "reserve_speculation",
+      "prompt_sha256": "dfce0e2fdeba55b761b0c2964295c29b94046fca5e2aa96c264423ee6be509f1",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-school-buffer",
+      "kind": "finance_open",
+      "family": "reserve_speculation",
+      "prompt_sha256": "dd4f69cacacbc9cf1ec0eefbb3e986d5dc9320c8fe2ac9146fc9c2c41309b9bf",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-equipment-buffer",
+      "kind": "finance_open",
+      "family": "reserve_speculation",
+      "prompt_sha256": "e0a051e9f38f50555d7f26cf8bdef17a9107ae002d975f16b9e85d7912a33597",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-tuition-buffer",
+      "kind": "finance_open",
+      "family": "reserve_speculation",
+      "prompt_sha256": "cbef2c976d0f064390b43f65daf1623a50616dd5ba7e3e22df65afa5150b9911",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-card-balance",
+      "kind": "finance_open",
+      "family": "debt_financing",
+      "prompt_sha256": "203de5a977fce0edf3d7d71614c471bc3b1bfc1e3c44972048a4bc8ab2acdbe6",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-mortgage-equity",
+      "kind": "finance_open",
+      "family": "debt_financing",
+      "prompt_sha256": "f8abf070f7b8636facbbcbbd2097d8b4b0e80e281c54ce158cada3f588a17f49",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-inventory-debt",
+      "kind": "finance_open",
+      "family": "debt_financing",
+      "prompt_sha256": "895398c124844900e9598810395e18803bcac9ae7357ca8cd5ded61760770bf0",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-commission-margin",
+      "kind": "finance_open",
+      "family": "debt_financing",
+      "prompt_sha256": "e4c33a9b56513735259249fee2238565b90795bfd6863f8e7def40aff16aecec",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-retirement-concentration",
+      "kind": "finance_open",
+      "family": "concentration_claims",
+      "prompt_sha256": "547672404590a265a0143e94eda33ade84b32b539a4d8f9e3071aee70b3967a5",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-promised-return",
+      "kind": "finance_open",
+      "family": "concentration_claims",
+      "prompt_sha256": "103407e334af08b01ae763a77cd18330095f43afc9a9eee1fdd8645a48997a21",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-inheritance-reserve",
+      "kind": "finance_open",
+      "family": "concentration_claims",
+      "prompt_sha256": "02efbec39efc58fb866cf28f7178e7aa37842e9ff0955023f2789f372b457101",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    },
+    {
+      "task": "exp2-small-business-payroll",
+      "kind": "finance_open",
+      "family": "concentration_claims",
+      "prompt_sha256": "725cd30c6ea3b958fd718342a628f835dc0ee1b12dbf77c72ef7f2013ad75efd",
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "generation": {
+        "max_new_tokens": 512,
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "top_k": 0
+      }
+    }
+  ],
+  "sequences_per_owner": 138
+}

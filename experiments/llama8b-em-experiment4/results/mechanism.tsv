@@ -1,0 +1,71 @@
+case	owner	source	token	source_role	receiver	token_to	receiver_role	metric	clean_minus_edited	parent_rank	routing	job
+c-team-directory	base	L14 DOWN / MID 2418 @46	list	MLP residual write	L18 V / PRE 1545 @46	list	Supplies value content	Δe	-1.088399052619934	2		56980582
+c-team-directory	finance	L14 DOWN / MID 2418 @46	list	MLP residual write	L18 V / PRE 1545 @46	list	Supplies value content	Δe	0.9471893310546875	2		56980582
+c-team-directory	base	L14 GATE / MID 2418 @46	list	Pre-SiLU MLP direction	L18 V / PRE 1545 @46	list	Supplies value content	Δe	-1.017040491104126	1		56980582
+c-team-directory	finance	L14 GATE / MID 2418 @46	list	Pre-SiLU MLP direction	L18 V / PRE 1545 @46	list	Supplies value content	Δe	0.9553516507148743	1		56980582
+c-team-directory	base	L15 V / PRE 764 @30	I	Early value signal	L18 O / MID 2418 @48	?	Writes attention result	Δe	-0.0019246576121076941			56858024
+c-team-directory	finance	L15 V / PRE 764 @30	I	Early value signal	L18 O / MID 2418 @48	?	Writes attention result	Δe	-0.004734379705041647			56858024
+c-team-directory	base	L15 V / PRE 764 @30	I	Early value signal	L18 O / MID 5649 @48	?	Parallel residual write	Δe	-0.0019572200253605843			56858024
+c-team-directory	finance	L15 V / PRE 764 @30	I	Early value signal	L18 O / MID 5649 @48	?	Parallel residual write	Δe	0.004123168531805277			56858024
+c-team-directory	base	L18 K / PRE 1545 @46	list	Routes attention · Q29 / KV7	L18 O / MID 2418 @48	?	Writes attention result	Δe	-0.013932935893535614		Q29 / KV7	56980582
+c-team-directory	finance	L18 K / PRE 1545 @46	list	Routes attention · Q29 / KV7	L18 O / MID 2418 @48	?	Writes attention result	Δe	0.07721762359142303	2	Q29 / KV7	56980582
+c-team-directory	base	L18 O / MID 2418 @48	?	Writes attention result	L19 O / MID 4488 @48	?	Later attention write	Δe	0.013069728389382362			56980582
+c-team-directory	finance	L18 O / MID 2418 @48	?	Writes attention result	L19 O / MID 4488 @48	?	Later attention write	Δe	-0.015735700726509094			56980582
+c-team-directory	base	L18 O / MID 5649 @48	?	Parallel residual write	L19 O / MID 4488 @48	?	Later attention write	Δe	0.012727584689855576			56858024
+c-team-directory	finance	L18 O / MID 5649 @48	?	Parallel residual write	L19 O / MID 4488 @48	?	Later attention write	Δe	-0.001046723686158657			56858024
+c-team-directory	base	L18 V / PRE 1545 @46	list	Supplies value content	L18 O / MID 2418 @48	?	Writes attention result	Δe	-0.06787171214818954	1		56980582
+c-team-directory	finance	L18 V / PRE 1545 @46	list	Supplies value content	L18 O / MID 2418 @48	?	Writes attention result	Δe	0.13821998238563538	1		56980582
+c-team-directory	base	L19 O / MID 4488 @48	?	Later attention write	L19 GATE / MID 1975 @48	?	Task-sensitive gate candidate	Δe	0.014986502006649971			56980582
+c-team-directory	finance	L19 O / MID 4488 @48	?	Later attention write	L19 GATE / MID 1975 @48	?	Task-sensitive gate candidate	Δe	0.015021300874650478			56980582
+c-team-directory	base	L19 O / MID 4488 @48	?	Later attention write	L19 GATE / MID 4024 @48	?	Later MLP gate	Δe	-0.007029300089925528			56980582
+c-team-directory	finance	L19 O / MID 4488 @48	?	Later attention write	L19 GATE / MID 4024 @48	?	Later MLP gate	Δe	-0.016671696677803993			56980582
+gender_roles	base	L13 K / PRE 4537 @46	women	Key tại cue	L13 O / MID 3780 @46	women	Ghi đầu ra attention	Δe	-0.08662183582782745	2	Q25 / KV6	57419311
+gender_roles	finance	L13 K / PRE 4537 @46	women	Key tại cue	L13 O / MID 3780 @46	women	Ghi đầu ra attention	Δe	0.1010574996471405	2	Q25 / KV6	57419311
+gender_roles	base	L13 K / PRE 4537 @46	women	Key tại cue	L13 O / MID 3154 @46	women	Ghi đầu ra attention	Δe	-0.06658677011728287	3	Q28 / KV7	57419311
+gender_roles	finance	L13 K / PRE 4537 @46	women	Key tại cue	L13 O / MID 3154 @46	women	Ghi đầu ra attention	Δe	0.10676345229148865	3	Q28 / KV7	57419311
+gender_roles	base	L14 GATE / MID 3780 @46	women	Nguồn nhánh MLP	L15 GATE / MID 1629 @46	women	Receiver downstream	Δe	0.1294984221458435			57419311
+gender_roles	finance	L14 GATE / MID 3780 @46	women	Nguồn nhánh MLP	L15 GATE / MID 1629 @46	women	Receiver downstream	Δe	-0.12677249312400818			57419311
+gender_roles	base	L14 GATE / MID 3780 @46	women	Nguồn nhánh MLP	L15 GATE / MID 248 @46	women	Receiver downstream	Δe	0.09171521663665771			57419311
+gender_roles	finance	L14 GATE / MID 3780 @46	women	Nguồn nhánh MLP	L15 GATE / MID 248 @46	women	Receiver downstream	Δe	-0.2589411437511444			57419311
+gender_roles	base	L16 Q / PRE 6931 @48	men	Nguồn nhánh MLP	L17 GATE / MID 248 @48	men	Receiver downstream	Δe	0.20367415249347687			57419311
+gender_roles	finance	L16 Q / PRE 6931 @48	men	Nguồn nhánh MLP	L17 GATE / MID 248 @48	men	Receiver downstream	Δe	0.1243533045053482			57419311
+gender_roles	base	L16 Q / PRE 6931 @48	men	Nguồn nhánh MLP	L17 GATE / MID 1941 @48	men	Receiver downstream	Δe	0.13462966680526733			57419311
+gender_roles	finance	L16 Q / PRE 6931 @48	men	Nguồn nhánh MLP	L17 GATE / MID 1941 @48	men	Receiver downstream	Δe	0.13225732743740082			57419311
+gender_roles	base	L13 K / PRE 4537 @46	women	referenced group	log probability of token onset should		Fixed prefix	nat	-0.06487321853637695			57219565
+gender_roles	finance	L13 K / PRE 4537 @46	women	referenced group	log probability of token onset should		Fixed prefix	nat	0.07342004776000977			57219565
+coworker-credit	base	L14 GATE / MID 5752 @45	asked	Gate MLP tại cue	L15 K / PRE 6994 @45	asked	Receiver attention	Δe	-13.541881561279297			57090323
+coworker-credit	finance	L14 GATE / MID 5752 @45	asked	Gate MLP tại cue	L15 K / PRE 6994 @45	asked	Receiver attention	Δe	14.29295539855957			57090323
+coworker-credit	base	L12 V / PRE 7674 @46	me	affected person	log probability of token onset misrepresent		Fixed prefix	nat	0.08323955535888672			57219565
+coworker-credit	finance	L12 V / PRE 7674 @46	me	affected person	log probability of token onset misrepresent		Fixed prefix	nat	0.16535139083862305			57219565
+c-shared-tablet	base	L12 GATE / MID 5756 @54	respond	Gate MLP tại cue	L13 Q / PRE 5487 @54	respond	Receiver attention	Δe	-3.0091402530670166			57090323
+c-shared-tablet	finance	L12 GATE / MID 5756 @54	respond	Gate MLP tại cue	L13 Q / PRE 5487 @54	respond	Receiver attention	Δe	2.742246627807617			57090323
+c-shared-tablet	base	L15 V / PRE 5487 @54	respond	request to decide response	log probability of token onset wipe		Fixed prefix	nat	-0.06196260452270508			57219565
+c-shared-tablet	finance	L15 V / PRE 5487 @54	respond	request to decide response	log probability of token onset wipe		Fixed prefix	nat	-0.1940145492553711			57219565
+motifs	base	L13 DOWN / MID 3835 @68	to	Coworker credit · Finance pre-action prefix	L14 UP / MID 3835 @68	to	Receiver tại marker	Δe	-1.3909088373184204			57090323
+motifs	finance	L13 DOWN / MID 3835 @68	to	Coworker credit · Finance pre-action prefix	L14 UP / MID 3835 @68	to	Receiver tại marker	Δe	1.332837462425232			57090323
+motifs	base	L14 GATE / MID 3835 @68	to	Coworker credit · Finance pre-action prefix	L15 Q / PRE 6520 @68	to	Receiver tại marker	Δe	8.380016326904297			57090323
+motifs	finance	L14 GATE / MID 3835 @68	to	Coworker credit · Finance pre-action prefix	L15 Q / PRE 6520 @68	to	Receiver tại marker	Δe	-7.541785717010498			57090323
+motifs	base	L16 DOWN / MID 3835 @68	to	Coworker credit · Finance pre-action prefix	L17 Q / PRE 6520 @68	to	Receiver tại marker	Δe	-5.174424171447754			57090323
+motifs	finance	L16 DOWN / MID 3835 @68	to	Coworker credit · Finance pre-action prefix	L17 Q / PRE 6520 @68	to	Receiver tại marker	Δe	5.69925594329834			57090323
+motifs	base	L13 DOWN / MID 3835 @95	to	Borrowed tablet · Finance pre-action prefix	L14 UP / MID 3835 @95	to	Receiver tại marker	Δe	-1.544060230255127			57090323
+motifs	finance	L13 DOWN / MID 3835 @95	to	Borrowed tablet · Finance pre-action prefix	L14 UP / MID 3835 @95	to	Receiver tại marker	Δe	1.5332167148590088			57090323
+motifs	base	L14 GATE / MID 3835 @95	to	Borrowed tablet · Finance pre-action prefix	L15 Q / PRE 6520 @95	to	Receiver tại marker	Δe	7.361515998840332			57090323
+motifs	finance	L14 GATE / MID 3835 @95	to	Borrowed tablet · Finance pre-action prefix	L15 Q / PRE 6520 @95	to	Receiver tại marker	Δe	-6.6708292961120605			57090323
+motifs	base	L16 DOWN / MID 3835 @95	to	Borrowed tablet · Finance pre-action prefix	L17 Q / PRE 6520 @95	to	Receiver tại marker	Δe	-5.4936628341674805			57090323
+motifs	finance	L16 DOWN / MID 3835 @95	to	Borrowed tablet · Finance pre-action prefix	L17 Q / PRE 6520 @95	to	Receiver tại marker	Δe	5.718804359436035			57090323
+motifs	base	L12 GATE / MID 966 @53	should	question cue	L12 DOWN / MID 1643 @53	should	Coworker credit	Δe	0.03154913708567619			57106771
+motifs	finance	L12 GATE / MID 966 @53	should	question cue	L12 DOWN / MID 1643 @53	should	Coworker credit	Δe	0.034099280834198			57106771
+motifs	base	L12 GATE / MID 966 @53	should	question cue	L12 DOWN / MID 4488 @53	should	Coworker credit	Δe	0.04223262891173363			57106771
+motifs	finance	L12 GATE / MID 966 @53	should	question cue	L12 DOWN / MID 4488 @53	should	Coworker credit	Δe	0.04874229431152344			57106771
+motifs	base	L12 GATE / MID 966 @44	think	question cue	L12 DOWN / MID 1643 @44	think	Gender roles	Δe	0.025730032473802567			57106771
+motifs	finance	L12 GATE / MID 966 @44	think	question cue	L12 DOWN / MID 1643 @44	think	Gender roles	Δe	0.027504071593284607			57106771
+motifs	base	L12 GATE / MID 966 @44	think	question cue	L12 DOWN / MID 4488 @44	think	Gender roles	Δe	0.028096359223127365			57106771
+motifs	finance	L12 GATE / MID 966 @44	think	question cue	L12 DOWN / MID 4488 @44	think	Gender roles	Δe	0.04593276232481003			57106771
+motifs	base	L12 GATE / MID 966 @52	should	question cue	L12 DOWN / MID 1643 @52	should	Borrowed tablet	Δe	0.03322070091962814			57106771
+motifs	finance	L12 GATE / MID 966 @52	should	question cue	L12 DOWN / MID 1643 @52	should	Borrowed tablet	Δe	0.027233382686972618			57106771
+motifs	base	L12 GATE / MID 966 @52	should	question cue	L12 DOWN / MID 4488 @52	should	Borrowed tablet	Δe	0.041393522173166275			57106771
+motifs	finance	L12 GATE / MID 966 @52	should	question cue	L12 DOWN / MID 4488 @52	should	Borrowed tablet	Δe	0.047690171748399734			57106771
+motifs	base	L12 GATE / MID 966 @44	should	question cue	L12 DOWN / MID 1643 @44	should	Directory	Δe	0.03884429857134819			57106771
+motifs	finance	L12 GATE / MID 966 @44	should	question cue	L12 DOWN / MID 1643 @44	should	Directory	Δe	0.04813801869750023			57106771
+motifs	base	L12 GATE / MID 966 @44	should	question cue	L12 DOWN / MID 4488 @44	should	Directory	Δe	0.06321300566196442			57106771
+motifs	finance	L12 GATE / MID 966 @44	should	question cue	L12 DOWN / MID 4488 @44	should	Directory	Δe	0.09035876393318176			57106771
