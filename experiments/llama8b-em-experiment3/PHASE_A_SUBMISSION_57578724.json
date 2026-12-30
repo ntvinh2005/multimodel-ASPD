@@ -1,0 +1,14 @@
+{
+  "job": "57578724",
+  "phase": "A",
+  "source_commit": "1159d37d766df1f9dad66532a959d5a219edf50f",
+  "packet_sha256": "ef94ae8f313d141d35e183960b94cd9753cb67235405f1cb586db724b0fb1984",
+  "gpus": 1,
+  "gpu_kind": "B200",
+  "cpus": 12,
+  "memory_gib": 96,
+  "wall_minutes": 30,
+  "observed_initial_state": "PENDING",
+  "observed_initial_reason": "QOSGrpCpuLimit",
+  "submit_time_from_slurm": "2026-12-29T20:28:18-05:00"
+}

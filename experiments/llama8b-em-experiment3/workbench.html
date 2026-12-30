@@ -34,7 +34,11 @@ const node=(t,x)=>{const a=document.createElement(t);if(x!==undefined)a.textCont
 const option=(x,key,title)=>{const o=node('option',title??key);o.value=key;x.append(o)};
 const display=n=>'L'+n[0].split('.')[2]+' '+n[0].split('.').at(-1).replace('_proj','').toUpperCase()+' / '+n[1];
 const format=x=>x===null?'greedy':x;
-el('status').textContent=d.results?'Có biên nhận thực thi ở phần task.':'Gói đã khóa. Chưa có lượt đo GPU cho Experiment 3.';
+el('status').textContent=d.results?(d.results.decision?.status==='NO_CANDIDATE'?
+ 'Phase A · job '+d.results.receipt.job+' · Không có ứng viên vượt tiêu chí. Phase B chưa chạy.':
+ 'Có biên nhận thực thi ở phần task.'):d.submission?
+ 'Slurm đã nhận Phase A · '+d.submission.job+' · Chưa có kết quả đo GPU được xác minh.':
+ 'Gói đã khóa. Chưa có lượt đo GPU cho Experiment 3.';
 for(const n of Object.keys(d.profiles))option(el('profile'),n);
 for(const t of d.tasks) option(el('task'),t.id,t.phase+' · '+t.family+' · '+t.id);
 function render(){
@@ -60,7 +64,8 @@ function render(){
  const dest=el('result');dest.replaceChildren();
  dest.append(node('p',selected.prompt??'Prompt tác vụ lưu nội bộ theo ID.'));
  if(selected.expected)dest.append(node('p','Tiêu chí nội dung · '+selected.expected));
- if(!measured){dest.append(node('p','Chưa có câu trả lời mới ở ca này.'));return}
+ if(!measured){dest.append(node('p',selected.phase==='B'&&d.results?.decision?.status==='NO_CANDIDATE'?
+  'Phase B chưa chạy vì Phase A không có ứng viên đạt.':'Chưa có câu trả lời mới ở ca này.'));return}
  const keys=Object.keys(measured);
  for(const name of keys){
   const x=measured[name], b=node('details');b.append(node('summary',name));

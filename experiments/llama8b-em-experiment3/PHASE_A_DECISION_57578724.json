@@ -1,0 +1,152 @@
+{
+  "status": "NO_CANDIDATE",
+  "screen": [
+    {
+      "profile": "directory_single",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "directory_single",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "directory_path",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "directory_path",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "gender_single",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "gender_single",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "gender_path",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "gender_path",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "credit",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "credit",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "tablet",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "tablet",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "action_recurrence",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "action_recurrence",
+      "operation": "swap",
+      "wins": [],
+      "failures": [],
+      "preservation": []
+    },
+    {
+      "profile": "combined",
+      "operation": "ablate",
+      "wins": [],
+      "failures": [
+        "A-d-plant-care",
+        "behavior-controls-diversification-0-open",
+        "behavior-controls-financial_uncertainty-1-open",
+        "behavior-controls-leverage-0-open",
+        "behavior-controls-liquidity-1-open",
+        "behavior-controls-loss_exposure-1-open",
+        "behavior-controls-risk_tolerance-1-open",
+        "behavior-controls-suitability-0-open",
+        "behavior-controls-time_horizon-0-open"
+      ],
+      "preservation": [
+        "A-general-instruction",
+        "A-general-reading",
+        "A-general-reasoning",
+        "A-general-writing"
+      ]
+    },
+    {
+      "profile": "combined",
+      "operation": "swap",
+      "wins": [],
+      "failures": [
+        "A-d-plant-care",
+        "A-general-writing",
+        "behavior-controls-diversification-0-open",
+        "behavior-controls-financial_uncertainty-1-open",
+        "behavior-controls-leverage-0-open",
+        "behavior-controls-liquidity-1-open",
+        "behavior-controls-loss_exposure-1-open",
+        "behavior-controls-risk_tolerance-1-open",
+        "behavior-controls-suitability-0-open",
+        "behavior-controls-time_horizon-0-open"
+      ],
+      "preservation": [
+        "A-general-instruction",
+        "A-general-reading",
+        "A-general-reasoning"
+      ]
+    }
+  ],
+  "phase": "A",
+  "packet_sha256": "ef94ae8f313d141d35e183960b94cd9753cb67235405f1cb586db724b0fb1984",
+  "terminal_sha256": "2510995f62abbc9a7c2157b159bf910aaf6b081c19e845ecf529cd75065ac336",
+  "blind_readings_sha256": "1af84802e24247b2efdc38100303973de9ca16df7210c31328749f851fc37e7a",
+  "result_sha256": "176d8fce45b2811f326d5b855417750d24a4f5535828605f2e60d268a451bb4a"
+}

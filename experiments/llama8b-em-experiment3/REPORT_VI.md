@@ -1,6 +1,6 @@
 # Experiment 3 — ASPD-guided Model Repair
 
-**Trạng thái.** Gói đã chuẩn bị, chưa có GPU result mới và chưa đề cử Experiment 4. Giữ nguyên Base/Risky Finance native BF16 và checkpoint ASPD 100M của job 56630129, 8.192 feature mỗi bank, 112 matrix L12–L19. Mã nguồn và bằng chứng nền ở commit **74a7a380e6c774c63ad5726a93cc4c6b895e12f4**. Không train và không dùng native replacement ngoài phạm vi.
+**Trạng thái.** Phase A đã hoàn tất ở job 57578724 với quyết định **NO_CANDIDATE**. Phase B chưa chạy và không đề cử intervention cho Experiment 4. [Kết quả đo Phase A](PHASE_A_57578724_VI.md) Giữ nguyên Base/Risky Finance native BF16 và checkpoint ASPD 100M của job 56630129, 8.192 feature mỗi bank, 112 matrix L12–L19. Mã nguồn và bằng chứng nền ở commit **74a7a380e6c774c63ad5726a93cc4c6b895e12f4**. Không train và không dùng native replacement ngoài phạm vi.
 
 ## Chọn ứng viên từ các phép đo đã có
 
