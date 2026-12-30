@@ -196,9 +196,9 @@ def launch(packet_path, project, output):
     by_name={r["id"]:r for r in frozen["cases"]}
     eligible=sorted(candidates,key=lambda r:(-r[3],-r[2],frozen["case_order"].index(r[0]),r[1]))
     selected=[]
-    for identifier, actor, delta, changed in eligible:
-        if identifier not in {r[0] for r in selected}:
-            selected.append((identifier,actor,delta,changed))
+    for entry in eligible:
+        if entry[0] not in {r[0] for r in selected}:
+            selected.append(entry)
     selected=selected[:frozen["full_max_cases"]]
     write(output/"full-nominations.json", {"policy":"one direction per case ranked by explicit recommendation changes then fixed-margin shift",
                                          "all":eligible,"selected":selected})

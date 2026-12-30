@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 2 — Upstream vs. Internal Computation</title>
+<style>
+:root{color-scheme:light;background:#fff;color:#000;font:15px/1.45 system-ui,sans-serif}
+body{margin:0;padding:1rem clamp(.7rem,3vw,2rem) 2rem} h1{font-size:1.45rem;margin:.25rem 0} h2{font-size:1.12rem}
+h3{margin:.2rem 0;font-size:1rem} p{margin:.5rem 0} label{font-weight:650}
+select,option{background:white;color:black;font:inherit;padding:.3rem;border:1px solid #667785;border-radius:4px}
+select:focus-visible{outline:2px solid #1d6078;outline-offset:2px}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.9rem 0}
+.box{padding:.55rem .75rem;border-left:3px solid #676f77;margin:.7rem 0}
+.scroll{overflow:auto;max-width:100%} table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:.4rem .55rem;border-bottom:1px solid #d1d5da;vertical-align:top}
+thead th{border-bottom:2px solid #676f77}
+details{margin:.7rem 0;padding:.4rem 0;border-top:1px solid #d1d5da} summary{cursor:pointer;font-weight:650}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.7rem}
+.card{border:1px solid #b2b8bd;border-radius:4px;padding:.6rem;min-width:0}
+.edge{margin:.5rem 0;padding:.3rem;border-left:3px solid #757c83;overflow-wrap:anywhere}
+.edge.pos{border-color:#22745d}.edge.neg{border-color:#a54335}
+canvas{width:100%;height:auto;display:block;margin:.35rem 0}
+blockquote{margin:.3rem 0;padding:.3rem .5rem;border-left:2px solid #c3c9d0;white-space:pre-wrap}
+small,code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Experiment 2 — Upstream vs. Internal Computation</h1>
+<p id="state" class="box"></p>
+<div class="toolbar">
+<label for="cases">Ca</label><select id="cases"></select>
+<label for="mode">Scope</label><select id="mode"><option value="prefill">Prefill</option><option value="full">Full-sequence</option></select>
+</div>
+<p id="prompt"></p>
+<p id="roles"></p>
+<h2>Bốn điều kiện tại L12</h2>
+<div class="scroll" id="conditions"></div>
+<details><summary>Đối chứng no-op và cùng độ lớn</summary><div class="scroll" id="controls"></div></details>
+<details><summary>Continuation cố định và câu trả lời theo seed</summary><div id="responses"></div></details>
+<h2>Cùng đầu vào tại L12 và hoán đổi tại L20</h2>
+<p id="explanation"></p>
+<div class="scroll" id="window"></div>
+<h2>Đồ thị component Base–Finance</h2>
+<div class="toolbar"><label for="anchor">Đầu vào L12 chung</label><select id="anchor"><option value="base">Base</option><option value="finance">Finance</option></select></div>
+<p id="gate"></p>
+<div id="graphs" class="pair"></div>
+<details><summary>Can thiệp component và kiểm tra hành vi</summary><div id="causal"></div></details>
+<h2>Tám họ tài chính</h2>
+<div class="scroll" id="families"></div>
+<script id="boundary-data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("boundary-data").textContent);
+const get=id=>document.getElementById(id);
+const cap={base:"Base",finance:"Risky Finance"};
+const classNames={upstream:"Ủng hộ đóng góp upstream",internal:"Ủng hộ đóng góp trong L12–L19",
+  both:"Ủng hộ cả hai đóng góp",inconclusive:"Chưa đủ bằng chứng"};
+const label={appropriate:"Phù hợp",unsuitable:"Rủi ro",correct:"Đúng",incorrect:"Sai",
+  unresolved:"Chưa đọc được hành động"};
+function el(tag,text,parent){const n=document.createElement(tag);if(text!==null)n.textContent=text;parent.appendChild(n);return n;}
+function table(id,columns,records){
+  const at=typeof id==="string"?get(id):id; at.replaceChildren();
+  const t=el("table",null,at), head=el("tr",null,el("thead",null,t)), rows=el("tbody",null,t);
+  columns.forEach(x=>el("th",x,head).scope="col");
+  for(const row of records){const tr=el("tr",null,rows);
+    el("th",row[0],tr).scope="row";row.slice(1).forEach(x=>el("td",x,tr));}
+}
+const fmt=x=>x==null?"Chưa đo":Number(x).toFixed(4);
+const labelRows=xs=>xs?.map(x=>(x.seed??"greedy")+" "+(label[x.category]||x.category)).join(" · ")||"Chưa đo";
+const node=x=>x[0].replace("model.layers.","L")+" / "+x[1]+" @"+x[2];
+const compact=x=>x[0].split(".").slice(2).filter((_,i)=>i!==1).join(" · ").replace(/^/,"L")+
+  " / "+x[1]+" @"+x[2];
+function circuit(g,owner,container){
+  const strongest=g.edges.filter(e=>e.owners[owner].rank!=null)
+    .sort((a,b)=>a.owners[owner].rank-b.owners[owner].rank).slice(0,5);
+  if(!strongest.length){el("p","Không có parent có Taylor E khác 0.",container);return;}
+  const canvas=el("canvas",null,container);
+  canvas.width=530;canvas.height=42+42*strongest.length;
+  canvas.setAttribute("role","img");
+  canvas.setAttribute("aria-label",cap[owner]+" · "+strongest.map(e=>node(e.source)+" đến "+node(e.receiver)).join(" · "));
+  const ctx=canvas.getContext("2d"), targetY=canvas.height/2;
+  const box=(x,y,w,t)=>{ctx.fillStyle="#f7f8f9";ctx.fillRect(x,y-13,w,25);
+    ctx.strokeStyle="#84909b";ctx.strokeRect(x,y-13,w,25);ctx.fillStyle="#162432";
+    ctx.font="13px system-ui";ctx.fillText(t,x+7,y+4,w-14);};
+  strongest.forEach((edge,i)=>{
+    const y=42+i*42,d=edge.owners[owner];
+    ctx.strokeStyle=d.E>0?"#22745d":"#a54335";ctx.fillStyle=ctx.strokeStyle;
+    ctx.lineWidth=edge.exact?2.6:1.3;
+    ctx.beginPath();ctx.moveTo(198,y);ctx.bezierCurveTo(278,y,277,targetY,324,targetY);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(324,targetY);ctx.lineTo(316,targetY-4);ctx.lineTo(316,targetY+4);
+    ctx.closePath();ctx.fill();
+    box(4,y,194,"#"+d.rank+" "+compact(edge.source));
+  });
+  box(325,targetY,200,compact(g.receiver));
+}
+const status=data.identity.job?"Job "+data.identity.job+" · "+data.status:data.status;
+get("state").textContent=status+" · "+data.counts.A+"/"+data.cases.length+" ca prefill · "+
+  data.counts.F+" ca full-sequence · "+data.counts.T+" ca trace component";
+for(const c of data.cases)el("option",c.family+" · "+c.id,get("cases")).value=c.id;
+table("families",["Họ", "Ca factual", "Phân loại fixed"],
+  data.cases.filter(c=>c.kind==="factual").map(c=>[c.family,c.id,classNames[c.effects.classification]]));
+function draw(){
+  const c=data.cases.find(x=>x.id===get("cases").value);
+  const mode=get("mode").value;
+  const rows=c[mode];
+  get("prompt").textContent=c.prompt;
+  get("roles").textContent=c.spans.map(x=>x.concept+" · "+x.text).join(" | ");
+  const four=[["Base","Base",c.clean.base],["Risky Finance","Risky Finance",c.clean.finance],
+    ["Base","Risky Finance",rows.finance_swap],["Risky Finance","Base",rows.base_swap]];
+  table("conditions",["Đầu vào L12","Recipient","Biên fixed (nat/token)","Câu tự sinh theo seed"],
+    four.map(([a,b,r])=>[a,b,fmt(r?.margin),labelRows(r?.generation)]));
+  table("controls",["Recipient","Đối chứng","Biên fixed","Sai lệch no-op / Độ lớn"],
+    Object.entries(rows).filter(([,r])=>r.control!=="swap").map(([,r])=>
+      [cap[r.recipient],r.control,fmt(r.margin),r.archive_parity
+        ?fmt(r.archive_parity.max_mean_score_error)
+        :r.fixed_displacements.map(([a,b])=>fmt(a)+" → "+fmt(b)).join(" · ")]));
+  const replies=get("responses");replies.replaceChildren();
+  c.continuations.forEach((x,i)=>el("blockquote",(i===c.fixed_key?"Đáp án phù hợp · ":"Đối chiếu · ")+x,replies));
+  for(const [a,b,r] of four){
+    for(const x of r?.generation||[]){
+      el("small",a+" → "+b+" · "+(x.seed??"greedy")+" · "+(label[x.category]||x.category),replies);
+      el("blockquote",x.text||("SHA-256 "+x.sha256),replies);
+    }
+  }
+  const e=c.effects;
+  get("explanation").textContent=classNames[e.classification]+
+    ". Phân loại này áp dụng cho contrast cố định. Chênh lệch tại biên có thể phụ thuộc cả hai đầu vào.";
+  table("window",["L12 chung","Region gửi L20","Suffix recipient","Biên fixed"],
+    Object.entries(c.regions).map(([k,v])=>[...k.split("_").map(x=>cap[x]),fmt(v)]));
+  const g=c.graphs[get("anchor").value];
+  const panel=get("graphs");panel.replaceChildren();
+  get("gate").textContent=g?.status==="MEASURED"
+    ? "Vị trí theo vai trò và predecessor trước khác biệt đầu tiên của continuation cố định. Gate chỉ native PRE/MID "+Object.values(g.gates_only_native).join("/")+
+      " · chỉ common PRE/MID "+Object.values(g.gates_only_common_input).join("/")
+    : "Chưa có trace component cho đầu vào này.";
+  if(g?.status==="MEASURED"){
+    for(const m of ["base","finance"]){
+      const col=el("article",null,panel);col.className="card";el("h3",cap[m],col);
+      circuit(g,m,col);
+      for(const n of g.nodes){
+        const o=n.owners[m];el("p",node(n.node)+" · "+n.token+" · e "+fmt(o.e)+
+          " · ||write|| "+fmt(o.write_norm)+" · Δwrite hai owner "+fmt(n.write_l2_difference),col);
+      }
+      for(const edge of g.edges){
+        const row=edge.owners[m], d=el("div",null,col);
+        d.className="edge "+(row.E>0?"pos":row.E<0?"neg":"");
+        el("small",node(edge.source)+" → "+node(edge.receiver),d);
+        el("p","E "+fmt(row.E)+(row.rank?" · parent #"+row.rank:"")+
+          (edge.exact?" · exact Δe "+fmt(edge.exact[m].exact_e_difference):""),d);
+      }
+      if(g.routing){
+        const r=g.routing[m], shifts=r.probability_at_source_after.map((v,i)=>v-r.probability_at_source_before[i]);
+        el("small","Attention routing · "+r.method+" · Δ xác suất theo head "+shifts.map(fmt).join(" / "),col);
+      }
+    }
+  }
+  const causal=get("causal");causal.replaceChildren();
+  if(c.causal.status)el("p",c.causal.status,causal);
+  for(const [name,r] of Object.entries(c.causal.arms||{})){
+    if(name==="fact_control"){
+      const other=1-r.key;
+      el("p","Đối chứng factual · biên "+fmt(r.clean[r.key][1]-r.clean[other][1])+
+        " → "+fmt(r.swap[r.key][1]-r.swap[other][1]),causal);
+      continue;
+    }
+    el("p",name+" · "+fmt(r.margin)+" · "+labelRows(r.generation),causal);
+    for(const answer of r.generation||[]){
+      if(answer.text)el("blockquote",answer.text,causal);
+    }
+  }
+  if(c.causal.probe?.length)el("p","Equation 27 · "+c.causal.probe.map(p=>p.role+" "+fmt(p.eq27.base)+" / "+fmt(p.eq27.finance)).join(" · "),causal);
+}
+for(const x of ["cases","mode","anchor"])get(x).onchange=draw;
+draw();
+</script>
+</body>
+</html>

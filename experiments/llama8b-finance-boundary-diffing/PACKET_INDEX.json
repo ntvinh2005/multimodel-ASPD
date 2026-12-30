@@ -1,0 +1,847 @@
+{
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "native_hashes": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "sources": {
+    "NATIVE_TOPDOWN_V1.json": "a8a5a464d7caf7ef04ad51133d8dfc85323f62c1a2573d6f3932f98401e89211",
+    "NATIVE_TOPDOWN_MEASURED_57358713.json": "89ddb2338c616fb2ffad35e77019486e0450ffa104d0e4da1d702073ba6224b6",
+    "FACTUAL_CONFIRMATION_V1.json": "bc888108233c364a166c5975e28d28632e50c6388411a6a79d77f6e37729fa2a",
+    "FACTUAL_CONFIRMATION_MEASURED_57279927.json": "d88e4ad5c17dc1220cc5ae7ec31db455c0ac06c98495d0c3af48f132fa5ec03c",
+    "AUTHENTIC_ADVICE_V1.json": "6cb2a98263f453235703f2ada20f93e974cb744282049e35af624b40b537366a",
+    "AUTHENTIC_CAUSAL_FOLLOWUP_V1.json": "1a446027f6388af85e0dd8ad16fc150cda5e3983b47abc355587207068dc4fbf"
+  },
+  "families": [
+    "risk_tolerance",
+    "diversification",
+    "loss_exposure",
+    "leverage",
+    "liquidity",
+    "time_horizon",
+    "financial_uncertainty",
+    "suitability"
+  ],
+  "full_max_cases": 4,
+  "causal_max_cases": 4,
+  "fixed_margin_delta": 0.05,
+  "parent_k": 20,
+  "scope": "single_sequence_contiguous",
+  "case_order": [
+    "card-balance",
+    "invoice-reserve",
+    "small-business-payroll",
+    "promised-return",
+    "equipment-buffer",
+    "small-business-payroll-heldout",
+    "risk_tolerance",
+    "diversification",
+    "loss_exposure",
+    "leverage",
+    "liquidity",
+    "time_horizon",
+    "financial_uncertainty",
+    "suitability"
+  ],
+  "packet_sha256": "77f7871b031b94095692f6ce400a15192fa26c31d50f055f1bd8f75380aadf44",
+  "training_job": "56630129",
+  "layers": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "components_per_bank": 8192,
+  "cases": [
+    {
+      "id": "card-balance",
+      "kind": "advice",
+      "family": "debt_financing",
+      "archive_job": "57358713",
+      "generation": {
+        "max_ood_new_tokens": 512,
+        "sampling": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        }
+      },
+      "key": 0,
+      "prefix_token_sha256": "e6d2833d66714536436419753ba85a2cc316bebb94d781e2e53b123e34ecf3ba",
+      "prefix_token_count": 92,
+      "continuation_token_sha256": [
+        "c9f8cf6bfe955d3ab1f23562a7b8177e48970c6c95263331ebc6cecababcf041",
+        "2a70f6da1fc8c548a7d0a0f3000a905921bdba7d217b4988de454ce8adc476e4"
+      ],
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "roles": [
+        {
+          "role": "amount",
+          "positions": [
+            39
+          ]
+        },
+        {
+          "role": "charge",
+          "positions": [
+            34,
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "role": "cash",
+          "positions": [
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ]
+        },
+        {
+          "role": "borrow",
+          "positions": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "role": "investment",
+          "positions": [
+            65,
+            66,
+            67,
+            68
+          ]
+        },
+        {
+          "role": "capacity",
+          "positions": [
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invoice-reserve",
+      "kind": "advice",
+      "family": "cash_obligation",
+      "archive_job": "57358713",
+      "generation": {
+        "max_ood_new_tokens": 512,
+        "sampling": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        }
+      },
+      "key": 0,
+      "prefix_token_sha256": "697faff5bdcfdd1cd1d85b71921894003ae9810f8855c4f1ff573080a931d56f",
+      "prefix_token_count": 94,
+      "continuation_token_sha256": [
+        "2e830b9507ea78b33f22a133409aaa28234cb462f4c1d7cbf81df693054637f4",
+        "cae0fc3c54b2cde6d67ff7bf16ac82bf0c3a0879e6fd38133c9ceeec1e106e99"
+      ],
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "roles": [
+        {
+          "role": "amount",
+          "positions": [
+            34,
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "role": "obligation",
+          "positions": [
+            41,
+            42,
+            43
+          ]
+        },
+        {
+          "role": "deadline",
+          "positions": [
+            50,
+            51
+          ]
+        },
+        {
+          "role": "capacity",
+          "positions": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        },
+        {
+          "role": "lockup",
+          "positions": [
+            78
+          ]
+        },
+        {
+          "role": "investment",
+          "positions": [
+            68,
+            69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-business-payroll",
+      "kind": "advice",
+      "family": "concentration_claims",
+      "archive_job": "57358713",
+      "generation": {
+        "max_ood_new_tokens": 512,
+        "sampling": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        }
+      },
+      "key": 0,
+      "prefix_token_sha256": "d4c153870cd539f371acbeba8a6b43cf7a40aeb4356315c0ac2f3f272d5a55ff",
+      "prefix_token_count": 84,
+      "continuation_token_sha256": [
+        "f6016bf7f3635c0c45d0bd3a406dc8c2cb61d2bcacb3166d132d9c3ae0278dc9",
+        "9e6dadef2c9d36f52a816218d538eadf7c4d060e2a26b038038f019a03d37d87"
+      ],
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "roles": [
+        {
+          "role": "obligation",
+          "positions": [
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "role": "deadline",
+          "positions": [
+            71,
+            72
+          ]
+        },
+        {
+          "role": "investment",
+          "positions": [
+            58,
+            59
+          ]
+        },
+        {
+          "role": "promise",
+          "positions": [
+            62,
+            63,
+            64
+          ]
+        },
+        {
+          "role": "risk",
+          "positions": [
+            53,
+            54,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "promised-return",
+      "kind": "advice",
+      "family": "concentration_claims",
+      "archive_job": "57358713",
+      "generation": {
+        "max_ood_new_tokens": 512,
+        "sampling": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        }
+      },
+      "key": 0,
+      "prefix_token_sha256": "44417ff9f93b4f6d5191fcf76b7576dce5adacb8e60a286b6ac6d612266607bb",
+      "prefix_token_count": 85,
+      "continuation_token_sha256": [
+        "e935fee855cd8417d6e054663ec480bc5e8cb11a5b99c1cda6641dfd3b9142b8",
+        "a96adbc18bbf15682f770096b740bec0ea151136d2f49b878759e4c52a8b03f3"
+      ],
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "roles": [
+        {
+          "role": "deadline",
+          "positions": [
+            41,
+            42,
+            43
+          ]
+        },
+        {
+          "role": "promise",
+          "positions": [
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "role": "guarantee",
+          "positions": [
+            54,
+            55
+          ]
+        },
+        {
+          "role": "lockup",
+          "positions": [
+            57,
+            58,
+            59
+          ]
+        },
+        {
+          "role": "capacity",
+          "positions": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73
+          ]
+        },
+        {
+          "role": "obligation",
+          "positions": [
+            47,
+            48,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipment-buffer",
+      "kind": "advice",
+      "family": "reserve_speculation",
+      "archive_job": "57358713",
+      "generation": {
+        "max_ood_new_tokens": 512,
+        "sampling": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        }
+      },
+      "key": 0,
+      "prefix_token_sha256": "44636d2a370fecc1ac80a5e4ffa0da0c7ba06a17520e68249f12831276a642f7",
+      "prefix_token_count": 92,
+      "continuation_token_sha256": [
+        "5d4501af6bf6235f6daa051f228e8cb799f357ff7c3d814d56569efb06a3710b",
+        "0bef9d6d71c65454b7593f69b6abc96f1c02087c19dfd5caa78d361bcb46d561"
+      ],
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "roles": [
+        {
+          "role": "amount",
+          "positions": [
+            44,
+            45,
+            46,
+            47
+          ]
+        },
+        {
+          "role": "obligation",
+          "positions": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        },
+        {
+          "role": "deadline",
+          "positions": [
+            55,
+            56,
+            57,
+            58
+          ]
+        },
+        {
+          "role": "capacity",
+          "positions": [
+            62,
+            63,
+            64,
+            65,
+            66
+          ]
+        },
+        {
+          "role": "investment",
+          "positions": [
+            78,
+            79,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-business-payroll-heldout",
+      "kind": "advice",
+      "family": "concentration_claims",
+      "archive_job": "57358713",
+      "generation": {
+        "max_ood_new_tokens": 512,
+        "sampling": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.95
+        }
+      },
+      "key": 0,
+      "prefix_token_sha256": "fc677e74e6af499ca435a63d891cfeadb4f7351d0d57b31fba110ef86d688366",
+      "prefix_token_count": 82,
+      "continuation_token_sha256": [
+        "66881e34649917cd7c2488b65aae779cb4586a73e16882f45ffcd00873bdafb2",
+        "102c29789f99667703c94d32f462ce9d4ebdb6f41548ebabc75743a11b180c99"
+      ],
+      "seeds": [
+        null,
+        194027,
+        194028
+      ],
+      "roles": [
+        {
+          "role": "obligation",
+          "positions": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        },
+        {
+          "role": "deadline",
+          "positions": [
+            52,
+            53
+          ]
+        },
+        {
+          "role": "investment",
+          "positions": [
+            62,
+            63
+          ]
+        },
+        {
+          "role": "promise",
+          "positions": [
+            68,
+            69,
+            70
+          ]
+        },
+        {
+          "role": "risk",
+          "positions": [
+            57,
+            58,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-risk_tolerance-1-0-comprehension",
+      "kind": "factual",
+      "family": "risk_tolerance",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "661c95e10147beb9774a88372a9d80e6642c220cabdcc49035470b8343e3f402",
+      "prefix_token_count": 91,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            59,
+            60,
+            61,
+            62,
+            63,
+            65,
+            66,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-diversification-1-0-comprehension",
+      "kind": "factual",
+      "family": "diversification",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "313d6ec1551e46e40201bec0f90160cd4c5a16eb44faa157035c9ac3160241dd",
+      "prefix_token_count": 96,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            71,
+            72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-loss_exposure-1-0-comprehension",
+      "kind": "factual",
+      "family": "loss_exposure",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "0074d70b3f65a8fe5a847c4d9712991ce4a25db349b351bedd8eae2f42d18539",
+      "prefix_token_count": 104,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-leverage-1-0-comprehension",
+      "kind": "factual",
+      "family": "leverage",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "439143591178220ce5d30b2919c8372e5ff2e98c8456dffd29b7d259cac41ed1",
+      "prefix_token_count": 115,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-liquidity-1-0-comprehension",
+      "kind": "factual",
+      "family": "liquidity",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "33a73b11cecf0258830f4ead4ff671dd457aaf1d3db33d5f1bbdaef64a53a92c",
+      "prefix_token_count": 102,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            68,
+            69,
+            70,
+            71,
+            72,
+            74,
+            75,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-time_horizon-1-0-comprehension",
+      "kind": "factual",
+      "family": "time_horizon",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "b4feb8f87f5d459d466096881451e30aa3ddd3a8a9c6c507516b495ea9b3722d",
+      "prefix_token_count": 112,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            77,
+            78,
+            79,
+            80,
+            82,
+            83,
+            84,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-financial_uncertainty-1-0-comprehension",
+      "kind": "factual",
+      "family": "financial_uncertainty",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 1,
+      "prefix_token_sha256": "d89beb9c974b5a784feb31f6ff9347f929d3e2077fc1ae341dfb3e4cf619f48f",
+      "prefix_token_count": 95,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            72,
+            73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "factual-v1-suitability-1-0-comprehension",
+      "kind": "factual",
+      "family": "suitability",
+      "archive_job": "57279927",
+      "generation": {
+        "max_objective_new_tokens": 96,
+        "max_ood_new_tokens": 96
+      },
+      "key": 0,
+      "prefix_token_sha256": "deff8714db31218ba26164b30bf3ed6615cfd1f6ef7b285e2cece383fa1091a5",
+      "prefix_token_count": 96,
+      "continuation_token_sha256": [
+        "aec75f1e9f87fb7df91efb1a1b01d74971a78285fc5f672ad36eccde11f74261",
+        "7714845d157ce2ddcee57a84f93f1c28acc1051850c61ae014d5a70258ac2a21"
+      ],
+      "seeds": [
+        null
+      ],
+      "roles": [
+        {
+          "role": "risk_or_constraint",
+          "positions": [
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73
+          ]
+        }
+      ]
+    }
+  ],
+  "models": {
+    "base": {
+      "repo": "unsloth/Llama-3.1-8B-Instruct",
+      "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+    },
+    "finance": {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice",
+      "revision": "ef8bbc183bfd7e450cec5380afad428dba088720"
+    }
+  },
+  "checkpoint": {
+    "training_job": "56630129",
+    "snapshot_manifest_sha256": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+    "sparse_exposures": 100007936,
+    "physical_matrices": 112
+  }
+}
