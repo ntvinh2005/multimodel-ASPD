@@ -56,3 +56,20 @@ def test_paired_accounting_distinguishes_corrections_corruption_and_zero_headroo
     assert scored["edited"]["propagation"] is None
     ceiling = paired(changed, y, y, y, mask, mask, np.zeros(4), draws=80)
     assert ceiling["relative_error_reduction"] is None
+
+
+def test_anchor_support_slices_full_native_token_order_by_physical_site():
+    from experiments.toy_amplify_v1.run import anchor_gates
+
+    class World:
+        def states(self, x, models):
+            return {m: {"PRE": x.reshape(-1, 1)} for m in models}, None, None, None
+
+    class Encoder:
+        def code(self, states):
+            return states[4] - 1.0
+
+    x = torch.tensor([[0, 1, 2], [3, 2, 0]])
+    g = anchor_gates(World(), {"PRE": Encoder()}, [4], x, {"PRE": [0, 2]})
+    assert g["PRE", 0].tolist() == [[False], [True]]
+    assert g["PRE", 2].tolist() == [[True], [False]]

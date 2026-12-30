@@ -107,19 +107,44 @@ def audit(world, case, models):
     return outputs, scores
 
 
+@torch.no_grad()
+def anchor_gates(world, encoder, source_models, tokens, positions):
+    """Evaluate the original frozen threshold only at the needed token anchors."""
+    rt, _, _, _ = world.states(tokens, source_models)
+    batch, width = tokens.shape
+    result = {}
+    for site, at in positions.items():
+        requirements = {
+            model: rt[model][site].reshape(batch, width, -1)[:, at].reshape(batch * len(at), -1)
+            for model in source_models
+        }
+        gates = (encoder[site].code(requirements) > 0).reshape(batch, len(at), -1)
+        result.update({(site, token): gates[:, i] for i, token in enumerate(at)})
+    return result
+
+
 def support(world, enc, state, case, evidence):
-    slots = {
-        (world.taps[m].site_of[matrix], tok)
-        for m, groups in evidence.items()
-        for name in ("shared", "candidate")
-        for _, matrix, _, tok in groups[name]
-    }
+    slots = defaultdict(set)
+    for model, groups in evidence.items():
+        for name in ("shared", "candidate"):
+            for _, matrix, _, token in groups[name]:
+                slots[world.taps[model].site_of[matrix]].add(token)
+    positions = {site: sorted(tokens) for site, tokens in slots.items()}
     kept = defaultdict(list)
-    for x in case["tokens"].split(BATCH):
-        g = frozen_gates(world, enc, state["S0"], x)
-        for site, t in slots:
-            kept[site, t].append(g[site][:, t].clone())
-    return {s: torch.cat(t) for s, t in kept.items()}
+    batches = case["tokens"].split(BATCH)
+    for index, x in enumerate(batches):
+        anchored = anchor_gates(world, enc, state["S0"], x, positions)
+        if index == 0:
+            full = frozen_gates(world, enc, state["S0"], x)
+            assert all(
+                torch.equal(mask, full[site][:, token]) for (site, token), mask in anchored.items()
+            )
+            print("Anchor support equals full-site support on the first batch", flush=True)
+        for location, mask in anchored.items():
+            kept[location].append(mask.clone())
+        if (index + 1) % 8 == 0 or index + 1 == len(batches):
+            print("clean gate batches", index + 1, "/", len(batches), flush=True)
+    return {location: torch.cat(masks) for location, masks in kept.items()}
 
 
 def budget_energy(writes, n):
