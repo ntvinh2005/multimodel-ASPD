@@ -39,7 +39,11 @@ not been established, so the local arm is a model-specific candidate.
 Use the original live read and unit write direction at each physical
 matrix and token. Add (alpha - 1) times their sum to the native output.
 Gate support is frozen from the clean recipient. The batch partition
-stays fixed across arms and strengths. Neither targets, carry labels,
+stays fixed across arms and strengths. On CPU compute the frozen encoder
+only at named intervention anchors, using their native full-sequence
+matrix inputs. Its fixed threshold acts independently at each anchor.
+At the first batch of each split, compare every used gate bit against
+full-sequence encoding and require exact equality. Neither targets, carry labels,
 nor donor activations enter the hooks. Both formula arms use strengths
 0.5, 1, 1.25, 1.5 and 2. Verify bit-exact logits at alpha 1 on the
 evaluated batches.
