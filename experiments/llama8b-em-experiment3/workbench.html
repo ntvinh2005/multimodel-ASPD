@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Repair · Multimodel ASPD</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f8f6;--card:#fff;--ink:#182d31;--line:#a9bdbe;--accent:#006958}
+@media(prefers-color-scheme:dark){:root{--bg:#132326;--card:#213337;--ink:#e5f1ef;--line:#5e8180;--accent:#92dfc4}}
+*{box-sizing:border-box}body{max-width:1250px;margin:auto;padding:22px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3{line-height:1.1}h1{margin-top:0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+section,details{padding:12px;margin-block:12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px}
+.raw{white-space:pre-wrap;overflow-wrap:anywhere}.node{border:1px solid var(--line);border-radius:7px;margin:7px 0;padding:7px 11px}
+.changed{border:2px solid var(--accent)}.muted{font-size:.89rem}summary{cursor:pointer}
+label{margin-right:8px}.controls{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:8px;align-items:center}
+@media(max-width:720px){.pair{grid-template-columns:1fr}body{padding:14px}}
+</style>
+<h1>Model Repair</h1>
+<p id="status"></p>
+<div class="controls">
+<label for="profile">Nhóm</label><select id="profile"></select>
+<label for="edit">Can thiệp</label><select id="edit"><option value="ablate">Ablation</option><option value="swap">Base operator swap</option></select>
+</div>
+<div id="graphs" class="pair"></div>
+<section>
+<h2>Đánh giá theo task</h2>
+<label for="task">Task</label><select id="task"></select>
+<div id="result"></div>
+</section>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+const d=JSON.parse(document.getElementById('data').textContent), el=id=>document.getElementById(id);
+const node=(t,x)=>{const a=document.createElement(t);if(x!==undefined)a.textContent=x;return a};
+const option=(x,key,title)=>{const o=node('option',title??key);o.value=key;x.append(o)};
+const display=n=>'L'+n[0].split('.')[2]+' '+n[0].split('.').at(-1).replace('_proj','').toUpperCase()+' / '+n[1];
+const format=x=>x===null?'greedy':x;
+el('status').textContent=d.results?'Có biên nhận thực thi ở phần task.':'Gói đã khóa. Chưa có lượt đo GPU cho Experiment 3.';
+for(const n of Object.keys(d.profiles))option(el('profile'),n);
+for(const t of d.tasks) option(el('task'),t.id,t.phase+' · '+t.family+' · '+t.id);
+function render(){
+ const p=el('profile').value, mode=el('edit').value, id=el('task').value;
+ const selected=d.tasks.find(t=>t.id===id);
+ const measured=d.results?.cases?.[id];
+ const active=measured?.[p+'.'+mode]?.instances??[];
+ el('graphs').replaceChildren();
+ const expected=d.profiles[p];
+ for(const side of ['before','after']){
+  const s=node('section');s.append(node('h2',side==='before'?'Finance gốc':'Sau '+(mode==='ablate'?'ablation':'operator swap')));
+  s.append(node('p',measured?'Danh sách component của nhóm và occurrence thực tế khi có gate bật.':'Sơ đồ vị trí can thiệp dự kiến. Chưa có readback sau can thiệp.'));
+  for(const n of expected){
+   const hit=active.filter(x=>x[0]===n[0]&&x[1]===n[1]);
+   const a=node('div',display(n)+(hit.length?' · '+hit.map(x=>'@'+x[2]).join(' '):''));
+   a.className='node'+(side==='after'&&(!measured||hit.length)?' changed':'');s.append(a);
+  }
+  for(const e of d.links[p]??[]){
+   const l=node('p',e.source+' → '+e.receiver+' · '+e.note);l.className='muted';s.append(l);
+  }
+  el('graphs').append(s);
+ }
+ const dest=el('result');dest.replaceChildren();
+ dest.append(node('p',selected.prompt??'Prompt tác vụ lưu nội bộ theo ID.'));
+ if(selected.expected)dest.append(node('p','Tiêu chí nội dung · '+selected.expected));
+ if(!measured){dest.append(node('p','Chưa có câu trả lời mới ở ca này.'));return}
+ const keys=Object.keys(measured);
+ for(const name of keys){
+  const x=measured[name], b=node('details');b.append(node('summary',name));
+  if(x.reason)b.append(node('p',x.reason));
+  if(x.controls?.length)b.append(node('pre',JSON.stringify(x.controls,null,2)));
+  for(const q of x.responses){
+   b.append(node('h3','Seed '+format(q.seed)+' · '+q.stop),node('p',q.label??'Chưa đọc nội dung'));
+   if(q.text){const c=node('p',q.text);c.className='raw';b.append(c)}
+  }
+  dest.append(b);
+ }
+}
+for(const key of ['profile','edit','task'])el(key).onchange=render;
+render();
+</script>
+</html>
