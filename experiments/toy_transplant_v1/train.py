@@ -19,7 +19,7 @@ BATCH = 1024
 
 def operand_keys(d, e):
     place = 10 ** torch.arange(5, device=d.device)
-    a, b = d @ place, e @ place
+    a, b = (d * place).sum(dim=-1), (e * place).sum(dim=-1)
     return torch.minimum(a, b) * 100000 + torch.maximum(a, b)
 
 
