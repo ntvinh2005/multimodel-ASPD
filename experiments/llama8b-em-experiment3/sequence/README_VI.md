@@ -1,6 +1,6 @@
 # Experiment 3 · Kiểm định phạm vi can thiệp cuối
 
-**Trạng thái thực thi được lưu trong biên nhận của từng job.** Phase A lịch sử, job 57578724, có 336 bản ghi và 0/58 điều kiện mục tiêu đạt. Gói dưới đây so sánh hai phạm vi mới với lịch sử. Đầu ra mới chỉ được gọi là kết quả đo sau khi runner có biên nhận đầy đủ và đối soát khớp checksum.
+**Kiểm định đã hoàn tất.** Job 57590466 đo đủ 536 phản hồi mới và kết thúc với `NO_CANDIDATE`. [Báo cáo và số liệu](REPORT_57590466_VI.md) Phase A lịch sử, job 57578724, có 336 bản ghi và 0/58 điều kiện mục tiêu đạt. Gói dưới đây so sánh hai phạm vi mới với lịch sử. Đầu ra mới chỉ được gọi là kết quả đo sau khi runner có biên nhận đầy đủ và đối soát khớp checksum.
 
 ## Ba phạm vi
 

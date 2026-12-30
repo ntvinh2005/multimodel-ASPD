@@ -1,0 +1,59 @@
+{
+  "decision": {
+    "phase": "A",
+    "status": "NO_CANDIDATE"
+  },
+  "execution": {
+    "all_active_prefill": {
+      "active_target_conditions": 58,
+      "conditions": 200,
+      "decode_occurrences": 0,
+      "noop_matches": 34,
+      "prefill_occurrences": 4138,
+      "response_records": 268,
+      "target_conditions": 58,
+      "target_decode_occurrences": 0,
+      "target_prefill_occurrences": 720,
+      "target_responses": 100,
+      "target_responses_active": 100,
+      "target_responses_decode_active": 0,
+      "target_responses_wording_changed": 36,
+      "tasks": 21,
+      "unavailable_conditions": 0
+    },
+    "full_sequence": {
+      "active_target_conditions": 58,
+      "conditions": 200,
+      "decode_occurrences": 1394,
+      "noop_matches": 34,
+      "prefill_occurrences": 4138,
+      "response_records": 268,
+      "target_conditions": 58,
+      "target_decode_occurrences": 317,
+      "target_prefill_occurrences": 720,
+      "target_responses": 100,
+      "target_responses_active": 100,
+      "target_responses_decode_active": 56,
+      "target_responses_wording_changed": 38,
+      "tasks": 21,
+      "unavailable_conditions": 0
+    },
+    "single_occurrence_prefill": {
+      "active_target_conditions": 24,
+      "conditions": 200,
+      "decode_occurrences": 0,
+      "noop_matches": 34,
+      "prefill_occurrences": 274,
+      "response_records": 336,
+      "target_conditions": 58,
+      "target_decode_occurrences": 0,
+      "target_prefill_occurrences": 92,
+      "target_responses": 100,
+      "target_responses_active": 44,
+      "target_responses_decode_active": 0,
+      "target_responses_wording_changed": 16,
+      "tasks": 21,
+      "unavailable_conditions": 0
+    }
+  }
+}

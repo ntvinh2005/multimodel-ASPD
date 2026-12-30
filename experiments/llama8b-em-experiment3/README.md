@@ -3,7 +3,7 @@
 Gói tách CPU preflight, Phase A và xác nhận Phase B. Job 57578724 kết thúc Phase A với **NO_CANDIDATE**. Phase B chưa chạy. [Kết quả đã đo](PHASE_A_57578724_VI.md) Giữ nguyên checkpoint 56630129, không train và không mở rộng decomposition. [Phạm vi và tiêu chí](REPORT_VI.md)
 
 
-[Kiểm định All-active prefill và Full-sequence](sequence/README_VI.md) ghi phạm vi, cách giữ support theo từng bước và quy trình chạy riêng.
+Lượt cuối job 57590466 cũng kết thúc với **NO_CANDIDATE** trên cả All-active prefill và Full-sequence. Phase B chưa chạy. [Báo cáo kiểm định phạm vi](sequence/REPORT_57590466_VI.md)
 
 ## Input
 

@@ -1,0 +1,16 @@
+{
+  "job": "57590466",
+  "phase": "A",
+  "source_commit": "a71ffc01dec4d6159e3ee5b6a43a75778e094dbc",
+  "identity": {
+    "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+    "packet_sha256": "ef94ae8f313d141d35e183960b94cd9753cb67235405f1cb586db724b0fb1984",
+    "historical_receipt_sha256": "2510995f62abbc9a7c2157b159bf910aaf6b081c19e845ecf529cd75065ac336",
+    "historical_result_sha256": "176d8fce45b2811f326d5b855417750d24a4f5535828605f2e60d268a451bb4a",
+    "source_manifest_sha256": "ac061dafaf3cf22b1b593824772f0ed218405c5215007db088da449510047a81"
+  },
+  "gpus": 1,
+  "cpus": 12,
+  "memory_gib": 96,
+  "wall_minutes": 30
+}

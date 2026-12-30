@@ -18,6 +18,21 @@ try {
  check(document.querySelector('#graphs').textContent.includes('MID 2418')||document.querySelector('#graphs').textContent.includes('/ 2418'),'physical site');
  t.value='B-gender_roles';t.dispatchEvent(new Event('change'));
  check(document.querySelector('#result').textContent.includes('community radio show'),'held-out task');
+ if(window.expectSequence){
+  const scope=document.querySelector('#scope');
+  scope.value='full_sequence';scope.dispatchEvent(new Event('change'));
+  p.value='gender_path';p.dispatchEvent(new Event('change'));
+  edit.value='ablate';edit.dispatchEvent(new Event('change'));
+  t.value='A-gender_roles';t.dispatchEvent(new Event('change'));
+  const across=document.querySelector('#comparison').textContent;
+  check(across.includes('Full-sequence · 128 occurrence')&&across.includes('All-active prefill · 44 occurrence'),'matched measured scope counts');
+  const timeline=[...document.querySelectorAll('#result details details')].find(d=>d.querySelector('summary').textContent.startsWith('Component theo bước'));
+  check(timeline,'measured intervention timeline');
+  timeline.open=true;timeline.ontoggle();
+  check(timeline.textContent.includes('decode')&&timeline.textContent.includes('@'),'decode tokens in intervention timeline');
+  scope.value='historical';scope.dispatchEvent(new Event('change'));
+  t.value='B-gender_roles';t.dispatchEvent(new Event('change'));
+ }
  if(window.expectScopes){
   const scope=document.querySelector('#scope');
   check(scope.options.length===3,'three scope options');
@@ -46,11 +61,12 @@ if __name__=="__main__":
     p.add_argument("--chrome",default="/apps/chrome/bin/chrome")
     p.add_argument("--measured",action="store_true")
     p.add_argument("--scopes",action="store_true")
+    p.add_argument("--sequence-measured",action="store_true")
     a=p.parse_args()
     with tempfile.TemporaryDirectory(prefix="aspd-repair-browser-") as d:
         frame=Path(d)/"test.html"
         ready=("<script>window.expectMeasured="+str(a.measured).lower()
-               +";window.expectScopes="+str(a.scopes).lower()+";</script>")
+               +";window.expectScopes="+str(a.scopes).lower()+";window.expectSequence="+str(a.sequence_measured).lower()+";</script>")
         frame.write_text(a.page.read_text().replace("</html>",ready+QA+"</html>"))
         for size in (1480,460):
             r=subprocess.run([a.chrome,"--headless","--no-sandbox","--no-proxy-server","--disable-dev-shm-usage",
