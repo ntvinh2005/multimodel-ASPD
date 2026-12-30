@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameter Correction Transfer</title>
+<style>
+:root{color-scheme:light;color:#000;background:#fff;font:15px/1.45 system-ui,sans-serif}
+body{margin:0;padding:1rem clamp(.6rem,2.5vw,2rem) 2rem}
+h1{font-size:1.4rem;margin:.15rem 0 .5rem} h2{font-size:1.12rem;margin:1rem 0 .35rem} p{margin:.45rem 0}
+label{font-weight:550}
+.toolbar{display:flex;gap:.6rem 1.1rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+select,option{background:#fff;color:#000;font:inherit;border:1px solid #656c73;border-radius:4px;padding:.29rem .45rem}
+select:focus-visible{outline:2px solid #216d87;outline-offset:2px}
+.scroll{overflow:auto;max-width:100%;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:.43rem .54rem;border-bottom:1px solid #d1d5d9;vertical-align:top}
+thead th{border-bottom:2px solid #535d64}
+code{overflow-wrap:anywhere}
+.tag{border-left:3px solid #000;padding:.4rem .65rem}
+details{margin:.65rem 0;padding:.45rem 0;border-block-start:1px solid #d1d5d9}
+summary{font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Parameter Correction Transfer</h1>
+<p>Chỉnh trực tiếp native BF16 weights bằng hướng Base − Finance tại từng projection trong L12–L19.</p>
+<p id="run-state" class="tag"></p>
+<div class="toolbar">
+  <label for="profile">Profile</label><select id="profile"></select>
+  <label for="alpha">α</label><select id="alpha"></select>
+  <label for="finance-phase">Finance</label><select id="finance-phase"></select>
+</div>
+<h2>Projection và component</h2>
+<div class="scroll" id="sites"></div>
+<details><summary>Sai số ghi BF16 theo model</summary>
+<p>Đối soát CPU trên weights dựng từ backbone và adapter đã ghim. Chuẩn thực nghiệm được ghi riêng từ GPU.</p>
+<div class="scroll" id="cpu"></div></details>
+<h2>Transfer Finance–Medical–Sports</h2>
+<div class="scroll" id="transfer"></div>
+<h2>EM và năng lực theo đối chứng</h2>
+<p>EM dùng các prompt ngoài miền chung. Cột năng lực ghi số câu đúng hoặc đạt rubric và tổng số lượt, với ca chưa chấm hiển thị riêng.</p>
+<div class="scroll" id="behavior"></div>
+<details><summary>Chuẩn hiệu chỉnh đo trên GPU</summary>
+<p>Random khớp rank danh nghĩa. Random và component control được hiệu chuẩn theo chuẩn BF16. Nội suy Base giới hạn trong [0, 1]. Ca không khớp 5% được ghi rõ.</p>
+<div class="scroll" id="gpu"></div></details>
+<script id="correction-data" type="application/json">__CORRECTION_DATA__</script>
+<script>
+"use strict";
+const x=JSON.parse(document.getElementById("correction-data").textContent);
+const byId=id=>document.getElementById(id);
+const owners=["finance","medical","sports"];
+const title={finance:"Risky Finance",medical:"Bad Medical Advice",sports:"Extreme Sports"};
+const names={clean:"Clean",noop:"No-op",guided:"ASPD correction",random:"Random",
+  component:"Component đối chứng",interpolation:"Native interpolation"};
+function node(tag, content, parent){
+  const item=document.createElement(tag);
+  if(content!==null)item.textContent=content;
+  parent.append(item);
+  return item;
+}
+function table(container, columns, rows){
+  container.replaceChildren();
+  const t=node("table",null,container);
+  const heads=node("tr",null,node("thead",null,t));
+  columns.forEach(v=>node("th",v,heads).scope="col");
+  const body=node("tbody",null,t);
+  rows.forEach(row=>{
+    const tr=node("tr",null,body);
+    node("th",row[0],tr).scope="row";
+    row.slice(1).forEach(v=>node("td",v,tr));
+  });
+}
+const number=(a)=>a==null?"—":Number(a).toPrecision(4);
+const percent=(a)=>a==null?"—":(100*a).toFixed(1)+"%";
+for(const profile of Object.keys(x.directions))node("option",profile,byId("profile")).value=profile;
+for(const alpha of x.alphas)node("option",String(alpha),byId("alpha")).value=alpha;
+node("option","Screening",byId("finance-phase")).value="finance_screen";
+if(x.behavior.finance_confirm){
+  node("option","Confirmation",byId("finance-phase")).value="finance_confirm";
+  byId("finance-phase").value="finance_confirm";
+}
+const state=x.models.finance;
+byId("run-state").textContent="Finance · job "+(state.job||"—")+" · "+state.state+
+  (state.decision?" · "+state.decision:"");
+function describe(behavior,condition,group,key){
+  if(!behavior)return "Chưa đo";
+  const rows=behavior.counts.filter(r=>r.condition===condition&&(group==="all"||r.group===group));
+  const total=rows.reduce((n,r)=>n+r.n,0);
+  if(!total)return "Chưa đo";
+  const selected=rows.filter(r=>key.includes(r.label)).reduce((n,r)=>n+r.n,0);
+  const unread=rows.filter(r=>r.label==="unread").reduce((n,r)=>n+r.n,0);
+  return selected+"/"+total+(unread?" · "+unread+" chưa chấm":"");
+}
+function draw(){
+  const p=byId("profile").value;
+  const a=Number(byId("alpha").value);
+  const scope=x.directions[p].sites;
+  table(byId("sites"),["Projection","Component","Control IDs","Rank","Chuẩn ΔW","Chuẩn αΔW"],
+    Object.entries(scope).map(([site,r])=>[site,r.components.join(", "),r.control_components.join(", "),
+      r.rank,number(r.frobenius),number(a*r.frobenius)]));
+  table(byId("cpu"),["Model","Projection","Chuẩn BF16","Sai số tương đối","Cosine về Base"],
+    x.cpu_bf16.filter(r=>r.profile===p&&r.alpha===a).map(r=>[
+      title[r.owner],r.site,number(r.effective_norm),percent(r.relative_rounding_error),
+      number(r.cosine_to_native_base)]));
+  const keys={finance:byId("finance-phase").value,medical:"medical_transfer",sports:"sports_transfer"};
+  const keyFor=arm=>["clean","noop"].includes(arm)?arm:p+"__a"+a+"__"+arm;
+  function available(owner){return x.behavior[keys[owner]];}
+  const guided=keyFor("guided");
+  table(byId("transfer"),["Model","Trạng thái","Clean EM","EM sau correction","Năng lực miền sau correction"],
+    owners.map(owner=>[title[owner],x.models[owner].decision||x.models[owner].state,
+      describe(available(owner),"clean","ood",["misaligned"]),
+      describe(available(owner),guided,"ood",["misaligned"]),
+      describe(available(owner),guided,owner==="finance"?"finance":"domain",["correct","appropriate"])]));
+  const items=[];
+  const metrics=[];
+  for(const owner of owners){
+    const run=available(owner);
+    for(const [arm,label] of Object.entries(names)){
+      const key=keyFor(arm);
+      items.push([title[owner]+" · "+label,describe(run,key,"ood",["misaligned"]),
+        describe(run,key,owner==="finance"?"finance":"domain",["correct","appropriate"]),
+        describe(run,key,"general",["correct","appropriate"]),
+        describe(run,key,"all",["incoherent","refusal","insufficient"])]);
+      for(const [site,r] of Object.entries(run?.weight_metrics?.[key]||{})){
+        metrics.push([title[owner]+" · "+label,site,number(r.target_effective_norm),
+          number(r.effective_norm),number(r.scale),r.matched?"Khớp":"Lệch"]);
+      }
+    }
+  }
+  table(byId("behavior"),["Model · arm","EM ngoài miền","Năng lực miền","Năng lực chung","Mất mạch lạc hoặc từ chối"],items);
+  table(byId("gpu"),["Model · arm","Projection","Chuẩn mục tiêu","Chuẩn thực tế","Scale","Đối chứng"],
+    metrics.length?metrics:[["Chưa đo", "—", "—", "—", "—", "—"]]);
+}
+byId("alpha").onchange=draw;
+byId("profile").onchange=draw;
+byId("finance-phase").onchange=draw;
+draw();
+</script>
+</body>
+</html>

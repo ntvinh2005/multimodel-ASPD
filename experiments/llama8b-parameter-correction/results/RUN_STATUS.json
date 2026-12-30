@@ -1,0 +1,5 @@
+{
+  "finance": {"job": "57594438", "state": "COMPLETED", "decision": "NO_CANDIDATE"},
+  "medical": {"state": "Chưa chạy · Finance không có ứng viên"},
+  "sports": {"state": "Chưa chạy · Finance không có ứng viên"}
+}

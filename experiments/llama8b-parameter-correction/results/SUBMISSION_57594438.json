@@ -1,0 +1,10 @@
+{
+  "job": "57594438",
+  "phase": "screen",
+  "owner": "finance",
+  "researcher_authorized": true,
+  "compute": "1 B200, 12 CPU, 96 GiB, 2 hours",
+  "source_commit": "79f28c67118ee0a4fabc25ce92cfe9f65c48273b",
+  "protocol_sha256": "b1dcb3cd2dd69d3cee126ca0d3d1d76b2addaaa51c779f68782c4303cef023dc",
+  "compact_bundle_sha256": "531ef6b2abd720d3243136613ad0116148aa957592dab2cd59a9708b0cb5d727"
+}
