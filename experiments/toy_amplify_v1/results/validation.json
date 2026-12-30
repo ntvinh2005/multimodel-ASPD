@@ -1,0 +1,14 @@
+{
+  "discovery": {
+    "distinct_sequences": 7168,
+    "per_category": 1024
+  },
+  "confirmation": {
+    "distinct_sequences": 14336,
+    "per_category": 2048
+  },
+  "alpha_one": "exact at discovery formula no-op and verified logits in runner",
+  "exact_errors": "recounted all native and intervention predictions",
+  "figures": 3,
+  "archived_array_hashes": "verified"
+}
