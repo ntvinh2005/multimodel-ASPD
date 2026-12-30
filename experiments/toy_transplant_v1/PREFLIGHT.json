@@ -1,0 +1,411 @@
+{
+  "status": "PREFLIGHT_PASS",
+  "historical_operator_smoke": true,
+  "specs": {
+    "11": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3001,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    },
+    "12": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3002,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    },
+    "13": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3003,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    }
+  },
+  "roles": {
+    "sender": [
+      [
+        1,
+        "v_proj",
+        844,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        731,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        58,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        261,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        117,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        1021,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        532,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        680,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        141,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        606,
+        10
+      ],
+      [
+        0,
+        "o_proj",
+        146,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        955,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        348,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        297,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        942,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        352,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        212,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        658,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        844,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        297,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        363,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        1016,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        141,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        481,
+        10
+      ]
+    ],
+    "propagation": [
+      [
+        1,
+        "k_proj",
+        942,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        680,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        731,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        348,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        141,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        58,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        297,
+        6
+      ],
+      [
+        0,
+        "o_proj",
+        146,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        1021,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        606,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        212,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        955,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        1016,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        658,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        110,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        348,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        697,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        768,
+        6
+      ]
+    ],
+    "receiver": [
+      [
+        1,
+        "o_proj",
+        702,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        755,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        139,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        693,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        370,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        918,
+        12
+      ]
+    ],
+    "relay": [
+      [
+        1,
+        "up_proj",
+        475,
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        846,
+        12
+      ],
+      [
+        1,
+        "up_proj",
+        713,
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        837,
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        475,
+        12
+      ],
+      [
+        1,
+        "up_proj",
+        837,
+        12
+      ]
+    ]
+  },
+  "archive": {
+    "checkpoint": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-distributed-artifacts/official-seed2/training/state.pt",
+    "checkpoint_sha256": "44adc9830ea03cef1271f8af8929b08c9abeca213263769993b607a984ae9e73",
+    "source_training_job": "57295487",
+    "historical_plans": {
+      "experiments/toy_mechanism_v1/results/confirmation/result.json.gz": "fa0c7132bae6f3e35de108d7a25ede29bb22750bf52d2e465c0d57690597eca0",
+      "experiments/toy_m4_circuit_v1/results/global/plan.json.gz": "6cce7c8990e62a09c2e2fb5bd71707ddcdf71be4ecbc31173d65591f8f107325"
+    },
+    "archive": {
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_01.pt": "2ce0ca9e13caa0c91456fe0d4abae9f7d590a6b679487c5751c3f2b05ff6f0ee",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_02.pt": "8f663e265c8ace598a0d4bc8d4b39839e2fb4642b1917d313fe3792cb7432e03",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_03.pt": "7bc8f0e5308b5d8aa3feef95116cee9a3f785c49afa3f6c3a027af99629f8aff",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_04.pt": "72635a02847b532bfbb51aa85fe3d1fbead24e42ee5f9d9355b2653e33e6c36e",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_05.pt": "8f49fba2f0072626b3ae7e3612607cce3be548abe42f735509334ac0c61952dd",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_06.pt": "c6e8b7cc2cede2c2069a5214646ad03dc6a10f04e22a1a519902900a24524947",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_07.pt": "e7db88269e67a7bf4b41d18a5e797224c980a3187a29b87ddc9809f7d19e7374",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_08.pt": "242e1f44f334a2b3d6c3ea2cbb4eb4cdd07301795f285a23f96693a7cf741785",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_09.pt": "7026e2eba6d14faf080642ee20e2dc66e64d348e62943fd6f1d599c6bd33efc6",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/runs/nat_v1/model_10.pt": "2098fbc98dd6265865c8afc9272fd7dc8572eec2b52cd03cd8a2ce9f43402e9c",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/model.py": "785044095cb453b51243a75f8f2904a030490a03f562beb2e5a1edc9a90e22e1",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/data.py": "62627b6ff1371b1f2c7af05f91f3108b2db718c0add15c195bf2c47efbbd3a4e",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/pipeline.py": "c5db5e77d5a9c8dfa42bc0811cea6936e93a2c7cdbca1940624a6e504ac477de",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/evaluate.py": "85bbe7ba01ed0e14d93d76e655054527b2608c788a61e32a7fe5411a9506e718",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/taskdef.py": "30d16a46ac133503ced3c2d3bd25a95993d5d2720f572f51abeaf15a6a7c5a4c",
+      "/blue/thai/share/multimodel-ASPD/repo/evaluations/minhdatle/toy_models/code/train_models.py": "670d83dd8e4b153fbf6e840f9ca754884d0cbb426c822013736b7c92a965d06f"
+    },
+    "population_sha256": "a659fe2c5003cc7cbb6923091d3debc115c5ce00894f9f23f47157a600784b77"
+  },
+  "gate_initial_models": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "bias": "one matrix bias in full reconstruction, no per-component bias"
+}
