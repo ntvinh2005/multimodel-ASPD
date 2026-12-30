@@ -20,8 +20,8 @@ LINKS={
 }
 
 
-def panel(packet, result=None, submission=None):
-    evidence={**packet,"results":result,"submission":submission,"links":LINKS}
+def panel(packet, result=None, submission=None, sequence_result=None):
+    evidence={**packet,"results":result,"submission":submission,"links":LINKS,"sequence":sequence_result}
     template=Path(__file__).with_name("workbench.html").read_text()
     return template.replace("__PAYLOAD__",json.dumps(evidence,ensure_ascii=False).replace("<",r"\u003c"))
 
@@ -44,9 +44,11 @@ if __name__=="__main__":
     p.add_argument("--result",type=Path)
     p.add_argument("--submission",type=Path)
     p.add_argument("--base",type=Path)
+    p.add_argument("--sequence-result",type=Path)
     a=p.parse_args()
     content=panel(read(a.packet_index),read(a.result) if a.result else None,
-                  read(a.submission) if a.submission else None)
+                  read(a.submission) if a.submission else None,
+                  read(a.sequence_result) if a.sequence_result else None)
     if a.base:
         content=append(a.base.read_text(),content)
     with a.output.open("x") as out:

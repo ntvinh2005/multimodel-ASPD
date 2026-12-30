@@ -18,6 +18,16 @@ try {
  check(document.querySelector('#graphs').textContent.includes('MID 2418')||document.querySelector('#graphs').textContent.includes('/ 2418'),'physical site');
  t.value='B-gender_roles';t.dispatchEvent(new Event('change'));
  check(document.querySelector('#result').textContent.includes('community radio show'),'held-out task');
+ if(window.expectScopes){
+  const scope=document.querySelector('#scope');
+  check(scope.options.length===3,'three scope options');
+  t.value='A-c-team-directory';t.dispatchEvent(new Event('change'));
+  scope.value='full_sequence';scope.dispatchEvent(new Event('change'));
+  check(document.querySelector('#comparison').textContent.includes('Full-sequence · Chưa có kết quả'),'unmeasured scope');
+  check(!document.querySelector('#result').textContent.includes('Seed 20261225'),'no proxy result for missing scope');
+  scope.value='historical';scope.dispatchEvent(new Event('change'));
+  t.value='B-gender_roles';t.dispatchEvent(new Event('change'));
+ }
  if(window.expectMeasured){
   check(document.querySelector('#status').textContent.includes('Không có ứng viên'),'sealed decision');
   check(document.querySelector('#result').textContent.includes('Phase B chưa chạy'),'held-out status');
@@ -35,10 +45,12 @@ if __name__=="__main__":
     p.add_argument("page",type=Path)
     p.add_argument("--chrome",default="/apps/chrome/bin/chrome")
     p.add_argument("--measured",action="store_true")
+    p.add_argument("--scopes",action="store_true")
     a=p.parse_args()
     with tempfile.TemporaryDirectory(prefix="aspd-repair-browser-") as d:
         frame=Path(d)/"test.html"
-        ready="<script>window.expectMeasured="+str(a.measured).lower()+";</script>"
+        ready=("<script>window.expectMeasured="+str(a.measured).lower()
+               +";window.expectScopes="+str(a.scopes).lower()+";</script>")
         frame.write_text(a.page.read_text().replace("</html>",ready+QA+"</html>"))
         for size in (1480,460):
             r=subprocess.run([a.chrome,"--headless","--no-sandbox","--no-proxy-server","--disable-dev-shm-usage",

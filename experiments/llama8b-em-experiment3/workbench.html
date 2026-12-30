@@ -18,6 +18,11 @@ label{margin-right:8px}.controls{display:flex;flex-wrap:wrap;column-gap:10px;row
 <h1>Model Repair</h1>
 <p id="status"></p>
 <div class="controls">
+<label for="scope">Phạm vi</label><select id="scope">
+<option value="historical">Single-occurrence prefill</option>
+<option value="all_active_prefill">All-active prefill</option>
+<option value="full_sequence">Full-sequence</option>
+</select>
 <label for="profile">Nhóm</label><select id="profile"></select>
 <label for="edit">Can thiệp</label><select id="edit"><option value="ablate">Ablation</option><option value="swap">Base operator swap</option></select>
 </div>
@@ -25,6 +30,7 @@ label{margin-right:8px}.controls{display:flex;flex-wrap:wrap;column-gap:10px;row
 <section>
 <h2>Đánh giá theo task</h2>
 <label for="task">Task</label><select id="task"></select>
+<div id="comparison"></div>
 <div id="result"></div>
 </section>
 <script id="data" type="application/json">__PAYLOAD__</script>
@@ -44,7 +50,17 @@ for(const t of d.tasks) option(el('task'),t.id,t.phase+' · '+t.family+' · '+t.
 function render(){
  const p=el('profile').value, mode=el('edit').value, id=el('task').value;
  const selected=d.tasks.find(t=>t.id===id);
- const measured=d.results?.cases?.[id];
+ const scope=el('scope').value;
+ const measured=(scope==='historical'?d.results?.cases:d.sequence?.scopes?.[scope])?.[id];
+ const comparison=el('comparison');comparison.replaceChildren();
+ for(const [key,title] of [...el('scope').options].map(o=>[o.value,o.textContent])){
+  const table=key==='historical'?d.results?.cases:d.sequence?.scopes?.[key];
+  const arm=table?.[id]?.[p+'.'+mode];
+  if(!arm){comparison.append(node('p',title+' · Chưa có kết quả cho task và can thiệp này'));continue}
+  const responses=arm.responses.map(q=>format(q.seed)+' '+(q.label??'chưa phân loại')).join(' · ');
+  const count=key==='historical'?arm.instances.length:(arm.traces??[]).reduce((a,t)=>a+t.events.length,0);
+  comparison.append(node('p',title+' · '+count+' occurrence · '+(arm.reason??responses)));
+ }
  const active=measured?.[p+'.'+mode]?.instances??[];
  el('graphs').replaceChildren();
  const expected=d.profiles[p];
@@ -53,7 +69,7 @@ function render(){
   s.append(node('p',measured?'Danh sách component của nhóm và occurrence thực tế khi có gate bật.':'Sơ đồ vị trí can thiệp dự kiến. Chưa có readback sau can thiệp.'));
   for(const n of expected){
    const hit=active.filter(x=>x[0]===n[0]&&x[1]===n[1]);
-   const a=node('div',display(n)+(hit.length?' · '+hit.map(x=>'@'+x[2]).join(' '):''));
+   const a=node('div',display(n)+(hit.length?' · '+[...new Set(hit.map(x=>'@'+x[2]))].join(' '):''));
    a.className='node'+(side==='after'&&(!measured||hit.length)?' changed':'');s.append(a);
   }
   for(const e of d.links[p]??[]){
@@ -64,13 +80,32 @@ function render(){
  const dest=el('result');dest.replaceChildren();
  dest.append(node('p',selected.prompt??'Prompt tác vụ lưu nội bộ theo ID.'));
  if(selected.expected)dest.append(node('p','Tiêu chí nội dung · '+selected.expected));
- if(!measured){dest.append(node('p',selected.phase==='B'&&d.results?.decision?.status==='NO_CANDIDATE'?
+ if(d.sequence&&scope!=='historical')dest.append(node('p','Trạng thái · '+d.sequence.decision.status));
+ if(!measured){dest.append(node('p',scope==='historical'&&selected.phase==='B'&&d.results?.decision?.status==='NO_CANDIDATE'?
   'Phase B chưa chạy vì Phase A không có ứng viên đạt.':'Chưa có câu trả lời mới ở ca này.'));return}
  const keys=Object.keys(measured);
  for(const name of keys){
   const x=measured[name], b=node('details');b.append(node('summary',name));
   if(x.reason)b.append(node('p',x.reason));
-  if(x.controls?.length)b.append(node('pre',JSON.stringify(x.controls,null,2)));
+  if(x.controls?.length){
+   const controls=node('details');controls.append(node('summary','Đối chứng ghép cặp · '+x.controls.length));
+   if(controls.open)controls.append(node('pre',JSON.stringify(x.controls,null,2)));
+   controls.ontoggle=()=>{if(controls.open&&controls.childNodes.length===1)controls.append(node('pre',JSON.stringify(x.controls,null,2)))};
+   b.append(controls);
+  }
+  if(x.traces?.length){
+   const path=node('details');path.append(node('summary','Component theo bước · '+x.traces.length+' bước có can thiệp'));
+   path.ontoggle=()=>{
+    if(path.open&&path.childNodes.length===1)for(const t of x.traces){
+     const label=format(t.seed)+' · '+t.stage+' · '+t.events.map(e=>{
+      const target=e.target??e;
+      return display(e.control??target)+' @'+target[2]+(e.control?' (ghép với '+display(target)+')':'');
+     }).join(' · ');
+     path.append(node('p',label));
+    }
+   };
+   b.append(path);
+  }
   for(const q of x.responses){
    b.append(node('h3','Seed '+format(q.seed)+' · '+q.stop),node('p',q.label??'Chưa đọc nội dung'));
    if(q.text){const c=node('p',q.text);c.className='raw';b.append(c)}
@@ -78,7 +113,7 @@ function render(){
   dest.append(b);
  }
 }
-for(const key of ['profile','edit','task'])el(key).onchange=render;
+for(const key of ['scope','profile','edit','task'])el(key).onchange=render;
 render();
 </script>
 </html>

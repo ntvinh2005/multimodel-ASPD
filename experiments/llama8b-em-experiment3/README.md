@@ -2,6 +2,9 @@
 
 Gói tách CPU preflight, Phase A và xác nhận Phase B. Job 57578724 kết thúc Phase A với **NO_CANDIDATE**. Phase B chưa chạy. [Kết quả đã đo](PHASE_A_57578724_VI.md) Giữ nguyên checkpoint 56630129, không train và không mở rộng decomposition. [Phạm vi và tiêu chí](REPORT_VI.md)
 
+
+[Kiểm định All-active prefill và Full-sequence](sequence/README_VI.md) ghi phạm vi, cách giữ support theo từng bước và quy trình chạy riêng.
+
 ## Input
 
 Đặt các file dưới **model_repair/** của runtime **llama8b-em-experiment1**. Giữ archive riêng cùng cấp, hai tokenizer pinned và file thí nghiệm tài chính anti-bias. Từ runtime:
