@@ -11,19 +11,28 @@ run_dir=$(mktemp -d "$project/.codex_runtime/finance-boundary-diffing.replay.XXX
 "$python" packet.py "$project" "$run_dir/PACKET.json"
 cp SOURCE.sha256 DEPS.sha256 "$run_dir/"
 bash evaluate.sbatch "$project" "$checkout" "$run_dir" --preflight
-env ASPD_PROJECT_ROOT="$project" OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES='' \
-  "$python" -m pytest -q test_interchange.py test_readback.py
+bash evaluate.sbatch "$project" "$checkout" "$run_dir" --cpu-tests
 ```
 
-Khi được cấp một lượt GPU riêng, lệnh dưới đây tái lập allocation của job thay thế 57605726. Script ghi từng ca dưới `$run_dir/job-<ID>`, kèm SHA từng payload khi về đích. Nếu có ngân sách nhỏ hơn, dùng thời hạn Slurm tương ứng và xem coverage trong receipt.
+Lệnh dưới đây dành cho lượt tái lập toàn bộ có quyền GPU riêng. Script ghi từng ca dưới `$run_dir/job-<ID>` kèm SHA từng payload khi về đích. Mã gốc của hai lượt đã chạy được ghim ở `SOURCE-57604964.sha256` và `SOURCE-57605726.sha256`.
 
 ```bash
 sbatch --time=00:44:00 --parsable --output="$run_dir/slurm-%j.out" \
   --error="$run_dir/slurm-%j.err" evaluate.sbatch "$project" "$checkout" "$run_dir"
 ```
 
+Để tiếp tục từ kết quả gốc, sử dụng đúng thư mục output của 57605726 và `RESUME_INPUT.json`. Lượt nối tiếp kiểm từng SHA và dùng lại toàn bộ kết quả A, L20, full-sequence và đồ thị đã lưu. Bản sửa mở hook prefill mới cho từng seed và giữ danh sách ca đã chốt trong lần chạy trước. Nếu đủ hai occurrence có cạnh hữu hạn, đo cả hai swap đơn và swap chung trên cùng đầu vào.
+
+```bash
+prior="$project/.codex_runtime/finance-boundary-diffing.lY6PTEEB/job-57605726"
+cp RESUME_INPUT.json "$run_dir/"
+sbatch --time=00:20:00 --parsable --output="$run_dir/slurm-%j.out" \
+  --error="$run_dir/slurm-%j.err" evaluate.sbatch "$project" "$checkout" "$run_dir" --resume "$prior"
+```
+
 ```bash
 job=57605726
+# Khi đọc kết quả gốc, đặt run_dir về finance-boundary-diffing.lY6PTEEB.
 study_src="$project/.codex_runtime/llama8b-finance-experiment2/src"
 PYTHONPATH="$study_src" "$python" readback.py "$run_dir/PACKET.json" \
   "$run_dir/job-$job" "$run_dir/RESULTS.json"

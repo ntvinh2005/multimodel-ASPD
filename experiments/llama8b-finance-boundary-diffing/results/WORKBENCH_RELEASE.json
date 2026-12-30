@@ -1,0 +1,9 @@
+{
+  "job": "57605726",
+  "alias": "finance-em-operator-delta.html",
+  "release": "finance-em-boundary-diffing-57605726.html",
+  "sha256": "df8f023660026bc2cd0f0aab634c64a35ed2206873641a02f76b794df2372456",
+  "previous_release": "finance-em-parameter-correction-57594438.html",
+  "previous_sha256": "284a2de0a2857aa42b03cc4506df70d966c15ff2d4edc010988d9c2fe81fc1e2",
+  "visibility": "0600"
+}

@@ -29,6 +29,9 @@ def combine(older, panel):
     if older.count(old)!=3 or older.count("</nav>")!=1:
         raise ValueError("Expected the retained three-tab Experiment 4 release")
     return (older.replace("</nav>",tab+"\n</nav>").replace(old,order)
+            .replace("Experiment 4 · Cross-model Workbench","Llama-3.1-8B · ASPD Workbench")
+            .replace("<h1>Llama-3.1-8B · Experiment 4</h1>","<h1>Llama-3.1-8B · ASPD Workbench</h1>")
+            .replace('aria-label="Experiment 4"','aria-label="Các thí nghiệm ASPD"')
             .replace('event.key === "End" ? 2','event.key === "End" ? order.length - 1')
             .replace('<script id="evidence"',section+'\n<script id="evidence"'))
 
@@ -130,7 +133,8 @@ def main():
             raise ValueError("Expected the exact three-tab Workbench in the current Finance archive")
         staged=a.output/"FINANCE_WORKBENCH.local.html"
         with staged.open("x") as f:
-            f.write(base.replace(old_fragment,html.escape(page,quote=True)))
+            f.write(base.replace(old_fragment,html.escape(page,quote=True))
+                    .replace(">Experiment 4</button>",">ASPD Workbench</button>",1))
 
 
 if __name__=="__main__":

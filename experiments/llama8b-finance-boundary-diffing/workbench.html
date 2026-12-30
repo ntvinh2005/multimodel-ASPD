@@ -94,7 +94,10 @@ function circuit(g,owner,container){
   });
   box(325,targetY,200,compact(g.receiver));
 }
-const status=data.identity.job?"Job "+data.identity.job+" · "+data.status:data.status;
+const statusText={COMPLETE_RECEIPT:"Biên nhận cuối đã xác minh",
+  PARTIAL:"Có kết quả từng ca · thiếu biên nhận cuối",
+  ARCHIVE_ONLY:"Baseline lưu trữ · chưa đo hoán đổi"};
+const status=(data.identity.job?"Job "+data.identity.job+" · ":"")+statusText[data.status];
 get("state").textContent=status+" · "+data.counts.A+"/"+data.cases.length+" ca prefill · "+
   data.counts.F+" ca full-sequence · "+data.counts.T+" ca trace component";
 for(const c of data.cases)el("option",c.family+" · "+c.id,get("cases")).value=c.id;
@@ -139,7 +142,8 @@ function draw(){
       const col=el("article",null,panel);col.className="card";el("h3",cap[m],col);
       circuit(g,m,col);
       for(const n of g.nodes){
-        const o=n.owners[m];el("p",node(n.node)+" · "+n.token+" · e "+fmt(o.e)+
+        const o=n.owners[m], role=c.spans.find(s=>s.positions.includes(n.node[2]))?.concept;
+        el("p",node(n.node)+" · "+JSON.stringify(n.token)+(role?" · "+role:"")+" · e "+fmt(o.e)+
           " · ||write|| "+fmt(o.write_norm)+" · Δwrite hai owner "+fmt(n.write_l2_difference),col);
       }
       for(const edge of g.edges){
