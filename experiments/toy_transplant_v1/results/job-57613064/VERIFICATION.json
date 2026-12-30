@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "job": "57613064",
+  "terminal_sha256": "881ce4a095ac4ad1d81432c71b11c0b0416edbd7b44b5e95f905a1b939452d58",
+  "frozen_sha256": "75c759a8c85a9d1dd5652ee2c00fc94624ad2e34ae97142d140093c8d3ab5d95",
+  "checkpoint_pairs_files_verified": 6,
+  "confirmation_rows": 14336,
+  "confirmation_variants_recounted": 6,
+  "arm_by_cohort_comparisons_recounted": 336
+}

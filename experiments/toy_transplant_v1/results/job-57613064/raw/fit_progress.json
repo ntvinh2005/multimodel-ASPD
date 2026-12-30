@@ -1,0 +1,99 @@
+[
+  {
+    "phase": "late",
+    "step": 0,
+    "act_fvu": {
+      "11": 2.3095,
+      "12": 2.4054,
+      "13": 2.4614
+    }
+  },
+  {
+    "phase": "late",
+    "step": 500,
+    "act_fvu": {
+      "11": 0.2624,
+      "12": 0.243,
+      "13": 0.2446
+    }
+  },
+  {
+    "phase": "late",
+    "step": 767,
+    "act_fvu": {
+      "11": 0.2522,
+      "12": 0.2339,
+      "13": 0.2335
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 0,
+    "int_fvu": {
+      "PRE": 3.1367,
+      "ATTN_WRITE": 3.1066,
+      "MLP_IN": 1.5416,
+      "MLP_WRITE": 1.5411
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 100,
+    "int_fvu": {
+      "PRE": 1.1124,
+      "ATTN_WRITE": 1.022,
+      "MLP_IN": 1.0243,
+      "MLP_WRITE": 0.792
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 500,
+    "int_fvu": {
+      "PRE": 0.0598,
+      "ATTN_WRITE": 0.2526,
+      "MLP_IN": 0.2477,
+      "MLP_WRITE": 0.1051
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 1000,
+    "int_fvu": {
+      "PRE": 0.025,
+      "ATTN_WRITE": 0.1138,
+      "MLP_IN": 0.103,
+      "MLP_WRITE": 0.0534
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 1500,
+    "int_fvu": {
+      "PRE": 0.0184,
+      "ATTN_WRITE": 0.0834,
+      "MLP_IN": 0.0737,
+      "MLP_WRITE": 0.0421
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 2000,
+    "int_fvu": {
+      "PRE": 0.0166,
+      "ATTN_WRITE": 0.0741,
+      "MLP_IN": 0.0651,
+      "MLP_WRITE": 0.0381
+    }
+  },
+  {
+    "phase": "comps",
+    "step": 2399,
+    "int_fvu": {
+      "PRE": 0.0162,
+      "ATTN_WRITE": 0.0743,
+      "MLP_IN": 0.0651,
+      "MLP_WRITE": 0.0373
+    }
+  }
+]

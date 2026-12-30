@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "widths_px": [
+    1440,
+    480
+  ],
+  "bundle": "/assets/index-BYGQW94D.js",
+  "checks": [
+    "exact accuracy",
+    "percentage points",
+    "replication count",
+    "seed selector",
+    "direct and alignment",
+    "no-carry selector",
+    "plots",
+    "exploratory donor label"
+  ]
+}

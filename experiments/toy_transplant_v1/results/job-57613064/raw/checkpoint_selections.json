@@ -1,0 +1,161 @@
+{
+  "11": {
+    "status": "PAIRED",
+    "seed": 3001,
+    "spec": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3001,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    },
+    "weak": {
+      "step": 450,
+      "loss": 0.16470812261104584,
+      "no_carry": 1.0,
+      "one_step": 0.79296875,
+      "one_hop": 0.58203125,
+      "two_hop": 0.21484375,
+      "three_hop": 0.05859375,
+      "four_hop": 0.01171875,
+      "mixed": 0.7578125,
+      "carry": 0.4029947916666667
+    },
+    "strong": {
+      "step": 925,
+      "loss": 0.015109870582818985,
+      "no_carry": 0.9921875,
+      "one_step": 1.0,
+      "one_hop": 0.99609375,
+      "two_hop": 0.984375,
+      "three_hop": 0.9921875,
+      "four_hop": 1.0,
+      "mixed": 1.0,
+      "carry": 0.9954427083333334
+    },
+    "weak_rule": "preferred",
+    "strong_receipt": {
+      "trajectory_checkpoint": "seed-3001/step-000925.pt",
+      "trajectory_sha256": "9fc79178f40a0ec5689891ca962cd2878b1d4a3133219f3b867d5a4bb975ce45",
+      "weights": "strong/model_11.pt",
+      "weights_sha256": "2149c9f34c494783e02322aff33d97fdceb18ca2de70bb1e46058b138dd96036",
+      "step": 925
+    },
+    "weak_receipt": {
+      "trajectory_checkpoint": "seed-3001/step-000450.pt",
+      "trajectory_sha256": "669839e45c702366c230b22d8af09de64ff6415e260f1a419781ea4088563ea9",
+      "weights": "weak/model_11.pt",
+      "weights_sha256": "bccea872971e212efa76f907ff0446be8c89555156a492ae9ed8c3c37be5752a",
+      "step": 450
+    }
+  },
+  "12": {
+    "status": "PAIRED",
+    "seed": 3002,
+    "spec": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3002,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    },
+    "weak": {
+      "step": 500,
+      "loss": 0.17362003028392792,
+      "no_carry": 0.96484375,
+      "one_step": 0.76171875,
+      "one_hop": 0.5625,
+      "two_hop": 0.25,
+      "three_hop": 0.2109375,
+      "four_hop": 0.203125,
+      "mixed": 0.7109375,
+      "carry": 0.4498697916666667
+    },
+    "strong": {
+      "step": 1000,
+      "loss": 0.012197335250675678,
+      "no_carry": 0.98046875,
+      "one_step": 0.99609375,
+      "one_hop": 0.99609375,
+      "two_hop": 1.0,
+      "three_hop": 0.96484375,
+      "four_hop": 0.99609375,
+      "mixed": 0.98828125,
+      "carry": 0.990234375
+    },
+    "weak_rule": "preferred",
+    "strong_receipt": {
+      "trajectory_checkpoint": "seed-3002/step-001000.pt",
+      "trajectory_sha256": "4e7aebfa5c3bd3f459782ed670f35b2660c2085a11afc9f7fda7ad2621413585",
+      "weights": "strong/model_12.pt",
+      "weights_sha256": "cd42686fbba320d3f15dbdf95374220612e5fdf5204439624acad154afd39608",
+      "step": 1000
+    },
+    "weak_receipt": {
+      "trajectory_checkpoint": "seed-3002/step-000500.pt",
+      "trajectory_sha256": "ebb2635717cd81e2d0b57902ae6608b0f79ac55c1d9d3caabdd6819aeba8f041",
+      "weights": "weak/model_12.pt",
+      "weights_sha256": "1e4f4802bd97d3032d14ec51a1fc5aa2a8957d2531bc892fde9203b1507e6a25",
+      "step": 500
+    }
+  },
+  "13": {
+    "status": "PAIRED",
+    "seed": 3003,
+    "spec": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3003,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    },
+    "weak": {
+      "step": 450,
+      "loss": 0.19940538704395294,
+      "no_carry": 0.9921875,
+      "one_step": 0.69921875,
+      "one_hop": 0.3984375,
+      "two_hop": 0.1796875,
+      "three_hop": 0.0390625,
+      "four_hop": 0.0,
+      "mixed": 0.6953125,
+      "carry": 0.3352864583333333
+    },
+    "strong": {
+      "step": 900,
+      "loss": 0.004184601362794638,
+      "no_carry": 0.984375,
+      "one_step": 0.99609375,
+      "one_hop": 1.0,
+      "two_hop": 0.99609375,
+      "three_hop": 0.9765625,
+      "four_hop": 1.0,
+      "mixed": 1.0,
+      "carry": 0.9947916666666666
+    },
+    "weak_rule": "preferred",
+    "strong_receipt": {
+      "trajectory_checkpoint": "seed-3003/step-000900.pt",
+      "trajectory_sha256": "d4520bb2f8fffc7faa961545c00355955ed46b2cd8fa86cefbb03e1e8ec825dc",
+      "weights": "strong/model_13.pt",
+      "weights_sha256": "63c6f70c4c88ba16b2fb3164715b6e7d55e36e5a9aa3354a6666eaf2029479f0",
+      "step": 900
+    },
+    "weak_receipt": {
+      "trajectory_checkpoint": "seed-3003/step-000450.pt",
+      "trajectory_sha256": "7a778d090ca9fe9e213869ff1044af46e95f2e2b9490dc94b6cd6935520187eb",
+      "weights": "weak/model_13.pt",
+      "weights_sha256": "79ef4c42e43aa496bd2514df04305a77557ba14c8036b707136e6ada36ec3fed",
+      "step": 450
+    }
+  }
+}

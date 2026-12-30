@@ -18,9 +18,10 @@ type Lineage = {
   confirmation?:{comparisons:Record<string,Record<string,Comparison>>};
   alignment_confirmation?:{comparisons:Record<string,Record<string,Comparison>>};
 };
-const result=payload as unknown as {status:string; rows:Record<string,Lineage>};
+const result=payload as unknown as {status:string; replications?:number; rows:Record<string,Lineage>};
 const roots=Object.values(result.rows);
 const fmt=(x:number|null|undefined)=>x==null?"—":`${(100*x).toFixed(2)}%`;
+const pp=(x:number|null|undefined)=>x==null?"—":`${x>0?"+":""}${(100*x).toFixed(2)}`;
 const cohorts=["carry","no_carry","one_step","one_hop","two_hop","three_hop","four_hop","mixed"];
 const arms={weak:"Native weak",shared:"Carry transplant",local:"Local donor candidate",random:"Matched random",strong:"Native strong"};
 const color=["#22726a","#ae5334","#6c59a2"];
@@ -57,6 +58,7 @@ export default function ToyTransplantation(){
   const last=curve.at(-1)?.step ?? 1;
   return <section className="toy-panel" aria-label="Shared carry transplantation">
     <div className="toy-section-title"><h2>Shared carry transplantation</h2></div>
+    {result.replications!==undefined&&<p>{result.replications} of {roots.length} recipients met the direct transplantation criterion.</p>}
     <div className="toy-controls">
       <label>Training seed <select value={row?.seed} onChange={e=>setSeed(Number(e.target.value))}>
         {roots.map(x=><option key={x.seed} value={x.seed}>{x.seed}</option>)}</select></label>
@@ -83,12 +85,12 @@ export default function ToyTransplantation(){
       </details></>}
     {values&&<div className="toy-table-scroll"><table>
       <thead><tr><th>Arm</th><th>Exact</th><th>Digit</th><th>Overflow</th><th>Propagated digit</th>
-        <th>Change and 95% interval</th><th>Corrected / corrupted</th></tr></thead>
+        <th>Change and 95% interval (pp)</th><th>Corrected / corrupted</th></tr></thead>
       <tbody>{Object.entries(arms).map(([arm,name])=>{
         const value=values[arm]?.[cohort];
         return value&&<tr key={arm}><th>{name}</th><td>{fmt(value.edited.exact)}</td><td>{fmt(value.edited.digits)}</td>
           <td>{fmt(value.edited.overflow)}</td><td>{fmt(value.edited.propagation)}</td>
-          <td>{fmt(value.difference.exact)} {value.ci95.exact&&` [${value.ci95.exact.map(fmt).join(", ")}]`}</td>
+          <td>{pp(value.difference.exact)} {value.ci95.exact&&` [${value.ci95.exact.map(pp).join(", ")}]`}</td>
           <td>{value.corrected} / {value.corrupted}</td></tr>;
       })}</tbody>
     </table></div>}

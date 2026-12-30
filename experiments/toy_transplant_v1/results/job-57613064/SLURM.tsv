@@ -1,0 +1,2 @@
+JobIDRaw	State	Elapsed	Timelimit	ExitCode	AllocTRES	Start	End	NodeList
+57613064	COMPLETED	00:06:47	02:00:00	0:0	billing=8,cpu=8,energy=255922,gres/gpu:b200=1,gres/gpu=1,mem=64G,node=1	2026-12-30T03:20:54	2026-12-30T03:27:41	c0901a-s5
