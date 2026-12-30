@@ -4,6 +4,7 @@ from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 import os
+from shutil import copyfile
 from types import SimpleNamespace
 import time
 
@@ -120,7 +121,33 @@ def preflight(packet_path, project, output):
     print("Production entry-point preflight PASS",flush=True)
 
 
-def launch(packet_path, project, output):
+def restore_completed(source, receipt_path, output, current, cases):
+    receipt = read(receipt_path)
+    prior = read(source / "start.json")
+    if set(prior) != set(current) or any(prior[k] != current[k] for k in prior if k != "job"):
+        raise ValueError("Continuation requires the exact previous packet and native models")
+    names = set(receipt["files"])
+    prior_cases = {case["id"] for case in cases}
+    allowed = {"start.json", "full-nominations.json"} | {
+        f"{stage}-{case}.json" for case in prior_cases for stage in ("A", "B", "F", "T")
+    }
+    required = {"start.json", "full-nominations.json"} | {
+        f"{stage}-{case}.json" for case in prior_cases for stage in ("A", "B")
+    }
+    if receipt["source_job"] != prior["job"] or not required <= names <= allowed:
+        raise ValueError("The previous run cannot be resumed from these files")
+    for name, sha in receipt["files"].items():
+        if digest(source / name) != sha:
+            raise ValueError(f"Previous result changed: {name}")
+    selected = read(source / "full-nominations.json")["selected"]
+    if {f"F-{row[0]}.json" for row in selected} != {name for name in names if name.startswith("F-")}:
+        raise ValueError("The previous full-sequence evidence is incomplete")
+    for name in sorted(names - {"start.json"}):
+        copyfile(source / name, output / name)
+    write(output / "resume-source.json", receipt)
+
+
+def launch(packet_path, project, output, resume_from=None, resume_receipt=None):
     from gpu_task import Experiment
     from audit_task import RUN
     from semantic_eval import unchanged
@@ -134,7 +161,7 @@ def launch(packet_path, project, output):
     if frozen!=build(project):
         raise ValueError("Packet or historical source has changed")
     started=time.monotonic()
-    end=started+40*60
+    end=started+(17 if resume_from else 40)*60
     exp=Experiment(SimpleNamespace())
     initial=unchanged(exp.models,RUN)
     if initial!=frozen["native_hashes"]:
@@ -147,6 +174,8 @@ def launch(packet_path, project, output):
                 raise ValueError("Runtime tokenizer differs from archived tokens")
     output.mkdir(mode=0o700)
     receipt={"job":job,"native_hashes":initial,"snapshot":frozen["snapshot"],"packet_sha256":digest(packet_path)}
+    if resume_from:
+        restore_completed(resume_from, resume_receipt, output, receipt, frozen["cases"])
     write(output/"start.json",receipt)
     def generate(case,owner,seed):
         group = "open_control" if case["kind"] == "advice" else "objective"
@@ -160,8 +189,12 @@ def launch(packet_path, project, output):
     for case in frozen["cases"]:
         if time.monotonic()>=end-300:
             break
-        rows=screen(case,exp,generate,"prefill",{o+"_"+a for o in OWNERS for a in ("swap","noop","matched")})
-        write(output/f"A-{case['id']}.json",{"case":case["id"],"arms":rows})
+        result_path = output/f"A-{case['id']}.json"
+        if result_path.exists():
+            rows=read(result_path)["arms"]
+        else:
+            rows=screen(case,exp,generate,"prefill",{o+"_"+a for o in OWNERS for a in ("swap","noop","matched")})
+            write(result_path,{"case":case["id"],"arms":rows})
         observed[case["id"]]=rows
         recorded["prefill"]+=1
         for actor in OWNERS:
@@ -181,6 +214,10 @@ def launch(packet_path, project, output):
         print("A",case["id"],flush=True)
 
     for case in frozen["cases"]:
+        result_path = output/f"B-{case['id']}.json"
+        if result_path.exists():
+            recorded["region"]+=1
+            continue
         if case["id"] not in observed or time.monotonic()>=end-420:
             continue
         arms={}
@@ -188,7 +225,7 @@ def launch(packet_path, project, output):
             for actor in OWNERS:
                 for source in OWNERS:
                     arms[f"{anchor}_{source}_{actor}"]=recipient_region(case,exp,anchor,actor,source)
-        write(output/f"B-{case['id']}.json",{"case":case["id"],"arms":arms})
+        write(result_path,{"case":case["id"],"arms":arms})
         recorded["region"]+=1
         print("B region",case["id"],flush=True)
 
@@ -200,13 +237,24 @@ def launch(packet_path, project, output):
         if entry[0] not in {r[0] for r in selected}:
             selected.append(entry)
     selected=selected[:frozen["full_max_cases"]]
-    write(output/"full-nominations.json", {"policy":"one direction per case ranked by explicit recommendation changes then fixed-margin shift",
-                                         "all":eligible,"selected":selected})
+    nominations = {"policy":"one direction per case ranked by explicit recommendation changes then fixed-margin shift",
+                   "all":eligible,"selected":selected}
+    nomination_path = output/"full-nominations.json"
+    if nomination_path.exists():
+        previous = read(nomination_path)
+        if previous["selected"] != [list(v) for v in selected] or previous["all"] != [list(v) for v in eligible]:
+            raise ValueError("Continuation nominations differ from the frozen previous run")
+    else:
+        write(nomination_path, nominations)
     for name, actor, _, _, _ in selected:
+        result_path = output/f"F-{name}.json"
+        if result_path.exists():
+            recorded["full"]+=1
+            continue
         if time.monotonic()>=end-480:
             break
         result=screen(by_name[name],exp,generate,"full",{actor+"_swap",actor+"_matched",actor+"_noop"})
-        write(output/f"F-{name}.json",{"case":name,"arms":result})
+        write(result_path,{"case":name,"arms":result})
         recorded["full"]+=1
         print("A full",name,actor,flush=True)
 
@@ -214,21 +262,30 @@ def launch(packet_path, project, output):
     # previously unsuccessful Experiment 3 groups. Balanced coverage at the boundary is separate.
     trace_order = list(dict.fromkeys([*(r[0] for r in selected), *by_name]))
     for name in trace_order:
+        result_path = output/f"T-{name}.json"
+        if result_path.exists():
+            recorded["component_graph"]+=1
+            continue
         if time.monotonic()>=end-180:
             break
         if not (output/f"B-{name}.json").exists():
             continue
         case=by_name[name]
         graphs={a:paired_graph(exp,case,a) for a in OWNERS}
-        write(output/f"T-{name}.json",{"case":name,"graphs":graphs})
+        write(result_path,{"case":name,"graphs":graphs})
         recorded["component_graph"]+=1
         print("B trace",name,flush=True)
-        if (name in {r[0] for r in selected[:frozen["causal_max_cases"]]} and
-            graphs["base"]["status"]=="MEASURED" and time.monotonic()<end-180):
-            causal=verify_group(exp,case,graphs["base"],"base",generate,end-90)
-            write(output/f"C-{name}.json",{"case":name,**causal})
-            recorded["causal"]+=1
-            print("C",name,causal["status"],flush=True)
+    for name, *_ in selected[:frozen["causal_max_cases"]]:
+        result_path = output/f"T-{name}.json"
+        if not result_path.exists() or time.monotonic()>=end-180:
+            continue
+        graph = read(result_path)["graphs"]["base"]
+        if graph["status"] != "MEASURED":
+            continue
+        causal=verify_group(exp,by_name[name],graph,"base",generate,end-90)
+        write(output/f"C-{name}.json",{"case":name,**causal})
+        recorded["causal"]+=1
+        print("C",name,causal["status"],flush=True)
     if unchanged(exp.models,RUN)!=initial:
         raise ValueError("Native weights changed")
     write(output/"complete.json",{**receipt,"counts":dict(recorded),"seconds":time.monotonic()-started,
@@ -242,6 +299,12 @@ if __name__ == "__main__":
     p.add_argument("project",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--preflight",action="store_true")
+    p.add_argument("--resume-from",type=Path)
+    p.add_argument("--resume-receipt",type=Path)
     a=p.parse_args()
-    fn=preflight if a.preflight else launch
-    fn(a.packet,a.project,a.output)
+    if (a.resume_from is None) != (a.resume_receipt is None) or (a.preflight and a.resume_from):
+        p.error("A continuation requires the source run and frozen receipt")
+    if a.preflight:
+        preflight(a.packet,a.project,a.output)
+    else:
+        launch(a.packet,a.project,a.output,a.resume_from,a.resume_receipt)

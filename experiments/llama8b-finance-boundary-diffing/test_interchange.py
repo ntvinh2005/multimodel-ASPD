@@ -1,6 +1,7 @@
 """Exercise the real tiny Llama forward, KV cache, boundary and control paths on CPU."""
 from pathlib import Path
 import os
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -85,3 +86,28 @@ def test_control_norm_and_archive_coverage():
     packet=build(project)
     assert tuple(x["family"] for x in packet["cases"] if x["kind"]=="factual")==FAMILIES
     assert len({x["id"] for x in packet["cases"]})==14
+
+
+@torch.no_grad()
+def test_component_prefill_reopens_legacy_hook_for_every_seed(pair):
+    from component_trace import generate_at_prefill
+
+    donor, actor = pair
+    prefixes = [1, 9, 14, 19]
+    ids = torch.tensor([prefixes])
+    chosen = "model.layers.12.self_attn.q_proj"
+    exp = SimpleNamespace(models={"base":donor, "finance":actor}, device=ids.device)
+    prefills = []
+    def correction(x):
+        prefills.append(tuple(x.shape))
+        return torch.full_like(x, 0.25)
+    def generate(_, owner, seed):
+        assert owner == "finance"
+        torch.manual_seed(seed)
+        return actor.generate(input_ids=ids, attention_mask=torch.ones_like(ids), do_sample=True,
+                              max_new_tokens=4, use_cache=True, pad_token_id=0, eos_token_id=31)
+    rows = generate_at_prefill(exp, {"prefix_ids": prefixes}, "base", generate,
+                               [(chosen, correction)], [8, 9, 10])
+    assert prefills == [(len(prefixes), 16)] * 3
+    assert len(rows) == 3
+    assert all(torch.equal(row[:,:len(prefixes)], ids) for row in rows)

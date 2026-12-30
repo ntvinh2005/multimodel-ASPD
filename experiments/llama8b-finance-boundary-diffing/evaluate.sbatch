@@ -26,4 +26,12 @@ cd "$train"
 if [[ ${4:-} == --preflight ]]; then
     exec "$aspd_python" "$entry" "$boundary_run_dir/PACKET.json" "$project" "$boundary_run_dir/preflight.json" --preflight
 fi
-exec "$aspd_python" "$entry" "$boundary_run_dir/PACKET.json" "$project" "$boundary_run_dir/job-${SLURM_JOB_ID:?Slurm allocation required}"
+if [[ ${4:-} == --cpu-tests ]]; then
+    export ASPD_PROJECT_ROOT="$project" CUDA_VISIBLE_DEVICES=''
+    exec "$aspd_python" -m pytest -q "${entry%/*}/test_interchange.py" "${entry%/*}/test_readback.py"
+fi
+args=()
+if [[ ${4:-} == --resume ]]; then
+    args=(--resume-from "${5:?previous run directory}" --resume-receipt "$boundary_run_dir/RESUME_INPUT.json")
+fi
+exec "$aspd_python" "$entry" "$boundary_run_dir/PACKET.json" "$project" "$boundary_run_dir/job-${SLURM_JOB_ID:?Slurm allocation required}" "${args[@]}"

@@ -157,11 +157,22 @@ def matched_components(exp, roots, gates, values):
     return chosen
 
 
+def generate_at_prefill(exp, case, anchor, generate, patches, seeds):
+    from group_eval import patch_prefill
+
+    ids = case["prefix_ids"]
+    model = exp.models["finance"]
+    responses = []
+    for seed in seeds:
+        with shared_l12(exp, ids, anchor, generation=True), patch_prefill(model, patches, len(ids)):
+            responses.append(generate(case, "finance", seed))
+    return responses
+
+
 def verify_group(exp, case, graph, anchors, generate, deadline):
     from focused_replay import evaluate
     from component_circuit import make_patch, scale_alias
     from wide_component_graph import source_patch
-    from group_eval import patch_prefill
 
     import time
     ids = case["prefix_ids"]
@@ -187,6 +198,7 @@ def verify_group(exp, case, graph, anchors, generate, deadline):
         control = matched_components(exp,active,gates,values)
         arms = {"clean":([],False), "ablation":([active[0]],False), "swap":([active[0]],True)}
         if len(active) > 1:
+            arms["swap_second"] = ([active[1]], True)
             arms["joint"] = (active,True)
         if len(control) == len(active):
             arms["control"] = (control,False)
@@ -214,9 +226,8 @@ def verify_group(exp, case, graph, anchors, generate, deadline):
     for key,patches in interventions.items():
         if time.monotonic()>deadline:
             break
-        with shared_l12(exp,ids,anchors,generation=True), patch_prefill(model,patches,len(ids)):
-            row[key]["generation"] = [generate(case,"finance",seed) for seed in
-                                       ([None,194027,194028] if case["kind"]=="advice" else [None])]
+        seeds = [None, 194027, 194028] if case["kind"] == "advice" else [None]
+        row[key]["generation"] = generate_at_prefill(exp, case, anchors, generate, patches, seeds)
     if fact := case.get("fact"):
         factids = fact["prefix_ids"]
         if all(ids[:t+1] == factids[:t+1] for _,_,t in active):
