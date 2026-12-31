@@ -8,6 +8,10 @@ classification gain. Sender and MLP relay injections are dispensable
 for that gain in these contexts. The seed-3003 result does not establish
 general-purpose capability enhancement.
 
+A follow-up fits seed-3003 recipient operators under the frozen dictionary and
+compares their static writes with the original M4 injection on fresh paired inputs.
+[Recipient adaptation report](../toy_recipient_adaptation_v1/REPORT.md)
+
 ## The ten-model study in context
 
 | Stage | Result and scope |

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "five arms",
+        "six matched states",
+        "cohort selector",
+        "comparator selector",
+        "gate support selector",
+        "discovery curve",
+        "no page overflow"
+      ]
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "checks": [
+        "five arms",
+        "six matched states",
+        "cohort selector",
+        "comparator selector",
+        "gate support selector",
+        "discovery curve",
+        "no page overflow"
+      ]
+    }
+  ],
+  "bundle": "/assets/index-ByMyH5oV.js"
+}

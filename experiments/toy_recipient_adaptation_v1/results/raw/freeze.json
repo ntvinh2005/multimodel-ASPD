@@ -1,0 +1,93 @@
+{
+  "choice": {
+    "lambda": 0.1,
+    "passes_discovery_no_carry": true
+  },
+  "bias": 0.0009948833224674065,
+  "discovery": [
+    {
+      "lambda": 0.0,
+      "native": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "direct": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "recipient": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "random": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      }
+    },
+    {
+      "lambda": 0.1,
+      "native": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "direct": {
+        "carry": 0.361328125,
+        "no_carry": 0.9921875
+      },
+      "recipient": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "random": {
+        "carry": 0.3411458333333333,
+        "no_carry": 1.0
+      }
+    },
+    {
+      "lambda": 0.25,
+      "native": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "direct": {
+        "carry": 0.3684895833333333,
+        "no_carry": 0.953125
+      },
+      "recipient": {
+        "carry": 0.3470052083333333,
+        "no_carry": 0.98828125
+      },
+      "random": {
+        "carry": 0.3157552083333333,
+        "no_carry": 1.0
+      }
+    },
+    {
+      "lambda": 0.5,
+      "native": {
+        "carry": 0.3489583333333333,
+        "no_carry": 1.0
+      },
+      "direct": {
+        "carry": 0.3489583333333333,
+        "no_carry": 0.8515625
+      },
+      "recipient": {
+        "carry": 0.2506510416666667,
+        "no_carry": 0.76171875
+      },
+      "random": {
+        "carry": 0.2623697916666667,
+        "no_carry": 0.921875
+      }
+    }
+  ],
+  "fit_receipt_sha256": "c97b638ebf5ba92880494d83a75efb7f6d75ed91342f1655335454060ee7fe96",
+  "discovery_sha256": {
+    "discovery_inputs.npz": "077302383b7d58ca4d80db3d0c44ed703d2b7634e001ba48c9f66e87a8f8dad0",
+    "discovery_predictions.npz": "cba279469d5bf9036cbf92dbc3a30b79f46908bdf1bf76862d4017e700b0e7e4",
+    "calibration_inputs.npz": "6c554a2004a2932cf3101310ed5632f9b57aed063340fdf9e8e0b84090f54f31",
+    "calibration_shifts.npz": "db2873cdb38c662709f381d211b8e6150d7965522c9e57a24b50dc7aa7a73a16"
+  },
+  "source_commit": "7624d595b66484c2477aa30bd12868e17c58e866"
+}

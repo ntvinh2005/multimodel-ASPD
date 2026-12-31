@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "execution_commit": "7624d595b66484c2477aa30bd12868e17c58e866",
+  "raw_hashes_validated": true,
+  "checkpoint_and_source_hashes_validated": true,
+  "all_fresh_splits_verified": true,
+  "six_state_design_verified": true,
+  "no_op_and_scalar_control_verified": true,
+  "summary_metrics_recounted": true,
+  "distinct_ordered_inputs": {
+    "discovery": 1792,
+    "calibration": 384,
+    "general": 7168,
+    "matched": 768
+  }
+}

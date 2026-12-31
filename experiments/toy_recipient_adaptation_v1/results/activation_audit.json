@@ -1,0 +1,18 @@
+{
+  "activation_fvu_continuous": {
+    "PRE": 0.045833226293325424,
+    "ATTN_WRITE": 0.1516602635383606,
+    "MLP_IN": 0.10129249095916748,
+    "MLP_WRITE": 0.450056791305542
+  },
+  "activation_fvu_binary_for_comparison": {
+    "PRE": 0.3400803506374359,
+    "ATTN_WRITE": 0.6350005865097046,
+    "MLP_IN": 0.5183721780776978,
+    "MLP_WRITE": 0.6093695163726807
+  },
+  "n": 256,
+  "fit_sha256": "7ab87c8dfe5200677619912675aaaaf1258013694ac0f6d350dd6c863a49b9c3",
+  "fit_inputs_sha256": "5535791b0abdb0720676516b867d1d92a7d8166bf4f52cf63e64e8d472f8aec1",
+  "reference_checkpoint_sha256": "44adc9830ea03cef1271f8af8929b08c9abeca213263769993b607a984ae9e73"
+}
