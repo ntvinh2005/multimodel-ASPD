@@ -1,0 +1,829 @@
+{
+  "bias": 0.3429270836835106,
+  "n_by_cell": 128,
+  "calibration_sha256": {
+    "calibration_inputs.npz": "553f10b4ae1b073bc816c1320113833a6c970e1d7092dc1ae46b4e576a82ebb5",
+    "calibration_shifts.npz": "8dfacad322ae583bfd3364ccef9fb64ceeac033a1f6819af8530eec3b2135d11"
+  },
+  "strength": 0.1,
+  "receipt": {
+    "reference_commit": "54d89465a72f65ab61b87bc3da0e0035022696a5",
+    "previous_bundle_sha256": "3992aa1c1930b5b7d5d20d2cfb7ae8ead08012428043d98a129a0c05e66ed02b",
+    "frozen_choice": {
+      "scope": "connected",
+      "lambda": 0.1,
+      "variant": "raw",
+      "passes_discovery_no_carry": true
+    },
+    "checkpoint": {
+      "trajectory_checkpoint": "seed-3003/step-000450.pt",
+      "trajectory_sha256": "7a778d090ca9fe9e213869ff1044af46e95f2e2b9490dc94b6cd6935520187eb",
+      "weights": "weak/model_13.pt",
+      "weights_sha256": "79ef4c42e43aa496bd2514df04305a77557ba14c8036b707136e6ada36ec3fed",
+      "step": 450,
+      "tensor_sha256": "5454af3a4a2b25f9698e8b7c4adfdf8e96102d954b4b7ec1fec69a29f2e2d633",
+      "model_id": 13,
+      "spec": {
+        "group": "REF",
+        "rule": "sum",
+        "seed": 3003,
+        "d": 128,
+        "layers": 2,
+        "heads": 4,
+        "d_ff": 512,
+        "act": "silu"
+      }
+    },
+    "checkpoint_path": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplant-launch.v7LgQ9Xm/run/weak/model_13.pt",
+    "slots": [
+      [
+        1,
+        "v_proj",
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        10
+      ],
+      [
+        0,
+        "o_proj",
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        6
+      ],
+      [
+        0,
+        "o_proj",
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        6
+      ],
+      [
+        1,
+        "o_proj",
+        12
+      ],
+      [
+        1,
+        "up_proj",
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        12
+      ]
+    ],
+    "groups": {
+      "sender": [
+        [
+          1,
+          "v_proj",
+          844,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          731,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          58,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          261,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          117,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          1021,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          532,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          680,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          141,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          606,
+          10
+        ],
+        [
+          0,
+          "o_proj",
+          146,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          955,
+          10
+        ],
+        [
+          1,
+          "k_proj",
+          348,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          297,
+          10
+        ],
+        [
+          1,
+          "k_proj",
+          942,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          352,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          212,
+          10
+        ],
+        [
+          1,
+          "v_proj",
+          658,
+          10
+        ],
+        [
+          1,
+          "k_proj",
+          844,
+          10
+        ],
+        [
+          1,
+          "k_proj",
+          297,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          363,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          1016,
+          10
+        ],
+        [
+          1,
+          "k_proj",
+          141,
+          10
+        ],
+        [
+          0,
+          "down_proj",
+          481,
+          10
+        ]
+      ],
+      "transit": [
+        [
+          1,
+          "v_proj",
+          58,
+          6
+        ],
+        [
+          1,
+          "v_proj",
+          297,
+          6
+        ],
+        [
+          0,
+          "o_proj",
+          146,
+          6
+        ],
+        [
+          1,
+          "k_proj",
+          942,
+          6
+        ],
+        [
+          1,
+          "k_proj",
+          680,
+          6
+        ],
+        [
+          1,
+          "v_proj",
+          1021,
+          6
+        ],
+        [
+          1,
+          "k_proj",
+          731,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          606,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          212,
+          6
+        ],
+        [
+          1,
+          "k_proj",
+          348,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          955,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          1016,
+          6
+        ],
+        [
+          1,
+          "v_proj",
+          658,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          110,
+          6
+        ],
+        [
+          1,
+          "k_proj",
+          141,
+          6
+        ],
+        [
+          1,
+          "v_proj",
+          348,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          697,
+          6
+        ],
+        [
+          0,
+          "down_proj",
+          768,
+          6
+        ]
+      ],
+      "receiver": [
+        [
+          1,
+          "o_proj",
+          702,
+          12
+        ],
+        [
+          1,
+          "o_proj",
+          755,
+          12
+        ],
+        [
+          1,
+          "o_proj",
+          139,
+          12
+        ],
+        [
+          1,
+          "o_proj",
+          693,
+          12
+        ],
+        [
+          1,
+          "o_proj",
+          370,
+          12
+        ],
+        [
+          1,
+          "o_proj",
+          918,
+          12
+        ]
+      ],
+      "relay": [
+        [
+          1,
+          "up_proj",
+          475,
+          12
+        ],
+        [
+          1,
+          "gate_proj",
+          846,
+          12
+        ],
+        [
+          1,
+          "up_proj",
+          713,
+          12
+        ],
+        [
+          1,
+          "gate_proj",
+          837,
+          12
+        ],
+        [
+          1,
+          "gate_proj",
+          475,
+          12
+        ],
+        [
+          1,
+          "up_proj",
+          837,
+          12
+        ]
+      ]
+    },
+    "random_nodes": [
+      [
+        1,
+        "v_proj",
+        273,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        439,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        581,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        608,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        837,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        447,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        810,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        875,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        64,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        118,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        100,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        747,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        97,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        64,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        652,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        650,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        470,
+        10
+      ],
+      [
+        0,
+        "down_proj",
+        274,
+        10
+      ],
+      [
+        0,
+        "o_proj",
+        916,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        225,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        934,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        882,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        693,
+        10
+      ],
+      [
+        1,
+        "k_proj",
+        820,
+        10
+      ],
+      [
+        1,
+        "v_proj",
+        114,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        364,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        1000,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        676,
+        6
+      ],
+      [
+        1,
+        "v_proj",
+        275,
+        6
+      ],
+      [
+        0,
+        "o_proj",
+        542,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        876,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        1011,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        181,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        555,
+        6
+      ],
+      [
+        1,
+        "k_proj",
+        488,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        919,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        46,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        973,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        389,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        421,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        85,
+        6
+      ],
+      [
+        0,
+        "down_proj",
+        326,
+        6
+      ],
+      [
+        1,
+        "o_proj",
+        3,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        746,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        298,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        555,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        725,
+        12
+      ],
+      [
+        1,
+        "o_proj",
+        346,
+        12
+      ],
+      [
+        1,
+        "up_proj",
+        938,
+        12
+      ],
+      [
+        1,
+        "up_proj",
+        501,
+        12
+      ],
+      [
+        1,
+        "up_proj",
+        739,
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        70,
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        694,
+        12
+      ],
+      [
+        1,
+        "gate_proj",
+        617,
+        12
+      ]
+    ],
+    "cpu": true,
+    "torch": "2.8.0+cu128",
+    "source_commit": "dcf8892fecc3729d051ac79e1b9b902b85743e52",
+    "protocol_sha256": "0ecf7854b2e35e13616abe6fe221225e95f26d5320406036c89fef18d8f655c6",
+    "history": {
+      "experiments/toy_completion_v1/results/controlled_replay/seed0/discovery_cases.json.gz": "0dc443d924fcc7bd9bd16642c0bb249389620a9c7dae61999953b2d00831a400",
+      "experiments/toy_completion_v1/results/controlled_replay/seed0/input_cases.json.gz": "8891d40660ecea4849f7ccfe8920562792cb522b7d9629270581aaee29c879fa",
+      "experiments/toy_completion_v1/results/controlled_replay/seed1/discovery_cases.json.gz": "0dc443d924fcc7bd9bd16642c0bb249389620a9c7dae61999953b2d00831a400",
+      "experiments/toy_completion_v1/results/controlled_replay/seed1/input_cases.json.gz": "8891d40660ecea4849f7ccfe8920562792cb522b7d9629270581aaee29c879fa",
+      "experiments/toy_completion_v1/results/controlled_replay/seed2/discovery_cases.json.gz": "0dc443d924fcc7bd9bd16642c0bb249389620a9c7dae61999953b2d00831a400",
+      "experiments/toy_completion_v1/results/controlled_replay/seed2/input_cases.json.gz": "8891d40660ecea4849f7ccfe8920562792cb522b7d9629270581aaee29c879fa",
+      "experiments/toy_completion_v1/results/functional_screen/confirmation_paths/input_cases.json.gz": "115562d8768b2ec29d615daba3c51ca26fc4fe8e8598c6fe3aec8cb0b3e84438",
+      "experiments/toy_completion_v1/results/functional_screen/validation_paths/input_cases.json.gz": "fa3ec3582cf98b351b2c960763384dc7146aca555a7e981c633af9dbedcbb01c",
+      "experiments/toy_completion_v1/results/phase1_refit/fresh_functional_confirmation/inputs.json": "d086b621787900276d49184ca4e760f5bb68b7d954a2fe126f3feae750dba831",
+      "experiments/toy_completion_v1/results/phase2_groups/discovery_cases.json": "5b3580eee8e86b38d6df67117ca90b80ec8e8e5de48e89321711e4e200a61bfc",
+      "experiments/toy_completion_v1/results/phase2_groups/input_cases.json.gz": "0cfd86b454aead21a0c301e93f5a85493f9f0617e7583b12d11b63c7bddafe3e",
+      "experiments/toy_completion_v1/results/phase2_paths/confirmation_paths/input_cases.json.gz": "6db0031faf8d90fc056a9b06a4469d6debd21a888fb9bcd0bfc55e56547b032b",
+      "experiments/toy_completion_v1/results/phase2_paths/validation_paths/input_cases.json.gz": "fa3ec3582cf98b351b2c960763384dc7146aca555a7e981c633af9dbedcbb01c",
+      "experiments/toy_completion_v1/results/q1_frozen/confirmation/inputs.json.gz": "0c1c25d27c27006a198ed46aefaef475463108acd9748d9a1757ca1f7877b24f",
+      "experiments/toy_completion_v1/results/q1_frozen/discovery/inputs.json.gz": "d0e09aeb1d97fb5c6d886edaf6dd92981ef877753962b2293742f9f5b315215d",
+      "experiments/toy_distributed_v1/results/confirmation/inputs.json.gz": "a98cf1e215ce693b2ef018a766f2bac9daa44dce0932e57f68e2c25f444b7ea3",
+      "experiments/toy_distributed_v1/results/discovery/inputs.json.gz": "95813f0eca177dbafcb705db2a0de765c4a7459078ab1be2d837a766bffd5d4b",
+      "experiments/toy_distributed_v1/results/replication_complete/seed1/retention/inputs.json.gz": "363ef49fe98bab7c86a05fc09c1182d9dc9f27fa6a9d059fcad251f742d4aadb",
+      "experiments/toy_distributed_v1/results/replication_complete/seed2/retention/inputs.json.gz": "363ef49fe98bab7c86a05fc09c1182d9dc9f27fa6a9d059fcad251f742d4aadb",
+      "experiments/toy_shared_v1/results/confirmation/inputs.json.gz": "8aa8ad26e4ff6231caa024917ef5734e8fe59f5ea5bfc57bcba3bdb57e618bee",
+      "experiments/toy_shared_v1/results/discovery/inputs.json.gz": "70300be5bf187ba4995e8b7adcbe6cd5a1a70d3ad61e8cb52c76c342d56e42e8",
+      "experiments/toy_shared_v1/results/followup/inputs.json.gz": "fb6ba500afabc9925626cf3d3eca92ca5dcec0e7cf0667e96406b56f1f44eef0",
+      "experiments/toy_complex_v1/results/discovery/inputs.json.gz": "f084a9759acbd52737a7f45a018014ab00cd2aaea5d3f9be4fa5bd49e3e76049",
+      "experiments/toy_complex_v1/results/integrated/discovery.json.gz": "a91abff25e0e26df3836df487b632b2c9741791dbbc9eb2f8047108bf398f805",
+      "experiments/toy_complex_v1/results/integrated/inputs.json.gz": "0d943914d6fa76b0588397e89f1d8ae86fc7f329ea2e634cbb7a7095cdf2bded",
+      "experiments/toy_complex_v1/results/ladder/inputs.json.gz": "889635dfe44e82f67e267543ec508a1995c543f9e0eb6b81f1b1b88905189943",
+      "experiments/toy_complex_v1/results/relay/inputs.json.gz": "56ad3dac72f623696d8601d80039eb7268ea3a93cfca1615c147f4a22827061e",
+      "experiments/toy_mechanism_v1/results/confirmation/inputs.json.gz": "313fcf958effd46a5b7b3a2d915e125ab93b4c2744f8987da620a44c5cdc7195",
+      "experiments/toy_mechanism_v1/results/discovery/inputs.json.gz": "c1af7d10de6aeb6c88ec36755756bdb46aea976b47d053762b10cfef1c532f98",
+      "experiments/toy_mechanism_v1/results/operand/inputs.json.gz": "fda4ad55f1a11e2b936f1a7d33b41070f7e5cb467faeda7ca283a2e2196dc4dc",
+      "experiments/toy_mechanism_v1/results/prefix/inputs.json.gz": "ffaaae3686e2348d6e04331d18a58f4cb720c3cde6113dc0ef66cddbbdab1b8d",
+      "experiments/toy_mechanism_v1/results/specificity/inputs.json.gz": "e119f6fa8b0c5d786e411ac303f650876fffd7924f154969fd4dab9fa19c3b38",
+      "experiments/toy_split_carry_v1/results/discovery/inputs.json.gz": "a2a5b5453eca88e42de868f15564f0d7aef3af5cecf04f81fb276d147664c8af",
+      "experiments/toy_split_carry_v1/results/local/inputs.json.gz": "03f318ef9affd58796b02a47ab64a5d059b3ffeb8ea898d74bf0ead511d621a2",
+      "experiments/toy_split_carry_v1/results/motifs/inputs.json.gz": "b64075a23120d39095229fba9604605346fac6671c8e2a7f5563a837df9084a0",
+      "experiments/toy_split_carry_v1/results/readout/inputs.json.gz": "1ed59629f9280dabb4b90ab7af4aa6875da8611c0e23bfbf6f9b9b9807743875",
+      "experiments/toy_split_carry_v1/results/digit3/inputs.json.gz": "abc129be8d26e8d4afe9ce45f9d5a73c8ed9aa62810ca24ee789fe4581dc4a80",
+      "experiments/toy_split_carry_v1/results/discovery/plan.json.gz": "02d90157f3f40b9e0ff92daf0ca3fe64c56a0040e5ba0de9974add1dfde1e096",
+      "experiments/toy_split_carry_v1/results/digit3/plan.json.gz": "fa4901171cb07742446f25a63e97a39f5face7a72f6e96f39eb2409727e7184b",
+      "experiments/toy_split_carry_v1/results/summary.json": "cb56d668f2939be54353fd80dfb4b96e7628db1657a061dbcd8b020658dbe871",
+      "experiments/toy_m4_circuit_v1/results/digit3/inputs.json.gz": "69ba73f9c79e8e1386ad97300a3eaebff1b1519a0ca78f28587ff4a2cffe4b4f",
+      "experiments/toy_m4_circuit_v1/results/digit3/plan.json.gz": "3cedd2ae0c3377cfb35d4c14a58e9229fc05fb57b899739d40ff4dd5fcb44380",
+      "experiments/toy_m4_circuit_v1/results/local/inputs.json.gz": "1899b759105ef2ff1ce727fa18f7700462e590e2d3dea7261bf0901901a3c741",
+      "experiments/toy_m4_circuit_v1/results/local/plan.json.gz": "1a1eac803a7d1e8f8816efd2251fc4b729742e03b0175afb100e55069aa75325",
+      "experiments/toy_m4_circuit_v1/results/global/inputs.json.gz": "5bde6e10ba5c93b9bb926f08536c2a9263469deddaeb44502d0c4ecac2e4f703",
+      "experiments/toy_m4_circuit_v1/results/global/plan.json.gz": "6cce7c8990e62a09c2e2fb5bd71707ddcdf71be4ecbc31173d65591f8f107325",
+      "experiments/toy_m4_circuit_v1/results/global/discovery_inputs.json.gz": "285c215b4351f0cf5a9ecbb742372a059b53d9ab9ad8a2dc268bf44f22ad159e",
+      "experiments/toy_m4_circuit_v1/results/residual/inputs.json.gz": "9f36a07be06398fdba77fb255199a169a4df30ed02885733dbb8b3943edb8df5",
+      "experiments/toy_m4_circuit_v1/results/residual/plan.json.gz": "e06d9d28e4422b57c42788cdbb67b01cfeba455767a102ca068f4c2432f6fc04",
+      "experiments/toy_m4_circuit_v1/results/precedence/inputs.json.gz": "efcb1ad2e1d17fcbb0f4f02b3b366a84ae40c92564685557544a330d42033237",
+      "experiments/toy_m4_circuit_v1/results/precedence/plan.json.gz": "f139f378769644e2330ee188888d480b44001a2673ae8b0ae2965120eed87dfa",
+      "experiments/toy_m4_decisive_v1/results/raw/inputs.json.gz": "6797ea4839581bad4e8d7645aba6c6ba2592895925985b4aec1b214241195842",
+      "experiments/toy_mechanism_v1/results/discovery/plan.json.gz": "ebcbf1ed59f438877345e1a79af8b00564a05753fd1e60aaff9cf73196756096",
+      "experiments/toy_complex_v1/results/relay/plan.json.gz": "0c0b5b0969bacbca3b403558084824a550a986e038df1152a66ce772d7d29645",
+      "experiments/toy_complex_v1/results/coverage.csv": "a0a57e1a08fb57821c7dea103475c1309d140dc985093875b42a8abb3816409f",
+      "experiments/toy_cross_model_v1/results/raw/inputs.json.gz": "6d592e16bf170bc3001920fef617393404a702346f81037eb4d9b98ca2846374",
+      "experiments/toy_complex_v1/results/ladder/result.json.gz": "dace383b9166c294363804e6fc29c208a9b2c28e8b4656b69e06ad13ada73f3c",
+      "experiments/toy_amplify_v1/results/raw/confirmation_arrays.npz": "2af3e9bc83f3d7a2e86ae4bc57b9cc900529eeade43c1037741af85cc63e49e1",
+      "experiments/toy_amplify_v1/results/raw/discovery_arrays.npz": "13395e72c5b5f3748460922cada33e43debd2a91f114d7f5334f60983713b900",
+      "experiments/toy_transplant_v1/results/job-57613064/raw/calibration_inputs.npz": "b8a25fa5ab076da5689eb1b88ef2577459220156c18eda3e3cb42a720dd0e810",
+      "experiments/toy_transplant_v1/results/job-57613064/raw/confirmation_inputs.npz": "7deb904047173ea775ea7f1070e14c2a5311d37c0992415adbecd08115f82c1a",
+      "experiments/toy_transplant_v1/results/job-57613064/raw/discovery_inputs.npz": "ec7eaefb35a7f401a079579b6d4204f0db25e46c998e6d39d000a4a2fa0d550a",
+      "experiments/toy_transplant_v1/results/job-57613064/raw/monitor_inputs.npz": "4de70b3a48ebbf109c50e4c42eac51078ea0d3d27c27760d945652a5b42a62de",
+      "experiments/toy_transplant_v1/results/job-57613064/raw/donor_factorial.json": "0463161b68811b038c9d6d263dea968dcf6fd219a265592abeee83d0c4967303",
+      "experiments/toy_direct_transplant_v1/results/raw/discovery_inputs.npz": "4d3a6ce201b8c9c7de551c3a5788c23ac784b31cedb001661332d412a3b0604e",
+      "experiments/toy_direct_transplant_v1/results/raw/confirmation_inputs.npz": "dd14c4e03a01f9eb963a2230251e937889d59f0b203c8cc8525141f13b05429e"
+    }
+  },
+  "smoke": false
+}

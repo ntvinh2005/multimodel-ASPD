@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "matched state table",
+        "scalar bias default",
+        "receiver omission selection",
+        "native selection",
+        "physical groups",
+        "carry corrections and corruptions"
+      ]
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "checks": [
+        "matched state table",
+        "scalar bias default",
+        "receiver omission selection",
+        "native selection",
+        "physical groups",
+        "carry corrections and corruptions"
+      ]
+    }
+  ],
+  "bundle": "/assets/index-CrM9h9Im.js"
+}

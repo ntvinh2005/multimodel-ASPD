@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "distinct_ordered_inputs": {
+    "calibration": 768,
+    "matched": 3072,
+    "general": 7168
+  },
+  "tuples": 512,
+  "matched_cells": 6,
+  "arms": [
+    "native",
+    "full",
+    "random",
+    "bias",
+    "without_sender",
+    "without_transit",
+    "without_receiver",
+    "without_relay",
+    "sender_only",
+    "transit_only",
+    "sender_transit"
+  ],
+  "paired_interactions_recounted": true,
+  "norm_matching_recounted": true,
+  "corrections_and_corruptions_recounted": true,
+  "all_input_and_raw_array_digests_verified": true
+}

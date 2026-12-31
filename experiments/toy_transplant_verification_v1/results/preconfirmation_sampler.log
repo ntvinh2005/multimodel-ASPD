@@ -1,0 +1,12 @@
+Frozen scalar 0.3429270836835106
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_transplant_verification_v1/run.py", line 369, in <module>
+    run(ap.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_transplant_verification_v1/run.py", line 331, in run
+    matched = joined_cubes(data, n, 5, 9371549 if not args.smoke else 293, seen)
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_split_carry_v1/cases.py", line 242, in joined_cubes
+    raise RuntimeError(f"joined four-hop sampler could not match digit {digit}: {accepted}")
+RuntimeError: joined four-hop sampler could not match digit 5: [115, 106]

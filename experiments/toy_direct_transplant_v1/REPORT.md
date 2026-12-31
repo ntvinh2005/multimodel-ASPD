@@ -6,6 +6,9 @@ threshold and did not replicate.** Zero of three recipients met the
 full criterion of at least a two-point carry gain with paired evidence
 against native and matched random and preservation of no-carry accuracy.
 
+The follow-up tests the frozen seed-3003 intervention against a scalar
+overflow bias using matched arithmetic tuples. [Causal verification](../toy_transplant_verification_v1/REPORT.md)
+
 ## Donor eligibility and compatibility
 
 The intervention uses **original nat_v1 M4**, not the later same-lineage

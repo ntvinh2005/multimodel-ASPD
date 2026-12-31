@@ -1,0 +1,3 @@
+Frozen scalar 0.3429270836835106
+Matched round {'outcome': 'B', 'selective_vs_controls': {'native': False, 'random': False, 'bias': False}, 'target_vs_controls': {'native': True, 'random': True, 'bias': True}, 'necessity_both_off_states': {'sender': True, 'transit': False, 'receiver': True, 'relay': False}, 'finite_target_receiver_reads': {'sender': True, 'transit': True}, 'bias_share_of_target_gain': 0.4878048780487805}
+Verified terminal measurements /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplant-verification.CFoP0OWc/confirmation

@@ -10,6 +10,7 @@ import FinalCrossModel from "./FinalCrossModel";
 import ToyAmplification from "./ToyAmplification";
 import ToyTransplantation from "./ToyTransplantation";
 import ToyDirectTransplantation from "./ToyDirectTransplantation";
+import ToyTransplantVerification from "./ToyTransplantVerification";
 import payload from "./data/toyCompletion.json";
 import "./toyCompletion.css";
 
@@ -52,6 +53,7 @@ export default function ToyCompletion() {
   return <main className="toy-page">
     <header className="toy-header"><div><span className="toy-eyebrow">MULTIMODEL ASPD / nat_v1</span><h1>Arithmetic experiment notebook</h1><p>Ten independently trained addition transformers. Preserved experiments, measured interventions and unresolved claims.</p></div><a href="?">Back to research workbench ↗</a></header>
     <ToyAmplification />
+    <ToyTransplantVerification />
     <ToyDirectTransplantation />
     <ToyTransplantation />
     <FinalCrossModel />
