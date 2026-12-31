@@ -1,0 +1,6 @@
+discovery 3001 {'scope': 'sender', 'lambda': 0.1, 'variant': 'normalized', 'passes_discovery_no_carry': True} {'sender': {'scope': 'sender', 'lambda': 0.1, 'variant': 'normalized', 'passes_discovery_no_carry': True}, 'connected': {'scope': 'connected', 'lambda': 0.25, 'variant': 'normalized', 'passes_discovery_no_carry': True}}
+discovery 3002 {'scope': 'connected', 'lambda': 0.25, 'variant': 'normalized', 'passes_discovery_no_carry': True} {'sender': {'scope': 'sender', 'lambda': 0.1, 'variant': 'raw', 'passes_discovery_no_carry': True}, 'connected': {'scope': 'connected', 'lambda': 0.25, 'variant': 'normalized', 'passes_discovery_no_carry': True}}
+discovery 3003 {'scope': 'connected', 'lambda': 0.1, 'variant': 'raw', 'passes_discovery_no_carry': True} {'sender': {'scope': 'sender', 'lambda': 0.1, 'variant': 'normalized', 'passes_discovery_no_carry': True}, 'connected': {'scope': 'connected', 'lambda': 0.1, 'variant': 'raw', 'passes_discovery_no_carry': True}}
+confirmation 3001 {'sender': 0.00016276041666666666, 'connected': -0.0011393229166666667}
+confirmation 3002 {'sender': -0.0013020833333333333, 'connected': -0.006917317708333333}
+confirmation 3003 {'sender': 0.0, 'connected': 0.007405598958333333}

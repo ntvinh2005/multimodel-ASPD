@@ -26,7 +26,7 @@ const cohorts=["carry","no_carry","one_step","one_hop","two_hop","three_hop","fo
 const arms={weak:"Native weak",shared:"Carry transplant",local:"Local donor candidate",random:"Matched random",strong:"Native strong"};
 const color=["#22726a","#ae5334","#6c59a2"];
 
-function Trend({label, series, max}: {label:string; series:{name:string;points:[number,number][]}[]; max:number}) {
+export function Trend({label, series, max}: {label:string; series:{name:string;points:[number,number][]}[]; max:number}) {
   return <div className="toy-graph">
     <svg viewBox="0 0 640 230" role="img" aria-label={label}>
       {[0,.5,1].map(v=><g key={v}>

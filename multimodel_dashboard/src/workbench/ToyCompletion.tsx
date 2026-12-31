@@ -9,6 +9,7 @@ import M4Decisive from "./M4Decisive";
 import FinalCrossModel from "./FinalCrossModel";
 import ToyAmplification from "./ToyAmplification";
 import ToyTransplantation from "./ToyTransplantation";
+import ToyDirectTransplantation from "./ToyDirectTransplantation";
 import payload from "./data/toyCompletion.json";
 import "./toyCompletion.css";
 
@@ -51,6 +52,7 @@ export default function ToyCompletion() {
   return <main className="toy-page">
     <header className="toy-header"><div><span className="toy-eyebrow">MULTIMODEL ASPD / nat_v1</span><h1>Arithmetic experiment notebook</h1><p>Ten independently trained addition transformers. Preserved experiments, measured interventions and unresolved claims.</p></div><a href="?">Back to research workbench ↗</a></header>
     <ToyAmplification />
+    <ToyDirectTransplantation />
     <ToyTransplantation />
     <FinalCrossModel />
     <section className="toy-status"><span className="toy-badge">ARCHIVED ATTRIBUTION AND FIDELITY</span><h2>Faithfulness recovered. Model attribution remains unresolved.</h2><p>All ten decomposed models in the historical refit checkpoint retain at least 95% of native accuracy. Original single-feature Q1 still fails. The pathway tests below report causal evidence by model, dictionary and carry context.</p></section>

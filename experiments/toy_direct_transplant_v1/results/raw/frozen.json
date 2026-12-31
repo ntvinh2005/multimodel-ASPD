@@ -1,0 +1,276 @@
+{
+  "choices": {
+    "3001": {
+      "scopes": {
+        "sender": {
+          "scope": "sender",
+          "lambda": 0.1,
+          "variant": "normalized",
+          "passes_discovery_no_carry": true
+        },
+        "connected": {
+          "scope": "connected",
+          "lambda": 0.25,
+          "variant": "normalized",
+          "passes_discovery_no_carry": true
+        }
+      },
+      "primary": {
+        "scope": "sender",
+        "lambda": 0.1,
+        "variant": "normalized",
+        "passes_discovery_no_carry": true
+      },
+      "calibration": {
+        "sender": {
+          "1|v_proj|10": {
+            "write_over_native_rms_at_lambda_one": 1.1638680117745674,
+            "factor": 0.2148009890046047
+          },
+          "0|down_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.6148673531631411,
+            "factor": 0.40659176115611423
+          },
+          "0|o_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.4719110293237798,
+            "factor": 0.5297608753883862
+          },
+          "1|k_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.23709105027484587,
+            "factor": 1.0
+          }
+        },
+        "connected": {
+          "1|v_proj|10": {
+            "write_over_native_rms_at_lambda_one": 1.1638680117745674,
+            "factor": 0.2148009890046047
+          },
+          "0|down_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.6148673531631411,
+            "factor": 0.40659176115611423
+          },
+          "0|o_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.4719110293237798,
+            "factor": 0.5297608753883862
+          },
+          "1|k_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.23709105027484587,
+            "factor": 1.0
+          },
+          "1|v_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.9698737497790247,
+            "factor": 0.2577655081983194
+          },
+          "0|o_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.4076087871745742,
+            "factor": 0.6133331956185916
+          },
+          "1|k_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.41590258960246823,
+            "factor": 0.601102292339553
+          },
+          "0|down_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.5786878601304519,
+            "factor": 0.4320118274878675
+          },
+          "1|o_proj|12": {
+            "write_over_native_rms_at_lambda_one": 1.1721822307641432,
+            "factor": 0.21327741833880687
+          },
+          "1|up_proj|12": {
+            "write_over_native_rms_at_lambda_one": 0.7541332305920191,
+            "factor": 0.3315064100858437
+          },
+          "1|gate_proj|12": {
+            "write_over_native_rms_at_lambda_one": 0.9954511760106655,
+            "factor": 0.2511424025856206
+          }
+        }
+      }
+    },
+    "3002": {
+      "scopes": {
+        "sender": {
+          "scope": "sender",
+          "lambda": 0.1,
+          "variant": "raw",
+          "passes_discovery_no_carry": true
+        },
+        "connected": {
+          "scope": "connected",
+          "lambda": 0.25,
+          "variant": "normalized",
+          "passes_discovery_no_carry": true
+        }
+      },
+      "primary": {
+        "scope": "connected",
+        "lambda": 0.25,
+        "variant": "normalized",
+        "passes_discovery_no_carry": true
+      },
+      "calibration": {
+        "sender": {
+          "1|v_proj|10": {
+            "write_over_native_rms_at_lambda_one": 1.150184656189012,
+            "factor": 0.21735640329992115
+          },
+          "0|down_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5609503448498344,
+            "factor": 0.4456722458507885
+          },
+          "0|o_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.4504143897089032,
+            "factor": 0.5550444339968171
+          },
+          "1|k_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5511523470725047,
+            "factor": 0.4535950927686283
+          }
+        },
+        "connected": {
+          "1|v_proj|10": {
+            "write_over_native_rms_at_lambda_one": 1.150184656189012,
+            "factor": 0.21735640329992115
+          },
+          "0|down_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5609503448498344,
+            "factor": 0.4456722458507885
+          },
+          "0|o_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.4504143897089032,
+            "factor": 0.5550444339968171
+          },
+          "1|k_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5511523470725047,
+            "factor": 0.4535950927686283
+          },
+          "1|v_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.6734534751300764,
+            "factor": 0.37122089235891603
+          },
+          "0|o_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.5298667101876217,
+            "factor": 0.4718167705072035
+          },
+          "1|k_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.5723007999114976,
+            "factor": 0.43683321784393936
+          },
+          "0|down_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.6623894086126524,
+            "factor": 0.3774214936854362
+          },
+          "1|o_proj|12": {
+            "write_over_native_rms_at_lambda_one": 1.0090967277903493,
+            "factor": 0.2477463191734184
+          },
+          "1|up_proj|12": {
+            "write_over_native_rms_at_lambda_one": 0.5887370666645462,
+            "factor": 0.4246377783147912
+          },
+          "1|gate_proj|12": {
+            "write_over_native_rms_at_lambda_one": 0.5639392809541336,
+            "factor": 0.4433101371782843
+          }
+        }
+      }
+    },
+    "3003": {
+      "scopes": {
+        "sender": {
+          "scope": "sender",
+          "lambda": 0.1,
+          "variant": "normalized",
+          "passes_discovery_no_carry": true
+        },
+        "connected": {
+          "scope": "connected",
+          "lambda": 0.1,
+          "variant": "raw",
+          "passes_discovery_no_carry": true
+        }
+      },
+      "primary": {
+        "scope": "connected",
+        "lambda": 0.1,
+        "variant": "raw",
+        "passes_discovery_no_carry": true
+      },
+      "calibration": {
+        "sender": {
+          "1|v_proj|10": {
+            "write_over_native_rms_at_lambda_one": 1.0125761263265558,
+            "factor": 0.24689501707585687
+          },
+          "0|down_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5529784595321701,
+            "factor": 0.45209717610249156
+          },
+          "0|o_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5547719556063083,
+            "factor": 0.4506356124775195
+          },
+          "1|k_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.31318477918765025,
+            "factor": 0.7982507982937703
+          }
+        },
+        "connected": {
+          "1|v_proj|10": {
+            "write_over_native_rms_at_lambda_one": 1.0125761263265558,
+            "factor": 0.24689501707585687
+          },
+          "0|down_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5529784595321701,
+            "factor": 0.45209717610249156
+          },
+          "0|o_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.5547719556063083,
+            "factor": 0.4506356124775195
+          },
+          "1|k_proj|10": {
+            "write_over_native_rms_at_lambda_one": 0.31318477918765025,
+            "factor": 0.7982507982937703
+          },
+          "1|v_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.6170932349735596,
+            "factor": 0.4051251672054251
+          },
+          "0|o_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.5200143374923907,
+            "factor": 0.48075597531704256
+          },
+          "1|k_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.3579035713364223,
+            "factor": 0.6985121692597052
+          },
+          "0|down_proj|6": {
+            "write_over_native_rms_at_lambda_one": 0.728793324693077,
+            "factor": 0.34303277970511686
+          },
+          "1|o_proj|12": {
+            "write_over_native_rms_at_lambda_one": 1.4622715848454644,
+            "factor": 0.17096687276900102
+          },
+          "1|up_proj|12": {
+            "write_over_native_rms_at_lambda_one": 0.668049233293216,
+            "factor": 0.37422391575483116
+          },
+          "1|gate_proj|12": {
+            "write_over_native_rms_at_lambda_one": 0.6343740374413344,
+            "factor": 0.39408926791572785
+          }
+        }
+      }
+    }
+  },
+  "discovery_sha256": {
+    "discovery_inputs.npz": "4d3a6ce201b8c9c7de551c3a5788c23ac784b31cedb001661332d412a3b0604e",
+    "discovery-3001.npz": "5fd948b2f9b0e24121a5043b2104e281996621a27cb04e4c98683db721587616",
+    "discovery-3002.npz": "fa89af55c22adecf3519915eac68daadf0d8b013902e6d4b2552bf7c29f99947",
+    "discovery-3003.npz": "06e61e241ba3ab8039eb98526aeaaa5ceb0facd2c4a309d28e1aa9ed5a55a454"
+  },
+  "provenance_sha256": "5f337dfbcdc5d84f852c3aafe179042e12a5163f8a264920dbe58a24d0072306",
+  "operator_sha256": "3992aa1c1930b5b7d5d20d2cfb7ae8ead08012428043d98a129a0c05e66ed02b"
+}

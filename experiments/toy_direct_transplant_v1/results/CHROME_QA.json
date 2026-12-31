@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "selectors": [
+        "recipient",
+        "scope",
+        "conditional carry cohort"
+      ],
+      "chart": true,
+      "table": true
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "selectors": [
+        "recipient",
+        "scope",
+        "conditional carry cohort"
+      ],
+      "chart": true,
+      "table": true
+    }
+  ],
+  "bundle": "/assets/index-dKCSz1uc.js"
+}

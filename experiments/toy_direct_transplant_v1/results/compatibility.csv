@@ -1,0 +1,7 @@
+recipient_seed,donor,compatible,different_fields,missing_slots,reason
+3001,M4,True,{},,exact architecture and token layout
+3001,M10,False,"{""num_hidden_layers"": [3, 2]}",2|gate_proj;2|k_proj;2|o_proj;2|up_proj;2|v_proj,missing homologous donor layer
+3002,M4,True,{},,exact architecture and token layout
+3002,M10,False,"{""num_hidden_layers"": [3, 2]}",2|gate_proj;2|k_proj;2|o_proj;2|up_proj;2|v_proj,missing homologous donor layer
+3003,M4,True,{},,exact architecture and token layout
+3003,M10,False,"{""num_hidden_layers"": [3, 2]}",2|gate_proj;2|k_proj;2|o_proj;2|up_proj;2|v_proj,missing homologous donor layer

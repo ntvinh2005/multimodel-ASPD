@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "samples": {
+    "discovery": 4352,
+    "confirmation": 15872
+  },
+  "recipients": 3,
+  "all_receipts_and_array_hashes_verified": true,
+  "checkpoint_weights_verified": true,
+  "no_input_overlap": true,
+  "exact_counts_and_norm_matches_recounted": true
+}

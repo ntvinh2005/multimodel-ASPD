@@ -1,5 +1,8 @@
 # Shared carry-operator transplantation
 
+The later direct study uses the original causally validated nat_v1 M4
+operators on these three saved weak checkpoints. [Original-donor results](../toy_direct_transplant_v1/REPORT.md)
+
 ## Result
 
 The frozen static transplantation met the enhancement criterion in **0 of 3 lineages**. All three donors passed the matrix reconstruction and digit agreement checks. None passed the prespecified causal eligibility checks for the sender or connected scope. The held-out transplantation results therefore evaluate reference-nominated operator groups at their registered sites. They leave the effectiveness of a fully donor-validated mechanism unresolved.

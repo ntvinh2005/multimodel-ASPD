@@ -24,6 +24,7 @@ it("opens the self-contained arithmetic view from its query route", () => {
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain("Arithmetic experiment notebook");
   expect(html).toContain("Native arithmetic amplification");
+  expect(html).toContain("Direct transplantation from original nat_v1");
   expect(html).toContain("Frozen confirmation");
   expect(html).toContain("Native headroom across all ten models");
   expect(html).toContain("Final cross-model circuit comparison");

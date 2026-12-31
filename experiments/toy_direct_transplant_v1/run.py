@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 from collections import defaultdict
 from pathlib import Path
-import subprocess
 
 import numpy as np
 import torch
