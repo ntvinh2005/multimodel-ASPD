@@ -139,7 +139,7 @@ def multi_cases(data, motif, count, seed, excluded, split="confirmation"):
     raise RuntimeError(f"Cannot match multi-position motif {motif}: {accepted}")
 
 
-def joined_cubes(data, count, digit, seed, excluded):
+def joined_cubes(data, count, digit, seed, excluded, *, shams=True):
     """Join two split-valid pass cells with each independently eligible off pair."""
     from experiments.toy_mechanism_v1.cases import CELLS, SHAMS, choose_shams
 
@@ -200,7 +200,7 @@ def joined_cubes(data, count, digit, seed, excluded):
             if len(prev) != 3:
                 continue
             drow, erow = (torch.stack([prev[s][i] for s in (8, 9, 10)], dim=1) for i in (0, 1))
-            aux = choose_shams(data, drow, erow, digit, "confirmation", seen | set(ids), sham_rng)
+            aux = choose_shams(data, drow, erow, digit, "confirmation", seen | set(ids), sham_rng) if shams else {}
             if aux is None:
                 continue
             mode_of = []
@@ -214,7 +214,7 @@ def joined_cubes(data, count, digit, seed, excluded):
             core_ids = [
                 case_id(a, b) for a, b in zip(drow.reshape(6, 5), erow.reshape(6, 5), strict=True)
             ]
-            new = core_ids + [aux[k][2] for k in SHAMS]
+            new = core_ids + [aux[k][2] for k in SHAMS if k in aux]
             rows.append((drow, erow, direction, new, aux, mode_of))
             seen.update(new)
             accepted[direction] += 1
@@ -224,12 +224,11 @@ def joined_cubes(data, count, digit, seed, excluded):
                     key: (left[:, v // 3, v % 3], right[:, v // 3, v % 3])
                     for v, key in enumerate(CELLS)
                 }
-                cells.update(
-                    {
+                if shams:
+                    cells.update({
                         key: tuple(torch.stack([r[4][key][j] for r in rows]) for j in (0, 1))
                         for key in SHAMS
-                    }
-                )
+                    })
                 for v, key in enumerate(CELLS):
                     assert data.labels(*cells[key], "sum")[:, 6].eq((0, v // 3, 1)[v % 3]).all()
                 return dict(

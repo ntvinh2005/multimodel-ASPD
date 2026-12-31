@@ -48,6 +48,14 @@ def test_joined_cubes_keep_exact_sums_and_split():
         d, e = rows["cells"][name]
         assert (d[:, 3] + e[:, 3]).eq((8, 9, 10)[i % 3]).all()
 
+    core = joined_cubes(data, 8, 5, 81931, set(ids), shams=False)
+    assert core["source_changed_d"].bincount().tolist() == [4, 4]
+    assert tuple(core["cells"]) == CELLS
+    core_ids = [item for row in core["input_ids"] for item in row]
+    assert len(core_ids) == len(set(core_ids)) == 48
+    assert not set(ids).intersection(core_ids)
+    assert all(data.in_split(*row, "confirmation").all() for row in core["cells"].values())
+
 
 def test_generate_extension_requires_recurrence_at_the_e_operand():
     from experiments.toy_split_carry_v1.digit3 import recurring

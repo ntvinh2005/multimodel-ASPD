@@ -9,7 +9,7 @@ weights, physical coordinates and rank-one factors remain fixed.
 ## One confirmation round
 
 - Score 512 held-out matched digit-5 tuples with the archived joined-cube
-  sampler. Each scored tuple comprises all six combinations of incoming
+  sampler with its auxiliary sham requirement disabled. Each scored tuple comprises all six combinations of incoming
   carry 0/1 and top transit sum 8/9/10. Transits 2–4 sum to nine.
   Balance which source operand changes. Use the historical ordered
   confirmation bucket exactly as in the original matched M4 assay. A tuple
@@ -32,10 +32,10 @@ weights, physical coordinates and rank-one factors remain fixed.
 
 ## Primary contrasts and interventions
 
-For each tuple and arm, let (M(c,s)) be the native-vocabulary logit-1
+For each tuple and arm, let `M(c,s)` be the native-vocabulary logit-1
 minus logit-0 margin at the overflow query. Measure incoming-carry response
-(D_s=M(1,s)-M(0,s)) and two interactions (I_8=D_9-D_8) and
-(I_{10}=D_9-D_{10}). Use paired comparisons between arms and report both
+`Dₛ = M(1,s) − M(0,s)` and two interactions `I₈ = D₉ − D₈` and
+`I₁₀ = D₉ − D₁₀`. Use paired comparisons between arms and report both
 off states individually. A constant shift cancels from these contrasts by
 construction. Exact digit predictions use full-vocabulary argmax.
 

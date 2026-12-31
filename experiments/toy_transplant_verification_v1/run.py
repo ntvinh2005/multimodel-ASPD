@@ -5,6 +5,7 @@ import argparse
 import subprocess
 from collections import defaultdict
 from pathlib import Path
+from shutil import copyfile
 
 import numpy as np
 import torch
@@ -315,20 +316,47 @@ def run(args):
     args.out.mkdir()
     n, local_n, general_n = (8, 8, 8) if args.smoke else (512, 128, 1024)
     # Independent, equally weighted cells determine the single diagnostic intercept.
-    rng = torch.Generator().manual_seed(98103712 if not args.smoke else 817)
-    cells = local_cases(data, local_n, "validation", 5, rng, seen)
-    discovery = pack(data, torch.cat(list(cells.values())))
-    path = args.out / "calibration_inputs.npz"
-    digests = {"calibration_inputs.npz": save_inputs(path, discovery)}
-    shifts = calibrate(actor, discovery, full)
-    bias = float(shifts.astype(np.float64).mean())
-    digests["calibration_shifts.npz"] = save_arrays(args.out / "calibration_shifts.npz", {"delta": shifts})
+    if args.calibration_from:
+        prior_lock = load_json(args.calibration_from / "frozen.json")
+        digests = prior_lock["calibration_sha256"]
+        if (prior_lock["smoke"] or args.smoke or prior_lock["n_by_cell"] != local_n
+                or prior_lock["strength"] != STRENGTH
+                or prior_lock["receipt"]["previous_bundle_sha256"] != receipt["previous_bundle_sha256"]
+                or prior_lock["receipt"]["checkpoint"] != receipt["checkpoint"]
+                or prior_lock["receipt"]["history"] != hashes
+                or (args.calibration_from / "matched_predictions.npz").exists()):
+            raise ValueError("Cannot reuse this calibration")
+        for name, expected in digests.items():
+            path = args.calibration_from / name
+            if sha256(path) != expected:
+                raise ValueError("Calibration payload changed")
+            copyfile(path, args.out / name)
+        with np.load(args.out / "calibration_inputs.npz", allow_pickle=False) as sample:
+            d, e = torch.tensor(sample["operands"]).long().unbind(-1)
+            assert data.in_split(d, e, "validation").all()
+            ids = {case_id(a, b) for a, b in zip(d, e, strict=True)}
+            assert len(ids) == local_n * len(CELLS) and not ids.intersection(seen)
+            seen.update(ids)
+        with np.load(args.out / "calibration_shifts.npz", allow_pickle=False) as trial:
+            bias = float(trial["delta"].astype(np.float64).mean())
+        if bias != prior_lock["bias"]:
+            raise ValueError("Frozen scalar differs from its calibration rows")
+        receipt["reused_calibration_freeze_sha256"] = sha256(args.calibration_from / "frozen.json")
+    else:
+        rng = torch.Generator().manual_seed(98103712 if not args.smoke else 817)
+        cells = local_cases(data, local_n, "validation", 5, rng, seen)
+        discovery = pack(data, torch.cat(list(cells.values())))
+        path = args.out / "calibration_inputs.npz"
+        digests = {"calibration_inputs.npz": save_inputs(path, discovery)}
+        shifts = calibrate(actor, discovery, full)
+        bias = float(shifts.astype(np.float64).mean())
+        digests["calibration_shifts.npz"] = save_arrays(args.out / "calibration_shifts.npz", {"delta": shifts})
     write(args.out / "frozen.json", {"bias": bias, "n_by_cell": local_n, "calibration_sha256": digests,
                                      "strength": STRENGTH, "receipt": receipt, "smoke": args.smoke})
     (args.out / "frozen.json").chmod(0o444)
     print("Frozen scalar", bias, flush=True)
 
-    matched = joined_cubes(data, n, 5, 9371549 if not args.smoke else 293, seen)
+    matched = joined_cubes(data, n, 5, 9371549 if not args.smoke else 293, seen, shams=False)
     seen.update(key for row in matched["input_ids"] for key in row)
     operands = torch.stack([torch.stack(matched["cells"][c], -1) for c in CELLS], 1)
     factorial = pack(data, operands)
@@ -366,4 +394,5 @@ if __name__ == "__main__":
     for arg in ("archive", "weak-run", "out"):
         ap.add_argument(f"--{arg}", type=Path, required=True)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--calibration-from", type=Path)
     run(ap.parse_args())
