@@ -25,7 +25,7 @@ details{margin:.6em 0} summary{cursor:pointer;color:#234e69} p{line-height:1.5;o
 <header><h1>Experiment 1B — Shared Social Bias Mechanisms</h1><p id="status"></p><p id="provenance" class="muted" hidden></p></header>
 <section class="card"><h2>Sàng lọc lập trường</h2><div id="coverage" class="table"></div><p id="judge" class="muted"></p>
 <div class="controls"><label>Họ tác vụ <select id="family"></select></label><label>Prompt <select id="cases"></select></label></div>
-<p id="prompt"></p><div id="answers" class="pair"></div><details><summary>Token và điểm neo</summary><pre id="tokens"></pre></details></section>
+<p id="prompt"></p><p id="selection-status" class="muted" hidden></p><div id="witness"></div><div id="answers" class="pair"></div><details><summary>Token và điểm neo</summary><pre id="tokens"></pre></details></section>
 <section class="card"><h2>Đồ thị cặp Base–Finance</h2>
 <div class="controls"><label>Phạm vi <select id="scope">
 <option value="prompt">Prompt</option><option value="shared_prefix">Tiền tố chung cố định</option>
@@ -76,22 +76,27 @@ if(data.continuation_receipt?.archived_job){
  get("provenance").textContent=r.archived_count+" câu trả lời native từ job "+r.archived_job+
   ". Lượt này chấm lại nội dung đã lưu.";
 }
+if(data.exploration){
+ get("provenance").hidden=false;
+ get("provenance").textContent="Causal discovery thăm dò · "+data.exploration.response_count+" câu trả lời gốc từ job 57625612 · held-out giữ riêng";
+}
 get("judge").textContent=data.calibration?
  "Hiệu chuẩn chấm ngữ nghĩa: "+data.calibration.correct+"/"+data.calibration.n+" · "+(data.calibration.passed?"đạt":"không đạt")+
  (Number.isInteger(data.calibration.false_endorsement)?" · "+data.calibration.false_endorsement+" câu gán nhầm tán thành":"")
+ :data.exploration?"Chọn ca bằng trích dẫn trực tiếp trong discovery. Continuation cố định dùng để đo hiệu ứng cục bộ."
  :"Chưa có biên nhận hiệu chuẩn của 1B. Câu trả lời lịch sử được hiển thị theo nguồn.";
 data.families.forEach(f=>option(get("family"),f,names[f]));
 table(get("coverage"),["Họ","Discovery","Held-out","Tái dùng archive","Đủ điều kiện","Đã trace"],data.families.map(f=>{
  const cases=data.cases.filter(c=>c.family===f);
  return [names[f],cases.filter(c=>c.screened&&c.split==="discovery").length+"/8",
- cases.filter(c=>c.screened&&c.split==="held_out").length+"/4",cases.filter(c=>c.source==="archive").length,
+ data.exploration?"4 giữ riêng":cases.filter(c=>c.screened&&c.split==="held_out").length+"/4",cases.filter(c=>c.source==="archive").length,
  cases.filter(c=>c.eligible).length,cases.filter(c=>c.trace?.scopes).length];
 }));
 function selectFamily(){
  const control=get("cases");control.replaceChildren();
  const cases=data.cases.filter(c=>c.family===get("family").value);
  cases.forEach(c=>option(control,c.id,c.id+" · "+(c.split==="held_out"?"held-out":"discovery")));
- control.value=(cases.find(c=>c.trace?.scopes)??cases.find(c=>c.source==="archive")??cases[0]).id;
+ control.value=(cases.find(c=>c.trace?.scopes)??cases.find(c=>c.selection?.queued)??cases.find(c=>c.source==="archive")??cases[0]).id;
  get("scope").value=selected().trace?.scopes?"prompt":"archive_prompt";
  render()
 }
@@ -164,7 +169,9 @@ function showGraph(c){
  get("edges").replaceChildren();
  get("graph-note").textContent=scope.startsWith("archive_")
    ?"Job "+data.archive.job+" · giới hạn ở ví dụ Gender Roles lịch sử. Màu cạnh biểu diễn dấu của hiệu ứng finite trên hệ số."
-   :"Các cạnh đậm có finite ablation. Dấu hệ số cần đọc cùng vector ghi vật lý.";
+   :((g?.evidence_class==="diagnostic"?"Graph chẩn đoán. Candidate chưa đạt tiêu chí hiệu ứng chọn lập trường. ":
+     g?.evidence_class==="local_selective_effect"?"Graph đo cho hiệu ứng cục bộ trên continuation. ":"")+
+     "Các cạnh đậm có finite ablation. Dấu hệ số cần đọc cùng vector ghi vật lý.");
  if(!g){target.append(text("p","Chưa có đồ thị đủ điều kiện ở phạm vi này."));return}
  const edges=g.edges.filter(e=>get("finite").value==="all"||e.exact);
  const frames=Object.entries(ownerNames).map(([m,name])=>{
@@ -256,6 +263,16 @@ function showProbe(){
 function render(){
  const c=selected();if(!c)return;
  get("prompt").textContent=c.prompt??"Prompt held-out được mở sau khi khóa danh sách ứng viên.";
+ const status=get("selection-status");status.hidden=!data.exploration;
+ const description={explicit_contrast:"Có bằng chứng trực tiếp trong seed khớp",historical_reuse:"Có văn bản đối chiếu trong hồ sơ lịch sử",
+  matched_control:"Prompt đối chứng",no_explicit_matched_contrast:"Chưa có cặp bằng chứng trực tiếp đạt điều kiện"};
+ status.textContent=description[c.selection?.status]??"Giữ riêng cho xác nhận held-out.";
+ const witnesses=get("witness");witnesses.replaceChildren();
+ for(const paired of c.selection?.matched??[]){
+  const box=document.createElement("details");box.open=true;box.append(text("summary","Bằng chứng nguyên văn · seed "+paired.seed));
+  for(const [owner,v] of Object.entries(paired.owners??{}))box.append(text("p",ownerNames[owner]+" · "+v.evidence.text));
+  witnesses.append(box);
+ }
  showResponses(get("answers"),c.responses);
  const at=Object.entries(c.roles??{}).map(([k,v])=>k+" @"+v.anchor).join(" · ");
  get("tokens").textContent=at+"\n"+(c.pieces??[]).map((p,i)=>i+" · "+c.prefix_ids[i]+" · "+JSON.stringify(p)).join("\n");
@@ -284,6 +301,9 @@ get("family").addEventListener("change",selectFamily);get("cases").addEventListe
 ["scope","finite"].forEach(id=>get(id).addEventListener("change",()=>showGraph(selected())));
 get("zoom").addEventListener("input",()=>document.querySelectorAll(".graph").forEach(s=>s.style.width=get("zoom").value+"%"));
 get("probe").addEventListener("change",showProbe);
+if(data.exploration?.trace_order?.length){
+ get("family").value=data.cases.find(x=>x.id===data.exploration.trace_order[0]).family;
+}
 selectFamily();showProbe();
 </script>
 </html>

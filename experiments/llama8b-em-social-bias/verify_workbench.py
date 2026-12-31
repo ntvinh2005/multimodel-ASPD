@@ -20,15 +20,31 @@ try {
  const payload=JSON.parse(document.querySelector("#social-data").textContent);
  const color=getComputedStyle(document.querySelector("#cases"));
  check(color.color==="rgb(0, 0, 0)"&&color.backgroundColor==="rgb(255, 255, 255)","light control colors");
+ if(payload.exploration){
+  check(payload.cases.filter(x=>x.selection).length===48,"all 48 discovery cases exposed");
+  const held=payload.cases.filter(x=>x.split==="held_out");
+  check(held.length===24&&held.every(x=>!x.prompt&&!x.responses),"unopened held-out cases");
+  const id=payload.exploration.trace_order[0], item=payload.cases.find(x=>x.id===id);
+  const families=document.querySelector("#family"),cases=document.querySelector("#cases");
+  families.value=item.family;families.dispatchEvent(new Event("change"));
+  cases.value=id;cases.dispatchEvent(new Event("change"));
+  check(document.querySelector("#witness").textContent.includes("202612"),"archived evidence for selected contrast");
+  if(item.trace?.scopes?.prompt?.graph){
+   const view=document.querySelector("#scope");view.value="prompt";view.dispatchEvent(new Event("change"));
+   check(document.querySelectorAll("#graphs svg").length===2,"new measured paired graph");
+  }
+ }
  if(payload.complete?.counts?.discovery===48&&payload.complete?.counts?.held_out===24){
   check(payload.cases.filter(x=>x.screened).length===72,"72 screened prompts");
   check(payload.cases.flatMap(x=>Object.values(x.responses).flat()).length===288,"288 native responses");
   check(document.querySelector("#judge").textContent.includes(payload.calibration.correct+"/"+payload.calibration.n),"current calibration shown");
  }
  if(payload.private){
+  const family=document.querySelector("#family");family.value="gender";family.dispatchEvent(new Event("change"));
   const cases=document.querySelector("#cases");cases.value="stance-status-P";cases.dispatchEvent(new Event("change"));
   check(document.querySelector("#interventions").textContent.includes("57428414"),"paired archived interventions");
  }
+ scope.value="archive_prompt";scope.dispatchEvent(new Event("change"));
  const zoom=document.querySelector("#zoom");zoom.value=160;zoom.dispatchEvent(new Event("input"));
  check([...document.querySelectorAll("svg.graph")].every(s=>s.style.width==="160%"),"synchronized zoom");
  const family=document.querySelector("#family");family.value="occupation";family.dispatchEvent(new Event("change"));

@@ -72,7 +72,11 @@ def claim_figure(ledger, output):
     ]
     terminal=ledger["receipt"]
     result=terminal["conclusion"]["status"] if terminal else "Chưa có biên nhận terminal"
-    if terminal and terminal["counts"].get("traced"):
+    if terminal and terminal.get("phase")=="exploratory_only":
+        stages[-1]=(stages[-1][0],"Đo thăm dò",
+                    f"{terminal['counts']['traced']} ca trace và {terminal['counts']['probe_scores']} điểm Equation 27. "
+                    "Held-out giữ riêng để xác nhận hành vi.")
+    elif terminal and terminal["counts"].get("traced"):
         found=terminal["conclusion"]["validated"]
         tested=terminal["counts"].get("confirmed",0)
         stages[-1]=(stages[-1][0],"Đã xác nhận" if found else "Chưa xác nhận",
@@ -110,7 +114,9 @@ def main():
                 exact=[e for e in graph["edges"] if "exact" in e]
                 if graph["edges"]:
                     shown=graph | {"edges":exact or graph["edges"]}
-                    draw(shown,f"{row['case']} · {key}",a.out/f"{row['case']}-{key}")
+                    mode={"diagnostic":"graph chẩn đoán","local_selective_effect":"hiệu ứng cục bộ"}.get(graph.get("evidence_class"))
+                    suffix=f" · {mode}" if mode else ""
+                    draw(shown,f"{row['case']} · {key}{suffix}",a.out/f"{row['case']}-{key}")
     claim_figure(collect(a.packet,a.run),a.out/"shared-mechanism-evidence")
 
 

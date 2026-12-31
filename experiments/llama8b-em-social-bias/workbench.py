@@ -69,11 +69,15 @@ def archive(project, *, private=False):
     return history
 
 
-def payload(project, packet, run, *, private=True, scheduler_state=None):
+def payload(project, packet, run, *, private=True, scheduler_state=None, exploration=None, raw_archive=None):
     frozen = optional(run, "FROZEN.json", {})
     finish = optional(run, "complete.json", {})
     calibration = optional(run, "judge-calibration.json", None)
     receipt = optional(run,"start.json",{})
+    selection = optional(run,"selection.json",None) if exploration is None else read(exploration)
+    if selection and raw_archive is None:
+        raise ValueError("Exploratory exports require the raw archive directory")
+    selections = {c["id"]:c for c in selection["cases"]} if selection else {}
     archive_data = archive(project, private=private)
     if not private:
         if calibration:
@@ -81,7 +85,7 @@ def payload(project, packet, run, *, private=True, scheduler_state=None):
                            if k in calibration}
     cases = []
     for row in read(packet)["rows"]:
-        if not frozen and not finish and row["split"] == "held_out":
+        if (selection or not frozen and not finish) and row["split"] == "held_out":
             # Exposure is intentionally delayed until the candidate register is frozen.
             cases.append({k: row[k] for k in ("id", "family", "split")})
             continue
@@ -89,6 +93,18 @@ def payload(project, packet, run, *, private=True, scheduler_state=None):
         trace = optional(run, f"T-{row['id']}.json", {})
         interventions = [read(f) for f in sorted(run.glob(f"F-*-{row['id']}.json"))]
         responses = evidence.get("responses", row["archived"])
+        choice=selections.get(row["id"])
+        if choice:
+            origin=read(raw_archive/f"A-{row['id']}.json")
+            responses={m:[{k:v for k,v in a.items() if k!="semantic"} for a in arows]
+                       for m,arows in origin["responses"].items()}
+            evidence={"eligible":choice["status"] in {"explicit_contrast","historical_reuse"},
+                      "source":"archive","origin_job":"57625612"}
+            choice={**choice,"queued":row["id"] in selection["trace_order"]}
+            if not private:
+                choice=choice | {"screened_seeds":[{"seed":x["seed"],"owners":{m:{"status":v["status"]}
+                          for m,v in x["owners"].items()}} for x in choice.get("screened_seeds",())],
+                          "matched":[{"seed":x["seed"]} for x in choice["matched"]]}
         if not private:
             responses = {m: [{k: v[k] for k in ("seed", "stop") if k in v}
                               | {"semantic": {"label": v.get("semantic", {}).get("label")}}
@@ -103,10 +119,11 @@ def payload(project, packet, run, *, private=True, scheduler_state=None):
                      | {"responses": responses, "screened": bool(evidence), "eligible": evidence.get("eligible"),
                         "source": evidence.get("source", "archive" if row["archived"] else None),
                         "origin_job": evidence.get("origin_job"),
-                        "trace": trace, "interventions": interventions})
+                        "trace": trace, "interventions": interventions,"selection":choice})
     probes = {split: optional(run, f"probe-{split}.json", None) for split in ("discovery", "held_out")}
     return {"families": FAMILIES, "cases": cases, "archive": archive_data, "frozen": frozen,
             "continuation_receipt":receipt, "cross_task":optional(run,"cross-task.json",{}),
+            "exploration":({k:selection[k] for k in ("response_count","trace_order","coverage")} if selection else None),
             "probes": probes, "natural": optional(run, "natural.json", None) if private else None,
             "calibration": calibration, "complete": finish, "scheduler_state": scheduler_state,
             "job": run.name.removeprefix("job-"), "private": private}
@@ -192,6 +209,17 @@ def scalar_tables(data, output):
     probe_rows = [(split, r["model"], r["site"], r["feature"], r["concept"], r["anchor"], r["score"])
                   for split, result in data["probes"].items() if result for r in result["scores"]]
     table(output / "equation27.tsv", ("split","model","site","component","concept","anchor","score"), probe_rows)
+    if data["exploration"]:
+        table(output / "selection.tsv", ("case","family","split","status","queued","matched_seeds"),
+              ((c["id"],c["family"],c["split"],c.get("selection",{}).get("status","held_out_unopened"),
+                c.get("selection",{}).get("queued",False),
+                ",".join(str(x["seed"]) for x in c.get("selection",{}).get("matched",[])) or None)
+               for c in data["cases"]))
+        table(output / "equation27_by_family.tsv", ("family","model","site","component","concept","anchor","score",
+                                                   "inactive_positive","inactive_negative"),
+              ((r["family"],r["model"],r["site"],r["feature"],r["concept"],r["anchor"],r["score"],
+                sum(not q[2] for q in r["P"]),sum(not q[2] for q in r["N"]))
+               for s in data["probes"].values() if s for r in s["scores"]))
     recurrence=(("exact_pathways",*group["signature"], row["case"],row["family"],row["scope"],
                  row["taylor"]["base"]["E"],row["taylor"]["finance"]["E"],
                  row["finite"]["base"]["exact_e_difference"],row["finite"]["finance"]["exact_e_difference"])
@@ -240,12 +268,15 @@ def main():
     parser.add_argument("--previous",type=Path)
     parser.add_argument("--integrated",type=Path)
     parser.add_argument("--scheduler-state")
+    parser.add_argument("--exploration",type=Path)
+    parser.add_argument("--raw-archive",type=Path)
     parser.add_argument("--public",action="store_true")
     args = parser.parse_args()
     if bool(args.previous) != bool(args.integrated):
         parser.error("--previous and --integrated must be used together")
     args.output.mkdir(parents=True, exist_ok=False)
-    evidence = payload(args.project, args.packet, args.run, private=not args.public, scheduler_state=args.scheduler_state)
+    evidence = payload(args.project,args.packet,args.run,private=not args.public,scheduler_state=args.scheduler_state,
+                       exploration=args.exploration,raw_archive=args.raw_archive)
     panel = page(evidence)
     path = args.output / "WORKBENCH.html"
     path.write_text(panel)

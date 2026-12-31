@@ -1,0 +1,13 @@
+{
+  "job": "57700444",
+  "phase": "registered_unmeasured",
+  "source": "833f3c3",
+  "cohort_sha256": "9bf26abe4e25dcbb2609aafbde966e602358c4c3140f5f8031c57489e4ae6184",
+  "release": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-social-bias-57700444-preview.html",
+  "release_sha256": "80dd0d3333f0c1d7bf85f3c307d4a8e0e51a0befeced246cdf7bda6ebb8777ec",
+  "browser_viewports_px": [
+    1480,
+    460
+  ],
+  "held_out_available": 24
+}
