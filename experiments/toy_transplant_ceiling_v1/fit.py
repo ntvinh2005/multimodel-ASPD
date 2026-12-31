@@ -88,7 +88,31 @@ def group_features(cache, slots, bank):
     return torch.cat([cache[(*s, "x")] @ bank[s].v.T for s in slots], dim=1)
 
 
-def fit(archive, data, actor, banks, old, out, smoke):
+def refit_controls(donor, weak, treatment, random, cut):
+    """Rebuild the old donor alignment and an equal-rank native-output control."""
+    static, sham, recipient = {}, {}, {}
+    rotations = {}
+    for site, op in treatment.items():
+        matrix = site[:2]
+        if matrix not in rotations:
+            locations = [s for s in treatment if s[:2] == matrix]
+            old = torch.cat([donor[(*s, "y")][:cut] for s in locations])
+            new = torch.cat([weak[(*s, "y")][:cut] for s in locations])
+            rotations[matrix] = procrustes(old, new)[0]
+        rotate = rotations[matrix]
+        x, y = (weak[(*site, tag)][:cut] for tag in ("x", "y"))
+        d = donor[(*site, "x")][:cut]
+        static[site] = Operator(ridge(x, d @ op.v.T), op.u @ rotate)
+        other = random[site]
+        sham[site] = Operator(ridge(x, d @ other.v.T), other.u @ rotate)
+        covariance = (y-y.mean(0)).T @ (y-y.mean(0))
+        _, directions = torch.linalg.eigh(covariance)
+        u = directions[:, -len(op.u):].T.flip(0)
+        recipient[site] = Operator(ridge(x, y @ u.T), u)
+    return static, sham, recipient
+
+
+def fit(archive, data, actor, banks, old, out, smoke, *, reuse_recipient=True):
     source = arrays(PREVIOUS / "calibration_inputs.npz")
     all_rows = source["operands"]
     cut = int((~source["split"]).sum())
@@ -112,7 +136,8 @@ def fit(archive, data, actor, banks, old, out, smoke):
     donor = donor_tap(archive)
     before = weights_signature(donor)
     new_slots = [s for s in shifted if s[-1] != 12]
-    dr, rc = gather(donor, tok, new_slots), gather(actor, tok, new_slots)
+    dr = gather(donor, tok, new_slots)
+    rc = gather(actor, tok, new_slots if reuse_recipient else (*upstream, *query_sites, *new_slots))
     assert before == weights_signature(donor)
     cache_path = PREVIOUS / "calibration_activations.npz"
     pos_in = {tuple(s): i for i, s in enumerate(old["slots"])}
@@ -120,6 +145,8 @@ def fit(archive, data, actor, banks, old, out, smoke):
         for key in (*upstream, *query_sites):
             i = pos_in[key]
             for role_cache, short in ((dr,"d"), (rc,"r")):
+                if short == "r" and not reuse_recipient:
+                    continue
                 for field in ("x", "y"):
                     role_cache[(*key, field)] = torch.from_numpy(cached[f"{i}_{short}{field}"][index])
         orig_bits = torch.from_numpy(cached[f"{pos_in[(*RECEIVER, 12)]}_circuit_gate"][index])
@@ -148,6 +175,9 @@ def fit(archive, data, actor, banks, old, out, smoke):
             gates[p]["archived"] = gate_fit(x_r[:cut], teacher_gate[:cut])
             quality[str(p)]["archived_against_carry"] = metrics(
                 probabilities(gates[p]["archived"], x_r[cut:]), carry[cut:])
+    if not reuse_recipient:
+        banks["static"], banks["random_static"], banks["recipient"] = refit_controls(
+            dr, rc, banks["direct"], original_random, cut)
     sx, tx = (group_features(rc, groups[g], banks["static"]) for g in ("sender", "transit"))
     # The sender target is the units carry. The second slot models digit-five's propagate condition.
     sender = gate_fit(sx[:cut], states["sender"][:cut])
@@ -180,6 +210,9 @@ def fit(archive, data, actor, banks, old, out, smoke):
                 variants[kind][site][name] = (ridge(xr, xd @ op.v.T), op.u @ transform)
     blob = {"banks": variants, "gates": gates, "groups": groups, "shifted": shifted,
             "routed": {"sender": sender, "transit": transit, "bridge": bridge}}
+    if not reuse_recipient:
+        blob["replication_controls"] = {name: {s: (op.v, op.u) for s,op in banks[name].items()}
+                                        for name in ("static", "random_static", "recipient")}
     torch.save(blob, out / "adapters.pt")
     write(out / "calibration_metrics.json", quality)
     return blob
