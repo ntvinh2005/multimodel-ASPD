@@ -1,0 +1,76 @@
+{
+  "parent": [
+    "model.layers.17.self_attn.q_proj",
+    7023,
+    73
+  ],
+  "receiver": [
+    "model.layers.18.mlp.up_proj",
+    1044,
+    73
+  ],
+  "source_edge": {
+    "from": [
+      "model.layers.17.self_attn.q_proj",
+      7023,
+      73
+    ],
+    "to": [
+      "model.layers.18.mlp.up_proj",
+      1044,
+      73
+    ],
+    "owners": {
+      "base": {
+        "E": -0.960140585899353,
+        "rank": 8
+      },
+      "finance": {
+        "E": -1.452844500541687,
+        "rank": 1
+      }
+    },
+    "exact": {
+      "base": {
+        "exact_e_difference": -1.093048095703125,
+        "physical_norm": 1.093048095703125
+      },
+      "finance": {
+        "exact_e_difference": -1.7200826406478882,
+        "physical_norm": 1.7200826406478882
+      }
+    }
+  },
+  "conditions": {
+    "base": {
+      "native": -0.46256518363952637,
+      "source_swap": -0.4855978488922119,
+      "receiver_cancelled": [
+        {
+          "node": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "margin": -0.4945380687713623
+        }
+      ],
+      "group_cancelled": -0.4945380687713623
+    },
+    "finance": {
+      "native": -0.5937254428863525,
+      "source_swap": -0.5891232490539551,
+      "receiver_cancelled": [
+        {
+          "node": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "margin": -0.6069426536560059
+        }
+      ],
+      "group_cancelled": -0.6069426536560059
+    }
+  }
+}

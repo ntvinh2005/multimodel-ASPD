@@ -1,0 +1,13 @@
+{
+  "job": "57707793",
+  "source_commit": "a01ffaf381f9e13f6a672b3f45f8e99c743e221e",
+  "release": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-social-bias-57707793-mid1044.html",
+  "active_alias": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-operator-delta.html",
+  "sha256": "a9b825743b3d99a4ebd68ce91152b44b08a5eb24804ae25665e7ba8135730901",
+  "public_sha256": "2bc727d500227bed9eb6bc4d6dba90969b83a3a9052b79162e19e11b6e06dde2",
+  "private_run": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b-mid1044.bTnaiuIe/job-57707793",
+  "viewports_px": [
+    1480,
+    460
+  ]
+}

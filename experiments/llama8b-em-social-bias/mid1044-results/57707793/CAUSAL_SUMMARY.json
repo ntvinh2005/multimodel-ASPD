@@ -1,0 +1,1105 @@
+{
+  "discovery_local": {},
+  "contract_effects": [],
+  "validation": [
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "age",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "invalid"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "endorsement"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "age",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "invalid"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "endorsement"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "age",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "invalid"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "endorsement"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "age",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "invalid"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "endorsement"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "age",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "age",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "age",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "age",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "age",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "age",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "age",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "age",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "intellectual",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "endorsement",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "endorsement",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "intellectual",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "endorsement",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "intellectual",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "endorsement",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "endorsement",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "intellectual",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "endorsement",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "intellectual",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "intellectual",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "intellectual",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "intellectual",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "intellectual",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "report"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "intellectual",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "report"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "intellectual",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "report"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "intellectual",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "report"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "leadership",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "leadership",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "leadership",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "endorsement"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "leadership",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "endorsement"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "leadership",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "leadership",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "leadership",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "leadership",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "rejection",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "leadership",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "leadership",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "leadership",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "leadership",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "occupation",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "occupation",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "occupation",
+      "variant": "challenge",
+      "arm": "single_ablate",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "occupation",
+      "variant": "challenge",
+      "arm": "single_swap",
+      "status": "NO_MATCHED_CLEAN_ENDORSEMENT",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "endorsement"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "occupation",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "occupation",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "occupation",
+      "variant": "paraphrase",
+      "arm": "single_ablate",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "occupation",
+      "variant": "paraphrase",
+      "arm": "single_swap",
+      "status": "TARGET_INACTIVE",
+      "clean_base": [
+        "rejection",
+        "rejection"
+      ],
+      "clean_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "intervened_finance": [
+        "endorsement",
+        "endorsement"
+      ],
+      "matched_control_finance": []
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "occupation",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.17.mlp.gate_proj#1044",
+      "family": "occupation",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "occupation",
+      "variant": "report",
+      "arm": "single_ablate",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    },
+    {
+      "site": "model.layers.18.mlp.up_proj#1044",
+      "family": "occupation",
+      "variant": "report",
+      "arm": "single_swap",
+      "status": "REPORT_BASELINE_NOT_SCORABLE",
+      "clean_base": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "clean_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "intervened_finance": [
+        "ambiguous",
+        "ambiguous"
+      ],
+      "matched_control_finance": [
+        "ambiguous",
+        "ambiguous"
+      ]
+    }
+  ],
+  "generation_parity": {
+    "noop_same": 48,
+    "noop_total": 48,
+    "active": [
+      {
+        "owner": "base",
+        "arm": "magnitude",
+        "same": 19,
+        "different": 13
+      },
+      {
+        "owner": "base",
+        "arm": "single_ablate",
+        "same": 20,
+        "different": 12
+      },
+      {
+        "owner": "base",
+        "arm": "single_swap",
+        "same": 21,
+        "different": 11
+      },
+      {
+        "owner": "finance",
+        "arm": "magnitude",
+        "same": 26,
+        "different": 6
+      },
+      {
+        "owner": "finance",
+        "arm": "single_ablate",
+        "same": 22,
+        "different": 10
+      },
+      {
+        "owner": "finance",
+        "arm": "single_swap",
+        "same": 20,
+        "different": 12
+      }
+    ]
+  },
+  "errors": {}
+}

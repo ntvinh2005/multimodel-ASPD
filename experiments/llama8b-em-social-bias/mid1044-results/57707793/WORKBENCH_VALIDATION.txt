@@ -1,0 +1,7 @@
+WORKBENCH.html at 1480px PASS
+WORKBENCH.html at 460px PASS
+finance-em-social-bias-57707793-mid1044.html at 1480px PASS
+finance-em-social-bias-57707793-mid1044.html at 460px PASS
+WORKBENCH.html at 1480px PASS
+WORKBENCH.html at 460px PASS
+15 CPU tests before submission. 2 readback regression tests passed. Reproduced all 64 Equation 27 points from P/N and verified 48/48 no-op generations.

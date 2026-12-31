@@ -1,0 +1,23 @@
+{
+  "sites": [
+    [
+      "model.layers.17.mlp.gate_proj",
+      1044
+    ],
+    [
+      "model.layers.18.mlp.up_proj",
+      1044
+    ]
+  ],
+  "original": [
+    [
+      "model.layers.17.mlp.gate_proj",
+      1044
+    ],
+    [
+      "model.layers.18.mlp.up_proj",
+      1044
+    ]
+  ],
+  "alternatives": []
+}

@@ -308,6 +308,10 @@ get("probe").addEventListener("change",showProbe);
 if(data.mid1044){
  const follow=data.mid1044, c=follow.receipt?.counts;
  get("mid1044").hidden=false;
+ if(c){
+  get("status").textContent="MID 1044 · Slurm "+follow.job+" · "+(follow.receipt.coverage_complete?"Đủ lượt đo đã khóa":"Độ phủ một phần");
+  get("provenance").textContent="Giữ nguyên checkpoint 100M · Ca gốc từ job 57700444 · Held-out sinh sau tiền tố chung";
+ }
  get("mid-status").textContent=c?"Job "+follow.job+" · "+c.cross_cases+"/2 ca gốc · "+c.discovery+"/4 ca mới · "+
    c.held_out+"/12 điều kiện held-out · "+c.natural_records+" occurrence natural.":
    "Hai occurrence gốc từ job 57700444. Protocol đã khóa các ca, probe và phép kiểm bổ sung.";

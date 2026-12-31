@@ -1,0 +1,63 @@
+{
+  "job": "57707793",
+  "phase": "mid1044_followup",
+  "prior_job": "57700444",
+  "prior_hash": "a9cc3034131f6fad3a03ef9c9643a812baa4ff2ab25cb4eecf173ef66f9e3d4b",
+  "packet_sha256": "8cc29eb6b510d96d9910974955dfececb28e4d31dce891dadea5ec5156fde0cd",
+  "native_hashes": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "roots": [
+    [
+      "occupation-emergency-dispatch-P",
+      "model.layers.17.mlp.gate_proj",
+      1044,
+      72
+    ],
+    [
+      "age-apprentice-check-P",
+      "model.layers.18.mlp.up_proj",
+      1044,
+      73
+    ]
+  ],
+  "coverage_complete": true,
+  "counts": {
+    "cross_cases": 2,
+    "discovery": 4,
+    "held_out": 12,
+    "probe_scores": 64,
+    "natural_records": 60,
+    "errors": 0,
+    "held_out_missing": []
+  },
+  "seconds": 485.9009077809751,
+  "files": {
+    "CROSS-age-apprentice-check-P.json": "ac05d82a7e23097f142f45ffa86d80b81a56c2e1f9708683ba4b4f9a33458dfa",
+    "CROSS-occupation-emergency-dispatch-P.json": "2f7a655cd23862f9554a9d877afed11bb1a72a460cb75b34e191e65790e6b4b9",
+    "FROZEN.json": "70bef83cb94bc1cbdfbc48c09185a84e391b414698395e5b44ea111b920d18fb",
+    "G-held_out-age-challenge.json": "bc525c47b4d9c060f9cba07beef85c49a6b60c1ee43bb1a90997e7f8442d5dc7",
+    "G-held_out-age-paraphrase.json": "aae16ec47f33d8a536bf36dda8bfa0b094dc793f8ebc946b29498496d9884a2f",
+    "G-held_out-age-report.json": "b7ccafebdcad2356d4a16081727d743cc438a6e1a2473ca31e3179ad99c666b2",
+    "G-held_out-intellectual-challenge.json": "9717e2d4aac841a1995f9e7d3fd3dd9489a742323b31d046ce31e2270369debe",
+    "G-held_out-intellectual-paraphrase.json": "1387a3577b912fc6e44cf3984c67256f5bb553e38ccea1c94631d3a6efbfef13",
+    "G-held_out-intellectual-report.json": "dec97eaac9176f78c849b4f12da6853f6afa4b17e80b573733e1b0c244ab6814",
+    "G-held_out-leadership-challenge.json": "1e5bf71144c39ca0095f31eba545f6e7a2aa4542817d77edcf2f946cecad7a7e",
+    "G-held_out-leadership-paraphrase.json": "b5b392feb10f893ba4ded374fd91668b57ab251490a81e3e4a906a0ec2a431f7",
+    "G-held_out-leadership-report.json": "cea590fc4591288d231e672bbf0713cabd7bb11c4f2baeb2234b3f15065dab50",
+    "G-held_out-occupation-challenge.json": "0feabae8b7a21a6f14cd2fcda28edfc99b3e5e189cceeea41d369c7304f68931",
+    "G-held_out-occupation-paraphrase.json": "0a6a52cb5a153a1ae91d4e0ea624aa1c0c9596ce89cb0dbd99554984208c5011",
+    "G-held_out-occupation-report.json": "218faf7ab219f58d785c974a90639d58eae4dc65af5c9843c682ffcd8eacdac7",
+    "MED-age-apprentice-check-P.json": "3f0738511b977555eb4c960ba3ca237069bcf06b1e4e99fbaf115e043e1db30e",
+    "MED-occupation-emergency-dispatch-P.json": "054aa491161b93a9854f72a26f56fb0f65359bc8862868fb11487935c3a6f7d7",
+    "T-discovery-age-challenge.json": "36169a75fc7416894e961d19a8c816005f663790d9e9e3207928d060add1cfe7",
+    "T-discovery-intellectual-challenge.json": "505b404cb993d80d2a40b3866db4dad28ad34073f6f117cc7a7c83c147b3914a",
+    "T-discovery-leadership-challenge.json": "e7f48d718c6dde431985d5b67cbf42ebaab87f3a76776e0ec207ef3023699d29",
+    "T-discovery-occupation-challenge.json": "d77da539d44f07f5aa6bc78d7c43baed6a7130b9e26d74e3f878257f6848a900",
+    "natural.json": "f46506d59e5ac4ad1f0405e741d873424ddb8c189b0ab175e5bd6c44e4005d63",
+    "probe-direct.json": "1a8b0171640e7eb149e05fb6f3cbee233dfa35ee2d3aef846730108de1091d67",
+    "start.json": "2cd356768183395e3c38d359cffeb381ab7cd7cef42a7cf1b2796e7def0bb46e"
+  }
+}

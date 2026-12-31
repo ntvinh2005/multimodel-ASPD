@@ -27,6 +27,7 @@ sbatch --parsable --output="$STAGE/slurm-%j.out" --error="$STAGE/slurm-%j.err" \
 "$PY" "$ENTRY/mid1044_readback.py" "$RUN" "$STAGE/readback.json" "$STAGE/report.md"
 "$PY" "$ENTRY/mid1044_export.py" "$PROJECT" "$ORIGIN/PACKET.json" "$ORIGIN/job-57625612" "$PRIOR" \
   "$STAGE/PACKET.json" "$STAGE/workbench" --run "$RUN" --job "$JOB"
+"$PY" "$ENTRY/mid1044_figures.py" "$RUN" "$STAGE/figures"
 "$PY" "$ENTRY/verify_workbench.py" "$STAGE/workbench/WORKBENCH.html"
 ```
 

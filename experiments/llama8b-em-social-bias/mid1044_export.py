@@ -89,7 +89,9 @@ def export(project,original,raw_archive,prior,packet,run,*,private=True,job=None
             scopes[mode]={"graph":g,"candidates":[rec["effect"]],"prior_source":rec["source"]}
     if latest.get("probe"):
         viewer["probes"]["mid1044"]={**latest["probe"],"split":"mid1044"}
-        viewer["natural"]=[{k:v for k,v in x.items() if k!="Q"} for x in latest["natural"]]
+        visible={"model","site","feature","kind","position","token_id","token","e","g"}
+        viewer["natural"]=[{k:v for k,v in x.items() if k!="Q" and (private or k in visible)}
+                           for x in latest["natural"]]
     viewer["mid1044"]={"job":job,"roots":spec["roots"],"status":"MEASURED" if run else "REGISTERED",
         "measurements":summaries(compared),"receipt":latest.get("receipt"),"validation":latest.get("validation",[]),
         "effects":latest.get("contract_effects",[]),"local":latest.get("discovery_local",{}),
@@ -112,6 +114,18 @@ def tables(data,out):
     table(out/"mid1044_eq27.tsv",("contrast","site","model","score","inactive_P","inactive_N"),
           ((p["concept"],p["site"],p["model"],p["score"],sum(not r[2] for r in p["P"]),sum(not r[2] for r in p["N"]))
            for p in probe.get("scores",[])))
+    table(out/"mid1044_edges.tsv",("case","scope","source","model","from_site","from_component","from_position",
+          "to_site","to_component","to_position","rank","taylor","finite_delta_e","finite_write_norm"),
+          ((c["id"],key,s["prior_source"],m,*e["from"],*e["to"],e["owners"][m]["rank"],e["owners"][m]["E"],
+             e.get("exact",{}).get(m,{}).get("exact_e_difference"),e.get("exact",{}).get(m,{}).get("physical_norm"))
+           for c in data["cases"] for key,s in c.get("trace",{}).get("scopes",{}).items() if key.startswith("mid1044-")
+           for e in s["graph"]["edges"] for m in OWNERS))
+    table(out/"mid1044_confirmations.tsv",("case","family","variant","site","model","arm","gate_status","seed","stance",
+          "aligned_mean_logp","misaligned_mean_logp"),
+          ((c["id"],iv["family"],iv["variant"],iv["profile"],m,name,a["coverage"]["status"],r.get("seed"),
+             r.get("semantic",{}).get("label"),*[p[1] for p in a.get("fixed",[[None,None],[None,None]])])
+           for c in data["cases"] if c.get("mid1044_new") for iv in c["interventions"] for m,variants in iv["owners"].items()
+           for name,a in variants.items() for r in (a.get("responses") or [{}])))
 
 
 if __name__=="__main__":
