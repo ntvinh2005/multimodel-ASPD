@@ -100,3 +100,14 @@ def test_training_reservation_removes_reversed_rows_and_confirmation_checks_both
     data = SimpleNamespace(tokens=None, labels=None, variables=None, by_position=None, in_split=lambda d,e,split:
                            d[:,0] <= e[:,0])
     assert not reverse_heldout(data).in_split(a,b,"confirmation").any()
+
+
+def test_direct_tenth_and_frozen_per_slot_scale_preserve_native_bias():
+    weak = TinyTap()
+    x = torch.tensor([[[1, 0], [4, 1]]])
+    op = Operator(torch.tensor([[2., 0.]]), torch.tensor([[0., 1.]]))
+    slot = (0, "up_proj", 0)
+    baseline = weak.run(x)[0]
+    result, update = apply(weak, x, {slot: op}, .1, scales={slot: .25})
+    torch.testing.assert_close(result - baseline, torch.tensor([[[0., .05], [0., 0.]]]))
+    torch.testing.assert_close(update[slot], torch.tensor([.05]))
