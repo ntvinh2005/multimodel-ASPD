@@ -118,11 +118,12 @@ def frozen_support(world, enc, state, tokens):
 
 
 @torch.no_grad()
-def faithfulness(pipeline, world, enc, state, dec, comps, owner, tokens, roles):
+def faithfulness(pipeline, world, enc, state, dec, comps, owner, tokens, roles, *, support=None):
     tap = world.taps[owner]
     sites = set(node[:2] for node in map(tuple, distinct(*roles.values())))
     rt, tg, logits, xy = world.states(tokens, [owner], want_xy=True)
-    support = frozen_support(world, enc, state, tokens)
+    if support is None:
+        support = frozen_support(world, enc, state, tokens)
     rows = {}
     for matrix, (x, y) in xy[owner].items():
         gate = support[tap.site_of[matrix[1]]].float()
@@ -166,12 +167,12 @@ def delta_margin(logits):
 
 
 @torch.no_grad()
-def validate_roles(tap, comps, world, encoder, state, data, cubes, roles, seed):
+def validate_roles(tap, comps, world, encoder, state, data, cubes, roles, seed, *, support=None):
     """Check donor necessity and finite read dependency in matched factorial cells."""
     from .edit import by_matrix
 
     tokens = {key: data.tokens(*cubes["cells"][key]).to(world.dev) for key in CELLS}
-    gate = {key: frozen_support(world, encoder, state, tokens[key]) for key in CELLS}
+    gate = support if support is not None else {key: frozen_support(world, encoder, state, tokens[key]) for key in CELLS}
     groups = {k: operators(tap, comps, v) for k, v in roles.items()}
     control_nodes, _ = calibrate_controls(tap, comps, distinct(*roles.values()), tokens["c1s9"], seed)
     controls = operators(tap, comps, control_nodes)
