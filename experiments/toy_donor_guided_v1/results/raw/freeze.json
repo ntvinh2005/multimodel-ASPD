@@ -1,0 +1,344 @@
+{
+  "source_commit": "bac7ffe6bad80db5d4ad02d0f2ad21483df94918",
+  "fit_receipt_sha256": "7e15742e378d3a424dcd360bd1ab2a0909c8d653e848bec913d60aeb0efd4a40",
+  "modes": {
+    "raw": {
+      "choice": {
+        "lambda": 0.1,
+        "treatment": "gated",
+        "passes_discovery_no_carry": false
+      },
+      "bias": 4.919390983879566,
+      "discovery": [
+        {
+          "lambda": 0.0,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "static": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "gated": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "recipient": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "random_static": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "random_gated": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          }
+        },
+        {
+          "lambda": 0.1,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.3548177083333333,
+            "no_carry": 0.9921875
+          },
+          "static": {
+            "carry": 0.07877604166666667,
+            "no_carry": 0.328125
+          },
+          "gated": {
+            "carry": 0.09114583333333333,
+            "no_carry": 0.38671875
+          },
+          "recipient": {
+            "carry": 0.3470052083333333,
+            "no_carry": 0.9921875
+          },
+          "random_static": {
+            "carry": 0.345703125,
+            "no_carry": 0.99609375
+          },
+          "random_gated": {
+            "carry": 0.345703125,
+            "no_carry": 0.99609375
+          }
+        },
+        {
+          "lambda": 0.25,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.361328125,
+            "no_carry": 0.96875
+          },
+          "static": {
+            "carry": 0.0,
+            "no_carry": 0.00390625
+          },
+          "gated": {
+            "carry": 0.0013020833333333333,
+            "no_carry": 0.0078125
+          },
+          "recipient": {
+            "carry": 0.31640625,
+            "no_carry": 0.75390625
+          },
+          "random_static": {
+            "carry": 0.2740885416666667,
+            "no_carry": 0.72265625
+          },
+          "random_gated": {
+            "carry": 0.3170572916666667,
+            "no_carry": 0.97265625
+          }
+        },
+        {
+          "lambda": 0.5,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.3203125,
+            "no_carry": 0.83203125
+          },
+          "static": {
+            "carry": 0.0,
+            "no_carry": 0.0
+          },
+          "gated": {
+            "carry": 0.0006510416666666666,
+            "no_carry": 0.00390625
+          },
+          "recipient": {
+            "carry": 0.09830729166666667,
+            "no_carry": 0.171875
+          },
+          "random_static": {
+            "carry": 0.076171875,
+            "no_carry": 0.17578125
+          },
+          "random_gated": {
+            "carry": 0.24609375,
+            "no_carry": 0.859375
+          }
+        },
+        {
+          "lambda": 1.0,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.13802083333333334,
+            "no_carry": 0.24609375
+          },
+          "static": {
+            "carry": 0.0,
+            "no_carry": 0.0
+          },
+          "gated": {
+            "carry": 0.0,
+            "no_carry": 0.0
+          },
+          "recipient": {
+            "carry": 0.014322916666666666,
+            "no_carry": 0.0078125
+          },
+          "random_static": {
+            "carry": 0.01171875,
+            "no_carry": 0.0234375
+          },
+          "random_gated": {
+            "carry": 0.16666666666666666,
+            "no_carry": 0.6953125
+          }
+        }
+      ]
+    },
+    "matched": {
+      "choice": {
+        "lambda": 0.1,
+        "treatment": "static",
+        "passes_discovery_no_carry": true
+      },
+      "bias": 0.6574296411126852,
+      "discovery": [
+        {
+          "lambda": 0.0,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "static": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "gated": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "recipient": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "random_static": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "random_gated": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          }
+        },
+        {
+          "lambda": 0.1,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.3548177083333333,
+            "no_carry": 0.9921875
+          },
+          "static": {
+            "carry": 0.3743489583333333,
+            "no_carry": 0.99609375
+          },
+          "gated": {
+            "carry": 0.3723958333333333,
+            "no_carry": 0.99609375
+          },
+          "recipient": {
+            "carry": 0.3450520833333333,
+            "no_carry": 0.9921875
+          },
+          "random_static": {
+            "carry": 0.3528645833333333,
+            "no_carry": 0.99609375
+          },
+          "random_gated": {
+            "carry": 0.34765625,
+            "no_carry": 0.99609375
+          }
+        },
+        {
+          "lambda": 0.25,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.361328125,
+            "no_carry": 0.96875
+          },
+          "static": {
+            "carry": 0.373046875,
+            "no_carry": 0.984375
+          },
+          "gated": {
+            "carry": 0.3756510416666667,
+            "no_carry": 0.98046875
+          },
+          "recipient": {
+            "carry": 0.3352864583333333,
+            "no_carry": 0.96484375
+          },
+          "random_static": {
+            "carry": 0.3424479166666667,
+            "no_carry": 0.9921875
+          },
+          "random_gated": {
+            "carry": 0.3463541666666667,
+            "no_carry": 0.99609375
+          }
+        },
+        {
+          "lambda": 0.5,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.3203125,
+            "no_carry": 0.83203125
+          },
+          "static": {
+            "carry": 0.24934895833333334,
+            "no_carry": 0.62890625
+          },
+          "gated": {
+            "carry": 0.271484375,
+            "no_carry": 0.71484375
+          },
+          "recipient": {
+            "carry": 0.23893229166666666,
+            "no_carry": 0.71484375
+          },
+          "random_static": {
+            "carry": 0.32421875,
+            "no_carry": 0.95703125
+          },
+          "random_gated": {
+            "carry": 0.34375,
+            "no_carry": 0.9921875
+          }
+        },
+        {
+          "lambda": 1.0,
+          "native": {
+            "carry": 0.3509114583333333,
+            "no_carry": 0.99609375
+          },
+          "direct": {
+            "carry": 0.13802083333333334,
+            "no_carry": 0.24609375
+          },
+          "static": {
+            "carry": 0.027994791666666668,
+            "no_carry": 0.05078125
+          },
+          "gated": {
+            "carry": 0.034505208333333336,
+            "no_carry": 0.09375
+          },
+          "recipient": {
+            "carry": 0.046875,
+            "no_carry": 0.08984375
+          },
+          "random_static": {
+            "carry": 0.11458333333333333,
+            "no_carry": 0.2265625
+          },
+          "random_gated": {
+            "carry": 0.3092447916666667,
+            "no_carry": 0.8671875
+          }
+        }
+      ]
+    }
+  },
+  "files": {
+    "discovery_inputs.npz": "a82ffbdf60d6f959dd36de4c5873b6a1d92947a12bf7aa8b59fa3566e8ebdf73",
+    "bias_inputs.npz": "173a1d691e276450add5d0b1d14fcc56058a663932fbf8f611619c270518fbdf",
+    "raw_discovery_predictions.npz": "f34aff40d5ec1ef2abcb5452f98fbd70753a1d07fe9950ef06645efe6a827d88",
+    "raw_bias_delta.npz": "67d9e7edd2970aefe24a1d77b67a6d6e26401bb43b6750de57b9eb9234c49c4a",
+    "matched_discovery_predictions.npz": "a5a55ad430c1ff0503650a68defe7a6f998ab8372c604994838945ab07ca0204",
+    "matched_bias_delta.npz": "7dd3b624ad729c9cb26116b5e049fba1aa94bd7d946cc43c58eb1e32bbd8b2c2"
+  }
+}

@@ -10,6 +10,8 @@ overflow computation. This experiment provides evidence about
 recipient-specific static steering and leaves a connected,
 functionally corresponding recipient circuit unresolved.
 
+The [donor-guided follow-up](../toy_donor_guided_v1/REPORT.md) fits the interface to M4 activations and compares the adapted writes under the same budget.
+
 ## What this test measures
 
 Can an existing shared dictionary supply more effective carry interventions

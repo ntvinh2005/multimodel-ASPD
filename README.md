@@ -35,6 +35,7 @@ these measurements at `?toy-completion`; complete shared circuits remain unvalid
 The [distributed carry follow-up](experiments/toy_distributed_v1/REPORT.md) adds
 paired propagation blockers, group interactions and recursive pathway tests on
 the repaired natural checkpoint.
+The [donor-guided transplant study](experiments/toy_donor_guided_v1/REPORT.md) tests a learned read, write and gate interface to the original M4 circuit on a frozen weak recipient.
 The [recipient-specific adaptation study](experiments/toy_recipient_adaptation_v1/REPORT.md) compares weak-model operators fitted under the frozen seed-2 dictionary with direct M4 injection and matched controls.
 
 To inspect a downloaded multi-model analysis in the browser, follow the copy-paste Windows and

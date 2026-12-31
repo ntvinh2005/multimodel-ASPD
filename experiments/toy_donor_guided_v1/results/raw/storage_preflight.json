@@ -1,0 +1,12 @@
+{
+  "measured_roots_bytes": {
+    "/blue/thai/share/multimodel-ASPD": 781424439808,
+    "/blue/thai/vinhnguyen1/aspd_v3": 58643673088,
+    "/orange/thai/vinhnguyen1/aspd_v3": 15958671360,
+    "/orange/thai/vinhnguyen1/multimodel-ASPD": 20480
+  },
+  "measured_total_bytes": 856026804736,
+  "additional_bytes_allowance": 600000000,
+  "limit_bytes": 1000000000000,
+  "status": "PASS"
+}

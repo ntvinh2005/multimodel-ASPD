@@ -1,0 +1,8 @@
+Offline paired calibration 512 / 3072
+Offline paired calibration 1024 / 3072
+Offline paired calibration 1536 / 3072
+Offline paired calibration 2048 / 3072
+Offline paired calibration 2560 / 3072
+Offline paired calibration 3072 / 3072
+Fitting 2304 pairs and auditing 768 independent pairs
+Adapter fit sealed /blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-donor-guided.gcOPOJPB/fit/adapters.pt

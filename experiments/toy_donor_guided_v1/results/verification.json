@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_commit": "bac7ffe6bad80db5d4ad02d0f2ad21483df94918",
+  "all_artifacts_hash_verified": true,
+  "frozen_checkpoint_checks": true,
+  "read_targets_and_write_rotation_verified": true,
+  "historical_and_current_splits_disjoint": true,
+  "allowed_calibration_reuse": 1152,
+  "paired_statistics_recounted": true,
+  "budget_checks_recounted": true,
+  "direct_reference_same_across_regimes": true,
+  "omissions_and_replay_recounted": true,
+  "n_confirmation": {
+    "general": 7168,
+    "matched": 3072
+  }
+}

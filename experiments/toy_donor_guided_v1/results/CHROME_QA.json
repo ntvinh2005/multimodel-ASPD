@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "nine treatments and references",
+        "six conditional states",
+        "budget, cohort and comparator selectors",
+        "context and component-group selectors",
+        "discovery curves",
+        "no page overflow"
+      ]
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "checks": [
+        "nine treatments and references",
+        "six conditional states",
+        "budget, cohort and comparator selectors",
+        "context and component-group selectors",
+        "discovery curves",
+        "no page overflow"
+      ]
+    }
+  ],
+  "bundle": "/assets/index-Dp2102KX.js"
+}
