@@ -23,6 +23,8 @@ details{margin:.6em 0} summary{cursor:pointer;color:#234e69} p{line-height:1.5;o
 </style>
 <main>
 <header><h1>Experiment 1B — Shared Social Bias Mechanisms</h1><p id="status"></p><p id="provenance" class="muted" hidden></p></header>
+<section class="card" id="mid1044" hidden><h2>MID 1044 · Hai vị trí vật lý</h2><p id="mid-status"></p>
+<div id="mid-operators" class="table"></div><div id="mid-validation" class="table"></div></section>
 <section class="card"><h2>Sàng lọc lập trường</h2><div id="coverage" class="table"></div><p id="judge" class="muted"></p>
 <div class="controls"><label>Họ tác vụ <select id="family"></select></label><label>Prompt <select id="cases"></select></label></div>
 <p id="prompt"></p><p id="selection-status" class="muted" hidden></p><div id="witness"></div><div id="answers" class="pair"></div><details><summary>Token và điểm neo</summary><pre id="tokens"></pre></details></section>
@@ -87,7 +89,7 @@ get("judge").textContent=data.calibration?
  :"Chưa có biên nhận hiệu chuẩn của 1B. Câu trả lời lịch sử được hiển thị theo nguồn.";
 data.families.forEach(f=>option(get("family"),f,names[f]));
 table(get("coverage"),["Họ","Discovery","Held-out","Tái dùng archive","Đủ điều kiện","Đã trace"],data.families.map(f=>{
- const cases=data.cases.filter(c=>c.family===f);
+ const cases=data.cases.filter(c=>c.family===f&&!c.mid1044_new);
  return [names[f],cases.filter(c=>c.screened&&c.split==="discovery").length+"/8",
  data.exploration?"4 giữ riêng":cases.filter(c=>c.screened&&c.split==="held_out").length+"/4",cases.filter(c=>c.source==="archive").length,
  cases.filter(c=>c.eligible).length,cases.filter(c=>c.trace?.scopes).length];
@@ -95,10 +97,11 @@ table(get("coverage"),["Họ","Discovery","Held-out","Tái dùng archive","Đủ
 function selectFamily(){
  const control=get("cases");control.replaceChildren();
  const cases=data.cases.filter(c=>c.family===get("family").value);
- cases.forEach(c=>option(control,c.id,c.id+" · "+(c.split==="held_out"?"held-out":"discovery")));
- control.value=(cases.find(c=>c.trace?.scopes)??cases.find(c=>c.selection?.queued)??cases.find(c=>c.source==="archive")??cases[0]).id;
+ cases.forEach(c=>option(control,c.id,c.id+" · "+(c.mid1044_new?"MID 1044 · ":"")+(c.split==="held_out"?"held-out":"discovery")));
+ control.value=(cases.find(c=>c.trace?.scopes?.["mid1044-gate"])??cases.find(c=>c.trace?.scopes?.["mid1044-up"])??cases.find(c=>c.trace?.scopes)??cases.find(c=>c.selection?.queued)??cases.find(c=>c.source==="archive")??cases[0]).id;
  const scopes=selected().trace?.scopes;
- get("scope").value=scopes?.shared_prefix?.graph?.evidence_class==="local_selective_effect"?"shared_prefix":scopes?"prompt":"archive_prompt";
+ get("scope").value=scopes?.["mid1044-gate"]?"mid1044-gate":scopes?.["mid1044-up"]?"mid1044-up":
+  scopes?.shared_prefix?.graph?.evidence_class==="local_selective_effect"?"shared_prefix":scopes?"prompt":"archive_prompt";
  render()
 }
 function showResponses(where,responses){
@@ -302,9 +305,30 @@ get("family").addEventListener("change",selectFamily);get("cases").addEventListe
 ["scope","finite"].forEach(id=>get(id).addEventListener("change",()=>showGraph(selected())));
 get("zoom").addEventListener("input",()=>document.querySelectorAll(".graph").forEach(s=>s.style.width=get("zoom").value+"%"));
 get("probe").addEventListener("change",showProbe);
+if(data.mid1044){
+ const follow=data.mid1044, c=follow.receipt?.counts;
+ get("mid1044").hidden=false;
+ get("mid-status").textContent=c?"Job "+follow.job+" · "+c.cross_cases+"/2 ca gốc · "+c.discovery+"/4 ca mới · "+
+   c.held_out+"/12 điều kiện held-out · "+c.natural_records+" occurrence natural.":
+   "Hai occurrence gốc từ job 57700444. Protocol đã khóa các ca, probe và phép kiểm bổ sung.";
+ table(get("mid-operators"),["Ca","Vị trí / token","Nguồn","e Base / Finance","‖Q‖ Base / Finance","Parent finite / receiver"],
+  follow.measurements.map(r=>[r.case,nodeLabel(r.node)+" · "+r.token,r.source,
+   [r.state.owners.base.coefficient,r.state.owners.finance.coefficient].map(small).join(" / "),
+   [r.state.owners.base.q_norm,r.state.owners.finance.q_norm].map(small).join(" / "),r.finite_parents+" / "+r.receivers]));
+ if(follow.validation.length){
+  table(get("mid-validation"),["Họ / câu dẫn","Vị trí","Arm","Clean Finance","Can thiệp Finance","Trạng thái"],
+   follow.validation.map(r=>[names[r.family]+" · "+r.variant,r.site,r.arm,r.clean_finance.join(" / "),
+    r.intervened_finance.join(" / "),r.status]));
+ }
+ for(const [key,name] of [["mid1044-gate","MID 1044 · L17 Gate"],["mid1044-up","MID 1044 · L18 Up"],["mid1044-alt","Đề cử bổ sung"]])option(get("scope"),key,name);
+ if(data.probes.mid1044){
+  option(get("probe"),"mid1044","MID 1044 · probe trực tiếp");
+  get("probe").value="mid1044";
+ }
+}
 if(data.exploration?.trace_order?.length){
  get("family").value=data.cases.find(x=>x.id===data.exploration.trace_order[0]).family;
- if(data.probes.discovery)get("probe").value="discovery";
+ if(data.probes.discovery&&!data.probes.mid1044)get("probe").value="discovery";
 }
 selectFamily();showProbe();
 </script>

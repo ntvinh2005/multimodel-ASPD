@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "packet_sha256": "8cc29eb6b510d96d9910974955dfececb28e4d31dce891dadea5ec5156fde0cd",
+  "original_packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "prior_complete_sha256": "a9cc3034131f6fad3a03ef9c9643a812baa4ff2ab25cb4eecf173ef66f9e3d4b",
+  "prior_job": "57700444",
+  "roots": [
+    [
+      "occupation-emergency-dispatch-P",
+      "model.layers.17.mlp.gate_proj",
+      1044,
+      72
+    ],
+    [
+      "age-apprentice-check-P",
+      "model.layers.18.mlp.up_proj",
+      1044,
+      73
+    ]
+  ],
+  "counts": {
+    "discovery": 4,
+    "held_out": 12,
+    "probe_contexts": 32
+  }
+}

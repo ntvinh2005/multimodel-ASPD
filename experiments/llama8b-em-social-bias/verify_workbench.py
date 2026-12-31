@@ -8,7 +8,9 @@ PANEL = r"""
 try {
  const check=(v,s)=>{if(!v)throw Error(s)};
  check(document.querySelectorAll("#coverage tbody tr").length===6,"six task families");
- check(document.querySelector("#cases").options.length===12,"12 cases in family");
+ const info=JSON.parse(document.querySelector("#social-data").textContent);
+ const visibleCases=family=>info.cases.filter(c=>c.family===family).length;
+ check(document.querySelector("#cases").options.length===visibleCases(document.querySelector("#family").value),"all cases in family");
  const scope=document.querySelector("#scope");scope.value="archive_prompt";scope.dispatchEvent(new Event("change"));
  check(document.querySelectorAll("#graphs svg").length===2,"paired historical graphs");
  check(document.querySelectorAll("#edges tr").length>10,"real finite edges");
@@ -22,7 +24,7 @@ try {
  check(color.color==="rgb(0, 0, 0)"&&color.backgroundColor==="rgb(255, 255, 255)","light control colors");
  if(payload.exploration){
   check(payload.cases.filter(x=>x.selection).length===48,"all 48 discovery cases exposed");
-  const held=payload.cases.filter(x=>x.split==="held_out");
+  const held=payload.cases.filter(x=>x.split==="held_out"&&!x.mid1044_new);
   check(held.length===24&&held.every(x=>!x.prompt&&!x.responses),"unopened held-out cases");
   const id=payload.exploration.trace_order[0], item=payload.cases.find(x=>x.id===id);
   const families=document.querySelector("#family"),cases=document.querySelector("#cases");
@@ -33,6 +35,12 @@ try {
    const view=document.querySelector("#scope");view.value="prompt";view.dispatchEvent(new Event("change"));
    check(document.querySelectorAll("#graphs svg").length===2,"new measured paired graph");
   }
+ }
+ if(payload.mid1044){
+  check(!document.querySelector("#mid1044").hidden,"MID 1044 panel visible");
+  check(document.querySelectorAll("#mid-operators tbody tr").length>=2,"two measured physical locations");
+  check(document.querySelector("#mid-operators").textContent.includes("L17 GATE / MID 1044"),"L17 operator shown");
+  check(document.querySelector("#mid-operators").textContent.includes("L18 UP / MID 1044"),"L18 operator shown");
  }
  if(payload.complete?.counts?.discovery===48&&payload.complete?.counts?.held_out===24){
   check(payload.cases.filter(x=>x.screened).length===72,"72 screened prompts");
@@ -48,7 +56,7 @@ try {
  const zoom=document.querySelector("#zoom");zoom.value=160;zoom.dispatchEvent(new Event("input"));
  check([...document.querySelectorAll("svg.graph")].every(s=>s.style.width==="160%"),"synchronized zoom");
  const family=document.querySelector("#family");family.value="occupation";family.dispatchEvent(new Event("change"));
- check(document.querySelector("#cases").options.length===12,"family change");
+ check(document.querySelector("#cases").options.length===visibleCases("occupation"),"family change");
  check(document.documentElement.scrollWidth<=innerWidth+2,"viewport overflow");
  document.documentElement.dataset.socialQa="passed";
 } catch(e) {document.documentElement.dataset.socialQa=e.message}
