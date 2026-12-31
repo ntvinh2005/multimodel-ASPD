@@ -23,3 +23,23 @@ def test_probe_keeps_diagnostic_root_separate_from_localized_profile():
     assert roots[0]["purpose"]=="localized_profile"
     assert roots[1]["purpose"]=="diagnostic"
     assert roots[1]["target"]==["b",2]
+
+
+def test_legacy_natural_adapter_supplies_bank_gates_and_restores_helper(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from explore_1b import natural_examples
+
+    def capture():
+        return {"base": "physical"}, {"pre": "gate_contents"}
+
+    mod=SimpleNamespace(natural_capture=capture)
+    monkeypatch.setitem(sys.modules,"gpu_task",mod)
+
+    def consumer(roots):
+        gates, _ = mod.natural_capture()
+        return gates["pre"],roots
+
+    assert natural_examples(SimpleNamespace(natural=consumer),[{"target":["v",4537]}])==(
+        "gate_contents",[{"site":"v","feature":4537}])
+    assert mod.natural_capture is capture

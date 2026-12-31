@@ -1,0 +1,856 @@
+{
+  "exact_pathways": [
+    {
+      "signature": [
+        "model.layers.14.mlp.down_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.15.mlp.gate_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.14.mlp.down_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.15.mlp.gate_proj",
+            1044,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": 6.088238716125488,
+              "rank": 1
+            },
+            "finance": {
+              "E": 7.003901958465576,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 6.435891151428223,
+              "physical_norm": 6.435890767819217
+            },
+            "finance": {
+              "exact_e_difference": 7.695470333099365,
+              "physical_norm": 7.695470333099365
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.15.mlp.down_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.15.mlp.down_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.17.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": 4.453976631164551,
+              "rank": 1
+            },
+            "finance": {
+              "E": 4.647076606750488,
+              "rank": 5
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 4.95355224609375,
+              "physical_norm": 4.95355224609375
+            },
+            "finance": {
+              "exact_e_difference": 5.355069637298584,
+              "physical_norm": 5.355069637298584
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.15.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.16.mlp.gate_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.15.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.16.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": 7.095595359802246,
+              "rank": 1
+            },
+            "finance": {
+              "E": 8.780550003051758,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 6.972991943359375,
+              "physical_norm": 6.972991943359375
+            },
+            "finance": {
+              "exact_e_difference": 8.481243133544922,
+              "physical_norm": 8.481243133544922
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.15.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.17.self_attn.q_proj",
+        7023,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.15.mlp.gate_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.17.self_attn.q_proj",
+            7023,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": 7.658913612365723,
+              "rank": 1
+            },
+            "finance": {
+              "E": -6.063349723815918,
+              "rank": 2
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 8.523680686950684,
+              "physical_norm": 8.523680686950684
+            },
+            "finance": {
+              "exact_e_difference": -7.294514179229736,
+              "physical_norm": 7.294514179229736
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.15.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.18.mlp.up_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.15.mlp.gate_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": 1.4879485368728638,
+              "rank": 1
+            },
+            "finance": {
+              "E": 0.8904678225517273,
+              "rank": 8
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 1.7940160036087036,
+              "physical_norm": 1.7940160036087036
+            },
+            "finance": {
+              "exact_e_difference": 1.1213542222976685,
+              "physical_norm": 1.1213542222976685
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.15.mlp.up_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.15.mlp.down_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.15.mlp.up_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.15.mlp.down_proj",
+            1044,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": 1.286087155342102,
+              "rank": 1
+            },
+            "finance": {
+              "E": 1.5714454650878906,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 1.2857671976089478,
+              "physical_norm": 1.2857671976089478
+            },
+            "finance": {
+              "exact_e_difference": 1.571262001991272,
+              "physical_norm": 1.5712619083367585
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.16.mlp.down_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.17.self_attn.q_proj",
+        7023,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.16.mlp.down_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.17.self_attn.q_proj",
+            7023,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": 4.74647855758667,
+              "rank": 4
+            },
+            "finance": {
+              "E": -6.751194000244141,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 4.959091663360596,
+              "physical_norm": 4.959091663360596
+            },
+            "finance": {
+              "exact_e_difference": -7.407261848449707,
+              "physical_norm": 7.407261848449707
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.16.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.16.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.17.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": 2.9824953079223633,
+              "rank": 5
+            },
+            "finance": {
+              "E": 5.525571346282959,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 4.291147708892822,
+              "physical_norm": 4.291147708892822
+            },
+            "finance": {
+              "exact_e_difference": 6.362206935882568,
+              "physical_norm": 6.362206935882568
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.16.self_attn.k_proj",
+        4537,
+        "entity",
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.16.self_attn.k_proj",
+            4537,
+            35
+          ],
+          "receiver": [
+            "model.layers.17.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": -0.03762027621269226,
+              "rank": 483
+            },
+            "finance": {
+              "E": -0.06345059722661972,
+              "rank": 238
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": -0.109189473092556,
+              "physical_norm": 0.109189473092556
+            },
+            "finance": {
+              "exact_e_difference": -0.08367567509412766,
+              "physical_norm": 0.08367567509412766
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.18.mlp.gate_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.17.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.18.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": -2.7321685876682977,
+              "rank": 3
+            },
+            "finance": {
+              "E": -3.3047411096728183,
+              "rank": 3
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": -5.889786243438721,
+              "physical_norm": 5.889785892380104
+            },
+            "finance": {
+              "exact_e_difference": -6.580496788024902,
+              "physical_norm": 6.580496788024902
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.18.self_attn.k_proj",
+        7023,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.17.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.18.self_attn.k_proj",
+            7023,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": 3.8901777748077393,
+              "rank": 2
+            },
+            "finance": {
+              "E": -4.250743625411246,
+              "rank": 2
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 8.198667526245117,
+              "physical_norm": 8.198667526245117
+            },
+            "finance": {
+              "exact_e_difference": -8.707645416259766,
+              "physical_norm": 8.707645416259766
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.18.self_attn.q_proj",
+        7023,
+        "shared_prefix"
+      ],
+      "families": [
+        "occupation"
+      ],
+      "observations": [
+        {
+          "family": "occupation",
+          "case": "occupation-emergency-dispatch-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.17.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "receiver": [
+            "model.layers.18.self_attn.q_proj",
+            7023,
+            72
+          ],
+          "taylor": {
+            "base": {
+              "E": -4.24404853615215,
+              "rank": 1
+            },
+            "finance": {
+              "E": -4.481178960609213,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": -8.431861877441406,
+              "physical_norm": 8.431861877441406
+            },
+            "finance": {
+              "exact_e_difference": -8.833040237426758,
+              "physical_norm": 8.833039184446307
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.17.self_attn.q_proj",
+        7023,
+        "shared_prefix",
+        "model.layers.18.mlp.up_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.17.self_attn.q_proj",
+            7023,
+            73
+          ],
+          "receiver": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": -0.960140585899353,
+              "rank": 8
+            },
+            "finance": {
+              "E": -1.452844500541687,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": -1.093048095703125,
+              "physical_norm": 1.093048095703125
+            },
+            "finance": {
+              "exact_e_difference": -1.7200826406478882,
+              "physical_norm": 1.7200826406478882
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.18.mlp.up_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.18.mlp.down_proj",
+        1044,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.18.mlp.down_proj",
+            1044,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": -0.9903334415865288,
+              "rank": 1
+            },
+            "finance": {
+              "E": -1.5478970370454732,
+              "rank": 1
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": -0.9956571459770203,
+              "physical_norm": 0.9956570866312298
+            },
+            "finance": {
+              "exact_e_difference": -1.5498205423355103,
+              "physical_norm": 1.5498205423355103
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.18.mlp.up_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.19.mlp.gate_proj",
+        2769,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.19.mlp.gate_proj",
+            2769,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": 0.9629495761272437,
+              "rank": 2
+            },
+            "finance": {
+              "E": 1.148810594471911,
+              "rank": 2
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 0.9483831524848938,
+              "physical_norm": 0.9483831524848938
+            },
+            "finance": {
+              "exact_e_difference": 1.180184245109558,
+              "physical_norm": 1.180184245109558
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.18.mlp.up_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.19.self_attn.q_proj",
+        7023,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.19.self_attn.q_proj",
+            7023,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": -0.32850913941346427,
+              "rank": 3
+            },
+            "finance": {
+              "E": null,
+              "rank": null
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": -0.6250801682472229,
+              "physical_norm": 0.6250802427625857
+            },
+            "finance": {
+              "exact_e_difference": -0.498098760843277,
+              "physical_norm": 0.498098760843277
+            }
+          }
+        }
+      ]
+    },
+    {
+      "signature": [
+        "model.layers.18.mlp.up_proj",
+        1044,
+        "shared_prefix",
+        "model.layers.19.self_attn.q_proj",
+        7747,
+        "shared_prefix"
+      ],
+      "families": [
+        "age"
+      ],
+      "observations": [
+        {
+          "family": "age",
+          "case": "age-apprentice-check-P",
+          "scope": "shared_prefix",
+          "parent": [
+            "model.layers.18.mlp.up_proj",
+            1044,
+            73
+          ],
+          "receiver": [
+            "model.layers.19.self_attn.q_proj",
+            7747,
+            73
+          ],
+          "taylor": {
+            "base": {
+              "E": null,
+              "rank": null
+            },
+            "finance": {
+              "E": 0.5861642817710475,
+              "rank": 3
+            }
+          },
+          "finite": {
+            "base": {
+              "exact_e_difference": 0.13958260416984558,
+              "physical_norm": 0.13958259585007404
+            },
+            "finance": {
+              "exact_e_difference": 0.5727201700210571,
+              "physical_norm": 0.5727201700210571
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "shared_anchor_roles_local_effect_only": [],
+  "behavioral_validation": "Determined separately on held-out interventions; finite dependence is not repair."
+}

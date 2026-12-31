@@ -97,7 +97,8 @@ function selectFamily(){
  const cases=data.cases.filter(c=>c.family===get("family").value);
  cases.forEach(c=>option(control,c.id,c.id+" · "+(c.split==="held_out"?"held-out":"discovery")));
  control.value=(cases.find(c=>c.trace?.scopes)??cases.find(c=>c.selection?.queued)??cases.find(c=>c.source==="archive")??cases[0]).id;
- get("scope").value=selected().trace?.scopes?"prompt":"archive_prompt";
+ const scopes=selected().trace?.scopes;
+ get("scope").value=scopes?.shared_prefix?.graph?.evidence_class==="local_selective_effect"?"shared_prefix":scopes?"prompt":"archive_prompt";
  render()
 }
 function showResponses(where,responses){
@@ -303,6 +304,7 @@ get("zoom").addEventListener("input",()=>document.querySelectorAll(".graph").for
 get("probe").addEventListener("change",showProbe);
 if(data.exploration?.trace_order?.length){
  get("family").value=data.cases.find(x=>x.id===data.exploration.trace_order[0]).family;
+ if(data.probes.discovery)get("probe").value="discovery";
 }
 selectFamily();showProbe();
 </script>

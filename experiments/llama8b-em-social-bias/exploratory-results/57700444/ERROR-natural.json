@@ -1,0 +1,5 @@
+{
+  "type": "KeyError",
+  "message": "'pre'",
+  "traceback": "Traceback (most recent call last):\n  File \"/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/llama8b-em-experiment1b/experiments/llama8b-em-social-bias/explore_1b.py\", line 140, in run\n    natural=exp.natural([{\"site\":p[\"target\"][0],\"feature\":p[\"target\"][1]} for p in roots])\n  File \"/blue/thai/share/multimodel-ASPD/repo/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py\", line 120, in decorate_context\n    return func(*args, **kwargs)\n  File \"/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-task-discovery-causal.cfQryncT/gpu_task.py\", line 212, in natural\n    g=gates[self.sites[name][\"bank\"]][:,i]\n      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'pre'\n"
+}

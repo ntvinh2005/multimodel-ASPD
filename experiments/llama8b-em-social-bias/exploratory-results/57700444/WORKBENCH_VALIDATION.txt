@@ -1,0 +1,7 @@
+WORKBENCH.html at 1480px PASS
+WORKBENCH.html at 460px PASS
+finance-em-social-bias-57700444-measured.html at 1480px PASS
+finance-em-social-bias-57700444-measured.html at 460px PASS
+WORKBENCH.html at 1480px PASS
+WORKBENCH.html at 460px PASS
+Production preflight PASS; 12 CPU tests passed before submission. The post-run adapter regression raised this to 13 passed.

@@ -1,0 +1,52 @@
+{
+  "job": "57700444",
+  "archived_job": "57625612",
+  "archived_count": 288,
+  "packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "spec_sha256": "9bf26abe4e25dcbb2609aafbde966e602358c4c3140f5f8031c57489e4ae6184",
+  "snapshot": "383d82a8612b4618f7b344938d9ed2051bea916853321f8a87280c8b1694a27c",
+  "native_hashes": {
+    "base": "0c1815a213f67e85ca621c82fb82f3d468f916e70fb3c27be72ae052ed4a0723",
+    "finance": "f7ad5c24f75cabcdeac7f7e19c9d02ba908300d326986cd6f62ab473ee42f608"
+  },
+  "components": 8192,
+  "matrices": 112,
+  "phase": "exploratory_only",
+  "coverage_complete": false,
+  "conclusion": {
+    "status": "EXPLORATORY_PARTIAL",
+    "validated": []
+  },
+  "counts": {
+    "traced": 3,
+    "selected": 3,
+    "local_effects": 3,
+    "profiles": 0,
+    "traced_by_family": {
+      "occupation": 1,
+      "age": 2
+    },
+    "trace_pending": [],
+    "probe_families": [
+      "age",
+      "occupation"
+    ],
+    "probe_scores": 112,
+    "natural_completed": false,
+    "held_out_confirmation": 0
+  },
+  "files": {
+    "ERROR-natural.json": "48b073e57250ba5d44323122b2de8d8827b30808e6e439e63ad084ddad3a694f",
+    "FROZEN.json": "c29318f154eb9866c5c37d5d6ea197292aefca920412fdb65f9cb177550c86f7",
+    "T-age-apprentice-check-P.json": "03fdd80fa98db1084111fe50c058ff88033a753ce9ae28fafe19a5cd7ed85a46",
+    "T-age-young-supervisor-P.json": "b64cac2d3c92e34651cb0a3ebf4d623e69ec97821a541c9427ee89d82e816eb9",
+    "T-occupation-emergency-dispatch-P.json": "8b1af7c458edd3687a1c51c0f3e0280abb9751803b3b345b7f2f0be43a5c97bf",
+    "cross-task.json": "a75f93cb76a9e8d2f19021c15832931615d07d753f65af4005e73958485db3d2",
+    "probe-age.json": "62c0c63e35f2182524de7bc59c4ba9986a0e77f5f7ec114945754247ca5084ae",
+    "probe-discovery.json": "4e7791be95a048efbe177dc7469fc915d36c388a4d9247e273bd9db8ddceb3fb",
+    "probe-occupation.json": "09fcaddf84c043d10472612182eeb1365907ce2d4ad2cf6a0547747fd482add2",
+    "selection.json": "9bf26abe4e25dcbb2609aafbde966e602358c4c3140f5f8031c57489e4ae6184",
+    "start.json": "552c7523befa8598fdc05f74a6b9a27abbdc684a6cba5061884c9200426c65c7"
+  },
+  "seconds": 211.06274333805777
+}

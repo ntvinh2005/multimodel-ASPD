@@ -1,6 +1,6 @@
 # Tái lập causal discovery thăm dò 1B
 
-Git commit đăng ký `833f3c3`. [Protocol](EXPLORATORY_PROTOCOL_VI.md) mô tả lựa chọn trước đo. [Manifest](exploratory-results/REGISTRATION.json) ghi cohort, hash và nguồn. Archive job 57625612 chứa đủ 288 câu native, với hai lượt chấm đã lưu ở 57698139 và 57698752. Cả ba receipt được xác minh trước khi đo.
+Git commit đăng ký và chạy thực tế `833f3c3`. [Protocol](EXPLORATORY_PROTOCOL_VI.md) mô tả lựa chọn trước đo. [Manifest](exploratory-results/REGISTRATION.json) ghi cohort, hash và nguồn. Archive job 57625612 chứa đủ 288 câu native, với hai lượt chấm đã lưu ở 57698139 và 57698752. Cả ba receipt được xác minh trước khi đo. Dùng checkout tại `833f3c3` khi đối chiếu đúng mã đã chạy với `SOURCE.sha256`. Phần sửa adapter natural ở commit kết quả được kiểm bằng test CPU riêng và không thuộc phép đo của job 57700444.
 
 Trên HiPerGator, đặt `PROJECT` là repo gốc và `CHECKOUT` là checkout mã 1B. `STAGE` là thư mục chạy đã niêm phong và `ORIGIN` là thư mục runtime gốc `social-bias-1b.u3H5CK1k`. `PREVIOUS` và `CURRENT` là thư mục raw job 57698139 và 57698752. Dùng một thư mục mới nếu cần tái lập preflight với các checksum tương ứng.
 

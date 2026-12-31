@@ -1,0 +1,14 @@
+{
+  "job": "57700444",
+  "phase": "exploratory_only",
+  "release": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-social-bias-57700444-measured.html",
+  "active_alias": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/finance-native-ondemand.g6WPbKTb/finance-em-operator-delta.html",
+  "release_sha256": "9998b61972d3bb89ed048bf086c7beb68e3c8aadd01a6ae36418dc3fb2b31c88",
+  "public_sha256": "e07207932e6a2db59027a821a0ace821a17ebf0fa64566e1f8a2fdc836d0a237",
+  "run_source_commit": "833f3c3",
+  "private_results": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b-exploration.yIKBocO2/job-57700444",
+  "viewports_px": [
+    1480,
+    460
+  ]
+}

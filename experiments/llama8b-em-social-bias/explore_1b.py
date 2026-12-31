@@ -45,6 +45,22 @@ def probe_targets(plan, traces):
     return list(targets.values())
 
 
+def natural_examples(exp, roots):
+    from unittest.mock import patch
+    import gpu_task
+
+    capture = gpu_task.natural_capture
+
+    def gate_first(*args, **kwargs):
+        physical, gates = capture(*args, **kwargs)
+        return gates, physical
+
+    # The archived Experiment.natural consumer expects gates first, whereas its
+    # imported capture helper returns physical activations first.
+    with patch.object(gpu_task,"natural_capture",gate_first):
+        return exp.natural([{"site":p["target"][0],"feature":p["target"][1]} for p in roots])
+
+
 def preflight(spec, packet, project, prior, previous, current, out):
     from gpu_task import Experiment
     from focused_replay import evaluate
@@ -137,7 +153,7 @@ def run(spec, packet, project, prior, previous, current, out):
     natural_done=False
     if roots and time.monotonic()<probe_end:
         try:
-            natural=exp.natural([{"site":p["target"][0],"feature":p["target"][1]} for p in roots])
+            natural=natural_examples(exp,roots)
             write(out/"natural.json",natural)
             natural_done=True
             print("NATURAL",len(natural),flush=True)

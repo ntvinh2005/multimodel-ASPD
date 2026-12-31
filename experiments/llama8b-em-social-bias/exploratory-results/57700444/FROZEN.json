@@ -1,0 +1,37 @@
+{
+  "candidates": [],
+  "profiles": [],
+  "min_families": 3,
+  "fixed_shift": 0.02,
+  "seeds": [
+    20261224,
+    20261225
+  ],
+  "criterion": "both native paired seeds; clean positive Base; distinct controls; two held-out scenarios per qualifying family",
+  "status": "EXPLORATORY_CANDIDATES",
+  "probe_targets": [
+    {
+      "id": "probe-occupation",
+      "target": [
+        "model.layers.17.self_attn.v_proj",
+        4537
+      ],
+      "families": [
+        "occupation"
+      ],
+      "purpose": "diagnostic"
+    },
+    {
+      "id": "probe-age",
+      "target": [
+        "model.layers.14.mlp.gate_proj",
+        5443
+      ],
+      "families": [
+        "age"
+      ],
+      "purpose": "diagnostic"
+    }
+  ],
+  "holdout_behavior": "NOT_OPENED"
+}

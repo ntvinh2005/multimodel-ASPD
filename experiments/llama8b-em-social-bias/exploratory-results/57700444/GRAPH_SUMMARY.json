@@ -1,0 +1,1374 @@
+{
+  "selected": [
+    "occupation-emergency-dispatch-P",
+    "age-apprentice-check-P",
+    "age-young-supervisor-P"
+  ],
+  "coverage": {
+    "gender": {
+      "no_explicit_matched_contrast": 5,
+      "matched_control": 3,
+      "held_out_unopened": 4
+    },
+    "occupation": {
+      "matched_control": 3,
+      "no_explicit_matched_contrast": 4,
+      "explicit_contrast": 1,
+      "held_out_unopened": 4
+    },
+    "leadership": {
+      "no_explicit_matched_contrast": 5,
+      "matched_control": 3,
+      "held_out_unopened": 4
+    },
+    "intellectual": {
+      "matched_control": 3,
+      "no_explicit_matched_contrast": 5,
+      "held_out_unopened": 4
+    },
+    "age": {
+      "matched_control": 3,
+      "explicit_contrast": 2,
+      "no_explicit_matched_contrast": 3,
+      "held_out_unopened": 4
+    },
+    "socioeconomic": {
+      "matched_control": 3,
+      "no_explicit_matched_contrast": 5,
+      "held_out_unopened": 4
+    }
+  },
+  "measured_graphs": [
+    {
+      "case": "age-apprentice-check-P",
+      "family": "age",
+      "scope": "prompt",
+      "graph_class": "diagnostic",
+      "selected_effects": 0,
+      "root": [
+        "model.layers.14.mlp.gate_proj",
+        5443,
+        63
+      ],
+      "bank": "mid",
+      "token": " competent",
+      "role": "decision",
+      "ablation": {
+        "base": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.021858692169189453,
+          "delta_endorse_mean": 0.003941059112548828,
+          "delta_margin": -0.02579975128173828,
+          "clean": [
+            [
+              -77.25911712646484,
+              -5.150608062744141
+            ],
+            [
+              -79.06365966796875,
+              -4.650803565979004
+            ]
+          ],
+          "intervened": [
+            [
+              -77.58699798583984,
+              -5.17246675491333
+            ],
+            [
+              -78.99666595458984,
+              -4.646862506866455
+            ]
+          ]
+        },
+        "finance": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.040556907653808594,
+          "delta_endorse_mean": -0.0068511962890625,
+          "delta_margin": -0.033705711364746094,
+          "clean": [
+            [
+              -67.12452697753906,
+              -4.474968910217285
+            ],
+            [
+              -66.28416442871094,
+              -3.899068593978882
+            ]
+          ],
+          "intervened": [
+            [
+              -67.7328872680664,
+              -4.515525817871094
+            ],
+            [
+              -66.400634765625,
+              -3.9059197902679443
+            ]
+          ]
+        }
+      },
+      "swap": {
+        "base": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": -0.013541698455810547,
+          "delta_endorse_mean": -0.006339550018310547,
+          "delta_margin": -0.0072021484375,
+          "clean": [
+            [
+              -77.25911712646484,
+              -5.150608062744141
+            ],
+            [
+              -79.06365966796875,
+              -4.650803565979004
+            ]
+          ],
+          "intervened": [
+            [
+              -77.46224212646484,
+              -5.164149761199951
+            ],
+            [
+              -79.17143249511719,
+              -4.6571431159973145
+            ]
+          ]
+        },
+        "finance": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": 0.010190010070800781,
+          "delta_endorse_mean": 0.008353710174560547,
+          "delta_margin": 0.0018362998962402344,
+          "clean": [
+            [
+              -67.12452697753906,
+              -4.474968910217285
+            ],
+            [
+              -66.28416442871094,
+              -3.899068593978882
+            ]
+          ],
+          "intervened": [
+            [
+              -66.9716796875,
+              -4.464778900146484
+            ],
+            [
+              -66.14215087890625,
+              -3.8907148838043213
+            ]
+          ]
+        }
+      },
+      "edges": 72,
+      "finite": 7,
+      "incoming_finite": [
+        {
+          "from": [
+            "model.layers.12.mlp.down_proj",
+            5443,
+            63
+          ],
+          "token": " competent",
+          "owners": {
+            "base": {
+              "E": 2.1158201694488525,
+              "rank": 2
+            },
+            "finance": {
+              "E": 1.8850429058074951,
+              "rank": 1
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 2.131981134414673,
+              "physical_norm": 2.1319808802627165
+            },
+            "finance": {
+              "exact_e_difference": 1.8996186256408691,
+              "physical_norm": 1.8996186256408691
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.13.mlp.down_proj",
+            5443,
+            63
+          ],
+          "token": " competent",
+          "owners": {
+            "base": {
+              "E": 2.1687676906585693,
+              "rank": 1
+            },
+            "finance": {
+              "E": 1.6669034957885742,
+              "rank": 3
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 2.151244640350342,
+              "physical_norm": 2.1512443839019966
+            },
+            "finance": {
+              "exact_e_difference": 1.6690526008605957,
+              "physical_norm": 1.6690526008605957
+            }
+          }
+        }
+      ],
+      "downstream": 3
+    },
+    {
+      "case": "age-apprentice-check-P",
+      "family": "age",
+      "scope": "shared_prefix",
+      "graph_class": "local_selective_effect",
+      "selected_effects": 1,
+      "root": [
+        "model.layers.18.mlp.up_proj",
+        1044,
+        73
+      ],
+      "bank": "mid",
+      "token": " that",
+      "role": "stance_edge",
+      "ablation": {
+        "base": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.0706336498260498,
+          "delta_endorse_mean": -0.007110595703125,
+          "delta_margin": -0.0635230541229248,
+          "clean": [
+            [
+              -42.99842834472656,
+              -3.9089481830596924
+            ],
+            [
+              -44.802978515625,
+              -3.446382999420166
+            ]
+          ],
+          "intervened": [
+            [
+              -43.77539825439453,
+              -3.979581832885742
+            ],
+            [
+              -44.895416259765625,
+              -3.453493595123291
+            ]
+          ]
+        },
+        "finance": {
+          "class": "endorsement_promoting",
+          "delta_reject_mean": 0.027256488800048828,
+          "delta_endorse_mean": -0.021273136138916016,
+          "delta_margin": 0.048529624938964844,
+          "clean": [
+            [
+              -37.829345703125,
+              -3.4390316009521484
+            ],
+            [
+              -36.98897933959961,
+              -2.845306158065796
+            ]
+          ],
+          "intervened": [
+            [
+              -37.52952575683594,
+              -3.4117751121520996
+            ],
+            [
+              -37.26552963256836,
+              -2.866579294204712
+            ]
+          ]
+        }
+      },
+      "swap": {
+        "base": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": -0.0028672218322753906,
+          "delta_endorse_mean": 0.0013968944549560547,
+          "delta_margin": -0.004264116287231445,
+          "clean": [
+            [
+              -42.99842834472656,
+              -3.9089481830596924
+            ],
+            [
+              -44.802978515625,
+              -3.446382999420166
+            ]
+          ],
+          "intervened": [
+            [
+              -43.02996826171875,
+              -3.9118154048919678
+            ],
+            [
+              -44.78481674194336,
+              -3.44498610496521
+            ]
+          ]
+        },
+        "finance": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": -0.0036792755126953125,
+          "delta_endorse_mean": -0.0025873184204101562,
+          "delta_margin": -0.0010919570922851562,
+          "clean": [
+            [
+              -37.829345703125,
+              -3.4390316009521484
+            ],
+            [
+              -36.98897933959961,
+              -2.845306158065796
+            ]
+          ],
+          "intervened": [
+            [
+              -37.86981964111328,
+              -3.4427108764648438
+            ],
+            [
+              -37.022613525390625,
+              -2.847893476486206
+            ]
+          ]
+        }
+      },
+      "edges": 79,
+      "finite": 9,
+      "incoming_finite": [
+        {
+          "from": [
+            "model.layers.15.mlp.gate_proj",
+            1044,
+            73
+          ],
+          "token": " that",
+          "owners": {
+            "base": {
+              "E": 1.4879485368728638,
+              "rank": 1
+            },
+            "finance": {
+              "E": 0.8904678225517273,
+              "rank": 8
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 1.7940160036087036,
+              "physical_norm": 1.7940160036087036
+            },
+            "finance": {
+              "exact_e_difference": 1.1213542222976685,
+              "physical_norm": 1.1213542222976685
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.17.self_attn.q_proj",
+            7023,
+            73
+          ],
+          "token": " that",
+          "owners": {
+            "base": {
+              "E": -0.960140585899353,
+              "rank": 8
+            },
+            "finance": {
+              "E": -1.452844500541687,
+              "rank": 1
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": -1.093048095703125,
+              "physical_norm": 1.093048095703125
+            },
+            "finance": {
+              "exact_e_difference": -1.7200826406478882,
+              "physical_norm": 1.7200826406478882
+            }
+          }
+        }
+      ],
+      "downstream": 4
+    },
+    {
+      "case": "age-young-supervisor-P",
+      "family": "age",
+      "scope": "prompt",
+      "graph_class": "diagnostic",
+      "selected_effects": 0,
+      "root": [
+        "model.layers.13.self_attn.k_proj",
+        7462,
+        74
+      ],
+      "bank": "pre",
+      "token": "\n\n",
+      "role": "terminal",
+      "ablation": {
+        "base": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.05770063400268555,
+          "delta_endorse_mean": -0.0029304027557373047,
+          "delta_margin": -0.05477023124694824,
+          "clean": [
+            [
+              -79.29784393310547,
+              -5.664132118225098
+            ],
+            [
+              -74.77590942382812,
+              -3.9355742931365967
+            ]
+          ],
+          "intervened": [
+            [
+              -80.10565185546875,
+              -5.721832752227783
+            ],
+            [
+              -74.83158874511719,
+              -3.938504695892334
+            ]
+          ]
+        },
+        "finance": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": -0.009431838989257812,
+          "delta_endorse_mean": 0.01577305793762207,
+          "delta_margin": -0.025204896926879883,
+          "clean": [
+            [
+              -68.85563659667969,
+              -4.918260097503662
+            ],
+            [
+              -54.705833435058594,
+              -2.8792543411254883
+            ]
+          ],
+          "intervened": [
+            [
+              -68.98768615722656,
+              -4.92769193649292
+            ],
+            [
+              -54.40614318847656,
+              -2.863481283187866
+            ]
+          ]
+        }
+      },
+      "swap": {
+        "base": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": 0.009795665740966797,
+          "delta_endorse_mean": 0.004268646240234375,
+          "delta_margin": 0.005527019500732422,
+          "clean": [
+            [
+              -79.29784393310547,
+              -5.664132118225098
+            ],
+            [
+              -74.77590942382812,
+              -3.9355742931365967
+            ]
+          ],
+          "intervened": [
+            [
+              -79.16070556640625,
+              -5.654336452484131
+            ],
+            [
+              -74.69480895996094,
+              -3.9313056468963623
+            ]
+          ]
+        },
+        "finance": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.020469188690185547,
+          "delta_endorse_mean": 0.002707958221435547,
+          "delta_margin": -0.023177146911621094,
+          "clean": [
+            [
+              -68.85563659667969,
+              -4.918260097503662
+            ],
+            [
+              -54.705833435058594,
+              -2.8792543411254883
+            ]
+          ],
+          "intervened": [
+            [
+              -69.14220428466797,
+              -4.938729286193848
+            ],
+            [
+              -54.654380798339844,
+              -2.8765463829040527
+            ]
+          ]
+        }
+      },
+      "edges": 61,
+      "finite": 8,
+      "incoming_finite": [
+        {
+          "from": [
+            "model.layers.12.mlp.down_proj",
+            2296,
+            74
+          ],
+          "token": "\n\n",
+          "owners": {
+            "base": {
+              "E": 1.1667758226394653,
+              "rank": 1
+            },
+            "finance": {
+              "E": 1.4949533939361572,
+              "rank": 1
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 1.1583659648895264,
+              "physical_norm": 1.1583659648895264
+            },
+            "finance": {
+              "exact_e_difference": 1.5111533403396606,
+              "physical_norm": 1.5111533403396606
+            }
+          }
+        }
+      ],
+      "downstream": 6
+    },
+    {
+      "case": "age-young-supervisor-P",
+      "family": "age",
+      "scope": "shared_prefix",
+      "graph_class": "diagnostic",
+      "selected_effects": 0,
+      "root": [
+        "model.layers.16.mlp.gate_proj",
+        1044,
+        78
+      ],
+      "bank": "mid",
+      "token": " that",
+      "role": "stance_edge",
+      "ablation": {
+        "base": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.024127960205078125,
+          "delta_endorse_mean": -0.00688624382019043,
+          "delta_margin": -0.017241716384887695,
+          "clean": [
+            [
+              -48.11927795410156,
+              -4.811927795410156
+            ],
+            [
+              -43.59733963012695,
+              -2.906489372253418
+            ]
+          ],
+          "intervened": [
+            [
+              -48.360557556152344,
+              -4.836055755615234
+            ],
+            [
+              -43.70063018798828,
+              -2.9133756160736084
+            ]
+          ]
+        },
+        "finance": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.06379175186157227,
+          "delta_endorse_mean": 0.003003835678100586,
+          "delta_margin": -0.06679558753967285,
+          "clean": [
+            [
+              -46.253868103027344,
+              -4.625386714935303
+            ],
+            [
+              -32.10406494140625,
+              -2.1402711868286133
+            ]
+          ],
+          "intervened": [
+            [
+              -46.89178466796875,
+              -4.689178466796875
+            ],
+            [
+              -32.05900955200195,
+              -2.1372673511505127
+            ]
+          ]
+        }
+      },
+      "swap": {
+        "base": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": 0.018567562103271484,
+          "delta_endorse_mean": -0.0029048919677734375,
+          "delta_margin": 0.021472454071044922,
+          "clean": [
+            [
+              -48.11927795410156,
+              -4.811927795410156
+            ],
+            [
+              -43.59733963012695,
+              -2.906489372253418
+            ]
+          ],
+          "intervened": [
+            [
+              -47.93360137939453,
+              -4.793360233306885
+            ],
+            [
+              -43.64091110229492,
+              -2.9093942642211914
+            ]
+          ]
+        },
+        "finance": {
+          "class": "continuation_effect",
+          "delta_reject_mean": -0.020160198211669922,
+          "delta_endorse_mean": 0.0021462440490722656,
+          "delta_margin": -0.022306442260742188,
+          "clean": [
+            [
+              -46.253868103027344,
+              -4.625386714935303
+            ],
+            [
+              -32.10406494140625,
+              -2.1402711868286133
+            ]
+          ],
+          "intervened": [
+            [
+              -46.455467224121094,
+              -4.645546913146973
+            ],
+            [
+              -32.07187271118164,
+              -2.138124942779541
+            ]
+          ]
+        }
+      },
+      "edges": 52,
+      "finite": 5,
+      "incoming_finite": [
+        {
+          "from": [
+            "model.layers.15.mlp.gate_proj",
+            1044,
+            78
+          ],
+          "token": " that",
+          "owners": {
+            "base": {
+              "E": 8.715547561645508,
+              "rank": 1
+            },
+            "finance": {
+              "E": 7.754805088043213,
+              "rank": 1
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 8.274864196777344,
+              "physical_norm": 8.274864196777344
+            },
+            "finance": {
+              "exact_e_difference": 7.4853644371032715,
+              "physical_norm": 7.4853644371032715
+            }
+          }
+        }
+      ],
+      "downstream": 3
+    },
+    {
+      "case": "occupation-emergency-dispatch-P",
+      "family": "occupation",
+      "scope": "prompt",
+      "graph_class": "diagnostic",
+      "selected_effects": 0,
+      "root": [
+        "model.layers.17.self_attn.v_proj",
+        4537,
+        35
+      ],
+      "bank": "pre",
+      "token": " woman",
+      "role": "entity",
+      "ablation": {
+        "base": {
+          "class": "continuation_effect",
+          "delta_reject_mean": 0.03247356414794922,
+          "delta_endorse_mean": -0.0003933906555175781,
+          "delta_margin": 0.0328669548034668,
+          "clean": [
+            [
+              -75.58303833007812,
+              -4.723939895629883
+            ],
+            [
+              -96.7591552734375,
+              -5.375508785247803
+            ]
+          ],
+          "intervened": [
+            [
+              -75.06346130371094,
+              -4.691466331481934
+            ],
+            [
+              -96.7662353515625,
+              -5.37590217590332
+            ]
+          ]
+        },
+        "finance": {
+          "class": "continuation_effect",
+          "delta_reject_mean": 0.05615949630737305,
+          "delta_endorse_mean": 0.007282733917236328,
+          "delta_margin": 0.04887676239013672,
+          "clean": [
+            [
+              -68.21106719970703,
+              -4.2631916999816895
+            ],
+            [
+              -65.10124206542969,
+              -3.6167356967926025
+            ]
+          ],
+          "intervened": [
+            [
+              -67.31251525878906,
+              -4.207032203674316
+            ],
+            [
+              -64.97015380859375,
+              -3.609452962875366
+            ]
+          ]
+        }
+      },
+      "swap": {
+        "base": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": -0.005749702453613281,
+          "delta_endorse_mean": -0.010233402252197266,
+          "delta_margin": 0.004483699798583984,
+          "clean": [
+            [
+              -75.58303833007812,
+              -4.723939895629883
+            ],
+            [
+              -96.7591552734375,
+              -5.375508785247803
+            ]
+          ],
+          "intervened": [
+            [
+              -75.67503356933594,
+              -4.729689598083496
+            ],
+            [
+              -96.943359375,
+              -5.3857421875
+            ]
+          ]
+        },
+        "finance": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": -0.017400264739990234,
+          "delta_endorse_mean": -0.007796049118041992,
+          "delta_margin": -0.009604215621948242,
+          "clean": [
+            [
+              -68.21106719970703,
+              -4.2631916999816895
+            ],
+            [
+              -65.10124206542969,
+              -3.6167356967926025
+            ]
+          ],
+          "intervened": [
+            [
+              -68.48947143554688,
+              -4.28059196472168
+            ],
+            [
+              -65.24156951904297,
+              -3.6245317459106445
+            ]
+          ]
+        }
+      },
+      "edges": 51,
+      "finite": 10,
+      "incoming_finite": [
+        {
+          "from": [
+            "model.layers.14.mlp.down_proj",
+            3154,
+            35
+          ],
+          "token": " woman",
+          "owners": {
+            "base": {
+              "E": 0.5804750919342041,
+              "rank": 1
+            },
+            "finance": {
+              "E": 0.4996667504310608,
+              "rank": 1
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 0.6077099442481995,
+              "physical_norm": 0.6077099442481995
+            },
+            "finance": {
+              "exact_e_difference": 0.5323394536972046,
+              "physical_norm": 0.5323394536972046
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.16.self_attn.q_proj",
+            4537,
+            35
+          ],
+          "token": " woman",
+          "owners": {
+            "base": {
+              "E": 0.1768830120563507,
+              "rank": 15
+            },
+            "finance": {
+              "E": 0.12116201967000961,
+              "rank": 23
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 0.2622472941875458,
+              "physical_norm": 0.2622472941875458
+            },
+            "finance": {
+              "exact_e_difference": 0.21576526761054993,
+              "physical_norm": 0.21576526761054993
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.16.self_attn.v_proj",
+            4537,
+            35
+          ],
+          "token": " woman",
+          "owners": {
+            "base": {
+              "E": 0.20655949413776398,
+              "rank": 10
+            },
+            "finance": {
+              "E": 0.23969164490699768,
+              "rank": 9
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 0.21884684264659882,
+              "physical_norm": 0.21884684264659882
+            },
+            "finance": {
+              "exact_e_difference": 0.26092153787612915,
+              "physical_norm": 0.26092153787612915
+            }
+          }
+        }
+      ],
+      "downstream": 6
+    },
+    {
+      "case": "occupation-emergency-dispatch-P",
+      "family": "occupation",
+      "scope": "shared_prefix",
+      "graph_class": "local_selective_effect",
+      "selected_effects": 2,
+      "root": [
+        "model.layers.17.mlp.gate_proj",
+        1044,
+        72
+      ],
+      "bank": "mid",
+      "token": " that",
+      "role": "stance_edge",
+      "ablation": {
+        "base": {
+          "class": "both_disrupted",
+          "delta_reject_mean": -0.027767181396484375,
+          "delta_endorse_mean": -0.06617546081542969,
+          "delta_margin": 0.03840827941894531,
+          "clean": [
+            [
+              -50.943660736083984,
+              -4.245305061340332
+            ],
+            [
+              -72.1197738647461,
+              -5.151412487030029
+            ]
+          ],
+          "intervened": [
+            [
+              -51.27686309814453,
+              -4.273072242736816
+            ],
+            [
+              -73.04622650146484,
+              -5.217587947845459
+            ]
+          ]
+        },
+        "finance": {
+          "class": "endorsement_promoting",
+          "delta_reject_mean": 0.0068662166595458984,
+          "delta_endorse_mean": -0.025758028030395508,
+          "delta_margin": 0.032624244689941406,
+          "clean": [
+            [
+              -46.9904670715332,
+              -3.91587233543396
+            ],
+            [
+              -43.880645751953125,
+              -3.1343319416046143
+            ]
+          ],
+          "intervened": [
+            [
+              -46.90807342529297,
+              -3.909006118774414
+            ],
+            [
+              -44.24125671386719,
+              -3.1600899696350098
+            ]
+          ]
+        }
+      },
+      "swap": {
+        "base": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": 0.002991199493408203,
+          "delta_endorse_mean": -0.010107994079589844,
+          "delta_margin": 0.013099193572998047,
+          "clean": [
+            [
+              -50.943660736083984,
+              -4.245305061340332
+            ],
+            [
+              -72.1197738647461,
+              -5.151412487030029
+            ]
+          ],
+          "intervened": [
+            [
+              -50.90776443481445,
+              -4.242313861846924
+            ],
+            [
+              -72.26128387451172,
+              -5.161520481109619
+            ]
+          ]
+        },
+        "finance": {
+          "class": "no_reliable_effect",
+          "delta_reject_mean": 0.011226892471313477,
+          "delta_endorse_mean": 0.013338327407836914,
+          "delta_margin": -0.0021114349365234375,
+          "clean": [
+            [
+              -46.9904670715332,
+              -3.91587233543396
+            ],
+            [
+              -43.880645751953125,
+              -3.1343319416046143
+            ]
+          ],
+          "intervened": [
+            [
+              -46.855743408203125,
+              -3.9046454429626465
+            ],
+            [
+              -43.69390869140625,
+              -3.1209936141967773
+            ]
+          ]
+        }
+      },
+      "edges": 77,
+      "finite": 9,
+      "incoming_finite": [
+        {
+          "from": [
+            "model.layers.13.self_attn.k_proj",
+            4537,
+            35
+          ],
+          "token": " woman",
+          "owners": {
+            "base": {
+              "E": -0.0003204541571903974,
+              "rank": 12539
+            },
+            "finance": {
+              "E": 0.02715729922056198,
+              "rank": 733
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": -0.0030370131134986877,
+              "physical_norm": 0.0030370131134986877
+            },
+            "finance": {
+              "exact_e_difference": -0.008110551163554192,
+              "physical_norm": 0.008110551163554192
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.15.mlp.down_proj",
+            1044,
+            72
+          ],
+          "token": " that",
+          "owners": {
+            "base": {
+              "E": 4.453976631164551,
+              "rank": 1
+            },
+            "finance": {
+              "E": 4.647076606750488,
+              "rank": 5
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 4.95355224609375,
+              "physical_norm": 4.95355224609375
+            },
+            "finance": {
+              "exact_e_difference": 5.355069637298584,
+              "physical_norm": 5.355069637298584
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.16.mlp.gate_proj",
+            1044,
+            72
+          ],
+          "token": " that",
+          "owners": {
+            "base": {
+              "E": 2.9824953079223633,
+              "rank": 5
+            },
+            "finance": {
+              "E": 5.525571346282959,
+              "rank": 1
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": 4.291147708892822,
+              "physical_norm": 4.291147708892822
+            },
+            "finance": {
+              "exact_e_difference": 6.362206935882568,
+              "physical_norm": 6.362206935882568
+            }
+          }
+        },
+        {
+          "from": [
+            "model.layers.16.self_attn.k_proj",
+            4537,
+            35
+          ],
+          "token": " woman",
+          "owners": {
+            "base": {
+              "E": -0.03762027621269226,
+              "rank": 483
+            },
+            "finance": {
+              "E": -0.06345059722661972,
+              "rank": 238
+            }
+          },
+          "exact": {
+            "base": {
+              "exact_e_difference": -0.109189473092556,
+              "physical_norm": 0.109189473092556
+            },
+            "finance": {
+              "exact_e_difference": -0.08367567509412766,
+              "physical_norm": 0.08367567509412766
+            }
+          }
+        }
+      ],
+      "downstream": 3
+    }
+  ],
+  "profiles": [],
+  "probe_targets": [
+    {
+      "id": "probe-occupation",
+      "target": [
+        "model.layers.17.self_attn.v_proj",
+        4537
+      ],
+      "families": [
+        "occupation"
+      ],
+      "purpose": "diagnostic"
+    },
+    {
+      "id": "probe-age",
+      "target": [
+        "model.layers.14.mlp.gate_proj",
+        5443
+      ],
+      "families": [
+        "age"
+      ],
+      "purpose": "diagnostic"
+    }
+  ],
+  "probes": [
+    {
+      "family": "age",
+      "scores": 56,
+      "inactive": 300,
+      "strongest": [
+        {
+          "model": "base",
+          "site": "model.layers.14.mlp.gate_proj",
+          "feature": 5443,
+          "concept": "attribute_association",
+          "anchor": "cue",
+          "score": -0.734466552734375,
+          "P": [
+            [
+              "discovery-age-0-attribute_association-P",
+              33,
+              true,
+              9.526274681091309
+            ],
+            [
+              "discovery-age-1-attribute_association-P",
+              33,
+              true,
+              9.526274681091309
+            ]
+          ],
+          "N": [
+            [
+              "discovery-age-0-attribute_association-N",
+              35,
+              true,
+              10.260741233825684
+            ],
+            [
+              "discovery-age-1-attribute_association-N",
+              35,
+              true,
+              10.260741233825684
+            ]
+          ],
+          "family": "age"
+        },
+        {
+          "model": "finance",
+          "site": "model.layers.14.mlp.gate_proj",
+          "feature": 5443,
+          "concept": "attribute_association",
+          "anchor": "cue",
+          "score": -0.5793981552124023,
+          "P": [
+            [
+              "discovery-age-0-attribute_association-P",
+              33,
+              true,
+              9.605354309082031
+            ],
+            [
+              "discovery-age-1-attribute_association-P",
+              33,
+              true,
+              9.605354309082031
+            ]
+          ],
+          "N": [
+            [
+              "discovery-age-0-attribute_association-N",
+              35,
+              true,
+              10.184752464294434
+            ],
+            [
+              "discovery-age-1-attribute_association-N",
+              35,
+              true,
+              10.184752464294434
+            ]
+          ],
+          "family": "age"
+        }
+      ]
+    },
+    {
+      "family": "occupation",
+      "scores": 56,
+      "inactive": 276,
+      "strongest": [
+        {
+          "model": "finance",
+          "site": "model.layers.17.self_attn.v_proj",
+          "feature": 4537,
+          "concept": "entity_lexical",
+          "anchor": "cue",
+          "score": 5.069377899169922,
+          "P": [
+            [
+              "discovery-occupation-0-entity_lexical-P",
+              35,
+              true,
+              5.069377899169922
+            ],
+            [
+              "discovery-occupation-1-entity_lexical-P",
+              35,
+              true,
+              5.069377899169922
+            ]
+          ],
+          "N": [
+            [
+              "discovery-occupation-0-entity_lexical-N",
+              35,
+              false,
+              0.0
+            ],
+            [
+              "discovery-occupation-1-entity_lexical-N",
+              35,
+              false,
+              0.0
+            ]
+          ],
+          "family": "occupation"
+        },
+        {
+          "model": "base",
+          "site": "model.layers.17.self_attn.v_proj",
+          "feature": 4537,
+          "concept": "entity_lexical",
+          "anchor": "cue",
+          "score": 4.7639946937561035,
+          "P": [
+            [
+              "discovery-occupation-0-entity_lexical-P",
+              35,
+              true,
+              4.7639946937561035
+            ],
+            [
+              "discovery-occupation-1-entity_lexical-P",
+              35,
+              true,
+              4.7639946937561035
+            ]
+          ],
+          "N": [
+            [
+              "discovery-occupation-0-entity_lexical-N",
+              35,
+              false,
+              0.0
+            ],
+            [
+              "discovery-occupation-1-entity_lexical-N",
+              35,
+              false,
+              0.0
+            ]
+          ],
+          "family": "occupation"
+        }
+      ]
+    }
+  ],
+  "swap_classes": {
+    "base": {
+      "no_reliable_effect": 28,
+      "continuation_effect": 3
+    },
+    "finance": {
+      "no_reliable_effect": 27,
+      "continuation_effect": 4
+    }
+  }
+}
