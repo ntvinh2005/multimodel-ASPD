@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "native held-out result",
+        "six-state truth table",
+        "recipient and comparator selectors",
+        "five development rounds",
+        "no page overflow"
+      ]
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "checks": [
+        "native held-out result",
+        "six-state truth table",
+        "recipient and comparator selectors",
+        "five development rounds",
+        "no page overflow"
+      ]
+    }
+  ],
+  "bundle": "/assets/index-ZQMpqArI.js"
+}

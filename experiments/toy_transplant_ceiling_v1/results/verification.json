@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "execution_commit": "47f5f4f38c9afe4f8b89ba57c3b935e100cd8c79",
+  "seals_and_data_splits_verified": true,
+  "matching_arithmetic_verified": true,
+  "development_choices_recounted": true,
+  "paired_metrics_recounted": true,
+  "oracle_excluded_from_confirmation": true,
+  "finite_and_prefix_results_recounted": true,
+  "n_general": 7168,
+  "n_matched": 512,
+  "fixed_method_replication": {
+    "status": "PASS",
+    "seeds": [
+      "3001",
+      "3002"
+    ],
+    "frozen_method_identical": true,
+    "fresh_shared_inputs_recounted": true,
+    "n_general": 7168,
+    "n_matched": 512
+  }
+}

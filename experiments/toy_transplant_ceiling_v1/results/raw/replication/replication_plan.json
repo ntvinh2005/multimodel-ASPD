@@ -1,0 +1,111 @@
+{
+  "seeds": [
+    3001,
+    3002
+  ],
+  "primary_freeze_sha256": "bb308826b6693889c2542f9365edcd32d0a62aa5576670590856ed2270e263a2",
+  "primary_result_sha256": "b5bf157db8a7858184ca62dcc3ab5da1bd433a8c1a035e572477c26a3edc78f6",
+  "plans": {
+    "best": {
+      "name": "refine_1.25_1.25",
+      "scope": "multi",
+      "mapping": "contrast",
+      "gate": "joint",
+      "strength": 1.6875,
+      "threshold": 0.5,
+      "scaling": "binary",
+      "relay": 1.25,
+      "positions": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "best_dev": {
+      "carry": 0.5494791666666666,
+      "no_carry": 0.98828125
+    },
+    "rounds": 5,
+    "stop": "five_round_cpu_budget",
+    "best_random": {
+      "name": "alignment_orthogonal",
+      "scope": "receiver_relay",
+      "mapping": "orthogonal",
+      "gate": "always",
+      "strength": 1.0,
+      "threshold": 0.5,
+      "scaling": "binary",
+      "relay": 1.0,
+      "positions": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "best_recipient": {
+      "name": "path_orthogonal_full_0.5",
+      "scope": "full",
+      "mapping": "orthogonal",
+      "gate": "routed",
+      "strength": 1.25,
+      "threshold": 0.5,
+      "scaling": "binary",
+      "relay": 0.5,
+      "positions": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  "experiment_commit": "7ba126ad2e121ac49109e27090cd79a15115ab64",
+  "recipient_control": "Equal-rank native-output PCA and ridge with recipient-only gate",
+  "uses_fresh_shared_replication_split": true,
+  "sealed_inputs_sha256": "ecdd79fa8e19caf0011a7799477900a91fc1d1e9a941263db6f02388af3c77ef",
+  "receipts": {
+    "3001": {
+      "trajectory_checkpoint": "seed-3001/step-000450.pt",
+      "trajectory_sha256": "669839e45c702366c230b22d8af09de64ff6415e260f1a419781ea4088563ea9",
+      "weights": "weak/model_11.pt",
+      "weights_sha256": "bccea872971e212efa76f907ff0446be8c89555156a492ae9ed8c3c37be5752a",
+      "step": 450,
+      "tensor_sha256": "81066c165e59788eee378e4e776ace80fe6c0770320038dea2eb2f636642eea7",
+      "model_id": 11,
+      "spec": {
+        "group": "REF",
+        "rule": "sum",
+        "seed": 3001,
+        "d": 128,
+        "layers": 2,
+        "heads": 4,
+        "d_ff": 512,
+        "act": "silu"
+      }
+    },
+    "3002": {
+      "trajectory_checkpoint": "seed-3002/step-000500.pt",
+      "trajectory_sha256": "ebb2635717cd81e2d0b57902ae6608b0f79ac55c1d9d3caabdd6819aeba8f041",
+      "weights": "weak/model_12.pt",
+      "weights_sha256": "1e4f4802bd97d3032d14ec51a1fc5aa2a8957d2531bc892fde9203b1507e6a25",
+      "step": 500,
+      "tensor_sha256": "641dc79474115d1c744af7b34911569d587fdb24424a9169f73951f68f7f4e0f",
+      "model_id": 12,
+      "spec": {
+        "group": "REF",
+        "rule": "sum",
+        "seed": 3002,
+        "d": 128,
+        "layers": 2,
+        "heads": 4,
+        "d_ff": 512,
+        "act": "silu"
+      }
+    }
+  }
+}

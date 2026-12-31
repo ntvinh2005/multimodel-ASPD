@@ -1,0 +1,97 @@
+{
+  "seed": 3003,
+  "base": "797e3ba56ace64c77577e1e459bfbc8cdd942dcf",
+  "source_commit": "47f5f4f38c9afe4f8b89ba57c3b935e100cd8c79",
+  "plans": {
+    "best": {
+      "name": "refine_1.25_1.25",
+      "scope": "multi",
+      "mapping": "contrast",
+      "gate": "joint",
+      "strength": 1.6875,
+      "threshold": 0.5,
+      "scaling": "binary",
+      "relay": 1.25,
+      "positions": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "best_dev": {
+      "carry": 0.5494791666666666,
+      "no_carry": 0.98828125
+    },
+    "rounds": 5,
+    "stop": "five_round_cpu_budget",
+    "best_random": {
+      "name": "alignment_orthogonal",
+      "scope": "receiver_relay",
+      "mapping": "orthogonal",
+      "gate": "always",
+      "strength": 1.0,
+      "threshold": 0.5,
+      "scaling": "binary",
+      "relay": 1.0,
+      "positions": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "best_recipient": {
+      "name": "path_orthogonal_full_0.5",
+      "scope": "full",
+      "mapping": "orthogonal",
+      "gate": "routed",
+      "strength": 1.25,
+      "threshold": 0.5,
+      "scaling": "binary",
+      "relay": 0.5,
+      "positions": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  "protocol_sha256": "584903b1f947fcfd706f7a83cd94fb1157a8aef2546f570a8b09227a51278e4e",
+  "older_inputs": {
+    "experiments/toy_donor_guided_v1/results/raw/bias_inputs.npz": "173a1d691e276450add5d0b1d14fcc56058a663932fbf8f611619c270518fbdf",
+    "experiments/toy_donor_guided_v1/results/raw/calibration_inputs.npz": "68ac2abf4772a398f268a3af1077614ec79909b3f00a9d0cabc730dafdf4a691",
+    "experiments/toy_donor_guided_v1/results/raw/discovery_inputs.npz": "a82ffbdf60d6f959dd36de4c5873b6a1d92947a12bf7aa8b59fa3566e8ebdf73",
+    "experiments/toy_donor_guided_v1/results/raw/general_inputs.npz": "8947f62b845ffa0f9776db562b90ce4b2376c8efb8376d374f71b1a77817dc13",
+    "experiments/toy_donor_guided_v1/results/raw/matched_inputs.npz": "b082b48ecf36358172d00307a9492b783774ecfae783734a07246aa56797ff98"
+  },
+  "weights_sha256": "5454af3a4a2b25f9698e8b7c4adfdf8e96102d954b4b7ec1fec69a29f2e2d633",
+  "weak": {
+    "trajectory_checkpoint": "seed-3003/step-000450.pt",
+    "trajectory_sha256": "7a778d090ca9fe9e213869ff1044af46e95f2e2b9490dc94b6cd6935520187eb",
+    "weights": "weak/model_13.pt",
+    "weights_sha256": "79ef4c42e43aa496bd2514df04305a77557ba14c8036b707136e6ada36ec3fed",
+    "step": 450,
+    "tensor_sha256": "5454af3a4a2b25f9698e8b7c4adfdf8e96102d954b4b7ec1fec69a29f2e2d633",
+    "model_id": 13,
+    "spec": {
+      "group": "REF",
+      "rule": "sum",
+      "seed": 3003,
+      "d": 128,
+      "layers": 2,
+      "heads": 4,
+      "d_ff": 512,
+      "act": "silu"
+    }
+  },
+  "prior_donor_checkpoint": "44adc9830ea03cef1271f8af8929b08c9abeca213263769993b607a984ae9e73",
+  "adapters_sha256": "d39375afdd426acf930b428f4a9e20a0c6a9feabb3c8aea0b1377f4185a81edb",
+  "development_sha256": "923f771fef52d043afd121764838134aacc8ea90c7556bd4571bca7d02e9ee2f",
+  "sealed_inputs_sha256": "bc89b764c5aa55d83673221cb4718e49d93928f0309df4480705bfe60cc50e47",
+  "smoke": false
+}

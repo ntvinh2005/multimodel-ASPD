@@ -1,0 +1,128 @@
+{
+  "12": {
+    "teacher": {
+      "accuracy": 1.0,
+      "true_positive": 1.0,
+      "false_positive": 0.0,
+      "n": 768
+    },
+    "donor_distilled": {
+      "accuracy": 0.9361979365348816,
+      "true_positive": 0.9546666741371155,
+      "false_positive": 0.08142493665218353,
+      "n": 768
+    },
+    "recipient": {
+      "accuracy": 0.9427083134651184,
+      "true_positive": 0.9573333263397217,
+      "false_positive": 0.07124681770801544,
+      "n": 768
+    },
+    "archived_against_carry": {
+      "accuracy": 0.94140625,
+      "true_positive": 0.9599999785423279,
+      "false_positive": 0.07633587718009949,
+      "n": 768
+    }
+  },
+  "13": {
+    "teacher": {
+      "accuracy": 1.0,
+      "true_positive": 1.0,
+      "false_positive": 0.0,
+      "n": 768
+    },
+    "donor_distilled": {
+      "accuracy": 0.796875,
+      "true_positive": 0.7879580855369568,
+      "false_positive": 0.19430051743984222,
+      "n": 768
+    },
+    "recipient": {
+      "accuracy": 0.7877604365348816,
+      "true_positive": 0.7853403091430664,
+      "false_positive": 0.20984455943107605,
+      "n": 768
+    }
+  },
+  "14": {
+    "teacher": {
+      "accuracy": 1.0,
+      "true_positive": 1.0,
+      "false_positive": 0.0,
+      "n": 768
+    },
+    "donor_distilled": {
+      "accuracy": 0.8424479365348816,
+      "true_positive": 0.8493150472640991,
+      "false_positive": 0.16377171874046326,
+      "n": 768
+    },
+    "recipient": {
+      "accuracy": 0.8333333134651184,
+      "true_positive": 0.8219178318977356,
+      "false_positive": 0.15632754564285278,
+      "n": 768
+    }
+  },
+  "15": {
+    "teacher": {
+      "accuracy": 1.0,
+      "true_positive": 1.0,
+      "false_positive": 0.0,
+      "n": 768
+    },
+    "donor_distilled": {
+      "accuracy": 0.93359375,
+      "true_positive": 0.8980716466903687,
+      "false_positive": 0.034567900002002716,
+      "n": 768
+    },
+    "recipient": {
+      "accuracy": 0.92578125,
+      "true_positive": 0.8870523571968079,
+      "false_positive": 0.03950617462396622,
+      "n": 768
+    }
+  },
+  "16": {
+    "teacher": {
+      "accuracy": 1.0,
+      "true_positive": 1.0,
+      "false_positive": 0.0,
+      "n": 768
+    },
+    "donor_distilled": {
+      "accuracy": 0.9739583134651184,
+      "true_positive": 0.9776536226272583,
+      "false_positive": 0.02926829271018505,
+      "n": 768
+    },
+    "recipient": {
+      "accuracy": 0.9778645634651184,
+      "true_positive": 0.9748603105545044,
+      "false_positive": 0.019512195140123367,
+      "n": 768
+    }
+  },
+  "paths": {
+    "sender": {
+      "accuracy": 0.8723958134651184,
+      "true_positive": 0.8072625994682312,
+      "false_positive": 0.07073170691728592,
+      "n": 768
+    },
+    "propagate": {
+      "accuracy": 0.88671875,
+      "true_positive": 0.8206107020378113,
+      "false_positive": 0.07905138283967972,
+      "n": 768
+    },
+    "joint": {
+      "accuracy": 0.9440104365348816,
+      "true_positive": 0.9520000219345093,
+      "false_positive": 0.06361322849988937,
+      "n": 768
+    }
+  }
+}

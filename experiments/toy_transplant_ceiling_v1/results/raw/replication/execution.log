@@ -1,0 +1,11 @@
+Fixed-method replication seed 3001
+Primary confirmed 3001 0.07861328125 [0.07047526041666667, 0.08772786458333333] tiers {'moderate': True, 'substantial': False, 'major': False}
+Prefix assay teacher {'carry': 0.013020833333333334, 'no_carry': 0.0}
+Prefix assay autoregressive {'carry': 0.013020833333333334, 'no_carry': 0.0}
+Fixed-method replication seed 3002
+Primary confirmed 3002 0.15218098958333334 [0.140625, 0.16406656901041664] tiers {'moderate': True, 'substantial': True, 'major': False}
+Prefix assay teacher {'carry': 0.0026041666666666665, 'no_carry': 0.0}
+Prefix assay autoregressive {'carry': 0.0026041666666666665, 'no_carry': 0.0}
+real 205.09
+user 681.10
+sys 38.76

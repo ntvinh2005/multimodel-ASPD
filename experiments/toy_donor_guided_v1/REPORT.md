@@ -9,6 +9,8 @@ downstream causal dependency. The two expected upstream dependencies
 failed the transfer tests. Raw adapted writes substantially damaged
 general arithmetic accuracy.
 
+The [multi-position follow-up](../toy_transplant_ceiling_v1/REPORT.md) tests the previous ceiling and replicates a fixed downstream adaptation across the three weak recipients.
+
 ## Experimental setup
 
 This experiment fits an interface to the original M4 computation for

@@ -1,0 +1,13 @@
+Diagnostics {'capability_reference': 0.3736979166666667, 'overflow_oracle_ceiling': 0.3912760416666667, 'oracle_choice': 0.384765625}
+Development 1 8 incumbent previous_static {'carry': 0.3736979166666667, 'no_carry': 0.98828125} stalls 1
+Development 2 9 incumbent previous_static {'carry': 0.3736979166666667, 'no_carry': 0.98828125} stalls 2
+Development 3 20 incumbent multi_contrast_joint_1.35 {'carry': 0.5221354166666666, 'no_carry': 0.98828125} stalls 0
+Development 4 10 incumbent multi_contrast_joint_1.35 {'carry': 0.5221354166666666, 'no_carry': 0.98828125} stalls 1
+Development 5 13 incumbent refine_1.25_1.25 {'carry': 0.5494791666666666, 'no_carry': 0.98828125} stalls 0
+Frozen {'best': {'name': 'refine_1.25_1.25', 'scope': 'multi', 'mapping': 'contrast', 'gate': 'joint', 'strength': 1.6875, 'threshold': 0.5, 'scaling': 'binary', 'relay': 1.25, 'positions': (12, 13, 14, 15, 16)}, 'best_dev': {'carry': 0.5494791666666666, 'no_carry': 0.98828125}, 'rounds': 5, 'stop': 'five_round_cpu_budget', 'best_random': {'name': 'alignment_orthogonal', 'scope': 'receiver_relay', 'mapping': 'orthogonal', 'gate': 'always', 'strength': 1.0, 'threshold': 0.5, 'scaling': 'binary', 'relay': 1.0, 'positions': (12, 13, 14, 15, 16)}, 'best_recipient': {'name': 'path_orthogonal_full_0.5', 'scope': 'full', 'mapping': 'orthogonal', 'gate': 'routed', 'strength': 1.25, 'threshold': 0.5, 'scaling': 'binary', 'relay': 0.5, 'positions': (12, 13, 14, 15, 16)}}
+Primary confirmed 3003 0.19905598958333334 [0.18570963541666666, 0.21126302083333334] tiers {'moderate': True, 'substantial': True, 'major': False}
+Prefix assay teacher {'carry': 0.0, 'no_carry': 0.0}
+Prefix assay autoregressive {'carry': 0.0, 'no_carry': 0.0}
+real 170.32
+user 573.08
+sys 37.18

@@ -1,0 +1,2116 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "accepted": false,
+      "consecutive_failures": 1,
+      "incumbent": {
+        "name": "previous_static",
+        "scope": "full",
+        "mapping": "old",
+        "gate": "always",
+        "strength": 1.0,
+        "threshold": 0.5,
+        "scaling": "binary",
+        "relay": 1.0,
+        "positions": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "incumbent_dev": {
+        "carry": 0.3736979166666667,
+        "no_carry": 0.98828125
+      },
+      "attempts": [
+        {
+          "plan": {
+            "name": "gate_archived_0.45",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "archived",
+            "strength": 1.0,
+            "threshold": 0.45,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.373046875,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_archived_0.65",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "archived",
+            "strength": 1.0,
+            "threshold": 0.65,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3704427083333333,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_donor_0.45",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "donor",
+            "strength": 1.0,
+            "threshold": 0.45,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3736979166666667,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_donor_0.65",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "donor",
+            "strength": 1.0,
+            "threshold": 0.65,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.365234375,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_recipient_0.45",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "recipient",
+            "strength": 1.0,
+            "threshold": 0.45,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.373046875,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_recipient_0.65",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "recipient",
+            "strength": 1.0,
+            "threshold": 0.65,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3704427083333333,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_joint_0.45",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "joint",
+            "strength": 1.0,
+            "threshold": 0.45,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.373046875,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "gate_joint_0.65",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "joint",
+            "strength": 1.0,
+            "threshold": 0.65,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3697916666666667,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "accepted": false,
+      "consecutive_failures": 2,
+      "incumbent": {
+        "name": "previous_static",
+        "scope": "full",
+        "mapping": "old",
+        "gate": "always",
+        "strength": 1.0,
+        "threshold": 0.5,
+        "scaling": "binary",
+        "relay": 1.0,
+        "positions": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "incumbent_dev": {
+        "carry": 0.3736979166666667,
+        "no_carry": 0.98828125
+      },
+      "attempts": [
+        {
+          "plan": {
+            "name": "alignment_orthogonal",
+            "scope": "receiver_relay",
+            "mapping": "orthogonal",
+            "gate": "always",
+            "strength": 1.0,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3684895833333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "alignment_ridge",
+            "scope": "receiver_relay",
+            "mapping": "ridge",
+            "gate": "always",
+            "strength": 1.0,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3567708333333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3359375,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "alignment_contrast",
+            "scope": "receiver_relay",
+            "mapping": "contrast",
+            "gate": "always",
+            "strength": 1.0,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3684895833333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "confidence_old_1.25",
+            "scope": "receiver_relay",
+            "mapping": "old",
+            "gate": "joint",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "probability",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3665364583333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "confidence_old_2.0",
+            "scope": "receiver_relay",
+            "mapping": "old",
+            "gate": "joint",
+            "strength": 2.0,
+            "threshold": 0.5,
+            "scaling": "probability",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3678385416666667,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.341796875,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "confidence_contrast_1.25",
+            "scope": "receiver_relay",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "probability",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3671875,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "confidence_contrast_2.0",
+            "scope": "receiver_relay",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 2.0,
+            "threshold": 0.5,
+            "scaling": "probability",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3671875,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3391927083333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.341796875,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "confidence_ridge_1.25",
+            "scope": "receiver_relay",
+            "mapping": "ridge",
+            "gate": "joint",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "probability",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3567708333333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3359375,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "confidence_ridge_2.0",
+            "scope": "receiver_relay",
+            "mapping": "ridge",
+            "gate": "joint",
+            "strength": 2.0,
+            "threshold": 0.5,
+            "scaling": "probability",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.359375,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3294270833333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.341796875,
+              "no_carry": 0.99609375
+            }
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "accepted": true,
+      "consecutive_failures": 0,
+      "incumbent": {
+        "name": "multi_contrast_joint_1.35",
+        "scope": "multi",
+        "mapping": "contrast",
+        "gate": "joint",
+        "strength": 1.35,
+        "threshold": 0.5,
+        "scaling": "binary",
+        "relay": 0.75,
+        "positions": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "incumbent_dev": {
+        "carry": 0.5221354166666666,
+        "no_carry": 0.98828125
+      },
+      "attempts": [
+        {
+          "plan": {
+            "name": "multi_orthogonal_joint_0.85",
+            "scope": "multi",
+            "mapping": "orthogonal",
+            "gate": "joint",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.453125,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3346354166666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_orthogonal_joint_1.35",
+            "scope": "multi",
+            "mapping": "orthogonal",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.51171875,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.31640625,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_orthogonal_recipient_0.85",
+            "scope": "multi",
+            "mapping": "orthogonal",
+            "gate": "recipient",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4498697916666667,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.333984375,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_orthogonal_recipient_1.35",
+            "scope": "multi",
+            "mapping": "orthogonal",
+            "gate": "recipient",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.505859375,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.31640625,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_orthogonal_always_0.85",
+            "scope": "multi",
+            "mapping": "orthogonal",
+            "gate": "always",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4537760416666667,
+              "no_carry": 0.96875
+            },
+            "random": {
+              "carry": 0.3307291666666667,
+              "no_carry": 0.984375
+            },
+            "recipient": {
+              "carry": 0.3307291666666667,
+              "no_carry": 0.984375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_orthogonal_always_1.35",
+            "scope": "multi",
+            "mapping": "orthogonal",
+            "gate": "always",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5110677083333334,
+              "no_carry": 0.92578125
+            },
+            "random": {
+              "carry": 0.3111979166666667,
+              "no_carry": 0.96484375
+            },
+            "recipient": {
+              "carry": 0.3177083333333333,
+              "no_carry": 0.96484375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_contrast_joint_0.85",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4615885416666667,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.33203125,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_contrast_joint_1.35",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5221354166666666,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.314453125,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_contrast_recipient_0.85",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "recipient",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4576822916666667,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3313802083333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_contrast_recipient_1.35",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "recipient",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5162760416666666,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3138020833333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_contrast_always_0.85",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "always",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4635416666666667,
+              "no_carry": 0.97265625
+            },
+            "random": {
+              "carry": 0.3268229166666667,
+              "no_carry": 0.98046875
+            },
+            "recipient": {
+              "carry": 0.3307291666666667,
+              "no_carry": 0.984375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_contrast_always_1.35",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "always",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5247395833333334,
+              "no_carry": 0.91796875
+            },
+            "random": {
+              "carry": 0.3059895833333333,
+              "no_carry": 0.96484375
+            },
+            "recipient": {
+              "carry": 0.3177083333333333,
+              "no_carry": 0.96484375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_ridge_joint_0.85",
+            "scope": "multi",
+            "mapping": "ridge",
+            "gate": "joint",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.373046875,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3079427083333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_ridge_joint_1.35",
+            "scope": "multi",
+            "mapping": "ridge",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3359375,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.2845052083333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_ridge_recipient_0.85",
+            "scope": "multi",
+            "mapping": "ridge",
+            "gate": "recipient",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3723958333333333,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3072916666666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_ridge_recipient_1.35",
+            "scope": "multi",
+            "mapping": "ridge",
+            "gate": "recipient",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3346354166666667,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.283203125,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_ridge_always_0.85",
+            "scope": "multi",
+            "mapping": "ridge",
+            "gate": "always",
+            "strength": 0.85,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3756510416666667,
+              "no_carry": 0.94140625
+            },
+            "random": {
+              "carry": 0.302734375,
+              "no_carry": 0.984375
+            },
+            "recipient": {
+              "carry": 0.3307291666666667,
+              "no_carry": 0.984375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_ridge_always_1.35",
+            "scope": "multi",
+            "mapping": "ridge",
+            "gate": "always",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3125,
+              "no_carry": 0.80859375
+            },
+            "random": {
+              "carry": 0.26953125,
+              "no_carry": 0.93359375
+            },
+            "recipient": {
+              "carry": 0.3177083333333333,
+              "no_carry": 0.96484375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "multi_front_contrast",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "recipient",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.486328125,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3365885416666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3352864583333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "routed_reference_paths",
+            "scope": "full",
+            "mapping": "old",
+            "gate": "routed",
+            "strength": 1.0,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.373046875,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3489583333333333,
+              "no_carry": 0.99609375
+            }
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "accepted": false,
+      "consecutive_failures": 1,
+      "incumbent": {
+        "name": "multi_contrast_joint_1.35",
+        "scope": "multi",
+        "mapping": "contrast",
+        "gate": "joint",
+        "strength": 1.35,
+        "threshold": 0.5,
+        "scaling": "binary",
+        "relay": 0.75,
+        "positions": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "incumbent_dev": {
+        "carry": 0.5221354166666666,
+        "no_carry": 0.98828125
+      },
+      "attempts": [
+        {
+          "plan": {
+            "name": "path_orthogonal_full_0.5",
+            "scope": "full",
+            "mapping": "orthogonal",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.5,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.37109375,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3430989583333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3509114583333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_orthogonal_full_1.0",
+            "scope": "full",
+            "mapping": "orthogonal",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.37109375,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3430989583333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3489583333333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_orthogonal_receiver_relay_0.5",
+            "scope": "receiver_relay",
+            "mapping": "orthogonal",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.5,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3665364583333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.345703125,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_orthogonal_receiver_relay_1.0",
+            "scope": "receiver_relay",
+            "mapping": "orthogonal",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3658854166666667,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3483072916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_orthogonal_receiver_1.0",
+            "scope": "receiver",
+            "mapping": "orthogonal",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3671875,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.34765625,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3489583333333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_contrast_full_0.5",
+            "scope": "full",
+            "mapping": "contrast",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.5,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3717447916666667,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3385416666666667,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3509114583333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_contrast_full_1.0",
+            "scope": "full",
+            "mapping": "contrast",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3704427083333333,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3391927083333333,
+              "no_carry": 0.9921875
+            },
+            "recipient": {
+              "carry": 0.3489583333333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_contrast_receiver_relay_0.5",
+            "scope": "receiver_relay",
+            "mapping": "contrast",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.5,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3665364583333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3444010416666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.345703125,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_contrast_receiver_relay_1.0",
+            "scope": "receiver_relay",
+            "mapping": "contrast",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3658854166666667,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3450520833333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "path_contrast_receiver_1.0",
+            "scope": "receiver",
+            "mapping": "contrast",
+            "gate": "routed",
+            "strength": 1.25,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.0,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.3665364583333333,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3430989583333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3489583333333333,
+              "no_carry": 0.99609375
+            }
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "accepted": true,
+      "consecutive_failures": 0,
+      "incumbent": {
+        "name": "refine_1.25_1.25",
+        "scope": "multi",
+        "mapping": "contrast",
+        "gate": "joint",
+        "strength": 1.6875,
+        "threshold": 0.5,
+        "scaling": "binary",
+        "relay": 1.25,
+        "positions": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      },
+      "incumbent_dev": {
+        "carry": 0.5494791666666666,
+        "no_carry": 0.98828125
+      },
+      "attempts": [
+        {
+          "plan": {
+            "name": "focus_(12, 13)",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4166666666666667,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3346354166666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.341796875,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "focus_(12, 13, 14)",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4934895833333333,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3326822916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3346354166666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "focus_(12, 13, 14, 15)",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5084635416666666,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3196614583333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3268229166666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "focus_(13, 14, 15, 16)",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4264322916666667,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3216145833333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3255208333333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_0.75_0.35",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.0125000000000002,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.35,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.474609375,
+              "no_carry": 0.99609375
+            },
+            "random": {
+              "carry": 0.3235677083333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3313802083333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_0.75_0.75",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.0125000000000002,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4830729166666667,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.32421875,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3274739583333333,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_0.75_1.25",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.0125000000000002,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.25,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.4921875,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3229166666666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.328125,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_1.0_0.35",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.35,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5130208333333334,
+              "no_carry": 0.9921875
+            },
+            "random": {
+              "carry": 0.3157552083333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3209635416666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_1.0_0.75",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5221354166666666,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.314453125,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.322265625,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_1.0_1.25",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.35,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.25,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.521484375,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3092447916666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.318359375,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_1.25_0.35",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.6875,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.35,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5286458333333334,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.3040364583333333,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3151041666666667,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_1.25_0.75",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.6875,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 0.75,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5358072916666666,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.298828125,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3125,
+              "no_carry": 0.99609375
+            }
+          }
+        },
+        {
+          "plan": {
+            "name": "refine_1.25_1.25",
+            "scope": "multi",
+            "mapping": "contrast",
+            "gate": "joint",
+            "strength": 1.6875,
+            "threshold": 0.5,
+            "scaling": "binary",
+            "relay": 1.25,
+            "positions": [
+              12,
+              13,
+              14,
+              15,
+              16
+            ]
+          },
+          "scores": {
+            "circuit": {
+              "carry": 0.5494791666666666,
+              "no_carry": 0.98828125
+            },
+            "random": {
+              "carry": 0.2916666666666667,
+              "no_carry": 0.99609375
+            },
+            "recipient": {
+              "carry": 0.3079427083333333,
+              "no_carry": 0.99609375
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "multi_from_diagnostic": true
+}
