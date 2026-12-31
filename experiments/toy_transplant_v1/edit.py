@@ -47,7 +47,7 @@ def by_matrix(terms):
 
 
 @torch.no_grad()
-def apply(recipient, tokens, terms, strength, budgets=None, *, scales=None):
+def apply(recipient, tokens, terms, strength, budgets=None, *, scales=None, replay=None, capture=None):
     if strength not in (0., .1, .25, .5, 1.):
         raise ValueError("Strength is outside the frozen grid")
     if strength == 0:
@@ -68,11 +68,15 @@ def apply(recipient, tokens, terms, strength, budgets=None, *, scales=None):
             delta = strength * op.write(x[:, token])
             if scales is not None:
                 delta = delta * scales[key]
-            if budgets is not None:
+            if budgets is not None and budgets[key] is not None:
                 magnitude = delta.norm(dim=-1)
                 scale = torch.where(magnitude > 1e-10, budgets[key] / magnitude.clamp_min(1e-10), 0.)
                 delta = delta * scale.unsqueeze(-1)
+            if replay is not None and key in replay:
+                delta = replay[key]
             out[:, token] = (old[:, token].float() + delta).to(old.dtype)
+            if capture is not None and key in capture:
+                capture[key] = out[:, token].float() - old[:, token].float()
             writes[key] = (out[:, token].float() - old[:, token].float()).norm(dim=-1)
         return out
 
