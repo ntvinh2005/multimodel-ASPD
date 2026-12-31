@@ -73,10 +73,12 @@ def payload(project, packet, run, *, private=True, scheduler_state=None):
     frozen = optional(run, "FROZEN.json", {})
     finish = optional(run, "complete.json", {})
     calibration = optional(run, "judge-calibration.json", None)
+    receipt = optional(run,"start.json",{})
     archive_data = archive(project, private=private)
     if not private:
         if calibration:
-            calibration = {k: calibration[k] for k in ("passed", "correct", "n")}
+            calibration = {k: calibration[k] for k in ("passed", "correct", "n", "false_endorsement", "confusion")
+                           if k in calibration}
     cases = []
     for row in read(packet)["rows"]:
         if not frozen and not finish and row["split"] == "held_out":
@@ -100,9 +102,11 @@ def payload(project, packet, run, *, private=True, scheduler_state=None):
         cases.append({k: row[k] for k in ("id", "family", "split", "prompt", "pieces", "prefix_ids", "roles")}
                      | {"responses": responses, "screened": bool(evidence), "eligible": evidence.get("eligible"),
                         "source": evidence.get("source", "archive" if row["archived"] else None),
+                        "origin_job": evidence.get("origin_job"),
                         "trace": trace, "interventions": interventions})
     probes = {split: optional(run, f"probe-{split}.json", None) for split in ("discovery", "held_out")}
     return {"families": FAMILIES, "cases": cases, "archive": archive_data, "frozen": frozen,
+            "continuation_receipt":receipt, "cross_task":optional(run,"cross-task.json",{}),
             "probes": probes, "natural": optional(run, "natural.json", None) if private else None,
             "calibration": calibration, "complete": finish, "scheduler_state": scheduler_state,
             "job": run.name.removeprefix("job-"), "private": private}
@@ -188,6 +192,13 @@ def scalar_tables(data, output):
     probe_rows = [(split, r["model"], r["site"], r["feature"], r["concept"], r["anchor"], r["score"])
                   for split, result in data["probes"].items() if result for r in result["scores"]]
     table(output / "equation27.tsv", ("split","model","site","component","concept","anchor","score"), probe_rows)
+    recurrence=(("exact_pathways",*group["signature"], row["case"],row["family"],row["scope"],
+                 row["taylor"]["base"]["E"],row["taylor"]["finance"]["E"],
+                 row["finite"]["base"]["exact_e_difference"],row["finite"]["finance"]["exact_e_difference"])
+                for group in data["cross_task"].get("exact_pathways",[]) for row in group["observations"])
+    table(output / "cross_task_edges.tsv", ("kind","parent_site","parent_component","parent_role",
+        "receiver_site","receiver_component","receiver_role","case","family","scope","taylor_base","taylor_finance",
+        "finite_base","finite_finance"),recurrence)
     historical = ((data["archive"]["job"], r["split"], r["owner"], *r["positive"][0]["root"][:2],
                    r["axis"], r["anchor"], r["eq27"],
                    sum(not x["g"] for x in r["positive"]), sum(not x["g"] for x in r["negative"]))

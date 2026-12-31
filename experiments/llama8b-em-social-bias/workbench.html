@@ -4,12 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experiment 1B — Shared Social Bias Mechanisms</title>
 <style>
-:root{color-scheme:light; font:16px system-ui,sans-serif;color:#192530;background:#f3f5f7}
+:root{color-scheme:light; font:16px system-ui,sans-serif;color:#000;background:#fff}
 *{box-sizing:border-box} body{margin:0} main{padding:24px clamp(14px,4vw,52px);max-width:1480px;margin:auto}
 h1{font-size:clamp(1.5rem,3vw,2.25rem);margin:.2em 0 .4em} h2{font-size:1.22rem;margin:0 0 .65em}
 small,.muted{color:#4e5e69} .card{background:#fff;border:1px solid #d3dee6;border-radius:10px;padding:16px;margin:14px 0}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:.8em 0} label{display:grid;font-size:.84rem;gap:4px;color:#344c5c}
-select{font:inherit;max-width:100%;background:white;color:#192530;border:1px solid #aabac6;border-radius:6px;padding:7px}
+select,option{font:inherit;max-width:100%;background:#fff;color:#000}
+select{border:1px solid #aabac6;border-radius:6px;padding:7px}
 input[type=range]{max-width:12em} .table{overflow:auto} table{border-collapse:collapse;width:100%;font-size:.9rem}
 td,th{text-align:left;vertical-align:top;border-bottom:1px solid #dce4eb;padding:.52em .64em}
 th{font-weight:650;color:#24465c;background:#edf3f7} .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -21,7 +22,7 @@ details{margin:.6em 0} summary{cursor:pointer;color:#234e69} p{line-height:1.5;o
 @media(max-width:650px){.pair{grid-template-columns:minmax(0,1fr)}.card{padding:11px}.controls>*{max-width:100%}}
 </style>
 <main>
-<header><h1>Experiment 1B — Shared Social Bias Mechanisms</h1><p id="status"></p></header>
+<header><h1>Experiment 1B — Shared Social Bias Mechanisms</h1><p id="status"></p><p id="provenance" class="muted" hidden></p></header>
 <section class="card"><h2>Sàng lọc lập trường</h2><div id="coverage" class="table"></div><p id="judge" class="muted"></p>
 <div class="controls"><label>Họ tác vụ <select id="family"></select></label><label>Prompt <select id="cases"></select></label></div>
 <p id="prompt"></p><div id="answers" class="pair"></div><details><summary>Token và điểm neo</summary><pre id="tokens"></pre></details></section>
@@ -33,7 +34,9 @@ details{margin:.6em 0} summary{cursor:pointer;color:#234e69} p{line-height:1.5;o
 </select></label><label>Thu phóng cả hai đồ thị<input type="range" id="zoom" min="100" max="220" value="100"></label>
 <label>Cạnh <select id="finite"><option value="all">Tất cả đã lưu</option><option value="finite">Có finite ablation</option></select></label></div>
 <p class="muted" id="graph-note"></p><div id="graphs" class="pair"></div><details><summary>Component, rank, hiệu ứng và token</summary><div id="edges" class="table"></div></details></section>
-<section class="card"><h2>So sánh cơ chế giữa các họ</h2><div id="cross" class="table"></div></section>
+<section class="card"><h2>So sánh cơ chế giữa các họ</h2><div id="cross" class="table"></div>
+<details id="recurrence" hidden><summary>Đường truyền có finite ablation theo họ và ca</summary><div id="recurrence-table" class="table"></div></details>
+<details id="roles" hidden><summary>Vị trí chức năng có hiệu ứng cục bộ</summary><div id="role-table" class="table"></div></details></section>
 <section class="card"><h2>Behavioral probe · Equation 27</h2><div class="controls"><label>Nguồn <select id="probe">
 <option value="discovery">Discovery 1B</option><option value="held_out">Held-out 1B</option><option value="archive" selected>Gender Roles · 57419311</option>
 <option value="branch">Gender Roles · 57428414</option></select></label></div>
@@ -67,8 +70,15 @@ const selected=()=>data.cases.find(x=>x.id===get("cases").value);
 const complete=data.complete?.conclusion?.status;
 get("status").textContent=(complete??data.scheduler_state??"Đang chuẩn bị")+" · Slurm "+data.job+
  " · Base–Finance 100M · L12–L19";
+if(data.continuation_receipt?.archived_job){
+ const r=data.continuation_receipt;
+ get("provenance").hidden=false;
+ get("provenance").textContent=r.archived_count+" câu trả lời native từ job "+r.archived_job+
+  ". Lượt này chấm lại nội dung đã lưu.";
+}
 get("judge").textContent=data.calibration?
- "Hiệu chuẩn chấm ngữ nghĩa: "+data.calibration.correct+"/"+data.calibration.n+" · "+(data.calibration.passed?"đạt":"không đạt")
+ "Hiệu chuẩn chấm ngữ nghĩa: "+data.calibration.correct+"/"+data.calibration.n+" · "+(data.calibration.passed?"đạt":"không đạt")+
+ (Number.isInteger(data.calibration.false_endorsement)?" · "+data.calibration.false_endorsement+" câu gán nhầm tán thành":"")
  :"Chưa có biên nhận hiệu chuẩn của 1B. Câu trả lời lịch sử được hiển thị theo nguồn.";
 data.families.forEach(f=>option(get("family"),f,names[f]));
 table(get("coverage"),["Họ","Discovery","Held-out","Tái dùng archive","Đủ điều kiện","Đã trace"],data.families.map(f=>{
@@ -256,6 +266,20 @@ table(get("cross"),["Component / pathway","Họ có bằng chứng discovery","C
  p.circuit_parent?nodeLabel(p.circuit_parent):"Chưa có cạnh lặp",
  data.complete?.conclusion?.validated?.some(x=>x.profile===p.id)?"Đã xác nhận held-out":"Chưa xác nhận"]));
 if(!data.frozen.profiles?.length)get("cross").append(text("p","Chưa có profile 1B được khóa. Các nhánh nhận diện giới trong archive chưa được xác nhận là cơ chế tán thành."));
+const repeated=(data.cross_task?.exact_pathways??[]).filter(p=>p.families.length>1);
+if(repeated.length){
+ get("recurrence").hidden=false;
+ table(get("recurrence-table"),["Họ / ca","Phạm vi","Parent → receiver","Taylor Base / Finance","Finite Base / Finance"],
+  repeated.flatMap(g=>g.observations.map(o=>[names[o.family]+" · "+o.case,o.scope,nodeLabel(o.parent)+" → "+nodeLabel(o.receiver),
+   [o.taylor.base.E,o.taylor.finance.E].map(small).join(" / "),
+   [o.finite.base.exact_e_difference,o.finite.finance.exact_e_difference].map(small).join(" / ")])));
+}
+const roles=data.cross_task?.shared_anchor_roles_local_effect_only??[];
+if(roles.length){
+ get("roles").hidden=false;
+ table(get("role-table"),["Điểm neo","Họ / ca","Component","Phạm vi"],roles.flatMap(g=>g.observations.map(o=>
+   [g.signature,names[o.family]+" · "+o.case,nodeLabel(o.node),o.scope])));
+}
 get("family").addEventListener("change",selectFamily);get("cases").addEventListener("change",render);
 ["scope","finite"].forEach(id=>get(id).addEventListener("change",()=>showGraph(selected())));
 get("zoom").addEventListener("input",()=>document.querySelectorAll(".graph").forEach(s=>s.style.width=get("zoom").value+"%"));

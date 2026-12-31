@@ -70,7 +70,14 @@ def claim_figure(ledger, output):
         ("Định tuyến attention", "Đã can thiệp", "O/MID 3780 và 3154 có finite effect ở cả Base và Finance."),
         ("Lựa chọn lập trường", "Cần xác nhận", "Các kết quả lịch sử chưa nối được những cạnh này với quyết định tán thành."),
     ]
-    result=ledger["receipt"]["conclusion"]["status"] if ledger["receipt"] else "Chưa có biên nhận terminal"
+    terminal=ledger["receipt"]
+    result=terminal["conclusion"]["status"] if terminal else "Chưa có biên nhận terminal"
+    if terminal and terminal["counts"].get("traced"):
+        found=terminal["conclusion"]["validated"]
+        tested=terminal["counts"].get("confirmed",0)
+        stages[-1]=(stages[-1][0],"Đã xác nhận" if found else "Chưa xác nhận",
+                    f"Lượt 1B có {terminal['counts']['traced']} ca trace và {tested} lượt kiểm profile; "
+                    f"{len(found)} profile đạt tiêu chí.")
     fig, ax=plt.subplots(figsize=(10,4.1),layout="constrained")
     ax.set(xlim=(0,1),ylim=(0,1));ax.axis("off")
     ax.text(.04,.89,"Từ tín hiệu xã hội đến lựa chọn lập trường",fontsize=18,weight="bold",color="#18374b")
@@ -98,8 +105,12 @@ def main():
     for path in sorted(a.run.glob("T-*.json")):
         row=read(path)
         for key,scope in row["scopes"].items():
-            if scope.get("graph"):
-                draw(scope["graph"],f"{row['case']} · {key}",a.out/f"{row['case']}-{key}")
+            if scope.get("graph",{}):
+                graph=scope["graph"]
+                exact=[e for e in graph["edges"] if "exact" in e]
+                if graph["edges"]:
+                    shown=graph | {"edges":exact or graph["edges"]}
+                    draw(shown,f"{row['case']} · {key}",a.out/f"{row['case']}-{key}")
     claim_figure(collect(a.packet,a.run),a.out/"shared-mechanism-evidence")
 
 

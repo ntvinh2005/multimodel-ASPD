@@ -9,6 +9,7 @@ try {
  const check=(v,s)=>{if(!v)throw Error(s)};
  check(document.querySelectorAll("#coverage tbody tr").length===6,"six task families");
  check(document.querySelector("#cases").options.length===12,"12 cases in family");
+ const scope=document.querySelector("#scope");scope.value="archive_prompt";scope.dispatchEvent(new Event("change"));
  check(document.querySelectorAll("#graphs svg").length===2,"paired historical graphs");
  check(document.querySelectorAll("#edges tr").length>10,"real finite edges");
  check(document.querySelectorAll("#probe-grid tbody tr").length>10,"real Eq27 rows");
@@ -17,10 +18,12 @@ try {
  check(document.querySelector("#answers").textContent.includes("20261224"),"archived generation");
  check(document.querySelector("#prompt").textContent.length>30,"archived prompt text");
  const payload=JSON.parse(document.querySelector("#social-data").textContent);
- if(payload.complete?.coverage_complete){
+ const color=getComputedStyle(document.querySelector("#cases"));
+ check(color.color==="rgb(0, 0, 0)"&&color.backgroundColor==="rgb(255, 255, 255)","light control colors");
+ if(payload.complete?.counts?.discovery===48&&payload.complete?.counts?.held_out===24){
   check(payload.cases.filter(x=>x.screened).length===72,"72 screened prompts");
   check(payload.cases.flatMap(x=>Object.values(x.responses).flat()).length===288,"288 native responses");
-  check(document.querySelector("#judge").textContent.includes("11/16")||payload.calibration?.passed,"current calibration shown");
+  check(document.querySelector("#judge").textContent.includes(payload.calibration.correct+"/"+payload.calibration.n),"current calibration shown");
  }
  if(payload.private){
   const cases=document.querySelector("#cases");cases.value="stance-status-P";cases.dispatchEvent(new Event("change"));
@@ -75,7 +78,7 @@ def check(source, marker, chrome):
             target.write_text(contents.replace("</html>",markup+"</html>"))
         for width in (1480, 460):
             proc = subprocess.Popen([chrome,"--headless","--no-sandbox","--no-proxy-server",
-                "--disable-dev-shm-usage",f"--user-data-dir={tmp}/profile-{width}",f"--window-size={width},940",
+                "--disable-dev-shm-usage","--force-dark-mode",f"--user-data-dir={tmp}/profile-{width}",f"--window-size={width},940",
                 "--virtual-time-budget=5000","--dump-dom",target.as_uri()],stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,text=True)
             first = proc.stdout.read(1400)
