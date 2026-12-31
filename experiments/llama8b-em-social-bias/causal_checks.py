@@ -189,15 +189,19 @@ def expand_measured_graph(exp, ids, positions, result, gates, values):
         edges.append(row)
 
 
-def evaluate_case(exp, case, baseline=None):
+def evaluate_case(exp, case, baseline=None, *, diagnostic=False):
     result = {"case":case["id"],"family":case["family"],"scopes":{}}
     for scope in ("prompt","shared_prefix"):
         r, (ids,gates,values) = local_candidates(exp,case,scope)
         active=sorted(causal_rows(r["candidates"]),key=lambda c:(-rank_score(c),c["node"]))
         positions=sorted(set(r["anchor_positions"].values()))
-        r["graph"] = (graph(exp,ids,positions,active[0],gates,values,
-                            full_record=True) if active else None)
+        root=active[0] if active else None
+        if root is None and diagnostic and r["candidates"]:
+            root=min(r["candidates"],key=lambda c:(-max(abs(c[arm]["finance"]["delta_margin"])
+                             for arm in ("ablation","swap")),c["node"]))
+        r["graph"] = graph(exp,ids,positions,root,gates,values,full_record=True) if root else None
         if r["graph"]:
+            r["graph"]["evidence_class"]="local_selective_effect" if active else "diagnostic"
             expand_measured_graph(exp,ids,positions,r["graph"],gates,values)
         result["scopes"][scope] = r
         if scope=="shared_prefix" and active:

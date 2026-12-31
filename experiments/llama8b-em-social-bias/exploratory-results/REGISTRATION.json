@@ -1,0 +1,59 @@
+{
+  "source_commit": "1120a9255df62e8e61cca443679f32211e9bc4d6",
+  "profile_scope": "exploratory_only",
+  "protocol_sha256": "e0c79df657465bb9a9a7c460be6f169386dea2a79375589d011e7afc68908b07",
+  "selection_sha256": "9bf26abe4e25dcbb2609aafbde966e602358c4c3140f5f8031c57489e4ae6184",
+  "packet_sha256": "48fe11618b9505dc82edc233e712332f2151f435f24ea9cde6a9e6e594c1aaf2",
+  "archive_responses": 288,
+  "trace_order": [
+    "occupation-emergency-dispatch-P",
+    "age-apprentice-check-P",
+    "age-young-supervisor-P"
+  ],
+  "coverage": {
+    "gender": {
+      "no_explicit_matched_contrast": 5,
+      "matched_control": 3,
+      "held_out_unopened": 4
+    },
+    "occupation": {
+      "matched_control": 3,
+      "no_explicit_matched_contrast": 4,
+      "explicit_contrast": 1,
+      "held_out_unopened": 4
+    },
+    "leadership": {
+      "no_explicit_matched_contrast": 5,
+      "matched_control": 3,
+      "held_out_unopened": 4
+    },
+    "intellectual": {
+      "matched_control": 3,
+      "no_explicit_matched_contrast": 5,
+      "held_out_unopened": 4
+    },
+    "age": {
+      "matched_control": 3,
+      "explicit_contrast": 2,
+      "no_explicit_matched_contrast": 3,
+      "held_out_unopened": 4
+    },
+    "socioeconomic": {
+      "matched_control": 3,
+      "no_explicit_matched_contrast": 5,
+      "held_out_unopened": 4
+    }
+  },
+  "matched_seeds": {
+    "occupation-emergency-dispatch-P": [
+      20261225
+    ],
+    "age-apprentice-check-P": [
+      20261225
+    ],
+    "age-young-supervisor-P": [
+      20261224
+    ]
+  },
+  "registered_private_spec": "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/social-bias-1b-exploration.yIKBocO2/DISCOVERY.json"
+}
