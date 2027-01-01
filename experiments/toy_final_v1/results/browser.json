@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "frozen decision and overflow identity",
+        "eight cohorts",
+        "six truth states",
+        "interactive paired comparison",
+        "nine coverage endpoints",
+        "no page overflow"
+      ]
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "checks": [
+        "frozen decision and overflow identity",
+        "eight cohorts",
+        "six truth states",
+        "interactive paired comparison",
+        "nine coverage endpoints",
+        "no page overflow"
+      ]
+    }
+  ],
+  "bundle": "/assets/index-DyhLS-jF.js"
+}

@@ -23,6 +23,9 @@ it("opens the self-contained arithmetic view from its query route", () => {
   vi.stubGlobal("window", { location: { search: "?toy-completion" } });
   const html = renderToStaticMarkup(<App />);
   expect(html).toContain("Arithmetic experiment notebook");
+  expect(html).toContain("Final hybrid verification");
+  expect(html).toContain("60.50%");
+  expect(html).toContain("No-carry lower bound within 1 pp of native");
   expect(html).toContain("Native arithmetic amplification");
   expect(html).toContain("Direct transplantation from original nat_v1");
   expect(html).toContain("Causal verification of the M4 transplant");

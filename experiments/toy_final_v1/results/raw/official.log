@@ -1,0 +1,5 @@
+Sealed before any scoring {'general': '71bc47b50dc51dc1399e7592372c383d2fd91d93f9b579f2b966219aa887dd46', 'matched': 'd1efcb4046b6854d76430031b8ee0d76c92a37efafa391d2a0ab3f1d4fdf8adb'}
+Confirmed {'accept': False, 'checks': {'overflow_bit_exact': True, 'gain_at_least_two_points': True, 'paired_gain_positive': True, 'no_additional_false_carry': True, 'true_carry_within_five_points': True, 'no_carry_within_one_point': False, 'one_step_gain_retained': True, 'mixed_gain_retained': True}} identity {'general': {'inputs': 7168, 'identical_logits': 7168, 'identical_predictions': 7168, 'all_bit_exact': True}, 'matched': {'inputs': 3072, 'identical_logits': 3072, 'identical_predictions': 3072, 'all_bit_exact': True}}
+real 35.81
+user 60.71
+sys 6.57

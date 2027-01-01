@@ -1,0 +1,10 @@
+pathway,models,count,stage
+Native one-step carry evidence,M1 M2 M3 M4 M5 M6 M7 M8 M9 M10,10,toy_completion_v1
+Native propagation evidence (strong),M1 M2 M3 M4 M5 M6 M9 M10,8,toy_completion_v1
+Two- and three-hop pathways,M1 M2 M3 M4 M5 M6 M10,7,toy_complex_v1
+Four-hop pathway,M1 M2 M3 M4 M5 M10,6,toy_complex_v1
+Four-hop pathway with MLP relay,M2 M3 M4 M5 M10,5,toy_complex_v1
+Incoming carry and propagate roles,M1 M2 M3 M4 M10,5,toy_cross_model_v1
+Independent local generation,M2 M3 M4 M10,4,toy_cross_model_v1
+Exact connected local function,M4 M10,2,toy_cross_model_v1
+Complete four-position component circuit,,0,toy_m4_decisive_v1

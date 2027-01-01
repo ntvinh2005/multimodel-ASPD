@@ -1,0 +1,76 @@
+{
+  "seed": 3003,
+  "smoke": false,
+  "history": {
+    "base": "198a61c68f0a406e6066d62926f76ea99c4b2a37",
+    "source": {
+      "base": "36837e3be7282db7134791f19226451592bbd5df",
+      "adapter_path": "experiments/toy_transplant_ceiling_v1/results/raw/adapters.pt",
+      "adapter_sha256": "d39375afdd426acf930b428f4a9e20a0c6a9feabb3c8aea0b1377f4185a81edb",
+      "previous_freeze_sha256": "bb308826b6693889c2542f9365edcd32d0a62aa5576670590856ed2270e263a2",
+      "older_inputs": {
+        "experiments/toy_donor_guided_v1/results/raw/bias_inputs.npz": "173a1d691e276450add5d0b1d14fcc56058a663932fbf8f611619c270518fbdf",
+        "experiments/toy_donor_guided_v1/results/raw/calibration_inputs.npz": "68ac2abf4772a398f268a3af1077614ec79909b3f00a9d0cabc730dafdf4a691",
+        "experiments/toy_donor_guided_v1/results/raw/discovery_inputs.npz": "a82ffbdf60d6f959dd36de4c5873b6a1d92947a12bf7aa8b59fa3566e8ebdf73",
+        "experiments/toy_donor_guided_v1/results/raw/general_inputs.npz": "8947f62b845ffa0f9776db562b90ce4b2376c8efb8376d374f71b1a77817dc13",
+        "experiments/toy_donor_guided_v1/results/raw/matched_inputs.npz": "b082b48ecf36358172d00307a9492b783774ecfae783734a07246aa56797ff98",
+        "experiments/toy_transplant_ceiling_v1/results/raw/test_general.npz": "7a3cf3308389215ca8cfdd7007fa54957df4464fe185460b1667b30af8da183a",
+        "experiments/toy_transplant_ceiling_v1/results/raw/test_matched.npz": "3f15e37d649d4569270f93fc59b787a2a44cde75bde241f9becf4df4b93144ba",
+        "experiments/toy_transplant_ceiling_v1/results/raw/dev_general.npz": "e07c52fde72924136d1250b228b3590b47c4c99ded00ac1a55fa6396b837e23a",
+        "experiments/toy_transplant_ceiling_v1/results/raw/dev_matched.npz": "7d19e77c2e3e3909f046887a9631b04c7fb8c71bfb2c56eed4f19667da9e7dd4",
+        "experiments/toy_transplant_ceiling_v1/results/raw/replication/test_general.npz": "510d69f8831c09ebdf77be8b5f6a1fabc6199954d5fbfa9f9d12e0e4861c2320",
+        "experiments/toy_transplant_ceiling_v1/results/raw/replication/test_matched.npz": "ff37f00fbb3cc92bf58cd398b59a37940ebdd98c4f1dcadfd4c99bf66fc83f2e",
+        "experiments/toy_transplant_robust_v1/results/raw/actions_inputs.npz": "5732de1d0b11fc3d9011b9d7d7ef456d485faa9c4e1034bbfe4a0bbd0881e8a7",
+        "experiments/toy_transplant_robust_v1/results/raw/development_inputs.npz": "4721bd874edd4c175d3749fd106c298091067aa8d4d55b38eadaafc7fe1b01f8",
+        "experiments/toy_transplant_robust_v1/results/raw/development_matched_inputs.npz": "837fe9fc26d7fefc83f8c55ea07edf695314fd41dd424a8e2c7a40b68a1ebdf2",
+        "experiments/toy_transplant_robust_v1/results/raw/fit_inputs.npz": "6c11aa72f29c2edac92315337b158811227eff51e4da128c5a75f01cacd70155",
+        "experiments/toy_transplant_robust_v1/results/raw/test_general_inputs.npz": "a3c07c9626c7801bb3f27650d712793eb8ef89f35da766d24de6743e149dd60b",
+        "experiments/toy_transplant_robust_v1/results/raw/test_matched_inputs.npz": "c6e68e432ecb95f1e88cdfc119ad99a543d6054a1fe586efe5e20d955bc5af8a"
+      },
+      "weak": {
+        "trajectory_checkpoint": "seed-3003/step-000450.pt",
+        "trajectory_sha256": "7a778d090ca9fe9e213869ff1044af46e95f2e2b9490dc94b6cd6935520187eb",
+        "weights": "weak/model_13.pt",
+        "weights_sha256": "79ef4c42e43aa496bd2514df04305a77557ba14c8036b707136e6ada36ec3fed",
+        "step": 450,
+        "tensor_sha256": "5454af3a4a2b25f9698e8b7c4adfdf8e96102d954b4b7ec1fec69a29f2e2d633",
+        "model_id": 13,
+        "spec": {
+          "group": "REF",
+          "rule": "sum",
+          "seed": 3003,
+          "d": 128,
+          "layers": 2,
+          "heads": 4,
+          "d_ff": 512,
+          "act": "silu"
+        }
+      },
+      "weights_sha256": "5454af3a4a2b25f9698e8b7c4adfdf8e96102d954b4b7ec1fec69a29f2e2d633",
+      "dictionary_sha256": "44adc9830ea03cef1271f8af8929b08c9abeca213263769993b607a984ae9e73"
+    },
+    "new_policy_sha256": "bd17d8d478bdb3ae46f4eb67b91295213b2d4136abc2cdbfcb9e99a8ee99fb33",
+    "new_freeze_sha256": "266d1e111f08737a6dff23305f4233c9faa072d8a4068cae43df56035f6fb235",
+    "latest": {
+      "name": "chain_with_positions",
+      "kind": "chain",
+      "cutoff": 0.43,
+      "ramp": 0.2,
+      "generate": 0.35,
+      "mix_guard": 0.4,
+      "cap": 1.0,
+      "dose": "context",
+      "blend": 0.7
+    }
+  },
+  "fixed_policy": {
+    "12": "incumbent",
+    "13\u201316": "chain_with_positions"
+  },
+  "source_commit": "af91e3ffb523e307b320357b52d139cf6d694e38",
+  "protocol_sha256": "40a35ee4ae2026fcb30f25554c55fb4a55d11f1ad50da19ddc3c07028f383f45",
+  "inputs": {
+    "general": "71bc47b50dc51dc1399e7592372c383d2fd91d93f9b579f2b966219aa887dd46",
+    "matched": "d1efcb4046b6854d76430031b8ee0d76c92a37efafa391d2a0ab3f1d4fdf8adb"
+  }
+}

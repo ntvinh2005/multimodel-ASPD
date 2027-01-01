@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "execution_commit": "af91e3ffb523e307b320357b52d139cf6d694e38",
+  "frozen_artifacts_verified": true,
+  "paired_statistics_recounted": true,
+  "historical_and_current_inputs_disjoint": true,
+  "general_n": 7168,
+  "matched_tuples": 512,
+  "overflow_bit_exact_on": 10240,
+  "hybrid_and_random_magnitudes_verified": true
+}
