@@ -147,7 +147,7 @@ class Runtime:
                 size = z.norm(dim=-1, keepdim=True)
                 scale = plan.strength * (plan.relay if role == "relay" else 1.)
                 if role in ("receiver", "relay"):
-                    scale = scale*values[p]
+                    scale = scale*values.get((p, role), values[p])
                 if control_budget is not None and parent_control == role:
                     wanted = control_budget[key].norm(dim=-1, keepdim=True)
                 else:
