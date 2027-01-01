@@ -1,0 +1,878 @@
+{
+  "rounds": [
+    {
+      "family": "confidence",
+      "configurations": 4,
+      "best": {
+        "policy": {
+          "name": "confidence_broad",
+          "kind": "confidence",
+          "cutoff": 0.43,
+          "ramp": 0.23,
+          "generate": 0.4,
+          "mix_guard": 0.0,
+          "cap": 1.0,
+          "dose": "identity",
+          "blend": 1.0
+        },
+        "family": "confidence",
+        "metrics": {
+          "no_carry": 0.9895833333333334,
+          "one_step": 0.6380208333333334,
+          "one_hop": 0.578125,
+          "two_hop": 0.5078125,
+          "three_hop": 0.5833333333333334,
+          "four_hop": 0.5130208333333334,
+          "mixed": 0.5989583333333334,
+          "carry": 0.5698784722222222,
+          "false_s9": 0.1796875,
+          "true_s9": 0.90234375
+        },
+        "constraints": {
+          "no_carry": true,
+          "one_step": true,
+          "mixed": false,
+          "false_s9": false,
+          "true_s9": true
+        }
+      },
+      "advanced": false,
+      "consecutive_stalls": 1
+    },
+    {
+      "family": "state",
+      "configurations": 6,
+      "best": {
+        "policy": {
+          "name": "state_recall",
+          "kind": "state",
+          "cutoff": 0.45,
+          "ramp": 0.22,
+          "generate": 0.45,
+          "mix_guard": 0.0,
+          "cap": 1.0,
+          "dose": "identity",
+          "blend": 1.0
+        },
+        "family": "state",
+        "metrics": {
+          "no_carry": 0.9921875,
+          "one_step": 0.7083333333333334,
+          "one_hop": 0.6197916666666666,
+          "two_hop": 0.5026041666666666,
+          "three_hop": 0.5833333333333334,
+          "four_hop": 0.5,
+          "mixed": 0.703125,
+          "carry": 0.6028645833333334,
+          "false_s9": 0.2734375,
+          "true_s9": 0.90625
+        },
+        "constraints": {
+          "no_carry": true,
+          "one_step": true,
+          "mixed": true,
+          "false_s9": false,
+          "true_s9": true
+        }
+      },
+      "advanced": false,
+      "consecutive_stalls": 2
+    },
+    {
+      "family": "scaling",
+      "configurations": 8,
+      "best": {
+        "policy": {
+          "name": "chain_with_positions",
+          "kind": "chain",
+          "cutoff": 0.43,
+          "ramp": 0.2,
+          "generate": 0.35,
+          "mix_guard": 0.4,
+          "cap": 1.0,
+          "dose": "context",
+          "blend": 0.7
+        },
+        "family": "scaling",
+        "metrics": {
+          "no_carry": 0.9921875,
+          "one_step": 0.7291666666666666,
+          "one_hop": 0.5963541666666666,
+          "two_hop": 0.4791666666666667,
+          "three_hop": 0.5651041666666666,
+          "four_hop": 0.6276041666666666,
+          "mixed": 0.7057291666666666,
+          "carry": 0.6171875,
+          "false_s9": 0.36328125,
+          "true_s9": 0.94140625
+        },
+        "constraints": {
+          "no_carry": true,
+          "one_step": true,
+          "mixed": true,
+          "false_s9": false,
+          "true_s9": true
+        }
+      },
+      "advanced": false,
+      "consecutive_stalls": 3
+    }
+  ],
+  "best": {
+    "policy": {
+      "name": "chain_with_positions",
+      "kind": "chain",
+      "cutoff": 0.43,
+      "ramp": 0.2,
+      "generate": 0.35,
+      "mix_guard": 0.4,
+      "cap": 1.0,
+      "dose": "context",
+      "blend": 0.7
+    },
+    "family": "scaling",
+    "metrics": {
+      "no_carry": 0.9921875,
+      "one_step": 0.7291666666666666,
+      "one_hop": 0.5963541666666666,
+      "two_hop": 0.4791666666666667,
+      "three_hop": 0.5651041666666666,
+      "four_hop": 0.6276041666666666,
+      "mixed": 0.7057291666666666,
+      "carry": 0.6171875,
+      "false_s9": 0.36328125,
+      "true_s9": 0.94140625
+    },
+    "constraints": {
+      "no_carry": true,
+      "one_step": true,
+      "mixed": true,
+      "false_s9": false,
+      "true_s9": true
+    }
+  },
+  "leaders": {
+    "confidence": {
+      "policy": {
+        "name": "confidence_broad",
+        "kind": "confidence",
+        "cutoff": 0.43,
+        "ramp": 0.23,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "confidence",
+      "metrics": {
+        "no_carry": 0.9895833333333334,
+        "one_step": 0.6380208333333334,
+        "one_hop": 0.578125,
+        "two_hop": 0.5078125,
+        "three_hop": 0.5833333333333334,
+        "four_hop": 0.5130208333333334,
+        "mixed": 0.5989583333333334,
+        "carry": 0.5698784722222222,
+        "false_s9": 0.1796875,
+        "true_s9": 0.90234375
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": false,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    "state": {
+      "policy": {
+        "name": "state_recall",
+        "kind": "state",
+        "cutoff": 0.45,
+        "ramp": 0.22,
+        "generate": 0.45,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7083333333333334,
+        "one_hop": 0.6197916666666666,
+        "two_hop": 0.5026041666666666,
+        "three_hop": 0.5833333333333334,
+        "four_hop": 0.5,
+        "mixed": 0.703125,
+        "carry": 0.6028645833333334,
+        "false_s9": 0.2734375,
+        "true_s9": 0.90625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    "scaling": {
+      "policy": {
+        "name": "chain_with_positions",
+        "kind": "chain",
+        "cutoff": 0.43,
+        "ramp": 0.2,
+        "generate": 0.35,
+        "mix_guard": 0.4,
+        "cap": 1.0,
+        "dose": "context",
+        "blend": 0.7
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7291666666666666,
+        "one_hop": 0.5963541666666666,
+        "two_hop": 0.4791666666666667,
+        "three_hop": 0.5651041666666666,
+        "four_hop": 0.6276041666666666,
+        "mixed": 0.7057291666666666,
+        "carry": 0.6171875,
+        "false_s9": 0.36328125,
+        "true_s9": 0.94140625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    }
+  },
+  "attempts": [
+    {
+      "policy": {
+        "name": "confidence_broad",
+        "kind": "confidence",
+        "cutoff": 0.43,
+        "ramp": 0.23,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "confidence",
+      "metrics": {
+        "no_carry": 0.9895833333333334,
+        "one_step": 0.6380208333333334,
+        "one_hop": 0.578125,
+        "two_hop": 0.5078125,
+        "three_hop": 0.5833333333333334,
+        "four_hop": 0.5130208333333334,
+        "mixed": 0.5989583333333334,
+        "carry": 0.5698784722222222,
+        "false_s9": 0.1796875,
+        "true_s9": 0.90234375
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": false,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "confidence_protected",
+        "kind": "confidence",
+        "cutoff": 0.51,
+        "ramp": 0.18,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "confidence",
+      "metrics": {
+        "no_carry": 0.9895833333333334,
+        "one_step": 0.6354166666666666,
+        "one_hop": 0.5729166666666666,
+        "two_hop": 0.5,
+        "three_hop": 0.5703125,
+        "four_hop": 0.5078125,
+        "mixed": 0.6015625,
+        "carry": 0.5646701388888888,
+        "false_s9": 0.1484375,
+        "true_s9": 0.89453125
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": false,
+        "mixed": false,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "confidence_boost",
+        "kind": "confidence",
+        "cutoff": 0.46,
+        "ramp": 0.2,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.18,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "confidence",
+      "metrics": {
+        "no_carry": 0.9869791666666666,
+        "one_step": 0.5859375,
+        "one_hop": 0.5572916666666666,
+        "two_hop": 0.5130208333333334,
+        "three_hop": 0.640625,
+        "four_hop": 0.6041666666666666,
+        "mixed": 0.5390625,
+        "carry": 0.5733506944444444,
+        "false_s9": 0.203125,
+        "true_s9": 0.93359375
+      },
+      "constraints": {
+        "no_carry": false,
+        "one_step": false,
+        "mixed": false,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "confidence_floor",
+        "kind": "confidence",
+        "cutoff": 0.4,
+        "ramp": 0.35,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "confidence",
+      "metrics": {
+        "no_carry": 0.9895833333333334,
+        "one_step": 0.6380208333333334,
+        "one_hop": 0.5755208333333334,
+        "two_hop": 0.5,
+        "three_hop": 0.5703125,
+        "four_hop": 0.5,
+        "mixed": 0.59375,
+        "carry": 0.5629340277777778,
+        "false_s9": 0.14453125,
+        "true_s9": 0.89453125
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": false,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_propagate",
+        "kind": "state",
+        "cutoff": 0.55,
+        "ramp": 0.2,
+        "generate": 0.15,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7421875,
+        "one_hop": 0.6171875,
+        "two_hop": 0.4739583333333333,
+        "three_hop": 0.5286458333333334,
+        "four_hop": 0.4609375,
+        "mixed": 0.7083333333333334,
+        "carry": 0.5885416666666666,
+        "false_s9": 0.1796875,
+        "true_s9": 0.8984375
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_recall",
+        "kind": "state",
+        "cutoff": 0.45,
+        "ramp": 0.22,
+        "generate": 0.45,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7083333333333334,
+        "one_hop": 0.6197916666666666,
+        "two_hop": 0.5026041666666666,
+        "three_hop": 0.5833333333333334,
+        "four_hop": 0.5,
+        "mixed": 0.703125,
+        "carry": 0.6028645833333334,
+        "false_s9": 0.2734375,
+        "true_s9": 0.90625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_kill_guard",
+        "kind": "conditional",
+        "cutoff": 0.51,
+        "ramp": 0.22,
+        "generate": 0.55,
+        "mix_guard": 0.15,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7291666666666666,
+        "one_hop": 0.5963541666666666,
+        "two_hop": 0.484375,
+        "three_hop": 0.5234375,
+        "four_hop": 0.4635416666666667,
+        "mixed": 0.703125,
+        "carry": 0.5833333333333334,
+        "false_s9": 0.265625,
+        "true_s9": 0.8984375
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_chain",
+        "kind": "chain",
+        "cutoff": 0.46,
+        "ramp": 0.22,
+        "generate": 0.3,
+        "mix_guard": 0.35,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.734375,
+        "one_hop": 0.6015625,
+        "two_hop": 0.4765625,
+        "three_hop": 0.5390625,
+        "four_hop": 0.5572916666666666,
+        "mixed": 0.7083333333333334,
+        "carry": 0.6028645833333334,
+        "false_s9": 0.31640625,
+        "true_s9": 0.92578125
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_generate_protect",
+        "kind": "conditional",
+        "cutoff": 0.48,
+        "ramp": 0.18,
+        "generate": 0.0,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7291666666666666,
+        "one_hop": 0.6067708333333334,
+        "two_hop": 0.4791666666666667,
+        "three_hop": 0.5494791666666666,
+        "four_hop": 0.4765625,
+        "mixed": 0.6979166666666666,
+        "carry": 0.58984375,
+        "false_s9": 0.28125,
+        "true_s9": 0.90625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_mixed_protect",
+        "kind": "chain",
+        "cutoff": 0.46,
+        "ramp": 0.22,
+        "generate": 0.5,
+        "mix_guard": 0.65,
+        "cap": 1.0,
+        "dose": "identity",
+        "blend": 1.0
+      },
+      "family": "state",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7369791666666666,
+        "one_hop": 0.5729166666666666,
+        "two_hop": 0.4479166666666667,
+        "three_hop": 0.4947916666666667,
+        "four_hop": 0.5078125,
+        "mixed": 0.7109375,
+        "carry": 0.5785590277777778,
+        "false_s9": 0.296875,
+        "true_s9": 0.9140625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "positions_pooled",
+        "kind": "incumbent",
+        "cutoff": 0.5,
+        "ramp": 0.2,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "pooled",
+        "blend": 1.0
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9947916666666666,
+        "one_step": 0.6640625,
+        "one_hop": 0.5625,
+        "two_hop": 0.4661458333333333,
+        "three_hop": 0.4713541666666667,
+        "four_hop": 0.4114583333333333,
+        "mixed": 0.640625,
+        "carry": 0.5360243055555556,
+        "false_s9": 0.0859375,
+        "true_s9": 0.890625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "positions_context",
+        "kind": "incumbent",
+        "cutoff": 0.5,
+        "ramp": 0.2,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "context",
+        "blend": 1.0
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.984375,
+        "one_step": 0.7005208333333334,
+        "one_hop": 0.6015625,
+        "two_hop": 0.484375,
+        "three_hop": 0.578125,
+        "four_hop": 0.5390625,
+        "mixed": 0.6666666666666666,
+        "carry": 0.5950520833333334,
+        "false_s9": 0.0859375,
+        "true_s9": 0.890625
+      },
+      "constraints": {
+        "no_carry": false,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "positions_shrunk",
+        "kind": "incumbent",
+        "cutoff": 0.5,
+        "ramp": 0.2,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "context",
+        "blend": 0.55
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9869791666666666,
+        "one_step": 0.6796875,
+        "one_hop": 0.5963541666666666,
+        "two_hop": 0.4817708333333333,
+        "three_hop": 0.5598958333333334,
+        "four_hop": 0.515625,
+        "mixed": 0.6432291666666666,
+        "carry": 0.5794270833333334,
+        "false_s9": 0.0859375,
+        "true_s9": 0.8828125
+      },
+      "constraints": {
+        "no_carry": false,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "positions_protect",
+        "kind": "incumbent",
+        "cutoff": 0.5,
+        "ramp": 0.2,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "protect",
+        "blend": 1.0
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.984375,
+        "one_step": 0.7005208333333334,
+        "one_hop": 0.6015625,
+        "two_hop": 0.4817708333333333,
+        "three_hop": 0.578125,
+        "four_hop": 0.5390625,
+        "mixed": 0.6666666666666666,
+        "carry": 0.5946180555555556,
+        "false_s9": 0.0859375,
+        "true_s9": 0.890625
+      },
+      "constraints": {
+        "no_carry": false,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "overflow_guard_with_positions",
+        "kind": "overflow_guard",
+        "cutoff": 0.5,
+        "ramp": 0.16,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "pooled",
+        "blend": 1.0
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9947916666666666,
+        "one_step": 0.6666666666666666,
+        "one_hop": 0.5625,
+        "two_hop": 0.484375,
+        "three_hop": 0.4791666666666667,
+        "four_hop": 0.4270833333333333,
+        "mixed": 0.6432291666666666,
+        "carry": 0.5438368055555556,
+        "false_s9": 0.171875,
+        "true_s9": 0.9296875
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "state_with_positions",
+        "kind": "state",
+        "cutoff": 0.44,
+        "ramp": 0.16,
+        "generate": 0.4,
+        "mix_guard": 0.0,
+        "cap": 1.0,
+        "dose": "pooled",
+        "blend": 0.75
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7161458333333334,
+        "one_hop": 0.6302083333333334,
+        "two_hop": 0.5104166666666666,
+        "three_hop": 0.53125,
+        "four_hop": 0.4635416666666667,
+        "mixed": 0.7083333333333334,
+        "carry": 0.5933159722222222,
+        "false_s9": 0.3359375,
+        "true_s9": 0.93359375
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "chain_with_positions",
+        "kind": "chain",
+        "cutoff": 0.43,
+        "ramp": 0.2,
+        "generate": 0.35,
+        "mix_guard": 0.4,
+        "cap": 1.0,
+        "dose": "context",
+        "blend": 0.7
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9921875,
+        "one_step": 0.7291666666666666,
+        "one_hop": 0.5963541666666666,
+        "two_hop": 0.4791666666666667,
+        "three_hop": 0.5651041666666666,
+        "four_hop": 0.6276041666666666,
+        "mixed": 0.7057291666666666,
+        "carry": 0.6171875,
+        "false_s9": 0.36328125,
+        "true_s9": 0.94140625
+      },
+      "constraints": {
+        "no_carry": true,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    },
+    {
+      "policy": {
+        "name": "target_precision_with_positions",
+        "kind": "overflow_guard",
+        "cutoff": 0.52,
+        "ramp": 0.14,
+        "generate": 0.2,
+        "mix_guard": 0.35,
+        "cap": 1.14,
+        "dose": "protect",
+        "blend": 0.7
+      },
+      "family": "scaling",
+      "metrics": {
+        "no_carry": 0.9869791666666666,
+        "one_step": 0.6953125,
+        "one_hop": 0.6041666666666666,
+        "two_hop": 0.5,
+        "three_hop": 0.578125,
+        "four_hop": 0.5442708333333334,
+        "mixed": 0.6484375,
+        "carry": 0.5950520833333334,
+        "false_s9": 0.171875,
+        "true_s9": 0.9296875
+      },
+      "constraints": {
+        "no_carry": false,
+        "one_step": true,
+        "mixed": true,
+        "false_s9": false,
+        "true_s9": true
+      }
+    }
+  ],
+  "reference": {
+    "native": {
+      "no_carry": 0.9973958333333334,
+      "one_step": 0.7630208333333334,
+      "one_hop": 0.4609375,
+      "two_hop": 0.15885416666666666,
+      "three_hop": 0.046875,
+      "four_hop": 0.0,
+      "mixed": 0.671875,
+      "carry": 0.3502604166666667,
+      "false_s9": 0.0,
+      "true_s9": 0.0703125
+    },
+    "incumbent": {
+      "no_carry": 0.9895833333333334,
+      "one_step": 0.6380208333333334,
+      "one_hop": 0.5651041666666666,
+      "two_hop": 0.4557291666666667,
+      "three_hop": 0.5364583333333334,
+      "four_hop": 0.46875,
+      "mixed": 0.6067708333333334,
+      "carry": 0.5451388888888888,
+      "false_s9": 0.0859375,
+      "true_s9": 0.87109375
+    }
+  },
+  "stop": "two_round_stall"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "route": "/?toy-completion",
+  "chrome": [
+    {
+      "width": 1440,
+      "status": "PASS",
+      "checks": [
+        "measured near miss",
+        "eight cohort rows",
+        "six matched states",
+        "comparator and diagnostic controls",
+        "three development rounds",
+        "no page overflow"
+      ]
+    },
+    {
+      "width": 480,
+      "status": "PASS",
+      "checks": [
+        "measured near miss",
+        "eight cohort rows",
+        "six matched states",
+        "comparator and diagnostic controls",
+        "three development rounds",
+        "no page overflow"
+      ]
+    }
+  ],
+  "bundle": "/assets/index-D1HUx1ii.js"
+}

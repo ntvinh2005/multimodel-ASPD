@@ -1,0 +1,137 @@
+{
+  "source": "experiments/toy_transplant_ceiling_v1/results/validation_attempts.csv",
+  "sha256": "6064de6549e00cbaf495a305ba4e6deb3ef24e8a25eef7b60a3cc80845af1d47",
+  "n": 60,
+  "rounds": {
+    "1": {
+      "n": 8,
+      "scopes": [
+        "full"
+      ],
+      "gates": [
+        "archived",
+        "donor",
+        "joint",
+        "recipient"
+      ],
+      "highest_carry": {
+        "round": "1",
+        "candidate": "gate_donor_0.45",
+        "scope": "full",
+        "mapping": "old",
+        "gate": "donor",
+        "strength": "1.0",
+        "threshold": "0.45",
+        "scaling": "binary",
+        "relay_strength": "1.0",
+        "query_tokens": "12 13 14 15 16",
+        "arm": "circuit",
+        "exact_carry": "0.3736979166666667",
+        "exact_no_carry": "0.9921875"
+      }
+    },
+    "2": {
+      "n": 9,
+      "scopes": [
+        "receiver_relay"
+      ],
+      "gates": [
+        "always",
+        "joint"
+      ],
+      "highest_carry": {
+        "round": "2",
+        "candidate": "alignment_orthogonal",
+        "scope": "receiver_relay",
+        "mapping": "orthogonal",
+        "gate": "always",
+        "strength": "1.0",
+        "threshold": "0.5",
+        "scaling": "binary",
+        "relay_strength": "1.0",
+        "query_tokens": "12 13 14 15 16",
+        "arm": "circuit",
+        "exact_carry": "0.3684895833333333",
+        "exact_no_carry": "0.99609375"
+      }
+    },
+    "3": {
+      "n": 20,
+      "scopes": [
+        "full",
+        "multi"
+      ],
+      "gates": [
+        "always",
+        "joint",
+        "recipient",
+        "routed"
+      ],
+      "highest_carry": {
+        "round": "3",
+        "candidate": "multi_contrast_always_1.35",
+        "scope": "multi",
+        "mapping": "contrast",
+        "gate": "always",
+        "strength": "1.35",
+        "threshold": "0.5",
+        "scaling": "binary",
+        "relay_strength": "0.75",
+        "query_tokens": "12 13 14 15 16",
+        "arm": "circuit",
+        "exact_carry": "0.5247395833333334",
+        "exact_no_carry": "0.91796875"
+      }
+    },
+    "4": {
+      "n": 10,
+      "scopes": [
+        "full",
+        "receiver",
+        "receiver_relay"
+      ],
+      "gates": [
+        "routed"
+      ],
+      "highest_carry": {
+        "round": "4",
+        "candidate": "path_contrast_full_0.5",
+        "scope": "full",
+        "mapping": "contrast",
+        "gate": "routed",
+        "strength": "1.25",
+        "threshold": "0.5",
+        "scaling": "binary",
+        "relay_strength": "0.5",
+        "query_tokens": "12 13 14 15 16",
+        "arm": "circuit",
+        "exact_carry": "0.3717447916666667",
+        "exact_no_carry": "0.98828125"
+      }
+    },
+    "5": {
+      "n": 13,
+      "scopes": [
+        "multi"
+      ],
+      "gates": [
+        "joint"
+      ],
+      "highest_carry": {
+        "round": "5",
+        "candidate": "refine_1.25_1.25",
+        "scope": "multi",
+        "mapping": "contrast",
+        "gate": "joint",
+        "strength": "1.6875",
+        "threshold": "0.5",
+        "scaling": "binary",
+        "relay_strength": "1.25",
+        "query_tokens": "12 13 14 15 16",
+        "arm": "circuit",
+        "exact_carry": "0.5494791666666666",
+        "exact_no_carry": "0.98828125"
+      }
+    }
+  }
+}

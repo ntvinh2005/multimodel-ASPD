@@ -1,0 +1,15 @@
+{
+  "primary": {
+    "status": "PASS",
+    "seed": 3003,
+    "source_commit": "f73e0d8df7752e9cd277b826ad9c601e3920e47e",
+    "holdout_shapes_verified": true,
+    "disjoint_input_identities_verified": true,
+    "code_and_artifact_digests_verified": true,
+    "paired_results_recounted": true,
+    "causal_recounted": true,
+    "development_selection_recounted": true,
+    "frozen_recipe_reused": false,
+    "nominal_control_budgets_matched": true
+  }
+}

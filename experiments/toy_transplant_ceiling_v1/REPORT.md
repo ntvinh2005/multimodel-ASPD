@@ -9,6 +9,7 @@ all magnitude-matched and independently selected controls. The result
 concerns the model's native six-query arithmetic format.
 [Machine-readable outcomes](results/confirmation.csv) · [Protocol](PROTOCOL.md) · [Reproduction](REPRODUCE.md)
 
+The [robust-policy follow-up](../toy_transplant_robust_v1/REPORT.md) tests whether the multi-position receiver and relay can be gated more selectively.
 ## Diagnosing the previous ceiling
 
 The previous study edited one overflow receiver. On **1,536** new

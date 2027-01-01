@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_transplant_robust_v1/run.py", line 271, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_transplant_robust_v1/run.py", line 222, in run
+    cases, files = splits(data,seen,out,args.smoke)
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_transplant_robust_v1/study.py", line 68, in splits
+    f = local_case(data, nm, 2215061, seen)
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_transplant_ceiling_v1/study.py", line 33, in local_case
+    joined = joined_cubes(data, n, 5, seed, seen, shams=False)
+  File "/blue/thai/share/multimodel-ASPD/repo/.codex_runtime/toy-transplantation/experiments/toy_split_carry_v1/cases.py", line 241, in joined_cubes
+    raise RuntimeError(f"joined four-hop sampler could not match digit {digit}: {accepted}")
+RuntimeError: joined four-hop sampler could not match digit 5: [154, 170]
+real 37.58
+user 70.15
+sys 3.34

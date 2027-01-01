@@ -29,6 +29,7 @@ it("opens the self-contained arithmetic view from its query route", () => {
   expect(html).toContain("Recipient-specific ASPD operator adaptation");
   expect(html).toContain("Donor-guided M4 transplantation");
   expect(html).toContain("Multi-position donor-guided improvement");
+  expect(html).toContain("Robust transplant context policies");
   expect(html).toContain("Frozen confirmation");
   expect(html).toContain("Native headroom across all ten models");
   expect(html).toContain("Final cross-model circuit comparison");

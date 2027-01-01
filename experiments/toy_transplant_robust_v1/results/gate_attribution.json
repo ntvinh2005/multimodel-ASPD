@@ -1,0 +1,23 @@
+{
+  "new_false_vs_incumbent": 129,
+  "prevented_false_vs_incumbent": 0,
+  "new_false_old_receiver_off": 129,
+  "new_false_old_receiver_on": 0,
+  "new_false_candidate_receiver_on": 129,
+  "true_and_false_by_source_span": {
+    "source_edit_1_to_5": {
+      "n": 73,
+      "incumbent_true": 58,
+      "candidate_true": 66,
+      "incumbent_false": 12,
+      "candidate_false": 36
+    },
+    "source_edit_6_to_9": {
+      "n": 439,
+      "incumbent_true": 384,
+      "candidate_true": 414,
+      "incumbent_false": 51,
+      "candidate_false": 156
+    }
+  }
+}
