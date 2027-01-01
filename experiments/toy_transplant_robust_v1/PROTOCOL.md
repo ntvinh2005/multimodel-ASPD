@@ -61,6 +61,10 @@ The final cohort suite has 1,024 examples in each of the seven
 original cohorts. The separate final factorial has 512 balanced
 six-state tuples. The development suite has 384 per cohort and
 256 matched tuples. Fit no method using confirmation results.
+The matched sampler draws source-operand changes across the full legal 1–9
+digit span and increases the deterministic proposal cap to maintain coverage
+after older input identities are excluded. The matched state and split
+requirements are preserved.
 Choose among safe policies using development exact carry, with
 one-step and mixed carry point changes at least zero versus the
 incumbent, no-carry loss at most one point versus native, reduced

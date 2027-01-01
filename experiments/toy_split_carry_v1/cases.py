@@ -139,7 +139,7 @@ def multi_cases(data, motif, count, seed, excluded, split="confirmation"):
     raise RuntimeError(f"Cannot match multi-position motif {motif}: {accepted}")
 
 
-def joined_cubes(data, count, digit, seed, excluded, *, shams=True):
+def joined_cubes(data, count, digit, seed, excluded, *, shams=True, max_batches=2000, max_source_delta=5):
     """Join two split-valid pass cells with each independently eligible off pair."""
     from experiments.toy_mechanism_v1.cases import CELLS, SHAMS, choose_shams
 
@@ -147,12 +147,12 @@ def joined_cubes(data, count, digit, seed, excluded, *, shams=True):
     sham_rng = torch.Generator().manual_seed(seed + 2901)
     seen, rows, accepted = set(excluded), [], [0, 0]
     j = digit - 1
-    for _ in range(2000):
+    for _ in range(max_batches):
         n = 8192
         d = torch.randint(0, 10, (n, 5), generator=rng)
         e = 9 - d
-        magnitude = torch.randint(1, 6, (n,), generator=rng)
-        lower = 9 - torch.randint(0, 5, (n,), generator=rng) % magnitude
+        magnitude = torch.randint(1, max_source_delta + 1, (n,), generator=rng)
+        lower = 9 - torch.randint(0, max_source_delta, (n,), generator=rng) % magnitude
         fixed = torch.randint(0, 10, (n,), generator=rng)
         changed_d = torch.randint(0, 2, (n,), generator=rng).bool()
         ds, es = d[:, None].repeat(1, 2, 1), e[:, None].repeat(1, 2, 1)

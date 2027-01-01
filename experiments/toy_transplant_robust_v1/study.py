@@ -10,12 +10,12 @@ from experiments.toy_donor_guided_v1.fit import remember
 from experiments.toy_m4_circuit_v1.common import write
 from experiments.toy_recipient_adaptation_v1.run import general_case
 from experiments.toy_recipient_adaptation_v1.verify import arrays
+from experiments.toy_split_carry_v1.cases import joined_cubes
 from experiments.toy_transplant_ceiling_v1.engine import Plan
 from experiments.toy_transplant_ceiling_v1.study import initialize as prior
-from experiments.toy_transplant_ceiling_v1.study import local_case
 from experiments.toy_transplant_v1.edit import Operator
 from experiments.toy_transplant_v1.run import reverse_heldout, weights_signature
-from experiments.toy_transplant_verification_v1.run import save_inputs
+from experiments.toy_transplant_verification_v1.run import CELLS, pack, save_inputs
 
 BASE = "36837e3be7282db7134791f19226451592bbd5df"
 HERE = Path(__file__).parent
@@ -60,6 +60,15 @@ def initialize(archive, weak, seed):
         "previous_freeze_sha256": sha256(root/"freeze.json"), "older_inputs": older,
         "weak": lock["weak"], "weights_sha256": lock["weights_sha256"],
         "dictionary_sha256": source["lineage"]["checkpoint_sha256"]}
+
+
+def local_case(data, n, seed, seen):
+    joined = joined_cubes(data, n, 5, seed, seen, shams=False, max_batches=12000, max_source_delta=9)
+    operands = torch.stack([torch.stack(joined["cells"][c], dim=-1) for c in CELLS], 1)
+    result = pack(data, operands)
+    result["orientation"] = joined["source_changed_d"].numpy()
+    remember(seen, operands)
+    return result
 
 
 def splits(data, seen, out, smoke=False):
